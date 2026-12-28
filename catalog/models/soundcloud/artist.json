@@ -1,0 +1,59 @@
+{
+  "name": "soundcloud/artist",
+  "display_name": "SoundCloud Artist Profile Details",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "Look up public metadata and account statistics for a SoundCloud artist using their profile URL.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/artist"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/beabadoobee",
+        "description": "Specifies the target SoundCloud resource link. Use direct track URLs for track, artist profile links for artist (which parse down to the creator path), and complete /sets/ URLs for playlist. Non-playlist links provided to the playlist action trigger a general search fallback and may not return the specific target entity."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# SoundCloud Artist Profile Details API\n\nThis endpoint returns public profile information and activity metrics for an artist on SoundCloud. Submit an artist profile URL to retrieve account verification status, biography text, avatar image links, and follower counts. It also supplies total track, playlist, and like counts.\n\n## Use cases\n\n- Track artist audience growth by recording follower counts over time.\n- Verify whether creator accounts hold official verification or Pro badges.\n- Populate music databases with artist bios, avatar images, and direct URLs.\n- Monitor total track and playlist output across musician rosters.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/artist\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/beabadoobee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the target SoundCloud resource link. Use direct track URLs for track, artist profile links for artist (which parse down to the creator path), and complete /sets/ URLs for playlist. Non-playlist links provided to the playlist action trigger a general search fallback and may not return the specific target entity. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist\",\n  \"platform\": \"soundcloud\",\n  \"results\": {\n    \"avatar_url\": \"https://i1.sndcdn.com/avatars-DxrIsZDwynE1k8EI-YXNfbw-large.jpg\",\n    \"bio\": \"helo mi name is bea\\n\\nmy debut album 'Fake It Flowers' is out now http://dirtyh.it/fakeitflowers\",\n    \"follower_count\": 221978,\n    \"following_count\": 20,\n    \"id\": \"262848155\",\n    \"is_pro\": false,\n    \"is_verified\": true,\n    \"like_count\": 336,\n    \"platform\": \"soundcloud\",\n    \"playlist_count\": 15,\n    \"track_count\": 135,\n    \"url\": \"https://soundcloud.com/beabadoobee\",\n    \"username\": \"beabadoobee\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numerical identifier for the artist account. |\n| `results.username` | The public username displayed on the artist profile. |\n| `results.url` | The direct web address of the artist profile. |\n| `results.bio` | The text description or biography displayed on the profile. |\n| `results.avatar_url` | The direct image link for the artist profile picture. |\n| `results.follower_count` | The total number of accounts following this artist. |\n| `results.following_count` | The total number of accounts this artist follows. |\n| `results.track_count` | The total number of tracks associated with the account. |\n| `results.playlist_count` | The total number of public playlists associated with the account. |\n| `results.is_verified` | Indicates whether the account has verified status on SoundCloud. |\n\n## Notes\n\n- The url parameter requires a direct artist profile link such as https://soundcloud.com/username.\n- Passing track links or playlist URLs will fail to return complete artist profile information.\n- All statistics reflect current public metrics at the time of the request.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/artist",
+  "created_at": "2026-12-27T13:40:18.158Z"
+}

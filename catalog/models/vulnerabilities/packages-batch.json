@@ -1,0 +1,67 @@
+{
+  "name": "vulnerabilities/packages-batch",
+  "display_name": "Vulnerabilities Batch Package Check",
+  "type": "api",
+  "vendor": "Vulnerabilities",
+  "vendor_slug": "vulnerabilities",
+  "description": "Look up known advisory counts and security advisory identifiers for up to 20 software packages by ecosystem, name, and version.",
+  "tags": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vulnerabilities/packages-batch"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "targets"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows."
+      },
+      "targets": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Up to 20 different packages, as an array of ecosystem:name@version, such as npm:lodash@4.17.15 or PyPI:django@3.2. The version is optional, except for npm names that start with @. Each package is charged. For an ecosystem with a release, such as Debian:12, use package_vulnerabilities."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.max(1.0, len(params.targets ?? []) * 1.0))",
+    "formula_variables": [
+      "params.targets"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Vulnerabilities Batch Package Check API\n\nThis endpoint returns known vulnerability counts and advisory identifiers for a batch of software packages. Supply an array of up to 20 targets formatted with ecosystem, package name, and optional version strings. The response preserves target ordering and flags packages that have no matching advisories.\n\n## Use cases\n\n- Scan a software bill of materials for security advisories across multiple dependencies.\n- Audit dependency lists in continuous integration pipelines before deployment.\n- Assess open-source libraries for unpatched security issues across different language ecosystems.\n- Verify whether specific versions of application dependencies contain reported vulnerabilities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vulnerabilities/packages-batch\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"targets\": [\"npm:lodash@4.17.15\", \"PyPI:django@3.2\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `targets` | array<string> | Yes | Up to 20 different packages, as an array of ecosystem:name@version, such as npm:lodash@4.17.15 or PyPI:django@3.2. The version is optional, except for npm names that start with @. Each package is charged. For an ecosystem with a release, such as Debian:12, use package_vulnerabilities. |\n| `limit` | integer | No | The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"packages_batch\",\n  \"count\": 2,\n  \"platform\": \"vulnerabilities\",\n  \"results\": [\n    {\n      \"advisory_ids\": [\n        \"GHSA-29mw-wpgm-hmr9\"\n      ],\n      \"attribution\": \"Open-source vulnerability data from OSV.dev (https://osv.dev); Chainguard and Wolfi commercial-restricted advisories are excluded.\",\n      \"collected_at\": \"2026-12-27T14:59:16+00:00\",\n      \"ecosystem\": \"npm\",\n      \"license\": \"OSV-Multi-Open-Source\",\n      \"package_name\": \"lodash\",\n      \"platform\": \"vulnerabilities\",\n      \"rank\": 1,\n      \"source\": \"osv\",\n      \"version\": \"4.17.15\",\n      \"vulnerability_count\": 5\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of package result entries in the response. |\n| `results[].package_name` | The name of the evaluated software package. |\n| `results[].ecosystem` | The package manager or repository ecosystem of the package. |\n| `results[].version` | The package version evaluated in the advisory check. |\n| `results[].vulnerability_count` | The total number of known advisories affecting the package. |\n| `results[].advisory_ids[]` | A security advisory identifier associated with the package. |\n| `results[].rank` | The numerical order of the package matching the input target sequence. |\n\n## Notes\n\n- Accepts up to 20 target strings formatted as ecosystem:name@version, where version is optional except for scoped npm packages beginning with @.\n- Packages with no known advisories return a vulnerability_count of 0.\n- The limit parameter accepts an integer of 1 or more to cap the total rows returned.\n\n## Pricing\n\n$0.001 per item in `targets`. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vulnerabilities/packages-batch",
+  "created_at": "2026-12-27T14:37:29.124Z"
+}

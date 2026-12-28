@@ -1,0 +1,21 @@
+# AI Models API: 5 endpoints with pricing and code examples
+
+Call 5 AI Models endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`ai-models/cloud-pricing-detail`](../models/ai-models/cloud-pricing-detail.md) | Look up token rates, context limits, deprecation dates, and supported capabilities for a specific deployment using its model key. | from $0.001 per run, depending on parameters |
+| [`ai-models/cloud-vendors`](../models/ai-models/cloud-vendors.md) | List AI cloud platforms with model counts by capability and input token cost metrics. Filter by provider keyword and sort by model… | from $0.0045 per run, depending on parameters |
+| [`ai-models/model-spec-detail`](../models/ai-models/model-spec-detail.md) | Look up technical specifications, context limits, and supported capabilities for an individual model using its provider and model… | from $0.001 per run, depending on parameters |
+| [`ai-models/model-specs`](../models/ai-models/model-specs.md) | List technical specifications, supported features, and token rate parameters for artificial intelligence models across hosting providers.… | from $0.012 per run, depending on parameters |
+| [`ai-models/model-vendors`](../models/ai-models/model-vendors.md) | List AI model providers, their API endpoints, SDK configurations, and hosted model counts using optional search terms and sorting… | from $0.0045 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "ai-models/cloud-pricing-detail", "model_key": "gpt-4o"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

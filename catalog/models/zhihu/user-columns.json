@@ -1,0 +1,63 @@
+{
+  "name": "zhihu/user-columns",
+  "display_name": "Zhihu User Columns",
+  "type": "api",
+  "vendor": "Zhihu",
+  "vendor_slug": "zhihu",
+  "description": "List the Zhihu columns associated with a user account using their profile link or user identifier.",
+  "tags": [
+    "api",
+    "zhihu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "zhihu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhihu/user-columns"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.zhihu.com/people/jackfrued",
+        "description": "A Zhihu user: a profile link (https://www.zhihu.com/people/<profile ID>, or /org/<profile ID> for an organisation account) or the profile ID alone, such as jackfrued. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 rows per page (the last page may hold fewer); two neighbouring pages occasionally repeat a row, so deduplicate by id. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhihu User Columns API\n\nRetrieve columns managed or contributed to by a specific Zhihu user account. The endpoint requires a user profile link or profile token and outputs column metadata including titles, summaries, follower counts, and author information. Responses deliver up to 20 items per call with pagination tokens.\n\n## Use cases\n\n- Track the columns associated with specific subject matter experts on Zhihu.\n- Monitor follower counts and article metrics across an author's topical collections.\n- Extract column identifiers to retrieve their full article listings.\n- Analyze creator profiles and their portfolio of structured reading series.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhihu/user-columns\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.zhihu.com/people/jackfrued\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Zhihu user: a profile link (https://www.zhihu.com/people/<profile ID>, or /org/<profile ID> for an organisation account) or the profile ID alone, such as jackfrued. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 rows per page (the last page may hold fewer); two neighbouring pages occasionally repeat a row, so deduplicate by id. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_columns\",\n  \"count\": 6,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"zhihu\",\n  \"results\": [\n    {\n      \"article_count\": 6,\n      \"author_avatar_url\": \"https://pica.zhimg.com/v2-2324557d52dd8cc2f4776dcb30c7c4be_l.jpg?source=d16d100b\",\n      \"author_bio\": \"传道、授业、解惑，分享知识带来的快乐！\\n精通 Python、C/C++、Java 等编程语言，擅长 OOAD、BDD、系统架构、网络测量、数据分析、数据挖掘；参与过多项国家自然科学基金项目和省市科技攻关项目，负责过电子政务系统、银行 KPI 系统、P2P 交易平台等项目的研发；曾在国内顶级期刊和国际会议上发表过多...\",\n      \"author_id\": \"2cbf18f7e62649d8cedbd6a86a773441\",\n      \"author_name\": \"Python-Jack\",\n      \"author_url\": \"https://www.zhihu.com/people/jackfrued\",\n      \"author_url_token\": \"jackfrued\",\n      \"author_verification_label\": \"大数据分析师（高级）专项技术培训证书持证人\",\n      \"author_verified\": true,\n      \"comment_permission\": \"all\",\n      \"contributions_count\": 6,\n      \"cover_image_url\": \"https://picx.zhimg.com/v2-f9c3046a540216e1fb94263eb4334d47_720w.jpg?source=d16d100b\",\n      \"description\": \"可以用代码武装大模型，让它变成强大的智能体！\",\n      \"follower_count\": 53,\n      \"id\": \"c_1890727809699276443\",\n      \"items_count\": 6,\n      \"like_count\": 46,\n      \"platform\": \"zhihu\",\n      \"title\": \"AI智能体开发\",\n      \"type\": \"column\",\n      \"updated_at\": \"2026-01-13T02:59:58+00:00\",\n      \"url\": \"https://www.zhihu.com/column/c_1890727809699276443\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the column. |\n| `results[].title` | Title of the column. |\n| `results[].description` | Brief overview or summary text of the column. |\n| `results[].url` | Direct web link pointing to the column. |\n| `results[].follower_count` | Total number of users following the column. |\n| `results[].article_count` | Total number of articles cataloged within the column. |\n| `results[].like_count` | Total number of likes received by the column. |\n| `results[].author_name` | Display name of the user who owns the column. |\n| `next_page_token` | Token used to fetch the subsequent page of results, or null if on the last page. |\n\n## Notes\n\n- Accepts a full user profile link (/people/<id> or /org/<id>) or the profile identifier directly.\n- Each page yields up to 20 results; pass next_page_token into page_token to retrieve the following page.\n- Adjacent pages may occasionally include overlapping items, so deduplication by id is recommended.\n- The next_page_token field returns null on the final page of records.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhihu/user-columns",
+  "created_at": "2026-12-27T14:27:52.886Z"
+}

@@ -1,0 +1,61 @@
+{
+  "name": "product-recalls/us-recall-detail",
+  "display_name": "Product Recalls US Recall Details",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "Get detailed information about a United States Consumer Product Safety Commission recall using a recall number or recall ID.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/us-recall-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "recall_id": {
+        "type": "string",
+        "description": "ID of the recall record, such as 11101, from us_recalls. Pass it or recall_number."
+      },
+      "recall_number": {
+        "type": "string",
+        "example": "27137",
+        "description": "CPSC recall number of five digits, such as 27137; 27-137 works too. Pass it or recall_id; if both are given, this one is used."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Product Recalls US Recall Details API\n\nThis endpoint returns complete records for a specific United States Consumer Product Safety Commission recall, including affected products, hazard descriptions, injury reports, remedies, and product photos. Requests require either a five-digit recall number or an internal recall identifier. If both parameters are supplied, the recall number takes precedence.\n\n## Use cases\n\n- Check whether an inventory item matches a safety alert by looking up its recall number.\n- Display official hazard summaries and remedy instructions on consumer protection dashboards.\n- Extract image links and product descriptions to verify recalled items in e-commerce listings.\n- Track reported incident counts and affected unit counts for product safety compliance audits.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/us-recall-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"recall_number\": \"27137\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `recall_id` | string | No | ID of the recall record, such as 11101, from us_recalls. Pass it or recall_number. |\n| `recall_number` | string | No | CPSC recall number of five digits, such as 27137; 27-137 works too. Pass it or recall_id; if both are given, this one is used. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_recall_detail\",\n  \"platform\": \"product_recalls\",\n  \"results\": {\n    \"attribution\": \"US Consumer Product Safety Commission (CPSC) SaferProducts Recall API (https://www.saferproducts.gov). Public Domain.\",\n    \"collected_at\": \"2026-12-27T14:54:41+00:00\",\n    \"description\": \"This recall involves Vuly Play’s home playground equipment: the Vuly Max 2.1 swing sets and the Quest 2.1 monkey bar playsets. Only the sets’ swing seat, sol...\",\n    \"hazards\": [\n      \"The swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard.\"\n    ],\n    \"image_urls\": [\n      \"https://www.cpsc.gov/s3fs-public/American1.gif\"\n    ],\n    \"injuries\": [\n      \"American Play has received 381 reports worldwide, including 230 in the United States, of the swing’s seat detaching from the playground. The incidents result...\"\n    ],\n    \"last_published_date\": \"2026-12-17\",\n    \"license\": \"Public-Domain\",\n    \"manufacturer_countries\": [\n      \"China\"\n    ],\n    \"manufacturers\": [],\n    \"platform\": \"product_recalls\",\n    \"products\": [\n      \"Vuly Play Max 2.1 Swing Sets and Quest 2.1 Monkey Bar Playsets\"\n    ],\n    \"recall_date\": \"2026-12-17\",\n    \"recall_id\": \"11101\",\n    \"recall_number\": \"27137\",\n    \"remedies\": [\n      \"Consumers should stop using the swing’s seats immediately and contact Vuly Play for a free replacement swing seat, including shipping and swing removal instr...\"\n    ],\n    \"remedy_options\": [\n      \"Replace\"\n    ],\n    \"retailers\": [\n      \"Sold Online At:\\nVulyplay.com from October 2025 through September 2026 for between $30 and $59 for the individual swing and for between $1,050 and $4,000 for ...\"\n    ],\n    \"source\": \"us_cpsc\",\n    \"title\": \"American Play Recalls Vuly Play Children’s Playground Equipment Due to Risk of Serious Injury from Fall Hazard\",\n    \"units_affected\": [\n      \"About 9,236 (In addition, about 1,278 were sold in Canada)\"\n    ],\n    \"upcs\": [],\n    \"url\": \"https://www.cpsc.gov/Recalls/2027/American-Play-Recalls-Vuly-Play-Childrens-Playground-Equipment-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.recall_number` | Five-digit identifier assigned to the recall. |\n| `results.title` | Official headline of the recall announcement. |\n| `results.hazards[]` | Specific risk or danger posed by the affected product. |\n| `results.products[]` | Names and models of the recalled products. |\n| `results.units_affected[]` | Estimated quantity of affected items distributed or sold. |\n| `results.injuries[]` | Reported incidents, injuries, or property damage linked to the product. |\n| `results.remedies[]` | Actions consumers should take, such as replacements or repairs. |\n| `results.image_urls[]` | Direct links to official product photographs. |\n\n## Notes\n\n- Provide either recall_number or recall_id; if both are present, recall_number is used.\n- Recall numbers accept formats with or without hyphens, such as 27137 or 27-137.\n- Supplying an unrecognized recall number or identifier returns an empty result set.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/us-recall-detail",
+  "created_at": "2026-12-27T13:25:46.696Z"
+}

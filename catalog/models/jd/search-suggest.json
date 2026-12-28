@@ -1,0 +1,63 @@
+{
+  "name": "jd/search-suggest",
+  "display_name": "JD.com Search Suggestions",
+  "type": "api",
+  "vendor": "JD.com",
+  "vendor_slug": "jd",
+  "description": "Get keyword autocomplete suggestions from the JD.com search box based on a text prompt. Returns recommended search phrases ordered by platform rank.",
+  "tags": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jd/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "牙膏",
+        "description": "What has been typed into the search box, 1 to 80 characters; the response is the set of suggestions the JD.com search box shows for it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# JD.com Search Suggestions API\n\nThis API retrieves search dropdown suggestions from JD.com for an input query. It requires a keyword string between 1 and 80 characters and outputs recommended phrases with their relative positions. An optional limit parameter allows restricting the number of returned entries.\n\n## Use cases\n\n- Discover related query phrases for e-commerce keyword research.\n- Power autocomplete inputs in consumer shopping applications.\n- Monitor top query recommendations associated with specific product brands.\n- Track changes in search prompt rankings on the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jd/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"牙膏\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What has been typed into the search box, 1 to 80 characters; the response is the set of suggestions the JD.com search box shows for it. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 13,\n  \"platform\": \"jd\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:53:21+00:00\",\n      \"keyword\": \"牙膏京东自营正品\",\n      \"platform\": \"jd\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier for the executed API action. |\n| `count` | Total number of search suggestions returned in the response. |\n| `platform` | Platform identifier for the query. |\n| `results[]` | Array of search suggestion items. |\n| `results[].collected_at` | ISO timestamp indicating when the suggestion was retrieved. |\n| `results[].keyword` | Suggested search query text. |\n| `results[].platform` | Platform identifier for the specific suggestion item. |\n| `results[].rank` | Position of the suggestion in the dropdown list, starting from 1. |\n\n## Notes\n\n- The keyword parameter accepts between 1 and 80 characters.\n- This endpoint does not support pagination and generally returns around 13 suggestions.\n- The optional limit parameter restricts the total count of returned items but cannot increase it beyond what the platform provides.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jd/search-suggest",
+  "created_at": "2026-12-27T13:14:41.909Z"
+}

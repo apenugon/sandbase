@@ -1,0 +1,64 @@
+{
+  "name": "1688/gold-factories",
+  "display_name": "1688 Gold Manufacturers",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List verified 1688 gold manufacturers and their operating metrics across specific product categories or geographic regions. Filter by top-level category ID and regional location codes to retrieve factory profiles, performance scores, and top products.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/gold-factories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "filters": {
+        "type": "string",
+        "description": "One province or city: a filter_id from recommended_factories_filters whose group is province or city, such as province:3478. Only one is accepted."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 factories per page; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A top-level category ID from gold_factories_categories; leave it out for all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Gold Manufacturers API\n\nThis API retrieves directory listings of 1688 gold manufacturers, delivering 20 factory entries per page. Each record includes shop details, operating metrics, operational capacity, performance percentages, and sample catalog items. Requests can target all categories or narrow down to a single category and a single province or city identifier.\n\n## Use cases\n\n- Identify verified suppliers with high fulfillment and repurchase rates for sourcing evaluation.\n- Compare factory scale and workforce sizes within specific industrial regions across China.\n- Track manufacturer category rankings and badge levels to monitor supplier credibility.\n- Extract featured product catalogs and customer engagement counts directly from top-rated manufacturers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/gold-factories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A top-level category ID from gold_factories_categories; leave it out for all. |\n| `filters` | string | No | One province or city: a filter_id from recommended_factories_filters whose group is province or city, such as province:3478. Only one is accepted. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 factories per page; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"gold_factories\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.ChpE6rAtrba8MdICmhlUALIpeQtEErN20Q7IJb-s6O7OnFqRRa9vT9ypZY8yOkAmy6GwFFg1U4FLh7IA2R43F_ne3TOYCwVrY4PgpW55WlthbFZd36S9i00Tl6QqQikEczKDzNhCWOFatYgQBXDi19fah...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"category_ids\": [\n        \"201547901\"\n      ],\n      \"collected_at\": \"2026-12-27T14:45:42+00:00\",\n      \"description\": \"———本公司主营环卫垃圾桶、分类垃圾桶、脚踏垃圾桶、医疗垃圾桶等产品专业销售代加工的公司，拥有完整、科学的质量管理体系。坚持做到诚信、实力和产品质量获得业界的认可。欢迎各界朋友莅临参观、指导和业务洽谈。\",\n      \"employee_count\": 32,\n      \"factory_area_m2\": 4179,\n      \"factory_badge_label\": \"金牌制造\",\n      \"factory_badge_level_label\": \"2钻\",\n      \"factory_rankings\": [\n        {\n          \"name\": \"垃圾桶热度榜\",\n          \"rank\": 4\n        }\n      ],\n      \"fulfillment_rate\": 100,\n      \"gold_manufacturer_brief\": \"聚焦于垃圾品类的研发与制造，拥有行业核心技术，多个核心专利，日产量达到10万件\",\n      \"hot_product_count\": 20,\n      \"is_strength_merchant\": true,\n      \"is_super_factory\": true,\n      \"location\": \"台州\",\n      \"main_product_names\": [\n        \"垃圾桶\"\n      ],\n      \"member_id\": \"b2b-2217680321393b052b\",\n      \"platform\": \"1688\",\n      \"products\": [\n        {\n          \"bookmark_30d_count\": 2,\n          \"buyer_30d_count\": 5,\n          \"cart_add_30d_count\": 12,\n          \"id\": \"783147786105\",\n          \"image_url\": \"https://cbu01.alicdn.com/img/ibank/O1CN01BTjMrj211FUdJuDZP_!!6000000006924-0-cib.jpg\",\n          \"selling_point\": \"14人收藏\",\n          \"title\": \"外贸超工20l带内桶垃圾分类垃圾桶带盖脚踩厨房脚踏垃桶家用加厚\",\n          \"url\": \"https://detail.1688.com/offer/783147786105.html\"\n        }\n      ],\n      \"rank\": 1,\n      \"repurchase_rate\": 51,\n      \"response_rate\": 96,\n      \"review_excerpt\": \"62款大号垃圾\",\n      \"seller_login_id\": \"台州铭山塑业\",\n      \"service_tags\": [\n        \"一件代发\"\n      ],\n      \"shop_name\": \"台州铭山塑业有限公司\",\n      \"third_party_audits\": [\n        \"intertek\"\n      ],\n      \"trust_pass_years\": 3,\n      \"url\": \"https://winport.m.1688.com/page/index.html?memberId=b2b-2217680321393b052b\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].member_id` | Unique platform identifier for the manufacturer's merchant account. |\n| `results[].shop_name` | Official registered business name of the factory shop. |\n| `results[].factory_area_m2` | Total operational facility area of the factory measured in square meters. |\n| `results[].employee_count` | Number of active personnel employed at the factory facility. |\n| `results[].fulfillment_rate` | Order fulfillment performance metric expressed as an integer percentage from 0 to 100. |\n| `results[].repurchase_rate` | Buyer repurchase rate for the merchant expressed as an integer percentage from 0 to 100. |\n| `results[].products[].id` | Unique product listing identifier for an item produced by the manufacturer. |\n| `results[].products[].buyer_30d_count` | Count of distinct buyers who completed an order for the product in the past 30 days. |\n| `next_page_token` | Pagination cursor string to provide in subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- Pagination delivers 20 factories per call; supply the returned next_page_token as page_token in the following request while preserving all other parameters.\n- The filters parameter accepts at most one geographic filter string using the group and ID syntax, such as province:3478.\n- Leave category_id empty to browse manufacturers across all product categories simultaneously.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/gold-factories",
+  "created_at": "2026-12-27T12:43:57.501Z"
+}

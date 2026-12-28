@@ -1,0 +1,76 @@
+{
+  "name": "tiktok/trending-hashtags-history",
+  "display_name": "TikTok Trending Hashtag History",
+  "type": "api",
+  "vendor": "TikTok",
+  "vendor_slug": "tiktok",
+  "description": "Retrieve historical snapshots of trending TikTok hashtags across countries, industries, and custom date ranges.",
+  "tags": [
+    "api",
+    "tiktok",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tiktok",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tiktok/trending-hashtags-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Market of the list, default US: AE, AR, AU, BR, CA, CO, DE, EG, ES, FR, GB, ID, IL, IT, JP, KR, MX, MY, PH, SA, SG, TH, TR, TW, US, VN or ZA. Other values return 422."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last day to include, YYYY-MM-DD (Beijing date), compared with snapshot_date; that day is included and it cannot be before start_date. Without it, up to today."
+      },
+      "industry": {
+        "type": "string",
+        "description": "Industry of the list, using the same names as trending_hashtags (education, travel, food and so on). Without it, the snapshots of every industry stored for this market and period come back, each row naming its industry."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Leave empty for the first 50 snapshots; for the next page, pass next_page_token from the previous response with the same other parameters."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day to include, YYYY-MM-DD (Beijing date), compared with snapshot_date; that day is included. Without it, from the earliest snapshot. The earliest snapshots are from 2026-12-03, when only 3 were saved; from 2026-12-04 each saved list has one snapshot a day."
+      },
+      "time_window": {
+        "type": "string",
+        "description": "Period the list covers: 7d (default), 30d or 90d, as in trending_hashtags."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001209)",
+    "formula_variables": [],
+    "reference_price": 0.001209,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001209
+      }
+    ]
+  },
+  "readme": "# TikTok Trending Hashtag History API\n\nThis endpoint returns past snapshots of top-ranking TikTok hashtags along with video counts, view metrics, and daily trend indices. Queries can be filtered by country code, industry category, time window, and date boundaries.\n\n## Use cases\n\n- Track the lifecycle and popularity decline of seasonal hashtags across specific industries.\n- Analyze historical engagement metrics like views and video counts for market research.\n- Compare regional hashtag performance between different country markets over time.\n- Monitor historical ranking shifts for specific topic tags across 7-day, 30-day, or 90-day spans.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tiktok/trending-hashtags-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Market of the list, default US: AE, AR, AU, BR, CA, CO, DE, EG, ES, FR, GB, ID, IL, IT, JP, KR, MX, MY, PH, SA, SG, TH, TR, TW, US, VN or ZA. Other values return 422. |\n| `end_date` | string | No | Last day to include, YYYY-MM-DD (Beijing date), compared with snapshot_date; that day is included and it cannot be before start_date. Without it, up to today. |\n| `industry` | string | No | Industry of the list, using the same names as trending_hashtags (education, travel, food and so on). Without it, the snapshots of every industry stored for this market and period come back, each row naming its industry. |\n| `page_token` | string | No | Leave empty for the first 50 snapshots; for the next page, pass next_page_token from the previous response with the same other parameters. |\n| `start_date` | string | No | First day to include, YYYY-MM-DD (Beijing date), compared with snapshot_date; that day is included. Without it, from the earliest snapshot. The earliest snapshots are from 2026-12-03, when only 3 were saved; from 2026-12-04 each saved list has one snapshot a day. |\n| `time_window` | string | No | Period the list covers: 7d (default), 30d or 90d, as in trending_hashtags. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_hashtags_history\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.wS0rzNy7nmN2Iziw1bnU0sDL-CGwgp61loQ2ksdLVC8pInu_uT8pQWp6A90t73O9c9yr4-scPofkfsEQ8Sw9tIg-L4EKtBwriUp8Cxfu_v5sCzz0ROktQ6nsMNcQGSxZnIp69FV-C8ZoHYCCBHGWKFpAa...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tiktok\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-03T13:04:23+00:00\",\n      \"country\": \"US\",\n      \"hashtag_count\": 3,\n      \"industry\": \"household\",\n      \"platform\": \"tiktok\",\n      \"snapshot_date\": \"2026-12-03\",\n      \"time_window\": \"7d\",\n      \"top_hashtags\": [\n        {\n          \"hashtag_id\": \"7415820094837948446\",\n          \"hashtag_name\": \"tiktokshopholidayhaul\",\n          \"platform\": \"tiktok\",\n          \"rank\": 1,\n          \"trend\": [\n            {\n              \"date\": \"2026-11-25\",\n              \"value\": 0\n            }\n          ],\n          \"url\": \"https://www.tiktok.com/tag/tiktokshopholidayhaul\",\n          \"video_count\": 72026,\n          \"view_count\": 174885775\n        }\n      ]\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | The pagination token required to fetch the next batch of snapshots. |\n| `results[].snapshot_date` | The date when the snapshot was recorded, formatted as YYYY-MM-DD. |\n| `results[].industry` | The industry category for the snapshot entries. |\n| `results[].country` | The two-letter country code representing the regional market. |\n| `results[].top_hashtags[].hashtag_name` | The name of the hashtag. |\n| `results[].top_hashtags[].rank` | The leaderboard rank position of the hashtag for that snapshot. |\n| `results[].top_hashtags[].view_count` | The total view count accumulated by videos using the hashtag. |\n| `results[].top_hashtags[].video_count` | The total count of videos associated with the hashtag. |\n| `results[].top_hashtags[].trend[].value` | The relative trend index score on a specific date within the trend window. |\n\n## Notes\n\n- Dates must follow the YYYY-MM-DD format based on Beijing time.\n- Each page provides up to 50 snapshots, paginated using next_page_token.\n- The country field strictly requires an allowed two-letter market code; other values return an HTTP 422 error.\n- Valid time_window options are limited to 7d, 30d, and 90d.\n\n## Pricing\n\n$0.001209 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tiktok/trending-hashtags-history",
+  "created_at": "2026-12-27T13:32:38.246Z"
+}

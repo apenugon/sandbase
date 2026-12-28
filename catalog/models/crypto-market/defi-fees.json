@@ -1,0 +1,68 @@
+{
+  "name": "crypto-market/defi-fees",
+  "display_name": "Crypto Market Protocol Fee Rankings",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List crypto protocols ranked by user fee generation over various time horizons, with optional category and keyword filters.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/defi-fees"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order by fees over fees_24h (default), fees_7d, fees_30d or fees_total."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Part of the protocol's name, such as uniswap."
+      },
+      "category": {
+        "type": "string",
+        "description": "Protocol category, such as Lending, Dexs or Derivatives; leave it out for all."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.035812)",
+    "formula_variables": [],
+    "reference_price": 0.035812,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.035812
+      }
+    ]
+  },
+  "readme": "# Crypto Market Protocol Fee Rankings API\n\nThis endpoint returns ranking data and fee metrics for crypto protocols across 24-hour, 7-day, 30-day, 1-year, and all-time windows. Queries accept filters for specific protocol categories, name search keywords, and sort orders. Each response yields up to 20 records and provides a cursor for requesting subsequent records up to the top 500.\n\n## Use cases\n\n- Identify the highest fee-earning protocols across decentralized finance sectors.\n- Monitor short-term versus long-term fee velocity using 24-hour and 30-day metrics.\n- Compare fee generation between specific categories like decentralized exchanges and lending platforms.\n- Search for specific protocols by name to assess their revenue rank and annual fee run rate.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/defi-fees\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Protocol category, such as Lending, Dexs or Derivatives; leave it out for all. |\n| `keyword` | string | No | Part of the protocol's name, such as uniswap. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order by fees over fees_24h (default), fees_7d, fees_30d or fees_total. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"defi_fees\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.ya_u7h6nVF6CEqRD5EwhLEWkm4p8RO1kS6xeAzqefusftpMqbCZNf3fjbYJxkhMxNfUbajv5AZuxPOpm06PnetUTw5q0fhQYWwI43rLqWUIe1mXSSFDEggwveaRny9AikQ_CiUYK-Ip6314Bl9f5y6ubT...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"annualized_fees_usd\": 5986221439,\n      \"category\": \"Stablecoin Issuer\",\n      \"change_30d_pct\": -0.81,\n      \"collected_at\": \"2026-12-27T18:13:32+00:00\",\n      \"fees_1y_usd\": 5986221439,\n      \"fees_24h_usd\": 16882183,\n      \"fees_30d_usd\": 507490568,\n      \"fees_7d_usd\": 118080334,\n      \"fees_total_usd\": 21297426840,\n      \"name\": \"Tether\",\n      \"platform\": \"crypto_market\",\n      \"protocol_id\": \"5009\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | Position of the protocol in the fee rankings for the selected sort criteria. |\n| `results[].name` | Display name of the protocol. |\n| `results[].category` | Operational category of the protocol, such as Stablecoin Issuer or Prediction Market. |\n| `results[].protocol_id` | Unique platform identifier for the protocol. |\n| `results[].fees_24h_usd` | Total fees generated over the previous 24 hours in US dollars. |\n| `results[].fees_7d_usd` | Total fees generated over the previous 7 days in US dollars. |\n| `results[].fees_30d_usd` | Total fees generated over the previous 30 days in US dollars. |\n| `results[].fees_total_usd` | Cumulative fees generated over the lifetime of the protocol in US dollars. |\n| `results[].annualized_fees_usd` | Projected annual fees in US dollars based on recent run rates. |\n| `next_page_token` | Pagination cursor string to provide in the page_token parameter of the following call. |\n\n## Notes\n\n- Omit page_token on the initial request, then pass next_page_token into page_token using the same category and keyword values for subsequent pages.\n- Valid sort values are fees_24h, fees_7d, fees_30d, and fees_total; fees_24h applies if unspecified.\n- Results return up to 20 records per page, indexing up to 500 protocols in total.\n\n## Pricing\n\n$0.035812 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/defi-fees",
+  "created_at": "2026-12-27T17:48:02.814Z"
+}

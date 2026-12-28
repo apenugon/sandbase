@@ -1,0 +1,72 @@
+{
+  "name": "oreilly-auto-parts/search",
+  "display_name": "O'Reilly Auto Parts Product Search",
+  "type": "api",
+  "vendor": "O'Reilly Auto Parts",
+  "vendor_slug": "oreilly-auto-parts",
+  "description": "Search O'Reilly Auto Parts catalog by keywords, vehicle identifiers, or part numbers to retrieve matching items, store availability, and pricing.",
+  "tags": [
+    "api",
+    "oreilly-auto-parts",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "oreilly-auto-parts",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/oreilly-auto-parts/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "brake pads",
+        "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular O'Reilly Auto Parts search (e.g., brake pads, 5w-30 oil, or a part number like 26PUV)."
+      },
+      "page": {
+        "type": "string",
+        "description": "Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). O'Reilly returns up to 24 results per page, and up to 20 pages."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Parameter defines the sorting of the results. It defaults to relevance. Available options: relevance - Relevance (default) price_high - Price: high to low price_low - Price: low to high best_selling - Best selling brand - Brand"
+      },
+      "facet": {
+        "type": "string",
+        "description": "Parameter defines the filters to apply (e.g., brands, categories, availability, or the attributes of the parts). It's a list of filters separated by \\ | \\ | (e.g., Brands:Bosch\\ | \\ | Availability:STORE_PICKUP). Filters are available in filters[].options[].facet of the results when include_filters is set to true."
+      },
+      "store_id": {
+        "type": "string",
+        "example": "135",
+        "description": "Parameter defines the O'Reilly Auto Parts store to get prices and availability for. The store ID is the store number at the end of the store's page URL on O'Reilly (e.g., https://locations.oreillyauto.com/en-us/fl/temple-terrace/autoparts-6463.html). It defaults to 135 (Springfield, MO), the store closest to O'Reilly's headquarters."
+      },
+      "vehicle_id": {
+        "type": "string",
+        "description": "Parameter defines the vehicle to get parts that fit, like the vehicle selected on O'Reilly (e.g., 130919 for a 2015 Honda Civic). The vehicle ID is the number after /v/a/ in the URL of O'Reilly's pages once a vehicle is selected (e.g., https://www.oreillyauto.com/search/v/a/130919/automotive-car-2015-honda-civic?q=wiper+blades)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# O'Reilly Auto Parts Product Search API\n\nThis endpoint returns catalog search results from O'Reilly Auto Parts, including part numbers, local store availability, fulfillment options, and product specifications. Queries require a search term, with optional parameters for store location, vehicle fitment codes, and facets. Results also provide promotional discount details, customer review ratings, and pagination links.\n\n## Use cases\n\n- Compare local parts inventory across specific store locations before placing an order.\n- Verify vehicle fitment compatibility for replacement components like brake pads or filters.\n- Retrieve current retail prices and available discounts for automotive maintenance supplies.\n- Track customer ratings, review counts, and technical specifications for catalog analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/oreilly-auto-parts/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"brake pads\", \"store_id\": \"135\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the query you want to search. You can use anything that you would use in a regular O'Reilly Auto Parts search (e.g., brake pads, 5w-30 oil, or a part number like 26PUV). |\n| `store_id` | string | No | Parameter defines the O'Reilly Auto Parts store to get prices and availability for. The store ID is the store number at the end of the store's page URL on O'Reilly (e.g., https://locations.oreillyauto.com/en-us/fl/temple-terrace/autoparts-6463.html). It defaults to 135 (Springfield, MO), the store closest to O'Reilly's headquarters. |\n| `vehicle_id` | string | No | Parameter defines the vehicle to get parts that fit, like the vehicle selected on O'Reilly (e.g., 130919 for a 2015 Honda Civic). The vehicle ID is the number after /v/a/ in the URL of O'Reilly's pages once a vehicle is selected (e.g., https://www.oreillyauto.com/search/v/a/130919/automotive-car-2015-honda-civic?q=wiper+blades). |\n| `sort` | string | No | Parameter defines the sorting of the results. It defaults to relevance. Available options: relevance - Relevance (default) price_high - Price: high to low price_low - Price: low to high best_selling - Best selling brand - Brand |\n| `facet` | string | No | Parameter defines the filters to apply (e.g., brands, categories, availability, or the attributes of the parts). It's a list of filters separated by \\ / \\ / (e.g., Brands:Bosch\\ / \\ / Availability:STORE_PICKUP). Filters are available in filters[].options[].facet of the results when include_filters is set to true. |\n| `page` | string | No | Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). O'Reilly returns up to 24 results per page, and up to 20 pages. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"organic_results\": [\n    {\n      \"category\": \"Brake Pads\",\n      \"deals\": [\n        {\n          \"description\": \"Get a set of BrakeBest Select Pro or Import Direct brake pads when you purchase (2) BrakeBest Select Pro or Import Direct rotors.\",\n          \"end_date\": \"2026-12-31\",\n          \"terms\": \"Get a set of BrakeBest Select Pro or Import Direct brake pads when you purchase (2) BrakeBest Select Pro or Import Direct rotors Sales tax not included. Disc...\",\n          \"title\": \"FREE* with Purchase of 2 Rotors\"\n        }\n      ],\n      \"extracted_price\": 69.99,\n      \"fulfillment\": {\n        \"free_shipping\": true,\n        \"in_stock\": false,\n        \"pickup\": true,\n        \"pickup_time\": \"by 3:25 PM today\",\n        \"shipping\": true\n      },\n      \"line_code\": \"BB\",\n      \"link\": \"https://www.oreillyauto.com/detail/c/brakebest-select-brake-pads/brakes/brake-pads---shoes/brake-pads/a99314144bb6/brakebest-select-ceramic-brake-pads/bsg0/s...\",\n      \"part_number\": \"SC1001\",\n      \"price\": \"$69.99\",\n      \"product_id\": \"BSG0-SC1001\",\n      \"rating\": 4.3,\n      \"reviews\": 3,\n      \"serpapi_link\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts_product&product_id=BSG0-SC1001&store_id=135\",\n      \"specifications\": [\n        {\n          \"name\": \"Brake Pad Material\",\n          \"value\": \"Ceramic\"\n        }\n      ],\n      \"thumbnail\": \"https://images-prod.oreillyauto.com/parts/img/medium/obb/orly_sc1001_202_ang_primary.jpg\",\n      \"title\": \"BrakeBest Select Ceramic Brake Pads\",\n      \"unit_of_measure\": \"per Set\",\n      \"warranty\": \"Limited Lifetime Warranty\"\n    }\n  ],\n  \"search_information\": {\n    \"category\": \"Brake Pads\",\n    \"query_displayed\": \"brake pads\",\n    \"store_address\": \"1425 N Kansas Expressway, Springfield, MO 65802\",\n    \"store_id\": \"135\",\n    \"total_results\": 8120\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:23 UTC\",\n    \"id\": \"6b315a2fb9252eb381bfc009\",\n    \"json_endpoint\": \"https://serpapi.com/searches/-b8Hrq_eOMjyBpGkexTPlktXOiEpNV6Q0Dbuz6iV-Kw/6b315a2fb9252eb381bfc009.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/-b8Hrq_eOMjyBpGkexTPlktXOiEpNV6Q0Dbuz6iV-Kw/6b315a2fb9252eb381bfc009.md\",\n    \"oreilly_auto_parts_url\": \"https://www.oreillyauto.com/search?q=brake+pads\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/-b8Hrq_eOMjyBpGkexTPlktXOiEpNV6Q0Dbuz6iV-Kw/6b315a2fb9252eb381bfc009.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:23 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/-b8Hrq_eOMjyBpGkexTPlktXOiEpNV6Q0Dbuz6iV-Kw/6b315a2fb9252eb381bfc009.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 1.51\n  },\n  \"search_parameters\": {\n    \"engine\": \"oreilly_auto_parts\",\n    \"q\": \"brake pads\",\n    \"store_id\": \"135\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=2&q=brake+pads&store_id=135\",\n    \"other_pages\": {\n      \"10\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=10&q=brake+pads&store_id=135\",\n      \"11\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=11&q=brake+pads&store_id=135\",\n      \"2\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=2&q=brake+pads&store_id=135\",\n      \"3\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=3&q=brake+pads&store_id=135\",\n      \"4\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=4&q=brake+pads&store_id=135\",\n      \"5\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=5&q=brake+pads&store_id=135\",\n      \"6\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=6&q=brake+pads&store_id=135\",\n      \"7\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=7&q=brake+pads&store_id=135\",\n      \"8\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=8&q=brake+pads&store_id=135\",\n      \"9\": \"https://serpapi.com/search.json?engine=oreilly_auto_parts&page=9&q=brake+pads&store_id=135\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].part_number` | The manufacturer or distributor part number for the item. |\n| `organic_results[].extracted_price` | The numeric item price in US dollars. |\n| `organic_results[].fulfillment.in_stock` | Indicates whether the item is currently in stock. |\n| `organic_results[].fulfillment.pickup` | Indicates whether in-store pickup is available for the selected location. |\n| `organic_results[].deals[].title` | The headline title of an active promotional offer. |\n| `organic_results[].specifications[].value` | The recorded specification value for a given part attribute. |\n| `organic_results[].rating` | The average customer review score on a five-point scale. |\n| `search_information.total_results` | The total count of items matching the search query. |\n\n## Notes\n\n- Search queries accept freeform text, brand names, or specific part numbers.\n- Each page delivers up to 24 results across a maximum limit of 20 pages.\n- Specifying store_id targets local inventory and pickup options, defaulting to store 135 when omitted.\n- Adding vehicle_id restricts returned parts to items verified to fit that vehicle configuration.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/oreilly-auto-parts/search",
+  "created_at": "2026-12-27T18:14:57.569Z"
+}

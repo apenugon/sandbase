@@ -1,0 +1,63 @@
+{
+  "name": "package-registry/docker-publisher",
+  "display_name": "Package Registry Docker Images by Publisher",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "List public Docker Hub container repositories for a specified user or organization name, including download counts and star metrics.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/docker-publisher"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "publisher"
+    ],
+    "properties": {
+      "publisher": {
+        "type": "string",
+        "example": "grafana",
+        "description": "Docker Hub organization or user name, such as grafana or bitnami; library lists the official images."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018)",
+    "formula_variables": [],
+    "reference_price": 0.018,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018
+      }
+    ]
+  },
+  "readme": "# Package Registry Docker Images by Publisher API\n\nThis endpoint returns public Docker container repositories belonging to an organization or user account. Each record provides metadata such as pull totals, star counts, descriptions, and direct URLs. Supply a publisher name, or use library to view official Docker repositories.\n\n## Use cases\n\n- Track download volume and popularity metrics across an organization's container repositories.\n- Inventory all public container images maintained by a software vendor.\n- Compare star ratings across official container images in the library namespace.\n- Inspect repository descriptions and URLs for images from a targeted account.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/docker-publisher\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"publisher\": \"grafana\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `publisher` | string | Yes | Docker Hub organization or user name, such as grafana or bitnami; library lists the official images. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"docker_publisher\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.P_zocLpifao9POmUzmG0PDIiRpBpaCUfoHi1q4Ys6jHr_hEHPQtOj9cPSfcdaHZxm4HwEl_LTH4teE1hFEJuQvkF5wwVGKSZ8lvB8VgdAd752PiNUbDZ8UpnRYKWAa7GCK6dMSdaSec3VP1QdhDzVNu4L...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"package_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Public repository metadata from Docker Hub v2 API (https://hub.docker.com/v2/).\",\n      \"collected_at\": \"2026-12-27T14:54:38+00:00\",\n      \"description\": \"The official Grafana docker container\",\n      \"is_official\": false,\n      \"license\": \"Public-Registry-Metadata\",\n      \"namespace\": \"grafana\",\n      \"platform\": \"package_registry\",\n      \"pull_count\": 5441042445,\n      \"rank\": 1,\n      \"repository\": \"grafana/grafana\",\n      \"source\": \"docker_hub\",\n      \"star_count\": 3602,\n      \"total_count\": 195,\n      \"url\": \"https://hub.docker.com/r/grafana/grafana\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of repository records returned in the current page. |\n| `next_page_token` | Opaque string used as page_token in the next request to fetch the subsequent page. |\n| `results[].repository` | Full namespace and repository name of the container image. |\n| `results[].description` | Summary text describing the container image. |\n| `results[].pull_count` | Cumulative number of times the image repository was downloaded. |\n| `results[].star_count` | Number of stars given to the repository by Docker Hub users. |\n| `results[].is_official` | Boolean indicator showing whether the repository is an official Docker image. |\n| `results[].url` | Direct link to the repository page on Docker Hub. |\n\n## Notes\n\n- Set publisher to an organization or username, or enter library to retrieve official images.\n- Results return up to 20 repositories per request.\n- Supply next_page_token as the page_token query parameter to retrieve the next page until has_more is false.\n\n## Pricing\n\n$0.018 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/docker-publisher",
+  "created_at": "2026-12-27T13:22:09.811Z"
+}

@@ -1,18 +1,25 @@
-# Xianyu API: 2 endpoints with pricing and code examples
+# Xianyu API: 9 endpoints with pricing and code examples
 
-Call 2 Xianyu endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 9 Xianyu endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`xianyu/channel-feed`](../models/xianyu/channel-feed.md) | List items featured in specific Xianyu home-page category channels such as digital goods, fashion, or anime collectibles. | from $0.045 per run, depending on parameters |
+| [`xianyu/home-feed`](../models/xianyu/home-feed.md) | List current recommended items from the Xianyu home feed, with an optional count limit. | from $0.002979 per run, depending on parameters |
 | [`xianyu/item/detail`](../models/xianyu/item/detail.md) | Get a Xianyu (Goofish) second-hand listing by item ID: title, price, description, images, seller and location. | $0.028571 per call |
+| [`xianyu/search-suggest`](../models/xianyu/search-suggest.md) | Get autocomplete suggestions displayed in the Xianyu search box for a specified keyword. | from $0.0045 per run, depending on parameters |
 | [`xianyu/search/items`](../models/xianyu/search/items.md) | Search Xianyu (Goofish) second-hand listings by keyword, sorted by activity, recency, seller credit or price. | $0.028571 per call |
+| [`xianyu/seller-info`](../models/xianyu/seller-info.md) | Get public profile details, reputation scores, and listing metrics for a specific Xianyu seller using their seller ID or profile link. | from $0.004791 per run, depending on parameters |
+| [`xianyu/seller-items`](../models/xianyu/seller-items.md) | List active items currently on sale for a specific Xianyu seller using their seller ID or profile URL. | from $0.002979 per run, depending on parameters |
+| [`xianyu/seller-reviews`](../models/xianyu/seller-reviews.md) | List reviews received by a Xianyu seller along with author details, impression tags, and review tab counts using a seller ID or profile URL. | from $0.024 per run, depending on parameters |
+| [`xianyu/trending-searches`](../models/xianyu/trending-searches.md) | List current rotating suggested search keywords from the Xianyu search box alongside their rank order using an optional limit parameter. | from $0.001209 per run, depending on parameters |
 
 ## Quick start
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "xianyu/item/detail", "itemId": "1043659406022"}'
+  -d '{"model": "xianyu/channel-feed", "channel": "digital"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

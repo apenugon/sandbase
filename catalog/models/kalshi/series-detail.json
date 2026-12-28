@@ -1,0 +1,59 @@
+{
+  "name": "kalshi/series-detail",
+  "display_name": "Kalshi Series Details",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Get regulatory terms, settlement sources, and trading prohibitions for a specific Kalshi market series using its ticker.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/series-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "series_ticker"
+    ],
+    "properties": {
+      "series_ticker": {
+        "type": "string",
+        "example": "KXFEDDECISION",
+        "description": "A series ticker such as KXFEDDECISION, from series, search or events rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Kalshi Series Details API\n\nThis endpoint returns specifications and regulatory metadata for a single Kalshi series. It provides the official contract certification document, designated settlement sources, fee structure, and participant restrictions. Requests require an exact series ticker identifier.\n\n## Use cases\n\n- Verify official contract terms and regulatory documentation for a series.\n- Identify third-party settlement data sources used to resolve contracts.\n- Check participant eligibility rules and trading prohibitions for compliance review.\n- Categorize market lines by fee structures, recurrence frequency, and tags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/series-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"series_ticker\": \"KXFEDDECISION\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `series_ticker` | string | Yes | A series ticker such as KXFEDDECISION, from series, search or events rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"series_detail\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"category\": \"Economics\",\n    \"contract_url\": \"https://assets.kalshi.com/regulatory/product-certifications/FEDDECISION.pdf\",\n    \"fee_type\": \"quadratic_with_maker_fees\",\n    \"frequency\": \"custom\",\n    \"platform\": \"kalshi\",\n    \"series_ticker\": \"KXFEDDECISION\",\n    \"settlement_sources\": [\n      {\n        \"name\": \"Federal Reserve\",\n        \"url\": \"https://www.federalreserve.gov\"\n      }\n    ],\n    \"tags\": [\n      \"Fed\"\n    ],\n    \"title\": \"Fed meeting\",\n    \"trading_prohibitions\": [\n      \"Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.\"\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.series_ticker` | The unique ticker symbol identifying the series. |\n| `results.title` | The human-readable title of the series. |\n| `results.category` | The market sector or domain classification for the series. |\n| `results.contract_url` | The link to the official regulatory product certification document. |\n| `results.fee_type` | The fee calculation model applied to trades within the series. |\n| `results.frequency` | The recurrence schedule or cadence for events in the series. |\n| `results.settlement_sources[].name` | The name of an organization providing data to resolve contracts. |\n| `results.settlement_sources[].url` | The website address of the settlement data provider. |\n| `results.trading_prohibitions[]` | A rule defining who is barred from holding or trading positions in the series. |\n\n## Notes\n\n- The series_ticker parameter expects an exact identifier string, such as KXFEDDECISION.\n- Valid tickers can be retrieved from event or search responses.\n- Settlement sources and trading prohibitions are returned as lists containing one or more items.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/series-detail",
+  "created_at": "2026-12-27T17:53:08.799Z"
+}

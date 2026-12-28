@@ -1,0 +1,73 @@
+{
+  "name": "package-registry/homebrew-rankings",
+  "display_name": "Package Registry Homebrew Install Rankings",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "List the top installed Homebrew formulae and their installation share over a specified time window.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/homebrew-rankings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 100 rows."
+      },
+      "period": {
+        "type": "string",
+        "description": "How long installs are counted over: 30d (default), 90d or 365d."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.06 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.06,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.06
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.06
+      }
+    ]
+  },
+  "readme": "# Package Registry Homebrew Install Rankings API\n\nRetrieve installation counts and overall percentage share for top Homebrew formulae over 30, 90, or 365 days. The endpoint accepts an optional duration period and an item limit up to 100 entries. Each item includes licensing terms, formula URLs, and attribution details.\n\n## Use cases\n\n- Track developer adoption trends for command-line tools on macOS and Linux.\n- Identify widely used system libraries and dependencies across the Homebrew ecosystem.\n- Benchmark an open-source tool's installation growth against peer packages over 30, 90, or 365 days.\n- Generate dashboard widgets showing top utility packages by install count.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/homebrew-rankings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `period` | string | No | How long installs are counted over: 30d (default), 90d or 365d. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"homebrew_rankings\",\n  \"count\": 100,\n  \"platform\": \"package_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Data from Homebrew Formulae API (https://formulae.brew.sh). Copyright (c) 2009-present, Homebrew contributors, BSD 2-Clause License.\",\n      \"collected_at\": \"2026-12-27T14:54:33+00:00\",\n      \"install_count\": 677420,\n      \"license\": \"BSD-2-Clause\",\n      \"name\": \"ca-certificates\",\n      \"period_end\": \"2026-12-27\",\n      \"period_start\": \"2026-11-27\",\n      \"platform\": \"package_registry\",\n      \"rank\": 1,\n      \"share_pct\": 1.85,\n      \"source\": \"homebrew\",\n      \"url\": \"https://formulae.brew.sh/formula/ca-certificates\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of results returned in the response. |\n| `results[].name` | Name of the Homebrew formula. |\n| `results[].rank` | Ordinal position of the formula based on install count during the period. |\n| `results[].install_count` | Total recorded installations of the formula during the period. |\n| `results[].share_pct` | Percentage of total Homebrew installs accounted for by this formula. |\n| `results[].period_start` | Beginning date of the analytics window. |\n| `results[].period_end` | Ending date of the analytics window. |\n| `results[].url` | Web address for the formula details page. |\n| `results[].attribution` | Source credit and copyright notice required for redistributing the data. |\n\n## Notes\n\n- The period parameter accepts 30d, 90d, or 365d, with 30d as the default.\n- The limit parameter restricts returned rows between 1 and 100, defaulting to 100.\n- Dates in period_start and period_end follow the YYYY-MM-DD format.\n\n## Pricing\n\n$0.06 per block of 100 rows: the default 100 rows cost $0.06, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/homebrew-rankings",
+  "created_at": "2026-12-27T13:22:29.73Z"
+}

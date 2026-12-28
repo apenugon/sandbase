@@ -1,0 +1,63 @@
+{
+  "name": "gov-contracts/ua-tenders",
+  "display_name": "Government Contracts Ukraine Tender Search",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Search Ukrainian public tenders on Prozorro by keyword, buyer name, or notice ID. Returns procurement details including buyer organization, status, currency, and total amount.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/ua-tenders"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "ноутбук",
+        "description": "Search words in Ukrainian, such as ноутбук; a buyer name or a notice number starting with UA- works too. Up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.028791)",
+    "formula_variables": [],
+    "reference_price": 0.028791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.028791
+      }
+    ]
+  },
+  "readme": "# Government Contracts Ukraine Tender Search API\n\nThis endpoint queries Ukrainian public procurement notices listed on the Prozorro platform. It requires a keyword string in Ukrainian, a buyer name, or a tender identifier prefixed with UA-. Results return in batches of 20 items, providing procurement value, location, and award status.\n\n## Use cases\n\n- Track public sector bidding opportunities matching specific product keywords.\n- Monitor procurement activity and expenditure for specific Ukrainian government bodies.\n- Inspect the final award status and contract value for an identified tender reference number.\n- Aggregate public procurement market volume across municipal and regional buyers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/ua-tenders\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"ноутбук\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words in Ukrainian, such as ноутбук; a buyer name or a notice number starting with UA- works too. Up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ua_tenders\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.KxVMnSOJXtADzoVwCmtoyfnkfnrJW_juPlRtjGTg-THq4Vfb51U-BqMmUQnoSqo9-PTXsrSOjGatF90JVVQndi3RoAWzAdTV1p80VkJPqOLf_KPPGWouVaUmEwwCxby5Yuex03jfeQmhKiF3uCVuPLC5J...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"attribution\": \"Ukraine Prozorro Public Procurement API (https://public-api.prozorro.gov.ua, https://prozorro.gov.ua), licensed under CC BY 4.0.\",\n      \"buyer_city\": \"м. Рівне\",\n      \"buyer_name\": \"УПРАВЛІННЯ СЛУЖБИ БЕЗПЕКИ УКРАЇНИ В РІВНЕНСЬКІЙ ОБЛАСТІ\",\n      \"collected_at\": \"2026-12-27T14:52:17+00:00\",\n      \"currency\": \"UAH\",\n      \"is_vat_included\": false,\n      \"license\": \"CC-BY-4.0\",\n      \"platform\": \"gov_contracts\",\n      \"rank\": 1,\n      \"source\": \"ua_prozorro\",\n      \"status\": \"complete\",\n      \"tender_id\": \"UA-2026-12-16-022600-a\",\n      \"title\": \"Ноутбуки; Ноутбуки\",\n      \"total_count\": 1000,\n      \"url\": \"https://prozorro.gov.ua/tender/UA-2026-12-16-022600-a\",\n      \"value_amount\": 1871110.83\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].tender_id` | Official identifier assigned to the public procurement notice. |\n| `results[].title` | Name or subject matter of the tender in Ukrainian. |\n| `results[].status` | Current state of the tender, such as complete or unsuccessful. |\n| `results[].buyer_name` | Official title of the procuring entity or government department. |\n| `results[].buyer_city` | Municipality or locality where the procuring entity operates. |\n| `results[].value_amount` | Estimated or awarded monetary value of the procurement contract. |\n| `results[].currency` | Three-letter currency code used for the tender value, typically UAH. |\n| `results[].is_vat_included` | Boolean flag showing whether value_amount includes value-added tax. |\n| `next_page_token` | Opaque string passed to the page_token input parameter to retrieve the next page of results. |\n\n## Notes\n\n- Search queries accept Ukrainian text, buyer names, or tender identifiers up to 100 characters in length.\n- Each response contains up to 20 results, with a maximum cap of 1,000 matches per search query.\n- Omit page_token on the initial call, then provide the returned next_page_token to navigate further pages.\n- Data is licensed under CC BY 4.0 and requires retaining the attribution notice.\n\n## Pricing\n\n$0.028791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/ua-tenders",
+  "created_at": "2026-12-27T13:12:02.206Z"
+}

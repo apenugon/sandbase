@@ -1,0 +1,64 @@
+{
+  "name": "mcp-registry/package-servers",
+  "display_name": "MCP Registry Installable Packages",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "List installable Model Context Protocol servers distributed across package managers such as npm, PyPI, and OCI. Filter results by ecosystem type or query terms.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/package-servers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Search word, such as “playwright” or “github”, up to 100 characters. In search it is matched against server names, titles and descriptions; in mcp_spaces it adds a topic. Required in search, optional elsewhere."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "registry_type": {
+        "type": "string",
+        "description": "Where the package is published: npm, pypi, oci (container images), nuget or mcpb (MCP bundles). Leave it out for all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006958)",
+    "formula_variables": [],
+    "reference_price": 0.006958,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006958
+      }
+    ]
+  },
+  "readme": "# MCP Registry Installable Packages API\n\nThis endpoint returns MCP servers distributed as local packages across registries like npm, PyPI, OCI, NuGet, and MCP bundles. Requests accept filters for package ecosystem and search terms. Results are returned in batches of 20 with pagination tokens.\n\n## Use cases\n\n- Discover local MCP servers installable through specific package managers like npm or PyPI.\n- Locate MCP server packages matching specific integration keywords such as GitHub or Playwright.\n- Extract transport protocol settings and container identifiers for local server setups.\n- Audit licensing terms and repository URLs across available server packages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/package-servers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Search word, such as “playwright” or “github”, up to 100 characters. In search it is matched against server names, titles and descriptions; in mcp_spaces it adds a topic. Required in search, optional elsewhere. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `registry_type` | string | No | Where the package is published: npm, pypi, oci (container images), nuget or mcpb (MCP bundles). Leave it out for all. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"package_servers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.I1btSrCZGuEn5RgCvF87UmnMh4xP-N2UDUN-dMEmLPBpcg998vxou7eoOzyHqw-bzpcosBEP_rOKCkXakwVe_YpX3gWsEWDufD0MbRgGqIS1CmuR41sI1rb2lHkF53ZjmJXYWUG4h9f0tgRyr8y4zSGIU...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"mcp_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Official Model Context Protocol Registry API (https://registry.modelcontextprotocol.io/v0.1/). Individual third-party MCP servers carry their own repository ...\",\n      \"collected_at\": \"2026-12-27T14:53:36+00:00\",\n      \"description\": \"Cobblemon 1.8.4 facts: spawns, evolutions, drops, recipes, TMs, moves, add-ons. No network.\",\n      \"has_packages\": true,\n      \"has_remotes\": false,\n      \"homepage_url\": \"https://pokerayou.academy/en/cobblemon-mcp-server/\",\n      \"is_latest\": true,\n      \"license\": \"Apache-2.0 / MIT\",\n      \"name\": \"academy.pokerayou/cobblemon-data\",\n      \"namespace\": \"academy.pokerayou\",\n      \"packages\": [\n        {\n          \"identifier\": \"https://github.com/NYL3E/cobblemon-mcp/releases/download/v1.0.1/cobblemon-mcp-1.0.1.mcpb\",\n          \"registry_type\": \"mcpb\",\n          \"transport\": \"stdio\"\n        }\n      ],\n      \"platform\": \"mcp_registry\",\n      \"published_at\": \"2026-12-23T05:12:31+00:00\",\n      \"rank\": 1,\n      \"remotes\": [],\n      \"repository_url\": \"https://github.com/NYL3E/cobblemon-mcp\",\n      \"source\": \"mcp_official\",\n      \"status\": \"active\",\n      \"title\": \"Cobblemon data\",\n      \"updated_at\": \"2026-12-23T05:12:31+00:00\",\n      \"version\": \"1.0.1\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of MCP server records returned in the current page. |\n| `next_page_token` | The token to supply in the next request to fetch the subsequent page of results. |\n| `pagination.has_more` | Indicates whether additional pages of results are available. |\n| `results[].name` | The unique name of the MCP server, including its namespace prefix. |\n| `results[].packages[].identifier` | The package identifier or URL used to install the server. |\n| `results[].packages[].registry_type` | The registry format hosting the package, such as npm, pypi, oci, nuget, or mcpb. |\n| `results[].packages[].transport` | The communication transport protocol used by the package, such as stdio. |\n| `results[].license` | The open-source or proprietary license under which the server is distributed. |\n| `results[].repository_url` | The source code repository URL for the MCP server. |\n\n## Notes\n\n- Omit page_token on the first call, then pass next_page_token back unchanged for subsequent pages.\n- The registry_type parameter accepts npm, pypi, oci, nuget, or mcpb, and defaults to all ecosystems when omitted.\n- The keyword parameter supports search terms up to 100 characters matched across names, titles, and descriptions.\n- Responses contain up to 20 records per page, and the final page omits next_page_token.\n\n## Pricing\n\n$0.006958 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/package-servers",
+  "created_at": "2026-12-27T13:52:14.822Z"
+}

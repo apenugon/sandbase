@@ -1,0 +1,51 @@
+{
+  "name": "crypto-market/whale-transfers",
+  "display_name": "Crypto Market Whale Transfers",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List recent high-value cryptocurrency transactions across blockchains without requiring request parameters.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/whale-transfers"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Crypto Market Whale Transfers API\n\nThis endpoint provides recent high-volume on-chain cryptocurrency movements across multiple networks. Each entry supplies token quantities, estimated valuations in US dollars, movement descriptions, and external transaction links. No query parameters or configuration options are needed.\n\n## Use cases\n\n- Monitor substantial movements of stablecoins between centralized exchanges and treasury reserves.\n- Identify sudden high-value token shifts that indicate institutional liquidity changes.\n- Display recent major transaction alerts on market surveillance dashboards.\n- Inspect token burn events and exchange deposits across supported blockchain networks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/whale-transfers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"whale_transfers\",\n  \"count\": 9,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"amount_label\": \"432 #CBBTC\",\n      \"amount_usd\": 21739266,\n      \"chain\": \"ethereum\",\n      \"collected_at\": \"2026-12-27T18:13:45+00:00\",\n      \"description\": \"burned at unknown wallet\",\n      \"occurred_at\": \"2026-12-25T11:43:10+00:00\",\n      \"platform\": \"crypto_market\",\n      \"rank\": 1,\n      \"symbol\": \"CBBTC\",\n      \"transaction_url\": \"https://whale-alert.io/transaction/ethereum/0xc62645acc8bd1092432a3d7bf93213d336bb98f2ab5dd8591134ff25244fe50d\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of transaction records returned in the response. |\n| `results[].amount_label` | Human-readable token quantity and symbol. |\n| `results[].amount_usd` | Estimated total value of the transaction in US dollars. |\n| `results[].chain` | Blockchain network where the transaction was executed. |\n| `results[].description` | Summary explaining the movement between participating wallets or contracts. |\n| `results[].occurred_at` | Timestamp indicating when the transaction took place on the blockchain. |\n| `results[].symbol` | Ticker symbol of the cryptocurrency asset. |\n| `results[].transaction_url` | Direct link to the transaction record on a blockchain explorer. |\n\n## Notes\n\n- Requests require an empty JSON object as the payload.\n- Timestamps are provided in ISO 8601 format with UTC offsets.\n- Results return a fixed list of the most recent high-value transactions without pagination controls.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/whale-transfers",
+  "created_at": "2026-12-27T17:50:53.933Z"
+}

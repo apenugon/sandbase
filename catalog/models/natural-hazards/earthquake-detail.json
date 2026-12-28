@@ -1,0 +1,59 @@
+{
+  "name": "natural-hazards/earthquake-detail",
+  "display_name": "Natural Hazards Earthquake Details",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "Get seismic metrics, shaking intensity, and event metadata for an individual earthquake using its unique event identifier.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/earthquake-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "event_id"
+    ],
+    "properties": {
+      "event_id": {
+        "type": "string",
+        "example": "us7000u7bn",
+        "description": "USGS event identifier such as us7000u7bn, the event_id on earthquakes rows, or an earthquake.usgs.gov event link. An unknown event returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Earthquake Details API\n\nThis endpoint returns detailed measurements for a single earthquake, including magnitude, hypocenter depth, geographic coordinates, and shaking intensity. It requires a specific earthquake event identifier or event URL as input. Querying an unrecognized identifier yields an empty result.\n\n## Use cases\n\n- Display detailed shaking metrics and felt report counts on hazard tracking dashboards.\n- Retrieve geographic coordinates and focal depth for seismic impact analysis.\n- Check whether a specific seismic event triggered a tsunami alert.\n- Assess event significance ratings and alert levels for geological research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/earthquake-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_id\": \"us7000u7bn\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `event_id` | string | Yes | USGS event identifier such as us7000u7bn, the event_id on earthquakes rows, or an earthquake.usgs.gov event link. An unknown event returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"earthquake_detail\",\n  \"platform\": \"natural_hazards\",\n  \"results\": {\n    \"alert_level\": \"yellow\",\n    \"attribution\": \"Earthquake data provided by U.S. Geological Survey (https://earthquake.usgs.gov); not an official USGS product or endorsement.\",\n    \"cdi\": 7.6,\n    \"collected_at\": \"2026-12-27T14:53:44+00:00\",\n    \"depth_km\": 10,\n    \"event_id\": \"us7000u7bn\",\n    \"event_type\": \"earthquake\",\n    \"felt_count\": 16,\n    \"gap\": 54,\n    \"has_tsunami_alert\": false,\n    \"latitude\": 38.91,\n    \"license\": \"US-Public-Domain\",\n    \"longitude\": 43.7259,\n    \"magnitude\": 5.8,\n    \"magnitude_type\": \"mww\",\n    \"mmi\": 7.97,\n    \"network\": \"us\",\n    \"occurred_at\": \"2026-12-19T21:36:22+00:00\",\n    \"place\": \"34 km ESE of Erciş, Turkey\",\n    \"platform\": \"natural_hazards\",\n    \"product_types\": [\n      \"dyfi\"\n    ],\n    \"rms\": 0.77,\n    \"significance\": 662,\n    \"source\": \"usgs\",\n    \"station_count\": 78,\n    \"status\": \"reviewed\",\n    \"title\": \"M 5.8 - 34 km ESE of Erciş, Turkey\",\n    \"updated_at\": \"2026-12-23T18:14:21+00:00\",\n    \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.event_id` | Unique alphanumeric identifier for the seismic event. |\n| `results.magnitude` | Calculated size of the earthquake. |\n| `results.magnitude_type` | Algorithm or scale used to calculate the reported magnitude. |\n| `results.place` | Textual description of the geographic location relative to nearby landmarks. |\n| `results.depth_km` | Hypocenter depth measured in kilometers beneath the surface. |\n| `results.mmi` | Maximum estimated instrumental shaking intensity on the Modified Mercalli Intensity scale. |\n| `results.felt_count` | Total number of citizen reports submitted regarding felt shaking. |\n| `results.has_tsunami_alert` | Boolean flag indicating whether an alert for a tsunami was issued. |\n| `results.product_types[]` | Identifier for a specific scientific dataset or report generated for the event. |\n\n## Notes\n\n- The event_id parameter accepts either standard USGS identifiers like 'us7000u7bn' or full event URLs.\n- Unknown or missing event identifiers return an empty result.\n- Information is for reference only and should not guide emergency evacuation or navigation decisions.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/earthquake-detail",
+  "created_at": "2026-12-27T13:18:42.507Z"
+}

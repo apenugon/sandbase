@@ -1,0 +1,75 @@
+{
+  "name": "pinterest/resolve-pin",
+  "display_name": "Pinterest Pin ID from Encrypted ID",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Look up standard numeric Pin IDs and direct Pin links using an encrypted identifier, author username, and image URL.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/resolve-pin"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url",
+      "image_url",
+      "username"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "e1_AfqPShwGiXxxLND-0p9WqR2MC0wyWujf6_iWHUum0mX5b6H0dmU",
+        "description": "An e1_ ID from a list row (the id in search, board_pins, section_pins, product_search or similar_pins results), or the /pin/e1_.../ link built from it."
+      },
+      "username": {
+        "type": "string",
+        "example": "dk0ta",
+        "description": "Required: that row's author_username."
+      },
+      "board_url": {
+        "type": "string",
+        "description": "That row's board_url; optional. When given, the Pin is looked for on that board first, which is faster."
+      },
+      "image_url": {
+        "type": "string",
+        "example": "https://i.pinimg.com/originals/9d/8a/f6/9d8af61d52465124a6651bda6533600b.png",
+        "description": "Required: the first entry of that row's image_urls (for a video Pin, its thumbnail_url)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest Pin ID from Encrypted ID API\n\nThis endpoint resolves an encrypted Pinterest identifier into a standard numeric Pin ID and canonical pin link. It requires the encrypted ID or its URL, the author username, and the primary image or video thumbnail URL. Providing an optional board URL accelerates the search by checking that board first.\n\n## Use cases\n\n- Convert encrypted identifiers obtained from search results into canonical Pin IDs.\n- Obtain direct web URLs for Pins retrieved through board feeds or similar Pin lists.\n- Normalize Pin data structures across search and recommendation datasets.\n- Map encrypted video and product Pin tokens to standard numeric platform identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/resolve-pin\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"e1_AfqPShwGiXxxLND-0p9WqR2MC0wyWujf6_iWHUum0mX5b6H0dmU\", \"image_url\": \"https://i.pinimg.com/originals/9d/8a/f6/9d8af61d52465124a6651bda6533600b.png\", \"username\": \"dk0ta\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An e1_ ID from a list row (the id in search, board_pins, section_pins, product_search or similar_pins results), or the /pin/e1_.../ link built from it. |\n| `image_url` | string | Yes | Required: the first entry of that row's image_urls (for a video Pin, its thumbnail_url). |\n| `username` | string | Yes | Required: that row's author_username. |\n| `board_url` | string | No | That row's board_url; optional. When given, the Pin is looked for on that board first, which is faster. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"resolve_pin\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:17:18+00:00\",\n    \"encrypted_id\": \"e1_AfqPShwGiXxxLND-0p9WqR2MC0wyWujf6_iWHUum0mX5b6H0dmU\",\n    \"pin_id\": \"91197961198730849\",\n    \"platform\": \"pinterest\",\n    \"url\": \"https://www.pinterest.com/pin/91197961198730849/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The resolution action performed by the endpoint. |\n| `platform` | The name of the target platform. |\n| `results.collected_at` | The timestamp when the Pin resolution completed, in ISO 8601 format. |\n| `results.encrypted_id` | The original encrypted identifier submitted in the request. |\n| `results.pin_id` | The canonical numeric Pin identifier. |\n| `results.platform` | The platform associated with the resolved result. |\n| `results.url` | The canonical web URL of the resolved Pin. |\n\n## Notes\n\n- The url parameter accepts either an e1_ identifier string or a full /pin/e1_.../ URL.\n- For video Pins, provide the video thumbnail URL in the image_url field.\n- Supplying board_url speeds up the lookup by checking that specific board first.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/resolve-pin",
+  "created_at": "2026-12-27T17:36:21.979Z"
+}

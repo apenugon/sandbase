@@ -1,0 +1,76 @@
+{
+  "name": "company-data/brand-search",
+  "display_name": "Company Data Brand Search",
+  "type": "api",
+  "vendor": "Company Data",
+  "vendor_slug": "company-data",
+  "description": "Search for company brands and websites using a brand name, domain, or partial text prefix.",
+  "tags": [
+    "api",
+    "company-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-data/brand-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 10,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 10 (default 10). Billed per block of 10 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "Stripe",
+        "description": "search: a one-sentence description of the companies to find, up to 500 characters, such as payment infrastructure companies in Ireland. brand_search: a brand name, domain or the first letters of either, up to 100 characters, such as notion or nik."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.ceil(Math.min(10.0, Math.max(1.0, (params.limit ?? 10) * 1.0)) / 10.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 10
+        },
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Company Data Brand Search API\n\nThis endpoint returns matching company profiles based on a brand name or website domain. Each result provides core profile details including official company name, primary domain, overview description, and logo. The search requires a keyword query and accepts an optional limit parameter.\n\n## Use cases\n\n- Populate company logos and website domains during user onboarding.\n- Enrich customer account records with standardized brand names and descriptions.\n- Autocomplete company names within search bars and web forms.\n- Verify company domains and localized headquarters country codes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-data/brand-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"Stripe\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | search: a one-sentence description of the companies to find, up to 500 characters, such as payment infrastructure companies in Ireland. brand_search: a brand name, domain or the first letters of either, up to 100 characters, such as notion or nik. |\n| `limit` | integer | No | Rows to return, 1 to 10 (default 10). Billed per block of 10 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"brand_search\",\n  \"count\": 1,\n  \"platform\": \"company_data\",\n  \"results\": [\n    {\n      \"confidence\": \"high\",\n      \"country\": \"US\",\n      \"description\": \"Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement.\",\n      \"domain\": \"stripe.com\",\n      \"language\": \"en\",\n      \"logo_url\": \"https://commons.wikimedia.org/wiki/Special:FilePath/Stripe_Logo%2C_revised_2016.svg\",\n      \"name\": \"Stripe\",\n      \"platform\": \"company_data\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of brand profiles returned in the response. |\n| `results[].name` | The official name of the brand or company. |\n| `results[].domain` | The primary web domain associated with the company. |\n| `results[].description` | A summary describing the company's business activities. |\n| `results[].confidence` | The confidence rating indicating the quality of the search match. |\n| `results[].country` | The two-letter country code where the company is located. |\n| `results[].logo_url` | The direct web address for the company's logo image. |\n| `results[].language` | The primary language code associated with the brand profile. |\n\n## Notes\n\n- The keyword parameter accepts brand names, domains, or starting letters up to 100 characters.\n- The limit parameter controls the number of results, accepting values from 1 to 10 with a default of 10.\n- Attributes such as logo_url, country, language, and confidence may be omitted when data is unavailable.\n- Queries often return only the single best-matching brand result even when a higher limit is requested.\n\n## Pricing\n\n$0.001 per block of 10 rows: the default 10 rows cost $0.001, up to 10 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-data/brand-search",
+  "created_at": "2026-12-27T12:51:41.408Z"
+}

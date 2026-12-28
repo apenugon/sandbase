@@ -1,0 +1,63 @@
+{
+  "name": "snapchat/video",
+  "display_name": "Snapchat Spotlight Video Details",
+  "type": "api",
+  "vendor": "Snapchat",
+  "vendor_slug": "snapchat",
+  "description": "Look up metadata, media links, and engagement metrics for a public Snapchat Spotlight video using its URL.",
+  "tags": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/snapchat/video"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYdW94bXd5dmF5AYv9OiSkAYv9OiP4AAAAAQ",
+        "description": "Specifies the exact Spotlight video URL required for the video action. Dedicated video endpoints do not accept profile or add/ links as substitutes. On profile-oriented actions, full URLs serve only as a fallback input to parse the creator username."
+      },
+      "spotlight_url": {
+        "type": "string",
+        "description": "Provides a secondary compatibility input for the video action that takes lower precedence than url. Standard public video requests should populate url directly."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Snapchat Spotlight Video Details API\n\nThis endpoint returns information about a specific Snapchat Spotlight video, including creator details, view metrics, and captions. It requires a direct Spotlight URL to fetch the data. An alternate fallback URL parameter is also accepted.\n\n## Use cases\n\n- Track view counts and share metrics for specific Spotlight posts over time.\n- Extract captions and hashtags to analyze trending topics on Spotlight.\n- Retrieve direct media and thumbnail URLs for content indexing.\n- Monitor post timestamps and video durations across creator accounts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/snapchat/video\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYdW94bXd5dmF5AYv9OiSkAYv9OiP4AAAAAQ\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the exact Spotlight video URL required for the video action. Dedicated video endpoints do not accept profile or add/ links as substitutes. On profile-oriented actions, full URLs serve only as a fallback input to parse the creator username. |\n| `spotlight_url` | string | No | Provides a secondary compatibility input for the video action that takes lower precedence than url. Standard public video requests should populate url directly. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video\",\n  \"platform\": \"snapchat\",\n  \"results\": {\n    \"author_avatar_url\": \"https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvSVJNZTI2UUxTWVF4MjljZ1c2VVpoP2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,640_FMjpeg\",\n    \"author_name\": \"Mike Tyson\",\n    \"author_url\": \"https://www.snapchat.com/@miketyson\",\n    \"duration_ms\": 16000,\n    \"hashtags\": [\n      \"#birdvideos\"\n    ],\n    \"id\": \"W7_EDlXWTBiXAEEniNoMPwAAYdW94bXd5dmF5AYv9OiSkAYv9OiP4AAAAAQ\",\n    \"media_url\": \"https://cf-st.sc-cdn.net/d/9I7Kkrsd2CA9Jb6iCshQ0.27.IRZXSOY?mo=Gn0aCTIBBEgCUC5gAVCiAVoQU3BvdGxpZ2h0U2hhcmluZ6IBVggbEkUKQwjFon8gATCcBDjAB0ABSi4KKfIBhgGUAYEBqQ...\",\n    \"platform\": \"snapchat\",\n    \"posted_at\": \"2023-11-23T17:28:47.864000+00:00\",\n    \"share_count\": 1376,\n    \"text\": \"Watching my birds fly #pigeons #birds #birdvideos #miketyson\",\n    \"thumbnail_url\": \"https://cf-st.sc-cdn.net/d/9I7Kkrsd2CA9Jb6iCshQ0.256.IRZXSOY?mo=GkYaCTIBBEgCUC5gAVCgAVoQRGZMYXJnZVRodW1ibmFpbKIBEAiAAiILEgAqB0lSWlhTT1miARAImgoiCxIAKgdJUlpYU...\",\n    \"url\": \"https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYdW94bXd5dmF5AYv9OiSkAYv9OiP4AAAAAQ\",\n    \"username\": \"miketyson\",\n    \"view_count\": 3136800\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier of the Spotlight video. |\n| `results.author_name` | Display name of the video creator. |\n| `results.username` | Account handle of the video creator. |\n| `results.text` | Caption text associated with the video. |\n| `results.hashtags[]` | Hashtags tagged in the video caption. |\n| `results.duration_ms` | Video length measured in milliseconds. |\n| `results.view_count` | Total number of views recorded on the video. |\n| `results.share_count` | Total number of times the video has been shared. |\n| `results.media_url` | Direct URL to the video media asset. |\n| `results.posted_at` | ISO 8601 timestamp representing when the video was posted. |\n\n## Notes\n\n- The input must be a direct Spotlight video link rather than a profile link or standard user story.\n- If both parameters are supplied, the url field takes priority over spotlight_url.\n- Media and thumbnail links point to content delivery network assets that may expire over time.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/snapchat/video",
+  "created_at": "2026-12-27T14:30:02.029Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "aliexpress/variants",
+  "display_name": "AliExpress Product Variants",
+  "type": "api",
+  "vendor": "AliExpress",
+  "vendor_slug": "aliexpress",
+  "description": "Look up SKU-level variant options, pricing, and inventory levels for an AliExpress item using its product URL or ID.",
+  "tags": [
+    "api",
+    "aliexpress",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "aliexpress",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/aliexpress/variants"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.aliexpress.com/item/3256806025886958.html",
+        "description": "Specifies the target AliExpress item using a full URL (such as https://www.aliexpress.com/item/<item_id>.html); profile, variants and product_detail also accept a numeric item ID. profile and product_detail return the same product record (profile is not a shopper profile); variants returns a result only when the SKUs come back, and on some requests only the SKUs; reviews and ratings return reviews or the rating summary."
+      },
+      "country": {
+        "type": "string",
+        "description": "The country or region code, such as US, that profile, variants and product_detail read the product for (default US, converted to uppercase). It picks the regional view of the item; it does not change your account country or a real order's shipping address. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "currency": {
+        "type": "string",
+        "description": "The currency for the item prices returned by profile, variants and product_detail, such as USD (default USD, converted to uppercase). It changes displayed prices only and has nothing to do with how EveryInfra API calls are billed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# AliExpress Product Variants API\n\nThis endpoint returns individual SKU variants for an AliExpress product, including their options, inventory counts, and price ranges. It accepts an item URL or numeric identifier, along with optional country and currency parameters to localize pricing and availability. On some responses, only SKU data and stock levels appear without full product metadata.\n\n## Use cases\n\n- Track inventory counts across specific size and color options for a product.\n- Compare current discounted amounts against original listed values across all item SKUs.\n- Monitor availability status for specific variant identifiers to alert on restocks.\n- Map SKU property pairs such as color and size to their corresponding item images.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/aliexpress/variants\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.aliexpress.com/item/3256806025886958.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the target AliExpress item using a full URL (such as https://www.aliexpress.com/item/<item_id>.html); profile, variants and product_detail also accept a numeric item ID. profile and product_detail return the same product record (profile is not a shopper profile); variants returns a result only when the SKUs come back, and on some requests only the SKUs; reviews and ratings return reviews or the rating summary. |\n| `country` | string | No | The country or region code, such as US, that profile, variants and product_detail read the product for (default US, converted to uppercase). It picks the regional view of the item; it does not change your account country or a real order's shipping address. Any two-letter ISO 3166-1 country code is accepted. |\n| `currency` | string | No | The currency for the item prices returned by profile, variants and product_detail, such as USD (default USD, converted to uppercase). It changes displayed prices only and has nothing to do with how EveryInfra API calls are billed. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"variants\",\n  \"platform\": \"aliexpress\",\n  \"results\": {\n    \"currency\": \"USD\",\n    \"id\": \"3256806025886958\",\n    \"original_price\": 11.08,\n    \"original_price_max\": 13.85,\n    \"platform\": \"aliexpress\",\n    \"price\": 4.92,\n    \"price_max\": 6.15,\n    \"seller_id\": \"2677467257\",\n    \"ship_to\": \"US\",\n    \"total_stock\": 63,\n    \"url\": \"https://www.aliexpress.com/item/3256806025886958.html\",\n    \"variants\": [\n      {\n        \"available\": true,\n        \"image_url\": \"https://ae-pic-a1.aliexpress-media.com/kf/Sd1b109e7315a4b0bb6a0e676dbe81f11N.jpg\",\n        \"original_price\": 11.81,\n        \"price\": 5.25,\n        \"properties\": {\n          \"Color\": \"Dark Grey\",\n          \"Size\": \"S\"\n        },\n        \"sku_id\": \"12000036301240276\",\n        \"stock\": 4\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The numeric identifier of the AliExpress product. |\n| `results.currency` | The three-letter currency code used for all reported amounts. |\n| `results.total_stock` | The total inventory count summed across all item variants. |\n| `results.variants[].sku_id` | The unique identifier assigned to the specific product variant. |\n| `results.variants[].available` | A boolean indicating whether the specific variant is currently in stock. |\n| `results.variants[].price` | The active selling amount for the variant in the selected currency. |\n| `results.variants[].original_price` | The baseline amount for the variant before discounts. |\n| `results.variants[].stock` | The number of units available in inventory for the specific SKU. |\n| `results.variants[].properties` | Key-value pairs defining variant attributes such as color or size. |\n| `results.variants[].image_url` | The URL of the image associated with the specific variant. |\n\n## Notes\n\n- Accepts either a full item URL or a numeric item ID in the url parameter.\n- Regional availability and currency adjust using standard two-letter ISO country codes and three-letter currency codes.\n- Some responses provide SKU pricing and stock counts without top-level product names, ratings, or store details.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/aliexpress/variants",
+  "created_at": "2026-12-27T12:44:27.024Z"
+}

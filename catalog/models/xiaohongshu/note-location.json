@@ -1,0 +1,59 @@
+{
+  "name": "xiaohongshu/note-location",
+  "display_name": "Xiaohongshu Note Location",
+  "type": "api",
+  "vendor": "Xiaohongshu",
+  "vendor_slug": "xiaohongshu",
+  "description": "Look up the geographical location details tagged on a specific Xiaohongshu note using its URL.",
+  "tags": [
+    "api",
+    "xiaohongshu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "xiaohongshu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xiaohongshu/note-location"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.xiaohongshu.com/explore/6a97c1c2000000002b00074e",
+        "description": "A note link (/explore/<note ID> or /discovery/item/<note ID>) or a Xiaohongshu share link. Only the note ID is needed, not the xsec_token; if the link carries one, the returned note link keeps it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008334)",
+    "formula_variables": [],
+    "reference_price": 0.008334,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008334
+      }
+    ]
+  },
+  "readme": "# Xiaohongshu Note Location API\n\nThis endpoint returns geographical metadata and point-of-interest details associated with a Xiaohongshu note. It requires a single note URL or app share link as input. Callers can use this data to determine where a note was tagged or recorded.\n\n## Use cases\n\n- Identify specific venues and tourist spots tagged in travel-related notes.\n- Map user-tagged retail or restaurant branches mentioned in local lifestyle reviews.\n- Enrich social media monitoring datasets with regional and venue-level coordinates.\n- Track location trends across trending regional content on Xiaohongshu.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xiaohongshu/note-location\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.xiaohongshu.com/explore/6a97c1c2000000002b00074e\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A note link (/explore/<note ID> or /discovery/item/<note ID>) or a Xiaohongshu share link. Only the note ID is needed, not the xsec_token; if the link carries one, the returned note link keeps it. |\n\n## Notes\n\n- Accepts standard desktop URLs containing note IDs formatted as /explore/<note ID> or /discovery/item/<note ID>.\n- Supports Xiaohongshu mobile share links.\n- The xsec_token parameter is not required to extract location details, but it will be preserved if provided in the input link.\n\n## Pricing\n\n$0.008334 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xiaohongshu/note-location",
+  "created_at": "2026-12-27T14:31:28.523Z"
+}

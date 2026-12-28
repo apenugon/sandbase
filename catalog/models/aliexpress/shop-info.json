@@ -1,0 +1,58 @@
+{
+  "name": "aliexpress/shop-info",
+  "display_name": "AliExpress Store Details and Ratings",
+  "type": "api",
+  "vendor": "AliExpress",
+  "vendor_slug": "aliexpress",
+  "description": "Look up store profile metadata, merchant identifiers, and performance ratings using an AliExpress store ID or store URL.",
+  "tags": [
+    "api",
+    "aliexpress",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "aliexpress",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/aliexpress/shop-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "store_id"
+    ],
+    "properties": {
+      "store_id": {
+        "type": "string",
+        "description": "A numeric AliExpress store ID such as 1102790104 (the store_id of a product; the store's internal ID also works), or an aliexpress.com/store/<id> link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# AliExpress Store Details and Ratings API\n\nThis endpoint returns store information and customer evaluation scores for a specified merchant on AliExpress. It provides performance metrics including item description accuracy, customer service quality, and delivery speed ratings. The query requires a numeric store ID or a full store page URL.\n\n## Use cases\n\n- Evaluate seller reputation before placing wholesale orders with a merchant.\n- Monitor competitor storefront ratings and customer satisfaction scores over time.\n- Verify store authenticity and match internal store IDs across marketplace catalogs.\n- Benchmark fulfillment reliability by tracking delivery ratings across multiple vendors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/aliexpress/shop-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"store_id\": \"1102790104\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `store_id` | string | Yes | A numeric AliExpress store ID such as 1102790104 (the store_id of a product; the store's internal ID also works), or an aliexpress.com/store/<id> link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_info\",\n  \"platform\": \"aliexpress\",\n  \"results\": {\n    \"delivery_rating\": 4.7,\n    \"internal_store_id\": \"1102784155\",\n    \"item_as_described_rating\": 4.5,\n    \"platform\": \"aliexpress\",\n    \"rating_count\": 6260,\n    \"seller_id\": \"2673121412\",\n    \"seller_service_rating\": 4.6,\n    \"store_id\": \"1102790104\",\n    \"store_name\": \"FEIWIMI Store\",\n    \"url\": \"https://www.aliexpress.com/store/1102790104\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.store_id` | The standard numeric identifier for the storefront. |\n| `results.store_name` | The public display name of the AliExpress store. |\n| `results.url` | The web address pointing directly to the store page. |\n| `results.rating_count` | The total number of users who evaluated the store. |\n| `results.item_as_described_rating` | The score out of 5.0 assessing how accurately items match their descriptions. |\n| `results.seller_service_rating` | The score out of 5.0 assessing seller communication and service quality. |\n| `results.delivery_rating` | The score out of 5.0 assessing shipping speed and delivery performance. |\n| `results.seller_id` | The unique account identifier of the merchant who operates the store. |\n| `results.internal_store_id` | The internal platform identifier assigned to the store. |\n\n## Notes\n\n- The store_id input accepts a standard numeric store ID, an internal store ID, or a complete aliexpress.com/store link.\n- Performance scores are measured on a scale of 1.0 to 5.0 with one decimal place.\n- Stores that have not received any customer ratings return null for rating_count and all three rating metrics.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/aliexpress/shop-info",
+  "created_at": "2026-12-27T12:44:23.339Z"
+}

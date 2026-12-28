@@ -1,0 +1,63 @@
+{
+  "name": "mcp-registry/server-versions",
+  "display_name": "MCP Registry Server Version History",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "List all historical versions of a specified Model Context Protocol server in reverse chronological order using its full server name.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/server-versions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "server_name"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "server_name": {
+        "type": "string",
+        "example": "io.github.microsoft/playwright-mcp",
+        "description": "Full server name, such as io.github.microsoft/playwright-mcp: the name on any row. A server that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007188)",
+    "formula_variables": [],
+    "reference_price": 0.007188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007188
+      }
+    ]
+  },
+  "readme": "# MCP Registry Server Version History API\n\nThis endpoint returns the complete version record for an MCP server, sorted newest first. Requests require a full server name and accept an optional result count limit. Each entry contains package identifiers, transport mechanisms, repository links, license information, and release timestamps.\n\n## Use cases\n\n- Track historical release timelines and version identifiers for a specific MCP server.\n- Audit license declarations and repository links across past releases of a server.\n- Verify whether a target server version is the latest active release.\n- Inspect distribution package registries and transport protocols configured for each version.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/server-versions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"server_name\": \"io.github.microsoft/playwright-mcp\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `server_name` | string | Yes | Full server name, such as io.github.microsoft/playwright-mcp: the name on any row. A server that does not exist returns an empty result. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"server_versions\",\n  \"count\": 14,\n  \"platform\": \"mcp_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Official Model Context Protocol Registry API (https://registry.modelcontextprotocol.io/v0.1/). Individual third-party MCP servers carry their own repository ...\",\n      \"collected_at\": \"2026-12-27T14:53:33+00:00\",\n      \"description\": \"Playwright Tools for MCP\",\n      \"has_packages\": true,\n      \"has_remotes\": false,\n      \"is_latest\": true,\n      \"license\": \"Apache-2.0 / MIT\",\n      \"name\": \"io.github.microsoft/playwright-mcp\",\n      \"namespace\": \"io.github.microsoft\",\n      \"packages\": [\n        {\n          \"identifier\": \"@playwright/mcp\",\n          \"registry_type\": \"npm\",\n          \"transport\": \"stdio\",\n          \"version\": \"0.0.86\"\n        }\n      ],\n      \"platform\": \"mcp_registry\",\n      \"published_at\": \"2026-11-18T18:58:24+00:00\",\n      \"rank\": 1,\n      \"remotes\": [],\n      \"repository_url\": \"https://github.com/microsoft/playwright-mcp\",\n      \"source\": \"mcp_official\",\n      \"status\": \"active\",\n      \"title\": \"io.github.microsoft/playwright-mcp\",\n      \"updated_at\": \"2026-11-18T18:58:24+00:00\",\n      \"version\": \"0.0.86\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of version records returned in the response. |\n| `results[].name` | Full identifier of the MCP server. |\n| `results[].version` | Version string of the server entry. |\n| `results[].is_latest` | Boolean flag indicating whether the record is the most recent version. |\n| `results[].packages[].identifier` | Package manager identifier or package name for the server distribution. |\n| `results[].packages[].transport` | Communication transport protocol supported by the package. |\n| `results[].published_at` | Timestamp indicating when this version entered the registry. |\n| `results[].license` | Software license associated with this version. |\n| `results[].repository_url` | Web address of the source code repository. |\n\n## Notes\n\n- Provide the exact full server name, such as io.github.microsoft/playwright-mcp, in the server_name parameter.\n- Querying a nonexistent server name returns an empty results list.\n- The optional limit parameter restricts the maximum number of version records returned.\n\n## Pricing\n\n$0.007188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/server-versions",
+  "created_at": "2026-12-27T13:52:41.459Z"
+}

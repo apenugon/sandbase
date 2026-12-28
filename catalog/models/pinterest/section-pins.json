@@ -1,0 +1,62 @@
+{
+  "name": "pinterest/section-pins",
+  "display_name": "Pinterest Board Section Pins",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List pins located within a specific Pinterest board section using its section ID.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/section-pins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "section_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      },
+      "section_id": {
+        "type": "string",
+        "description": "The id of a board_sections row."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Pinterest Board Section Pins API\n\nThis endpoint returns the pins organized inside a Pinterest board section, complete with image links, text captions, and engagement metrics. It requires a valid section ID and returns metadata alongside pagination information.\n\n## Use cases\n\n- Extract media assets and titles from categorized board sections for asset libraries.\n- Monitor save counts and reaction totals for pins organized in curated sections.\n- Inspect commercial pins to track external shopping links and in-stock statuses.\n- Archive creator profiles and source domains linked to pins in targeted sections.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/section-pins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"section_id\": \"4029117239085725504\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `section_id` | string | Yes | The id of a board_sections row. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"section_pins\",\n  \"count\": 2,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"alt_text\": \"Sweet, festive, and made for Christmas! 🍬 Glamnetic Mint To Be press on nails feature shimmering ruby red nails, candy cane-inspired red and white swirls, de...\",\n      \"author_avatar_url\": \"https://i.pinimg.com/75x75_RS/1c/b5/61/1cb561c8e7b9c709f78d110a4b5f0863.jpg\",\n      \"author_id\": \"424605208526455283\",\n      \"author_is_verified\": true,\n      \"author_name\": \"Pinterest\",\n      \"author_url\": \"https://www.pinterest.com/pinterest/\",\n      \"author_username\": \"pinterest\",\n      \"author_website_domain\": \"pinterest.com\",\n      \"board_id\": \"424605139808130646\",\n      \"board_name\": \"Easy and chic holiday nail ideas\",\n      \"board_url\": \"https://www.pinterest.com/pinterest/easy-and-chic-holiday-nail-ideas/\",\n      \"collected_at\": \"2026-12-27T18:15:11+00:00\",\n      \"comment_count\": 2,\n      \"creator_id\": \"713468903375946352\",\n      \"creator_name\": \"GLAMNETIC\",\n      \"creator_username\": \"GLAMNETIC\",\n      \"dominant_color\": \"#bdbfbe\",\n      \"external_link\": \"https://www.glamnetic.com/collections/glam-for-the-holidays-collection\",\n      \"has_shop_product\": true,\n      \"height\": 900,\n      \"id\": \"424605071146328377\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/1f/6d/1f/1f6d1fdbcf85c86ad11d474c62d0004a.png\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/1f/6d/1f/1f6d1fdbcf85c86ad11d474c62d0004a.png\"\n      ],\n      \"is_ad\": false,\n      \"is_in_stock\": true,\n      \"is_repost\": true,\n      \"link_site_name\": \"glamnetic\",\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"reaction_count\": 9,\n      \"reactions\": {\n        \"1\": 9\n      },\n      \"repin_count\": 280,\n      \"save_count\": 280,\n      \"source_domain\": \"glamnetic.com\",\n      \"text\": \"Sweet, festive, and made for Christmas! 🍬 Glamnetic Mint To Be press on nails feature shimmering ruby red nails, candy cane-inspired red and white swirls, de...\",\n      \"thread_id\": \"4026553805336585600\",\n      \"title\": \"Candy Cane Christmas Nails ❤️ Red & White Holiday Nail Art | Glamnetic Mint To Be\",\n      \"url\": \"https://www.pinterest.com/pin/424605071146328377/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the pin. |\n| `results[].title` | Title of the pin. |\n| `results[].image_url` | Direct URL to the main image asset of the pin. |\n| `results[].repin_count` | Total count of times the pin has been saved or repinned. |\n| `results[].reaction_count` | Total number of user reactions recorded on the pin. |\n| `results[].external_link` | Outbound URL associated with the pin or product. |\n| `results[].board_id` | Identifier of the parent board containing the section. |\n| `results[].creator_name` | Display name of the original content creator. |\n| `pagination.has_more` | Boolean indicating whether additional pages of results exist. |\n| `next_page_token` | Token to pass in subsequent requests to load the next page. |\n\n## Notes\n\n- Supply the section_id parameter as a string representing the board section identifier.\n- Leave page_token empty for the first request, then supply the next_page_token from the previous response to fetch subsequent items.\n- When next_page_token is null and pagination.has_more is false, the end of the section list has been reached.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/section-pins",
+  "created_at": "2026-12-27T17:36:28.101Z"
+}

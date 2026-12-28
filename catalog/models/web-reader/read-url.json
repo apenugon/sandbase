@@ -1,0 +1,63 @@
+{
+  "name": "web-reader/read-url",
+  "display_name": "Web Reader Web Page Markdown Content",
+  "type": "api",
+  "vendor": "Web Reader",
+  "vendor_slug": "web-reader",
+  "description": "Get clean Markdown text and metadata from a public web page by providing its URL.",
+  "tags": [
+    "api",
+    "web-reader",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "web-reader",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/web-reader/read-url"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.python.org/about/",
+        "description": "Address of the page to read. Only public http and https addresses on port 80 or 443, with no user name or password; private and local addresses are refused before any charge."
+      },
+      "max_chars": {
+        "type": "integer",
+        "description": "Most characters of content to return, 100 to 200000; 30000 when left out. Longer content is cut and is_truncated is true."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Web Reader Web Page Markdown Content API\n\nThis endpoint extracts the primary text of a public web page formatted as Markdown, excluding headers, menus, sidebars, and footers. It requires a target URL and accepts an optional character limit. It returns the cleaned text along with the page title, description, HTTP status, and final destination address.\n\n## Use cases\n\n- Convert web articles and blog posts into Markdown for document archives.\n- Feed stripped page body text into language models for summarization.\n- Verify the final destination address and title of redirected links.\n- Collect page descriptions and main text from public reference sites.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/web-reader/read-url\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.python.org/about/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Address of the page to read. Only public http and https addresses on port 80 or 443, with no user name or password; private and local addresses are refused before any charge. |\n| `max_chars` | integer | No | Most characters of content to return, 100 to 200000; 30000 when left out. Longer content is cut and is_truncated is true. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"read_url\",\n  \"platform\": \"web_reader\",\n  \"results\": {\n    \"content\": \"## Getting Started\\n\\nPython can be easy to pick up whether you're a first time programmer or you're experienced with other languages. The following pages are ...\",\n    \"content_chars\": 2964,\n    \"description\": \"The official home of the Python Programming Language\",\n    \"final_url\": \"https://www.python.org/about/\",\n    \"http_status\": 200,\n    \"is_short\": false,\n    \"is_truncated\": false,\n    \"platform\": \"web_reader\",\n    \"title\": \"Welcome to Python.org\",\n    \"url\": \"https://www.python.org/about/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the web page extracted from the HTML. |\n| `results.description` | The meta description or summary tag extracted from the page. |\n| `results.final_url` | The destination address after following all HTTP redirects. |\n| `results.content` | The main text of the page converted into Markdown format. |\n| `results.content_chars` | The number of characters present in the returned content. |\n| `results.http_status` | The HTTP response status code received from the destination server. |\n| `results.is_truncated` | Indicates whether the content was cut off because it exceeded the character limit. |\n| `results.url` | The initial web address supplied in the request. |\n\n## Notes\n\n- Only public HTTP and HTTPS addresses on port 80 or 443 are accepted; private and local addresses are rejected.\n- The max_chars parameter accepts values from 100 to 200,000 and defaults to 30,000 when omitted.\n- Pages disallowed by robots.txt, PDF documents, and pages requiring user authentication or dynamic browser execution are not supported.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/web-reader/read-url",
+  "created_at": "2026-12-27T13:40:14.018Z"
+}

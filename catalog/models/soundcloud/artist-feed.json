@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/artist-feed",
+  "display_name": "SoundCloud Artist Profile Feed",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List chronological profile activity, including uploads and reposts, for a specified SoundCloud artist. Accepts an artist profile link, a track link, or a numeric artist ID.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/artist-feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/flume",
+        "description": "An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Artist Profile Feed API\n\nThis endpoint retrieves an artist's complete profile feed in chronological order, displaying uploads and reposts together. It requires an artist profile URL, track URL, or numeric user ID. Subsequent pages are retrieved by passing the returned page token.\n\n## Use cases\n\n- Monitor an artist's recent track releases and reposts over time.\n- Track engagement metrics like play counts and likes across a creator's catalog.\n- Aggregate profile activity into external music discovery tools or dashboards.\n- Analyze an artist's reposting patterns and music sharing habits.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/artist-feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/flume\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_feed\",\n  \"count\": 17,\n  \"next_page_token\": \"pt1.qnJLouCuH7DV-ZFZeXxYP8z7DOGgObXHCpGvktSDRgPQDn4RNCkvVnt_E9GuICQC6-9SSufNR-o6cZDYoKsW_ykPsnB_km271X0MoDq13__LvWN953K75OhocSo8S2oHFAf2PlUsfCaHu90fMS4Yrx6cJ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-bvBQ1BhZQSM2-0-large.jpg\",\n      \"display_name\": \"Flume\",\n      \"duration_sec\": 126,\n      \"duration_seconds\": 126,\n      \"event_type\": \"track\",\n      \"genre\": \"Electronic\",\n      \"id\": \"00000198-cf13-3800-ffff-ffff931c15e6\",\n      \"like_count\": 1180,\n      \"platform\": \"soundcloud\",\n      \"play_count\": 39028,\n      \"posted_at\": \"2025-08-22T00:00:00+00:00\",\n      \"target_id\": \"2119863225\",\n      \"target_type\": \"track\",\n      \"title\": \"All Of The Worlds\",\n      \"url\": \"https://soundcloud.com/flume/all-of-the-worlds\",\n      \"user_id\": \"2976616\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Title of the track or item in the feed. |\n| `results[].event_type` | Category of feed event identifying whether the entry is an upload or a repost. |\n| `results[].play_count` | Total number of plays recorded for the track. |\n| `results[].like_count` | Total number of user likes received for the item. |\n| `results[].posted_at` | Timestamp indicating when the item appeared on the profile feed. |\n| `results[].duration_sec` | Playback length of the track measured in seconds. |\n| `results[].url` | Direct link to the track on SoundCloud. |\n| `next_page_token` | Cursor token used to fetch the subsequent page of feed results. |\n\n## Notes\n\n- Accepts a full artist profile URL, a track link, or a raw numeric user ID.\n- Each page yields up to 20 chronological feed events.\n- To paginate, provide next_page_token as the page_token in the next call without modifying other parameters.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/artist-feed",
+  "created_at": "2026-12-27T17:55:49.301Z"
+}

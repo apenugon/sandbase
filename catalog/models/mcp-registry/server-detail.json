@@ -1,0 +1,63 @@
+{
+  "name": "mcp-registry/server-detail",
+  "display_name": "MCP Registry Server Details",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "Get metadata, package installation targets, repository links, and endpoint configurations for a specified MCP server.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/server-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "server_name"
+    ],
+    "properties": {
+      "version": {
+        "type": "string",
+        "description": "Version number, such as 0.0.41, from server_versions; the latest when left out. A version that does not exist returns an empty result."
+      },
+      "server_name": {
+        "type": "string",
+        "example": "io.github.microsoft/playwright-mcp",
+        "description": "Full server name, such as io.github.microsoft/playwright-mcp: the name on any row. A server that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# MCP Registry Server Details API\n\nThis endpoint returns detailed specifications for a single Model Context Protocol (MCP) server, including its installable packages, remote endpoints, and licensing information. Requests require the full server name and accept an optional version string. Omitting the version returns the latest release.\n\n## Use cases\n\n- Check package identifiers and transport methods before adding a server to an environment.\n- Retrieve repository URLs and active status values for integration auditing.\n- Inspect release versions and licensing terms for software compliance.\n- Verify whether a server relies on stdio package distributions or remote endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/server-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"server_name\": \"io.github.microsoft/playwright-mcp\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `server_name` | string | Yes | Full server name, such as io.github.microsoft/playwright-mcp: the name on any row. A server that does not exist returns an empty result. |\n| `version` | string | No | Version number, such as 0.0.41, from server_versions; the latest when left out. A version that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"server_detail\",\n  \"platform\": \"mcp_registry\",\n  \"results\": {\n    \"attribution\": \"Official Model Context Protocol Registry API (https://registry.modelcontextprotocol.io/v0.1/). Individual third-party MCP servers carry their own repository ...\",\n    \"collected_at\": \"2026-12-27T14:53:32+00:00\",\n    \"description\": \"Playwright Tools for MCP\",\n    \"has_packages\": true,\n    \"has_remotes\": false,\n    \"is_latest\": true,\n    \"license\": \"Apache-2.0 / MIT\",\n    \"name\": \"io.github.microsoft/playwright-mcp\",\n    \"namespace\": \"io.github.microsoft\",\n    \"packages\": [\n      {\n        \"identifier\": \"@playwright/mcp\",\n        \"registry_type\": \"npm\",\n        \"transport\": \"stdio\",\n        \"version\": \"0.0.86\"\n      }\n    ],\n    \"platform\": \"mcp_registry\",\n    \"published_at\": \"2026-11-18T18:58:24+00:00\",\n    \"remotes\": [],\n    \"repository_url\": \"https://github.com/microsoft/playwright-mcp\",\n    \"source\": \"mcp_official\",\n    \"status\": \"active\",\n    \"title\": \"io.github.microsoft/playwright-mcp\",\n    \"updated_at\": \"2026-11-18T18:58:24+00:00\",\n    \"version\": \"0.0.86\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | Full identifier of the MCP server. |\n| `results.description` | Summary of the server's functionality. |\n| `results.version` | Version number returned for this record. |\n| `results.is_latest` | Indicates whether this record represents the most recent release. |\n| `results.status` | Operational status flag of the registry entry. |\n| `results.license` | Software license under which the server code is distributed. |\n| `results.repository_url` | Direct link to the source code repository. |\n| `results.packages[].identifier` | Package manager package name used for installation. |\n| `results.packages[].transport` | Communication protocol used by the package, such as stdio. |\n\n## Notes\n\n- Provide the full server name, such as namespace/name, in the server_name parameter.\n- When version is omitted, the response defaults to the latest release.\n- Queries for non-existent server names or version numbers return an empty result.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/server-detail",
+  "created_at": "2026-12-27T13:52:37.903Z"
+}

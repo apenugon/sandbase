@@ -1,0 +1,72 @@
+{
+  "name": "crypto-market/defi-yields",
+  "display_name": "Crypto Market DeFi Yield Pools",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List DeFi yield pools sorted by total value locked or APY, with options to filter by chain, project, or stablecoin assets.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/defi-yields"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: tvl (default, value locked) or apy."
+      },
+      "chain": {
+        "type": "string",
+        "description": "Name of the blockchain, such as Ethereum or Solana; leave it out for all chains."
+      },
+      "project": {
+        "type": "string",
+        "description": "Short name of the DeFi project, such as aave-v3 or lido."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      },
+      "stablecoin_only": {
+        "type": "string",
+        "description": "true for stablecoin pools only; the default is false."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010854)",
+    "formula_variables": [],
+    "reference_price": 0.010854,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.010854
+      }
+    ]
+  },
+  "readme": "# Crypto Market DeFi Yield Pools API\n\nThis endpoint retrieves DeFi yield pool metrics including total value locked, base APY, reward APY, and impermanent loss risk. Queries accept optional filters for blockchain network, protocol name, and stablecoin-only assets. Results return in batches of 20 pools ordered by value locked or annual yield.\n\n## Use cases\n\n- Compare APY rates across liquidity and staking pools on different blockchains.\n- Filter for high-yield stablecoin pools with zero impermanent loss risk.\n- Track total value locked distribution across major DeFi protocols.\n- Monitor short-term and weekly APY changes for specific pool tokens.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/defi-yields\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `chain` | string | No | Name of the blockchain, such as Ethereum or Solana; leave it out for all chains. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n| `project` | string | No | Short name of the DeFi project, such as aave-v3 or lido. |\n| `sort` | string | No | Order: tvl (default, value locked) or apy. |\n| `stablecoin_only` | string | No | true for stablecoin pools only; the default is false. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"defi_yields\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.kP3B_3Kfi-txQNMYUGkGyPZW4xqPUwXRVMtdUOkQ6NriPszpMcuvgTmTGn4MRWyW8zNla2Yb_z3QgqjrvR_3YhoaeSFvRTdHC03IMmkKqie3moMHfVtYuDntXV8WIyA0PqVqNOYqpN_D7nd4U2Rll1mxK...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"apy_base_pct\": 2.17934,\n      \"apy_change_1d_pct\": -0.0917,\n      \"apy_change_7d_pct\": -0.15607,\n      \"apy_pct\": 2.17934,\n      \"chain\": \"Ethereum\",\n      \"collected_at\": \"2026-12-27T18:13:34+00:00\",\n      \"exposure\": \"single\",\n      \"impermanent_loss_risk\": \"no\",\n      \"is_stablecoin\": false,\n      \"platform\": \"crypto_market\",\n      \"pool_id\": \"747c1d2a-c668-4682-b9f9-296708a3dd90\",\n      \"project\": \"lido\",\n      \"rank\": 1,\n      \"symbol\": \"STETH\",\n      \"tvl_usd\": 15356315341\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].pool_id` | Unique identifier assigned to the yield pool. |\n| `results[].project` | Short name identifier of the DeFi protocol hosting the pool. |\n| `results[].chain` | Blockchain network where the pool operates. |\n| `results[].symbol` | Token symbol or asset ticker associated with the pool. |\n| `results[].tvl_usd` | Total value locked in the pool measured in US dollars. |\n| `results[].apy_pct` | Total annual percentage yield including base and reward rates. |\n| `results[].apy_base_pct` | Base annual percentage yield earned without supplementary rewards. |\n| `results[].impermanent_loss_risk` | Assessment indicating whether the pool exposes deposits to impermanent loss. |\n| `next_page_token` | Token to supply as page_token in the subsequent call to fetch the next page. |\n\n## Notes\n\n- Supply next_page_token as the page_token query value alongside identical filters to fetch the next page.\n- Each page yields 20 pool entries, with access capped at 600 total pools across all pages.\n- Sorting defaults to total value locked (tvl) unless explicitly set to apy.\n- Set stablecoin_only to true to exclude non-stablecoin pools from results.\n\n## Pricing\n\n$0.010854 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/defi-yields",
+  "created_at": "2026-12-27T17:48:09.973Z"
+}

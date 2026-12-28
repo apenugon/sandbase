@@ -1,0 +1,76 @@
+{
+  "name": "youku/episodes",
+  "display_name": "Youku Episode Search",
+  "type": "api",
+  "vendor": "Youku",
+  "vendor_slug": "youku",
+  "description": "Search for episodes of a show on Youku using a title keyword and retrieve episode titles, durations, and playback URLs.",
+  "tags": [
+    "api",
+    "youku",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "youku",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/youku/episodes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 100 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "甄嬛传",
+        "description": "The show's title; the full title keeps other shows out."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.036 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.036,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.036
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.036
+      }
+    ]
+  },
+  "readme": "# Youku Episode Search API\n\nThis endpoint returns episode listings from the first screen of Youku search results for a specified show title. It requires a title keyword and accepts an optional count limit between 1 and 100. Results include unique video IDs, runtimes, sequence numbers, and thumbnail URLs.\n\n## Use cases\n\n- Extract direct video playback URLs and IDs for a television series.\n- Verify the runtime and sequencing of available episodes for a specific program.\n- Retrieve episode thumbnail images for media catalog displays.\n- Track the availability of episodes matching a specific title keyword.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/youku/episodes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"甄嬛传\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The show's title; the full title keeps other shows out. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"episodes\",\n  \"count\": 100,\n  \"platform\": \"youku\",\n  \"results\": [\n    {\n      \"duration_sec\": 2705,\n      \"duration_seconds\": 2705,\n      \"id\": \"XMzcxNDY5ODQ4\",\n      \"order\": 1,\n      \"platform\": \"youku\",\n      \"rank\": 1,\n      \"section\": \"正片\",\n      \"thumbnail_url\": \"https://vthumb.ykimg.com/054101015CDA9CC3ADD50D12272D5094\",\n      \"title\": \"甄嬛传 01\",\n      \"url\": \"https://v.youku.com/v_show/id_XMzcxNDY5ODQ4.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of results returned in the response. |\n| `results[].id` | The unique identifier of the video episode. |\n| `results[].title` | The title of the episode. |\n| `results[].order` | The sequential order number of the episode. |\n| `results[].duration_seconds` | The duration of the episode in seconds. |\n| `results[].section` | The segment classification of the video, such as main feature. |\n| `results[].thumbnail_url` | The URL of the episode thumbnail image. |\n| `results[].url` | The web URL to stream the episode on Youku. |\n\n## Notes\n\n- Providing the full, exact title in the keyword parameter helps exclude other shows with similar names.\n- The limit parameter accepts integer values from 1 to 100 and defaults to 100.\n- Results only reflect items appearing on the first screen of Youku search results.\n\n## Pricing\n\n$0.036 per block of 100 rows: the default 100 rows cost $0.036, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/youku/episodes",
+  "created_at": "2026-12-27T14:29:22.843Z"
+}

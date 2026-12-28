@@ -1,0 +1,62 @@
+{
+  "name": "soundcloud/related-tracks",
+  "display_name": "SoundCloud Related Tracks",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List recommended and related tracks for a given SoundCloud track ID. Returns track metadata, artist details, and engagement statistics for up to 20 tracks.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/related-tracks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "track_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "track_id": {
+        "type": "string",
+        "description": "The track's numeric ID, the id on search, artist_tracks or tag rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Related Tracks API\n\nThis endpoint returns up to 20 tracks recommended by SoundCloud based on a source track. It requires a numeric track ID and accepts an optional limit parameter to restrict the result count. Each result includes track metadata, playback stats, tags, and artist profile details.\n\n## Use cases\n\n- Build automated music recommendation playlists based on a currently playing track.\n- Discover similar artists and remixes within specific music genres.\n- Analyze engagement metrics across related songs to benchmark track performance.\n- Generate dynamic 'up next' audio queues in custom media player applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/related-tracks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"track_id\": \"1785749355\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `track_id` | string | Yes | The track's numeric ID, the id on search, artist_tracks or tag rows. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"related_tracks\",\n  \"count\": 20,\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artist_avatar_url\": \"https://i1.sndcdn.com/avatars-WcwubmVksOt3wMj8-s1Cyfw-large.jpg\",\n      \"artist_follower_count\": 139244,\n      \"artist_id\": \"9591914\",\n      \"artist_name\": \"BEAUZ\",\n      \"artist_url\": \"https://soundcloud.com/beauzworld\",\n      \"artist_verified\": true,\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-yRbZBdXjxsElwHqz-JTQNrQ-large.jpg\",\n      \"comment_count\": 418,\n      \"download_count\": 0,\n      \"duration_sec\": 160,\n      \"duration_seconds\": 160,\n      \"genre\": \"Hard Techno\",\n      \"id\": \"1675325427\",\n      \"license\": \"all-rights-reserved\",\n      \"like_count\": 113084,\n      \"platform\": \"soundcloud\",\n      \"play_count\": 3959578,\n      \"posted_at\": \"2023-11-27T04:27:57+00:00\",\n      \"repost_count\": 13267,\n      \"tags\": [\n        \"hard techno\"\n      ],\n      \"text\": \"Download extended mix:\\nhttps://hypeddit.com/beauz/myhumps\\n\\nListen on YouTube:\\nhttps://www.youtube.com/watch?v=d-z-0Z9zeeY\",\n      \"title\": \"My Humps (BEAUZ Hard Techno Remix)\",\n      \"url\": \"https://soundcloud.com/beauzworld/my-humps-beauz-hard-techno-remix-1\",\n      \"waveform_url\": \"https://wave.sndcdn.com/3NEsaDd3gZLX_m.json\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of related tracks returned in the response. |\n| `results[].id` | Numeric identifier of the related track. |\n| `results[].title` | Title of the recommended track. |\n| `results[].artist_name` | Display name of the artist who posted the track. |\n| `results[].genre` | Primary music genre tag assigned to the track. |\n| `results[].play_count` | Total number of plays recorded for the track. |\n| `results[].like_count` | Total number of user likes received by the track. |\n| `results[].duration_seconds` | Track length measured in seconds. |\n\n## Notes\n\n- Pass track_id as a string containing the numeric track identifier.\n- The endpoint returns at most 20 related tracks in a single response.\n- The optional limit parameter restricts the count of returned results without fetching additional items.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/related-tracks",
+  "created_at": "2026-12-27T17:56:20.447Z"
+}

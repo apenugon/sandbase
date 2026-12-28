@@ -1,0 +1,75 @@
+{
+  "name": "eventbrite/events-by-date",
+  "display_name": "Eventbrite Events by Date",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List Eventbrite events happening within relative timeframes such as today, this weekend, or this month. Filter listings by location slug, category, or keyword.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/events-by-date"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "date_range"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Only events that match these words, 1 to 100 characters; leave it out for all."
+      },
+      "category": {
+        "type": "string",
+        "description": "Only one category, such as music or business; event_categories lists them all. Every category by default."
+      },
+      "location": {
+        "type": "string",
+        "description": "Eventbrite place slug, a city such as tx--austin or a country such as united-kingdom; united-states by default."
+      },
+      "date_range": {
+        "type": "string",
+        "example": "this-weekend",
+        "description": "When the event takes place: today, tomorrow, this-weekend, this-week, next-week or this-month, in the event's local time."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002459)",
+    "formula_variables": [],
+    "reference_price": 0.002459,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002459
+      }
+    ]
+  },
+  "readme": "# Eventbrite Events by Date API\n\nThis API returns Eventbrite event listings scheduled for specific periods like today, tomorrow, this weekend, next week, or this month. It accepts a date range alongside optional filters for event category, search keywords, and city or country location slugs. Each entry includes venue addresses, start and end times, organizer identifiers, and ticket links.\n\n## Use cases\n\n- Discover local entertainment and activities scheduled for the upcoming weekend.\n- Aggregate upcoming business conferences happening in a specific city next week.\n- Monitor live concerts and nightlife taking place on the current date.\n- Populate regional tourism directories with upcoming walking tours and museum exhibitions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/events-by-date\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"date_range\": \"this-weekend\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date_range` | string | Yes | When the event takes place: today, tomorrow, this-weekend, this-week, next-week or this-month, in the event's local time. |\n| `category` | string | No | Only one category, such as music or business; event_categories lists them all. Every category by default. |\n| `keyword` | string | No | Only events that match these words, 1 to 100 characters; leave it out for all. |\n| `location` | string | No | Eventbrite place slug, a city such as tx--austin or a country such as united-kingdom; united-states by default. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"events_by_date\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.DzdO4g4KY9UBpFZHNTuhbi5qn_-yyLsK1_865NJKSHTDMd8NLG4sxHmqAMpdHIsnfQQP0rO2rJpt_jzuP4-fOZ5ilxMrUB4HeSVt6lP-QS_f1dX_KHOuOFITvDMJlGQwfCL_vi2QkD_eUB9kZV9bcKBU9...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"address\": \"2300 East Ocean Boulevard, Long Beach, CA 90803\",\n      \"city\": \"Long Beach\",\n      \"collected_at\": \"2026-12-27T18:14:16+00:00\",\n      \"country\": \"US\",\n      \"end_date\": \"2026-12-27\",\n      \"end_time\": \"17:00\",\n      \"id\": \"2002456476225\",\n      \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1120678423%2F1376141487213%2F1%2Foriginal.20250911-002201?crop=focalpoint&fit=crop&auto=format%2...\",\n      \"is_cancelled\": false,\n      \"is_online\": false,\n      \"language\": \"en-us\",\n      \"latitude\": 33.7634611,\n      \"longitude\": -118.1648139,\n      \"organizer_id\": \"33328965995\",\n      \"platform\": \"eventbrite\",\n      \"published_at\": \"2022-10-22T20:49:26+00:00\",\n      \"rank\": 1,\n      \"region\": \"CA\",\n      \"series_id\": \"446181690447\",\n      \"start_date\": \"2026-12-27\",\n      \"start_time\": \"11:00\",\n      \"summary\": \"Plan your visit to the Long Beach Museum of Art\",\n      \"tags\": [\n        \"Design\"\n      ],\n      \"tickets_url\": \"https://www.eventbrite.com/checkout-external?eid=2002456476225\",\n      \"timezone\": \"America/Los_Angeles\",\n      \"title\": \"Long Beach Museum of Art\",\n      \"url\": \"https://www.eventbrite.com/e/long-beach-museum-of-art-tickets-2002456476225\",\n      \"venue_name\": \"Long Beach Museum of Art\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numeric identifier for the event. |\n| `results[].title` | Full title or headline of the event. |\n| `results[].summary` | Short summary describing the event. |\n| `results[].start_date` | Calendar date when the event begins, formatted as YYYY-MM-DD. |\n| `results[].start_time` | Local time when the event starts, in 24-hour format. |\n| `results[].venue_name` | Name of the venue or location hosting the event. |\n| `results[].address` | Full street address for the venue. |\n| `results[].tickets_url` | Web link to view ticket availability and checkout. |\n| `next_page_token` | Token to pass into page_token on the next request to retrieve the following page. |\n\n## Notes\n\n- The date_range parameter requires one of six relative strings: today, tomorrow, this-weekend, this-week, next-week, or this-month.\n- The location parameter expects an Eventbrite place slug such as tx--austin or united-kingdom, defaulting to united-states.\n- Each page delivers up to 20 results; fetch subsequent records by passing next_page_token as page_token with all other parameters identical.\n\n## Pricing\n\n$0.002459 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/events-by-date",
+  "created_at": "2026-12-27T15:12:59.81Z"
+}

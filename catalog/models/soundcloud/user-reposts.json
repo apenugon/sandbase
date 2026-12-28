@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/user-reposts",
+  "display_name": "SoundCloud Account Reposts",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List tracks and playlists reposted by a specific SoundCloud user using their profile URL or user ID.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/user-reposts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/flume",
+        "description": "An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Account Reposts API\n\nRetrieve tracks and playlists reposted by a target SoundCloud account, sorted with the newest reposts first. Pass a user profile link, a track link, or a numeric account ID to retrieve repost events. Responses return up to 20 items per page with tokens for pagination.\n\n## Use cases\n\n- Track music recommendations and track curations shared by specific artists.\n- Monitor cross-promotional activity between affiliated music producers and record labels.\n- Analyze an account's music preferences and listening history over time.\n- Catalog reposted content for automated playlist aggregation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/user-reposts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/flume\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_reposts\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.aY5zICtQLXcq0jM-bH-AI4GbHNgucd8azV8LI9TmXKXKRZ0GG3WVMa_zjQnhb9EgmqyyDTO7WdbI6rPMuIZidNUGbad7jLho6brBvYeFIO2Mv7DYJ7gQ6lmU2_GYFZkKbBxDbE3aI-aD9DL0Rv1sisihP...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-000245623801-hbb00y-large.jpg\",\n      \"display_name\": \"Flume\",\n      \"duration_sec\": 3695,\n      \"duration_seconds\": 3695,\n      \"event_type\": \"track-repost\",\n      \"genre\": \"Hip-hop & Rap\",\n      \"id\": \"0000015e-e996-5c78-ffff-ffffed2b3704\",\n      \"like_count\": 5412,\n      \"platform\": \"soundcloud\",\n      \"play_count\": 277547,\n      \"posted_at\": \"2017-10-04T22:51:39+00:00\",\n      \"target_id\": \"345396708\",\n      \"target_type\": \"track\",\n      \"title\": \"HWLS - I MIGHT BE DEAD MIXTAPE\",\n      \"url\": \"https://soundcloud.com/futureclassic/hwls-i-might-be-dead-mixtape\",\n      \"user_id\": \"2976616\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | The title of the reposted track or playlist. |\n| `results[].url` | The direct SoundCloud URL of the reposted track or playlist. |\n| `results[].posted_at` | The date and time when the account reposted the item. |\n| `results[].display_name` | The display name of the account that reposted the item. |\n| `results[].user_id` | The numeric ID of the account that reposted the item. |\n| `results[].target_id` | The unique ID of the original track or playlist. |\n| `results[].target_type` | The content type of the reposted item, such as track. |\n| `results[].play_count` | The total play count of the reposted item. |\n| `results[].like_count` | The total like count of the reposted item. |\n| `next_page_token` | The pagination token to pass as page_token in the next request to fetch the next page. |\n\n## Notes\n\n- Accepts a user profile link, a track link (evaluated as its uploader), or a numeric user ID.\n- Results return up to 20 reposted items per page in reverse chronological order.\n- The user_id and display_name fields represent the account that reposted the item, not the original creator.\n- Pass next_page_token into page_token on subsequent calls; the field is absent on the final page.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/user-reposts",
+  "created_at": "2026-12-27T17:57:58.432Z"
+}

@@ -1,0 +1,72 @@
+{
+  "name": "tesco/search",
+  "display_name": "Tesco Product Search",
+  "type": "api",
+  "vendor": "Tesco",
+  "vendor_slug": "tesco",
+  "description": "Search Tesco grocery stores across multiple regions to retrieve product listings, current prices, promotional offers, and customer ratings.",
+  "tags": [
+    "api",
+    "tesco",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tesco",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tesco/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "Coffee",
+        "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Tesco search (e.g., milk, coffee beans, or chléb)."
+      },
+      "num": {
+        "type": "string",
+        "description": "Parameter defines the number of results per page. It can be set to 24 (default) or 48."
+      },
+      "page": {
+        "type": "string",
+        "description": "Parameter defines the page number of the results (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.)."
+      },
+      "facet": {
+        "type": "string",
+        "description": "Parameter defines the filters to apply, like Tesco's filters (e.g., New, Special Offers, categories, brands, or dietary needs). It's a list of filter IDs separated by \\ | \\ | (e.g., offer:true\\ | \\ | category:Baby & Toddler for Special Offers in Baby & Toddler, or brands:Cadbury\\ | \\ | brands:TESCO for both brands). Filter IDs are available in filters[].options[].id of the results. **On tesco.com, like on Tesco, one category applies at a time, with its parent categories (e.g., category:Groceries & Essentials__Fresh Food).**"
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the sorting of the results. It defaults to relevance. Available options: relevance - Relevance (default) price_low_to_high - Price: low to high price_high_to_low - Price: high to low"
+      },
+      "tesco_domain": {
+        "type": "string",
+        "example": "tesco.com",
+        "description": "Parameter defines the Tesco online shop to search, which sets the country, language, and currency of the results. It defaults to tesco.com. Available options: tesco.com - United Kingdom (default) tesco.ie - Ireland nakup.itesco.cz - Czech Republic bevasarlas.tesco.hu - Hungary potravinydomov.itesco.sk - Slovakia"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Tesco Product Search API\n\nThis endpoint returns product listings, promotional offers, customer review scores, and pricing details from Tesco online grocery stores. It requires a text search query and supports regional domain selection for the UK, Ireland, the Czech Republic, Hungary, and Slovakia. You can also specify sorting preferences, page numbers, and facet filter parameters.\n\n## Use cases\n\n- Track grocery retail prices and loyalty discounts across product categories.\n- Monitor product availability and average customer review scores for specific brands.\n- Collect GTIN barcodes and normalized unit prices for catalog integration.\n- Compare product selections and pricing differences across UK and Central European stores.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tesco/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"Coffee\", \"tesco_domain\": \"tesco.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the query you want to search. You can use anything that you would use in a regular Tesco search (e.g., milk, coffee beans, or chléb). |\n| `tesco_domain` | string | No | Parameter defines the Tesco online shop to search, which sets the country, language, and currency of the results. It defaults to tesco.com. Available options: tesco.com - United Kingdom (default) tesco.ie - Ireland nakup.itesco.cz - Czech Republic bevasarlas.tesco.hu - Hungary potravinydomov.itesco.sk - Slovakia |\n| `sort_by` | string | No | Parameter defines the sorting of the results. It defaults to relevance. Available options: relevance - Relevance (default) price_low_to_high - Price: low to high price_high_to_low - Price: high to low |\n| `facet` | string | No | Parameter defines the filters to apply, like Tesco's filters (e.g., New, Special Offers, categories, brands, or dietary needs). It's a list of filter IDs separated by \\ / \\ / (e.g., offer:true\\ / \\ / category:Baby & Toddler for Special Offers in Baby & Toddler, or brands:Cadbury\\ / \\ / brands:TESCO for both brands). Filter IDs are available in filters[].options[].id of the results. **On tesco.com, like on Tesco, one category applies at a time, with its parent categories (e.g., category:Groceries & Essentials__Fresh Food).** |\n| `page` | string | No | Parameter defines the page number of the results (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). |\n| `num` | string | No | Parameter defines the number of results per page. It can be set to 24 (default) or 48. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"filters\": [\n    {\n      \"name\": \"New\",\n      \"options\": [\n        {\n          \"count\": 5,\n          \"id\": \"new:true\",\n          \"name\": \"New\",\n          \"serpapi_link\": \"https://serpapi.com/search.json?engine=tesco&facet=new%3Atrue&q=Coffee&tesco_domain=tesco.com\"\n        }\n      ]\n    }\n  ],\n  \"organic_results\": [\n    {\n      \"badges\": [\n        \"Clubcard Price\"\n      ],\n      \"brand\": \"NESCAFE\",\n      \"categories\": [\n        \"Groceries & Essentials\"\n      ],\n      \"extracted_price\": 7.8,\n      \"extracted_price_unit\": 41.05,\n      \"gtin\": \"08445291847248\",\n      \"link\": \"https://www.tesco.com/shop/en-GB/products/320671136\",\n      \"offers\": [\n        {\n          \"clubcard\": true,\n          \"description\": \"£5.75 Save 25% Clubcard Price\",\n          \"end_date\": \"2027-01-18\",\n          \"price_unit\": \"£30.26/kg\",\n          \"start_date\": \"2026-12-17\"\n        }\n      ],\n      \"price\": \"£7.80\",\n      \"price_unit\": \"£41.05/kg\",\n      \"product_id\": \"320671136\",\n      \"rating\": 4.6,\n      \"reviews\": 442,\n      \"serpapi_link\": \"https://serpapi.com/search.json?engine=tesco_product&product_id=320671136&tesco_domain=tesco.com\",\n      \"sponsored\": true,\n      \"thumbnail\": \"https://digitalcontent.api.tesco.com/v2/media/ghs/1d87f960-af3b-479d-9b23-78ad6cbefdcc/e5a88487-751a-40d5-a2df-e22386d84a01_110670554.jpeg?h=225&w=225\",\n      \"title\": \"Nescafe Gold Blend Decaf Instant Coffee 190g\"\n    }\n  ],\n  \"search_information\": {\n    \"organic_results_state\": \"Results for exact spelling\",\n    \"query_displayed\": \"Coffee\",\n    \"total_results\": 364\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:50 UTC\",\n    \"id\": \"6b315a4a895c9c70be37926a\",\n    \"json_endpoint\": \"https://serpapi.com/searches/r8-JujDRQQt5XxCI9azXj1NqgLhywsT-BeC327eEFi4/6b315a4a895c9c70be37926a.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/r8-JujDRQQt5XxCI9azXj1NqgLhywsT-BeC327eEFi4/6b315a4a895c9c70be37926a.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/r8-JujDRQQt5XxCI9azXj1NqgLhywsT-BeC327eEFi4/6b315a4a895c9c70be37926a.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:50 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/r8-JujDRQQt5XxCI9azXj1NqgLhywsT-BeC327eEFi4/6b315a4a895c9c70be37926a.html\",\n    \"status\": \"Success\",\n    \"tesco_url\": \"https://www.tesco.com/shop/en-GB/search?query=Coffee\",\n    \"total_time_taken\": 1.29\n  },\n  \"search_parameters\": {\n    \"engine\": \"tesco\",\n    \"q\": \"Coffee\",\n    \"tesco_domain\": \"tesco.com\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=tesco&page=2&q=Coffee&tesco_domain=tesco.com\",\n    \"other_pages\": {\n      \"10\": \"https://serpapi.com/search.json?engine=tesco&page=10&q=Coffee&tesco_domain=tesco.com\",\n      \"11\": \"https://serpapi.com/search.json?engine=tesco&page=11&q=Coffee&tesco_domain=tesco.com\",\n      \"2\": \"https://serpapi.com/search.json?engine=tesco&page=2&q=Coffee&tesco_domain=tesco.com\",\n      \"3\": \"https://serpapi.com/search.json?engine=tesco&page=3&q=Coffee&tesco_domain=tesco.com\",\n      \"4\": \"https://serpapi.com/search.json?engine=tesco&page=4&q=Coffee&tesco_domain=tesco.com\",\n      \"5\": \"https://serpapi.com/search.json?engine=tesco&page=5&q=Coffee&tesco_domain=tesco.com\",\n      \"6\": \"https://serpapi.com/search.json?engine=tesco&page=6&q=Coffee&tesco_domain=tesco.com\",\n      \"7\": \"https://serpapi.com/search.json?engine=tesco&page=7&q=Coffee&tesco_domain=tesco.com\",\n      \"8\": \"https://serpapi.com/search.json?engine=tesco&page=8&q=Coffee&tesco_domain=tesco.com\",\n      \"9\": \"https://serpapi.com/search.json?engine=tesco&page=9&q=Coffee&tesco_domain=tesco.com\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].product_id` | Unique product identifier assigned by Tesco. |\n| `organic_results[].title` | Display name and packaging size of the product. |\n| `organic_results[].brand` | Brand or manufacturer name of the item. |\n| `organic_results[].price` | Formatted retail price including the local currency symbol. |\n| `organic_results[].price_unit` | Calculated price per standardized unit of weight or volume. |\n| `organic_results[].offers[].description` | Details of active promotional discounts, including Clubcard pricing. |\n| `organic_results[].rating` | Average customer rating score out of 5. |\n| `organic_results[].reviews` | Total count of submitted customer reviews. |\n| `filters[].options[].id` | Filter identifier string used to narrow search results via the facet parameter. |\n| `search_information.total_results` | Total number of products matching the query. |\n\n## Notes\n\n- The `tesco_domain` parameter sets the regional catalog, language, and currency, defaulting to `tesco.com`.\n- Multiple filter values from `filters[].options[].id` can be joined using `||` inside the `facet` parameter.\n- Result sets paginate through the `page` parameter, and the `num` parameter accepts either 24 or 48 items per page.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tesco/search",
+  "created_at": "2026-12-27T18:19:29.933Z"
+}

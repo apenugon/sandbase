@@ -1,0 +1,59 @@
+{
+  "name": "yahoo-finance/financials",
+  "display_name": "Yahoo Finance Financial Statements",
+  "type": "api",
+  "vendor": "Yahoo Finance",
+  "vendor_slug": "yahoo-finance",
+  "description": "Retrieve comprehensive balance sheet and cash flow statements for a specified ticker symbol. The endpoint returns reporting periods alongside detailed line items such as assets, debt, liabilities, and operating cash flows.",
+  "tags": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-finance/financials"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Specifies a single Yahoo Finance ticker symbol (e.g., AAPL) with required exchange suffixes retained. It does not perform full-text company name searches. The history, financials, news, analyst, and options actions process one ticker per request to retrieve historical market data, financial statements, news items, analyst coverage, or options chains."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Yahoo Finance Financial Statements API\n\nThis endpoint provides detailed financial statements for publicly traded securities on Yahoo Finance. It delivers structured arrays for balance sheets and cash flows across multiple quarterly and annual reporting periods. Requests require a single stock ticker symbol with necessary exchange suffixes.\n\n## Use cases\n\n- Evaluate a company's liquidity and debt levels by inspecting balance sheet line items.\n- Track quarterly operating, investing, and financing cash flows to monitor capital allocation.\n- Calculate financial health metrics such as working capital and net tangible assets.\n- Audit historical share counts and shareholder equity changes across distinct financial quarters.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-finance/financials\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"AAPL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies a single Yahoo Finance ticker symbol (e.g., AAPL) with required exchange suffixes retained. It does not perform full-text company name searches. The history, financials, news, analyst, and options actions process one ticker per request to retrieve historical market data, financial statements, news items, analyst coverage, or options chains. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"financials\",\n  \"platform\": \"yahoo_finance\",\n  \"results\": {\n    \"balance_sheet\": [\n      {\n        \"accountsPayable\": 82252000000,\n        \"accountsReceivable\": 43817000000,\n        \"accumulatedDepreciation\": -77851000000,\n        \"asOfDate\": \"2026-09-30\",\n        \"availableForSaleSecurities\": 80213000000,\n        \"capitalStock\": 104815000000,\n        \"cashAndCashEquivalents\": 36305000000,\n        \"cashCashEquivalentsAndShortTermInvestments\": 56722000000,\n        \"cashEquivalents\": 3619000000,\n        \"cashFinancial\": 32686000000,\n        \"commercialPaper\": 1997000000,\n        \"commonStock\": 104815000000,\n        \"commonStockEquity\": 112093000000,\n        \"currencyCode\": \"USD\",\n        \"currentAccruedExpenses\": 6994000000,\n        \"currentAssets\": 173857000000,\n        \"currentDebt\": 11903000000,\n        \"currentDebtAndCapitalLeaseObligation\": 11903000000,\n        \"currentDeferredLiabilities\": 9636000000,\n        \"currentDeferredRevenue\": 9636000000,\n        \"currentLiabilities\": 169915000000,\n        \"finishedGoods\": 4094000000,\n        \"gainsLossesNotAffectingRetainedEarnings\": -6422000000,\n        \"goodwillAndOtherIntangibleAssets\": 20278000000,\n        \"grossPPE\": 129935000000,\n        \"incomeTaxPayable\": 5287000000,\n        \"inventory\": 14541000000,\n        \"investedCapital\": 192204000000,\n        \"investmentinFinancialAssets\": 80213000000,\n        \"investmentsAndAdvances\": 80213000000,\n        \"landAndImprovements\": 29413000000,\n        \"leases\": 16143000000,\n        \"longTermDebt\": 68208000000,\n        \"longTermDebtAndCapitalLeaseObligation\": 68208000000,\n        \"machineryFurnitureEquipment\": 84379000000,\n        \"netDebt\": 43806000000,\n        \"netPPE\": 52084000000,\n        \"netTangibleAssets\": 91815000000,\n        \"nonCurrentDeferredAssets\": 20379000000,\n        \"nonCurrentDeferredTaxesAssets\": 20379000000\n      }\n    ],\n    \"cash_flow\": [\n      {\n        \"asOfDate\": \"2026-09-30\",\n        \"beginningCashPosition\": 35934000000,\n        \"capitalExpenditure\": -9041000000,\n        \"cashDividendsPaid\": -15721000000,\n        \"cashFlowFromContinuingFinancingActivities\": -127446000000,\n        \"cashFlowFromContinuingInvestingActivities\": -17280000000,\n        \"cashFlowFromContinuingOperatingActivities\": 145097000000,\n        \"changeInAccountPayable\": 12171000000,\n        \"changeInInventory\": -8905000000,\n        \"changeInOtherCurrentAssets\": -21117000000,\n        \"changeInOtherCurrentLiabilities\": 13703000000,\n        \"changeInPayable\": 12171000000,\n        \"changeInPayablesAndAccruedExpense\": 12171000000,\n        \"changeInReceivables\": -10710000000,\n        \"changeInWorkingCapital\": -14858000000,\n        \"changesInAccountReceivables\": -3994000000,\n        \"changesInCash\": 371000000,\n        \"commonStockDividendPaid\": -15721000000,\n        \"commonStockPayments\": -86390000000,\n        \"currencyCode\": \"USD\",\n        \"depreciationAmortizationDepletion\": 13423000000,\n        \"depreciationAndAmortization\": 13423000000,\n        \"endCashPosition\": 36305000000,\n        \"financingCashFlow\": -127446000000,\n        \"freeCashFlow\": 136056000000,\n        \"investingCashFlow\": -17280000000,\n        \"issuanceOfDebt\": 0,\n        \"longTermDebtIssuance\": 0,\n        \"longTermDebtPayments\": -12396000000,\n        \"netCommonStockIssuance\": -86390000000,\n        \"netIncomeFromContinuingOperations\": 132175000000,\n        \"netInvestmentPurchaseAndSale\": -5850000000,\n        \"netIssuancePaymentsOfDebt\": -18307000000,\n        \"netLongTermDebtIssuance\": -12396000000,\n        \"netOtherFinancingCharges\": -7028000000,\n        \"netOtherInvestingChanges\": -2389000000,\n        \"netPPEPurchaseAndSale\": -9041000000,\n        \"netShortTermDebtIssuance\": -5911000000,\n        \"operatingCashFlow\": 145097000000,\n        \"otherNonCashItems\": 568000000\n      }\n    ],\n    \"income\": [\n      {\n        \"asOfDate\": \"2026-09-30\",\n        \"costOfRevenue\": 245232000000,\n        \"currencyCode\": \"USD\",\n        \"dilutedNIAvailtoComStockholders\": 132175000000,\n        \"eBIT\": 158063000000,\n        \"grossProfit\": 233602000000,\n        \"netIncome\": 132175000000,\n        \"netIncomeCommonStockholders\": 132175000000,\n        \"netIncomeContinuousOperations\": 132175000000,\n        \"netIncomeFromContinuingAndDiscontinuedOperation\": 132175000000,\n        \"netIncomeFromContinuingOperationNetMinorityInterest\": 132175000000,\n        \"netIncomeIncludingNoncontrollingInterests\": 132175000000,\n        \"normalizedEBITDA\": 171486000000,\n        \"normalizedIncome\": 132175000000,\n        \"operatingExpense\": 75539000000,\n        \"operatingIncome\": 158063000000,\n        \"operatingRevenue\": 478834000000,\n        \"otherIncomeExpense\": 1174000000,\n        \"otherNonOperatingIncomeExpenses\": 1174000000,\n        \"periodType\": \"12M\",\n        \"pretaxIncome\": 159237000000,\n        \"reconciledCostOfRevenue\": 245232000000,\n        \"reconciledDepreciation\": 13423000000,\n        \"researchAndDevelopment\": 45765000000,\n        \"sellingGeneralAndAdministration\": 29774000000,\n        \"taxEffectOfUnusualItems\": 0,\n        \"taxProvision\": 27062000000,\n        \"taxRateForCalcs\": 0.17,\n        \"totalExpenses\": 320771000000,\n        \"totalOperatingIncomeAsReported\": 158063000000\n      }\n    ],\n    \"platform\": \"yahoo_finance\",\n    \"symbol\": \"AAPL\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Specifies the category of financial data returned by the system. |\n| `platform` | Identifies the source platform for the financial records. |\n| `results.balance_sheet[].asOfDate` | Indicates the statement ending date for the corresponding balance sheet entry. |\n| `results.balance_sheet[].periodType` | Designates the reporting span of the entry, such as quarterly (3M) or annual (12M). |\n| `results.balance_sheet[].totalAssets` | Total value of all current and non-current assets owned by the entity. |\n| `results.balance_sheet[].stockholdersEquity` | Total net worth belonging to the company's equity holders. |\n| `results.cash_flow[].cashFlowFromContinuingOperatingActivities` | Net cash generated or used by core operational activities during the period. |\n| `results.cash_flow[].freeCashFlow` | Operating cash flow remaining after deducting capital expenditures. |\n| `results.cash_flow[].endCashPosition` | Cash and cash equivalents held at the conclusion of the statement period. |\n\n## Notes\n\n- Requires a single valid ticker symbol in the 'keyword' field; company name searches are not supported.\n- Exchange suffixes must be included for international tickers.\n- Results contain both quarterly (3M) and twelve-month (12M) reporting intervals.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-finance/financials",
+  "created_at": "2026-12-27T13:44:12.702Z"
+}

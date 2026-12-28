@@ -1,0 +1,60 @@
+{
+  "name": "huggingface/daily-papers",
+  "display_name": "Hugging Face Daily Papers",
+  "type": "api",
+  "vendor": "Hugging Face",
+  "vendor_slug": "huggingface",
+  "description": "List ranked daily academic papers from Hugging Face for a specified date or the latest issue.",
+  "tags": [
+    "api",
+    "huggingface",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "huggingface",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/huggingface/daily-papers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "date": {
+        "type": "string",
+        "description": "Optional: the Daily Papers day, YYYY-MM-DD; the latest issue when left out."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Hugging Face Daily Papers API\n\nThis endpoint returns a ranked list of featured research papers from Hugging Face Daily Papers, including titles, abstracts, arXiv IDs, and community engagement metrics. It accepts an optional calendar date and an optional item limit. When no date is provided, it outputs the most recent available daily collection.\n\n## Use cases\n\n- Track emerging machine learning research trends on a day-to-day basis.\n- Aggregate community upvote and comment metrics for recent arXiv releases.\n- Build automated notification digests for top-ranked daily AI papers.\n- Archive historical daily rankings to analyze topic popularity over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/huggingface/daily-papers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date` | string | No | Optional: the Daily Papers day, YYYY-MM-DD; the latest issue when left out. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"daily_papers\",\n  \"count\": 20,\n  \"platform\": \"huggingface\",\n  \"results\": [\n    {\n      \"arxiv_url\": \"https://arxiv.org/abs/2612.41052\",\n      \"authors\": [\n        \"Lngel Kyo\"\n      ],\n      \"collected_at\": \"2026-12-27T14:52:30+00:00\",\n      \"comment_count\": 2,\n      \"id\": \"2612.41052\",\n      \"like_count\": 0,\n      \"platform\": \"huggingface\",\n      \"posted_at\": \"2026-12-23T19:00:00+00:00\",\n      \"rank\": 1,\n      \"summary\": \"GPU-parallel controllers for contact-rich manipulation face three coupled failure modes. Planners exploit deterministic 4-bit quantization staircases to hall...\",\n      \"thumbnail_url\": \"https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41052.png\",\n      \"title\": \"PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models\",\n      \"url\": \"https://huggingface.co/papers/2612.41052\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of paper entries returned in the response. |\n| `results[].id` | The arXiv identifier for the paper. |\n| `results[].title` | The full title of the paper. |\n| `results[].summary` | The abstract or short text summary of the paper. |\n| `results[].rank` | The numerical position of the paper in that day's featured ranking. |\n| `results[].like_count` | The total number of upvotes the paper received on Hugging Face. |\n| `results[].comment_count` | The number of user comments posted on the paper entry. |\n| `results[].url` | The web link to the paper's discussion page on Hugging Face. |\n| `results[].arxiv_url` | The direct web link to the paper's abstract page on arXiv. |\n| `results[].authors[]` | The names of individual authors credited on the paper. |\n\n## Notes\n\n- Input dates must follow the YYYY-MM-DD format; omitting the date returns the latest issue.\n- A single query returns up to 20 papers and does not support pagination.\n- The limit parameter caps the returned array length and does not retrieve additional records beyond the daily set.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/huggingface/daily-papers",
+  "created_at": "2026-12-27T13:14:49.937Z"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "google-play/similar-apps",
+  "display_name": "Google Play Similar Apps",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "List applications that Google Play suggests as similar to a given Android app package.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/similar-apps"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_id"
+    ],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "example": "com.whatsapp",
+        "description": "The Android package name from the ?id= value of a Play Store URL, such as com.example.app. It is not an Apple App Store numeric ID. Pass the package name, not the full Play URL."
+      },
+      "country": {
+        "type": "string",
+        "description": "Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "language": {
+        "type": "string",
+        "description": "Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Pagination token: pass back next_page_token from the previous response to get the next page; omit it for the first page. Keep every other parameter unchanged. Tokens last 24 hours and each page is one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# Google Play Similar Apps API\n\nThis endpoint returns the list of similar applications shown on a target app's Google Play store listing. It requires an Android package name and supports optional country and language filtering. Results include up to 50 apps per page ordered by store relevance.\n\n## Use cases\n\n- Identify direct store competitors displayed on an application's listing page.\n- Monitor shifts in algorithmic recommendations across different country storefronts.\n- Benchmark review scores and install tiers against closely related apps.\n- Discover market alternatives within specific app categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/similar-apps\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_id\": \"com.whatsapp\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_id` | string | Yes | The Android package name from the ?id= value of a Play Store URL, such as com.example.app. It is not an Apple App Store numeric ID. Pass the package name, not the full Play URL. |\n| `country` | string | No | Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted. |\n| `language` | string | No | Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language. |\n| `page_token` | string | No | Pagination token: pass back next_page_token from the previous response to get the next page; omit it for the first page. Keep every other parameter unchanged. Tokens last 24 hours and each page is one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"similar_apps\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.9NgP2Haow-PLwcaux6rFfiFhmyBB9Yck1jOE6InHZ988QBpr55O3eXrUJrhsc9ACNmjc-vDsDC_hiLdq7bTEDVM-NoOEmhGFkeajxyXvCx3k8jCAlBpY90BmHubl5UmkMMkFuYYfkN-f2Qs3HqMz2LvVm...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_play\",\n  \"results\": [\n    {\n      \"app_id\": \"com.facebook.katana\",\n      \"category\": \"Social\",\n      \"collected_at\": \"2026-12-27T14:51:43+00:00\",\n      \"content_rating\": \"Teen\",\n      \"currency\": \"USD\",\n      \"description\": \"Where real people propel your curiosity. Whether you’re thrifting gear, showing reels to that group who gets it, or sharing laughs over fun images reimagined...\",\n      \"developer\": \"Meta Platforms, Inc.\",\n      \"icon_url\": \"https://play-lh.googleusercontent.com/12KEJDhgk6oyE1VgmfCuFzFrQripZ_endElbvEhU1rZawQgV3RI-v3II8fDslI1sdC_WKBkmtxS3jxuIihk33Q\",\n      \"installs\": \"10,000,000,000+\",\n      \"is_free\": true,\n      \"min_installs\": 10000000000,\n      \"name\": \"Facebook\",\n      \"platform\": \"google_play\",\n      \"price\": 0,\n      \"rank\": 1,\n      \"score\": 4.562788,\n      \"url\": \"https://play.google.com/store/apps/details?id=com.facebook.katana\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].app_id` | The Android package identifier of the suggested app. |\n| `results[].name` | The display name of the suggested app. |\n| `results[].developer` | The name of the app developer or publisher. |\n| `results[].rank` | The position of the app in the recommendation list starting from 1. |\n| `results[].score` | The average star rating out of 5. |\n| `results[].installs` | The formatted install range displayed on Google Play. |\n| `results[].min_installs` | The numerical lower bound of total installs. |\n| `results[].category` | The primary store category assigned to the app. |\n| `next_page_token` | The token to provide as page_token to retrieve the next page of results. |\n\n## Notes\n\n- Provide the Android package name in app_id rather than a full URL or numeric store identifier.\n- Pass next_page_token into page_token to fetch additional pages while keeping all other query parameters unchanged.\n- If an app has no suggestions on Google Play, the results array will be empty.\n- The country parameter defaults to us and language defaults to en.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/similar-apps",
+  "created_at": "2026-12-27T13:09:30.479Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/artist-top-tracks",
+  "display_name": "SoundCloud Artist Top Tracks",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "Get up to 20 of an artist's most played tracks on SoundCloud using an artist profile URL, track URL, or user ID.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/artist-top-tracks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/flume",
+        "description": "An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Artist Top Tracks API\n\nRetrieve an artist's highest-performing tracks on SoundCloud along with stream metrics, engagement counts, and track metadata. Input an artist profile link, an individual track link, or a numeric artist ID. An optional limit parameter restricts the total number of tracks returned.\n\n## Use cases\n\n- Identify an artist's most popular songs for music research and trend analysis.\n- Generate playlists featuring a musician's signature hits.\n- Assess listener engagement and total play counts for talent evaluation.\n- Display top track rankings on third-party music discovery profiles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/artist-top-tracks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/flume\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_top_tracks\",\n  \"count\": 20,\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artist_avatar_url\": \"https://i1.sndcdn.com/avatars-sAZPcKyZpXJ0J0u5-JHfNSg-large.jpg\",\n      \"artist_follower_count\": 2229597,\n      \"artist_id\": \"2976616\",\n      \"artist_name\": \"Flume\",\n      \"artist_url\": \"https://soundcloud.com/flume\",\n      \"artist_verified\": true,\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-000143264206-mtz96c-large.jpg\",\n      \"comment_count\": 5169,\n      \"download_count\": 0,\n      \"duration_sec\": 235,\n      \"duration_seconds\": 235,\n      \"genre\": \"SKIN\",\n      \"id\": \"242136202\",\n      \"license\": \"all-rights-reserved\",\n      \"like_count\": 1208255,\n      \"platform\": \"soundcloud\",\n      \"play_count\": 73855576,\n      \"posted_at\": \"2016-01-15T19:58:21+00:00\",\n      \"repost_count\": 152386,\n      \"tags\": [\n        \"Electronic\"\n      ],\n      \"text\": \"NEW MUSIC! 'Never Be Like You feat. Kai'. We were sending ideas back and forth online, then met up in NYC and this is what we did.\\n\\nOrder the Skin vinyl at h...\",\n      \"title\": \"Never Be Like You feat. Kai\",\n      \"url\": \"https://soundcloud.com/flume/never-be-like-you-feat-kai\",\n      \"waveform_url\": \"https://wave.sndcdn.com/MbBdtPjFhZLX_m.json\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique numeric identifier of the track. |\n| `results[].title` | The title of the track. |\n| `results[].artist_name` | The display name of the artist who uploaded the track. |\n| `results[].play_count` | The total number of times the track has been played. |\n| `results[].like_count` | The total number of likes the track has accumulated. |\n| `results[].repost_count` | The total number of reposts for the track. |\n| `results[].duration_seconds` | The total length of the track in seconds. |\n| `results[].posted_at` | The date and time when the track was uploaded in UTC. |\n\n## Notes\n\n- Accepts a full artist profile URL, a track URL (which resolves to the uploader), or a numeric user ID.\n- Returns up to 20 top tracks per query.\n- Setting the limit parameter trims the output results but does not fetch additional pages.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/artist-top-tracks",
+  "created_at": "2026-12-27T17:55:59.516Z"
+}

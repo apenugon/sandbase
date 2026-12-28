@@ -1,0 +1,59 @@
+{
+  "name": "natural-hazards/airport-briefing",
+  "display_name": "Natural Hazards Airport Weather Summary",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "Look up current weather observations and terminal forecasts for an airport using its IATA or ICAO code. Returns raw and parsed METAR and TAF data along with airfield location details.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/airport-briefing"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "airport_code"
+    ],
+    "properties": {
+      "airport_code": {
+        "type": "string",
+        "example": "PVG",
+        "description": "One ICAO code such as ZSPD or IATA code such as PVG. An unknown airport returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001249)",
+    "formula_variables": [],
+    "reference_price": 0.001249,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001249
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Airport Weather Summary API\n\nThis endpoint returns current aviation weather reports for a single airport, including raw METAR and TAF reports, flight categories, and decoded weather metrics. The request requires a single IATA or ICAO airport identifier. All returned weather data is intended for reference only and not for flight planning or safety operations.\n\n## Use cases\n\n- Display current surface weather conditions and flight categories on transit dashboards.\n- Monitor wind speed, temperature, and visibility readings across regional airfields.\n- Inspect raw METAR and TAF text reports for operational weather analysis.\n- Track barometric pressure and dew point values for environmental monitoring.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/airport-briefing\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"airport_code\": \"PVG\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `airport_code` | string | Yes | One ICAO code such as ZSPD or IATA code such as PVG. An unknown airport returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"airport_briefing\",\n  \"platform\": \"natural_hazards\",\n  \"results\": {\n    \"airport_name\": \"Shanghai Pudong International Airport\",\n    \"altimeter_hpa\": 1028,\n    \"attribution\": \"Aviation weather data from NOAA Aviation Weather Center (https://aviationweather.gov); for informational reference, not an official flight briefing product.\",\n    \"collected_at\": \"2026-12-27T14:54:01+00:00\",\n    \"country_code\": \"CN\",\n    \"dewpoint_c\": -6,\n    \"elevation_ft\": 13,\n    \"flight_category\": \"VFR\",\n    \"iata\": \"PVG\",\n    \"icao\": \"ZSPD\",\n    \"latitude\": 31.1434,\n    \"license\": \"US-Public-Domain\",\n    \"longitude\": 121.805,\n    \"metar_raw\": \"METAR ZSPD 271430Z 18002MPS 150V220 CAVOK M01/M06 Q1028 NOSIG\",\n    \"metar_report_at\": \"2026-12-27T14:30:00+00:00\",\n    \"municipality\": \"Shanghai (Pudong)\",\n    \"platform\": \"natural_hazards\",\n    \"source\": \"noaa_awc\",\n    \"taf_issue_at\": \"2026-12-27T09:03:00+00:00\",\n    \"taf_raw\": \"TAF ZSPD 270903Z 2712/2818 25004MPS 8000 SCT030 TX11/2806Z TN00/2722Z TN02/2818Z\",\n    \"temp_c\": -1,\n    \"visibility_miles\": \"6+\",\n    \"wind_dir_deg\": 180,\n    \"wind_speed_kt\": 4\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.airport_name` | Official name of the airport. |\n| `results.flight_category` | Operational flight rules category, such as VFR or IFR. |\n| `results.metar_raw` | Raw METAR surface observation text report. |\n| `results.taf_raw` | Raw Terminal Aerodrome Forecast text report. |\n| `results.temp_c` | Current air temperature in degrees Celsius. |\n| `results.dewpoint_c` | Current dew point temperature in degrees Celsius. |\n| `results.wind_speed_kt` | Reported wind speed in knots. |\n| `results.visibility_miles` | Reported surface horizontal visibility in statute miles. |\n\n## Notes\n\n- The airport_code parameter accepts either a 3-letter IATA code or a 4-letter ICAO code.\n- Supplying an unknown or invalid airport code returns an empty result.\n- Reported data is intended for informational reference only and must not be used for navigation or flight planning.\n\n## Pricing\n\n$0.001249 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/airport-briefing",
+  "created_at": "2026-12-27T13:18:29.241Z"
+}

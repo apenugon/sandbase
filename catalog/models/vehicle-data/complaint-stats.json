@@ -1,0 +1,81 @@
+{
+  "name": "vehicle-data/complaint-stats",
+  "display_name": "Vehicle Data Complaint Statistics",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "List aggregated safety complaints, crashes, fires, injuries, and fatalities grouped by vehicle make, model, or component.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/complaint-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "make": {
+        "type": "string",
+        "description": "Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 100 rows."
+      },
+      "group_by": {
+        "type": "string",
+        "description": "What to count by: make (default) or component; recall_stats also takes model_year, and complaint_stats takes model."
+      },
+      "min_model_year": {
+        "type": "integer",
+        "description": "Count only vehicles of this model year or later, a four-digit year such as 2015."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.045
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Complaint Statistics API\n\nRetrieve aggregated owner complaint records filed for vehicles registered in the United States. The endpoint tabulates unverified owner reports along with associated crash, fire, injury, and death counts. Requests accept filters for vehicle make and minimum model year, grouping the top records by make, model, or component.\n\n## Use cases\n\n- Compare reported incident counts across major automobile manufacturers.\n- Identify which vehicle components trigger the highest incident and fire reports for a make.\n- Rank vehicle models within a brand by injury and crash frequency.\n- Review complaint volumes for vehicles manufactured after a specific model year.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/complaint-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group_by` | string | No | What to count by: make (default) or component; recall_stats also takes model_year, and complaint_stats takes model. |\n| `make` | string | No | Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes. |\n| `min_model_year` | integer | No | Count only vehicles of this model year or later, a four-digit year such as 2015. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"complaint_stats\",\n  \"count\": 100,\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Public safety recall, complaint, and defect investigation data from U.S. DOT NHTSA ODI bulk files (https://static.nhtsa.gov/odi/ffdd/).\",\n      \"collected_at\": \"2026-12-27T14:59:09+00:00\",\n      \"complaint_count\": 38852,\n      \"crash_count\": 1183,\n      \"data_updated_at\": \"2026-12-26\",\n      \"death_total\": 26,\n      \"fire_count\": 494,\n      \"group_by\": \"make\",\n      \"group_key\": \"FORD\",\n      \"injured_total\": 1188,\n      \"license\": \"US-Public-Domain\",\n      \"platform\": \"vehicle_data\",\n      \"rank\": 1,\n      \"source\": \"nhtsa_odi\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier of the executed API action. |\n| `count` | Number of records returned in the response list. |\n| `results[].group_key` | Name of the make, model, or component being aggregated. |\n| `results[].group_by` | Aggregation criteria applied to the query. |\n| `results[].rank` | Position of the group based on total complaint volume. |\n| `results[].complaint_count` | Total count of owner complaints filed for the group. |\n| `results[].crash_count` | Total number of vehicle crashes reported within the complaints. |\n| `results[].fire_count` | Total number of vehicle fires reported within the complaints. |\n| `results[].injured_total` | Total count of injuries reported by vehicle owners. |\n| `results[].death_total` | Total count of fatalities reported by vehicle owners. |\n\n## Notes\n\n- Requests return up to 100 rows per query.\n- Grouping by model requires supplying a make filter.\n- Data reflects raw owner reports and is not adjusted for total vehicle sales volume.\n\n## Pricing\n\n$0.045 per block of 100 rows: the default 100 rows cost $0.045, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/complaint-stats",
+  "created_at": "2026-12-27T13:36:17.761Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "pinterest/product-categories",
+  "display_name": "Pinterest Product Categories",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List the taxonomy of Pinterest product categories including category identifiers, hierarchical relationships, and display ranks without requiring input parameters.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/product-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest Product Categories API\n\nThis endpoint returns the directory of shopping categories used on Pinterest. Each record includes category names, hierarchy levels, parent identifiers, and associated child category identifiers. The endpoint accepts an empty request with no parameters.\n\n## Use cases\n\n- Map internal e-commerce inventory categories to standard Pinterest catalog classifications.\n- Build hierarchical category navigation trees for catalog feed configuration.\n- Track category taxonomy structures across Pinterest shopping features.\n- Normalize product metadata against official Pinterest category identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/product-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_categories\",\n  \"count\": 383,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"child_ids\": [\n        \"1221\"\n      ],\n      \"collected_at\": \"2026-12-27T18:15:25+00:00\",\n      \"id\": \"1003\",\n      \"level\": 2,\n      \"name\": \"Accessories\",\n      \"parent_id\": \"1181\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of product categories returned in the response. |\n| `results[].id` | The unique identifier for the category. |\n| `results[].name` | The display name of the product category. |\n| `results[].level` | The hierarchical depth level of the category in the taxonomy tree. |\n| `results[].parent_id` | The unique identifier of the direct parent category. |\n| `results[].child_ids[]` | The category identifier of a subcategory nested directly under this category. |\n| `results[].rank` | The ordering position of the category at its current hierarchy level. |\n| `results[].collected_at` | The timestamp indicating when the category record was retrieved. |\n\n## Notes\n\n- No request parameters or body arguments are required.\n- Category hierarchy is structured through parent_id and child_ids associations.\n- The full list of available categories is returned in a single response array.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/product-categories",
+  "created_at": "2026-12-27T17:36:12.994Z"
+}

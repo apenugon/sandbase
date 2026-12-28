@@ -1,0 +1,63 @@
+{
+  "name": "douban/subject-collection",
+  "display_name": "Douban Official Charts and Rankings",
+  "type": "api",
+  "vendor": "Douban",
+  "vendor_slug": "douban",
+  "description": "Retrieve ranked entries from official Douban charts and collections using a collection identifier.",
+  "tags": [
+    "api",
+    "douban",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "douban",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douban/subject-collection"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "collection_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 entries per page. Each page is one call; the last page has no next_page_token."
+      },
+      "collection_id": {
+        "type": "string",
+        "example": "movie_top250",
+        "description": "An official Douban chart or list, such as movie_top250 (Top 250 films), movie_showing (in cinemas now), movie_hot_gaia (popular films), tv_hot (popular TV), book_bestseller (bestselling books), book_nonfiction (new nonfiction) or music_single (popular music)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Douban Official Charts and Rankings API\n\nThis endpoint returns ranked media entries from official Douban lists such as top movies, current theatrical releases, hot TV shows, and bestselling books. It requires a valid collection identifier and accepts an optional page token for subsequent pages.\n\n## Use cases\n\n- Displaying the top 250 highest-rated films inside an entertainment catalog.\n- Tracking popular movies currently screening in theaters.\n- Monitoring weekly bestselling books and popular music singles.\n- Auditing rating counts and scores across trending television series.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douban/subject-collection\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"collection_id\": \"movie_top250\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `collection_id` | string | Yes | An official Douban chart or list, such as movie_top250 (Top 250 films), movie_showing (in cinemas now), movie_hot_gaia (popular films), tv_hot (popular TV), book_bestseller (bestselling books), book_nonfiction (new nonfiction) or music_single (popular music). |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 entries per page. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"subject_collection\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.uizjkJt3QjttEPtpO-uWBYz8qH1-8Yy9yrBXGePwHztz6ppl78F1xy1OwKMW4Tc6KlCvLCh7ryTebVnGZWG-YoQl6Y3z0F9TO35gMmmp1s94TlPxsyqQISGUzrQdEoqFlwKjHhPzIlo2M6dCNDuwJWjVG...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"douban\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:13:56+00:00\",\n      \"collection_title\": \"豆瓣电影 Top250\",\n      \"cover_url\": \"https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2936346968.jpg\",\n      \"excerpt\": \"希望让人自由。\",\n      \"has_online_watch\": true,\n      \"id\": \"1292052\",\n      \"info_label\": \"1994 / 美国 / 剧情 犯罪 / 弗兰克·德拉邦特 / 蒂姆·罗宾斯 摩根·弗里曼\",\n      \"platform\": \"douban\",\n      \"rank\": 1,\n      \"rating\": 9.7,\n      \"rating_count\": 3376315,\n      \"rating_scale\": 10,\n      \"subject_type\": \"movie\",\n      \"title\": \"肖申克的救赎\",\n      \"url\": \"https://movie.douban.com/subject/1292052/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the Douban subject item. |\n| `results[].title` | Title of the media subject. |\n| `results[].rank` | Numerical position of the item within the ranking list. |\n| `results[].rating` | Average user rating score out of the maximum rating scale. |\n| `results[].rating_count` | Total count of user ratings submitted for the item. |\n| `results[].info_label` | Metadata summary showing release year, region, genre, directors, and cast. |\n| `results[].cover_url` | Direct URL to the poster or cover image. |\n| `next_page_token` | Pagination token required to fetch the next set of results. |\n\n## Notes\n\n- Valid `collection_id` values include options such as movie_top250, movie_showing, tv_hot, and book_bestseller.\n- Results contain up to 20 entries per page in chart order.\n- Omit `page_token` on the first call, then pass `next_page_token` to advance through subsequent pages.\n- The final page omits `next_page_token` and marks `pagination.has_more` as false.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douban/subject-collection",
+  "created_at": "2026-12-27T14:49:51.086Z"
+}

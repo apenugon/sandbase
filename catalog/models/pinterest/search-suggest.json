@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/search-suggest",
+  "display_name": "Pinterest Search Suggestions",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get autocomplete search queries and account suggestions for a specified keyword on Pinterest.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "christmas",
+        "description": "What you type into the search box, up to 100 characters. Returns about 12 suggested searches and accounts, as the search box shows them."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003583)",
+    "formula_variables": [],
+    "reference_price": 0.003583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003583
+      }
+    ]
+  },
+  "readme": "# Pinterest Search Suggestions API\n\nRetrieve autocomplete suggestions directly from the Pinterest search interface for any text input. The endpoint returns roughly 12 suggested search phrases and accounts along with their display rankings. It requires a single keyword string of up to 100 characters.\n\n## Use cases\n\n- Populate autocomplete dropdowns in social media management and discovery tools.\n- Identify trending related search terms to optimize pin titles and descriptions.\n- Discover popular seasonal search phrases for campaign planning.\n- Track search suggestion rankings for specific brand or product terms over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"christmas\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What you type into the search box, up to 100 characters. Returns about 12 suggested searches and accounts, as the search box shows them. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 12,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:14:52+00:00\",\n      \"keyword\": \"christmas wallpaper\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"row_type\": \"query\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of search operation executed. |\n| `count` | The total number of suggestion items returned. |\n| `platform` | The social network source of the data. |\n| `results[]` | The list of suggested search terms and accounts. |\n| `results[].collected_at` | The ISO 8601 timestamp recording when the suggestion was retrieved. |\n| `results[].keyword` | The suggested search query text. |\n| `results[].platform` | The source platform for the individual result. |\n| `results[].rank` | The positional rank of the suggestion in the search dropdown list. |\n| `results[].row_type` | The classification of the suggestion result, such as query. |\n\n## Notes\n\n- The keyword input must not exceed 100 characters.\n- The endpoint returns approximately 12 suggested searches per query.\n- Suggestions are ordered sequentially by the rank field starting at 1.\n\n## Pricing\n\n$0.003583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/search-suggest",
+  "created_at": "2026-12-27T17:36:24.418Z"
+}

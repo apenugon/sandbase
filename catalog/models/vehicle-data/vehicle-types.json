@@ -1,0 +1,63 @@
+{
+  "name": "vehicle-data/vehicle-types",
+  "display_name": "Vehicle Data Vehicle Types by Make",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "List all registered vehicle classifications associated with a specified make name. Provide a manufacturer make to view categories such as passenger cars, trucks, and motorcycles.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/vehicle-types"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "make"
+    ],
+    "properties": {
+      "make": {
+        "type": "string",
+        "example": "honda",
+        "description": "Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Vehicle Types by Make API\n\nThis endpoint returns all registered vehicle classifications linked to a specified vehicle make in the United States. It requires a make name in any case format, with an optional limit parameter to cap the number of records returned. A make name shared across multiple manufacturers returns rows for each corresponding entity.\n\n## Use cases\n\n- Populate category filter dropdowns based on a selected vehicle brand.\n- Verify whether an automotive manufacturer produces commercial trucks, passenger cars, or motorcycles.\n- Validate vehicle registration categories against standardized classification identifiers.\n- Map manufacturer make IDs to their authorized body types for cataloging.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/vehicle-types\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"make\": \"honda\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `make` | string | Yes | Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"vehicle_types\",\n  \"count\": 5,\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Public vehicle information from U.S. DOT NHTSA vPIC API (https://vpic.nhtsa.dot.gov/api/). Covers vehicles registered/sold in the U.S.\",\n      \"collected_at\": \"2026-12-27T14:58:54+00:00\",\n      \"license\": \"US-Public-Domain\",\n      \"make_id\": \"474\",\n      \"make_name\": \"HONDA\",\n      \"platform\": \"vehicle_data\",\n      \"rank\": 1,\n      \"source\": \"nhtsa_vpic\",\n      \"vehicle_type_id\": \"1\",\n      \"vehicle_type_name\": \"Motorcycle\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of vehicle type records returned in the response. |\n| `results[].make_id` | Standard numerical identifier for the vehicle make. |\n| `results[].make_name` | Name of the vehicle manufacturer make in uppercase text. |\n| `results[].vehicle_type_id` | Standard numerical identifier for the vehicle category. |\n| `results[].vehicle_type_name` | Descriptive name of the vehicle classification, such as Passenger Car or Truck. |\n| `results[].rank` | Position index of the record within the returned collection. |\n| `results[].collected_at` | Timestamp indicating when the classification record was retrieved. |\n\n## Notes\n\n- The make parameter accepts case-insensitive strings such as 'toyota', 'FORD', or 'Harley-Davidson'.\n- The limit parameter must be an integer of 1 or greater to restrict the number of returned records.\n- Omission of the limit parameter returns every registered vehicle type for the requested make.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/vehicle-types",
+  "created_at": "2026-12-27T13:37:13.886Z"
+}

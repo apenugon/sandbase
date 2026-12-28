@@ -1,0 +1,35 @@
+# Vehicle Data API: 19 endpoints with pricing and code examples
+
+Call 19 Vehicle Data endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`vehicle-data/complaint-stats`](../models/vehicle-data/complaint-stats.md) | List aggregated safety complaints, crashes, fires, injuries, and fatalities grouped by vehicle make, model, or component. | from $0.045 per run, depending on parameters |
+| [`vehicle-data/complaints`](../models/vehicle-data/complaints.md) | List vehicle safety complaints filed by owners with NHTSA by make, model, model year, or component. | from $0.024 per run, depending on parameters |
+| [`vehicle-data/dimensions`](../models/vehicle-data/dimensions.md) | Look up physical body dimensions and curb weights for vehicles by make and model year. Returns measurements such as length, width, height,… | from $0.045 per run, depending on parameters |
+| [`vehicle-data/investigations`](../models/vehicle-data/investigations.md) | List and search NHTSA vehicle defect investigations by investigation number, make, model, model year, or keyword. | from $0.072 per run, depending on parameters |
+| [`vehicle-data/makes`](../models/vehicle-data/makes.md) | List and search vehicle makes registered with the NHTSA, including passenger cars, motorcycles, and trailers. Filter results using… | from $0.0045 per run, depending on parameters |
+| [`vehicle-data/manufacturer-detail`](../models/vehicle-data/manufacturer-detail.md) | Look up registration records, headquarters location, and supported vehicle categories for an automotive manufacturer using its name or ID. | from $0.002876 per run, depending on parameters |
+| [`vehicle-data/manufacturer-wmis`](../models/vehicle-data/manufacturer-wmis.md) | List World Manufacturer Identifiers (WMIs) assigned to an automaker using a manufacturer name or ID. | from $0.003 per run, depending on parameters |
+| [`vehicle-data/manufacturers`](../models/vehicle-data/manufacturers.md) | List vehicle and equipment manufacturers registered with NHTSA for vehicles sold or registered in the United States. Filter results by… | from $0.288 per run, depending on parameters |
+| [`vehicle-data/models`](../models/vehicle-data/models.md) | List vehicle models associated with a specific manufacturer, with optional filters for model year and vehicle type. | from $0.0045 per run, depending on parameters |
+| [`vehicle-data/recall-detail`](../models/vehicle-data/recall-detail.md) | Look up detailed safety recall records by NHTSA campaign number, including defect descriptions, safety hazards, remedies, and impacted… | from $0.001188 per run, depending on parameters |
+| [`vehicle-data/recall-stats`](../models/vehicle-data/recall-stats.md) | Get aggregated safety recall statistics grouped by vehicle make, component, or model year for vehicles sold in the United States since 2010. | from $0.045 per run, depending on parameters |
+| [`vehicle-data/recalls`](../models/vehicle-data/recalls.md) | Search NHTSA safety recall campaigns for vehicles sold in the United States by make, model, model year, component, or campaign number. | from $0.024 per run, depending on parameters |
+| [`vehicle-data/safety-ratings`](../models/vehicle-data/safety-ratings.md) | List NHTSA 5-Star Safety Ratings, driver-assistance evaluations, and curb weights for vehicles sold in the United States. Filter results… | from $0.02302 per run, depending on parameters |
+| [`vehicle-data/vehicle-types`](../models/vehicle-data/vehicle-types.md) | List all registered vehicle classifications associated with a specified make name. Provide a manufacturer make to view categories such as… | from $0.0045 per run, depending on parameters |
+| [`vehicle-data/vehicle-variables`](../models/vehicle-data/vehicle-variables.md) | List vehicle specification attributes defined in the NHTSA dataset with optional filtering by group or keyword. | from $0.0045 per run, depending on parameters |
+| [`vehicle-data/vin-batch-decode`](../models/vehicle-data/vin-batch-decode.md) | Decode up to 25 vehicle identification numbers simultaneously to retrieve technical specifications, safety equipment, and manufacturing… | from $0.018584 per run, depending on parameters |
+| [`vehicle-data/vin-decode`](../models/vehicle-data/vin-decode.md) | Decode a 17-character or partial Vehicle Identification Number into vehicle specifications, including make, model, engine metrics, and… | from $0.001 per run, depending on parameters |
+| [`vehicle-data/vin-safety-summary`](../models/vehicle-data/vin-safety-summary.md) | Look up recall counts, owner complaints, defect investigations, and crash test ratings for a vehicle make, model, and year using a VIN. | from $0.012 per run, depending on parameters |
+| [`vehicle-data/wmi-decode`](../models/vehicle-data/wmi-decode.md) | Look up vehicle manufacturer details, vehicle types, and makes matching a World Manufacturer Identifier code. | from $0.003 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "vehicle-data/complaint-stats"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

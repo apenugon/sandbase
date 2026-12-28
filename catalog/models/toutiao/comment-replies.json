@@ -1,0 +1,62 @@
+{
+  "name": "toutiao/comment-replies",
+  "display_name": "Toutiao Comment Replies",
+  "type": "api",
+  "vendor": "Toutiao",
+  "vendor_slug": "toutiao",
+  "description": "List nested replies under a specific top-level Toutiao comment using its comment ID.",
+  "tags": [
+    "api",
+    "toutiao",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "toutiao",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/toutiao/comment-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "comment_id"
+    ],
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "The ID of a top-level Toutiao comment, the id of a comments row (digits only)."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Keep comment_id the same; 20 replies per page. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Toutiao Comment Replies API\n\nRetrieves thread replies for a designated top-level Toutiao comment, returning up to 20 results per page. Requires a numeric comment ID and accepts a pagination token for retrieving later pages.\n\n## Use cases\n\n- Track conversation threads and secondary discussions under specific top-level comments.\n- Analyze audience sentiment and engagement patterns across extended discussion chains.\n- Identify high-engagement replies and direct interactions from original post creators.\n- Audit user interactions and geographic source locations within comment threads.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/toutiao/comment-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"comment_id\": \"7713421738310550306\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `comment_id` | string | Yes | The ID of a top-level Toutiao comment, the id of a comments row (digits only). |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Keep comment_id the same; 20 replies per page. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comment_replies\",\n  \"count\": 6,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"toutiao\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://p3-sign.toutiaoimg.com/user-avatar/88dfacec73c1393acf9fbff49aabeac9~300x300.image?_iz=112761&from=tt_user.comment&lk3s=a67912db&x-expires=1799020800&...\",\n      \"author_id\": \"88231061374\",\n      \"author_name\": \"188的小矮子\",\n      \"author_url\": \"https://www.toutiao.com/c/user/88231061374/\",\n      \"author_verified\": false,\n      \"collected_at\": \"2026-12-27T14:57:32+00:00\",\n      \"comment_reply_count\": 6,\n      \"dislike_count\": 0,\n      \"id\": \"7713502667184112424\",\n      \"ip_location\": \"河南\",\n      \"is_creator\": false,\n      \"is_hearted\": false,\n      \"is_pinned\": false,\n      \"like_count\": 5,\n      \"parent_id\": \"7713421738310550306\",\n      \"platform\": \"toutiao\",\n      \"post_id\": \"7713225589464777245\",\n      \"posted_at\": \"2026-11-29T08:09:57+00:00\",\n      \"rank\": 1,\n      \"reply_to_id\": \"7713421738310550306\",\n      \"root_id\": \"7713421738310550306\",\n      \"text\": \"哪有这么便宜？\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of replies returned in the current response page. |\n| `next_page_token` | Token used to fetch the next page of replies, or null when reaching the end of the list. |\n| `results[].id` | Unique identifier of the reply. |\n| `results[].text` | Text body of the reply. |\n| `results[].author_name` | Display name of the user who posted the reply. |\n| `results[].like_count` | Number of likes received on the reply. |\n| `results[].parent_id` | Identifier of the top-level parent comment hosting this reply. |\n| `results[].reply_to_id` | Identifier of the specific comment or reply this item answers. |\n| `results[].is_creator` | Indicates whether the reply author is the creator of the post. |\n\n## Notes\n\n- The comment_id parameter must be a string containing digits only.\n- Each page returns up to 20 replies.\n- For pagination, pass next_page_token into page_token in the next request while keeping comment_id unchanged.\n- The last page returns null for next_page_token and false for pagination.has_more.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/toutiao/comment-replies",
+  "created_at": "2026-12-27T14:36:33.266Z"
+}

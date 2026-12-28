@@ -1,0 +1,63 @@
+{
+  "name": "snapchat/stories",
+  "display_name": "Snapchat Public Stories",
+  "type": "api",
+  "vendor": "Snapchat",
+  "vendor_slug": "snapchat",
+  "description": "Retrieve currently active public stories for a given Snapchat creator using their username or profile URL.",
+  "tags": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/snapchat/stories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "username": {
+        "type": "string",
+        "example": "nba",
+        "description": "Specifies a public creator handle, accepted as a plain username (with optional @ prefix) or a full snapchat.com profile URL. This parameter retrieves public profile data for profile, current public stories for stories, or Spotlight short videos for user_posts. Private chats and friends-only stories are not accessible."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Snapchat Public Stories API\n\nThis endpoint delivers all active public snaps for a specified Snapchat account. It focuses strictly on snaps currently live on a user's public story and excludes saved profile highlights or private posts. Pass a creator handle or full profile link to access media links, author details, and posting timestamps.\n\n## Use cases\n\n- Monitor live snaps from brand accounts during active marketing campaigns.\n- Collect real-time media links and timestamps for social media listening tools.\n- Track active creator announcements across public Snapchat profiles.\n- Archive ephemeral story media links before the snaps expire.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/snapchat/stories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"nba\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies a public creator handle, accepted as a plain username (with optional @ prefix) or a full snapchat.com profile URL. This parameter retrieves public profile data for profile, current public stories for stories, or Spotlight short videos for user_posts. Private chats and friends-only stories are not accessible. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"stories\",\n  \"count\": 8,\n  \"platform\": \"snapchat\",\n  \"results\": [\n    {\n      \"author_name\": \"NBA\",\n      \"author_url\": \"https://www.snapchat.com/@nba\",\n      \"id\": \"2wzhbo4SSiWIG-fd9lWR2wAAgaHNmandwa3N0AaKzZgF_AaKzZgBBAAAAAA\",\n      \"media_url\": \"https://cf-st.sc-cdn.net/d/84zgXNyesrssAhn8E7zVj.1023.IRZXSOY?mo=GmoaDjICBH5IAlBLYAFoDXABUGBaEVBvcHVsYXJJbWFnZVN0b3J5ogEUCP8HIg8KAmgNEgAqB0lSWlhTT1miARQI5wci...\",\n      \"platform\": \"snapchat\",\n      \"posted_at\": \"2026-12-26T17:28:56+00:00\",\n      \"username\": \"nba\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of operation performed by the endpoint. |\n| `count` | The total number of story items returned in the results list. |\n| `results[].author_name` | The display name of the account that posted the story. |\n| `results[].author_url` | The web URL pointing to the creator's public profile. |\n| `results[].id` | The unique identifier of the individual snap. |\n| `results[].media_url` | The direct content URL for the story image or video. |\n| `results[].posted_at` | The timestamp when the snap was posted, formatted in ISO 8601. |\n| `results[].username` | The public handle of the account. |\n\n## Notes\n\n- The username input accepts a plain handle, a handle with a leading @ symbol, or a complete snapchat.com profile URL.\n- Only public stories live at the time of the request are returned; saved profile highlights and friends-only stories are not accessible.\n- Setting the limit parameter caps the returned array size but does not fetch additional older items.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/snapchat/stories",
+  "created_at": "2026-12-27T14:29:54.282Z"
+}

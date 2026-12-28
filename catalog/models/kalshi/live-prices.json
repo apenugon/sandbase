@@ -1,0 +1,59 @@
+{
+  "name": "kalshi/live-prices",
+  "display_name": "Kalshi Event Tracked Asset Prices",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Look up the underlying asset price history tracked by a Kalshi event using its ticker or URL. Returns up to 300 historical price points arranged chronologically from oldest to newest.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/live-prices"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "event_ticker"
+    ],
+    "properties": {
+      "event_ticker": {
+        "type": "string",
+        "example": "KXBTCMAXY-26DEC31",
+        "description": "An event ticker such as KXGOLDD-26DEC2317, or the event's kalshi.com link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Kalshi Event Tracked Asset Prices API\n\nThis endpoint retrieves the historical prices of the underlying asset that a Kalshi event tracks, such as cryptocurrencies, commodities, or indices. It requires an event ticker or a direct Kalshi URL as input. The response provides up to 300 historical data points with timestamps ordered from oldest to newest.\n\n## Use cases\n\n- Plotting historical underlying asset movements against event contract criteria.\n- Auditing how close an asset like Bitcoin or gold approached an event target value over time.\n- Feeding historical underlying price series into algorithmic forecasting models.\n- Visualizing asset price fluctuations leading up to market resolution.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/live-prices\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_ticker\": \"KXBTCMAXY-26DEC31\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `event_ticker` | string | Yes | An event ticker such as KXGOLDD-26DEC2317, or the event's kalshi.com link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"live_prices\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"event_ticker\": \"KXBTCMAXY-26DEC31\",\n    \"platform\": \"kalshi\",\n    \"point_count\": 295,\n    \"points\": [\n      {\n        \"price\": 67204.91,\n        \"time_at\": \"2026-03-08T05:00:00+00:00\"\n      }\n    ],\n    \"type\": \"crypto\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier for the query action performed. |\n| `platform` | Name of the target platform. |\n| `results.event_ticker` | Ticker identifier for the queried event. |\n| `results.point_count` | Total number of price points returned in the response. |\n| `results.points[]` | List of underlying price records ordered from oldest to newest. |\n| `results.points[].price` | Tracked asset price value recorded at the specified time. |\n| `results.points[].time_at` | ISO 8601 UTC timestamp indicating when the price was recorded. |\n| `results.type` | Classification category of the tracked asset, such as crypto. |\n\n## Notes\n\n- Accepts either a standard event ticker or a full kalshi.com URL.\n- Returns a maximum of 300 price points arranged in chronological order.\n- Time intervals between returned points vary and can range from seconds to days.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/live-prices",
+  "created_at": "2026-12-27T17:52:52.972Z"
+}

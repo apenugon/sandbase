@@ -1,0 +1,67 @@
+{
+  "name": "ats-jobs/job-detail",
+  "display_name": "ATS Job Boards Job Posting Details",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "Retrieve full details for a single job listing across Greenhouse, Lever, Ashby, or Workable using a job link or identifier.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/job-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "job_id"
+    ],
+    "properties": {
+      "ats": {
+        "type": "string",
+        "description": "Hiring system: greenhouse, lever, ashby or workable. Not needed when company is a link or already names the system. The default is greenhouse, or ashby in compensation and departments, which do not take greenhouse; compensation does not take workable either."
+      },
+      "job_id": {
+        "type": "string",
+        "example": "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd",
+        "description": "A job link such as https://jobs.lever.co/company/id, or the job_id from a list. With an ID, also pass company, and ats if the board is not on Greenhouse. A Workable job link without the company in it also needs company."
+      },
+      "company": {
+        "type": "string",
+        "description": "The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Job Posting Details API\n\nThis endpoint returns complete information for a specific job listing, including its full text description, locations, team, employment terms, and application link. It accepts a direct job posting URL or an individual job identifier paired with the company name and ATS platform. Supported systems include Greenhouse, Lever, Ashby, and Workable.\n\n## Use cases\n\n- Ingest complete job descriptions into external hiring directories.\n- Extract structured workplace types and geographic requirements for talent market analysis.\n- Collect direct application links to direct candidates to official employer postings.\n- Track hiring requirements and qualifications listed across company departments.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/job-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"job_id\": \"https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `job_id` | string | Yes | A job link such as https://jobs.lever.co/company/id, or the job_id from a list. With an ID, also pass company, and ats if the board is not on Greenhouse. A Workable job link without the company in it also needs company. |\n| `ats` | string | No | Hiring system: greenhouse, lever, ashby or workable. Not needed when company is a link or already names the system. The default is greenhouse, or ashby in compensation and departments, which do not take greenhouse; compensation does not take workable either. |\n| `company` | string | No | The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"job_detail\",\n  \"platform\": \"ats_jobs\",\n  \"results\": {\n    \"apply_url\": \"https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd/apply\",\n    \"ats\": \"lever\",\n    \"collected_at\": \"2026-12-27T18:12:26+00:00\",\n    \"company\": \"palantir\",\n    \"company_name\": \"Palantir\",\n    \"description\": \"A World-Changing Company\\n \\nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people wh...\",\n    \"employment_type\": \"Full-time\",\n    \"is_remote\": false,\n    \"job_id\": \"6ed76ce8-4156-4b60-b120-403538bd66cd\",\n    \"location\": \"Singapore, Singapore\",\n    \"locations\": [\n      \"Singapore, Singapore\"\n    ],\n    \"platform\": \"ats_jobs\",\n    \"published_at\": \"2026-08-11T17:38:11+00:00\",\n    \"sections\": [\n      {\n        \"content\": \"Provide administrative support to a portfolio of individuals/teams across the business. \\n\\nHandle sophisticated calendars in a fast-paced environment, and pri...\",\n        \"heading\": \"Administrative Business Partner (Foundry)\"\n      }\n    ],\n    \"team\": \"Administrative\",\n    \"title\": \"Administrative Business Partner\",\n    \"updated_at\": \"2026-08-11T17:38:11+00:00\",\n    \"url\": \"https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd\",\n    \"workplace_type\": \"hybrid\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | Title of the open position. |\n| `results.description` | Full plain text description of the position provided by the employer. |\n| `results.apply_url` | Direct link where candidates submit their application. |\n| `results.employment_type` | Work classification such as full-time or contract. |\n| `results.locations[]` | List of geographic locations associated with the posting. |\n| `results.sections[]` | List of structured content blocks containing subheadings and text requirements. |\n| `results.sections[].heading` | Title of the specific section in the job listing. |\n| `results.workplace_type` | Work environment classification such as remote, on-site, or hybrid. |\n\n## Notes\n\n- Pass a full job link to job_id, or provide a raw identifier together with company and ats.\n- The ats parameter defaults to greenhouse when not explicitly stated in the request or input link.\n- Workable URLs that omit the company name require setting the company parameter separately.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/job-detail",
+  "created_at": "2026-12-27T14:46:04.103Z"
+}

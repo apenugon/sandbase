@@ -1,0 +1,63 @@
+{
+  "name": "mcp-registry/namespace-servers",
+  "display_name": "MCP Registry Servers by Namespace",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "List Model Context Protocol (MCP) servers sharing a specific reverse-domain namespace prefix. Returns server metadata, remote endpoints, and repository links up to 20 records per page.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/namespace-servers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "namespace"
+    ],
+    "properties": {
+      "namespace": {
+        "type": "string",
+        "example": "ai.smithery",
+        "description": "Namespace prefix written as a reversed domain, such as ai.smithery or io.github.."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006958)",
+    "formula_variables": [],
+    "reference_price": 0.006958,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006958
+      }
+    ]
+  },
+  "readme": "# MCP Registry Servers by Namespace API\n\nThis endpoint retrieves MCP servers categorized under a designated reverse-domain namespace prefix, such as an organization or domain identifier. Users provide the target namespace string and an optional pagination token to browse multiple pages. The response provides structured server details, versioning information, and connection endpoints.\n\n## Use cases\n\n- Discover all MCP servers hosted or released by a specific provider.\n- Audit software licenses and repository links across an organization's MCP offerings.\n- Extract remote connection endpoints for automated tool configuration.\n- Track version releases and package availability for an entire provider namespace.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/namespace-servers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"namespace\": \"ai.smithery\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `namespace` | string | Yes | Namespace prefix written as a reversed domain, such as ai.smithery or io.github.. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"namespace_servers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.7pqLTQ_qe3rIhFpVyYiUC-b2dgtnIaeZrIDHFwUHa2Be-o1b-iswAB0Afd3SdgrGZSsOAz1b67e14t3t0j0Scauc5cphve3dMQaD3cv5d5MeaNBpzw51zpT76o8SOzGVXQCbH8fx4B-JWXoAWproq0WeB...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"mcp_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Official Model Context Protocol Registry API (https://registry.modelcontextprotocol.io/v0.1/). Individual third-party MCP servers carry their own repository ...\",\n      \"collected_at\": \"2026-12-27T14:53:38+00:00\",\n      \"description\": \"Track Bilibili creators and get the latest updates on videos, dynamics, and articles. Fetch user p…\",\n      \"has_packages\": false,\n      \"has_remotes\": true,\n      \"is_latest\": true,\n      \"license\": \"Apache-2.0 / MIT\",\n      \"name\": \"ai.smithery/222wcnm-bilistalkermcp\",\n      \"namespace\": \"ai.smithery\",\n      \"packages\": [],\n      \"platform\": \"mcp_registry\",\n      \"published_at\": \"2025-10-02T06:57:33+00:00\",\n      \"rank\": 1,\n      \"remotes\": [\n        {\n          \"type\": \"streamable-http\",\n          \"url\": \"https://server.smithery.ai/@222wcnm/bilistalkermcp/mcp\"\n        }\n      ],\n      \"repository_url\": \"https://github.com/222wcnm/BiliStalkerMCP\",\n      \"source\": \"mcp_official\",\n      \"status\": \"active\",\n      \"title\": \"ai.smithery/222wcnm-bilistalkermcp\",\n      \"updated_at\": \"2025-10-02T06:57:33+00:00\",\n      \"version\": \"1.15.0\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of server records returned in the current page. |\n| `next_page_token` | The pagination token required to retrieve the subsequent page of results. |\n| `pagination.has_more` | A boolean indicating whether additional results exist beyond the current page. |\n| `results[].name` | The full identifier of the MCP server, including its namespace and server slug. |\n| `results[].namespace` | The reverse-domain namespace prefix associated with the server. |\n| `results[].version` | The current release version string of the server. |\n| `results[].repository_url` | The source code repository URL for the MCP server. |\n| `results[].remotes[].url` | The network address used to connect to the streamable HTTP server endpoint. |\n\n## Notes\n\n- Specify the namespace as a reverse domain string, such as ai.smithery.\n- Results contain 20 records per page.\n- Pass next_page_token as page_token to retrieve subsequent pages.\n- Retain attribution and license information when storing or displaying retrieved server records.\n\n## Pricing\n\n$0.006958 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/namespace-servers",
+  "created_at": "2026-12-27T13:52:10.48Z"
+}

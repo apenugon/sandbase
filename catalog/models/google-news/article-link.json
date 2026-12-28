@@ -1,0 +1,59 @@
+{
+  "name": "google-news/article-link",
+  "display_name": "Google News Article Publisher Link",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "Look up the original news website link and domain behind a Google News article URL.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/article-link"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wZHBrOUdJQzVLMUVaY1JXUm1nLUhvZGhTdmNuM09kUUFsbDFOZlhmQXB0bHRJNUx2VUtzNkZSeWZoaWVoWGNFT2p2azhNWXpPUFdHUmdVNlpXb2c",
+        "description": "In article_link: a Google News article link, the url on any row."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Google News Article Publisher Link API\n\nThis endpoint takes a Google News article URL and resolves it to the underlying destination address. It returns the direct link to the story on the news outlet website along with the root domain. Supply the full Google News article link in the request body.\n\n## Use cases\n\n- Extract direct destination URLs from Google News aggregation feeds for web scraping.\n- Identify the news outlet domain hosting a specific aggregated story.\n- Bypass Google News redirect links when archiving original news stories.\n- Filter aggregated news items based on the host domain of the original report.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/article-link\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wZHBrOUdJQzVLMUVaY1JXUm1nLUhvZGhTdmNuM09kUUFsbDFOZlhmQXB0bHRJNUx2VUtzNkZSeWZoaWVoWGNFT2p2azhNWXpPUFdHUmdVNlpXb2c\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | In article_link: a Google News article link, the url on any row. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"article_link\",\n  \"platform\": \"google_news\",\n  \"results\": {\n    \"google_news_url\": \"https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wZHBrOUdJQzVLMUVaY1JXUm1nLUhvZGhTdmNuM09kUUFsbDFOZlhmQXB0bHRJNUx2VUtzNkZSeWZoaWVoWGNFT2p2azhNWXpPUFdHUmdV...\",\n    \"id\": \"CBMiW0FVX3lxTE8wZHBrOUdJQzVLMUVaY1JXUm1nLUhvZGhTdmNuM09kUUFsbDFOZlhmQXB0bHRJNUx2VUtzNkZSeWZoaWVoWGNFT2p2azhNWXpPUFdHUmdVNlpXb2c\",\n    \"platform\": \"google_news\",\n    \"publisher_domain\": \"bbc.com\",\n    \"publisher_url\": \"https://www.bbc.com/news/articles/c6d99dp90v28o\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The operation identifier for this request. |\n| `platform` | The source platform name. |\n| `results.google_news_url` | The provided Google News article link. |\n| `results.id` | The unique identifier extracted from the Google News link. |\n| `results.platform` | The platform name associated with the resolved result. |\n| `results.publisher_domain` | The web domain of the original news outlet. |\n| `results.publisher_url` | The direct URL to the full story on the original news outlet website. |\n\n## Notes\n\n- The url parameter requires a full Google News article link.\n- Each request resolves a single article link at a time.\n- The response returns the decoded article identifier alongside the destination address.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/article-link",
+  "created_at": "2026-12-27T13:09:12.99Z"
+}

@@ -1,0 +1,86 @@
+{
+  "name": "reddit/painpoint",
+  "display_name": "Reddit Topic Pain Point Analysis",
+  "type": "api",
+  "vendor": "Reddit",
+  "vendor_slug": "reddit",
+  "description": "Get pain point keywords, sentiment counts, and source discussions for any topic or product keyword on Reddit.",
+  "tags": [
+    "api",
+    "reddit",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "reddit",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/reddit/painpoint"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "How the discussions to analyze are picked: relevance (default), popular, top, newest or most_commented. Try top when a narrow keyword returns nothing."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 5,
+        "maximum": 15,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 15 (default 5). Billed per block of 5 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "standing desk",
+        "description": "A product or topic to research, such as standing desk. It is used to find Reddit discussions whose comments are then analyzed; it is not a comment search."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.108 * Math.ceil(Math.min(15.0, Math.max(1.0, (params.limit ?? 5) * 1.0)) / 5.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.108,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.108
+      },
+      {
+        "params": {
+          "limit": 5
+        },
+        "usd": 0.108
+      },
+      {
+        "params": {
+          "limit": 15
+        },
+        "usd": 0.324
+      }
+    ]
+  },
+  "readme": "# Reddit Topic Pain Point Analysis API\n\nThis endpoint analyzes comments from Reddit discussions matching a specified keyword. It returns an aggregated summary of common complaints and praise terms alongside the source discussion posts. Users provide a target search term and can customize sorting and result limits.\n\n## Use cases\n\n- Identify frequent product defects and customer complaints mentioned across niche subreddits.\n- Track positive features and praise keywords to guide feature positioning.\n- Discover which communities engage most frequently with specific product categories.\n- Inspect top-ranked discussion threads to read detailed user feedback on competitors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/reddit/painpoint\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"standing desk\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | A product or topic to research, such as standing desk. It is used to find Reddit discussions whose comments are then analyzed; it is not a comment search. |\n| `sort` | string | No | How the discussions to analyze are picked: relevance (default), popular, top, newest or most_commented. Try top when a narrow keyword returns nothing. |\n| `limit` | integer | No | Rows to return, 1 to 15 (default 5). Billed per block of 5 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"painpoint\",\n  \"count\": 5,\n  \"platform\": \"reddit\",\n  \"results\": [\n    {\n      \"comments_collected\": 91,\n      \"communities\": [\n        \"battlestations\"\n      ],\n      \"negative_comment_count\": 12,\n      \"pain_keywords\": [\n        {\n          \"count\": 6,\n          \"word\": \"stand\"\n        }\n      ],\n      \"platform\": \"reddit\",\n      \"positive_comment_count\": 45,\n      \"posts_analyzed\": 5,\n      \"posts_scanned\": 5,\n      \"praise_keywords\": [\n        {\n          \"count\": 15,\n          \"word\": \"height\"\n        }\n      ],\n      \"row_type\": \"summary\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].row_type` | Indicates whether the row represents an aggregated summary or an individual discussion post. |\n| `results[].comments_collected` | Total count of user comments gathered and evaluated in the summary. |\n| `results[].negative_comment_count` | Total number of comments classified as negative in the summary. |\n| `results[].positive_comment_count` | Total number of comments classified as positive in the summary. |\n| `results[].pain_keywords[].word` | Frequent complaint or issue term extracted from user comments. |\n| `results[].pain_keywords[].count` | Frequency of the pain keyword across the evaluated comments. |\n| `results[].praise_keywords[].word` | Frequent positive attribute or praise term extracted from user comments. |\n| `results[].community` | Subreddit where the individual discussion post is located. |\n| `results[].title` | Title of the analyzed Reddit post. |\n| `results[].url` | Direct link to the analyzed Reddit discussion post. |\n\n## Notes\n\n- The keyword parameter searches for discussion posts to analyze rather than performing a raw comment search.\n- The sort parameter accepts relevance, popular, top, newest, or most_commented.\n- The limit parameter controls the number of returned rows and accepts values from 1 to 15 (default is 5).\n- Setting sort to top can help surface discussions when narrow keywords return empty results.\n\n## Pricing\n\n$0.108 per block of 5 rows: the default 5 rows cost $0.108, up to 15 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/reddit/painpoint",
+  "created_at": "2026-12-27T13:24:45.795Z"
+}

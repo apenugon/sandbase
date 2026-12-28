@@ -1,0 +1,71 @@
+{
+  "name": "ebay/search-suggest",
+  "display_name": "eBay Search Suggestions",
+  "type": "api",
+  "vendor": "eBay",
+  "vendor_slug": "ebay",
+  "description": "Get autocomplete search suggestions from eBay based on a partial or full search term.",
+  "tags": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ebay/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "site": {
+        "type": "string",
+        "description": "eBay site: ebay.com (default), ebay.co.uk, ebay.de, ebay.com.au, ebay.ca, ebay.fr, ebay.it or ebay.es."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "iphone",
+        "description": "Text typed into eBay's search box, such as iphone."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Keep suggestions inside one category: a numeric id from categories."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# eBay Search Suggestions API\n\nThis endpoint returns a list of search keyword suggestions directly from eBay's search bar for a specified query. It requires a keyword input and supports optional filters for regional site domain, category ID, and result limits. Each item includes the suggested phrase alongside its ranking position.\n\n## Use cases\n\n- Powering real-time autocomplete inputs in e-commerce search interfaces.\n- Discovering high-demand product search variations across specific eBay categories.\n- Optimizing product listing titles by researching popular buyer queries.\n- Analyzing localized search phrasing differences across international eBay domains.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ebay/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"iphone\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Text typed into eBay's search box, such as iphone. |\n| `category_id` | string | No | Keep suggestions inside one category: a numeric id from categories. |\n| `site` | string | No | eBay site: ebay.com (default), ebay.co.uk, ebay.de, ebay.com.au, ebay.ca, ebay.fr, ebay.it or ebay.es. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 10,\n  \"platform\": \"ebay\",\n  \"results\": [\n    {\n      \"keyword\": \"iphone 17 pro max\",\n      \"platform\": \"ebay\",\n      \"rank\": 1,\n      \"site\": \"ebay.com\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Name of the query operation performed. |\n| `count` | Total number of suggestion entries returned in the response. |\n| `platform` | Identifier of the source platform. |\n| `results` | Array of search suggestion records. |\n| `results[].keyword` | Suggested search term text. |\n| `results[].platform` | Target platform name for the individual suggestion. |\n| `results[].rank` | Numerical display rank order of the suggestion. |\n| `results[].site` | Regional eBay domain used for the suggestion. |\n\n## Notes\n\n- The site parameter defaults to ebay.com, with support for regional domains such as ebay.co.uk, ebay.de, ebay.com.au, ebay.ca, ebay.fr, ebay.it, and ebay.es.\n- The limit parameter must be an integer of 1 or greater and caps the maximum number of returned items without altering the underlying query result.\n- Narrowing results to a specific department requires passing a numeric category_id string.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ebay/search-suggest",
+  "created_at": "2026-12-27T12:54:03.307Z"
+}

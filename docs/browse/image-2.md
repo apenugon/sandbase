@@ -1,4 +1,4 @@
-# SandBase image models · `midjourney/midjourney-v8.1/remix` to `z-image/turbo`
+# SandBase image models · `midjourney/midjourney-v8.1/edit` to `z-image/turbo`
 
 Page 2 of 2 · [All image ranges](../INDEX.md#image) · [Previous page](image-1.md)
 
@@ -10,6 +10,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
+| [`midjourney/midjourney-v8.1/edit`](../models/midjourney/midjourney-v8.1/edit.md) | 0.133 | async | Midjourney V8.1 Canvas Edit places an earlier Midjourney V8.1 image on a canvas and repaints masked or empty areas… |
 | [`midjourney/midjourney-v8.1/remix`](../models/midjourney/midjourney-v8.1/remix.md) | 0.133 | async | Midjourney V8.1 Remix reinterprets one image from an earlier Midjourney V8.1 prediction with a new prompt. |
 | [`midjourney/midjourney-v8.1/remove-bg`](../models/midjourney/midjourney-v8.1/remove-bg.md) | 0.089 | async | Midjourney V8.1 Remove Background cuts out the subject of an image and returns a transparent PNG. |
 | [`midjourney/midjourney-v8.1/retexture`](../models/midjourney/midjourney-v8.1/retexture.md) | 0.133 | async | Midjourney V8.1 Retexture changes the materials, lighting and style of any image while keeping its structure. |

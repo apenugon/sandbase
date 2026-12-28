@@ -1,0 +1,63 @@
+{
+  "name": "bilibili/user-search",
+  "display_name": "Bilibili Account Search",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Search Bilibili accounts by nickname or keyword to retrieve profile identifiers, follower counts, verification statuses, and recent uploads.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/user-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "编程",
+        "description": "Nickname or keyword to find Bilibili accounts. The returned user_id works in profile, user_posts and followers."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 20 accounts per page; each page is one call. Tokens last 24 hours, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Bilibili Account Search API\n\nThis endpoint returns matching Bilibili user accounts based on a provided keyword. Results include channel details such as user IDs, follower metrics, account levels, and recent video IDs. It accepts an optional pagination token to navigate across pages.\n\n## Use cases\n\n- Locate content creator user IDs for further data extraction.\n- Monitor competitor account metrics and recent video activity.\n- Identify prominent influencers within specific topic niches.\n- Verify official organization channels on the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/user-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"编程\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Nickname or keyword to find Bilibili accounts. The returned user_id works in profile, user_posts and followers. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 20 accounts per page; each page is one call. Tokens last 24 hours, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.9WM-JAFQpmZG_aeKpU-tFgVm8IhHAKsHcHc1uDIutqv3-eImSvpNItOAwcPp4R7kJlvy7YNT3XFSD8_XGSPjFuiQrnTeS-Jdg44DkVTf-MlbwrRzAN3evbuLha9R3DCuH9wS1eshJaaABRg-6f_XKnW5g...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://i1.hdslb.com/bfs/face/1accf9285f0763e70a92ec292e58edb8c4d69044.jpg\",\n      \"follower_count\": 251,\n      \"is_verified\": false,\n      \"level\": 5,\n      \"live_room_id\": \"26882677\",\n      \"name\": \"编程\",\n      \"platform\": \"bilibili\",\n      \"recent_video_ids\": [\n        \"BV1QhdHY4EEc\"\n      ],\n      \"url\": \"https://space.bilibili.com/11068470\",\n      \"user_id\": \"11068470\",\n      \"video_count\": 28\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].user_id` | Unique numeric identifier for the Bilibili account. |\n| `results[].name` | Display nickname of the Bilibili account. |\n| `results[].follower_count` | Total number of users following the account. |\n| `results[].video_count` | Total number of videos uploaded by the account. |\n| `results[].is_verified` | Boolean status indicating whether the account has official verification. |\n| `results[].verified_title` | Official verification label or organization description, if applicable. |\n| `results[].recent_video_ids[]` | List of identifiers for recently uploaded videos. |\n| `next_page_token` | Token used to retrieve the subsequent page of search results. |\n\n## Notes\n\n- Each page yields up to 20 account records.\n- To access subsequent records, pass next_page_token into page_token while keeping keyword unchanged.\n- Pagination tokens expire after 24 hours and next_page_token is omitted on the final page.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/user-search",
+  "created_at": "2026-12-27T17:46:40.307Z"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "huggingface/search-spaces",
+  "display_name": "Hugging Face Spaces Search",
+  "type": "api",
+  "vendor": "Hugging Face",
+  "vendor_slug": "huggingface",
+  "description": "Search public Hugging Face Spaces by keyword or author handle. Returns hosted application details including running app URLs, like counts, SDK environments, and tags.",
+  "tags": [
+    "api",
+    "huggingface",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "huggingface",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/huggingface/search-spaces"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Optional order: likes (the default), trending or changed."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "author": {
+        "type": "string",
+        "description": "Optional: only what this user or organization published, such as openai or deepseek-ai."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Optional search words, such as deepseek, qwen or code."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010791)",
+    "formula_variables": [],
+    "reference_price": 0.010791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.010791
+      }
+    ]
+  },
+  "readme": "# Hugging Face Spaces Search API\n\nRetrieve ranked lists of public Hugging Face Spaces based on keywords, author names, or ranking criteria. The endpoint accepts filters for user accounts, search queries, and sorting orders such as trending status or likes. Each result provides links to the running application, repository locations, and runtime specifications.\n\n## Use cases\n\n- Track trending machine learning demonstrations across the Hugging Face ecosystem.\n- Monitor public demonstrations hosted under a specific organization or user account.\n- Discover hosted interfaces built with frameworks like Docker, Gradio, or Streamlit.\n- Benchmark user engagement by filtering applications based on cumulative like counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/huggingface/search-spaces\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `author` | string | No | Optional: only what this user or organization published, such as openai or deepseek-ai. |\n| `keyword` | string | No | Optional search words, such as deepseek, qwen or code. |\n| `sort` | string | No | Optional order: likes (the default), trending or changed. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_spaces\",\n  \"count\": 20,\n  \"platform\": \"huggingface\",\n  \"results\": [\n    {\n      \"app_url\": \"https://enzostvs-deepsite.hf.space\",\n      \"author_username\": \"enzostvs\",\n      \"collected_at\": \"2026-12-27T14:52:32+00:00\",\n      \"created_at\": \"2025-03-26T19:26:05+00:00\",\n      \"id\": \"enzostvs/deepsite\",\n      \"like_count\": 16546,\n      \"platform\": \"huggingface\",\n      \"rank\": 1,\n      \"sdk\": \"docker\",\n      \"tags\": [\n        \"docker\"\n      ],\n      \"title\": \"DeepSite v4\",\n      \"updated_at\": \"2026-02-06T12:47:43+00:00\",\n      \"url\": \"https://huggingface.co/spaces/enzostvs/deepsite\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Identifier string combining the author username and space name. |\n| `results[].title` | Display title of the hosted application. |\n| `results[].url` | Web address of the space repository on Hugging Face. |\n| `results[].app_url` | Direct link to the running web application interface. |\n| `results[].author_username` | Account name of the user or organization hosting the space. |\n| `results[].like_count` | Total count of user likes received by the space. |\n| `results[].sdk` | Runtime framework used by the application, such as Docker, Gradio, or Streamlit. |\n| `results[].tags[]` | Category tag or environment flag assigned to the space. |\n| `results[].rank` | Position of the entry in the returned search order, starting from 1. |\n| `results[].created_at` | Timestamp showing when the space was first registered. |\n\n## Notes\n\n- Returns up to 20 results in a single response with no pagination options.\n- Available sort values are likes, trending, and changed.\n- The limit parameter accepts positive integers to restrict the count returned.\n\n## Pricing\n\n$0.010791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/huggingface/search-spaces",
+  "created_at": "2026-12-27T13:14:56.913Z"
+}

@@ -1,0 +1,86 @@
+{
+  "name": "telegram/members",
+  "display_name": "Telegram Group Members",
+  "type": "api",
+  "vendor": "Telegram",
+  "vendor_slug": "telegram",
+  "description": "List visible members of a public Telegram group using its username or link.",
+  "tags": [
+    "api",
+    "telegram",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "telegram",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/telegram/members"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 5000,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 5000 (default 100). Billed per block of 100 rows."
+      },
+      "username": {
+        "type": "string",
+        "example": "DatascienceChats",
+        "description": "Specifies the target public channel or group using formats such as name, @name, t.me/name, or t.me/s/name. Used by channel_posts and profile for public channels, group for public entity metadata, and members to retrieve visible group members; private invite links are not supported, and complete member lists are not guaranteed."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.ceil(Math.min(5000.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 5000
+        },
+        "usd": 0.05
+      }
+    ]
+  },
+  "readme": "# Telegram Group Members API\n\nThis endpoint returns visible members from a public Telegram group or channel. It takes a group username or URL along with optional pagination and limit parameters. The output includes user identifiers, display names, profile handles, and last active status.\n\n## Use cases\n\n- Inspect member lists and participant profiles in public Telegram communities.\n- Identify active members based on last-seen activity timestamps.\n- Extract public usernames and profile URLs for research and analysis.\n- Monitor roster changes and member turnover in public groups over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/telegram/members\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"DatascienceChats\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the target public channel or group using formats such as name, @name, t.me/name, or t.me/s/name. Used by channel_posts and profile for public channels, group for public entity metadata, and members to retrieve visible group members; private invite links are not supported, and complete member lists are not guaranteed. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 5000 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"members\",\n  \"count\": 8,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"telegram\",\n  \"results\": [\n    {\n      \"id\": \"7413168036\",\n      \"last_seen_at\": \"2026-12-27T13:58:06+00:00\",\n      \"name\": \"Vijay\",\n      \"platform\": \"telegram\",\n      \"type\": \"user\",\n      \"url\": \"https://t.me/Vijay86599\",\n      \"username\": \"Vijay86599\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of member records returned in the current page. |\n| `next_page_token` | Pagination token to provide in the subsequent request, or null if no further pages exist. |\n| `pagination.has_more` | Indicates whether additional members are available to fetch. |\n| `pagination.stop_reason` | Reason why the results stopped, such as reaching the end of the list. |\n| `results[].id` | Unique numeric Telegram user identifier. |\n| `results[].name` | Full display name set on the user profile. |\n| `results[].username` | Telegram username handle without the leading @ symbol. |\n| `results[].last_seen_at` | Timestamp or relative description of the user's most recent activity. |\n| `results[].url` | Direct URL to the user's Telegram profile. |\n\n## Notes\n\n- Accepts username inputs formatted as name, @name, t.me/name, or t.me/s/name.\n- Private group invite links are not supported, and full member lists are not guaranteed.\n- Pass next_page_token into page_token for subsequent requests; tokens remain valid for 24 hours.\n- The limit parameter accepts values from 1 to 5000, defaulting to 100.\n\n## Pricing\n\n$0.001 per block of 100 rows: the default 100 rows cost $0.001, up to 5000 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/telegram/members",
+  "created_at": "2026-12-27T13:30:13.488Z"
+}

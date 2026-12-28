@@ -1,0 +1,81 @@
+{
+  "name": "us-regulations/agency-stats",
+  "display_name": "US Regulations Agency Document Counts",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "List document counts and rankings for federal agencies with optional keyword and date filters.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/agency-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 100 rows."
+      },
+      "since": {
+        "type": "string",
+        "description": "Only from this date on, YYYY-MM-DD; for cfr_versions, revisions issued from this date on."
+      },
+      "until": {
+        "type": "string",
+        "description": "Only up to this date, YYYY-MM-DD."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.045
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# US Regulations Agency Document Counts API\n\nThis endpoint returns document volume statistics and rankings across United States government agencies. Users can filter records by keyword or restrict counts to specific date windows. Each agency entry includes total document counts, relative ranking, and official reference links.\n\n## Use cases\n\n- Identify which federal departments file the highest volume of regulatory documents over a specific calendar year.\n- Track regulatory activity changes for specific agencies by comparing document counts across different timeframes.\n- Find agencies associated with specific regulatory topics such as tariffs or cosmetic labeling.\n- Populate compliance dashboards that benchmark agency regulatory output against total government activity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/agency-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions. |\n| `since` | string | No | Only from this date on, YYYY-MM-DD; for cfr_versions, revisions issued from this date on. |\n| `until` | string | No | Only up to this date, YYYY-MM-DD. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"agency_stats\",\n  \"count\": 100,\n  \"platform\": \"us_regulations\",\n  \"results\": [\n    {\n      \"attribution\": \"Data from U.S. Federal Register API (https://www.federalregister.gov). Note: It is not an official legal edition; refer to official GovInfo PDF.\",\n      \"document_count\": 110018,\n      \"license\": \"US-Public-Domain\",\n      \"name\": \"Health and Human Services Department\",\n      \"platform\": \"us_regulations\",\n      \"rank\": 1,\n      \"slug\": \"health-and-human-services-department\",\n      \"source\": \"federal_register\",\n      \"total_agencies\": 450,\n      \"url\": \"https://www.federalregister.gov/agencies/health-and-human-services-department\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of agency records returned in the response. |\n| `results[].rank` | Numerical position of the agency ordered by total document volume. |\n| `results[].name` | Official name of the federal department or sub-agency. |\n| `results[].slug` | URL-formatted identifier for the agency. |\n| `results[].document_count` | Total number of Federal Register documents associated with the agency. |\n| `results[].total_agencies` | Total count of tracked agencies available in the system. |\n| `results[].url` | Web address for the agency page on the Federal Register site. |\n\n## Notes\n\n- Date parameters accept values formatted as YYYY-MM-DD.\n- The limit parameter accepts an integer between 1 and 100, defaulting to 100.\n- Keyword filters accept search terms up to 100 characters.\n- A document issued by both a department and its bureau counts toward both entities.\n\n## Pricing\n\n$0.045 per block of 100 rows: the default 100 rows cost $0.045, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/agency-stats",
+  "created_at": "2026-12-27T14:27:09.334Z"
+}

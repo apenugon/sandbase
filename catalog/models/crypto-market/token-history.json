@@ -1,0 +1,75 @@
+{
+  "name": "crypto-market/token-history",
+  "display_name": "Crypto Market Daily Token Price History",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Retrieve daily open, high, low, and close prices, trading volume, and market capitalization for a specific cryptocurrency token slug.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/token-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "slug"
+    ],
+    "properties": {
+      "to": {
+        "type": "string",
+        "description": "Last day as YYYY-MM-DD (UTC). Use it together with from, at most 365 days apart."
+      },
+      "days": {
+        "type": "integer",
+        "description": "How many days to go back from today, 1 to 90; the default is 30."
+      },
+      "from": {
+        "type": "string",
+        "description": "First day as YYYY-MM-DD (UTC). Use it together with to instead of days."
+      },
+      "slug": {
+        "type": "string",
+        "example": "bitcoin",
+        "description": "Short name of the token in lower case with hyphens, such as bitcoin or near-protocol."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005105)",
+    "formula_variables": [],
+    "reference_price": 0.005105,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005105
+      }
+    ]
+  },
+  "readme": "# Crypto Market Daily Token Price History API\n\nThis endpoint returns daily historical trading metrics for a given cryptocurrency token slug, including open, high, low, close values, and volume. You provide the token slug along with either a count of past days or a specific UTC date range. The resulting metrics represent exchange-wide averages denominated in US dollars.\n\n## Use cases\n\n- Plot historical candlestick charts for specific crypto assets over selected date intervals.\n- Calculate trailing daily volatility and trading volume trends for financial risk modeling.\n- Track market capitalization and circulating supply shifts over historical quarters.\n- Backtest quantitative crypto trading strategies against aggregate daily open, high, low, and close figures.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/token-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"slug\": \"bitcoin\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `slug` | string | Yes | Short name of the token in lower case with hyphens, such as bitcoin or near-protocol. |\n| `days` | integer | No | How many days to go back from today, 1 to 90; the default is 30. |\n| `from` | string | No | First day as YYYY-MM-DD (UTC). Use it together with to instead of days. |\n| `to` | string | No | Last day as YYYY-MM-DD (UTC). Use it together with from, at most 365 days apart. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"token_history\",\n  \"count\": 30,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"circulating_supply\": 20117925,\n      \"close_usd\": 59866.3704764017,\n      \"closed_at\": \"2026-11-27T23:59:59+00:00\",\n      \"collected_at\": \"2026-12-27T18:13:26+00:00\",\n      \"date\": \"2026-11-27\",\n      \"high_usd\": 62104.9008082903,\n      \"low_usd\": 58759.4699841468,\n      \"market_cap_usd\": 1204282478720.42,\n      \"open_usd\": 60494.7098993974,\n      \"platform\": \"crypto_market\",\n      \"started_at\": \"2026-11-27T00:00:00+00:00\",\n      \"volume_usd\": 32034442368.78\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of daily records returned in the response. |\n| `results[].date` | The calendar date for the trading day in YYYY-MM-DD format. |\n| `results[].open_usd` | The opening price in US dollars at the start of the day. |\n| `results[].high_usd` | The highest price reached in US dollars during the day. |\n| `results[].low_usd` | The lowest price reached in US dollars during the day. |\n| `results[].close_usd` | The closing price in US dollars at the end of the day. |\n| `results[].volume_usd` | The aggregate trading volume across exchanges in US dollars for the day. |\n| `results[].market_cap_usd` | The estimated token market capitalization in US dollars on that day. |\n| `results[].circulating_supply` | The circulating supply of tokens recorded for that day. |\n\n## Notes\n\n- Provide either `days` (between 1 and 90, defaulting to 30) or a UTC date window using `from` and `to` spaced at most 365 days apart.\n- Token slugs must be lowercase with hyphens, such as `bitcoin` or `near-protocol`.\n- Supplying an unrecognized slug returns an empty `results` list.\n- The optional `limit` parameter caps the maximum number of items returned in the response.\n\n## Pricing\n\n$0.005105 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/token-history",
+  "created_at": "2026-12-27T17:50:33.684Z"
+}

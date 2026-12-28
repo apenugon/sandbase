@@ -1,0 +1,59 @@
+{
+  "name": "spotify/profile",
+  "display_name": "Spotify Entity Details",
+  "type": "api",
+  "vendor": "Spotify",
+  "vendor_slug": "spotify",
+  "description": "Look up metadata and track listings for Spotify entities using an open.spotify.com URL, Spotify URI, or raw entity ID.",
+  "tags": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/spotify/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy",
+        "description": "Specifies the target open.spotify.com link, spotify:type:ID URI, or raw entity ID corresponding to the chosen action (artist, track, album, or playlist). Input types must match the endpoint action and cannot be interchanged. Legacy profile endpoints accept full Spotify links to return album and single streaming metadata rather than user profile account details."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Spotify Entity Details API\n\nThis endpoint returns detailed metadata for Spotify media entities, including titles, artists, release dates, track counts, and nested track items. It accepts an open.spotify.com URL, a Spotify URI, or a raw entity ID as the target input. Results include direct media links, cover image URLs, and duration information.\n\n## Use cases\n\n- Extract tracklists and track durations from an album link for a music database.\n- Retrieve record label and release date metadata to catalog audio releases.\n- Fetch cover artwork and album titles to display in a media player interface.\n- Verify Spotify entity IDs and URLs across internal music catalogs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/spotify/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the target open.spotify.com link, spotify:type:ID URI, or raw entity ID corresponding to the chosen action (artist, track, album, or playlist). Input types must match the endpoint action and cannot be interchanged. Legacy profile endpoints accept full Spotify links to return album and single streaming metadata rather than user profile account details. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"spotify\",\n  \"results\": {\n    \"artists\": [\n      \"Pitbull\"\n    ],\n    \"id\": \"4aawyAB9vmqN3uQ7FjRGTy\",\n    \"image_url\": \"https://i.scdn.co/image/ab67616d00001e022c5b24ecfa39523a75c993c4\",\n    \"label\": \"Mr.305/Polo Grounds Music/RCA Records\",\n    \"name\": \"Global Warming\",\n    \"platform\": \"spotify\",\n    \"release_date\": \"2012-11-16\",\n    \"track_count\": 18,\n    \"tracks\": [\n      {\n        \"duration_ms\": 85400,\n        \"id\": \"6OmhkSOpvYBokMKQxpIGx2\",\n        \"name\": \"Global Warming (feat. Sensato)\"\n      }\n    ],\n    \"type\": \"album\",\n    \"url\": \"https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The endpoint action executed for the request. |\n| `platform` | The streaming service name. |\n| `results.id` | The unique Spotify identifier for the entity. |\n| `results.name` | The title or name of the album or media entity. |\n| `results.artists[]` | The name of an artist associated with the entity. |\n| `results.release_date` | The release date of the album. |\n| `results.track_count` | The total number of tracks included in the entity. |\n| `results.tracks[].id` | The unique Spotify identifier for an individual track. |\n| `results.tracks[].name` | The title of the individual track. |\n| `results.tracks[].duration_ms` | The duration of the individual track in milliseconds. |\n\n## Notes\n\n- Accepts open.spotify.com links, spotify:type:ID URIs, or raw entity IDs.\n- Input format must correspond to the target entity type (such as album, track, artist, or playlist).\n- Nested track items contain track names, identifiers, and durations in milliseconds.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/spotify/profile",
+  "created_at": "2026-12-27T13:28:04.32Z"
+}

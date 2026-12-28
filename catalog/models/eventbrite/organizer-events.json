@@ -1,0 +1,62 @@
+{
+  "name": "eventbrite/organizer-events",
+  "display_name": "Eventbrite Events by Organizer",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List events hosted by an Eventbrite organizer using their profile ID or URL.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/organizer-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "organizer_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "organizer_id": {
+        "type": "string",
+        "description": "The organizer's numeric ID, the organizer_id on event rows, or an eventbrite.com/o/ link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002459)",
+    "formula_variables": [],
+    "reference_price": 0.002459,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002459
+      }
+    ]
+  },
+  "readme": "# Eventbrite Events by Organizer API\n\nThis endpoint returns public event listings for a designated Eventbrite organizer. It requires an organizer ID or profile URL and returns details such as start times, ticket availability, and venue names. A limit parameter can be provided to restrict the number of returned items.\n\n## Use cases\n\n- Track upcoming events hosted by a specific organization.\n- Monitor ticket availability and sales statuses across an organizer's listings.\n- Display an organizer's event schedule on an external calendar or website.\n- Collect event page URLs and banner images for directory listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/organizer-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"organizer_id\": \"3598289939\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `organizer_id` | string | Yes | The organizer's numeric ID, the organizer_id on event rows, or an eventbrite.com/o/ link. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"organizer_events\",\n  \"count\": 2,\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"has_available_tickets\": true,\n      \"id\": \"1750870423569\",\n      \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1137416723%2F51775613928%2F1%2Foriginal.20250927-174311?crop=focalpoint&fit=crop&h=230&w=460&aut...\",\n      \"is_cancelled\": false,\n      \"is_free\": false,\n      \"is_online\": false,\n      \"is_sold_out\": false,\n      \"organizer_id\": \"3598289939\",\n      \"organizer_name\": \"Art Hearts Fashion\",\n      \"platform\": \"eventbrite\",\n      \"rank\": 1,\n      \"sales_status\": \"on_sale\",\n      \"start_date\": \"2027-02-11\",\n      \"start_time\": \"19:00:00\",\n      \"timezone\": \"America/New_York\",\n      \"title\": \"New York Fashion Week FEB 2027\",\n      \"url\": \"https://www.eventbrite.com/e/new-york-fashion-week-feb-2027-tickets-1750870423569\",\n      \"venue_name\": \"Angel Orensanz\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of event items returned in the response. |\n| `results[].id` | The unique numeric identifier for the event. |\n| `results[].title` | The name of the event. |\n| `results[].start_date` | The date when the event begins in YYYY-MM-DD format. |\n| `results[].start_time` | The local time when the event begins in HH:MM:SS format. |\n| `results[].timezone` | The local timezone string for the event location. |\n| `results[].venue_name` | The name of the physical venue hosting the event. |\n| `results[].has_available_tickets` | Indicates whether tickets remain open for registration. |\n| `results[].sales_status` | The current ticketing state, such as on_sale. |\n| `results[].url` | The public Eventbrite webpage URL for the event. |\n\n## Notes\n\n- The organizer_id parameter accepts a numeric ID, an event row organizer ID, or an eventbrite.com/o/ profile URL.\n- The response returns up to 50 events per request.\n- Setting the limit parameter trims the returned list to the specified maximum number of events.\n- Event end times and specific ticket cost amounts are not included in this response.\n\n## Pricing\n\n$0.002459 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/organizer-events",
+  "created_at": "2026-12-27T15:13:46.321Z"
+}

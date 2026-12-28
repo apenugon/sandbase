@@ -1,0 +1,77 @@
+{
+  "name": "bilibili/game-comment-replies",
+  "display_name": "Bilibili Game Review Replies",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List threaded replies to a specific game review on Bilibili using the game identifier and comment identifier.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/game-comment-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "game_id",
+      "comment_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "The sort of the game_reviews call where you found the review: default, helpful or latest; default when left out. With a different sort the review is not found."
+      },
+      "game_id": {
+        "type": "string",
+        "example": "111392",
+        "description": "The game the review belongs to: its numeric ID or the link to its detail page, the same game_id you passed to game_reviews. A value without a recognizable game ID returns 422."
+      },
+      "comment_id": {
+        "type": "string",
+        "example": "CM2125778583694741504",
+        "description": "The review's ID, the id of a game_reviews row, such as CM2125778583694741504. Any other form returns 422."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 10 replies per page; each page is one call. A reply posted or deleted while you page can make a row repeat, so drop duplicates by id. Tokens last 24 hours, and the last page has no next_page_token."
+      },
+      "comment_page": {
+        "type": "integer",
+        "description": "For game_comment_replies: the page number of the game_reviews call where you found the review, an integer from 1 to 100000; 1 if left out. The review is looked up on that page and the pages next to it. When it has moved to another page, the result is empty with empty_reason review_moved: call game_reviews again and pass the page it is on now."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Bilibili Game Review Replies API\n\nThis API retrieves user replies posted under a specific game review on Bilibili. Requests require the numeric game ID or store link, the target review comment ID, and the review page context. It returns paginated reply threads along with status tokens for subsequent requests.\n\n## Use cases\n\n- Read user responses to specific critiques of a video game.\n- Monitor community discussions under top-rated game reviews.\n- Track community feedback and arguments within game review comment threads.\n- Extract threaded conversations to evaluate player sentiment regarding specific gameplay features.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/game-comment-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"game_id\": \"111392\", \"comment_id\": \"CM2125778583694741504\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `game_id` | string | Yes | The game the review belongs to: its numeric ID or the link to its detail page, the same game_id you passed to game_reviews. A value without a recognizable game ID returns 422. |\n| `comment_id` | string | Yes | The review's ID, the id of a game_reviews row, such as CM2125778583694741504. Any other form returns 422. |\n| `comment_page` | integer | No | For game_comment_replies: the page number of the game_reviews call where you found the review, an integer from 1 to 100000; 1 if left out. The review is looked up on that page and the pages next to it. When it has moved to another page, the result is empty with empty_reason review_moved: call game_reviews again and pass the page it is on now. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 10 replies per page; each page is one call. A reply posted or deleted while you page can make a row repeat, so drop duplicates by id. Tokens last 24 hours, and the last page has no next_page_token. |\n| `sort` | string | No | The sort of the game_reviews call where you found the review: default, helpful or latest; default when left out. With a different sort the review is not found. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"game_comment_replies\",\n  \"count\": 0,\n  \"empty_reason\": {\n    \"code\": \"review_moved\",\n    \"message\": \"This review was not found on or next to the comment_page you gave; reviews move to later pages as new ones are posted. Call game_reviews again with the same ...\"\n  },\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"bilibili\",\n  \"refund\": {\n    \"credits\": 57,\n    \"status\": \"succeeded\"\n  },\n  \"results\": []\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific API action executed. |\n| `count` | Number of reply items returned in the current response. |\n| `empty_reason.code` | Error code explaining why no replies were retrieved. |\n| `empty_reason.message` | Explanation of why the review or its replies could not be found. |\n| `next_page_token` | Token used to request the next page of replies, or null if on the final page. |\n| `pagination.has_more` | Indicates whether additional pages of replies exist. |\n| `pagination.page` | Current page index of the reply list. |\n| `pagination.stop_reason` | Reason indicating why reply pagination ended. |\n| `results` | List of reply objects associated with the target review. |\n\n## Notes\n\n- Provide game_id as a numeric ID or detail URL, and comment_id matching the review ID.\n- If reviews shift positions because newer reviews appear, the response returns empty with empty_reason.code set to review_moved.\n- Each page yields up to 10 replies via page_token, which expires after 24 hours.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/game-comment-replies",
+  "created_at": "2026-12-27T17:44:58.043Z"
+}

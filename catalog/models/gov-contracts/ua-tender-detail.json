@@ -1,0 +1,59 @@
+{
+  "name": "gov-contracts/ua-tender-detail",
+  "display_name": "Government Contracts Ukraine Tender Details",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Look up detailed procurement information for a single Ukrainian Prozorro tender by its 32-character internal identifier. Returns contract values, buyer details, procurement methods, status, and item counts.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/ua-tender-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "internal_id"
+    ],
+    "properties": {
+      "internal_id": {
+        "type": "string",
+        "example": "d1df23905cac45248db83f82f94906f6",
+        "description": "Prozorro's 32-character identifier, such as d1df23905cac45248db83f82f94906f6, the internal_id on ua_recent_tenders rows, or its public-api.prozorro.gov.ua link. Notice numbers starting with UA- do not work. A tender that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Government Contracts Ukraine Tender Details API\n\nThis endpoint retrieves procurement details for a specific tender in Ukraine's Prozorro system. It requires the 32-character internal tender ID rather than standard public notice numbers. The response includes buyer names, contract values, procurement categories, and award counts.\n\n## Use cases\n\n- Monitor the completion status and total value of a tracked public procurement process.\n- Extract buyer names and procurement procedures for municipal compliance auditing.\n- Analyze item counts and award quantities across specific public procurement records.\n- Resolve official tender notice numbers and portal URLs from internal system IDs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/ua-tender-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"internal_id\": \"d1df23905cac45248db83f82f94906f6\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `internal_id` | string | Yes | Prozorro's 32-character identifier, such as d1df23905cac45248db83f82f94906f6, the internal_id on ua_recent_tenders rows, or its public-api.prozorro.gov.ua link. Notice numbers starting with UA- do not work. A tender that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ua_tender_detail\",\n  \"platform\": \"gov_contracts\",\n  \"results\": {\n    \"attribution\": \"Ukraine Prozorro Public Procurement API (https://public-api.prozorro.gov.ua, https://prozorro.gov.ua), licensed under CC BY 4.0.\",\n    \"award_count\": 1,\n    \"buyer_name\": \"Брусницька сільська рада\",\n    \"currency\": \"UAH\",\n    \"internal_id\": \"d1df23905cac45248db83f82f94906f6\",\n    \"is_vat_included\": false,\n    \"item_count\": 1,\n    \"license\": \"CC-BY-4.0\",\n    \"platform\": \"gov_contracts\",\n    \"procurement_method\": \"limited\",\n    \"procurement_method_type\": \"reporting\",\n    \"source\": \"ua_prozorro\",\n    \"status\": \"complete\",\n    \"tender_id\": \"UA-2026-12-23-024247-a\",\n    \"title\": \"Послуги з гарантійного (сервісного) супроводу роботи сонячної електростанції та системи накопичення електричної енергії в Опорному закладі «Брусницький ЗЗСО ...\",\n    \"updated_at\": \"2026-12-23T21:09:53+02:00\",\n    \"url\": \"https://prozorro.gov.ua/tender/UA-2026-12-23-024247-a\",\n    \"value_amount\": 181000\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.tender_id` | The public tender notice identifier starting with UA. |\n| `results.title` | The title describing the procured goods, works, or services. |\n| `results.buyer_name` | The name of the government or municipal entity procuring the contract. |\n| `results.status` | The current procedural state of the tender, such as complete. |\n| `results.value_amount` | The total monetary value of the tender. |\n| `results.currency` | The currency code associated with the tender value. |\n| `results.is_vat_included` | Indicates whether value-added tax is included in the stated amount. |\n| `results.procurement_method` | The legal procurement mechanism used for the tender. |\n| `results.award_count` | The total number of contract awards issued for the tender. |\n\n## Notes\n\n- Requests require the 32-character hexadecimal internal identifier; notice numbers beginning with UA- do not work.\n- Queries for tender IDs that do not exist return an empty result.\n- The data includes attribution metadata governed by the CC BY 4.0 license.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/ua-tender-detail",
+  "created_at": "2026-12-27T13:11:56.416Z"
+}

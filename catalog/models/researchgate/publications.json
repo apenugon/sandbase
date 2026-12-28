@@ -1,0 +1,55 @@
+{
+  "name": "researchgate/publications",
+  "display_name": "ResearchGate Literature Search",
+  "type": "api",
+  "vendor": "ResearchGate",
+  "vendor_slug": "researchgate",
+  "description": "Search for research papers, books, and articles on ResearchGate using text queries and boolean operators. Returns titles, author details, dates, and identifiers such as DOI, ISBN, and ISSN.",
+  "tags": [
+    "api",
+    "researchgate",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "researchgate",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/researchgate/publications"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "Coffee",
+        "description": "Parameter defines the query to search for publications on ResearchGate. You can use AND, OR, NOT, quotation marks, and parentheses, as in ResearchGate's search."
+      },
+      "page": {
+        "type": "string",
+        "description": "Parameter defines the page number. It's used for pagination. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). Maximum page value is 100, the last page ResearchGate serves."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ResearchGate Literature Search API\n\nThis endpoint retrieves academic papers and research documents listed on ResearchGate based on search keywords. It accepts query strings supporting boolean operators, quotes, and grouping parentheses alongside an optional page parameter. Returned items include metadata such as titles, authors, external profile links, dates, and catalog identifiers.\n\n## Use cases\n\n- Track scientific literature and conference proceedings across specific scientific fields.\n- Extract author contributor profiles and institutional affiliations for academic talent mapping.\n- Retrieve digital object identifiers (DOIs) and ISSNs to verify citation catalogs.\n- Monitor recent academic articles associated with targeted research topics or keywords.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/researchgate/publications\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"Coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the query to search for publications on ResearchGate. You can use AND, OR, NOT, quotation marks, and parentheses, as in ResearchGate's search. |\n| `page` | string | No | Parameter defines the page number. It's used for pagination. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). Maximum page value is 100, the last page ResearchGate serves. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"organic_results\": [\n    {\n      \"authors\": [\n        {\n          \"link\": \"https://www.researchgate.net/profile/Kevin-Coffee\",\n          \"name\": \"Kevin Coffee\",\n          \"thumbnail\": \"https://i1.rgstatic.net/ii/profile.image/11431281754412309-1764591967993_Q64/Kevin-Coffee.jpg\"\n        }\n      ],\n      \"available_from\": \"https://www.researchgate.net/profile/Kevin-Coffee\",\n      \"date\": \"Jan 2026\",\n      \"doi\": \"10.4324/9781003491354\",\n      \"isbn\": \"9781003491354\",\n      \"link\": \"https://www.researchgate.net/publication/393044526_The_End_of_the_Museum_Culture_Colonialism_and_Liberation_Intro\",\n      \"position\": 1,\n      \"result_id\": \"393044526\",\n      \"thumbnail\": \"https://i1.rgstatic.net/publication/393044526_The_End_of_the_Museum_Culture_Colonialism_and_Liberation_Intro/links/6862bbb292697d42903befe4/smallpreview.png\",\n      \"title\": \"The End of the Museum: Culture, Colonialism and Liberation (Intro)\",\n      \"type\": \"Book\"\n    }\n  ],\n  \"search_information\": {\n    \"query_displayed\": \"Coffee\",\n    \"total_results\": 126012\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:29 UTC\",\n    \"id\": \"6b315a35c0714e4a46e5e129\",\n    \"json_endpoint\": \"https://serpapi.com/searches/AVhVX41t483Qo1CZwaVFm5Vw6P8m489dFMIkvIyvG0M/6b315a35c0714e4a46e5e129.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/AVhVX41t483Qo1CZwaVFm5Vw6P8m489dFMIkvIyvG0M/6b315a35c0714e4a46e5e129.md\",\n    \"processed_at\": \"2026-12-27 18:34:29 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/AVhVX41t483Qo1CZwaVFm5Vw6P8m489dFMIkvIyvG0M/6b315a35c0714e4a46e5e129.html\",\n    \"researchgate_publications_url\": \"https://www.researchgate.net/search/publication?q=Coffee\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 4.5\n  },\n  \"search_parameters\": {\n    \"engine\": \"researchgate_publications\",\n    \"q\": \"Coffee\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=researchgate_publications&page=2&q=Coffee\",\n    \"other_pages\": {\n      \"10\": \"https://serpapi.com/search.json?engine=researchgate_publications&page=10&q=Coffee\",\n      \"2\": \"https://serpapi.com/search.json?engine=researchgate_publications&page=2&q=Coffee\",\n      \"3\": \"https://serpapi.com/search.json?engine=researchgate_publications&page=3&q=Coffee\",\n      \"4\": \"https://serpapi.com/search.json?engine=researchgate_publications&page=4&q=Coffee\",\n      \"5\": \"https://serpapi.com/search.json?engine=researchgate_publications&page=5&q=Coffee\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].title` | The title of the research work or document. |\n| `organic_results[].type` | The classification of the record, such as Book or Article. |\n| `organic_results[].date` | The release month and year associated with the document. |\n| `organic_results[].doi` | The Digital Object Identifier assigned to the work. |\n| `organic_results[].authors[].name` | The full name of a contributing author. |\n| `organic_results[].authors[].link` | The URL to the contributor profile or scientific contribution page. |\n| `organic_results[].link` | The direct URL to the document entry on ResearchGate. |\n| `search_information.total_results` | The total number of records matching the search query. |\n\n## Notes\n\n- The q parameter accepts search terms along with boolean operators including AND, OR, NOT, quotation marks, and parentheses.\n- Pagination is controlled using the page parameter, which accepts page numbers up to a maximum limit of 100.\n- Identifiers such as doi, isbn, and issn appear conditionally depending on the document type.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/researchgate/publications",
+  "created_at": "2026-12-27T18:16:28.638Z"
+}

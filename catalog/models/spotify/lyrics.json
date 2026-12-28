@@ -1,0 +1,59 @@
+{
+  "name": "spotify/lyrics",
+  "display_name": "Spotify Track Lyrics",
+  "type": "api",
+  "vendor": "Spotify",
+  "vendor_slug": "spotify",
+  "description": "Get plain text lyrics and synchronized line timestamps for a track using its Spotify URL, URI, or ID.",
+  "tags": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/spotify/lyrics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT",
+        "description": "The track: an open.spotify.com/track/ link, a spotify:track: URI or the 22-character track ID. An instrumental track, or one without lyrics on Spotify, returns an empty result that is not charged."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# Spotify Track Lyrics API\n\nThis endpoint retrieves lyric text and timestamped line segments for Spotify tracks. It accepts a track link, a Spotify URI, or a 22-character track identifier. Output includes full lyric text, language detection, and second-level timing marks when synchronization is available.\n\n## Use cases\n\n- Display synchronized scrolling lyrics alongside media playback.\n- Extract song text for lyrical theme analysis and language classification.\n- Verify if a song includes vocal lyrics or is an instrumental track.\n- Build a searchable index of song verses mapped to Spotify track IDs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/spotify/lyrics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The track: an open.spotify.com/track/ link, a spotify:track: URI or the 22-character track ID. An instrumental track, or one without lyrics on Spotify, returns an empty result that is not charged. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"lyrics\",\n  \"platform\": \"spotify\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T14:55:40+00:00\",\n    \"id\": \"4cOdK2wGLETKBW3PvgPWqT\",\n    \"is_synced\": true,\n    \"language\": \"en\",\n    \"lyrics_source\": \"Musixmatch\",\n    \"platform\": \"spotify\",\n    \"segment_count\": 58,\n    \"segments\": [\n      {\n        \"start_sec\": 18.87,\n        \"text\": \"We're no strangers to love\"\n      }\n    ],\n    \"text\": \"We're no strangers to love\\nYou know the rules and so do I\\nA full commitment's what I'm thinking of\\nYou wouldn't get this from any other guy\\nI just wanna tell...\",\n    \"url\": \"https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The 22-character Spotify track identifier. |\n| `results.is_synced` | Indicates whether timestamps are aligned to the audio. |\n| `results.language` | Language code detected for the lyric text. |\n| `results.lyrics_source` | The third-party provider supplying the lyric text. |\n| `results.segment_count` | Total count of lyric lines returned. |\n| `results.segments[].start_sec` | Timestamp in seconds marking when the lyric line begins. |\n| `results.segments[].text` | The text of the specific lyric line. |\n| `results.text` | Complete lyrics formatted as a single string with line breaks. |\n\n## Notes\n\n- The url input accepts an open.spotify.com track link, a spotify:track: URI, or a 22-character track ID.\n- Instrumental tracks and songs without catalog lyrics return an empty result.\n- Line timestamps (start_sec) are present when is_synced is true, while end times are typically omitted.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/spotify/lyrics",
+  "created_at": "2026-12-27T13:27:56.35Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "crypto-market/options-summary",
+  "display_name": "Crypto Market Active Option Contracts",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List the top 100 active cryptocurrency option contracts ranked by open interest, trading volume, or implied volatility for a specified settlement currency.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/options-summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: open_interest (default), volume_usd or mark_iv (implied volatility)."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Coin the options are settled in: btc (default), eth or usdc."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Crypto Market Active Option Contracts API\n\nRetrieve market data for the 100 most active crypto options contracts across supported settlement currencies. Sort results by open interest, 24-hour USD volume, or mark implied volatility to evaluate active derivatives positions. Each contract record provides strike prices, expiration codes, bid and ask quotes, and underlying index levels.\n\n## Use cases\n\n- Track open interest distribution across strikes to identify key market concentration levels.\n- Scan implied volatility values across expirations to evaluate option pricing anomalies.\n- Monitor 24-hour trading volumes to detect liquidity shifts across contracts.\n- Assess put-and-call open interest balances to gauge directional market sentiment.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/options-summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `currency` | string | No | Coin the options are settled in: btc (default), eth or usdc. |\n| `sort` | string | No | Order: open_interest (default), volume_usd or mark_iv (implied volatility). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"options_summary\",\n  \"count\": 100,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"ask_price\": 0.0845,\n      \"bid_price\": 0.0825,\n      \"collected_at\": \"2026-12-27T18:13:43+00:00\",\n      \"currency\": \"BTC\",\n      \"expiry_code\": \"24SEP27\",\n      \"instrument_name\": \"BTC-24SEP27-70000-C\",\n      \"last_price\": 0.08,\n      \"mark_iv\": 54.3,\n      \"mark_price\": 0.08325249,\n      \"open_interest\": 7335.1,\n      \"option_type\": \"call\",\n      \"platform\": \"crypto_market\",\n      \"rank\": 1,\n      \"strike_price\": 70000,\n      \"underlying_index\": \"BTC-24SEP27\",\n      \"underlying_price\": 51652.71,\n      \"updated_at\": \"2026-12-27T18:13:41+00:00\",\n      \"volume_24h\": 0,\n      \"volume_usd\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of option contracts returned in the response. |\n| `results[].instrument_name` | Standard contract identifier detailing the underlying asset, expiration date, strike price, and contract type. |\n| `results[].option_type` | Contract category indicating whether the instrument is a call or a put. |\n| `results[].strike_price` | Execution price of the option contract in USD. |\n| `results[].mark_price` | Calculated mark price of the contract denominated in the settlement currency. |\n| `results[].mark_iv` | Annualized implied volatility derived from the mark price, expressed as a percentage. |\n| `results[].open_interest` | Total quantity of outstanding open contracts. |\n| `results[].volume_usd` | Aggregated 24-hour trading turnover valued in USD. |\n| `results[].underlying_price` | Current index price of the underlying cryptocurrency. |\n\n## Notes\n\n- The response returns a fixed maximum of 100 records.\n- The currency parameter defaults to btc, with eth and usdc available as alternative options.\n- Sorting defaults to open_interest, with volume_usd and mark_iv supported as alternative sorting fields.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/options-summary",
+  "created_at": "2026-12-27T17:50:15.503Z"
+}

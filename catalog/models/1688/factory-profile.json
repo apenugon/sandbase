@@ -1,0 +1,59 @@
+{
+  "name": "1688/factory-profile",
+  "display_name": "1688 Factory Profile",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "Retrieve comprehensive factory information for a 1688 seller using their member ID. Returns business registration, facilities, production capacity, ratings, rankings, and media assets.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/factory-profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "member_id"
+    ],
+    "properties": {
+      "member_id": {
+        "type": "string",
+        "example": "b2b-2241090583",
+        "description": "The seller's member ID, mostly starting with b2b- (such as b2b-2049233943): the member_id on factory and shop rows or seller_member_id on product rows; a shop link carrying memberId= also works. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001917)",
+    "formula_variables": [],
+    "reference_price": 0.001917,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001917
+      }
+    ]
+  },
+  "readme": "# 1688 Factory Profile API\n\nThis endpoint returns detailed profile and verification records for a specific factory on 1688. It requires the seller's member ID, commonly found on product listings and shop links. The output provides registration details, equipment inventories, production metrics, and performance scores.\n\n## Use cases\n\n- Verify factory manufacturing credentials and official business registrations before placing bulk orders.\n- Evaluate operational capacity using machine equipment counts, production line numbers, and floor area.\n- Assess supplier reliability through response rates, repurchase rates, and fulfillment percentages.\n- Audit supplier qualifications against third-party inspection certifications and platform honor ranks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/factory-profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"member_id\": \"b2b-2241090583\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `member_id` | string | Yes | The seller's member ID, mostly starting with b2b- (such as b2b-2049233943): the member_id on factory and shop rows or seller_member_id on product rows; a shop link carrying memberId= also works. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"factory_profile\",\n  \"platform\": \"alibaba1688\",\n  \"results\": {\n    \"address\": \"广东省广州市增城区新塘镇兴业南路10号之一四楼\",\n    \"annual_report_count\": 12,\n    \"annual_trade_volume_label\": \"1000万~2000万\",\n    \"business_change_count\": 1,\n    \"business_registration\": {\n      \"audit_provider\": \"芝麻企业信用\",\n      \"audited_at\": \"2026-10-07\",\n      \"business_scope\": \"机织服装制造;针织或钩针编织服装制造;服饰制造;服装批发;服装零售;\",\n      \"company_name\": \"广州加俊服装有限公司\",\n      \"credit_code\": \"91440183304423969T\",\n      \"established_at\": \"2014-07-04\",\n      \"legal_representative\": \"邝才淦\",\n      \"registered_address\": \"广州市增城区新塘镇兴业南路26号二楼\",\n      \"registered_capital_label\": \"100万元\",\n      \"registration_authority\": \"广州市增城区市场监督管理局\"\n    },\n    \"category_ids\": [\n      \"10166\"\n    ],\n    \"certifications\": [\n      \"营业执照\"\n    ],\n    \"collected_at\": \"2026-12-27T14:45:23+00:00\",\n    \"description\": \"加俊时尚牛仔服装有限公司，总部位于中国牛仔之乡广州新塘，是一家多元化的现代化服装企业。我们专注于时尚牛仔裤和其他全品类服装，运用多种工艺，包括牛仔印花、多袋工装、高棉牛仔、绣花、贴布等时尚加工技术。同时，我们提供包工包料、来图产品定制以及辅料加工等全面服务。多年来，我们一直秉承 '质量第一，信誉至上' 的经营理念...\",\n    \"dishonest_record_count\": 0,\n    \"employee_count\": 32,\n    \"employee_count_label\": \"11~50人\",\n    \"equipment\": [\n      {\n        \"brand\": \"JUKI\",\n        \"count\": 46,\n        \"model\": \"常规平车\",\n        \"name\": \"常规平车缝纫机\"\n      }\n    ],\n    \"established_at\": \"2014-07-04\",\n    \"factory_area_m2\": 1800,\n    \"factory_badge_label\": \"金牌制造\",\n    \"factory_badge_level_label\": \"1钻\",\n    \"factory_rankings\": [\n      {\n        \"category_id\": \"201560705\",\n        \"name\": \"女士牛仔外套服务榜\",\n        \"rank\": 2,\n        \"rank_type\": \"service\"\n      }\n    ],\n    \"fulfillment_rate\": 100,\n    \"has_vat_invoice\": true,\n    \"honor_tags\": [\n      \"2026上榜一钻工厂\"\n    ],\n    \"image_urls\": [\n      \"https://cbu01.alicdn.com/i1/2241090583/O1CN01c9C1bv1GB41Vg4ZxQ_!!2241090583-2-cbucrm.png\"\n    ],\n    \"intellectual_property_count\": 0,\n    \"interested_buyer_count\": 69,\n    \"is_factory\": true,\n    \"is_source_flagship\": false,\n    \"is_strength_merchant\": true,\n    \"is_super_factory\": true,\n    \"latitude\": 23.130553,\n    \"location\": \"广州\",\n    \"longitude\": 113.619155,\n    \"main_product_names\": [\n      \"女式牛仔裤\"\n    ],\n    \"member_id\": \"b2b-2241090583\",\n    \"min_order_quantity\": 50,\n    \"min_order_quantity_label\": \"50件\",\n    \"monthly_output_label\": \"101~200万\",\n    \"own_brands\": [\n      \"爱的牵挂\"\n    ],\n    \"partner_customers\": [\n      \"合肥纳古贸易有限责任公司\"\n    ],\n    \"patent_count\": 0,\n    \"platform\": \"1688\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.member_id` | The unique identifier of the factory seller, typically prefixed with b2b-. |\n| `results.business_registration.company_name` | The legally registered corporate name of the factory operating the store. |\n| `results.business_registration.credit_code` | The unified social credit code listed on the factory's official business license. |\n| `results.factory_area_m2` | The total manufacturing floor space of the facility measured in square meters. |\n| `results.equipment[].name` | The name or type of manufacturing machinery registered to the factory. |\n| `results.factory_rankings[].rank` | The position of the factory within specific category benchmark lists. |\n| `results.fulfillment_rate` | The percentage score representing completed order delivery commitments from 0 to 100. |\n| `results.repurchase_rate` | The percentage score of returning buyers purchasing from the factory. |\n| `results.processing_modes[]` | The production and manufacturing models offered by the supplier, such as custom sample processing. |\n| `results.image_urls[]` | Direct links to photos showcasing the factory's facilities, workshops, and premises. |\n\n## Notes\n\n- The member_id parameter requires the seller's identifier usually prefixed with 'b2b-', or a direct 1688 shop URL containing 'memberId='.\n- Performance metrics including fulfillment_rate, repurchase_rate, and response_rate are integers from 0 to 100.\n- This endpoint retrieves single factory profiles and does not support pagination.\n\n## Pricing\n\n$0.001917 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/factory-profile",
+  "created_at": "2026-12-27T12:43:51.392Z"
+}

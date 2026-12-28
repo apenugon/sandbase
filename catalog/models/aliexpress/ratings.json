@@ -1,0 +1,59 @@
+{
+  "name": "aliexpress/ratings",
+  "display_name": "AliExpress Product Rating Summary",
+  "type": "api",
+  "vendor": "AliExpress",
+  "vendor_slug": "aliexpress",
+  "description": "Retrieve aggregate star ratings, score counts, and positive feedback percentages for an AliExpress item using its product URL.",
+  "tags": [
+    "api",
+    "aliexpress",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "aliexpress",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/aliexpress/ratings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.aliexpress.com/item/3256806025886958.html",
+        "description": "Specifies the target AliExpress item using a full URL (such as https://www.aliexpress.com/item/<item_id>.html); profile, variants and product_detail also accept a numeric item ID. profile and product_detail return the same product record (profile is not a shopper profile); variants returns a result only when the SKUs come back, and on some requests only the SKUs; reviews and ratings return reviews or the rating summary."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# AliExpress Product Rating Summary API\n\nThis API retrieves aggregate rating statistics and star distribution counts for a specific AliExpress listing. It requires the item's full web address. Items without buyer ratings return zero counts and omit average scores and percentage rates.\n\n## Use cases\n\n- Evaluate customer satisfaction across competitor listings on AliExpress.\n- Monitor changes in positive and negative rating percentages over time.\n- Filter out low-scoring merchandise during catalog curation.\n- Analyze star distribution volume to detect shifts in buyer sentiment.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/aliexpress/ratings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.aliexpress.com/item/3256806025886958.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the target AliExpress item using a full URL (such as https://www.aliexpress.com/item/<item_id>.html); profile, variants and product_detail also accept a numeric item ID. profile and product_detail return the same product record (profile is not a shopper profile); variants returns a result only when the SKUs come back, and on some requests only the SKUs; reviews and ratings return reviews or the rating summary. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ratings\",\n  \"platform\": \"aliexpress\",\n  \"results\": {\n    \"average_star\": 4.3,\n    \"five_star\": {\n      \"count\": 150\n    },\n    \"four_star\": {\n      \"count\": 30\n    },\n    \"negative_rate\": 11.9,\n    \"one_star\": {\n      \"count\": 17\n    },\n    \"platform\": \"aliexpress\",\n    \"positive_rate\": 82.6,\n    \"three_star\": {\n      \"count\": 12\n    },\n    \"total_reviews\": 216,\n    \"two_star\": {\n      \"count\": 9\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.average_star` | The overall average star score for the listing out of five. |\n| `results.total_reviews` | The count of customer reviews that include text feedback. |\n| `results.positive_rate` | The percentage of feedback marked as positive. |\n| `results.negative_rate` | The percentage of feedback marked as negative. |\n| `results.five_star.count` | The number of five-star ratings, including ratings without text. |\n| `results.four_star.count` | The number of four-star ratings, including ratings without text. |\n| `results.one_star.count` | The number of one-star ratings, including ratings without text. |\n\n## Notes\n\n- The target product must be specified using a full AliExpress item URL.\n- Summing individual star counts can exceed total_reviews because star counts include rating-only submissions.\n- Listings with no ratings return a total_reviews value of zero and omit average_star, positive_rate, and negative_rate.\n- The neutral_rate metric is typically omitted from the results.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/aliexpress/ratings",
+  "created_at": "2026-12-27T12:44:20.647Z"
+}

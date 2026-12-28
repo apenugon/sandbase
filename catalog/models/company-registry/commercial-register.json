@@ -1,0 +1,59 @@
+{
+  "name": "company-registry/commercial-register",
+  "display_name": "Company Registry Czech Commercial Register Entry",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "Look up official Czech Commercial Register records for an entity using its identification number. Returns capital amounts, share breakdowns, court file references, and active members of statutory bodies.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/commercial-register"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_id"
+    ],
+    "properties": {
+      "company_id": {
+        "type": "string",
+        "example": "00177041",
+        "description": "The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# Company Registry Czech Commercial Register Entry API\n\nThis endpoint retrieves an organization's public record from the Czech Commercial Register. It requires a Czech company identification number (IČO) of up to eight digits. The resulting data includes governance structures, court registration references, registered capital, and executive members.\n\n## Use cases\n\n- Verify active statutory board members and legal representatives during counterparty checks.\n- Review corporate capital structure and share classes before completing a deal.\n- Obtain official court file references to track regional court archive records.\n- Confirm the registered governance model and legal name of Czech suppliers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/commercial-register\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_id\": \"00177041\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_id` | string | Yes | The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"commercial_register\",\n  \"platform\": \"company_registry\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T14:48:09+00:00\",\n    \"company_id\": \"00177041\",\n    \"court_file_ref\": \"MSPH B 332\",\n    \"governance_model\": \"DUAL\",\n    \"license\": \"CZ Open Data\",\n    \"name\": \"Škoda Auto a.s.\",\n    \"platform\": \"company_registry\",\n    \"registered_capital_amount\": 16708850000,\n    \"registered_capital_currency\": \"CZK\",\n    \"registry_type\": \"OR\",\n    \"share_classes\": [\n      {\n        \"count\": 1670885,\n        \"currency\": \"CZK\",\n        \"nominal_value\": 10000,\n        \"share_form\": \"ZAKNIHOVANA\",\n        \"share_type\": \"NA_JMENO\"\n      }\n    ],\n    \"source_registry\": \"Czech Republic ARES (Ministry of Finance)\",\n    \"status\": \"aktivni\",\n    \"statutory_bodies\": [\n      {\n        \"members\": [\n          {\n            \"name\": \"HOLGER PETERS\",\n            \"officer_type\": \"individual\",\n            \"role\": \"člen představenstva\"\n          }\n        ],\n        \"organ_name\": \"Statutární orgán - představenstvo\"\n      }\n    ],\n    \"updated_at\": \"2026-10-16\",\n    \"url\": \"https://ares.gov.cz/ekonomicke-subjekty/detail/00177041\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.court_file_ref` | Official court file reference number assigned in the Commercial Register. |\n| `results.registered_capital_amount` | Total monetary amount of registered capital recorded for the entity. |\n| `results.registered_capital_currency` | Currency denomination for the registered capital amount. |\n| `results.share_classes[].count` | Number of shares issued in this class. |\n| `results.share_classes[].nominal_value` | Nominal value per share in this class. |\n| `results.statutory_bodies[].organ_name` | Name of the governing body or executive committee. |\n| `results.statutory_bodies[].members[].name` | Full legal name of the appointed officer or member. |\n| `results.statutory_bodies[].members[].role` | Official position or capacity held by the individual in the governing body. |\n\n## Notes\n\n- Provide an IČO of up to eight digits or the register's direct URL in the company_id field.\n- Queries for numbers with no existing registry entry yield an empty result object.\n- Birth dates, residential addresses, and personal contact details are excluded from the output.\n- Official records reflect information as filed without independent matching of identical names across entities.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/commercial-register",
+  "created_at": "2026-12-27T12:50:06.181Z"
+}

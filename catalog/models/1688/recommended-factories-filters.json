@@ -1,0 +1,51 @@
+{
+  "name": "1688/recommended-factories-filters",
+  "display_name": "1688 Factory Finder Filters and Sorts",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List available category filters and sort options for 1688 factory search endpoints. Returns filter identifiers, group labels, and sorting codes without requiring any input parameters.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/recommended-factories-filters"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# 1688 Factory Finder Filters and Sorts API\n\nThis endpoint returns the complete list of category filters and sort orders supported by 1688 factory searches. It requires no request parameters. The resulting identifiers can be passed directly to factory recommendation and supplier search endpoints.\n\n## Use cases\n\n- Populate category filter selection menus in supplier sourcing dashboards.\n- Retrieve valid sort parameters for ranking factory discovery queries.\n- Map internal product categories to native 1688 category filter identifiers.\n- Validate supported factory discovery criteria before running batch supplier lookups.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/recommended-factories-filters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recommended_factories_filters\",\n  \"platform\": \"alibaba1688\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T14:45:51+00:00\",\n    \"filters\": [\n      {\n        \"filter_id\": \"category:97\",\n        \"group_label\": \"一级类目\",\n        \"is_exclusive\": true,\n        \"label\": \"美妆\"\n      }\n    ],\n    \"platform\": \"1688\",\n    \"sorts\": [\n      {\n        \"label\": \"综合排序\",\n        \"sort\": \"default\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Name of the filter retrieval action executed by the platform. |\n| `results.collected_at` | Timestamp indicating when the filter and sort options were recorded. |\n| `results.filters[].filter_id` | Identifier to pass into factory recommendation search parameters. |\n| `results.filters[].group_label` | Classification name of the category group. |\n| `results.filters[].is_exclusive` | Boolean flag indicating if only one option from this group can be selected. |\n| `results.filters[].label` | Display name of the category filter. |\n| `results.sorts[].label` | Display text describing the sort option. |\n| `results.sorts[].sort` | Parameter code used to sort factory search results. |\n\n## Notes\n\n- Accepts an empty JSON object as the request payload.\n- Filter and sort display labels are provided in Simplified Chinese.\n- Filter identifiers use prefixed values such as category IDs to specify search constraints.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/recommended-factories-filters",
+  "created_at": "2026-12-27T12:44:07.283Z"
+}

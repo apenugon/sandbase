@@ -1,0 +1,75 @@
+{
+  "name": "google-maps/reviews-profile",
+  "display_name": "Google Maps Place Profile and Review Details",
+  "type": "api",
+  "vendor": "Google Maps",
+  "vendor_slug": "google-maps",
+  "description": "Retrieve comprehensive business details, ratings, review summaries, and preview reviews from a Google Maps place URL.",
+  "tags": [
+    "api",
+    "google-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "google-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-maps/reviews-profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.google.com/maps/place/?q=place_id:ChIJTfb1d_uHhYARRpn5d_Fk1SU",
+        "description": "A full Google Maps place URL, preferably the URL returned by search with query_place_id preserved. A /place/ URL containing only a name and coordinates may not identify the same business reliably. Use profile for place details and reviews for that place's reviews."
+      },
+      "city": {
+        "type": "string",
+        "description": "A city constraint for place discovery. Although the profile action also exposes this parameter, it cannot move a known business to another city or reliably replace the place URL."
+      },
+      "sort": {
+        "type": "string",
+        "description": "The review order: newest for recent reviews or relevance for the platform's relevance order. Reviews default to newest. On profile, the same name can affect attached review data but does not sort the single place object."
+      },
+      "since": {
+        "type": "string",
+        "description": "The lower publication-date boundary for reviews, preferably in YYYY-MM-DD format. It is not the business opening date. Its presence on the profile action does not mean place details are filtered by opening date."
+      },
+      "language": {
+        "type": "string",
+        "description": "The language used for the query or page content; the default is en. For reviews, lang overrides this value when both are supplied. This setting does not guarantee that every review was written in that language."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Google Maps Place Profile and Review Details API\n\nThis endpoint returns detailed place profile information including business address, operating hours, category, and aggregate ratings. It also provides rating distributions, highlighted topics, and recent preview reviews for the selected location. Supply a full Google Maps place URL with an optional language or sort order preference.\n\n## Use cases\n\n- Display business operating hours and accessibility attributes on a local discovery portal.\n- Monitor aggregate rating distributions and review counts for competitor benchmarking.\n- Extract common customer review topics and keywords for sentiment analysis.\n- Present featured customer reviews alongside business contact details on directory listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-maps/reviews-profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.google.com/maps/place/?q=place_id:ChIJTfb1d_uHhYARRpn5d_Fk1SU\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A full Google Maps place URL, preferably the URL returned by search with query_place_id preserved. A /place/ URL containing only a name and coordinates may not identify the same business reliably. Use profile for place details and reviews for that place's reviews. |\n| `city` | string | No | A city constraint for place discovery. Although the profile action also exposes this parameter, it cannot move a known business to another city or reliably replace the place URL. |\n| `language` | string | No | The language used for the query or page content; the default is en. For reviews, lang overrides this value when both are supplied. This setting does not guarantee that every review was written in that language. |\n| `since` | string | No | The lower publication-date boundary for reviews, preferably in YYYY-MM-DD format. It is not the business opening date. Its presence on the profile action does not mean place details are filtered by opening date. |\n| `sort` | string | No | The review order: newest for recent reviews or relevance for the platform's relevance order. Reviews default to newest. On profile, the same name can affect attached review data but does not sort the single place object. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"google_maps_reviews\",\n  \"results\": {\n    \"address\": \"1737 Balboa St, San Francisco, CA 94121\",\n    \"attributes\": [\n      \"Wheelchair accessible entrance\"\n    ],\n    \"categories\": [\n      \"Coffee shop\"\n    ],\n    \"category\": \"Coffee shop\",\n    \"city\": \"San Francisco\",\n    \"collected_at\": \"2026-12-27T14:51:04+00:00\",\n    \"country_code\": \"US\",\n    \"feature_id\": \"0x808587fb77f5f64d:0x25d564f177f99946\",\n    \"image_count\": 541,\n    \"image_url\": \"https://lh3.googleusercontent.com/grass-cs/AL4_8WjwYA-20MHQL0gLyIhjrxqZv2OYiOqaJFSuPGT0Z3oAlLgUyS-U7DjTL9DTfvh54fOXLoiW5lseJLlvlqnD6dGWXK54LrE0PEZAxKVF0hvFeO...\",\n    \"image_urls\": [\n      \"https://lh3.googleusercontent.com/grass-cs/AL4_8WjwYA-20MHQL0gLyIhjrxqZv2OYiOqaJFSuPGT0Z3oAlLgUyS-U7DjTL9DTfvh54fOXLoiW5lseJLlvlqnD6dGWXK54LrE0PEZAxKVF0hvFeO...\"\n    ],\n    \"lat\": 37.7764721,\n    \"lng\": -122.47782249999999,\n    \"name\": \"The Coffee Movement\",\n    \"neighborhood\": \"Central Richmond\",\n    \"opening_hours\": [\n      {\n        \"day\": \"Sunday\",\n        \"hours\": \"7 AM–4 PM\"\n      }\n    ],\n    \"opening_hours_detail\": [\n      {\n        \"date\": \"2026-12-27\",\n        \"day\": \"Sunday\",\n        \"hours\": [\n          \"7 AM–4 PM\"\n        ]\n      }\n    ],\n    \"permanently_closed\": false,\n    \"place_id\": \"ChIJTfb1d_uHhYARRpn5d_Fk1SU\",\n    \"platform\": \"google_maps_reviews\",\n    \"plus_code\": \"849VQGGC+HV\",\n    \"postal_code\": \"94121\",\n    \"rating\": 4.8,\n    \"rating_distribution\": {\n      \"1\": 2,\n      \"2\": 1,\n      \"3\": 2,\n      \"4\": 7,\n      \"5\": 88\n    },\n    \"rating_histogram\": {\n      \"1\": 14,\n      \"2\": 7,\n      \"3\": 13,\n      \"4\": 45,\n      \"5\": 581\n    },\n    \"rating_scale\": 5,\n    \"review_count\": 660,\n    \"review_highlights\": [\n      \"Yummy iced vanilla spiced latte, friendly service, and cute space!\"\n    ],\n    \"review_topics\": [\n      \"espresso\"\n    ],\n    \"review_topics_detail\": [\n      {\n        \"keyword\": \"espresso\",\n        \"mention_count\": 23\n      }\n    ],\n    \"reviews_preview\": [\n      {\n        \"id\": \"Ci9DQUlRQUNvZENodHljRjlvT2pCVU1YTmZTMnRHUkdRNVdqSlhiR3hYWDJGQlVVRRAB\",\n        \"image_urls\": [\n          \"https://lh3.googleusercontent.com/grass-cs/AL4_8Wi1QHbZLnLzOLmfz6Fbb82bXIMGn-Jj_rW3ljMvh2loUhIchCLh8VsGPf4YxnfD3NMCYrncZIdmyaJ56T9NNEnZPIOvH0ncH7885rbQ195cW6...\"\n        ],\n        \"language\": \"en\",\n        \"posted_ago\": \"5 months ago\",\n        \"posted_at\": \"2026-07-17T13:39:47+00:00\",\n        \"rating\": 5,\n        \"reviewer_avatar_url\": \"https://lh3.googleusercontent.com/a-/ALV-UjXoNlBHjoAzWOp_g3BidxOdWfYk9YrrCKgrAz6mjiiO7jizc0mt=s120-c-rp-mo-ba12-br100\",\n        \"reviewer_id\": \"106162033341168151888\",\n        \"reviewer_name\": \"Ketsanee Petoudomsiri\",\n        \"reviewer_review_count\": 103,\n        \"reviewer_url\": \"https://www.google.com/maps/contrib/106162033341168151888\",\n        \"text\": \"It is a Chic Café and cozy spot in town. The menu is small, but the offerings feel special and unique. The space is a little tiny, yet it is nicely decorated...\"\n      }\n    ],\n    \"state\": \"California\",\n    \"temporarily_closed\": false,\n    \"timezone\": \"America/Los_Angeles\",\n    \"url\": \"https://www.google.com/maps/place/?q=place_id:ChIJTfb1d_uHhYARRpn5d_Fk1SU\",\n    \"website\": \"https://www.thecoffeemovement.com/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | The official business or location name. |\n| `results.address` | The full physical street address of the location. |\n| `results.rating` | The overall average rating score on a 5-point scale. |\n| `results.review_count` | The total count of customer reviews recorded for the place. |\n| `results.rating_histogram` | The count of reviews broken down across each individual star rating level. |\n| `results.opening_hours[]` | The standard schedule of operating hours indexed by weekday. |\n| `results.review_topics_detail[].keyword` | A frequently mentioned topic or keyword extracted from user reviews. |\n| `results.reviews_preview[].text` | The written content of a preview customer review. |\n| `results.reviews_preview[].rating` | The star rating given by the individual reviewer. |\n\n## Notes\n\n- Pass a full Google Maps place URL with a preserved query_place_id for the most accurate business resolution.\n- The sort parameter accepts newest or relevance to alter the ordering of attached review previews.\n- The since parameter filters reviews using a YYYY-MM-DD boundary without altering base place profile data.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-maps/reviews-profile",
+  "created_at": "2026-12-27T13:09:59.812Z"
+}

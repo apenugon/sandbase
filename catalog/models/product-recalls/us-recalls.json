@@ -1,0 +1,72 @@
+{
+  "name": "product-recalls/us-recalls",
+  "display_name": "Product Recalls US Consumer Recalls",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "List US consumer product safety recalls with details on hazards, affected units, and remedies. Filter notices by keyword, manufacturer name, or date range.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/us-recalls"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "date_to": {
+        "type": "string",
+        "description": "Only up to this date, YYYY-MM-DD."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search term, up to 100 characters, such as charger. On eu_recalls every word must match; on uk_recalls it can also be an ASIN or SKU. Required on search."
+      },
+      "date_from": {
+        "type": "string",
+        "description": "Only from this date on, YYYY-MM-DD."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Pagination token: omit it for the first page, then pass back the next_page_token you received, unchanged and with the same other parameters. Each page is one call; the last page has no next_page_token."
+      },
+      "manufacturer": {
+        "type": "string",
+        "description": "Only recalls whose manufacturer name contains this word, such as Ningbo. It matches the manufacturer named in the notice; search brands with keyword."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Product Recalls US Consumer Recalls API\n\nThis endpoint returns United States consumer product recalls announced by the CPSC, ordered with newest notices first. It details product names, hazard descriptions, remedy actions, retailer details, and images. Requests accept optional search terms, manufacturer filters, and date constraints, defaulting to the previous 180 days if left blank.\n\n## Use cases\n\n- Screen retail inventory against active consumer product safety notices.\n- Alert customers regarding safety hazards tied to items in their order history.\n- Track competitor defect notices and recall trends across specific manufacturing regions.\n- Display safety recall notices directly on e-commerce catalog pages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/us-recalls\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date_from` | string | No | Only from this date on, YYYY-MM-DD. |\n| `date_to` | string | No | Only up to this date, YYYY-MM-DD. |\n| `keyword` | string | No | Search term, up to 100 characters, such as charger. On eu_recalls every word must match; on uk_recalls it can also be an ASIN or SKU. Required on search. |\n| `manufacturer` | string | No | Only recalls whose manufacturer name contains this word, such as Ningbo. It matches the manufacturer named in the notice; search brands with keyword. |\n| `page_token` | string | No | Pagination token: omit it for the first page, then pass back the next_page_token you received, unchanged and with the same other parameters. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_recalls\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.L7-d9uqDlgDcYnUILbj36zcH85_A7JPalKq-TAJfMu9z0VcMnaFZ5q3j6H_5m865sEYJj1Irxf_csqDhR0bru61lGVee54F2XMNa7BPz-ALPTCmo1cS6qfV4korWWOLSvZB7lJ0RkhDYGUSTimO62cAXe...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"product_recalls\",\n  \"results\": [\n    {\n      \"attribution\": \"US Consumer Product Safety Commission (CPSC) SaferProducts Recall API (https://www.saferproducts.gov). Public Domain.\",\n      \"collected_at\": \"2026-12-27T14:54:41+00:00\",\n      \"description\": \"This recall involves Vuly Play’s home playground equipment: the Vuly Max 2.1 swing sets and the Quest 2.1 monkey bar playsets. Only the sets’ swing seat, sol...\",\n      \"hazards\": [\n        \"The swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard.\"\n      ],\n      \"image_urls\": [\n        \"https://www.cpsc.gov/s3fs-public/American1.gif\"\n      ],\n      \"last_published_date\": \"2026-12-17\",\n      \"license\": \"Public-Domain\",\n      \"manufacturer_countries\": [\n        \"China\"\n      ],\n      \"manufacturers\": [],\n      \"platform\": \"product_recalls\",\n      \"products\": [\n        \"Vuly Play Max 2.1 Swing Sets and Quest 2.1 Monkey Bar Playsets\"\n      ],\n      \"rank\": 1,\n      \"recall_date\": \"2026-12-17\",\n      \"recall_id\": \"11101\",\n      \"recall_number\": \"27137\",\n      \"remedies\": [\n        \"Consumers should stop using the swing’s seats immediately and contact Vuly Play for a free replacement swing seat, including shipping and swing removal instr...\"\n      ],\n      \"remedy_options\": [\n        \"Replace\"\n      ],\n      \"retailers\": [\n        \"Sold Online At:\\nVulyplay.com from October 2025 through September 2026 for between $30 and $59 for the individual swing and for between $1,050 and $4,000 for ...\"\n      ],\n      \"source\": \"us_cpsc\",\n      \"title\": \"American Play Recalls Vuly Play Children’s Playground Equipment Due to Risk of Serious Injury from Fall Hazard\",\n      \"total_count\": 275,\n      \"units_affected\": [\n        \"About 9,236 (In addition, about 1,278 were sold in Canada)\"\n      ],\n      \"upcs\": [],\n      \"url\": \"https://www.cpsc.gov/Recalls/2027/American-Play-Recalls-Vuly-Play-Childrens-Playground-Equipment-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].recall_id` | Unique identifier assigned to the recall entry. |\n| `results[].title` | Headline summarizing the recall notice and the products involved. |\n| `results[].products[]` | Names of specific consumer items subject to the safety recall. |\n| `results[].hazards[]` | Descriptions of safety risks or potential injuries associated with the goods. |\n| `results[].remedies[]` | Corrective instructions available to consumers, including refunds or replacements. |\n| `results[].units_affected[]` | Estimated count of product units covered under the notice. |\n| `results[].image_urls[]` | Direct web links to photographs of the recalled merchandise. |\n| `results[].retailers[]` | Sellers, online platforms, and sales date spans associated with the items. |\n| `next_page_token` | Pagination string required to fetch the next set of items. |\n\n## Notes\n\n- Dates require the YYYY-MM-DD format for date_from and date_to.\n- Responses deliver 20 records per page up to a ceiling of 1,000 records per query.\n- For pagination, submit the next_page_token value as the page_token parameter alongside matching query filters.\n- Omitting date filters defaults results to notices from the past 180 days.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/us-recalls",
+  "created_at": "2026-12-27T13:25:53.211Z"
+}

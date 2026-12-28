@@ -1,0 +1,64 @@
+{
+  "name": "google-news/top-headlines",
+  "display_name": "Google News Top Headlines",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "List current top stories from the Google News home page for a designated country and language edition.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/top-headlines"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009584)",
+    "formula_variables": [],
+    "reference_price": 0.009584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009584
+      }
+    ]
+  },
+  "readme": "# Google News Top Headlines API\n\nThis endpoint returns front-page top stories for a regional Google News edition. Users select the edition using country and language pairs, with the country defaulting to the United States. Each entry includes headline details, original publisher metadata, and alternative coverage of the event.\n\n## Use cases\n\n- Track leading national and international headlines in real time.\n- Monitor how different media outlets cover the same breaking news event.\n- Feed current front-page stories into automated intelligence dashboards.\n- Analyze which publisher domains appear most frequently on regional news homepages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/top-headlines\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO. |\n| `language` | string | No | Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"top_headlines\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.v8wXxnl_CReaAFmRItD5ILBuLb-EqYYWpTFOOgimfJtDeGrLGbx4_rGtVEdVqN-mLVMuo6BiCw_nw1zF2xVQFx5DJZwCerL5yWO1lrB0VBs4VnTW3jI5gG4fixLfq_ZmB2QNet0izGCqs7KfSE3fSb_ux...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_news\",\n  \"results\": [\n    {\n      \"country_code\": \"US\",\n      \"id\": \"CBMinAFBVV95cUxPRnJhMG1zLXhrNGh5bzBQV0pJaXhPakVyenZuam9JY3dNRmdkQU9SanZBaTFjaTZSSmppTzd5SzhwcTFuMGx6RlpPUENlUVRaaGpleUE5S2dadnJYQzNILWowNkJMQ05oZUhQV0Z1NU9Ya...\",\n      \"language\": \"en-US\",\n      \"platform\": \"google_news\",\n      \"published_at\": \"2026-12-27T12:14:57+00:00\",\n      \"rank\": 1,\n      \"related_articles\": [\n        {\n          \"id\": \"CBMiZ0FVX3lxTE5hNFdKUEpUTEUwQmpCY3R2TldvdkFqTTJwd1ZWek9oUFBUS2QwWk5TZm9sdWNqWndWR2JBdmM3Q1lxYUJKajVyV0ZqM0hJVmZJWWptSkJqVElpc3NFc3kzZkNaUUVVYkE\",\n          \"source_name\": \"CNN\",\n          \"title\": \"US flexes military muscle as Trump weighs potential Cuba attack\",\n          \"url\": \"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5hNFdKUEpUTEUwQmpCY3R2TldvdkFqTTJwd1ZWek9oUFBUS2QwWk5TZm9sdWNqWndWR2JBdmM3Q1lxYUJKajVyV0ZqM0hJVmZJWWptSkJq...\"\n        }\n      ],\n      \"related_count\": 4,\n      \"source\": \"Al Jazeera\",\n      \"source_domain\": \"aljazeera.com\",\n      \"source_url\": \"https://www.aljazeera.com\",\n      \"title\": \"Why have US lawmakers warned Trump over attacking Cuba?\",\n      \"total_count\": 38,\n      \"url\": \"https://news.google.com/rss/articles/CBMinAFBVV95cUxPRnJhMG1zLXhrNGh5bzBQV0pJaXhPakVyenZuam9JY3dNRmdkQU9SanZBaTFjaTZSSmppTzd5SzhwcTFuMGx6RlpPUENlUVRaaGpleUE5...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Headline title of the featured news article. |\n| `results[].url` | Google News link that redirects to the original article. |\n| `results[].source` | Name of the news organization reporting the story. |\n| `results[].source_domain` | Website domain of the reporting source. |\n| `results[].published_at` | UTC timestamp showing when the article appeared. |\n| `results[].related_articles[].title` | Headline title of an alternative article reporting on the same story. |\n| `results[].related_articles[].source_name` | Name of the media outlet covering the related story. |\n| `results[].total_count` | Total count of articles present in the edition feed. |\n| `next_page_token` | Identifier to pass into subsequent calls to retrieve the next page of results. |\n\n## Notes\n\n- The country parameter defaults to us, and the language defaults to the primary language of that country.\n- Country and language inputs must form a valid regional edition pair.\n- Each page contains up to 20 articles, with roughly 30 stories available in total.\n- To access subsequent records, pass next_page_token into page_token while keeping all other parameters identical.\n\n## Pricing\n\n$0.009584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/top-headlines",
+  "created_at": "2026-12-27T13:09:42.892Z"
+}

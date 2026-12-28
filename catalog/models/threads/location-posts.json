@@ -1,0 +1,70 @@
+{
+  "name": "threads/location-posts",
+  "display_name": "Threads Posts by Location",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List posts tagged with a specific location ID on Threads, with options to sort by popularity or recency.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/location-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "location_id"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Location name for location_posts. Optional."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order for topic_posts, location_posts and trend_posts: top for most popular (default) or recent for newest."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token."
+      },
+      "location_id": {
+        "type": "string",
+        "description": "Location ID for location_posts: the id inside location on a post returned by another action."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Posts by Location API\n\nThis endpoint retrieves public Threads posts tagged with a specific location ID. It requires the location identifier and optionally accepts a location name and a sort order. Each item returns post content, author details, attached media, and engagement counters.\n\n## Use cases\n\n- Track user discussions and visitor experiences around specific venues or landmarks.\n- Identify top-performing media and high-engagement content tagged at destination spots.\n- Monitor real-time community activity and photography within designated geographical areas.\n- Collect author handles from location-tagged content to query user profile details.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/location-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"location_id\": \"1095776834684111\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `location_id` | string | Yes | Location ID for location_posts: the id inside location on a post returned by another action. |\n| `name` | string | No | Location name for location_posts. Optional. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token. |\n| `sort` | string | No | Order for topic_posts, location_posts and trend_posts: top for most popular (default) or recent for newest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"location_posts\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.JJd3sMsY5DqkzKVZmSGeTl_JUTFTae6djoucljoIAlpPPpvJepzP7ygBxb6rEvGW3GOWMaBzjQ4hsj0t2UtgKo1h9U_-HQdfOZDAd0dL1MnCp3yNoO7qgmEdxz8JB5h6eBch3XnxHmzZwHWerbw-tX-DE...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.2885-19/475146130_482115494657051_5305709983124240175_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlge...\",\n      \"author_id\": \"72102787420\",\n      \"author_is_private\": false,\n      \"author_is_verified\": false,\n      \"author_name\": \"Sweety Mahato\",\n      \"author_username\": \"ck_choti_04\",\n      \"code\": \"Dapu163geIe\",\n      \"comment_count\": 3,\n      \"counts_hidden\": false,\n      \"hashtags\": [\n        \"sonababa\"\n      ],\n      \"id\": \"3938885364592271902\",\n      \"image_count\": 1,\n      \"image_urls\": [\n        \"https://scontent-lax7-1.cdninstagram.com/v/t39.30808-6/743777371_1743885490133730_3255742888657611211_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bu...\"\n      ],\n      \"is_edited\": false,\n      \"is_federated\": false,\n      \"is_paid_partnership\": false,\n      \"is_pinned\": false,\n      \"is_reply\": false,\n      \"is_spoiler\": false,\n      \"language\": \"en\",\n      \"like_count\": 15,\n      \"location_info\": {\n        \"id\": \"1095776834684111\",\n        \"name\": \"Chandil Dam\"\n      },\n      \"media\": [\n        {\n          \"alt_text\": \"Photo by Sweety Mahato on July 11, 2026.\",\n          \"height\": 2048,\n          \"type\": \"image\",\n          \"url\": \"https://scontent-lax7-1.cdninstagram.com/v/t39.30808-6/743777371_1743885490133730_3255742888657611211_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bu...\",\n          \"width\": 1152\n        }\n      ],\n      \"media_type\": \"image\",\n      \"media_url\": \"https://scontent-lax7-1.cdninstagram.com/v/t39.30808-6/743777371_1743885490133730_3255742888657611211_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bu...\",\n      \"platform\": \"threads\",\n      \"posted_at\": \"2026-07-11T12:09:08+00:00\",\n      \"quote_count\": 0,\n      \"reply_control\": \"everyone\",\n      \"repost_count\": 0,\n      \"text\": \"Chandil Dam 🌄🌿\\n#sonababa \\n#nature\",\n      \"thread_id\": \"18107155670091741\",\n      \"thread_length\": 1,\n      \"thread_position\": 1,\n      \"url\": \"https://www.threads.com/@ck_choti_04/post/Dapu163geIe\",\n      \"video_count\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the post. |\n| `results[].text` | The text content of the post. |\n| `results[].author_username` | The Threads handle of the user who shared the post. |\n| `results[].like_count` | The total number of likes received by the post. |\n| `results[].comment_count` | The total number of replies on the post. |\n| `results[].location_info.name` | The name of the location associated with the post. |\n| `results[].media[].url` | The direct link to an attached media asset. |\n| `next_page_token` | The cursor string used to fetch the subsequent page of results. |\n\n## Notes\n\n- Set location_id using the location identifier returned in post metadata from other endpoints.\n- Results return up to 10 posts per page, and page tokens remain valid for 24 hours.\n- The sort parameter accepts 'top' for highest engagement or 'recent' for newest entries.\n- Author follower counts are not returned directly; use author_username with the profile endpoint to view follower counts.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/location-posts",
+  "created_at": "2026-12-27T14:22:24.978Z"
+}

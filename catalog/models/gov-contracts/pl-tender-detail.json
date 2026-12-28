@@ -1,0 +1,59 @@
+{
+  "name": "gov-contracts/pl-tender-detail",
+  "display_name": "Government Contracts Polish Tender Details",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Look up full details for a Polish public procurement notice using its BZP number.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/pl-tender-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "notice_number"
+    ],
+    "properties": {
+      "notice_number": {
+        "type": "string",
+        "example": "2026/BZP 00596842/01",
+        "description": "Polish BZP notice number such as 2026/BZP 00596842/01, the notice_number on pl_tenders rows; the final /01 can be left out. A notice that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Government Contracts Polish Tender Details API\n\nThis endpoint returns comprehensive data for a single Polish public procurement notice identified by its official BZP number. It provides contracting entity information, Common Procurement Vocabulary classifications, full notice text, and awarded contractor details for result notices. Requests require a BZP notice number.\n\n## Use cases\n\n- Verify awarded contractor names and tax identification numbers for Polish public tenders.\n- Extract the full text description and CPV classification codes of a procurement notice.\n- Determine whether a tender falls below European Union value thresholds.\n- Inspect buyer organization names, locations, and regional jurisdictions in Poland.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/pl-tender-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"notice_number\": \"2026/BZP 00596842/01\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `notice_number` | string | Yes | Polish BZP notice number such as 2026/BZP 00596842/01, the notice_number on pl_tenders rows; the final /01 can be left out. A notice that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"pl_tender_detail\",\n  \"platform\": \"gov_contracts\",\n  \"results\": {\n    \"attribution\": \"Poland Public Procurement Office eZamowienia BZP API (https://ezamowienia.gov.pl).\",\n    \"buyer_city\": \"Oborniki\",\n    \"buyer_country\": \"PL\",\n    \"buyer_name\": \"OŚRODEK POMOCY SPOŁECZNEJ\",\n    \"buyer_region\": \"wielkopolskie\",\n    \"collected_at\": \"2026-12-27T14:52:22+00:00\",\n    \"contract_natures\": [\n      \"services\"\n    ],\n    \"contractors\": [\n      {\n        \"company_number\": \"7870023856\",\n        \"country\": \"PL\",\n        \"name\": \"Przedsiębiorstwo Wodociągów i Kanalizacji w Obornikach sp. z o. o.\",\n        \"region\": \"wielkopolskie\"\n      }\n    ],\n    \"cpv_codes\": [\n      \"55321000\"\n    ],\n    \"description\": \"Ogłoszenie nr 2026/BZP 00596842 z dnia 2026-12-15 Ogłoszenie o wyniku postępowania Usługi Usługi cateringowe w zakresie przygotowania i dostarczania gotowych...\",\n    \"is_below_eu_threshold\": true,\n    \"license\": \"PL-Open-Government-API\",\n    \"lot_results\": [\n      \"contract_signed\"\n    ],\n    \"notice_number\": \"2026/BZP 00596842/01\",\n    \"notice_type\": \"tender_result_notice\",\n    \"ocid\": \"ocds-148610-e448179d-3fc0-4c96-917a-d58c5f569b0c\",\n    \"platform\": \"gov_contracts\",\n    \"published_at\": \"2026-12-15T02:40:05+00:00\",\n    \"source\": \"pl_ezamowienia\",\n    \"title\": \"Usługi cateringowe w zakresie przygotowania i dostarczania gotowych posiłków dla uczestników Klubu „Miły dzień” w Obornikach oraz Dziennego Domu Senior+ \\\"Jag...\",\n    \"url\": \"https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/08df5a54-ba51-a195-2a2b-3b00011e9e9d\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.notice_number` | The official BZP identifier assigned to the procurement notice. |\n| `results.buyer_name` | The registered name of the contracting public authority. |\n| `results.contractors[].name` | The trade or legal entity name of an awarded contractor. |\n| `results.contractors[].company_number` | The national company identification or tax number of the awarded contractor. |\n| `results.cpv_codes[]` | Common Procurement Vocabulary codes categorizing the procured goods or services. |\n| `results.description` | The complete textual content and specifications of the notice. |\n| `results.is_below_eu_threshold` | A boolean indicating if the tender value is below European Union procurement limits. |\n| `results.published_at` | The ISO 8601 timestamp indicating when the notice became public. |\n\n## Notes\n\n- The notice number input accepts formats with or without the trailing version segment, such as /01.\n- A notice number that does not exist in the registry returns an empty result.\n- Contractor lists are only populated on result notices and contract award notices.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/pl-tender-detail",
+  "created_at": "2026-12-27T13:11:50.106Z"
+}

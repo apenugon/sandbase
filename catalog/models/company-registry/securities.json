@@ -1,0 +1,65 @@
+{
+  "name": "company-registry/securities",
+  "display_name": "Company Registry ISIN and LEI Securities",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "List International Securities Identification Numbers linked to a Legal Entity Identifier, or look up the entity behind a specific security identifier. Pass either a 20-character LEI or a 12-character ISIN.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/securities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "lei": {
+        "type": "string",
+        "example": "HWUPKR0MPOU8FGXBT394",
+        "description": "A 20-character LEI such as HWUPKR0MPOU8FGXBT394, from search or lei_lookup rows. In securities, pass either lei or isin."
+      },
+      "isin": {
+        "type": "string",
+        "description": "A 12-character ISIN such as US0378331005, to find its issuer. Pass either lei or isin."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Company Registry ISIN and LEI Securities API\n\nThis endpoint returns securities identifiers associated with registered legal entities. Users supply either a 20-character LEI to review all associated securities, or a 12-character ISIN to find the issuing entity. Responses include entity identifiers, registry attribution, and licensing terms.\n\n## Use cases\n\n- Map financial instrument identifiers to parent corporate entities for regulatory reporting.\n- Retrieve all outstanding securities issued under a specific Legal Entity Identifier.\n- Verify the corporate issuer responsible for a specific security code.\n- Standardize asset master data by linking ISIN records to global company identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/securities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"lei\": \"HWUPKR0MPOU8FGXBT394\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `isin` | string | No | A 12-character ISIN such as US0378331005, to find its issuer. Pass either lei or isin. |\n| `lei` | string | No | A 20-character LEI such as HWUPKR0MPOU8FGXBT394, from search or lei_lookup rows. In securities, pass either lei or isin. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"securities\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.v80e0CtRvM_qLc3fSRXVLgYeslwfWyczZcG-YDwwJpaQ9Z_5who4yBwFgpFTM5Kg_2qSUtB3WUUO746kldWCqxOEOO20VXy4_1RhJKpPh0u0REsU_LT22KYasA9UbAFrNGZ4Y5JGHfMCfKuuhJM70adMn...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:48:15+00:00\",\n      \"isin\": \"US03785CR425\",\n      \"lei\": \"HWUPKR0MPOU8FGXBT394\",\n      \"license\": \"CC0 1.0\",\n      \"platform\": \"company_registry\",\n      \"rank\": 1,\n      \"source_registry\": \"GLEIF Global LEI Index\",\n      \"total_count\": 956,\n      \"url\": \"https://search.gleif.org/#/record/HWUPKR0MPOU8FGXBT394\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of security records returned in the current response page. |\n| `next_page_token` | The token used to fetch the subsequent page of results, or absent on the last page. |\n| `pagination.has_more` | Indicates whether additional pages of results remain. |\n| `results[].isin` | The 12-character International Securities Identification Number. |\n| `results[].lei` | The 20-character Legal Entity Identifier of the issuing company. |\n| `results[].source_registry` | The originating database or register providing the mapping. |\n| `results[].license` | The open-data licensing terms applicable to the record. |\n| `results[].total_count` | The total number of security records linked to the identifier across all pages. |\n\n## Notes\n\n- Supply exactly one primary identifier: either a 12-character ISIN or a 20-character LEI.\n- Responses return up to 20 records per page.\n- To access subsequent pages, provide the next_page_token value as page_token while keeping other parameters unchanged.\n- The final page omits next_page_token, indicating no further results remain.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/securities",
+  "created_at": "2026-12-27T12:50:37.29Z"
+}

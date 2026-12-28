@@ -1,0 +1,95 @@
+{
+  "name": "lowes/search",
+  "display_name": "Lowe's Product Search",
+  "type": "api",
+  "vendor": "Lowe's",
+  "vendor_slug": "lowes",
+  "description": "Search product listings across Lowes.com using search queries, location constraints, and category filters. Returns matched products, pricing, ratings, fulfillment methods, and category facets.",
+  "tags": [
+    "api",
+    "lowes",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "lowes",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lowes/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "search_term"
+    ],
+    "properties": {
+      "page": {
+        "type": "string",
+        "description": "Value is used to get the items on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). Lowe's returns up to 25 pages of results."
+      },
+      "rating": {
+        "type": "string",
+        "description": "Parameter filters the results to products rated at least this many stars. Available options: 1 to 5. **Lowe's applies this filter itself and may include a few products rated slightly lower (e.g. 3.8 for 4).**"
+      },
+      "store_id": {
+        "type": "string",
+        "description": "Store ID to filter the products by a specific Lowe's store. Head to [Lowe's Stores Locations](https://serpapi.com/lowes-stores) for a full list of supported stores."
+      },
+      "zip_code": {
+        "type": "string",
+        "description": "5-digit US ZIP Code used to scope availability, pricing, and the selected store. When store_id is not set, the nearest Lowe's store to the ZIP Code is used. **When used with store_id, zip_code must be that store's ZIP Code, as listed in [Lowe's Stores Locations](https://serpapi.com/lowes-stores).**"
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Parameter defines the highest price of products to include. Accepts dollars with up to 2 decimal places (e.g. 80 or 79.99)."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Parameter defines the lowest price of products to include. Accepts dollars with up to 2 decimal places (e.g. 20 or 19.99)."
+      },
+      "refinement": {
+        "type": "string",
+        "description": "Parameter is used to refine the results. You can pass the value of a category/subcategory, filter option, or visual filter. Multiple values are separated by commas (e.g. 4294612886,982555940). [Refinement values](https://serpapi.com/lowes-filtering) can be obtained from the API response."
+      },
+      "search_term": {
+        "type": "string",
+        "example": "cordless drill kit",
+        "description": "Parameter defines the search query. You can use anything that you would use in a regular Lowes.com search. **Parameter length can not exceed 500 characters.**"
+      },
+      "sort_method": {
+        "type": "string",
+        "description": "Parameter defines results sorted by different options. Available options: featured - Top Sellers (default) bestSellers - Most Popular priceLowToHigh - Price (Low to High) priceHighToLow - Price (High to Low) highestRated - Highest Rated newestArrivals - New Arrivals **priceLowToHigh and priceHighToLow require store_id or zip_code.**"
+      },
+      "only_on_sale": {
+        "type": "string",
+        "description": "Set to true to filter the results to only items that are on sale. Defaults to false. **Requires store_id or zip_code.**"
+      },
+      "free_shipping": {
+        "type": "string",
+        "description": "Set to true to only include products with free delivery. Defaults to false. **Requires store_id or zip_code.**"
+      },
+      "include_out_of_stock": {
+        "type": "string",
+        "description": "Set to true to allow out of stock items to be included in the results. Defaults to false."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Lowe's Product Search API\n\nRetrieve search results from Lowes.com matching specific keywords, store locations, or ZIP codes. The endpoint provides product metadata, pricing discounts, customer ratings, and facet filters. Responses include pagination links to browse additional result pages.\n\n## Use cases\n\n- Track competitor inventory and current pricing for hardware tools across regional stores.\n- Monitor brand placement and customer ratings for power tool lines.\n- Collect local product fulfillment options including delivery and in-store pickup availability.\n- Identify discount promotions and temporary savings across construction categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lowes/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"search_term\": \"cordless drill kit\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `search_term` | string | Yes | Parameter defines the search query. You can use anything that you would use in a regular Lowes.com search. **Parameter length can not exceed 500 characters.** |\n| `store_id` | string | No | Store ID to filter the products by a specific Lowe's store. Head to [Lowe's Stores Locations](https://serpapi.com/lowes-stores) for a full list of supported stores. |\n| `zip_code` | string | No | 5-digit US ZIP Code used to scope availability, pricing, and the selected store. When store_id is not set, the nearest Lowe's store to the ZIP Code is used. **When used with store_id, zip_code must be that store's ZIP Code, as listed in [Lowe's Stores Locations](https://serpapi.com/lowes-stores).** |\n| `sort_method` | string | No | Parameter defines results sorted by different options. Available options: featured - Top Sellers (default) bestSellers - Most Popular priceLowToHigh - Price (Low to High) priceHighToLow - Price (High to Low) highestRated - Highest Rated newestArrivals - New Arrivals **priceLowToHigh and priceHighToLow require store_id or zip_code.** |\n| `refinement` | string | No | Parameter is used to refine the results. You can pass the value of a category/subcategory, filter option, or visual filter. Multiple values are separated by commas (e.g. 4294612886,982555940). [Refinement values](https://serpapi.com/lowes-filtering) can be obtained from the API response. |\n| `rating` | string | No | Parameter filters the results to products rated at least this many stars. Available options: 1 to 5. **Lowe's applies this filter itself and may include a few products rated slightly lower (e.g. 3.8 for 4).** |\n| `min_price` | string | No | Parameter defines the lowest price of products to include. Accepts dollars with up to 2 decimal places (e.g. 20 or 19.99). |\n| `max_price` | string | No | Parameter defines the highest price of products to include. Accepts dollars with up to 2 decimal places (e.g. 80 or 79.99). |\n| `only_on_sale` | string | No | Set to true to filter the results to only items that are on sale. Defaults to false. **Requires store_id or zip_code.** |\n| `free_shipping` | string | No | Set to true to only include products with free delivery. Defaults to false. **Requires store_id or zip_code.** |\n| `include_out_of_stock` | string | No | Set to true to allow out of stock items to be included in the results. Defaults to false. |\n| `page` | string | No | Value is used to get the items on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). Lowe's returns up to 25 pages of results. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [\n    {\n      \"name\": \"Departments\",\n      \"product_count\": 390,\n      \"subcategories\": [\n        {\n          \"link\": \"https://www.lowes.com/pl/power-tools/4294607842\",\n          \"name\": \"Power Tools\",\n          \"product_count\": 331,\n          \"value\": \"4294607842\"\n        }\n      ],\n      \"value\": \"4294937087\"\n    }\n  ],\n  \"filters\": [\n    {\n      \"name\": \"Top Deals\",\n      \"options\": [\n        {\n          \"count\": 20,\n          \"name\": \"Instant Savings\",\n          \"value\": \"982555943\"\n        }\n      ]\n    }\n  ],\n  \"pagination\": {\n    \"current\": 1,\n    \"next\": \"https://www.lowes.com/search?searchTerm=cordless+drill+kit&offset=24\",\n    \"other_pages\": {\n      \"2\": \"https://www.lowes.com/search?searchTerm=cordless+drill+kit&offset=24\",\n      \"3\": \"https://www.lowes.com/search?searchTerm=cordless+drill+kit&offset=48\",\n      \"4\": \"https://www.lowes.com/search?searchTerm=cordless+drill+kit&offset=72\",\n      \"5\": \"https://www.lowes.com/search?searchTerm=cordless+drill+kit&offset=96\"\n    },\n    \"total_pages\": 17\n  },\n  \"products\": [\n    {\n      \"badges\": [\n        \"Bestseller\"\n      ],\n      \"brand\": \"DEWALT\",\n      \"categories\": [\n        {\n          \"id\": \"100694\",\n          \"name\": \"COMBO_KITS\"\n        }\n      ],\n      \"discount_ends_at\": \"2026-12-30T00:00:00.000Z\",\n      \"discount_starts_at\": \"2026-12-10T00:00:00.000Z\",\n      \"fulfillment\": {\n        \"delivery\": {\n          \"available\": true,\n          \"free\": true\n        },\n        \"pickup\": {\n          \"available\": false\n        }\n      },\n      \"image\": \"https://mobileimages.lowes.com/productimages/70b71a35-ec81-4af7-9f58-c8d4aa3889f6/113889747.jpeg\",\n      \"item_number\": \"5220849\",\n      \"link\": \"https://www.lowes.com/pd/DEWALT-20V-MAX-2-Tool-Brushless-Power-Tool-Combo-Kit-with-Soft-Case-2-Batteries-and-Charger-Included/5014148639\",\n      \"marketing_bullets\": [\n        \"Over 2-in shorter in length** at 6.38-in (tool head length only) to tackle tough jobs\"\n      ],\n      \"model_number\": \"DCK227D2\",\n      \"percentage_off\": 40.0,\n      \"position\": 1,\n      \"price\": 149.0,\n      \"price_saving\": 100.0,\n      \"price_was\": 249.0,\n      \"product_id\": \"5014148639\",\n      \"rating\": 4.6,\n      \"reviews\": 1018,\n      \"shipping_promotions\": [\n        {\n          \"name\": \"Free Parcel Shipping $25 Guest Customers - UPS\",\n          \"type\": \"ExtOrderLevelFixedShippingDiscount\"\n        }\n      ],\n      \"specifications\": {\n        \"battery_voltage\": \"20-volt max\",\n        \"number_of_batteries_included\": \"2\"\n      },\n      \"thumbnails\": [\n        \"https://mobileimages.lowes.com/productimages/bf1e4c26-a4a4-4aec-ba04-19746463921e/113889748.jpeg\"\n      ],\n      \"title\": \"20V MAX 2-Tool Brushless Power Tool Combo Kit with Soft Case (2-Batteries and Charger Included)\",\n      \"videos\": [\n        {\n          \"description\": \"Explore the power of 20V tools for construction. Ideal for heavy-duty tasks with ergonomic design and long-lasting battery life.\",\n          \"duration\": 32065,\n          \"imported_date\": \"05/27/2025\",\n          \"link\": \"https://cdnapisec.kaltura.com/p/4215793/sp/421579300/playManifest/entryId/1_uesoxuz3/format/applehttp/protocol/https\",\n          \"thumbnail\": \"https://mobileimages.lowes.com/productimages/cac4d1ae-0474-40bc-978f-d944ad60508e/DW-Lowes-Product-Spot-30sec-16x9-EN-VCV2_thumbnail.jpg\",\n          \"title\": \"Efficient Construction with Versatile Power Tools\"\n        }\n      ]\n    }\n  ],\n  \"search_information\": {\n    \"partial_match\": false,\n    \"results_state\": \"Results for exact spelling\",\n    \"sponsored_results\": 3,\n    \"total_results\": 390\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:34 UTC\",\n    \"id\": \"6b315a3acf5e48b3627a49b0\",\n    \"json_endpoint\": \"https://serpapi.com/searches/di83Hv2tcPYUDDiS2rcaHDpcAgW7llZkVQ8yCXrSmpE/6b315a3acf5e48b3627a49b0.json\",\n    \"lowes_url\": \"https://www.lowes.com/search?searchTerm=cordless+drill+kit\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/di83Hv2tcPYUDDiS2rcaHDpcAgW7llZkVQ8yCXrSmpE/6b315a3acf5e48b3627a49b0.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/di83Hv2tcPYUDDiS2rcaHDpcAgW7llZkVQ8yCXrSmpE/6b315a3acf5e48b3627a49b0.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:34 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/di83Hv2tcPYUDDiS2rcaHDpcAgW7llZkVQ8yCXrSmpE/6b315a3acf5e48b3627a49b0.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.37\n  },\n  \"search_parameters\": {\n    \"engine\": \"lowes\",\n    \"search_term\": \"cordless drill kit\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=lowes&page=2&search_term=cordless+drill+kit\",\n    \"next_link\": \"https://serpapi.com/search.json?engine=lowes&page=2&search_term=cordless+drill+kit\",\n    \"other_pages\": {\n      \"2\": \"https://serpapi.com/search.json?engine=lowes&page=2&search_term=cordless+drill+kit\",\n      \"3\": \"https://serpapi.com/search.json?engine=lowes&page=3&search_term=cordless+drill+kit\",\n      \"4\": \"https://serpapi.com/search.json?engine=lowes&page=4&search_term=cordless+drill+kit\",\n      \"5\": \"https://serpapi.com/search.json?engine=lowes&page=5&search_term=cordless+drill+kit\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `products[].product_id` | The unique numerical identifier for the product on Lowe's. |\n| `products[].title` | The full commercial name of the listed item. |\n| `products[].brand` | The manufacturer or brand name of the product. |\n| `products[].price` | The current selling price of the item in US dollars. |\n| `products[].price_was` | The original selling price before discounts or promotions were applied. |\n| `products[].rating` | The average customer review score on a 5-star scale. |\n| `products[].fulfillment.delivery.available` | Indicates whether the product qualifies for home delivery. |\n| `pagination.total_pages` | The total number of result pages available for the given search query. |\n| `filters[].options[].value` | The identifier used to apply refinement filters on subsequent searches. |\n\n## Notes\n\n- Search terms must not exceed 500 characters in length.\n- Price sorting, sale filters, and free shipping filters require a store_id or zip_code parameter.\n- Lowe's returns up to 25 pages of search results per query.\n- When combining store_id and zip_code, the postal code must match the assigned location of the store.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lowes/search",
+  "created_at": "2026-12-27T18:10:55.715Z"
+}

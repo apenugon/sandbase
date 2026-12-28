@@ -1,0 +1,63 @@
+{
+  "name": "youtube/followers",
+  "display_name": "YouTube Channel Subscriber Counts",
+  "type": "api",
+  "vendor": "YouTube",
+  "vendor_slug": "youtube",
+  "description": "Look up aggregate subscriber numbers and profile identifiers for a YouTube channel by handle, channel ID, or channel link.",
+  "tags": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/youtube/followers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "channel": {
+        "type": "string",
+        "description": "A compatibility alias for specifying a channel handle. Full /channel/UC... URLs may fail to parse across helper utilities, so prefer passing a handle or using the URL parameter explicitly provided by the action."
+      },
+      "username": {
+        "type": "string",
+        "example": "@NASA",
+        "description": "The channel handle (optional leading @) required by the followers and shorts actions; followers also accepts a channel ID starting with UC or a channel link. The followers action returns aggregate subscriber counts rather than user lists. The shorts action prioritizes handles and does not treat UC... channel IDs as identical identifiers."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# YouTube Channel Subscriber Counts API\n\nThis endpoint returns aggregate subscriber counts and core channel metadata for a specified YouTube channel. It accepts a channel handle, a UC channel ID, or a direct channel link. Output includes subscriber metrics along with an indicator of count approximation.\n\n## Use cases\n\n- Track aggregate subscriber metrics for competitor benchmarking.\n- Verify channel IDs and canonical links from creator handles.\n- Audit audience size across multiple YouTube channels.\n- Display channel subscriber numbers on external reporting dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/youtube/followers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"@NASA\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The channel handle (optional leading @) required by the followers and shorts actions; followers also accepts a channel ID starting with UC or a channel link. The followers action returns aggregate subscriber counts rather than user lists. The shorts action prioritizes handles and does not treat UC... channel IDs as identical identifiers. |\n| `channel` | string | No | A compatibility alias for specifying a channel handle. Full /channel/UC... URLs may fail to parse across helper utilities, so prefer passing a handle or using the URL parameter explicitly provided by the action. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"followers\",\n  \"platform\": \"youtube\",\n  \"results\": {\n    \"channel_id\": \"UCLA_DiR1FfKNvjuUpBHmylQ\",\n    \"display_name\": \"NASA\",\n    \"follower_count\": 15200000,\n    \"follower_count_estimated\": true,\n    \"id\": \"NASA\",\n    \"platform\": \"youtube\",\n    \"precision\": \"approximate\",\n    \"url\": \"https://www.youtube.com/@NASA\",\n    \"username\": \"NASA\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific query action executed for the request. |\n| `platform` | The target social platform name. |\n| `results.channel_id` | The unique YouTube channel identifier starting with UC. |\n| `results.display_name` | The public display name of the channel. |\n| `results.follower_count` | The aggregate number of subscribers associated with the channel. |\n| `results.follower_count_estimated` | A boolean indicating whether the reported follower count is an estimate. |\n| `results.precision` | The degree of accuracy for the reported subscriber count. |\n| `results.url` | The full web URL for the channel page. |\n| `results.username` | The handle of the channel without the leading symbol. |\n\n## Notes\n\n- Accepts channel handles with or without a leading @, full channel URLs, or channel IDs starting with UC.\n- Returns aggregate subscriber totals rather than individual user lists.\n- Fields such as following_count, post_count, like_count, and connection_count may be absent from the output.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/youtube/followers",
+  "created_at": "2026-12-27T13:46:11.522Z"
+}

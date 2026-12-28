@@ -1,0 +1,76 @@
+{
+  "name": "kalshi/search",
+  "display_name": "Kalshi Event Search",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Search Kalshi events by keyword to inspect active markets, traded contract volumes, and series metadata.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 50). Billed per block of 50 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "bitcoin",
+        "description": "Words to find in events and series, such as bitcoin, up to 100 characters."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010209 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 50) * 1.0)) / 50.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.010209,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.010209
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.010209
+      }
+    ]
+  },
+  "readme": "# Kalshi Event Search API\n\nThis endpoint returns up to 50 Kalshi prediction events matching a specified keyword. Each record includes market counts, traded contract volume figures, and series tickers. Users provide a search phrase and an optional row limit.\n\n## Use cases\n\n- Find prediction markets associated with specific financial assets or political events.\n- Screen for Kalshi events with high contract trading volume.\n- Retrieve event tickers to query detailed sub-market outcomes.\n- Track the number of active markets per event series.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"bitcoin\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to find in events and series, such as bitcoin, up to 100 characters. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 50). Billed per block of 50 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 40,\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"active_market_count\": 1,\n      \"category\": \"Crypto\",\n      \"event_ticker\": \"KXBTC15M-26DEC271315\",\n      \"is_trending\": false,\n      \"market_count\": 1,\n      \"platform\": \"kalshi\",\n      \"rank\": 1,\n      \"recent_volume\": 1809741,\n      \"series_ticker\": \"KXBTC15M\",\n      \"series_title\": \"BTC 15 min\",\n      \"title\": \"BTC 15 min · $50,169.93 target\",\n      \"volume\": 2025164\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of events returned in the response. |\n| `results[].event_ticker` | Unique identifier for the event on Kalshi. |\n| `results[].title` | Display title describing the event. |\n| `results[].series_ticker` | Ticker symbol of the overarching series that groups related events. |\n| `results[].category` | Market category classifying the event, such as Crypto. |\n| `results[].active_market_count` | Number of open, tradable markets currently within the event. |\n| `results[].market_count` | Total count of markets tied to the event. |\n| `results[].volume` | Total contract volume traded across markets in this event. |\n| `results[].recent_volume` | Recent traded contract volume for the event. |\n| `results[].is_trending` | Boolean flag indicating whether the event is marked as trending. |\n\n## Notes\n\n- Keywords accept strings up to 100 characters in length.\n- The limit parameter controls the number of results returned, accepting values between 1 and 50 with a default of 50.\n- Event tickers obtained from results can serve as identifiers for downstream market detail endpoints.\n\n## Pricing\n\n$0.010209 per block of 50 rows: the default 50 rows cost $0.010209, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/search",
+  "created_at": "2026-12-27T17:53:02.854Z"
+}

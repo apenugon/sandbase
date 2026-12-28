@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/followers",
+  "display_name": "SoundCloud Artist Followers",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List accounts following a specified SoundCloud artist using their profile URL, numeric ID, or track link. Returns profile metadata and engagement statistics for 20 followers per page.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/followers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/flume",
+        "description": "An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Artist Followers API\n\nThis endpoint returns the accounts that follow a designated SoundCloud artist. It requires an artist profile URL, numeric artist ID, or track link, which resolves to the track's uploader. Responses include user identifiers, follower and following counts, verification statuses, and profile URLs.\n\n## Use cases\n\n- Auditing audience size and listener engagement for musical artists.\n- Identifying active community members and potential collaborators among an artist's audience.\n- Mapping follower networks between musicians and listeners across the platform.\n- Tracking follower acquisition and account characteristics over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/followers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/flume\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"followers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.VXbKrDtpEPIF09bG1WEru6gBsKwIvNx0p-120pqlhK1cJniIRijBHWdvZNRuacEXeJob1epqtmh_a7KXJoUgUqJupy8n1K5V3gzRlbNrrjVrqN0BqInmzAGommsQ7IVkkByzRPT1p_WNVHmtv5NQK_Rbu...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://i1.sndcdn.com/avatars-asGys0vjIoTkJ536-gB0Rjg-large.jpg\",\n      \"follower_count\": 90,\n      \"following_count\": 336,\n      \"id\": \"68042490\",\n      \"is_pro\": false,\n      \"is_verified\": false,\n      \"like_count\": 1731,\n      \"platform\": \"soundcloud\",\n      \"playlist_count\": 3,\n      \"track_count\": 0,\n      \"url\": \"https://soundcloud.com/rishi-42\",\n      \"username\": \"Rishi\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of follower records returned in the current response. |\n| `next_page_token` | The token to supply as page_token to fetch the next batch of followers. |\n| `pagination.has_more` | Indicates whether additional pages of followers exist. |\n| `results[].id` | The unique numeric identifier for the follower account. |\n| `results[].username` | The display name of the follower. |\n| `results[].url` | The web URL to the follower's SoundCloud profile. |\n| `results[].follower_count` | The total number of users following this account. |\n| `results[].is_verified` | Indicates whether the account has a verified badge. |\n| `results[].track_count` | The total count of public tracks uploaded by this follower. |\n\n## Notes\n\n- Accepts a profile URL, a numeric account ID, or a track URL that automatically maps to its uploader.\n- Each page returns a maximum of 20 followers.\n- For subsequent pages, pass the received next_page_token as the page_token value while keeping the url parameter identical.\n- The final page has no next_page_token and sets pagination.has_more to false.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/followers",
+  "created_at": "2026-12-27T17:56:08.547Z"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "crypto-market/tokenomics",
+  "display_name": "Crypto Market Token Unlock Schedule",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get tokenomics supply metrics and token unlock schedules for cryptocurrency assets using their asset symbols.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/tokenomics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "symbol"
+    ],
+    "properties": {
+      "to": {
+        "type": "string",
+        "description": "Last date for tokenomics, YYYY-MM-DD."
+      },
+      "from": {
+        "type": "string",
+        "description": "First date for tokenomics, YYYY-MM-DD; without from and to the current month is returned."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "symbol": {
+        "type": "string",
+        "example": "ARB",
+        "description": "Token symbol for tokenomics, such as ARB, OP or APT."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Crypto Market Token Unlock Schedule API\n\nThis API returns supply metrics and scheduled token release timelines for specified crypto assets. Requests require a token symbol and optionally accept a date range and result limit. Omitting date boundaries returns current month data or single-row supply summaries.\n\n## Use cases\n\n- Track upcoming supply inflation dates for decentralized finance tokens.\n- Assess circulating versus maximum supply ratios before executing market trades.\n- Feed token unlock timelines into portfolio risk management systems.\n- Monitor scheduled token distributions to evaluate potential market dilution.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/tokenomics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"symbol\": \"ARB\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `symbol` | string | Yes | Token symbol for tokenomics, such as ARB, OP or APT. |\n| `from` | string | No | First date for tokenomics, YYYY-MM-DD; without from and to the current month is returned. |\n| `to` | string | No | Last date for tokenomics, YYYY-MM-DD. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tokenomics\",\n  \"count\": 1,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"circulating_supply\": 7205169062,\n      \"date\": \"2026-12-27T00:00:00+00:00\",\n      \"max_supply\": 10000000000,\n      \"platform\": \"crypto_market\",\n      \"symbol\": \"ARB\",\n      \"total_supply\": 10000000000\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of operation executed by the query. |\n| `count` | The number of records returned in the results list. |\n| `results[].circulating_supply` | The number of tokens currently circulating and publicly tradeable. |\n| `results[].date` | The timestamp for the supply snapshot or unlock event. |\n| `results[].max_supply` | The maximum theoretical limit of tokens that can exist. |\n| `results[].platform` | The platform identifier associated with the token entry. |\n| `results[].symbol` | The trading symbol of the queried cryptocurrency. |\n| `results[].total_supply` | The total quantity of tokens currently in existence. |\n\n## Notes\n\n- Date parameters must use the YYYY-MM-DD format.\n- Omitting from and to dates may return a single supply snapshot rather than a daily breakdown.\n- The limit parameter caps the returned records to at most the specified positive integer.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/tokenomics",
+  "created_at": "2026-12-27T17:50:48.865Z"
+}

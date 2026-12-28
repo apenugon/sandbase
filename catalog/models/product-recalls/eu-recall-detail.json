@@ -1,0 +1,59 @@
+{
+  "name": "product-recalls/eu-recall-detail",
+  "display_name": "Product Recalls EU Alert Details",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "Get details for an individual EU Safety Gate product recall using its alert number. It returns product identifiers, risk assessments, notifying authorities, and required corrective actions.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/eu-recall-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "alert_number"
+    ],
+    "properties": {
+      "alert_number": {
+        "type": "string",
+        "example": "SR/03704/26",
+        "description": "Safety Gate alert number, such as SR/03704/26."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001917)",
+    "formula_variables": [],
+    "reference_price": 0.001917,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001917
+      }
+    ]
+  },
+  "readme": "# Product Recalls EU Alert Details API\n\nThis endpoint retrieves full records for an EU Safety Gate safety alert. It accepts a specific alert number as the input parameter. The output contains hazard descriptions, legal violations, affected countries, and enforcement measures.\n\n## Use cases\n\n- Verify if a product inventory item is subject to an active EU safety recall.\n- Audit chemical compliance and REACH regulation violations for imported merchandise.\n- Display official hazard warnings and product photos inside retail compliance dashboards.\n- Track market withdrawal actions ordered against specific online traders.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/eu-recall-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"alert_number\": \"SR/03704/26\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `alert_number` | string | Yes | Safety Gate alert number, such as SR/03704/26. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"eu_recall_detail\",\n  \"platform\": \"product_recalls\",\n  \"results\": {\n    \"alert_date\": \"2026-12-18\",\n    \"alert_group\": \"Consumer\",\n    \"alert_number\": \"SR/03704/26\",\n    \"attribution\": \"European Commission Safety Gate (RAPEX) alerts via Opendatasoft public dataset healthref-europe-rapex-en (CC0 1.0 Universal).\",\n    \"category\": \"Stationery\",\n    \"collected_at\": \"2026-12-27T14:54:49+00:00\",\n    \"counterfeit\": \"Unknown\",\n    \"country_of_origin\": \"Unknown\",\n    \"description\": \"Brown pencil case with several compartments and a transparent plastic window. Decorated with Capybara figures.\",\n    \"image_url\": \"https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/11249195\",\n    \"legal_provision\": \"The product does not comply with the REACH Regulation.\",\n    \"license\": \"CC0-1.0\",\n    \"measures\": [\n      \"Measures ordered by economic operators (to: Distributor) Withdrawal of the product from market\"\n    ],\n    \"modified_date\": \"2026-12-11\",\n    \"notifying_country\": \"Norway\",\n    \"oecd_category\": \"75000000 - Household / Office furniture / Furnishings\",\n    \"online_trader\": \"Other(kidzly.no)\",\n    \"other_countries\": [],\n    \"platform\": \"product_recalls\",\n    \"product_name\": \"Søt Kapibara Pennal\",\n    \"product_type\": \"Pencil case\",\n    \"risk_description\": \"The plastic material of the product has an excessive amount of bis(2-ethylhexyl) phthalate (DEHP) (measured value: 18.7 % by weight). DEHP may harm the healt...\",\n    \"risk_level\": \"Serious risk\",\n    \"risk_types\": [\n      \"Chemical\"\n    ],\n    \"source\": \"eu_safety_gate\",\n    \"url\": \"https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10119899\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.alert_number` | The official identification code for the safety alert. |\n| `results.product_name` | The commercial name of the recalled merchandise. |\n| `results.risk_level` | The assessed severity rating of the product hazard. |\n| `results.risk_types[]` | Specific hazard categories, such as chemical or choking risks. |\n| `results.legal_provision` | The regulation or legal standard violated by the item. |\n| `results.measures[]` | Enforcement actions or commercial restrictions ordered for the product. |\n| `results.notifying_country` | The European country that submitted the safety notification. |\n| `results.image_url` | Direct link to the official product photograph. |\n\n## Notes\n\n- The alert_number parameter must match the EU Safety Gate format, such as SR/03704/26.\n- Queries with an unrecognized alert number return an empty result.\n- The response contains CC0 1.0 attribution metadata alongside the alert details.\n\n## Pricing\n\n$0.001917 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/eu-recall-detail",
+  "created_at": "2026-12-27T13:25:02.122Z"
+}

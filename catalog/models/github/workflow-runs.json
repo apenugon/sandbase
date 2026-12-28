@@ -1,0 +1,63 @@
+{
+  "name": "github/workflow-runs",
+  "display_name": "GitHub Actions Workflow Runs",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "List GitHub Actions workflow runs for a repository, ordered with newest runs first. Requires a public repository URL or identifier.",
+  "tags": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/workflow-runs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://github.com/fastapi/fastapi",
+        "description": "The repository's GitHub link, such as https://github.com/fastapi/fastapi, or owner/repo."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# GitHub Actions Workflow Runs API\n\nThis endpoint returns GitHub Actions workflow execution history for a repository, including run statuses, durations, and branches. It requires a repository URL or an owner/repo string. Consecutive pages are accessed using the cursor token provided in each response.\n\n## Use cases\n\n- Track build failure rates and durations across recent repository workflows.\n- Audit CI/CD pipeline outcomes for specific branches.\n- Aggregate historical workflow execution metrics for developer dashboards.\n- Monitor automated test results across open-source dependencies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/workflow-runs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://github.com/fastapi/fastapi\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The repository's GitHub link, such as https://github.com/fastapi/fastapi, or owner/repo. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"workflow_runs\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.MmzUHqJTwaNotTXI671ahXa9XVJpDaKw1lVP7jcvE4Tyj5hwBHr3CDDuSt-lJg79ttIHMLr5jdQyQQS4dXdhXqa7TgZ64E1m0v2JjCgRXtuSralHqTDX4J2fJlTyYvdS-SHWnSH9NmTbD2R8oYkAKbk4r...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"github\",\n  \"results\": [\n    {\n      \"branch\": \"master\",\n      \"conclusion\": \"success\",\n      \"created_at\": \"2026-12-27T14:31:31+00:00\",\n      \"duration_text\": \"21s\",\n      \"id\": \"52123224088\",\n      \"platform\": \"github\",\n      \"rank\": 1,\n      \"repository\": \"fastapi/fastapi\",\n      \"run_number\": 395,\n      \"status\": \"completed\",\n      \"title\": \"Guard Dependencies\",\n      \"url\": \"https://github.com/fastapi/fastapi/actions/runs/52123224088\",\n      \"workflow_name\": \"Guard Dependencies\",\n      \"workflow_path\": \".github/workflows/guard-dependencies.yml\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of workflow run records returned in the current page. |\n| `next_page_token` | Token string used to fetch the subsequent page of results. |\n| `results[].id` | Unique numerical identifier for the workflow run. |\n| `results[].workflow_name` | Display name of the executed GitHub Actions workflow. |\n| `results[].branch` | Git branch associated with the workflow trigger. |\n| `results[].status` | Current processing state of the workflow run, such as completed. |\n| `results[].conclusion` | Final outcome of the run, such as success or failure. |\n| `results[].duration_text` | Total elapsed time taken for the workflow to finish. |\n| `results[].run_number` | Incremental run counter for the specific workflow. |\n\n## Notes\n\n- Accepts a full GitHub repository URL or an owner/repo formatted string.\n- Returns 25 workflow runs per page, ordered from newest to oldest.\n- Pass next_page_token as page_token on following calls until no token is returned.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/workflow-runs",
+  "created_at": "2026-12-27T13:08:05.451Z"
+}

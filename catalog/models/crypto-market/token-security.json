@@ -1,0 +1,63 @@
+{
+  "name": "crypto-market/token-security",
+  "display_name": "Crypto Market Token Security Check",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Look up token contract security metrics, trading taxes, contract permissions, and top holder allocations by contract address and network.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/token-security"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "contract_address"
+    ],
+    "properties": {
+      "chain": {
+        "type": "string",
+        "description": "Chain the contract is on: ethereum (default), bsc, base, arbitrum or polygon."
+      },
+      "contract_address": {
+        "type": "string",
+        "example": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "description": "Contract address of the token: 0x and 40 hex digits."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Crypto Market Token Security Check API\n\nThis endpoint returns security attributes, tax rates, operational permissions, and ownership concentration for a specified token contract. It requires a token contract address and accepts an optional chain name covering Ethereum, BNB Smart Chain, Base, Arbitrum, or Polygon.\n\n## Use cases\n\n- Screen tokens for honeypot traps and trading restrictions prior to executing trades.\n- Audit buy and sell tax percentages across decentralized trading pairs.\n- Inspect token supply concentration among top holder wallets and smart contracts.\n- Verify contract administrative privileges such as minting, pausing transfers, and address blacklisting.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/token-security\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"contract_address\": \"0xdAC17F958D2ee523a2206206994597C13D831ec7\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `contract_address` | string | Yes | Contract address of the token: 0x and 40 hex digits. |\n| `chain` | string | No | Chain the contract is on: ethereum (default), bsc, base, arbitrum or polygon. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"token_security\",\n  \"platform\": \"crypto_market\",\n  \"results\": {\n    \"buy_tax_pct\": 0,\n    \"chain_id\": \"1\",\n    \"collected_at\": \"2026-12-27T18:13:47+00:00\",\n    \"contract_address\": \"0xdac17f958d2ee523a2206206994597c13d831ec7\",\n    \"creator_address\": \"0x36928500bc1dcd7af6a2b4008875cc336b927d57\",\n    \"creator_share_pct\": 0,\n    \"has_blacklist\": true,\n    \"holder_count\": 16005794,\n    \"is_buying_blocked\": false,\n    \"is_honeypot\": false,\n    \"is_listed_on_dex\": true,\n    \"is_mintable\": true,\n    \"is_on_trust_list\": true,\n    \"is_open_source\": true,\n    \"is_proxy\": false,\n    \"is_transfer_pausable\": true,\n    \"name\": \"Tether USD\",\n    \"owner_address\": \"0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828\",\n    \"owner_share_pct\": 0.0001,\n    \"platform\": \"crypto_market\",\n    \"sell_tax_pct\": 0,\n    \"symbol\": \"USDT\",\n    \"top_holders\": [\n      {\n        \"address\": \"0xf977814e90da44bfa03b6295a0616a897441acec\",\n        \"balance\": 15163048323.842981,\n        \"is_contract\": false,\n        \"percent\": 18.8879\n      }\n    ],\n    \"total_supply\": 80279376348.6282\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.is_honeypot` | Indicates whether the token contract restricts selling or operates as a honeypot. |\n| `results.buy_tax_pct` | Percentage tax deducted on token buy transactions. |\n| `results.sell_tax_pct` | Percentage tax deducted on token sell transactions. |\n| `results.is_mintable` | Indicates whether the contract allows additional tokens to be minted. |\n| `results.has_blacklist` | Indicates whether the contract contains logic to blacklist specific addresses. |\n| `results.is_transfer_pausable` | Indicates whether the contract owner can pause token transfers. |\n| `results.owner_address` | Wallet address holding administrative ownership of the token contract. |\n| `results.top_holders[].address` | Wallet or contract address of a top token holder. |\n| `results.top_holders[].percent` | Share of total token supply held by the address, expressed as a percentage. |\n\n## Notes\n\n- The contract_address parameter requires a 42-character hexadecimal string starting with 0x.\n- Supported chain parameter values are ethereum, bsc, base, arbitrum, and polygon, defaulting to ethereum when omitted.\n- The top_holders list contains the largest token holders and identifies whether each holder address is a smart contract.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/token-security",
+  "created_at": "2026-12-27T17:50:44.204Z"
+}

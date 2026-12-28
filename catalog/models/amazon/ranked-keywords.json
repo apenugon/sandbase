@@ -1,0 +1,86 @@
+{
+  "name": "amazon/ranked-keywords",
+  "display_name": "Amazon Product Ranked Keywords",
+  "type": "api",
+  "vendor": "Amazon",
+  "vendor_slug": "amazon",
+  "description": "List search keywords for which a specific Amazon product ranks using its ASIN.",
+  "tags": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon/ranked-keywords"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "asin"
+    ],
+    "properties": {
+      "asin": {
+        "type": "string",
+        "example": "B0C2JXSHSK",
+        "description": "One Amazon ASIN for ranked_keywords or product_competitors: 10 uppercase letters or digits, such as B0C2JXSHSK. Lists and comma-separated ASINs are rejected. Only the US marketplace (amazon.com) is covered, so an ASIN from another store returns no data."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for ranked_keywords. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds 20 keywords and counts as one call. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.42 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.42,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.42
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.42
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 2.1
+      }
+    ]
+  },
+  "readme": "# Amazon Product Ranked Keywords API\n\nThis endpoint returns search terms where an Amazon product appears in search results, including organic and sponsored rank positions. It requires a single 10-character US marketplace ASIN. Optional parameters manage pagination tokens and page row limits.\n\n## Use cases\n\n- Track organic and sponsored search ranking positions for specific product ASINs.\n- Discover search terms that drive visibility to competitor listings.\n- Monitor search rank placement and estimated search volume for targeted catalog items.\n- Audit total keyword coverage for products listed on amazon.com.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon/ranked-keywords\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"asin\": \"B0C2JXSHSK\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asin` | string | Yes | One Amazon ASIN for ranked_keywords or product_competitors: 10 uppercase letters or digits, such as B0C2JXSHSK. Lists and comma-separated ASINs are rejected. Only the US marketplace (amazon.com) is covered, so an ASIN from another store returns no data. |\n| `page_token` | string | No | Page token for ranked_keywords. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds 20 keywords and counts as one call. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ranked_keywords\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.g6ZIeM3eE5kRROnwWwa1Q_J5I5cNAporahGt_yhmtE3rpvPbjx0a8YdnYNXc5-zrhKLIwEj8tYSkery8zO8_Mhq1WxqRoG1dJaZ5YSz6-oSBYjjxHzxPJkSbjjKZzMEy6AKB1A1kBermyWdp6b7uXWRQ1...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"amazon\",\n  \"results\": [\n    {\n      \"asin\": \"B0C2JXSHSK\",\n      \"currency\": \"USD\",\n      \"image_url\": \"https://m.media-amazon.com/images/I/715DFJx0+qL._AC_UL640_QL65_.jpg\",\n      \"is_amazon_choice\": false,\n      \"is_bestseller\": false,\n      \"keyword\": \"shoes adidas women pink\",\n      \"platform\": \"amazon\",\n      \"price\": 63.07,\n      \"ranked_at\": \"2026-11-18T08:53:27+00:00\",\n      \"rating\": 4,\n      \"rating_count\": 10500,\n      \"rating_scale\": 5,\n      \"result_type\": \"sponsored\",\n      \"result_type_rank\": 1,\n      \"search_rank\": 4,\n      \"search_result_count\": 5266,\n      \"search_volume\": 0,\n      \"title\": \"adidas Women's VL Court 3.0 Sneakers | Casual Shoes, Skateboarding-Inspired, Low-Cut, T-Toe, Lace Closure, Lightweight Cushioning, Standard Fit, For Everyday...\",\n      \"total_keywords\": 4088,\n      \"url\": \"https://www.amazon.com/adidas-Skateboarding-Inspired-Lightweight-Cushioning-Standard/dp/B0C2JXSHSK/ref=sxin_15_sbv_search_btf\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].keyword` | The search term for which the product appears in search results. |\n| `results[].search_rank` | The overall position of the product in search results for the keyword. |\n| `results[].result_type` | The listing placement classification, such as sponsored. |\n| `results[].result_type_rank` | The position of the product within its specific result classification. |\n| `results[].search_volume` | The estimated search query volume for the keyword. |\n| `results[].search_result_count` | The total number of search results returned for the query. |\n| `results[].total_keywords` | The total number of ranking keywords detected for the ASIN. |\n| `next_page_token` | The pagination token required to retrieve the next set of results. |\n\n## Notes\n\n- Only 10-character alphanumeric ASINs from the US marketplace (amazon.com) return data.\n- Pass next_page_token into page_token to retrieve subsequent results; tokens expire after 24 hours.\n- The limit parameter accepts an integer between 1 and 100, defaulting to 20.\n\n## Pricing\n\n$0.42 per block of 20 rows: the default 20 rows cost $0.42, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon/ranked-keywords",
+  "created_at": "2026-12-27T12:44:19.522Z"
+}

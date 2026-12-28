@@ -1,0 +1,64 @@
+{
+  "name": "gov-contracts/au-contracts",
+  "display_name": "Government Contracts Australian Federal Awards",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "List recently released Australian federal government contracts within a chosen date range of up to 31 days.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/au-contracts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "end_date": {
+        "type": "string",
+        "description": "Last publication day, such as 2026-12-10. Sent alone, it covers the 7 days before it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First publication day, such as 2026-12-01, no earlier than 2004-07-01 and at most 31 days before end_date, or before today without it. Without either date you get the last 7 days."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Government Contracts Australian Federal Awards API\n\nThis endpoint returns Australian federal contracts ordered from newest to oldest, including buyer details, contractor names, and values in Australian dollars. It accepts optional start and end dates to query records across an interval of up to 31 days, defaulting to the past seven days if omitted. Responses contain up to 20 contracts per page alongside a token for subsequent pages.\n\n## Use cases\n\n- Track procurement awards issued by federal agencies like the Australian Federal Police.\n- Monitor competitor wins and vendor relationships across federal government departments.\n- Analyze public sector expenditure trends by evaluating contract values and UNSPSC commodity codes.\n- Feed recent Australian federal procurement data into an organizational compliance dashboard.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/au-contracts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `end_date` | string | No | Last publication day, such as 2026-12-10. Sent alone, it covers the 7 days before it. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `start_date` | string | No | First publication day, such as 2026-12-01, no earlier than 2004-07-01 and at most 31 days before end_date, or before today without it. Without either date you get the last 7 days. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"au_contracts\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1._VIBYP3ErmpPFK2F6aYSBkl0EWrKGIfOcvd0QREVAPkmiDAV3vaSj1bkdVypxjKPv1qIcfSbOykP3ak5nW2Efamqcd80JkUQtfyE-ASOAAn6qtc9fg75PtlQS_jKYmc3ypiQXfNdeK5SdaF8byfMllasr...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"attribution\": \"Australian Government AusTender OCDS API (https://api.tenders.gov.au), Department of Finance, licensed under CC BY 3.0 AU. Contact names/emails removed.\",\n      \"award_number\": \"CN4294137\",\n      \"buyer_id\": \"41036606436\",\n      \"buyer_name\": \"Office of the Director of Public Prosecutions\",\n      \"collected_at\": \"2026-12-27T14:52:15+00:00\",\n      \"contractors\": [\n        {\n          \"company_number\": \"29606001763\",\n          \"country\": \"AUSTRALIA\",\n          \"name\": \"Calleo Resourcing Pty Ltd\",\n          \"region\": \"ACT\"\n        }\n      ],\n      \"currency\": \"AUD\",\n      \"description\": \"Scribe\",\n      \"end_date\": \"2026-12-24\",\n      \"license\": \"CC-BY-3.0-AU\",\n      \"ocid\": \"prod-81f3d7be7f244b65890157c152247433\",\n      \"platform\": \"gov_contracts\",\n      \"published_at\": \"2026-12-24T03:37:05+00:00\",\n      \"rank\": 1,\n      \"source\": \"au_austender\",\n      \"start_date\": \"2026-10-15\",\n      \"status\": \"active\",\n      \"title\": \"G003443\",\n      \"unspsc_codes\": [\n        \"80111600\"\n      ],\n      \"url\": \"https://www.tenders.gov.au/Cn/Show/CN4294137\",\n      \"value_amount\": 12263.76\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].award_number` | Unique contract notice identifier. |\n| `results[].buyer_name` | Name of the government entity awarding the contract. |\n| `results[].contractors[].name` | Registered legal name of the awarded contractor. |\n| `results[].description` | Summary of the procured goods or services. |\n| `results[].value_amount` | Total monetary worth of the contract in Australian dollars. |\n| `results[].start_date` | Commencement date of the contract. |\n| `results[].end_date` | Scheduled completion date of the contract. |\n| `next_page_token` | Pagination token to provide in the subsequent request to fetch the next set of results. |\n\n## Notes\n\n- Provide dates in YYYY-MM-DD format, with start_date no earlier than 2004-07-01.\n- The window between start_date and end_date cannot exceed 31 days; omitting both dates retrieves the previous seven days.\n- To fetch subsequent pages, pass next_page_token into page_token while keeping other parameters identical.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/au-contracts",
+  "created_at": "2026-12-27T13:11:35.845Z"
+}

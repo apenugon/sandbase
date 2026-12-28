@@ -1,0 +1,83 @@
+{
+  "name": "yahoo-finance/trending",
+  "display_name": "Yahoo Finance Trending Screeners",
+  "type": "api",
+  "vendor": "Yahoo Finance",
+  "vendor_slug": "yahoo-finance",
+  "description": "List trending financial assets from Yahoo Finance using curated screener categories like top gainers, most active stocks, cryptocurrencies, and mutual funds.",
+  "tags": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-finance/trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 10). Billed per block of 10 rows."
+      },
+      "screener": {
+        "type": "string",
+        "description": "Specifies the uppercase preset list key for the Yahoo Finance trending action. Supported equity screeners include DAY_GAINERS (default), DAY_LOSERS, MOST_ACTIVES, MOST_SHORTED_STOCKS, UNDERVALUED_GROWTH_STOCKS, GROWTH_TECHNOLOGY_STOCKS, AGGRESSIVE_SMALL_CAPS, and SMALL_CAP_GAINERS; crypto lists include ALL_CRYPTOCURRENCIES_US, DAY_GAINERS_CRYPTOCURRENCIES, DAY_LOSERS_CRYPTOCURRENCIES, and MOST_ACTIVES_CRYPTOCURRENCIES; private company lists include HIGHEST_VALUATION_PRIVATE_COMPANY, WEEK_GAINERS_PRIVATE_COMPANY, RECENTLY_FUNDED_PRIVATE_COMPANY, and MOST_FUNDED_PRIVATE_COMPANY; fund lists include TOP_MUTUAL_FUNDS, DAY_GAINERS_MUTUAL_FUNDS, PORTFOLIO_ANCHORS, SOLID_LARGE_GROWTH_FUNDS, SOLID_MIDCAP_GROWTH_FUNDS, CONSERVATIVE_FOREIGN_FUNDS, and HIGH_YIELD_BOND. Category availability does not guarantee current data or constitute financial advice."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 10) * 1.0)) / 10.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 10
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.04168
+      }
+    ]
+  },
+  "readme": "# Yahoo Finance Trending Screeners API\n\nThis endpoint returns ranked lists of market assets based on preset Yahoo Finance screeners. Callers can filter by asset type and screener strategy, configure row limits, and page through results using token-based pagination.\n\n## Use cases\n\n- Track daily top stock gainers and losers across major exchanges.\n- Monitor high-volume cryptocurrencies to detect market shifts.\n- Review recently funded and high-valuation private companies.\n- Identify active mutual funds and portfolio anchors for asset allocation analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-finance/trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `screener` | string | No | Specifies the uppercase preset list key for the Yahoo Finance trending action. Supported equity screeners include DAY_GAINERS (default), DAY_LOSERS, MOST_ACTIVES, MOST_SHORTED_STOCKS, UNDERVALUED_GROWTH_STOCKS, GROWTH_TECHNOLOGY_STOCKS, AGGRESSIVE_SMALL_CAPS, and SMALL_CAP_GAINERS; crypto lists include ALL_CRYPTOCURRENCIES_US, DAY_GAINERS_CRYPTOCURRENCIES, DAY_LOSERS_CRYPTOCURRENCIES, and MOST_ACTIVES_CRYPTOCURRENCIES; private company lists include HIGHEST_VALUATION_PRIVATE_COMPANY, WEEK_GAINERS_PRIVATE_COMPANY, RECENTLY_FUNDED_PRIVATE_COMPANY, and MOST_FUNDED_PRIVATE_COMPANY; fund lists include TOP_MUTUAL_FUNDS, DAY_GAINERS_MUTUAL_FUNDS, PORTFOLIO_ANCHORS, SOLID_LARGE_GROWTH_FUNDS, SOLID_MIDCAP_GROWTH_FUNDS, CONSERVATIVE_FOREIGN_FUNDS, and HIGH_YIELD_BOND. Category availability does not guarantee current data or constitute financial advice. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 10). Billed per block of 10 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.H5B0ftVl6ju51yHx7-clXpq5k0-MvQebmfamOcxEBXGtfT67DHG_OIPhjauNMknqubEeyELmPlzft6c2GPasC7JKHbtbKdMGcPxRCte3ekLG3gc22PUh7JeG6TT_neF4d6wWcYUbdV0tYYbxPZT2GQgqW...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"yahoo_finance\",\n  \"results\": [\n    {\n      \"change\": 3.3200006,\n      \"change_percent\": 22.833567,\n      \"currency\": \"USD\",\n      \"exchange\": \"NasdaqGM\",\n      \"fifty_two_week_range\": \"5.14 - 19.69\",\n      \"id\": \"AGLT\",\n      \"market_cap\": 4323725312,\n      \"name\": \"Agility Robotics, Inc.\",\n      \"platform\": \"yahoo_finance\",\n      \"price\": 17.86,\n      \"symbol\": \"AGLT\",\n      \"volume\": 12982400\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].symbol` | Ticker symbol representing the asset on its primary exchange. |\n| `results[].name` | Full name of the company, cryptocurrency, or fund. |\n| `results[].price` | Current traded price in the specified currency. |\n| `results[].change` | Absolute price change during the current trading session. |\n| `results[].change_percent` | Percentage price change during the current trading session. |\n| `results[].market_cap` | Total market capitalization of the asset. |\n| `results[].volume` | Total number of units or shares traded during the current session. |\n| `results[].fifty_two_week_range` | Lowest and highest trading prices recorded over the preceding 52 weeks. |\n| `next_page_token` | Token used in the subsequent request to retrieve the next page of results. |\n\n## Notes\n\n- The screener parameter accepts predefined uppercase keys covering equities, cryptocurrencies, private companies, and mutual funds.\n- Page tokens remain valid for 24 hours, and the final page omits the next_page_token field.\n- The limit parameter controls row counts between 1 and 200, defaulting to 10.\n\n## Pricing\n\n$0.002084 per block of 10 rows: the default 10 rows cost $0.002084, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-finance/trending",
+  "created_at": "2026-12-27T13:44:31.205Z"
+}

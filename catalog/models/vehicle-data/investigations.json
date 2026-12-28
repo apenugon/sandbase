@@ -1,0 +1,80 @@
+{
+  "name": "vehicle-data/investigations",
+  "display_name": "Vehicle Data Defect Investigations",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "List and search NHTSA vehicle defect investigations by investigation number, make, model, model year, or keyword.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/investigations"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "make": {
+        "type": "string",
+        "description": "Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model name such as F-150 or CAMRY; part of the name works."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component."
+      },
+      "open_only": {
+        "type": "string",
+        "description": "true keeps only investigations without a closing date."
+      },
+      "model_year": {
+        "type": "integer",
+        "description": "Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "action_number": {
+        "type": "string",
+        "description": "NHTSA investigation number such as PE24001 or EA22002."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.072)",
+    "formula_variables": [],
+    "reference_price": 0.072,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.072
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Defect Investigations API\n\nThis endpoint returns U.S. defect investigation records sorted newest first, with 20 items per page. Each entry provides details for a specific make, model, model year, and component combination, including subject summaries and open status. Queries can filter by action number, make, model, model year, keyword, or open status.\n\n## Use cases\n\n- Track active regulatory investigations on specific vehicle models or equipment.\n- Monitor component failures across model years for fleet risk management.\n- Verify whether a specific investigation number has closed or remains under review.\n- Cross-reference customer vehicle complaints against formal federal inquiry files.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/investigations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `action_number` | string | No | NHTSA investigation number such as PE24001 or EA22002. |\n| `keyword` | string | No | Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component. |\n| `make` | string | No | Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes. |\n| `model` | string | No | Model name such as F-150 or CAMRY; part of the name works. |\n| `model_year` | integer | No | Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings. |\n| `open_only` | string | No | true keeps only investigations without a closing date. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"investigations\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.9XRVuTPju7Yme9hyEeMhQzpUF1w-DHmCyWAiFzK4Lp8GosU7q8c3UDI2ipyR7INWjPQhFZOp6IyE_bhX5rJMP1duSAyUxnaAEeoS50m0pHvbSHf9gm7ISljtgtoOUWkrasls_-gM9yxyjUk8idnqugaYW...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"action_number\": \"DP26017\",\n      \"attribution\": \"Public safety recall, complaint, and defect investigation data from U.S. DOT NHTSA ODI bulk files (https://static.nhtsa.gov/odi/ffdd/).\",\n      \"collected_at\": \"2026-12-27T14:59:12+00:00\",\n      \"component\": \"POWER TRAIN:AUTOMATIC TRANSMISSION\",\n      \"data_updated_at\": \"2026-12-27\",\n      \"is_open\": true,\n      \"license\": \"US-Public-Domain\",\n      \"make\": \"KIA\",\n      \"manufacturer\": \"Kia America, Inc.\",\n      \"model\": \"SELTOS\",\n      \"model_year\": 2021,\n      \"opened_at\": \"2026-12-22\",\n      \"platform\": \"vehicle_data\",\n      \"rank\": 1,\n      \"source\": \"nhtsa_odi\",\n      \"subject\": \"Intelligent Variable Transmission (IVT) Failure\",\n      \"summary\": \"The Office of Defects Investigation (ODI) received a petition on October 19, 2026, requesting a defect investigation into potential Intelligent Variable Tran...\",\n      \"total_count\": 154521\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | The pagination string to supply in the subsequent query for the next page of records. |\n| `results[].action_number` | The official NHTSA investigation identifier, such as DP26017. |\n| `results[].component` | The automotive system, equipment, or component under inquiry. |\n| `results[].is_open` | Indicates true if the investigation has no recorded closing date. |\n| `results[].make` | The make or brand name of the vehicle or equipment. |\n| `results[].model` | The model name of the vehicle or equipment. |\n| `results[].model_year` | The four-digit model year examined in the inquiry. |\n| `results[].opened_at` | The date when the agency opened the investigation. |\n| `results[].subject` | A brief title describing the alleged defect or compliance issue. |\n| `results[].summary` | The narrative overview describing the background, issue, and scope of the investigation. |\n\n## Notes\n\n- Each page outputs up to 20 records; pass next_page_token into page_token to fetch subsequent pages.\n- Setting open_only to true restricts results to investigations without a recorded closing date.\n- An investigation indicates an inquiry into a potential safety issue and is not a formal finding of a defect.\n\n## Pricing\n\n$0.072 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/investigations",
+  "created_at": "2026-12-27T13:36:29.168Z"
+}

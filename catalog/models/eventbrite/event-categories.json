@@ -1,0 +1,56 @@
+{
+  "name": "eventbrite/event-categories",
+  "display_name": "Eventbrite Event Categories",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List the predefined event categories used by Eventbrite, including their internal slugs, display names, and rankings.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/event-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Eventbrite Event Categories API\n\nThis endpoint returns the standardized list of categories that Eventbrite uses to classify public events. It provides category names, slugs, Chinese localizations, and ranking orders. An optional limit parameter can restrict the number of returned records.\n\n## Use cases\n\n- Retrieve category slug identifiers to filter event search queries.\n- Populate category navigation menus or dropdown filters in event aggregators.\n- Map external event classification taxonomies to standard Eventbrite categories.\n- Display localized category names and descriptions in bilingual event portals.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/event-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"event_categories\",\n  \"count\": 17,\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:14:09+00:00\",\n      \"description_zh\": \"不限类别的全部公开活动。\",\n      \"name\": \"All Events\",\n      \"name_zh\": \"全部活动\",\n      \"platform\": \"eventbrite\",\n      \"rank\": 1,\n      \"slug\": \"all-events\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of category records returned in the response. |\n| `results[].name` | Standard English name of the event category. |\n| `results[].slug` | URL-friendly category identifier used when filtering event lists. |\n| `results[].rank` | Display order index assigned to the category. |\n| `results[].name_zh` | Chinese translated name of the event category. |\n| `results[].description_zh` | Chinese description explaining the types of events included in the category. |\n| `results[].collected_at` | ISO 8601 timestamp indicating when the category record was retrieved. |\n\n## Notes\n\n- Omitting the limit parameter returns all 17 available categories.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of items returned.\n- Use the slug field as the category parameter value when querying event listing endpoints.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/event-categories",
+  "created_at": "2026-12-27T15:12:54.832Z"
+}

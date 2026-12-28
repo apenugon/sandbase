@@ -1,0 +1,63 @@
+{
+  "name": "threads/thread",
+  "display_name": "Threads Thread Posts",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Retrieve all connected posts in a conversation thread on Threads from a post URL.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/thread"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.threads.com/@openai/post/DW7RXR7EnRC",
+        "description": "Specifies the full post URL (e.g., https://www.threads.com/@username/post/POST_CODE) for post_detail, comments, thread and post_activity actions. threads.net links and short links such as https://www.threads.com/t/<post code> also work for thread and post_activity; for thread, the URL of any post in the thread returns the whole thread. The comments action does not guarantee extraction of all nested comment threads."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Thread Posts API\n\nThis endpoint extracts the complete chain of posts belonging to a Threads thread. It requires a URL for any post contained within the target thread. Responses deliver the post sequence along with author profiles, text, media attachments, and engagement statistics.\n\n## Use cases\n\n- Archive full multi-post narratives and context from creator accounts.\n- Analyze sentiment and discussion flow across connected sequence posts.\n- Track engagement numbers such as likes, reposts, and quotes across an entire thread.\n- Collect media URLs and alternative text descriptions associated with thread items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/thread\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.threads.com/@openai/post/DW7RXR7EnRC\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the full post URL (e.g., https://www.threads.com/@username/post/POST_CODE) for post_detail, comments, thread and post_activity actions. threads.net links and short links such as https://www.threads.com/t/<post code> also work for thread and post_activity; for thread, the URL of any post in the thread returns the whole thread. The comments action does not guarantee extraction of all nested comment threads. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"thread\",\n  \"count\": 1,\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-19/788716177_18115256264517701_8401817653356104064_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key...\",\n      \"author_id\": \"63299409527\",\n      \"author_is_private\": false,\n      \"author_is_verified\": true,\n      \"author_name\": \"OpenAI\",\n      \"author_username\": \"openai\",\n      \"code\": \"DW7RXR7EnRC\",\n      \"comment_count\": 28,\n      \"counts_hidden\": false,\n      \"id\": \"3871764671238403138\",\n      \"image_count\": 1,\n      \"image_urls\": [\n        \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/661617063_18096549797517701_8389667311012176678_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_...\"\n      ],\n      \"is_edited\": false,\n      \"is_federated\": false,\n      \"is_paid_partnership\": false,\n      \"is_pinned\": false,\n      \"is_reply\": false,\n      \"is_spoiler\": false,\n      \"language\": \"en\",\n      \"like_count\": 219,\n      \"media\": [\n        {\n          \"alt_text\": \"Photo by OpenAI on April 09, 2026.\",\n          \"height\": 1753,\n          \"type\": \"image\",\n          \"url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/661617063_18096549797517701_8389667311012176678_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_...\",\n          \"width\": 1403\n        }\n      ],\n      \"media_type\": \"image\",\n      \"media_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/661617063_18096549797517701_8389667311012176678_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_...\",\n      \"platform\": \"threads\",\n      \"posted_at\": \"2026-04-09T21:32:18+00:00\",\n      \"quote_count\": 9,\n      \"reply_control\": \"everyone\",\n      \"repost_count\": 23,\n      \"share_count\": 11,\n      \"text\": \"There’s a new Pro tier in town. \\n\\nTo celebrate the launch, we’re increasing Codex usage for a limited time through May 31st so that Pro $100 subscribers get ...\",\n      \"thread_full_text\": \"There’s a new Pro tier in town. \\n\\nTo celebrate the launch, we’re increasing Codex usage for a limited time through May 31st so that Pro $100 subscribers get ...\",\n      \"thread_id\": \"18294751072303834\",\n      \"thread_length\": 1,\n      \"thread_position\": 1,\n      \"url\": \"https://www.threads.com/@openai/post/DW7RXR7EnRC\",\n      \"video_count\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].author_username` | Username of the account that authored the post. |\n| `results[].text` | Body text of the post. |\n| `results[].thread_position` | Numerical position of the post within the overall thread. |\n| `results[].thread_length` | Total count of posts that make up the full thread. |\n| `results[].like_count` | Number of likes recorded for the post. |\n| `results[].comment_count` | Number of comments and replies on the post. |\n| `results[].media[].url` | Direct URL to an image or media asset attached to the post. |\n| `results[].posted_at` | Timestamp indicating when the post was posted in ISO 8601 format. |\n\n## Notes\n\n- Accepts standard threads.com post URLs, threads.net links, and short URLs using the /t/ path.\n- Providing the URL of any single post in a thread returns the entire thread chain.\n- The limit parameter restricts the maximum count of returned posts in the results array.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/thread",
+  "created_at": "2026-12-27T14:22:48.431Z"
+}

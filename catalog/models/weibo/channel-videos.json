@@ -1,0 +1,66 @@
+{
+  "name": "weibo/channel-videos",
+  "display_name": "Weibo Channel Videos",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "List videos from a specified Weibo video channel or sub-channel ordered by popularity or recency. Requires a numeric channel identifier and supports cursor-based pagination.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/channel-videos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "channel_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order of the videos: popular (what a channel gives when you leave it out, about 12 per page) or newest (up to 20 per page). Sub-channels have only newest, and popular on them returns an empty list. An unknown value returns 422. Start again from the first page after changing it."
+      },
+      "channel_id": {
+        "type": "string",
+        "description": "The channel or sub-channel to read: the id of a video_channels row or of an item in its sub_channels, such as 4379553934581913 for food. A value that is not all digits returns 422."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same channel_id and sort. Each page is one call. Weibo picks the popular list fresh each time, so you can keep paging. Tokens last 24 hours."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Weibo Channel Videos API\n\nThis endpoint returns video posts belonging to a given Weibo video channel or sub-channel. It requires a numeric channel ID and accepts an optional sort mode and pagination token. Results provide video post IDs, text captions, author profiles, durations, and play counts.\n\n## Use cases\n\n- Track top-performing video content within specific category channels like food or gaming.\n- Gather recent video post IDs and descriptions for category-level content archives.\n- Monitor view count metrics across different topic sub-channels.\n- Identify prominent creators and verified organizations active in a designated channel.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/channel-videos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"channel_id\": \"4379553934581913\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `channel_id` | string | Yes | The channel or sub-channel to read: the id of a video_channels row or of an item in its sub_channels, such as 4379553934581913 for food. A value that is not all digits returns 422. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same channel_id and sort. Each page is one call. Weibo picks the popular list fresh each time, so you can keep paging. Tokens last 24 hours. |\n| `sort` | string | No | Order of the videos: popular (what a channel gives when you leave it out, about 12 per page) or newest (up to 20 per page). Sub-channels have only newest, and popular on them returns an empty list. An unknown value returns 422. Start again from the first page after changing it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"channel_videos\",\n  \"count\": 12,\n  \"next_page_token\": \"pt1.LzyFYP95Bnziz_P-TUYwwAww1JEopzOyRXYCmLVbc6qhOt5sKw8qs67UkgH3JR6F2JcYE1A0S6bvKP73KNP-y2YmoGr8C006F9xI00YFkMYVNLy9DQ9TSTbILucwXSr6e2wSVOkzW9kHNWIYC6gy9IIdI...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"weibo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://tvax3.sinaimg.cn/thumbnail/008EvBTbly8ij8shjllgpj30u00u0q5h.jpg?KID=imgbed,tva&Expires=1798394397&ssig=3i0aYlqoeH\",\n      \"author_name\": \"TM_只吃一口\",\n      \"author_username\": \"TM_只吃一口\",\n      \"author_verified\": true,\n      \"author_verified_type\": \"personal\",\n      \"cover_image_url\": \"https://wx4.sinaimg.cn/nmw690/008EvBTbgy1ikdkcdl9elj30qo0ezdi4.jpg\",\n      \"duration_sec\": 23,\n      \"duration_seconds\": 23,\n      \"id\": \"5380132006010835\",\n      \"mblogid\": \"RxCBapdGX\",\n      \"platform\": \"weibo\",\n      \"play_count\": 3048,\n      \"posted_at\": \"2026-12-25T13:54:51+00:00\",\n      \"text\": \"他想吃它，他想吃他，懂？\",\n      \"url\": \"https://weibo.com/detail/5380132006010835\",\n      \"video_id\": \"5380131699490852\",\n      \"video_oid\": \"1034:5380131699490852\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of video entries returned in the current response page. |\n| `next_page_token` | Pagination token to pass as page_token in the following call to fetch the next set of results. |\n| `results[].id` | Unique status post identifier on Weibo. |\n| `results[].author_name` | Display name of the account that shared the video. |\n| `results[].duration_seconds` | Runtime of the video in seconds. |\n| `results[].play_count` | Estimated total video views, rounded by Weibo once exceeding 10,000. |\n| `results[].text` | Status text and description accompanying the video. |\n| `results[].url` | Canonical web URL pointing to the video post detail page. |\n\n## Notes\n\n- The channel_id parameter must contain only digits, or the server returns a 422 status.\n- Sub-channels only support newest sort; requesting popular on a sub-channel yields an empty list.\n- Page tokens remain valid for 24 hours and must be accompanied by the same channel_id and sort parameters.\n- Items exclude video stream URLs, author UIDs, and interaction counts; query the specific video endpoint using id for full details.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/channel-videos",
+  "created_at": "2026-12-27T14:32:45.513Z"
+}

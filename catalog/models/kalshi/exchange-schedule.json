@@ -1,0 +1,51 @@
+{
+  "name": "kalshi/exchange-schedule",
+  "display_name": "Kalshi Exchange Schedule and Trading Hours",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Retrieve the weekly operating schedule, standard trading sessions, and planned maintenance windows for the Kalshi exchange.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/exchange-schedule"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Kalshi Exchange Schedule and Trading Hours API\n\nThis endpoint provides Kalshi's standard daily operating hours alongside any scheduled maintenance windows. It returns session opening and closing intervals for each day of the week in US Eastern Time. The endpoint requires no input parameters.\n\n## Use cases\n\n- Verify whether the exchange is currently active before triggering automated orders.\n- Pause trading algorithms during scheduled exchange maintenance intervals.\n- Display daily session opening and closing times on a market dashboard.\n- Detect intraday schedule breaks such as maintenance pauses.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/exchange-schedule\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"exchange_schedule\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:14:38+00:00\",\n    \"maintenance_windows\": [],\n    \"platform\": \"kalshi\",\n    \"standard_hours\": [\n      {\n        \"end_time\": \"2200-12-01T00:00:00Z\",\n        \"friday\": [\n          {\n            \"close_time\": \"00:00\",\n            \"open_time\": \"00:00\"\n          }\n        ],\n        \"monday\": [\n          {\n            \"close_time\": \"00:00\",\n            \"open_time\": \"00:00\"\n          }\n        ],\n        \"saturday\": [\n          {\n            \"close_time\": \"00:00\",\n            \"open_time\": \"00:00\"\n          }\n        ],\n        \"start_time\": \"2024-12-01T00:00:00Z\",\n        \"sunday\": [\n          {\n            \"close_time\": \"00:00\",\n            \"open_time\": \"00:00\"\n          }\n        ],\n        \"thursday\": [\n          {\n            \"close_time\": \"03:00\",\n            \"open_time\": \"00:00\"\n          }\n        ],\n        \"tuesday\": [\n          {\n            \"close_time\": \"00:00\",\n            \"open_time\": \"00:00\"\n          }\n        ],\n        \"wednesday\": [\n          {\n            \"close_time\": \"00:00\",\n            \"open_time\": \"00:00\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier for the returned schedule action. |\n| `platform` | Name of the target exchange platform. |\n| `results.collected_at` | Timestamp indicating when the schedule information was retrieved. |\n| `results.maintenance_windows` | List of planned exchange maintenance periods during which trading is suspended. |\n| `results.standard_hours[].start_time` | Timestamp marking the start of the validity period for the schedule. |\n| `results.standard_hours[].end_time` | Timestamp marking the end of the validity period for the schedule. |\n| `results.standard_hours[].thursday[].open_time` | Session start time for Thursday intervals in US Eastern Time. |\n| `results.standard_hours[].thursday[].close_time` | Session end time for Thursday intervals in US Eastern Time. |\n\n## Notes\n\n- No request parameters or body inputs are required.\n- Daily operating times within standard hours are reported in US Eastern Time.\n- The maintenance windows array returns empty when no downtime is scheduled.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/exchange-schedule",
+  "created_at": "2026-12-27T17:52:38.253Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "company-registry/charges",
+  "display_name": "Company Registry Mortgages and Charges",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "List registered mortgages and charges for a UK company using its official company number.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/charges"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "company_id": {
+        "type": "string",
+        "example": "00445790",
+        "description": "The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# Company Registry Mortgages and Charges API\n\nThis endpoint returns up to 25 of the most recent mortgages and financial charges registered against a UK entity. It requires an official UK company registration number as input. You can also provide an optional limit parameter to cap the number of items returned.\n\n## Use cases\n\n- Audit outstanding debt and collateral claims during commercial due diligence.\n- Verify whether previous charges are satisfied prior to closing an acquisition.\n- Monitor secured liabilities and entitled parties for corporate credit risk assessment.\n- Confirm assets pledged as security against historical financing agreements.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/charges\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_id\": \"00445790\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_id` | string | Yes | The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"charges\",\n  \"count\": 9,\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"charge_id\": \"5QU1lSudRI2jTIfUv_AOVxfLxVE\",\n      \"collected_at\": \"2026-12-27T14:48:07+00:00\",\n      \"company_id\": \"00445790\",\n      \"created_on\": \"2009-11-04\",\n      \"delivered_on\": \"2009-11-06\",\n      \"license\": \"UK Statutory / OGL v3.0\",\n      \"particulars\": \"Right title benefit and interest in and to the account…\",\n      \"persons_entitled\": [\n        \"Tesco Trustee Company of Ireland Limited as Trustee of the Tesco Ireland Limited Senior Executive Pension Scheme\"\n      ],\n      \"platform\": \"company_registry\",\n      \"rank\": 1,\n      \"source_registry\": \"UK Companies House Public Register\",\n      \"status\": \"outstanding\",\n      \"title\": \"Account security agreement\",\n      \"url\": \"https://find-and-update.company-information.service.gov.uk/company/00445790/charges/5QU1lSudRI2jTIfUv_AOVxfLxVE\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].charge_id` | Unique identifier assigned to the registered charge. |\n| `results[].title` | Title or instrument name of the security agreement. |\n| `results[].status` | Current standing of the charge, such as outstanding or satisfied. |\n| `results[].created_on` | Date the mortgage or charge instrument took effect. |\n| `results[].delivered_on` | Date the documentation arrived at the registrar. |\n| `results[].particulars` | Summary of the assets, property, or accounts covered by the security. |\n| `results[].persons_entitled[]` | Names of lenders, trustees, or entities holding an interest in the charge. |\n| `results[].source_registry` | Name of the government register where the charge is recorded. |\n\n## Notes\n\n- Input company_id requires an official UK company number, such as 00445790 or SC001111.\n- If a company has no mortgages or charges on file, the endpoint returns an empty results list.\n- The limit parameter caps the returned records to at most the specified number.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/charges",
+  "created_at": "2026-12-27T12:50:03.844Z"
+}

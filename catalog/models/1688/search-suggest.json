@@ -1,0 +1,63 @@
+{
+  "name": "1688/search-suggest",
+  "display_name": "1688 Search Suggestions",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "Get autocomplete suggestions and rankings from the 1688 search bar for a given Chinese search term.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "手机壳",
+        "description": "What has been typed so far, in Chinese. Up to 60 characters, without & = < > \" or \\."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007603)",
+    "formula_variables": [],
+    "reference_price": 0.007603,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007603
+      }
+    ]
+  },
+  "readme": "# 1688 Search Suggestions API\n\nThis endpoint returns query recommendations suggested by the 1688 search bar along with their display rankings. It accepts a search term in Chinese and an optional limit to restrict the number of returned suggestions.\n\n## Use cases\n\n- Power autocomplete drop-down menus in e-commerce buyer tools.\n- Identify popular Chinese search queries related to specific product categories.\n- Discover related keywords and long-tail query variations for catalog tagging.\n- Track changes in search term rankings suggested to buyers over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"手机壳\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What has been typed so far, in Chinese. Up to 60 characters, without & = < > \" or \\. |\n| `limit` | integer | No | Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 14,\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:45:17+00:00\",\n      \"keyword\": \"手机壳女生高颜值\",\n      \"platform\": \"1688\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of operation performed. |\n| `count` | The total number of search suggestions returned in the response. |\n| `platform` | The name of the source marketplace platform. |\n| `results[]` | The list of suggested search terms and their details. |\n| `results[].collected_at` | The ISO 8601 timestamp indicating when the suggestion data was captured. |\n| `results[].keyword` | The suggested search query string. |\n| `results[].platform` | The platform identifier for the individual suggestion result. |\n| `results[].rank` | The position of the suggestion in the search bar drop-down list. |\n\n## Notes\n\n- The keyword parameter accepts up to 60 characters in Chinese and must not contain the characters &, =, <, >, \", or \\.\n- The limit parameter must be a positive integer and only shortens the returned list.\n- An empty results array indicates that no search suggestions matched the provided input term.\n\n## Pricing\n\n$0.007603 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/search-suggest",
+  "created_at": "2026-12-27T12:44:08.703Z"
+}

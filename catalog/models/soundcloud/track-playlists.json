@@ -1,0 +1,62 @@
+{
+  "name": "soundcloud/track-playlists",
+  "display_name": "SoundCloud Playlists Containing a Track",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List public SoundCloud playlists that include a specific track ID. Returns playlist metadata, track counts, and creator details across paginated results.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/track-playlists"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "track_id"
+    ],
+    "properties": {
+      "track_id": {
+        "type": "string",
+        "description": "The track's numeric ID, the id on search, artist_tracks or tag rows."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Playlists Containing a Track API\n\nThis endpoint returns public playlists containing a designated SoundCloud track, excluding full albums. It requires a numeric track identifier and supports pagination via tokens. Each response delivers up to 20 playlists alongside engagement metrics and curator profiles.\n\n## Use cases\n\n- Track which user playlists feature a newly released song.\n- Discover influential curators who include specific tracks in their mixes.\n- Analyze playlist co-occurrences and genres associated with a given audio track.\n- Monitor organic playlist placements and reach across community collections.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/track-playlists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"track_id\": \"1785749355\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `track_id` | string | Yes | The track's numeric ID, the id on search, artist_tracks or tag rows. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"track_playlists\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.gP87viL5MpXDagbF0_MKmPjfWd5iQIbowPuX_PdINrquSzHy0EXFgBtBXouBqqPqCcGK768bu1un0k-w_-50qfT_BohjTjW_rEsbIZvYRggpVwr1wegPufdquwj7Pumo4IUv-yfu7JLhTubrZttsZsXhv...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artist_id\": \"4269948\",\n      \"artist_name\": \"LUK\",\n      \"artist_url\": \"https://soundcloud.com/luk_music\",\n      \"artist_verified\": true,\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-bobz7bw7tO7nEFtb-bi8rlg-large.jpg\",\n      \"duration_sec\": 50145,\n      \"duration_seconds\": 50145,\n      \"genre\": \"ibiza 2026\",\n      \"id\": \"1522176679\",\n      \"is_album\": false,\n      \"like_count\": 69259,\n      \"platform\": \"soundcloud\",\n      \"posted_at\": \"2022-11-04T13:02:55+00:00\",\n      \"repost_count\": 2281,\n      \"text\": \"Summer 2026 Techno Remix  Dance cover songs summer hits summer ibiza grand theft auto summer Songs Best ibiza 2026 Afro top mix tech house Charts>> linksr.io...\",\n      \"title\": \"Ibiza summer Techno Remix House 2026 Afro House Top Deep Mix Holiday🌴GTA6 Lounge Songs Chill Sunset\",\n      \"track_count\": 183,\n      \"url\": \"https://soundcloud.com/luk_music/sets/ibiza-techno-afro-house-remixes-2026-summer-mix\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | The pagination token required to retrieve the subsequent page of playlists. |\n| `pagination.has_more` | A boolean indicating whether additional pages of playlist results are available. |\n| `results[].id` | The unique identifier of the playlist containing the track. |\n| `results[].title` | The title of the playlist. |\n| `results[].artist_name` | The display name of the user who compiled the playlist. |\n| `results[].like_count` | The total number of likes received by the playlist. |\n| `results[].track_count` | The total number of tracks included in the playlist. |\n| `results[].duration_seconds` | The total playback length of the playlist in seconds. |\n\n## Notes\n\n- Supply track_id as a string containing the numeric track ID.\n- Pass next_page_token into page_token to retrieve subsequent pages.\n- Each request returns up to 20 playlists, excluding albums.\n- The next_page_token property is absent on the final page of results.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/track-playlists",
+  "created_at": "2026-12-27T17:57:54.317Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "skyscanner/autocomplete",
+  "display_name": "Skyscanner Place Suggestions",
+  "type": "api",
+  "vendor": "Skyscanner",
+  "vendor_slug": "skyscanner",
+  "description": "Search for Skyscanner location suggestions including airports, cities, countries, and landmarks based on a text query.",
+  "tags": [
+    "api",
+    "skyscanner",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "skyscanner",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/skyscanner/autocomplete"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "New York",
+        "description": "Parameter defines the search query, like the text typed in a Skyscanner search box (e.g., New York, JFK, or Barcelona). It can be up to 256 characters long."
+      },
+      "gl": {
+        "type": "string",
+        "description": "Parameter defines the Skyscanner market (country) of the suggestions (e.g., us (default) for the United States, uk for the United Kingdom, or de for Germany). Skyscanner ranks its suggestions for the market. It uses uk, not gb, for the United Kingdom."
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language of the suggestions (e.g., en-US for English (United States), de-DE for German, or ja-JP for Japanese). It defaults to the language of the market (en-US in the United States)."
+      },
+      "type": {
+        "type": "string",
+        "description": "Parameter defines the Skyscanner search box to get suggestions from. Each one suggests its own kinds of places. Available options: flights (default) - Airports, cities, and countries. Their id is the departure_id or arrival_id of the [Skyscanner Flights API](https://serpapi.com/skyscanner-flights-api). hotels - Cities, districts, airports, landmarks, and hotels. Their id is the entity_id of the [Skyscanner Hotels API](https://serpapi.com/skyscanner-hotels-api). car_rental - Airports, cities, districts, and train stations to pick up a rental car. Their id is the pick_up_id or drop_off_id of the [Skyscanner Car Rental API](https://serpapi.com/skyscanner-car-rental-api)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Skyscanner Place Suggestions API\n\nThis API returns autocomplete location entries and identifiers from Skyscanner for flights, hotels, or car rentals. It requires a text query and supports optional filters for market country, language, and search vertical. Each entry provides geographic details, standard location codes, and Skyscanner entity IDs.\n\n## Use cases\n\n- Populate autocomplete search inputs in travel booking interfaces.\n- Resolve city and airport names into Skyscanner location IDs for flight searches.\n- Obtain GPS coordinates and IATA codes for global travel destinations.\n- Locate valid pick-up and drop-off stations for car rental queries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/skyscanner/autocomplete\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"New York\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the search query, like the text typed in a Skyscanner search box (e.g., New York, JFK, or Barcelona). It can be up to 256 characters long. |\n| `gl` | string | No | Parameter defines the Skyscanner market (country) of the suggestions (e.g., us (default) for the United States, uk for the United Kingdom, or de for Germany). Skyscanner ranks its suggestions for the market. It uses uk, not gb, for the United Kingdom. |\n| `hl` | string | No | Parameter defines the language of the suggestions (e.g., en-US for English (United States), de-DE for German, or ja-JP for Japanese). It defaults to the language of the market (en-US in the United States). |\n| `type` | string | No | Parameter defines the Skyscanner search box to get suggestions from. Each one suggests its own kinds of places. Available options: flights (default) - Airports, cities, and countries. Their id is the departure_id or arrival_id of the [Skyscanner Flights API](https://serpapi.com/skyscanner-flights-api). hotels - Cities, districts, airports, landmarks, and hotels. Their id is the entity_id of the [Skyscanner Hotels API](https://serpapi.com/skyscanner-hotels-api). car_rental - Airports, cities, districts, and train stations to pick up a rental car. Their id is the pick_up_id or drop_off_id of the [Skyscanner Car Rental API](https://serpapi.com/skyscanner-car-rental-api). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:46 UTC\",\n    \"id\": \"6b315a461f3d9aa75feed703\",\n    \"json_endpoint\": \"https://serpapi.com/searches/XfyolZ_PehROCbQQrx_TOb7lLKS_BcE0Bwz-A6q4g2E/6b315a461f3d9aa75feed703.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/XfyolZ_PehROCbQQrx_TOb7lLKS_BcE0Bwz-A6q4g2E/6b315a461f3d9aa75feed703.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/XfyolZ_PehROCbQQrx_TOb7lLKS_BcE0Bwz-A6q4g2E/6b315a461f3d9aa75feed703.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:46 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/XfyolZ_PehROCbQQrx_TOb7lLKS_BcE0Bwz-A6q4g2E/6b315a461f3d9aa75feed703.html\",\n    \"skyscanner_autocomplete_url\": \"https://www.skyscanner.com/flights\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.63\n  },\n  \"search_parameters\": {\n    \"engine\": \"skyscanner_autocomplete\",\n    \"gl\": \"us\",\n    \"hl\": \"en-US\",\n    \"q\": \"New York\",\n    \"type\": \"flights\"\n  },\n  \"suggestions\": [\n    {\n      \"code\": \"NYCA\",\n      \"country\": \"United States\",\n      \"country_code\": \"US\",\n      \"gps_coordinates\": {\n        \"latitude\": 40.6940959901,\n        \"longitude\": -73.9282670243\n      },\n      \"iata_code\": \"NYC\",\n      \"id\": \"27537542\",\n      \"name\": \"New York\",\n      \"region_code\": \"NY\",\n      \"type\": \"city\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `suggestions[]` | List of location suggestions matching the search query. |\n| `suggestions[].id` | Unique Skyscanner location identifier. |\n| `suggestions[].name` | Full name of the city, airport, or landmark. |\n| `suggestions[].type` | Classification of the place, such as city or airport. |\n| `suggestions[].code` | Location code assigned to the place. |\n| `suggestions[].iata_code` | Three-letter IATA code when available. |\n| `suggestions[].country` | Country where the location resides. |\n| `suggestions[].country_code` | Two-letter country code. |\n| `suggestions[].gps_coordinates.latitude` | Latitude coordinate of the location. |\n| `suggestions[].gps_coordinates.longitude` | Longitude coordinate of the location. |\n\n## Notes\n\n- The search query parameter accepts up to 256 characters.\n- The market country parameter uses 'uk' rather than 'gb' for the United Kingdom.\n- The type parameter alters results between flights, hotels, and car rental search locations.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/skyscanner/autocomplete",
+  "created_at": "2026-12-27T18:17:22.413Z"
+}

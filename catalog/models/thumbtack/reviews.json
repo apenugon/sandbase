@@ -1,0 +1,77 @@
+{
+  "name": "thumbtack/reviews",
+  "display_name": "Thumbtack Pro Service Reviews",
+  "type": "api",
+  "vendor": "Thumbtack",
+  "vendor_slug": "thumbtack",
+  "description": "List customer reviews for a specific professional service on Thumbtack using its service ID. Filter and sort feedback by ratings, submission dates, search keywords, or specific project topics.",
+  "tags": [
+    "api",
+    "thumbtack",
+    "local-business"
+  ],
+  "capabilities": [
+    "api",
+    "thumbtack",
+    "local-business"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/thumbtack/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "service_id",
+      "category_id"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Parameter defines the words to search for in the reviews, like Thumbtack's **Search reviews** box (e.g., chandelier)."
+      },
+      "num": {
+        "type": "string",
+        "description": "Parameter defines the maximum number of reviews to return. 10 (default) returns 10 reviews. Maximum number of reviews to return is 50."
+      },
+      "start": {
+        "type": "string",
+        "description": "Parameter defines the result offset. It skips the given number of reviews. It's used for pagination (e.g., 0 (default) is the first page of reviews, 10 is the 2nd page with the default num, 20 is the 3rd page, etc.)."
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the order of the reviews. Available options: mostRelevant - Most relevant (default) highestRated - Highest rated lowestRated - Lowest rated newestFirst - Newest first oldestFirst - Oldest first **sort_by can't be used with q or topic_id. Like on Thumbtack, reviews that match a search or topics are sorted by relevance.**"
+      },
+      "topic_id": {
+        "type": "string",
+        "description": "Parameter defines the topics of the reviews to show, like Thumbtack's **Read reviews that mention** buttons. Use the id of topics in our JSON response (e.g., electric). To show the reviews that mention any of several topics, separate them with commas (e.g., electric,install). **With q, the reviews mention the topics or the search query.**"
+      },
+      "service_id": {
+        "type": "string",
+        "example": "433261079401029632",
+        "description": "Parameter defines the Thumbtack ID of the pro's service. It's the number at the end of the profile URL: in https://www.thumbtack.com/ny/new-york/electrical-repairs/magnetic-electric/service/433261079401029632, the service ID is 433261079401029632. Thumbtack Search API results have it in service_id."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "13547107",
+        "description": "Parameter defines the Thumbtack ID of the service to show the reviews for, like the service selected on Thumbtack's profile pages (e.g., 135471073929404729 for Lighting Installation). Thumbtack Search API results have it in category_id, and profile URLs opened from Thumbtack's search results in their category_pk parameter."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Thumbtack Pro Service Reviews API\n\nThis API returns customer reviews, ratings, and project feedback for professionals on Thumbtack. Requests require a service identifier and can take optional category filters, keywords, and topic parameters. Responses support pagination and sorting by relevance, date, or score.\n\n## Use cases\n\n- Analyze customer sentiment for home service providers across specific trade categories.\n- Monitor feedback and ratings for local contractors to evaluate market competition.\n- Filter reviews using project keywords to verify a provider's experience with specific tasks.\n- Track customer ratings and response history for service providers over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/thumbtack/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"13547107\", \"service_id\": \"433261079401029632\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `service_id` | string | Yes | Parameter defines the Thumbtack ID of the pro's service. It's the number at the end of the profile URL: in https://www.thumbtack.com/ny/new-york/electrical-repairs/magnetic-electric/service/433261079401029632, the service ID is 433261079401029632. Thumbtack Search API results have it in service_id. |\n| `category_id` | string | Yes | Parameter defines the Thumbtack ID of the service to show the reviews for, like the service selected on Thumbtack's profile pages (e.g., 135471073929404729 for Lighting Installation). Thumbtack Search API results have it in category_id, and profile URLs opened from Thumbtack's search results in their category_pk parameter. |\n| `sort_by` | string | No | Parameter defines the order of the reviews. Available options: mostRelevant - Most relevant (default) highestRated - Highest rated lowestRated - Lowest rated newestFirst - Newest first oldestFirst - Oldest first **sort_by can't be used with q or topic_id. Like on Thumbtack, reviews that match a search or topics are sorted by relevance.** |\n| `q` | string | No | Parameter defines the words to search for in the reviews, like Thumbtack's **Search reviews** box (e.g., chandelier). |\n| `topic_id` | string | No | Parameter defines the topics of the reviews to show, like Thumbtack's **Read reviews that mention** buttons. Use the id of topics in our JSON response (e.g., electric). To show the reviews that mention any of several topics, separate them with commas (e.g., electric,install). **With q, the reviews mention the topics or the search query.** |\n| `start` | string | No | Parameter defines the result offset. It skips the given number of reviews. It's used for pagination (e.g., 0 (default) is the first page of reviews, 10 is the 2nd page with the default num, 20 is the 3rd page, etc.). |\n| `num` | string | No | Parameter defines the maximum number of reviews to return. 10 (default) returns 10 reviews. Maximum number of reviews to return is 50. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"error\": \"Thumbtack hasn't returned any reviews for this query.\",\n  \"search_information\": {\n    \"reviews_results_state\": \"Fully empty\"\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:35:10 UTC\",\n    \"id\": \"6b315a5e26e019bfb6954df6\",\n    \"json_endpoint\": \"https://serpapi.com/searches/zmr6sHd_dTtw4JjKDQGGzXAS9Ae0zjM5BtVhbBIRpwU/6b315a5e26e019bfb6954df6.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/zmr6sHd_dTtw4JjKDQGGzXAS9Ae0zjM5BtVhbBIRpwU/6b315a5e26e019bfb6954df6.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/zmr6sHd_dTtw4JjKDQGGzXAS9Ae0zjM5BtVhbBIRpwU/6b315a5e26e019bfb6954df6.prettify\",\n    \"processed_at\": \"2026-12-27 18:35:10 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/zmr6sHd_dTtw4JjKDQGGzXAS9Ae0zjM5BtVhbBIRpwU/6b315a5e26e019bfb6954df6.html\",\n    \"status\": \"Success\",\n    \"thumbtack_reviews_url\": \"https://app.thumbtack.com/graphql\",\n    \"total_time_taken\": 0.53\n  },\n  \"search_parameters\": {\n    \"category_id\": \"13547107\",\n    \"engine\": \"thumbtack_reviews\",\n    \"service_id\": \"433261079401029632\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `error` | Message describing why no review data was returned for the query. |\n| `search_information.reviews_results_state` | Status indicating whether the review result set contains items or is empty. |\n| `search_metadata.id` | Unique identifier assigned to the query request. |\n| `search_metadata.status` | Execution status of the review search request. |\n| `search_metadata.total_time_taken` | Time in seconds taken to process the query and gather results. |\n| `search_parameters.engine` | Identifier of the platform engine used to search reviews. |\n| `search_parameters.service_id` | Unique Thumbtack identifier for the professional's service profile. |\n| `search_parameters.category_id` | Unique Thumbtack identifier for the specific service category. |\n\n## Notes\n\n- The service_id corresponds to the numeric identifier located at the end of a professional's Thumbtack service profile URL.\n- Sorting via sort_by is disabled when using keyword queries (q) or topic filters (topic_id), which sort by relevance automatically.\n- Pagination uses start as the zero-indexed offset and num as the limit, with a maximum of 50 reviews per request.\n- If a profile or query contains no matching feedback, the API populates an error field and marks reviews_results_state as Fully empty.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/thumbtack/reviews",
+  "created_at": "2026-12-27T18:20:23.799Z"
+}

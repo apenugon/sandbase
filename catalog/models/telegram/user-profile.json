@@ -1,0 +1,59 @@
+{
+  "name": "telegram/user-profile",
+  "display_name": "Telegram User and Bot Profile",
+  "type": "api",
+  "vendor": "Telegram",
+  "vendor_slug": "telegram",
+  "description": "Get public profile details for a Telegram personal account or bot using a username or profile link.",
+  "tags": [
+    "api",
+    "telegram",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "telegram",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/telegram/user-profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "BotFather",
+        "description": "A personal account or bot username such as BotFather (a leading @ is removed), or a t.me/<username> link. A username that does not exist returns 200 with an empty result and empty_reason set to account_not_found; a channel or group username returns empty_reason set to not_a_user (use profile for a channel and group for a group). Neither is charged."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Telegram User and Bot Profile API\n\nThis endpoint retrieves public profile metadata for Telegram user accounts and bots. It requires a username or a t.me URL as input. Output data includes account type, display name, biography, verification status, and monthly user metrics for bots.\n\n## Use cases\n\n- Verify whether a Telegram handle belongs to a personal user or an automated bot.\n- Showcase bot activity metrics such as monthly user counts on an external dashboard.\n- Inspect profile biographies and display names for user verification workflows.\n- Confirm the official verification badge status of public Telegram entities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/telegram/user-profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"BotFather\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A personal account or bot username such as BotFather (a leading @ is removed), or a t.me/<username> link. A username that does not exist returns 200 with an empty result and empty_reason set to account_not_found; a channel or group username returns empty_reason set to not_a_user (use profile for a channel and group for a group). Neither is charged. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_profile\",\n  \"platform\": \"telegram\",\n  \"results\": {\n    \"avatar_url\": \"https://cdn1.telesco.pe/file/TYI_Tdq1OL5mGC_vqm7WmaoX2eqduz56E1N1GNs5w9o7jzMTxle29dJCN2A1GIfUIcBI5wDE1q9Z29wgx6N96BwCch2seZcoR4LOLLsu_tro723sBsub-DfPs5nzqpV2...\",\n    \"bio\": \"BotFather is the one bot to rule them all. Use it to create new bot accounts and manage your existing bots.\",\n    \"is_verified\": true,\n    \"monthly_user_count\": 7826750,\n    \"name\": \"BotFather\",\n    \"platform\": \"telegram\",\n    \"type\": \"bot\",\n    \"url\": \"https://t.me/BotFather\",\n    \"username\": \"BotFather\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.avatar_url` | Direct URL to the user or bot profile picture. |\n| `results.bio` | Public biography or description text shown on the profile. |\n| `results.is_verified` | Boolean flag indicating whether the account holds an official verification badge. |\n| `results.monthly_user_count` | Estimated number of monthly active users for bot accounts. |\n| `results.name` | Display name of the user or bot. |\n| `results.type` | Profile classification, returning either user or bot. |\n| `results.url` | Canonical t.me link to the profile. |\n| `results.username` | Public handle of the account without the leading symbol. |\n\n## Notes\n\n- Accepts standard usernames, handles with a leading @ symbol, or full t.me URLs.\n- Queries for non-existent usernames return an empty result with empty_reason set to account_not_found.\n- Channel or group usernames return an empty result with empty_reason set to not_a_user.\n- Telegram does not provide numeric account identifiers or follower totals for user and bot profiles.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/telegram/user-profile",
+  "created_at": "2026-12-27T13:30:25.364Z"
+}

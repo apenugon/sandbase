@@ -1,0 +1,64 @@
+{
+  "name": "google-news/topics",
+  "display_name": "Google News Home Page Topics",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "Lists the active news sections, standard topic categories, and featured story identifiers from a specific Google News home page edition.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/topics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "country": {
+        "type": "string",
+        "description": "Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Google News Home Page Topics API\n\nRetrieves the main news categories, their web and RSS links, and current top story identifiers displayed on a Google News home page. You select an edition using a country code and language code. An optional limit parameter restricts the total count of returned topic entries.\n\n## Use cases\n\n- Discover active topic identifiers to fetch category-specific news feeds.\n- Retrieve current top story identifiers directly from the home page front banner.\n- Monitor how different regional editions categorize and rank news sections.\n- Collect official RSS and web URLs for national and international topic feeds.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/topics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO. |\n| `language` | string | No | Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"topics\",\n  \"count\": 9,\n  \"platform\": \"google_news\",\n  \"results\": [\n    {\n      \"country_code\": \"US\",\n      \"featured_story_ids\": [\n        \"CAAqNggKIjBDQklTSGpvSmMzUnZjbmt0TXpZd1NoRUtEd2pvd2RETEVoRTlqWC03d3dsQzhTZ0FQAQ\"\n      ],\n      \"id\": \"CAAqIggKIhxDQkFTRHdvSkwyMHZNRGxqTjNjd0VnSmxiaWdBUAE\",\n      \"language\": \"en-US\",\n      \"platform\": \"google_news\",\n      \"rank\": 1,\n      \"rss_url\": \"https://news.google.com/rss/topics/CAAqIggKIhxDQkFTRHdvSkwyMHZNRGxqTjNjd0VnSmxiaWdBUAE?hl=en-US&gl=US&ceid=US%3Aen\",\n      \"standard_topic\": \"nation\",\n      \"title\": \"U.S.\",\n      \"url\": \"https://news.google.com/topics/CAAqIggKIhxDQkFTRHdvSkwyMHZNRGxqTjNjd0VnSmxiaWdBUAE?hl=en-US&gl=US&ceid=US%3Aen\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific query action executed by the platform. |\n| `count` | The total number of topic records returned in the results array. |\n| `platform` | The news service platform name. |\n| `results[].id` | Unique topic identifier used to query articles inside this category. |\n| `results[].title` | Display title of the news topic or section. |\n| `results[].standard_topic` | Standardized category name for the topic, such as nation or world, if applicable. |\n| `results[].featured_story_ids[]` | Unique identifier for a prominent story highlighted within this topic. |\n| `results[].rank` | Position of the topic on the home page. |\n| `results[].url` | Direct web link to view the topic on Google News. |\n| `results[].rss_url` | Direct link to the RSS feed for this topic. |\n\n## Notes\n\n- The country parameter defaults to 'us' if omitted.\n- Language and country inputs must match an accepted regional edition pair.\n- The limit parameter must be an integer of 1 or greater and only caps the maximum number of items in the returned list.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/topics",
+  "created_at": "2026-12-27T13:09:49.67Z"
+}

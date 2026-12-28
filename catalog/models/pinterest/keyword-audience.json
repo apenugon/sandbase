@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/keyword-audience",
+  "display_name": "Pinterest Keyword Audience Demographics",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get the age and gender breakdown of users who searched for a specific keyword on Pinterest over the past year.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/keyword-audience"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "region": {
+        "type": "string",
+        "description": "Region; US when left out. One of US, CA, GB+IE, DE, DE+AT+CH, FR, IT, ES, IT+ES+PT+GR+MT, SE+DK+FI+NO, NL+BE+LU, PL+RO+HU+SK+CZ, CY+CZ+GR+HU+MT+PL+RO+SK, MX, AR, CO, MX+AR+CO+CL, CR+DO+EC+GT+PE, BR, AU+NZ, KR, ID, IN, MY, PH, TH, SA, EG, TR."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "home decor",
+        "description": "An English keyword (case-insensitive, up to 100 characters). Returns the age and gender split of people who searched it over the past year. A keyword too rare to have data returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Pinterest Keyword Audience Demographics API\n\nThis endpoint returns demographic shares for queries searched on Pinterest over a 365-day period, broken down by age bracket and gender. Requests require an English search term and accept an optional country or regional cluster code.\n\n## Use cases\n\n- Analyze the gender and age profile of searchers for target niches.\n- Tailor pin design and style toward the primary demographic searching for specific terms.\n- Compare demographic distributions for the same keyword across different geographic regions.\n- Evaluate whether a search term appeals primarily to younger or older audiences.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/keyword-audience\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"home decor\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | An English keyword (case-insensitive, up to 100 characters). Returns the age and gender split of people who searched it over the past year. A keyword too rare to have data returns an empty result. |\n| `region` | string | No | Region; US when left out. One of US, CA, GB+IE, DE, DE+AT+CH, FR, IT, ES, IT+ES+PT+GR+MT, SE+DK+FI+NO, NL+BE+LU, PL+RO+HU+SK+CZ, CY+CZ+GR+HU+MT+PL+RO+SK, MX, AR, CO, MX+AR+CO+CL, CR+DO+EC+GT+PE, BR, AU+NZ, KR, ID, IN, MY, PH, TH, SA, EG, TR. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"keyword_audience\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"age_distribution\": {\n      \"18-24\": 26,\n      \"25-34\": 42,\n      \"35-44\": 15,\n      \"45-49\": 4,\n      \"50-54\": 4,\n      \"55-64\": 5,\n      \"65+\": 5\n    },\n    \"collected_at\": \"2026-12-27T18:15:30+00:00\",\n    \"date\": \"2026-12-24\",\n    \"gender_distribution\": {\n      \"female\": 80,\n      \"male\": 11,\n      \"unspecified\": 9\n    },\n    \"keyword\": \"home decor\",\n    \"period_days\": 365,\n    \"platform\": \"pinterest\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.keyword` | The search term analyzed in the request. |\n| `results.period_days` | The number of days covered by the search audience analysis. |\n| `results.age_distribution` | The percentage breakdown of searchers across designated age groups. |\n| `results.gender_distribution` | The percentage distribution across female, male, and unspecified searchers. |\n| `results.date` | The reference date for the audience data calculation. |\n| `results.collected_at` | The ISO timestamp when the data was retrieved. |\n\n## Notes\n\n- Keywords are case-insensitive English terms limited to 100 characters.\n- The region parameter defaults to US when omitted.\n- Keywords with insufficient search volume return empty results.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/keyword-audience",
+  "created_at": "2026-12-27T17:36:06.012Z"
+}

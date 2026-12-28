@@ -1,0 +1,59 @@
+{
+  "name": "weibo/topic-info",
+  "display_name": "Weibo Topic Metrics and Trending History",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "Get overall engagement metrics, author counts, and 30-day trending records for a specific Weibo topic.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/topic-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "topic"
+    ],
+    "properties": {
+      "topic": {
+        "type": "string",
+        "example": "圣诞节",
+        "description": "Name of a Weibo topic for topic_info and topic_trend, with or without #, written exactly as on Weibo, or the topic's search page link. An unrecognized value returns 422."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Weibo Topic Metrics and Trending History API\n\nThis endpoint returns statistical engagement data for a Weibo topic, including reads, discussions, interactions, and original posts across lifetime, 24-hour, and 30-day intervals. It also returns historical appearances and ranking data across Weibo hot search boards over the previous 30 days. A topic title or topic search URL is required.\n\n## Use cases\n\n- Track 24-hour and 30-day engagement velocity for public relations topics.\n- Evaluate total reads and interactions across campaign hashtags on Weibo.\n- Inspect leaderboard appearances and peak ranking positions on trending charts.\n- Compare original author participation levels against total discussion volume.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/topic-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"topic\": \"圣诞节\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `topic` | string | Yes | Name of a Weibo topic for topic_info and topic_trend, with or without #, written exactly as on Weibo, or the topic's search page link. An unrecognized value returns 422. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"topic_info\",\n  \"platform\": \"weibo\",\n  \"results\": {\n    \"category\": \"其他\",\n    \"cover_image_url\": \"https://wx1.sinaimg.cn/large/537b2c0dly8gxkca9dct7j20u00u041e.jpg\",\n    \"current_ranks\": [],\n    \"discuss_24h_count\": 19099,\n    \"discuss_30d_count\": 321000,\n    \"discuss_30d_count_label\": \"32.1万\",\n    \"discuss_count\": 23722427,\n    \"heat_level\": 3,\n    \"heat_scores\": [],\n    \"hot_search_records\": [\n      {\n        \"best_rank\": 13,\n        \"board\": \"热搜榜\",\n        \"delisted_at\": \"2026-12-25T02:50:00+00:00\",\n        \"duration_minutes\": 65,\n        \"is_listed\": false,\n        \"listed_at\": \"2026-12-25T01:46:00+00:00\"\n      }\n    ],\n    \"interaction_24h_count\": 66000,\n    \"interaction_24h_count_label\": \"6.6万\",\n    \"interaction_30d_count\": 1003000,\n    \"interaction_30d_count_label\": \"100.3万\",\n    \"interaction_count\": 34737645,\n    \"media_count\": 174,\n    \"original_author_count\": 1025976,\n    \"original_post_24h_count\": 594,\n    \"original_post_30d_count\": 25000,\n    \"original_post_30d_count_label\": \"2.5万\",\n    \"original_post_count\": 1651209,\n    \"platform\": \"weibo\",\n    \"read_24h_count\": 9005359,\n    \"read_30d_count\": 73411000,\n    \"read_30d_count_label\": \"7341.1万\",\n    \"read_count\": 13097464837,\n    \"star_level\": 5,\n    \"title\": \"圣诞节\",\n    \"url\": \"https://s.weibo.com/weibo?q=%23%E5%9C%A3%E8%AF%9E%E8%8A%82%23\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The name of the Weibo topic. |\n| `results.read_count` | Total lifetime view count for the topic. |\n| `results.discuss_24h_count` | Number of discussions recorded in the last 24 hours. |\n| `results.interaction_30d_count` | Total interaction count across likes, comments, and reposts over the past 30 days. |\n| `results.original_author_count` | Total count of unique users who shared original posts under this topic. |\n| `results.hot_search_records[].board` | Name of the Weibo leaderboard where the topic appeared. |\n| `results.hot_search_records[].best_rank` | Highest position the topic reached while listed on the board. |\n| `results.hot_search_records[].duration_minutes` | Total duration in minutes the topic stayed on the board. |\n\n## Notes\n\n- Provide the topic parameter with or without the '#' prefix, or pass a full Weibo topic search URL.\n- Numeric metrics ending with '_label' contain original Weibo display text, which rounds large values with Chinese units like '万'.\n- Non-existent topics yield empty result fields, while invalid request inputs return status code 422.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/topic-info",
+  "created_at": "2026-12-27T14:33:03.363Z"
+}

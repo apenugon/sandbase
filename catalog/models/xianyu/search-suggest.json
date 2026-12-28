@@ -1,0 +1,63 @@
+{
+  "name": "xianyu/search-suggest",
+  "display_name": "Xianyu Search Suggestions",
+  "type": "api",
+  "vendor": "Xianyu",
+  "vendor_slug": "xianyu",
+  "description": "Get autocomplete suggestions displayed in the Xianyu search box for a specified keyword.",
+  "tags": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xianyu/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "iphone",
+        "description": "What has been typed into the search box, up to 50 characters; the response is the set of suggestions the Xianyu search box shows for it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Xianyu Search Suggestions API\n\nThis endpoint returns query suggestions displayed by the Xianyu search interface as a user types. It accepts a keyword string up to 50 characters and an optional limit parameter to cap the number of returned items. Each record contains the suggested search phrase along with its platform display rank.\n\n## Use cases\n\n- Powering autocomplete menus in e-commerce search tools.\n- Discovering common search phrases and product variations on Xianyu.\n- Finding frequent model suffixes and misspellings entered by buyers.\n- Tracking changes in suggestion order for competitive keyword research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xianyu/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"iphone\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What has been typed into the search box, up to 50 characters; the response is the set of suggestions the Xianyu search box shows for it. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 10,\n  \"platform\": \"xianyu\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T15:00:37+00:00\",\n      \"keyword\": \"iphone7puls\",\n      \"platform\": \"xianyu\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier for the search suggestion query operation. |\n| `count` | Total count of suggestion items returned in the response. |\n| `platform` | Target platform identifier for the request. |\n| `results[]` | List of search suggestion records returned in rank order. |\n| `results[].collected_at` | Timestamp showing when the suggestion was retrieved, in ISO 8601 format. |\n| `results[].keyword` | Suggested search term displayed in the search interface. |\n| `results[].platform` | Platform code associated with the individual suggestion record. |\n| `results[].rank` | Display order position of the suggestion, beginning at 1. |\n\n## Notes\n\n- The keyword parameter accepts up to 50 characters.\n- Results do not include search volume metrics, and pagination is not supported.\n- The limit parameter trims the output array but does not fetch additional suggestions.\n- Returns an empty results array when no matching suggestions exist.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xianyu/search-suggest",
+  "created_at": "2026-12-27T14:32:10.196Z"
+}

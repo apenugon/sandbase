@@ -1,0 +1,108 @@
+{
+  "name": "naver/flights",
+  "display_name": "Naver Flights Search",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "Search domestic and international flight itineraries from Naver Flights using departure codes, arrival codes, dates, and passenger counts.",
+  "tags": [
+    "api",
+    "naver",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/flights"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "string",
+        "description": "Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). Like Naver Flights, each page has up to 200 flights, popular_flights are only on the first page, and serpapi_pagination.next is only present when there's a next page."
+      },
+      "type": {
+        "type": "string",
+        "example": "2",
+        "description": "Parameter defines the type of the flights. Available options: 1 - Round trip (default) 2 - One way 3 - Multi-city **When this parameter is set to 3, use multi_city_json to set the flights.**"
+      },
+      "stops": {
+        "type": "string",
+        "description": "Parameter defines the number of stops of the flights. Available options: 0 - Any number of stops (default) 1 - Nonstop only 2 - 1 stop or fewer **Flights within South Korea are all nonstop.**"
+      },
+      "adults": {
+        "type": "string",
+        "description": "Parameter defines the number of adults: passengers aged 12 and older, or 13 and older on flights within South Korea. Default to 1. **adults and children can add up to 9 passengers.**"
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the order of the flights, with the codes of the Google Flights API. Available options: 2 - Price 3 - Departure time 5 - Duration **Like Naver Flights, the API sorts international flights by price (2), and flights within South Korea by departure time (3), by default.**"
+      },
+      "children": {
+        "type": "string",
+        "description": "Parameter defines the number of children: passengers aged 2 to 11, or 2 to 12 on flights within South Korea. Default to 0."
+      },
+      "arrival_id": {
+        "type": "string",
+        "example": "NRT",
+        "description": "Parameter defines the arrival airport or city. Its format is the same as departure_id's (e.g., NRT for Narita International Airport, or TYO for Tokyo: Narita and Haneda). Naver Flights lists flights within South Korea (e.g., GMP to CJU) differently: each flight in each seat class, and each way of a round trip apart, in flights and return_flights. **Parameter is required, unless type is 3 (Multi-city).**"
+      },
+      "return_date": {
+        "type": "string",
+        "description": "Parameter defines the return date. The format is YYYY-MM-DD (e.g., 2027-01-31). **Parameter is required when type is 1 (Round trip).** **Parameter can't be used when type is 2 (One way) or 3 (Multi-city).**"
+      },
+      "departure_id": {
+        "type": "string",
+        "example": "ICN",
+        "description": "Parameter defines the departure airport or city. It's a 3-letter IATA airport code (e.g., ICN for Incheon International Airport), or the code of a city for all its airports (e.g., SEL for Seoul: Incheon and Gimpo). A code that is a city and one of its airports is the city, like in the search box of Naver Flights (e.g., BKK for Bangkok: Suvarnabhumi and Don Mueang). Head to the [Naver Flights cities page](https://serpapi.com/naver-flights-cities) for the codes of the cities. **Parameter is required, unless type is 3 (Multi-city).**"
+      },
+      "travel_class": {
+        "type": "string",
+        "description": "Parameter defines the travel class. Available options: 1 - Economy (default) 2 - Premium economy 3 - Business 4 - First **Flights within South Korea only have 1 (Economy: 일반석, 할인석, and 특가석 seats) and 3 (Business: 비즈니스석). Like Naver Flights, the API lists them in every seat class when this parameter isn't set.**"
+      },
+      "outbound_date": {
+        "type": "string",
+        "example": "2027-02-10",
+        "description": "Parameter defines the outbound date. The format is YYYY-MM-DD (e.g., 2027-01-26). **Parameter is required when type is 1 (Round trip) or 2 (One way).** **Parameter can't be used when type is 3 (Multi-city). Use date inside multi_city_json instead.**"
+      },
+      "session_token": {
+        "type": "string",
+        "description": "Parameter defines the token that keeps the same Naver Flights search between pages. Naver Flights searches again a few minutes after a search, so without it, the next pages can repeat or skip flights. It's returned in serpapi_pagination.session_token, and the links of serpapi_pagination already include it. **The token expires 10 to 15 minutes after the search it comes from, when Naver Flights drops that search. Expired tokens have no effect.**"
+      },
+      "infants_on_lap": {
+        "type": "string",
+        "description": "Parameter defines the number of infants under 24 months. Infants fly on the lap of an adult, so there can't be more infants than adults. Default to 0."
+      },
+      "multi_city_json": {
+        "type": "string",
+        "description": "Parameter defines the flights of a multi-city trip. It's a JSON array of 2 to 4 flights, each with: departure_id - Departure airport or city, in the format of [departure_id](https://serpapi.com/naver-flights-api#api-parameters-search-query-departure-id). arrival_id - Arrival airport or city, in the format of [arrival_id](https://serpapi.com/naver-flights-api#api-parameters-search-query-arrival-id). date - Date of the flight, in the format of [outbound_date](https://serpapi.com/naver-flights-api#api-parameters-advanced-naver-flights-parameters-outbound-date). Example: [{\"departure_id\":\"ICN\",\"arrival_id\":\"NRT\",\"date\":\"2027-01-26\"},{\"departure_id\":\"NRT\",\"arrival_id\":\"HKG\",\"date\":\"2027-01-30\"},{\"departure_id\":\"HKG\",\"arrival_id\":\"ICN\",\"date\":\"2027-02-03\"}] **Naver Flights only searches multi-city trips of international flights: each flight needs an airport outside South Korea.**"
+      },
+      "include_airlines": {
+        "type": "string",
+        "description": "Parameter defines the airlines of the flights. It's a comma-separated list of 2-character IATA airline codes (e.g., KE,OZ for Korean Air and Asiana Airlines)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Naver Flights Search API\n\nThis API retrieves scheduled flight options, ticket costs, and carrier details from Naver Flights. Users provide origin and destination airport codes alongside outbound and optional return dates. The returned payload contains detailed flight segments, carrier labels, duration totals, and carbon emission metrics.\n\n## Use cases\n\n- Track fare fluctuations across international routes departing from South Korean hubs.\n- Compare direct journey times between competing regional airlines.\n- Identify flight alternatives with lower carbon emissions on specific travel days.\n- Display airline schedules and equipment models for one-way or round-trip bookings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/flights\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"departure_id\": \"ICN\", \"arrival_id\": \"NRT\", \"outbound_date\": \"2027-02-10\", \"type\": \"2\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `departure_id` | string | No | Parameter defines the departure airport or city. It's a 3-letter IATA airport code (e.g., ICN for Incheon International Airport), or the code of a city for all its airports (e.g., SEL for Seoul: Incheon and Gimpo). A code that is a city and one of its airports is the city, like in the search box of Naver Flights (e.g., BKK for Bangkok: Suvarnabhumi and Don Mueang). Head to the [Naver Flights cities page](https://serpapi.com/naver-flights-cities) for the codes of the cities. **Parameter is required, unless type is 3 (Multi-city).** |\n| `arrival_id` | string | No | Parameter defines the arrival airport or city. Its format is the same as departure_id's (e.g., NRT for Narita International Airport, or TYO for Tokyo: Narita and Haneda). Naver Flights lists flights within South Korea (e.g., GMP to CJU) differently: each flight in each seat class, and each way of a round trip apart, in flights and return_flights. **Parameter is required, unless type is 3 (Multi-city).** |\n| `type` | string | No | Parameter defines the type of the flights. Available options: 1 - Round trip (default) 2 - One way 3 - Multi-city **When this parameter is set to 3, use multi_city_json to set the flights.** |\n| `outbound_date` | string | No | Parameter defines the outbound date. The format is YYYY-MM-DD (e.g., 2027-01-26). **Parameter is required when type is 1 (Round trip) or 2 (One way).** **Parameter can't be used when type is 3 (Multi-city). Use date inside multi_city_json instead.** |\n| `return_date` | string | No | Parameter defines the return date. The format is YYYY-MM-DD (e.g., 2027-01-31). **Parameter is required when type is 1 (Round trip).** **Parameter can't be used when type is 2 (One way) or 3 (Multi-city).** |\n| `travel_class` | string | No | Parameter defines the travel class. Available options: 1 - Economy (default) 2 - Premium economy 3 - Business 4 - First **Flights within South Korea only have 1 (Economy: 일반석, 할인석, and 특가석 seats) and 3 (Business: 비즈니스석). Like Naver Flights, the API lists them in every seat class when this parameter isn't set.** |\n| `multi_city_json` | string | No | Parameter defines the flights of a multi-city trip. It's a JSON array of 2 to 4 flights, each with: departure_id - Departure airport or city, in the format of [departure_id](https://serpapi.com/naver-flights-api#api-parameters-search-query-departure-id). arrival_id - Arrival airport or city, in the format of [arrival_id](https://serpapi.com/naver-flights-api#api-parameters-search-query-arrival-id). date - Date of the flight, in the format of [outbound_date](https://serpapi.com/naver-flights-api#api-parameters-advanced-naver-flights-parameters-outbound-date). Example: [{\"departure_id\":\"ICN\",\"arrival_id\":\"NRT\",\"date\":\"2027-01-26\"},{\"departure_id\":\"NRT\",\"arrival_id\":\"HKG\",\"date\":\"2027-01-30\"},{\"departure_id\":\"HKG\",\"arrival_id\":\"ICN\",\"date\":\"2027-02-03\"}] **Naver Flights only searches multi-city trips of international flights: each flight needs an airport outside South Korea.** |\n| `adults` | string | No | Parameter defines the number of adults: passengers aged 12 and older, or 13 and older on flights within South Korea. Default to 1. **adults and children can add up to 9 passengers.** |\n| `children` | string | No | Parameter defines the number of children: passengers aged 2 to 11, or 2 to 12 on flights within South Korea. Default to 0. |\n| `infants_on_lap` | string | No | Parameter defines the number of infants under 24 months. Infants fly on the lap of an adult, so there can't be more infants than adults. Default to 0. |\n| `sort_by` | string | No | Parameter defines the order of the flights, with the codes of the Google Flights API. Available options: 2 - Price 3 - Departure time 5 - Duration **Like Naver Flights, the API sorts international flights by price (2), and flights within South Korea by departure time (3), by default.** |\n| `stops` | string | No | Parameter defines the number of stops of the flights. Available options: 0 - Any number of stops (default) 1 - Nonstop only 2 - 1 stop or fewer **Flights within South Korea are all nonstop.** |\n| `include_airlines` | string | No | Parameter defines the airlines of the flights. It's a comma-separated list of 2-character IATA airline codes (e.g., KE,OZ for Korean Air and Asiana Airlines). |\n| `page` | string | No | Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). Like Naver Flights, each page has up to 200 flights, popular_flights are only on the first page, and serpapi_pagination.next is only present when there's a next page. |\n| `session_token` | string | No | Parameter defines the token that keeps the same Naver Flights search between pages. Naver Flights searches again a few minutes after a search, so without it, the next pages can repeat or skip flights. It's returned in serpapi_pagination.session_token, and the links of serpapi_pagination already include it. **The token expires 10 to 15 minutes after the search it comes from, when Naver Flights drops that search. Expired tokens have no effect.** |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"flights\": [\n    {\n      \"badges\": [\n        \"최저가\"\n      ],\n      \"carbon_emissions\": {\n        \"difference_percent\": -10\n      },\n      \"fare_type\": \"성인/모든 결제수단\",\n      \"journeys\": [\n        {\n          \"flights\": [\n            {\n              \"airline\": \"에어부산\",\n              \"airline_logo\": \"https://techminds.pstatic.net/flight/vertical-static/flight/airlines/BX.png\",\n              \"airplane\": \"321\",\n              \"arrival_airport\": {\n                \"id\": \"NRT\",\n                \"name\": \"나리타국제공항\",\n                \"time\": \"2027-02-10 18:10\"\n              },\n              \"departure_airport\": {\n                \"id\": \"ICN\",\n                \"name\": \"인천국제공항\",\n                \"time\": \"2027-02-10 15:35\"\n              },\n              \"duration\": 155,\n              \"flight_number\": \"BX 265\"\n            }\n          ],\n          \"total_duration\": 155\n        }\n      ],\n      \"price\": 145499\n    }\n  ],\n  \"popular_flights\": [\n    {\n      \"badges\": [\n        \"예약 많은\"\n      ],\n      \"carbon_emissions\": {\n        \"difference_percent\": 80\n      },\n      \"fare_type\": \"성인/IBK기업은행카드\",\n      \"journeys\": [\n        {\n          \"flights\": [\n            {\n              \"airline\": \"파라타항공\",\n              \"airline_logo\": \"https://techminds.pstatic.net/flight/vertical-static/flight/airlines/WE.png\",\n              \"airplane\": \"332\",\n              \"arrival_airport\": {\n                \"id\": \"NRT\",\n                \"name\": \"나리타국제공항\",\n                \"time\": \"2027-02-10 12:05\"\n              },\n              \"departure_airport\": {\n                \"id\": \"ICN\",\n                \"name\": \"인천국제공항\",\n                \"time\": \"2027-02-10 09:50\"\n              },\n              \"duration\": 135,\n              \"flight_number\": \"WE 501\"\n            }\n          ],\n          \"total_duration\": 135\n        }\n      ],\n      \"price\": 200100\n    }\n  ],\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:10 UTC\",\n    \"id\": \"6b315a2266900ef53681d382\",\n    \"json_endpoint\": \"https://serpapi.com/searches/C6YoG3DqopzCxF420LF3TAizFP_5UOdngIzILrGGgSo/6b315a2266900ef53681d382.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/C6YoG3DqopzCxF420LF3TAizFP_5UOdngIzILrGGgSo/6b315a2266900ef53681d382.md\",\n    \"naver_flights_url\": \"https://flight.naver.com/flights/international/ICN:airport-NRT:airport-20270210?adult=1&isDirect=false&fareType=Y\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/C6YoG3DqopzCxF420LF3TAizFP_5UOdngIzILrGGgSo/6b315a2266900ef53681d382.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:10 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/C6YoG3DqopzCxF420LF3TAizFP_5UOdngIzILrGGgSo/6b315a2266900ef53681d382.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 8.92\n  },\n  \"search_parameters\": {\n    \"arrival_id\": \"NRT\",\n    \"departure_id\": \"ICN\",\n    \"engine\": \"naver_flights\",\n    \"outbound_date\": \"2027-02-10\",\n    \"type\": \"2\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `flights[].price` | The total cost of the itinerary in South Korean Won. |\n| `flights[].fare_type` | The passenger category and card eligibility conditions required for the displayed fare. |\n| `flights[].badges[]` | Promotional or feature tags attached to the flight, such as lowest fare. |\n| `flights[].carbon_emissions.difference_percent` | The percentage difference in carbon output relative to typical flights on the route. |\n| `flights[].journeys[].total_duration` | The total travel duration of the journey segment in minutes. |\n| `flights[].journeys[].flights[].airline` | The operating carrier name in Korean. |\n| `flights[].journeys[].flights[].flight_number` | The official designation and flight code for the journey segment. |\n| `flights[].journeys[].flights[].departure_airport.time` | The scheduled departure timestamp in YYYY-MM-DD HH:MM format. |\n| `flights[].journeys[].flights[].arrival_airport.time` | The scheduled arrival timestamp in YYYY-MM-DD HH:MM format. |\n| `popular_flights[].price` | The cost of flights categorized under popular or high-demand itineraries. |\n\n## Notes\n\n- Airport identifiers must be 3-letter IATA codes or designated city codes.\n- Dates require the YYYY-MM-DD format, with return dates restricted to round-trip queries.\n- The combined total of adult and child passengers cannot exceed 9 individuals.\n- Multi-city queries require multi_city_json with between 2 and 4 flight legs containing at least one international airport.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/flights",
+  "created_at": "2026-12-27T18:12:43.823Z"
+}

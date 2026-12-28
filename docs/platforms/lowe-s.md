@@ -1,0 +1,17 @@
+# Lowe's API: 1 endpoints with pricing and code examples
+
+Call 1 Lowe's endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`lowes/search`](../models/lowes/search.md) | Search product listings across Lowes.com using search queries, location constraints, and category filters. Returns matched products,… | $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "lowes/search", "search_term": "cordless drill kit"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

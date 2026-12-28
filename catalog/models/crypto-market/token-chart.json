@@ -1,0 +1,67 @@
+{
+  "name": "crypto-market/token-chart",
+  "display_name": "Crypto Market Token Price History",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get historical USD price points and time series data for a specified cryptocurrency or token contract.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/token-chart"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "token_param"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer from 1 to 500. The default applies when you leave it out, and a call can return fewer rows. Larger values return 422."
+      },
+      "period": {
+        "type": "string",
+        "description": "Spacing of token_chart points: 5m, 15m, 1h, 4h, 12h, 1d (default) or 1w. Quote times are not aligned to the clock, so two adjacent points can be slightly closer or further apart than this; go by price_at."
+      },
+      "token_param": {
+        "type": "string",
+        "example": "coingecko:bitcoin",
+        "description": "Tokens as chain:contract-address (such as ethereum:0xdac17f958d2ee523a2206206994597c13d831ec7) or coingecko:id (such as coingecko:bitcoin). token_price takes up to 20, comma-separated; token_chart takes exactly one. Other formats are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Crypto Market Token Price History API\n\nThis endpoint returns historical price data points for a single cryptocurrency token. Requests require a token identifier formatted as either a chain contract address or a CoinGecko ID. Optional parameters allow configuration of interval spacing and record limits.\n\n## Use cases\n\n- Rendering historical price charts across flexible intervals such as hours, days, or weeks.\n- Evaluating asset volatility and return metrics across past date ranges.\n- Auditing past cryptocurrency valuations at specific timestamps for accounting records.\n- Backtesting automated market models against historical token price series.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/token-chart\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"token_param\": \"coingecko:bitcoin\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `token_param` | string | Yes | Tokens as chain:contract-address (such as ethereum:0xdac17f958d2ee523a2206206994597c13d831ec7) or coingecko:id (such as coingecko:bitcoin). token_price takes up to 20, comma-separated; token_chart takes exactly one. Other formats are rejected. |\n| `period` | string | No | Spacing of token_chart points: 5m, 15m, 1h, 4h, 12h, 1d (default) or 1w. Quote times are not aligned to the clock, so two adjacent points can be slightly closer or further apart than this; go by price_at. |\n| `limit` | integer | No | The most rows to return in this call, an integer from 1 to 500. The default applies when you leave it out, and a call can return fewer rows. Larger values return 422. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"token_chart\",\n  \"count\": 30,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"platform\": \"crypto_market\",\n      \"price_at\": \"2026-12-01T05:00:00+00:00\",\n      \"price_usd\": 60547.48309768728,\n      \"symbol\": \"BTC\",\n      \"token\": \"coingecko:bitcoin\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The query type executed for the request. |\n| `count` | The total number of price records returned. |\n| `platform` | The platform identifier associated with the request. |\n| `results[]` | The list of historical token price observations. |\n| `results[].price_at` | The ISO 8601 timestamp for the recorded price point. |\n| `results[].price_usd` | The price of the token in US dollars at the given timestamp. |\n| `results[].symbol` | The ticker symbol of the token, which may be absent. |\n| `results[].token` | The token identifier associated with the record. |\n\n## Notes\n\n- Supply exactly one token formatted as chain:contract-address or coingecko:id.\n- The limit parameter accepts integers between 1 and 500, and values exceeding 500 return a 422 error.\n- Adjacent points may be spaced further apart than the specified period if finer data points are unavailable, yielding fewer rows than requested.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/token-chart",
+  "created_at": "2026-12-27T17:50:31.238Z"
+}

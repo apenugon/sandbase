@@ -1,0 +1,58 @@
+{
+  "name": "kuaishou/shop-info",
+  "display_name": "Kuaishou Shop Details",
+  "type": "api",
+  "vendor": "Kuaishou",
+  "vendor_slug": "kuaishou",
+  "description": "Look up performance metrics, review tags, total sales, and search trends for a specific Kuaishou shop using a seller ID or shop URL.",
+  "tags": [
+    "api",
+    "kuaishou",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "kuaishou",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kuaishou/shop-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "seller_id"
+    ],
+    "properties": {
+      "seller_id": {
+        "type": "string",
+        "description": "Shop ID, which is the seller's numeric user ID, such as 1724232032 (the seller_id of a product_detail or shopping_rank row), or the shop's app.kwaixiaodian.com link. An account without a shop returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Kuaishou Shop Details API\n\nThis endpoint returns store details and customer evaluation metrics for an individual Kuaishou merchant. It provides overall shop ratings, follower totals, estimated units sold, review tags, and popular search terms within the store. Requests require either a numeric seller ID or a direct shop link.\n\n## Use cases\n\n- Monitor competitor store ratings and estimated sales volume on Kuaishou.\n- Track top customer review feedback tags to assess merchant service quality.\n- Analyze trending in-store search keywords to detect popular merchant inventory.\n- Verify store metrics and reputation scores before establishing brand partnerships.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kuaishou/shop-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"seller_id\": \"1724232032\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `seller_id` | string | Yes | Shop ID, which is the seller's numeric user ID, such as 1724232032 (the seller_id of a product_detail or shopping_rank row), or the shop's app.kwaixiaodian.com link. An account without a shop returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_info\",\n  \"platform\": \"kuaishou\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T14:53:29+00:00\",\n    \"follower_count\": 312000,\n    \"follower_count_estimated\": true,\n    \"hot_search_words\": [\n      \"大嘴鳄老式蒜肠\"\n    ],\n    \"live_stream_id\": \"15164551924\",\n    \"logo_url\": \"https://p66.a.yximgs.com/uhead/AB/2023/02/01/15/BMjAyMzAyMDExNTU5MDFfMTcyNDIzMjAzMl8yX2hkMjc0Xzg3NQ==_s.jpg\",\n    \"platform\": \"kuaishou\",\n    \"repeat_buyer_count_label\": \"273.5万\",\n    \"review_tags\": [\n      {\n        \"count\": 2511401,\n        \"label\": \"251.1万人说“值得买”\",\n        \"name\": \"值得买\",\n        \"tag_id\": \"5\"\n      }\n    ],\n    \"seller_id\": \"1724232032\",\n    \"shop_name\": \"大嘴鳄旗舰店\",\n    \"shop_score\": 4.92,\n    \"shop_score_level\": \"优秀\",\n    \"sold_count\": 15661000,\n    \"sold_count_estimated\": true,\n    \"star_level\": 5,\n    \"url\": \"https://app.kwaixiaodian.com/page/kwaishop-c-shop-detail?sellerId=1724232032\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.shop_name` | The official display name of the storefront. |\n| `results.seller_id` | The unique numeric identifier of the merchant. |\n| `results.shop_score` | The overall customer experience rating assigned to the store. |\n| `results.sold_count` | The total number of items sold by the shop. |\n| `results.sold_count_estimated` | Indicates whether the returned sold count is rounded by the platform. |\n| `results.follower_count` | The total number of users following the shop. |\n| `results.hot_search_words[]` | A search keyword frequently queried by users within the shop. |\n| `results.review_tags[].name` | The label of a customer evaluation category. |\n| `results.repeat_buyer_count_label` | The formatted text representing the volume of returning customers. |\n\n## Notes\n\n- The seller_id parameter accepts either a numeric user identifier or a full app.kwaixiaodian.com link.\n- User accounts that do not operate a shop return an empty result object.\n- Numerical counts such as follower_count and sold_count are often rounded by the platform, which is flagged by corresponding _estimated boolean fields.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kuaishou/shop-info",
+  "created_at": "2026-12-27T13:16:05.558Z"
+}

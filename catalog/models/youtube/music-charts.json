@@ -1,0 +1,60 @@
+{
+  "name": "youtube/music-charts",
+  "display_name": "YouTube Music Charts by Country",
+  "type": "api",
+  "vendor": "YouTube",
+  "vendor_slug": "youtube",
+  "description": "List official YouTube Music chart playlists by country code. Retrieve curated playlists for top tracks, music videos, and trending releases across supported regions.",
+  "tags": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/youtube/music-charts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "country": {
+        "type": "string",
+        "description": "Country of the charts, as a two-letter code; US when left out. One of AR, AU, BR, CA, CO, DE, FR, GB, ID, IN, JP, KR, MX, PL, TH, TR, UA, US, VN or ZA, the countries whose own charts YouTube shows on its music page. Any other value returns 422."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# YouTube Music Charts by Country API\n\nThis endpoint returns regional YouTube Music chart playlists, including top songs, top videos, and trending music lists. It accepts an optional two-letter country code and a result limit parameter. When no country code is supplied, it defaults to charts for the United States.\n\n## Use cases\n\n- Track trending music playlists across specific geographic markets.\n- Collect playlist identifiers and web addresses for country-level Top 100 song rankings.\n- Monitor playlist metadata and cover art thumbnails for localized music charts.\n- Feed localized music chart URLs into automated discovery dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/youtube/music-charts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Country of the charts, as a two-letter code; US when left out. One of AR, AU, BR, CA, CO, DE, FR, GB, ID, IN, JP, KR, MX, PL, TH, TR, UA, US, VN or ZA, the countries whose own charts YouTube shows on its music page. Any other value returns 422. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"music_charts\",\n  \"count\": 11,\n  \"platform\": \"youtube\",\n  \"results\": [\n    {\n      \"author_id\": \"UCrKZcyOJVWnJ60zM1XWllNw\",\n      \"author_name\": \"YouTube Music Global Charts\",\n      \"id\": \"PL4fGSI1pDJn6O1LS0XSdF3RyO0Rq_LDeI\",\n      \"platform\": \"youtube\",\n      \"playlist_id\": \"PL4fGSI1pDJn6O1LS0XSdF3RyO0Rq_LDeI\",\n      \"thumbnail_url\": \"https://i.ytimg.com/vi/aAkMkVFwAoo/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCk6avi68CpQc4M84cc0x2bI2sQQQ\",\n      \"title\": \"Top 100 Songs United States\",\n      \"type\": \"playlist\",\n      \"updated_text\": \"Updated today\",\n      \"url\": \"https://www.youtube.com/playlist?list=PL4fGSI1pDJn6O1LS0XSdF3RyO0Rq_LDeI\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of chart playlist items returned in the response. |\n| `results[].title` | Name of the chart playlist, showing the chart category and target country. |\n| `results[].playlist_id` | Unique YouTube playlist identifier. |\n| `results[].url` | Direct URL to view the chart playlist on YouTube. |\n| `results[].thumbnail_url` | URL pointing to the cover image of the playlist. |\n| `results[].author_name` | Channel name of the account that curated the playlist. |\n| `results[].updated_text` | Human-readable string indicating how recently the chart was refreshed. |\n| `results[].type` | Item category indicator, which is playlist for chart listings. |\n\n## Notes\n\n- The country parameter only supports 20 two-letter codes (AR, AU, BR, CA, CO, DE, FR, GB, ID, IN, JP, KR, MX, PL, TH, TR, UA, US, VN, ZA); any other code results in a 422 error.\n- If the country parameter is omitted, results default to US charts.\n- The limit parameter caps the returned items at the specified integer without fetching additional pages.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/youtube/music-charts",
+  "created_at": "2026-12-27T13:46:20.26Z"
+}

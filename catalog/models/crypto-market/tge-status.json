@@ -1,0 +1,63 @@
+{
+  "name": "crypto-market/tge-status",
+  "display_name": "Crypto Market Token Generation Event Status",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Look up token generation event status and trading venues for a cryptocurrency project using a name or symbol keyword.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/tge-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer from 1 to 1. The default applies when you leave it out, and a call can return fewer rows. Larger values return 422."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "monad",
+        "description": "Project name or token symbol for tge_status, such as monad or bitcoin."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Crypto Market Token Generation Event Status API\n\nThis endpoint returns the launch status and associated exchange listings for a specified cryptocurrency project. Users supply a project name or token symbol as a keyword search. Unlaunched tokens only appear if they are scheduled among the next 50 upcoming token generation events.\n\n## Use cases\n\n- Check whether a project has concluded its token generation event or remains in pre-launch status.\n- Identify active centralized and decentralized exchanges trading a specific token.\n- Monitor upcoming token launches that rank within the next 50 scheduled generation events.\n- Track status transitions from pre-launch to post-launch across target project watchlists.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/tge-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"monad\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Project name or token symbol for tge_status, such as monad or bitcoin. |\n| `limit` | integer | No | The most rows to return in this call, an integer from 1 to 1. The default applies when you leave it out, and a call can return fewer rows. Larger values return 422. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tge_status\",\n  \"count\": 1,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"exchanges\": [\n        \"LBANK\"\n      ],\n      \"last_event_at\": null,\n      \"platform\": \"crypto_market\",\n      \"project_name\": \"Monad\",\n      \"status\": \"post\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific query action executed by the endpoint. |\n| `count` | The total number of result records returned in the response. |\n| `platform` | The data source platform identifier for the query. |\n| `results[]` | A list containing the project details and event status. |\n| `results[].exchanges[]` | A trading venue listing the token, including centralized and decentralized exchanges. |\n| `results[].last_event_at` | The timestamp of the most recent token generation event, or null if not available. |\n| `results[].platform` | The data platform code associated with the project record. |\n| `results[].project_name` | The display name of the cryptocurrency project. |\n| `results[].status` | The launch state of the token, such as pre for upcoming or post for completed events. |\n\n## Notes\n\n- The limit parameter only accepts the integer 1; values above 1 trigger a 422 error code.\n- A token that has not launched returns empty results unless it is included in the next 50 scheduled launches.\n- The exchanges list reports up to 20 trading venues across centralized and decentralized platforms.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/tge-status",
+  "created_at": "2026-12-27T17:50:29.533Z"
+}

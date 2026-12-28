@@ -1,0 +1,63 @@
+{
+  "name": "bilibili/bangumi-episodes",
+  "display_name": "Bilibili Season Episodes",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List all episodes of a Bilibili bangumi season by its season identifier or URL.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/bangumi-episodes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "season_id"
+    ],
+    "properties": {
+      "season_id": {
+        "type": "string",
+        "example": "33802",
+        "description": "Season ID: the number, the ss form such as ss33802, or a link such as https://www.bilibili.com/bangumi/play/ss33802; the season_id of a bangumi_ranking or bangumi_index row works too. An episode (ep) link is not accepted. A season that does not exist returns an empty result."
+      },
+      "include_extras": {
+        "type": "string",
+        "description": "Set true to add trailers and clips; those rows carry section_title. Leave it out for the episodes only."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018896)",
+    "formula_variables": [],
+    "reference_price": 0.018896,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018896
+      }
+    ]
+  },
+  "readme": "# Bilibili Season Episodes API\n\nThis endpoint returns the complete episode list for a specified Bilibili season in a single request. It requires a season ID, ss prefix format, or full season link. Optional inclusion flags append promotional clips and trailers alongside main episodes.\n\n## Use cases\n\n- Extract video IDs and episode metadata to retrieve transcripts and user comments.\n- Catalog the full episode breakdown and duration lengths for anime or TV seasons.\n- Collect cover art and episode titles to build an external media library interface.\n- Track VIP access requirements and view metrics across all episodes in a season.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/bangumi-episodes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"season_id\": \"33802\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `season_id` | string | Yes | Season ID: the number, the ss form such as ss33802, or a link such as https://www.bilibili.com/bangumi/play/ss33802; the season_id of a bangumi_ranking or bangumi_index row works too. An episode (ep) link is not accepted. A season that does not exist returns an empty result. |\n| `include_extras` | string | No | Set true to add trailers and clips; those rows carry section_title. Leave it out for the episodes only. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bangumi_episodes\",\n  \"count\": 13,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"aid\": \"626339509\",\n      \"badge\": \"会员\",\n      \"bangumi_title\": \"Re：从零开始的异世界生活 第二季 前半\",\n      \"cid\": \"210288241\",\n      \"cover_url\": \"https://i0.hdslb.com/bfs/archive/417d16c9ee4d496f69319987d0a26683e651c106.jpg\",\n      \"duration_sec\": 1721,\n      \"duration_seconds\": 1721,\n      \"duration_text\": \"28:41\",\n      \"episode_id\": \"330798\",\n      \"extra_section_count\": 1,\n      \"height\": 1080,\n      \"index\": 1,\n      \"is_vip_only\": true,\n      \"long_title\": \"各自的誓言\",\n      \"media_id\": \"28229233\",\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2020-07-08T15:00:00+00:00\",\n      \"season_id\": \"33802\",\n      \"short_url\": \"https://b23.tv/ep330798\",\n      \"show_title\": \"第1话 各自的誓言\",\n      \"title\": \"1\",\n      \"url\": \"https://www.bilibili.com/bangumi/play/ep330798\",\n      \"video_id\": \"BV1mt4y1Q74Q\",\n      \"view_label\": \"已观看1.7亿次\",\n      \"width\": 1920\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of episode entries returned in the response array. |\n| `results[].episode_id` | Unique numeric identifier for the episode. |\n| `results[].video_id` | Standard Bilibili video identifier (BV ID) associated with the episode. |\n| `results[].title` | Episode number label within the season. |\n| `results[].long_title` | Specific subtitle or named title of the episode. |\n| `results[].duration_seconds` | Episode run time expressed as total seconds. |\n| `results[].is_vip_only` | Boolean indicator that shows whether viewing requires an active VIP membership. |\n| `results[].posted_at` | Timestamp of when the episode became available on the platform. |\n\n## Notes\n\n- Accepts season IDs in raw numeric form, prefixed with ss (such as ss33802), or as full season URLs; individual episode links (ep) are rejected.\n- Set include_extras to true to retrieve trailers and preview clips alongside normal episodes.\n- Queries with invalid or non-existent season IDs return an empty results list.\n\n## Pricing\n\n$0.018896 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/bangumi-episodes",
+  "created_at": "2026-12-27T17:44:27.977Z"
+}

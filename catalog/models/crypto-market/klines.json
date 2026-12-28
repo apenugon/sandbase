@@ -1,0 +1,67 @@
+{
+  "name": "crypto-market/klines",
+  "display_name": "Crypto Market Exchange Candles",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get historical candlestick records for trading pairs across supported cryptocurrency exchanges. Input a market symbol alongside an optional exchange identifier and time interval.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/klines"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "symbol"
+    ],
+    "properties": {
+      "symbol": {
+        "type": "string",
+        "example": "BTC-USDT",
+        "description": "Trading pair, such as BTC-USDT on OKX or BTC-USD on Coinbase and Kraken."
+      },
+      "exchange": {
+        "type": "string",
+        "description": "Exchange: okx (default), coinbase or kraken."
+      },
+      "interval": {
+        "type": "string",
+        "description": "Length of one candle: 1m, 5m, 15m, 1h (default), 4h or 1d."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Crypto Market Exchange Candles API\n\nThis endpoint returns open, high, low, close, and volume values for a chosen cryptocurrency trading pair. It retrieves up to 200 candles ordered from newest to oldest for exchanges such as OKX, Coinbase, and Kraken. Requests require a trading pair symbol and accept custom time intervals ranging from one minute to one day.\n\n## Use cases\n\n- Calculate technical analysis indicators like moving averages and relative strength indexes.\n- Display interactive candlestick charts on financial market tracking dashboards.\n- Evaluate recent price volatility before executing automated trading strategies.\n- Track trading volume trends across base and quote currencies over specific timeframes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/klines\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"symbol\": \"BTC-USDT\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `symbol` | string | Yes | Trading pair, such as BTC-USDT on OKX or BTC-USD on Coinbase and Kraken. |\n| `exchange` | string | No | Exchange: okx (default), coinbase or kraken. |\n| `interval` | string | No | Length of one candle: 1m, 5m, 15m, 1h (default), 4h or 1d. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"klines\",\n  \"count\": 100,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"close\": 50219.3,\n      \"collected_at\": \"2026-12-27T18:13:40+00:00\",\n      \"high\": 50248,\n      \"is_closed\": false,\n      \"low\": 50085.7,\n      \"open\": 50179.1,\n      \"platform\": \"crypto_market\",\n      \"started_at\": \"2026-12-27T18:00:00+00:00\",\n      \"volume_base\": 51.11044435,\n      \"volume_quote\": 2563832.165514178\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of candlestick records returned in the response. |\n| `results[].open` | Opening price of the trading pair at the start of the interval. |\n| `results[].high` | Highest traded price recorded during the candle interval. |\n| `results[].low` | Lowest traded price recorded during the candle interval. |\n| `results[].close` | Closing or most recent price recorded during the candle interval. |\n| `results[].is_closed` | Boolean flag indicating whether the candle interval has ended or remains open. |\n| `results[].started_at` | ISO 8601 timestamp marking the beginning of the candle timeframe. |\n| `results[].volume_base` | Total trading volume denominated in the base asset during the interval. |\n| `results[].volume_quote` | Total trading volume denominated in the quote asset during the interval. |\n\n## Notes\n\n- The exchange defaults to OKX if unspecified, with Coinbase and Kraken as alternative options.\n- Interval accepts values of 1m, 5m, 15m, 1h, 4h, or 1d, defaulting to 1h.\n- The first item in the results array is the newest candle and is currently open.\n- Querying a pair not listed by the selected exchange returns an empty results list.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/klines",
+  "created_at": "2026-12-27T17:48:43.933Z"
+}

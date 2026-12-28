@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/related-pins",
+  "display_name": "Pinterest Related Pins",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get Pins related to a target Pin using its URL or numeric ID.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/related-pins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.pinterest.com/pin/101190322939501450/",
+        "description": "The Pin: a Pin link with a numeric ID (/pin/<number>/) or the numeric ID. e1_ IDs are not accepted; turn them into numeric IDs with resolve_pin."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002876)",
+    "formula_variables": [],
+    "reference_price": 0.002876,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002876
+      }
+    ]
+  },
+  "readme": "# Pinterest Related Pins API\n\nThis endpoint returns a list of related Pins for a specified Pinterest Pin. Provide a Pin URL containing a numeric ID or pass the numeric ID directly. Output includes Pin metadata, author details, board information, media URLs, and save metrics.\n\n## Use cases\n\n- Discover visually or thematically similar content based on an existing Pin.\n- Expand product research by finding related items grouped on user boards.\n- Analyze engagement levels and save counts across clusters of related Pins.\n- Feed recommendation engines with content visually aligned to a seed image.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/related-pins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.pinterest.com/pin/101190322939501450/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The Pin: a Pin link with a numeric ID (/pin/<number>/) or the numeric ID. e1_ IDs are not accepted; turn them into numeric IDs with resolve_pin. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"related_pins\",\n  \"count\": 12,\n  \"next_page_token\": \"pt1.S1pFt7qAZ_7RuD3BO6TCBCFMxyVjJtvBgLmAWoGRsMTnHfYq6953m36KskqT8xEGenhoj3bnGuaMsN873704QxaOHGQymzIcMD0z63SmdZY1ijaVGTwEe12NTyyA0k_ql6bIpsIBmuqOfyTlF9pFIwsei...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i.pinimg.com/140x140_RS/c0/d3/62/c0d3628a0257817e6cad03a1620ea12a.jpg\",\n      \"author_id\": \"1085578822587606556\",\n      \"author_is_verified\": false,\n      \"author_name\": \"user\",\n      \"author_url\": \"https://www.pinterest.com/gmal268/\",\n      \"author_username\": \"gmal268\",\n      \"board_id\": \"1085578753869575283\",\n      \"board_name\": \"Pins by you\",\n      \"board_url\": \"https://www.pinterest.com/gmal268/_quick_creates/\",\n      \"collected_at\": \"2026-12-27T18:15:43+00:00\",\n      \"dominant_color\": \"#acb5c8\",\n      \"has_shop_product\": false,\n      \"height\": 1024,\n      \"id\": \"1085578685202358199\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/42/76/e5/4276e5b14fbd2f6364ded08040c48e74.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/42/76/e5/4276e5b14fbd2f6364ded08040c48e74.jpg\"\n      ],\n      \"is_ad\": false,\n      \"is_comments_disabled\": false,\n      \"is_repost\": false,\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2025-12-15T13:29:07+00:00\",\n      \"rank\": 1,\n      \"repin_count\": 162,\n      \"save_count\": 162,\n      \"source_domain\": \"Uploaded by user\",\n      \"thread_id\": \"3065980772718204544\",\n      \"url\": \"https://www.pinterest.com/pin/1085578685202358199/\",\n      \"width\": 576\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The numeric identifier of the related Pin. |\n| `results[].url` | The web address of the related Pin on Pinterest. |\n| `results[].author_username` | The username of the Pinterest account that uploaded or saved the Pin. |\n| `results[].board_name` | The name of the board where the Pin is saved. |\n| `results[].image_url` | The direct URL of the primary image asset. |\n| `results[].save_count` | The total number of times users have saved the Pin. |\n| `results[].dominant_color` | The hex color code representing the dominant tone of the image. |\n| `next_page_token` | The cursor string to provide in subsequent requests to load the next page. |\n| `pagination.has_more` | A boolean indicating if further pages of related Pins exist. |\n\n## Notes\n\n- Provide either a numeric Pin ID or a Pin URL containing the numeric ID.\n- IDs prefixed with e1_ are not accepted directly and must be resolved to numeric IDs first.\n- Paginate by copying next_page_token into the page_token parameter while keeping the url parameter unchanged.\n\n## Pricing\n\n$0.002876 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/related-pins",
+  "created_at": "2026-12-27T17:36:20.735Z"
+}

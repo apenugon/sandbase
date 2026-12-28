@@ -1,0 +1,66 @@
+{
+  "name": "jd/answers",
+  "display_name": "JD.com Question Answers",
+  "type": "api",
+  "vendor": "JD.com",
+  "vendor_slug": "jd",
+  "description": "List all user and seller answers for a specific question on JD.com using its question ID.",
+  "tags": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jd/answers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "question_id"
+    ],
+    "properties": {
+      "item_id": {
+        "type": "string",
+        "description": "Optional. The JD.com product the question is on: the digit string or https://item.jd.com/<digits>.html without a query or fragment. When you pass it, only answers on that product come back, and a question on another product returns an empty result that is not charged. A question with seller answers but no user answers returns them only if you pass it; otherwise it is not needed."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 10 answers per page, each page billed as one call. A page with fewer than 10 answers does not mean the end: only a missing next_page_token does. A token is valid for 24 hours, up to 100 pages."
+      },
+      "question_id": {
+        "type": "string",
+        "description": "The ID of a JD.com question, the id of a questions row (digits only). answers returns every answer JD shows under it, the seller's included, up to 10 per page; question_answers returns only the seller answers. Any other form returns 422."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003666)",
+    "formula_variables": [],
+    "reference_price": 0.003666,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003666
+      }
+    ]
+  },
+  "readme": "# JD.com Question Answers API\n\nThis API returns community and merchant answers posted under a designated JD.com question. It requires a question ID and optionally accepts an item ID to restrict answers to a single product. Results include answer text, author classification, engagement metrics, and timestamps.\n\n## Use cases\n\n- Analyze user sentiment and common feedback regarding specific product inquiries.\n- Monitor official seller responses to customer questions on JD.com listings.\n- Identify top consumer concerns by tracking the most upvoted answers.\n- Aggregate consumer Q&A discussions to enrich competitor market research datasets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jd/answers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"question_id\": \"101942965\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `question_id` | string | Yes | The ID of a JD.com question, the id of a questions row (digits only). answers returns every answer JD shows under it, the seller's included, up to 10 per page; question_answers returns only the seller answers. Any other form returns 422. |\n| `item_id` | string | No | Optional. The JD.com product the question is on: the digit string or https://item.jd.com/<digits>.html without a query or fragment. When you pass it, only answers on that product come back, and a question on another product returns an empty result that is not charged. A question with seller answers but no user answers returns them only if you pass it; otherwise it is not needed. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 10 answers per page, each page billed as one call. A page with fewer than 10 answers does not mean the end: only a missing next_page_token does. A token is valid for 24 hours, up to 100 pages. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"answers\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.2lETBScaMCgV8uXMTaGwsTfDBTnjqS9CZ6l-HkeOM62IUCeb0sNXqMtu1ymEPmI1Dfix2mqvF42TKuSqLHGYgyQIYImuo6g5BkrmgfXugzuYDvUwIz1_UCekg4a_rZylGSVpK8k5a0exllighrGArkhmY...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"jd\",\n  \"results\": [\n    {\n      \"author_name\": \"u***2\",\n      \"id\": \"254832321\",\n      \"is_buyer\": true,\n      \"is_seller\": false,\n      \"item_id\": \"100026667910\",\n      \"like_count\": 4,\n      \"platform\": \"jd\",\n      \"position\": 1,\n      \"posted_at\": \"2025-04-17T07:57:53+00:00\",\n      \"question_id\": \"101942965\",\n      \"text\": \"我买的卡的要死信号不好估计是翻新机\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of answer records returned in the current page. |\n| `next_page_token` | Cursor token passed into subsequent requests to retrieve the next page. |\n| `pagination.has_more` | Indicates whether additional pages of answers are available. |\n| `results[].id` | Unique identifier of the answer. |\n| `results[].author_name` | Masked username of the user who answered. |\n| `results[].is_buyer` | Indicates whether the author verified having bought the product. |\n| `results[].is_seller` | Indicates whether the answer was provided by the seller. |\n| `results[].like_count` | Total number of likes received by the answer. |\n| `results[].posted_at` | Timestamp showing when the answer was posted, in ISO 8601 format. |\n| `results[].text` | Body text of the answer. |\n\n## Notes\n\n- The question_id parameter requires digits only; passing any other format returns a 422 error.\n- Passing item_id filters answers exclusively to that product and ensures seller-only answers return if no buyer answers exist.\n- Paginate by setting page_token to the previous response's next_page_token while keeping other parameters unchanged.\n- A page containing fewer than 10 answers does not indicate the end of results; the listing ends only when next_page_token is omitted.\n\n## Pricing\n\n$0.003666 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jd/answers",
+  "created_at": "2026-12-27T13:14:11.402Z"
+}

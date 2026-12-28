@@ -1,0 +1,63 @@
+{
+  "name": "douyin/resolve-links",
+  "display_name": "Douyin Link Recognition",
+  "type": "api",
+  "vendor": "Douyin",
+  "vendor_slug": "douyin",
+  "description": "Extract and identify Douyin resource IDs, URLs, and entity types from raw text strings.",
+  "tags": [
+    "api",
+    "douyin",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "douyin",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douyin/resolve-links"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "example": "https://www.douyin.com/video/7539330955225484584",
+        "description": "A piece of text, such as a whole share text, in which resolve_links looks for Douyin video, user, music, collection and live-room links and IDs."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Douyin Link Recognition API\n\nThis endpoint extracts Douyin entity references from arbitrary input text, such as mobile share snippets or plain URLs. It returns matched resource identifiers, standardized URLs, and categories such as videos, users, music, collections, or live rooms. A text string is required, alongside an optional result limit.\n\n## Use cases\n\n- Parse copied mobile share text to isolate the underlying video identifier.\n- Detect and categorize Douyin links found inside chat messages or forum comments.\n- Convert unformatted user input into clean resource URLs prior to fetching metadata.\n- Validate whether an arbitrary string contains Douyin user or live-room references.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douyin/resolve-links\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"text\": \"https://www.douyin.com/video/7539330955225484584\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `text` | string | Yes | A piece of text, such as a whole share text, in which resolve_links looks for Douyin video, user, music, collection and live-room links and IDs. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"resolve_links\",\n  \"count\": 1,\n  \"platform\": \"douyin\",\n  \"results\": [\n    {\n      \"id_created_at\": \"2025-08-16T23:34:39+00:00\",\n      \"match_type\": \"link\",\n      \"matched_text\": \"https://www.douyin.com/video/7539330955225484584\",\n      \"needs_expansion\": false,\n      \"platform\": \"douyin\",\n      \"resource_id\": \"7539330955225484584\",\n      \"resource_type\": \"video\",\n      \"url\": \"https://www.douyin.com/video/7539330955225484584\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Name of the executed operation. |\n| `count` | Total number of recognized matches returned. |\n| `platform` | Platform targeted by the link recognition process. |\n| `results[].match_type` | Pattern used for recognition, such as direct link matching. |\n| `results[].matched_text` | Original segment of input text that produced the match. |\n| `results[].resource_id` | Unique numerical identifier of the detected resource. |\n| `results[].resource_type` | Classification of the entity, such as video, user, music, or live-room. |\n| `results[].url` | Canonical web address pointing to the identified resource. |\n\n## Notes\n\n- The text parameter accepts full mobile share messages as well as standalone URLs.\n- The limit parameter must be an integer of 1 or greater and caps the number of parsed items returned.\n- If no supported Douyin links or IDs are present in the text, the results array is empty and count is 0.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douyin/resolve-links",
+  "created_at": "2026-12-27T12:54:56.156Z"
+}

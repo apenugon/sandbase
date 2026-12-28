@@ -1,0 +1,63 @@
+{
+  "name": "walmart/search-suggest",
+  "display_name": "Walmart Search Suggestions",
+  "type": "api",
+  "vendor": "Walmart",
+  "vendor_slug": "walmart",
+  "description": "Get search autocomplete suggestions and their rankings from the Walmart US store based on a partial keyword query.",
+  "tags": [
+    "api",
+    "walmart",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "walmart",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/walmart/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "air fr",
+        "description": "The text to complete, up to 120 characters, on the Walmart US store. Longer text is rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Walmart Search Suggestions API\n\nThis endpoint returns query autocomplete options directly from Walmart US. It requires a text prefix up to 120 characters and supports an optional limit to cap the result count. Results show suggestions in Walmart's native display order without search volume metrics.\n\n## Use cases\n\n- Populate real-time search autocomplete menus in ecommerce applications.\n- Discover high-demand search phrases for Walmart product title optimization.\n- Track shifts in consumer search recommendations over time.\n- Identify common accessory and variation terms tied to a base product.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/walmart/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"air fr\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The text to complete, up to 120 characters, on the Walmart US store. Longer text is rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 10,\n  \"platform\": \"walmart\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:59:27+00:00\",\n      \"keyword\": \"air fryer\",\n      \"platform\": \"walmart\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action type executed for this request. |\n| `count` | The total number of suggested terms returned. |\n| `platform` | The marketplace platform supplying the data. |\n| `results[]` | A list of suggestion objects returned in platform order. |\n| `results[].collected_at` | The UTC timestamp when the suggestion was retrieved. |\n| `results[].keyword` | The completed search term text. |\n| `results[].platform` | The platform name for the individual result item. |\n| `results[].rank` | The numerical order position of the suggestion on Walmart. |\n\n## Notes\n\n- The keyword input must not exceed 120 characters.\n- Pagination is not supported; the endpoint returns approximately 10 ranked suggestions per call.\n- The limit parameter restricts the output array size but does not fetch additional items.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/walmart/search-suggest",
+  "created_at": "2026-12-27T14:30:58.553Z"
+}

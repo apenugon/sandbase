@@ -1,0 +1,75 @@
+{
+  "name": "bilibili/category-videos",
+  "display_name": "Bilibili Category Videos",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List videos from a specified Bilibili sub-category filtered by date range and sort order.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/category-videos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "most_viewed (default), newest, most_favorited, most_danmaku or most_commented. Keep it the same on every page."
+      },
+      "since": {
+        "type": "string",
+        "description": "First post date, YYYY-MM-DD in Beijing time, inclusive. With since alone the range runs to today. A range of more than 90 days returns 422."
+      },
+      "until": {
+        "type": "string",
+        "description": "Last post date, YYYY-MM-DD in Beijing time, inclusive. With until alone the range starts 6 days earlier; with neither date you get the last 7 days."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 50 videos per page. Tokens last 24 hours and each page is one call."
+      },
+      "category_id": {
+        "type": "integer",
+        "example": 138,
+        "description": "Number of a video sub-category that lists videos. 17 single-player games, 172 mobile games, 21 daily life, 138 comedy, 201 science, 207 finance and business, 95 digital gadgets, 231 computing, 27 animation, 31 song covers, 193 music videos, 76 cooking, 157 beauty, 158 outfits, 164 fitness, 249 soccer, 235 basketball, 176 cars, 218 cats, 182 film talk, 254 parenting. Top-level sections and closed ones return 422 with the list of numbers that work."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.020562)",
+    "formula_variables": [],
+    "reference_price": 0.020562,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.020562
+      }
+    ]
+  },
+  "readme": "# Bilibili Category Videos API\n\nThis endpoint returns video metadata and engagement statistics for a designated Bilibili sub-category. It requires a sub-category ID and accepts optional date range filters and sorting criteria. Results default to the last seven days in Beijing time and return 50 entries per page.\n\n## Use cases\n\n- Track top-performing content within a specific genre over the past week.\n- Compare audience engagement metrics across top videos in a niche.\n- Discover newly uploaded videos sorted by comment or danmaku activity.\n- Aggregate video lists and creator profiles for category-level trend analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/category-videos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": 138}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | integer | Yes | Number of a video sub-category that lists videos. 17 single-player games, 172 mobile games, 21 daily life, 138 comedy, 201 science, 207 finance and business, 95 digital gadgets, 231 computing, 27 animation, 31 song covers, 193 music videos, 76 cooking, 157 beauty, 158 outfits, 164 fitness, 249 soccer, 235 basketball, 176 cars, 218 cats, 182 film talk, 254 parenting. Top-level sections and closed ones return 422 with the list of numbers that work. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 50 videos per page. Tokens last 24 hours and each page is one call. |\n| `since` | string | No | First post date, YYYY-MM-DD in Beijing time, inclusive. With since alone the range runs to today. A range of more than 90 days returns 422. |\n| `sort` | string | No | most_viewed (default), newest, most_favorited, most_danmaku or most_commented. Keep it the same on every page. |\n| `until` | string | No | Last post date, YYYY-MM-DD in Beijing time, inclusive. With until alone the range starts 6 days earlier; with neither date you get the last 7 days. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_videos\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.gfmIvB5rzpwyD-DBw-vgizYd4YHun18MXGtXGbvBAWrVqdHS7p7Yqpzz-NKe_LCnL2o0CSnWEPVhk2EP34R_H1nqWGkM3XGQ8ohkA2yhxa9IUbzfnYR7p353dw2qaiM-jmiri3RfFYRhNE0gqdaE6OrMc...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"aid\": \"117828569138103\",\n      \"author_id\": \"6054967\",\n      \"author_name\": \"茶咩cc\",\n      \"author_url\": \"https://space.bilibili.com/6054967\",\n      \"category\": \"搞笑\",\n      \"category_id\": \"138\",\n      \"category_video_count\": 34384,\n      \"comment_count\": 6727,\n      \"danmaku_count\": 1957,\n      \"duration_sec\": 158,\n      \"duration_seconds\": 158,\n      \"duration_text\": \"2:38\",\n      \"favorite_count\": 108801,\n      \"id\": \"BV1pgUrztETz\",\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-12-22T06:44:22+00:00\",\n      \"rank\": 1,\n      \"rank_score\": 7593439,\n      \"thumbnail_url\": \"https://i0.hdslb.com/bfs/archive/fca0c3ce9b1e0835eb325b02b18212a2d721624c.jpg\",\n      \"title\": \"根本没有这样的复联😭【复联5平行宇宙】\",\n      \"url\": \"https://www.bilibili.com/video/BV1pgUrztETz\",\n      \"view_count\": 7592985\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique Bilibili string identifier for the video. |\n| `results[].title` | Title of the video. |\n| `results[].author_name` | Name of the channel or user who posted the video. |\n| `results[].view_count` | Total number of views the video has received. |\n| `results[].danmaku_count` | Total count of bullet comments on the video. |\n| `results[].favorite_count` | Number of times the video has been bookmarked. |\n| `results[].posted_at` | UTC timestamp indicating when the video became available. |\n| `next_page_token` | Pagination token required to fetch the next batch of 50 results. |\n\n## Notes\n\n- Dates must follow the YYYY-MM-DD format in Beijing time, and spans exceeding 90 days return a 422 status.\n- Pagination requires passing next_page_token into page_token while keeping all other query parameters unchanged.\n- Selecting top-level or deprecated category IDs returns a 422 error containing allowed identifiers.\n- Like counts are omitted from this response and require querying individual video details.\n\n## Pricing\n\n$0.020562 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/category-videos",
+  "created_at": "2026-12-27T17:44:43.829Z"
+}

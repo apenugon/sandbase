@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/user-search",
+  "display_name": "Pinterest Account Search",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Search Pinterest profiles by keyword to retrieve account metrics, verification badges, and profile details.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/user-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "recipes",
+        "description": "Words to search Pinterest accounts for, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.036)",
+    "formula_variables": [],
+    "reference_price": 0.036,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.036
+      }
+    ]
+  },
+  "readme": "# Pinterest Account Search API\n\nThis endpoint returns Pinterest profiles matching a specified query term. Results provide account information such as usernames, follower counts, total pins, board counts, and verification status. You provide a search keyword and an optional token to fetch subsequent pages.\n\n## Use cases\n\n- Discover niche influencers across specific content categories.\n- Track follower counts and pin activity across competitor profiles.\n- Identify verified merchants and brand profiles in a target industry.\n- Compile profile links and user handles for social media research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/user-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"recipes\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to search Pinterest accounts for, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_search\",\n  \"count\": 49,\n  \"next_page_token\": \"pt1.fH4WUAcU80BXSc4tAWB-IxFW-yGQX1LKxRgfoTqj9KBj4C3mR0OqAv0M_2OGRo_aN_bNlJB5fth0u9fv_Yr1rLE-HTiVLTVN96Ede9dw7iQM1Xr5ybwXt8VZ8Nj7hnFXDznGBmT-CttMnkAirkTJmtsF3...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://i.pinimg.com/280x280_RS/1c/bc/b9/1cbcb9c227e0d1c4cce616954642b234.jpg\",\n      \"board_count\": 182,\n      \"collected_at\": \"2026-12-27T18:14:51+00:00\",\n      \"follower_count\": 4433262,\n      \"is_verified\": true,\n      \"is_verified_merchant\": false,\n      \"last_saved_at\": \"2026-12-27T00:09:13+00:00\",\n      \"name\": \"Skinnytaste Healthy Recipes\",\n      \"pin_count\": 42827,\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"url\": \"https://www.pinterest.com/skinnytaste/\",\n      \"user_id\": \"86413024008601927\",\n      \"username\": \"skinnytaste\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].user_id` | The unique numerical identifier for the Pinterest user. |\n| `results[].username` | The unique handle of the user profile. |\n| `results[].name` | The display name shown on the user's profile. |\n| `results[].follower_count` | The total number of accounts following this profile. |\n| `results[].pin_count` | The total number of pins saved to the account. |\n| `results[].board_count` | The total number of public boards belonging to the user. |\n| `results[].is_verified` | Whether the profile holds a standard verification badge. |\n| `results[].last_saved_at` | The ISO 8601 timestamp of the user's most recent pin save. |\n| `next_page_token` | A string token used to fetch the next set of search results. |\n\n## Notes\n\n- The keyword parameter accepts search strings up to 100 characters in length.\n- Omit page_token on the initial call, then provide the next_page_token value from the response to fetch subsequent items.\n- The pagination.has_more boolean indicates whether additional search results are available.\n\n## Pricing\n\n$0.036 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/user-search",
+  "created_at": "2026-12-27T17:36:51.371Z"
+}

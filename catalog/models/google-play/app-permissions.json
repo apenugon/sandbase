@@ -1,0 +1,67 @@
+{
+  "name": "google-play/app-permissions",
+  "display_name": "Google Play App Permissions",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "Look up the permissions requested by any Android app on Google Play using its package name. Returns grouped access categories and a complete flat list of required device capabilities.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/app-permissions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_id"
+    ],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "example": "com.whatsapp",
+        "description": "The Android package name from the ?id= value of a Play Store URL, such as com.example.app. It is not an Apple App Store numeric ID. Pass the package name, not the full Play URL."
+      },
+      "country": {
+        "type": "string",
+        "description": "Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "language": {
+        "type": "string",
+        "description": "Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# Google Play App Permissions API\n\nThis endpoint retrieves the device permissions required by a specified Google Play application. It outputs permissions organized into functional groups as well as a flat array of all individual permission statements. Requests require an Android package identifier, with optional parameters to control the storefront country and description language.\n\n## Use cases\n\n- Audit privacy and security requirements across competing mobile applications.\n- Monitor changes in device access requests between new version releases.\n- Verify compliance with enterprise security policies prior to device deployment.\n- Benchmark hardware and data access needs across specific app store categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/app-permissions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_id\": \"com.whatsapp\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_id` | string | Yes | The Android package name from the ?id= value of a Play Store URL, such as com.example.app. It is not an Apple App Store numeric ID. Pass the package name, not the full Play URL. |\n| `country` | string | No | Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted. |\n| `language` | string | No | Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"app_permissions\",\n  \"platform\": \"google_play\",\n  \"results\": {\n    \"app_id\": \"com.whatsapp\",\n    \"collected_at\": \"2026-12-27T14:51:40+00:00\",\n    \"permission_groups\": [\n      {\n        \"name\": \"Device & app history\",\n        \"permissions\": [\n          \"retrieve running apps\"\n        ]\n      }\n    ],\n    \"permissions\": [\n      \"retrieve running apps\"\n    ],\n    \"platform\": \"google_play\",\n    \"url\": \"https://play.google.com/store/apps/details?id=com.whatsapp\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.app_id` | The Android package identifier of the queried application. |\n| `results.collected_at` | The ISO 8601 timestamp recording when the data was retrieved. |\n| `results.permission_groups[]` | An array of permission categories requested by the application. |\n| `results.permission_groups[].name` | The title of the permission group, such as Calendar or Identity. |\n| `results.permission_groups[].permissions[]` | Specific permissions listed under the associated group. |\n| `results.permissions[]` | A flat list containing every permission requested by the application. |\n| `results.url` | The canonical Google Play Store URL for the application. |\n\n## Notes\n\n- Provide the Android package name extracted from the Play Store URL query string rather than a full URL or numeric identifier.\n- Permissions without a formal category are placed into a group object lacking a name value.\n- Country codes accept two-letter ISO 3166-1 identifiers and default to us.\n- Language settings default to en and determine the localized wording of returned permission labels.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/app-permissions",
+  "created_at": "2026-12-27T13:08:54.222Z"
+}

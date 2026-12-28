@@ -1,0 +1,63 @@
+{
+  "name": "vehicle-data/vin-decode",
+  "display_name": "Vehicle Data VIN Decoder",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "Decode a 17-character or partial Vehicle Identification Number into vehicle specifications, including make, model, engine metrics, and factory safety features.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/vin-decode"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "vin"
+    ],
+    "properties": {
+      "vin": {
+        "type": "string",
+        "example": "1FTEW1EP5KF",
+        "description": "A Vehicle Identification Number: all 17 characters, or at least the first 11 such as 1FTEW1EP5KF. Letters and digits without I, O or Q, upper or lower case; * may stand for a hidden character. A shorter VIN still gives the model and equipment."
+      },
+      "model_year": {
+        "type": "integer",
+        "description": "Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Vehicle Data VIN Decoder API\n\nThis endpoint decodes a Vehicle Identification Number into technical attributes, factory equipment, and manufacturing details. It accepts a full 17-character VIN or at least the first 11 characters, along with an optional model year. Returned data covers motor vehicles registered or sold in the United States.\n\n## Use cases\n\n- Identify vehicle make, model, and year for automotive inventory cataloging.\n- Verify factory driver-assistance and airbag equipment for insurance risk assessments.\n- Extract engine displacement, cylinder count, and horsepower for maintenance records.\n- Inspect partial VIN entries from vehicle registration cards to resolve body and drivetrain types.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/vin-decode\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"vin\": \"1FTEW1EP5KF\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `vin` | string | Yes | A Vehicle Identification Number: all 17 characters, or at least the first 11 such as 1FTEW1EP5KF. Letters and digits without I, O or Q, upper or lower case; * may stand for a hidden character. A shorter VIN still gives the model and equipment. |\n| `model_year` | integer | No | Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"vin_decode\",\n  \"platform\": \"vehicle_data\",\n  \"results\": {\n    \"abs\": \"Standard\",\n    \"airbag_front\": \"1st Row (Driver and Passenger)\",\n    \"airbag_side\": \"1st and 2nd Rows\",\n    \"attribution\": \"Public vehicle information from U.S. DOT NHTSA vPIC API (https://vpic.nhtsa.dot.gov/api/). Covers vehicles registered/sold in the U.S.\",\n    \"body_class\": \"Pickup\",\n    \"collected_at\": \"2026-12-27T14:58:40+00:00\",\n    \"displacement_l\": 2.7,\n    \"drive_type\": \"4WD/4-Wheel Drive/4x4\",\n    \"engine_cylinders\": 6,\n    \"engine_hp\": 325,\n    \"error_code\": \"6\",\n    \"error_label\": \"6 - Incomplete VIN\",\n    \"esc\": \"Standard\",\n    \"forward_collision_warning\": \"Standard\",\n    \"fuel_type_primary\": \"Gasoline\",\n    \"gvwr\": \"Class 2E: 6,001 - 7,000 lb (2,722 - 3,175 kg)\",\n    \"lane_departure_warning\": \"Optional\",\n    \"lane_keep_system\": \"Optional\",\n    \"license\": \"US-Public-Domain\",\n    \"make\": \"FORD\",\n    \"make_id\": \"460\",\n    \"manufacturer\": \"FORD MOTOR COMPANY\",\n    \"manufacturer_id\": \"976\",\n    \"model\": \"F-150\",\n    \"model_id\": \"1801\",\n    \"model_year\": 2019,\n    \"pedestrian_aeb\": \"Standard\",\n    \"plant_city\": \"DEARBORN\",\n    \"plant_country\": \"UNITED STATES (USA)\",\n    \"plant_state\": \"MICHIGAN\",\n    \"platform\": \"vehicle_data\",\n    \"seats\": 6,\n    \"source\": \"nhtsa_vpic\",\n    \"transmission_style\": \"Automatic\",\n    \"vehicle_descriptor\": \"1FTEW1EP*KF\",\n    \"vehicle_type\": \"TRUCK\",\n    \"vin\": \"1FTEW1EP5KF\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.vin` | The Vehicle Identification Number supplied in the request. |\n| `results.make` | The commercial brand name of the vehicle. |\n| `results.model` | The specific vehicle model name. |\n| `results.model_year` | The four-digit production model year. |\n| `results.body_class` | The primary vehicle body configuration, such as pickup or sedan. |\n| `results.drive_type` | The mechanical configuration of the drivetrain wheels. |\n| `results.engine_hp` | The manufacturer brake horsepower rating of the primary engine. |\n| `results.plant_city` | The municipality where the manufacturing assembly plant is located. |\n| `results.error_code` | Diagnostic code reporting status conditions, such as code 6 for an incomplete VIN input. |\n\n## Notes\n\n- Accepts a full 17-character VIN or partial strings containing at least 11 characters.\n- Providing fewer than 17 characters outputs error_code 6 but still returns decoded specifications.\n- An unrecognized VIN whose make cannot be determined yields an empty result set.\n- Data coverage applies to vehicles registered or sold in the United States.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/vin-decode",
+  "created_at": "2026-12-27T13:37:25.31Z"
+}

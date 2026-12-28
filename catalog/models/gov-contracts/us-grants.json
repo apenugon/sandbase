@@ -1,0 +1,72 @@
+{
+  "name": "gov-contracts/us-grants",
+  "display_name": "Government Contracts US Grant Search",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Search federal funding opportunities from Grants.gov using keywords, agency codes, funding categories, and opportunity status filters.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/us-grants"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "status": {
+        "type": "string",
+        "description": "Which opportunities: posted (default), forecasted, closed, archived or posted_or_forecasted."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words such as artificial intelligence or clean energy, up to 100 characters. Optional."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "agency_code": {
+        "type": "string",
+        "description": "Grants.gov agency code such as NSF, HHS-NIH11 or DOD-AMRAA, the agency_code on us_grants rows. Only that exact code is matched: a parent code such as DOD leaves out the bodies under it."
+      },
+      "funding_category": {
+        "type": "string",
+        "description": "Funding area code, such as ST science and technology, HL health, ED education, ENV environment or AG agriculture."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.019188)",
+    "formula_variables": [],
+    "reference_price": 0.019188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.019188
+      }
+    ]
+  },
+  "readme": "# Government Contracts US Grant Search API\n\nThis endpoint returns United States federal grant opportunities along with dates, awarding agencies, CFDA numbers, and listing URLs. Callers can filter by agency code, funding category, opportunity status, or keywords. Results return in batches of 20 opportunities per page.\n\n## Use cases\n\n- Find open biomedical and health research funding opportunities from the National Institutes of Health.\n- Monitor forecasted grants in science, technology, and environmental categories before applications open.\n- Search federal grant announcements matching specific keywords like artificial intelligence or clean energy.\n- Extract CFDA assistance numbers and application close dates for active federal solicitations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/us-grants\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `agency_code` | string | No | Grants.gov agency code such as NSF, HHS-NIH11 or DOD-AMRAA, the agency_code on us_grants rows. Only that exact code is matched: a parent code such as DOD leaves out the bodies under it. |\n| `funding_category` | string | No | Funding area code, such as ST science and technology, HL health, ED education, ENV environment or AG agriculture. |\n| `keyword` | string | No | Search words such as artificial intelligence or clean energy, up to 100 characters. Optional. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `status` | string | No | Which opportunities: posted (default), forecasted, closed, archived or posted_or_forecasted. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_grants\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.9ZkbkpmXVFSYgukkwO3aB4y7RopNpV2Qqo-7drypzAACe0xg6_WjIgYdME0sN-9Ou5G0M_mHqiZ8g7pr4BMzBLuyVGe5-KXivp_9L6qWl5d62RG7XOLmQOnW9qqkdbX33rInvx7LZEVKZ6KbVCD6eI-DC...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"agency_code\": \"HHS-NIH11\",\n      \"agency_name\": \"National Institutes of Health\",\n      \"attribution\": \"This product uses the Grants.gov API but is not endorsed or certified by the U.S. Department of Health and Human Services.\",\n      \"cfda_numbers\": [\n        \"93.279\"\n      ],\n      \"close_date\": \"2028-01-07\",\n      \"collected_at\": \"2026-12-27T14:52:06+00:00\",\n      \"doc_type\": \"synopsis\",\n      \"license\": \"US-Public-Domain\",\n      \"open_date\": \"2024-10-29\",\n      \"opportunity_id\": \"356893\",\n      \"opportunity_number\": \"PAR-25-144\",\n      \"platform\": \"gov_contracts\",\n      \"rank\": 1,\n      \"source\": \"grants_gov\",\n      \"status\": \"posted\",\n      \"title\": \"Dissemination and Implementation Research in Health (R01 Clinical Trial Optional)\",\n      \"total_count\": 803,\n      \"url\": \"https://www.grants.gov/search-results-detail/356893\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of grant opportunity records returned in the current response. |\n| `next_page_token` | Token to pass as page_token in the next request to fetch the next set of records. |\n| `results[].opportunity_id` | Unique numerical identifier assigned to the grant opportunity. |\n| `results[].opportunity_number` | Official solicitation or announcement code assigned by the awarding agency. |\n| `results[].title` | Full title of the grant opportunity. |\n| `results[].agency_code` | Exact Grants.gov code for the funding agency or sub-agency. |\n| `results[].agency_name` | Name of the awarding government organization. |\n| `results[].cfda_numbers[]` | Catalog of Federal Domestic Assistance program number tied to the funding. |\n| `results[].open_date` | Start date when the grant solicitation opened. |\n| `results[].close_date` | Deadline date for grant application submissions. |\n\n## Notes\n\n- Each request returns up to 20 items; pass next_page_token as page_token to fetch subsequent pages until next_page_token is null.\n- The agency_code parameter requires an exact match such as HHS-NIH11; broader parent codes like DOD do not return opportunities from subordinate divisions.\n- The keyword parameter accepts query terms up to 100 characters in length.\n- Opportunity status defaults to posted, with options for forecasted, closed, archived, or posted_or_forecasted.\n\n## Pricing\n\n$0.019188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/us-grants",
+  "created_at": "2026-12-27T13:12:20.586Z"
+}

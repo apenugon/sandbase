@@ -1,0 +1,84 @@
+{
+  "name": "eventbrite/city-venues",
+  "display_name": "Eventbrite City Venues",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List venues hosting events in a specified city, including addresses, geographic coordinates, and associated event listings.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/city-venues"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "example": "ny--new-york",
+        "description": "Eventbrite's own name for the city, such as ny--new-york; popular_cities and nearby_cities return it as location_slug."
+      },
+      "page": {
+        "type": "integer",
+        "description": "Page number, 1 to 49; the default is 1. Each page covers 20 events and is one call."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 20,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 20 (default 20). Billed per block of 20 rows."
+      },
+      "category": {
+        "type": "string",
+        "description": "Keep the venues of one kind of event, such as music, business or food-and-drink; omit it for all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045 * Math.ceil(Math.min(20.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.045
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Eventbrite City Venues API\n\nThis endpoint returns venue records derived from events listed on a city page. It requires a city location slug, with optional parameters to filter by event category and browse through numbered pages.\n\n## Use cases\n\n- Plotting active event locations on a city map using latitude and longitude coordinates.\n- Identifying popular venues hosting gatherings in specific categories like music or food and drink.\n- Building a local directory of clubs, halls, and meeting spaces with verified street addresses.\n- Tracking which venues host multiple gatherings on current city event listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/city-venues\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city\": \"ny--new-york\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | Yes | Eventbrite's own name for the city, such as ny--new-york; popular_cities and nearby_cities return it as location_slug. |\n| `category` | string | No | Keep the venues of one kind of event, such as music, business or food-and-drink; omit it for all. |\n| `page` | integer | No | Page number, 1 to 49; the default is 1. Each page covers 20 events and is one call. |\n| `limit` | integer | No | Rows to return, 1 to 20 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"city_venues\",\n  \"count\": 49,\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"address\": \"180 Orchard Street #14th floor, New York, NY 10002\",\n      \"city\": \"New York\",\n      \"country\": \"US\",\n      \"event_count\": 5,\n      \"event_ids\": [\n        \"2005090679197\"\n      ],\n      \"event_titles\": [\n        \"This is 30ish [90s-10s]\"\n      ],\n      \"latitude\": 40.7219297,\n      \"longitude\": -73.9881633,\n      \"platform\": \"eventbrite\",\n      \"rank\": 1,\n      \"region\": \"NY\",\n      \"venue_name\": \"The Club by Mr. Purple\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of venue entries returned for the request. |\n| `results[].venue_name` | Name of the venue hosting the events. |\n| `results[].address` | Full street address of the venue, including city, state, and postal code. |\n| `results[].latitude` | Geographic latitude coordinate of the venue. |\n| `results[].longitude` | Geographic longitude coordinate of the venue. |\n| `results[].rank` | Order rank of the venue on the current page. |\n| `results[].event_count` | Number of events hosted at this venue on the requested page. |\n| `results[].event_ids[]` | List of event IDs taking place at this venue on the current page. |\n| `results[].event_titles[]` | Titles of the events taking place at this venue on the current page. |\n\n## Notes\n\n- The city parameter accepts Eventbrite location slugs such as 'ny--new-york'.\n- Pagination accepts page numbers from 1 to 49, where each page processes 20 events.\n- The event_count, event_ids, and event_titles arrays reflect events present on the retrieved page only.\n- The limit parameter controls row counts between 1 and 20, defaulting to 20.\n\n## Pricing\n\n$0.045 per block of 20 rows: the default 20 rows cost $0.045, up to 20 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/city-venues",
+  "created_at": "2026-12-27T15:12:52.201Z"
+}

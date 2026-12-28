@@ -1,0 +1,87 @@
+{
+  "name": "airbnb/calendar",
+  "display_name": "Airbnb Listing Availability Calendar",
+  "type": "api",
+  "vendor": "Airbnb",
+  "vendor_slug": "airbnb",
+  "description": "Get daily booking availability and stay restrictions for an Airbnb listing using its URL or property ID.",
+  "tags": [
+    "api",
+    "airbnb",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "airbnb",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/airbnb/calendar"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.airbnb.com/rooms/12937",
+        "description": "Identifies the target resource based on the action: pass a /rooms/<property_id> URL or property ID for property_detail, reviews, or calendar, or a /users/show/<host_id> URL or host ID for host. Property and host identifiers are not interchangeable."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "since": {
+        "type": "string",
+        "description": "Sets a YYYY-MM-DD start date with action-dependent scope: for reviews, it sets the starting review date; for calendar, it sets the date window start and overrides start_date and check_in."
+      },
+      "until": {
+        "type": "string",
+        "description": "Sets the YYYY-MM-DD end date for the calendar action and overrides end_date and check_out. This parameter controls calendar date windows and does not filter review publication dates."
+      },
+      "check_in": {
+        "type": "string",
+        "description": "Sets a compatibility YYYY-MM-DD start date for the calendar action. If start_date is also supplied, start_date takes precedence; providing since overrides both. Querying calendar dates does not initiate a booking."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Sets the YYYY-MM-DD end date for calendar availability queries. If omitted, the request falls back to check_out or 30 days from the query date (not start_date plus 30 days). Providing until overrides this parameter."
+      },
+      "check_out": {
+        "type": "string",
+        "description": "Sets a compatibility YYYY-MM-DD end date for the calendar action. If end_date is also supplied, end_date takes precedence; providing until overrides both. Querying calendar dates does not hold property availability."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "Sets the YYYY-MM-DD start date for calendar availability queries. If omitted, the request falls back to check_in or the current date. Providing since overrides this parameter."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Airbnb Listing Availability Calendar API\n\nThis endpoint returns day-by-day reservation availability, check-in eligibility, and stay length requirements for an Airbnb property. It requires a listing URL or room ID and accepts optional date boundaries to set the inspection window. If no dates are specified, the calendar defaults to a 30-day range starting from the current date.\n\n## Use cases\n\n- Track open and blocked booking dates for individual properties over time.\n- Inspect minimum and maximum night constraints for prospective guest stays.\n- Verify whether specific dates permit check-in or check-out.\n- Audit listing vacancy and booking patterns across seasonal windows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/airbnb/calendar\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.airbnb.com/rooms/12937\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Identifies the target resource based on the action: pass a /rooms/<property_id> URL or property ID for property_detail, reviews, or calendar, or a /users/show/<host_id> URL or host ID for host. Property and host identifiers are not interchangeable. |\n| `check_in` | string | No | Sets a compatibility YYYY-MM-DD start date for the calendar action. If start_date is also supplied, start_date takes precedence; providing since overrides both. Querying calendar dates does not initiate a booking. |\n| `check_out` | string | No | Sets a compatibility YYYY-MM-DD end date for the calendar action. If end_date is also supplied, end_date takes precedence; providing until overrides both. Querying calendar dates does not hold property availability. |\n| `end_date` | string | No | Sets the YYYY-MM-DD end date for calendar availability queries. If omitted, the request falls back to check_out or 30 days from the query date (not start_date plus 30 days). Providing until overrides this parameter. |\n| `since` | string | No | Sets a YYYY-MM-DD start date with action-dependent scope: for reviews, it sets the starting review date; for calendar, it sets the date window start and overrides start_date and check_in. |\n| `start_date` | string | No | Sets the YYYY-MM-DD start date for calendar availability queries. If omitted, the request falls back to check_in or the current date. Providing since overrides this parameter. |\n| `until` | string | No | Sets the YYYY-MM-DD end date for the calendar action and overrides end_date and check_out. This parameter controls calendar date windows and does not filter review publication dates. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"calendar\",\n  \"count\": 31,\n  \"platform\": \"airbnb\",\n  \"results\": [\n    {\n      \"available\": false,\n      \"available_for_checkin\": false,\n      \"available_for_checkout\": false,\n      \"bookable\": false,\n      \"date\": \"2026-12-27\",\n      \"id\": \"12937\",\n      \"max_nights\": 1125,\n      \"min_nights\": 3,\n      \"platform\": \"airbnb\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The executed operation name. |\n| `count` | The total number of calendar date entries returned. |\n| `platform` | The platform identifier for the listing. |\n| `results[].date` | The calendar date in YYYY-MM-DD format. |\n| `results[].available` | Indicates whether the listing is available on this date. |\n| `results[].available_for_checkin` | Indicates whether guests can begin their stay on this date. |\n| `results[].available_for_checkout` | Indicates whether guests can conclude their stay on this date. |\n| `results[].bookable` | Indicates whether this specific date is open for booking. |\n| `results[].min_nights` | The minimum number of nights required for a reservation covering this date. |\n| `results[].max_nights` | The maximum number of nights permitted for a reservation covering this date. |\n\n## Notes\n\n- All date parameters must be formatted as YYYY-MM-DD.\n- For the start boundary, 'since' overrides 'start_date', which overrides 'check_in'.\n- For the end boundary, 'until' overrides 'end_date', which overrides 'check_out'.\n- Pricing and currency attributes may be omitted from certain calendar day records.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/airbnb/calendar",
+  "created_at": "2026-12-27T12:45:56.942Z"
+}

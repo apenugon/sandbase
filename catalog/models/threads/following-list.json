@@ -1,0 +1,63 @@
+{
+  "name": "threads/following-list",
+  "display_name": "Threads User Following List",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List accounts followed by a specific Threads profile using their username or profile URL.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/following-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "zuck",
+        "description": "Specifies the Threads handle (with or without @) for profile, user_posts, followers, user_replies, user_media, user_reposts, followers_list, following_list and engagement. The profile and user_posts actions do not accept full profile URLs; user_replies, user_media, user_reposts, followers_list, following_list and engagement also accept a profile link such as https://www.threads.com/@mosseri. The followers action returns aggregate follower counts; use followers_list and following_list for the accounts themselves."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 rows and is one call. Tokens last 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Threads User Following List API\n\nThis endpoint retrieves the accounts that a target Threads profile follows. It requires a username or full profile link and outputs profile metadata for each followed user. Results paginate up to 10 accounts per call.\n\n## Use cases\n\n- Audit the outbound connections of competitor accounts on Threads.\n- Analyze network overlap between industry leaders and creators.\n- Monitor newly followed accounts for prominent public figures.\n- Map relationship graphs across Threads for social network research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/following-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"zuck\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Threads handle (with or without @) for profile, user_posts, followers, user_replies, user_media, user_reposts, followers_list, following_list and engagement. The profile and user_posts actions do not accept full profile URLs; user_replies, user_media, user_reposts, followers_list, following_list and engagement also accept a profile link such as https://www.threads.com/@mosseri. The followers action returns aggregate follower counts; use followers_list and following_list for the accounts themselves. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 rows and is one call. Tokens last 24 hours; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"following_list\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.Bcc6d5DExNHnYw1AUNUUQGMVBBWs-ccXSlFGX5ARI_i_V3so0yPlPoSAUyJfiBaOERqRnZZTkWQMSm65j9QT-pA34X4ExCrjpRxdNkRczOTDmZu-AxXhaLnOGSpxYKIoVQjuuYnIUcfM0OaNeowsyTvTh...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://scontent-atl3-1.cdninstagram.com/v/t51.82787-19/749041741_17973567066113355_4270024470578417439_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=101&_nc_map=ur...\",\n      \"display_name\": \"𝕭𝕴𝕷𝕷𝖄 𝕾𝕺𝕽𝕽𝕰𝕹𝕿𝕴𝕹𝕺\",\n      \"follower_count\": 2332,\n      \"is_private\": false,\n      \"is_verified\": true,\n      \"of_user\": \"zuck\",\n      \"of_user_follower_count\": 6510279,\n      \"of_user_following_count\": 462,\n      \"platform\": \"threads\",\n      \"rank\": 1,\n      \"url\": \"https://www.threads.com/@billysorrentino\",\n      \"user_id\": \"63450793354\",\n      \"username\": \"billysorrentino\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].username` | The handle of the followed account. |\n| `results[].display_name` | The public display name of the followed user. |\n| `results[].user_id` | The unique numerical identifier of the followed account. |\n| `results[].follower_count` | Total number of followers the followed account has. |\n| `results[].is_verified` | Indicates whether the followed account has verified status. |\n| `results[].is_private` | Indicates whether the followed account is private. |\n| `results[].rank` | The position index of the user within the following list. |\n| `next_page_token` | Token to supply as page_token to retrieve the subsequent batch of accounts. |\n| `pagination.has_more` | Indicates whether additional pages of results are available. |\n\n## Notes\n\n- The username parameter accepts a plain handle (with or without @) or a complete Threads profile URL.\n- Each page returns up to 10 followed accounts.\n- Pass the next_page_token into page_token on subsequent calls to continue through the list.\n- Page tokens remain valid for 24 hours.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/following-list",
+  "created_at": "2026-12-27T14:22:22.522Z"
+}

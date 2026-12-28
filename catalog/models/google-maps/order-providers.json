@@ -1,0 +1,59 @@
+{
+  "name": "google-maps/order-providers",
+  "display_name": "Google Maps Order Providers",
+  "type": "api",
+  "vendor": "Google Maps",
+  "vendor_slug": "google-maps",
+  "description": "Get online delivery and pickup ordering options for Google Maps locations using a Knowledge Graph ID.",
+  "tags": [
+    "api",
+    "google-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "google-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-maps/order-providers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "kgmid"
+    ],
+    "properties": {
+      "gl": {
+        "type": "string",
+        "description": "Parameter defines the country to use for the Google Maps Order Providers search. It's a two-letter country code. (e.g., us for the United States, uk for United Kingdom, or fr for France). Defaults to us. Head to the [Google countries page](https://serpapi.com/google-countries) for a full list of supported Google countries. The country sets the currency format of the fees (e.g., US$0.50 instead of $0.50 outside the United States). It doesn't need to match the place's location."
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language to use for the Google Maps Order Providers search. It's a two or three-letter language code. (e.g., en for English, es for Spanish, or fr for French), optionally followed by a two-letter or three-digit region code (e.g., en-gb for British English, or es-419 for Latin American Spanish). Defaults to en. Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages. The language applies to the text Google writes for the providers, such as delivery and pickup times and fees, and to some provider names."
+      },
+      "kgmid": {
+        "type": "string",
+        "example": "/g/11b72q8fvj",
+        "description": "Parameter defines the Google Knowledge Graph ID of the place. It's returned as provider_id in the [local results](https://serpapi.com/maps-local-results) and [place results](https://serpapi.com/maps-place-results) of [Google Maps API](https://serpapi.com/google-maps-api), along with a ready-to-use serpapi_google_maps_order_providers_link for places with an \"Order online\" button. It's also the mid parameter of Google's \"Order online\" links (e.g., /g/11b72q8fvj in https://www.google.com/viewer/chooseprovider?mid=/g/11b72q8fvj)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Google Maps Order Providers API\n\nThis endpoint returns online ordering options listed on Google Maps for restaurants and establishments, categorized by delivery and pickup services. Results include direct ordering links, estimated fulfillment times, service fees, and provider branding. Requests require a Google Knowledge Graph ID, with optional parameters to adjust response language and regional currency formatting.\n\n## Use cases\n\n- Compare delivery fees and estimated wait times across third-party ordering platforms for a specific restaurant.\n- Provide users with direct links to third-party pickup and delivery storefronts.\n- Track which ordering platforms are connected to competitor restaurant locations.\n- Aggregate ordering service availability for local business directory profiles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-maps/order-providers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"kgmid\": \"/g/11b72q8fvj\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `kgmid` | string | Yes | Parameter defines the Google Knowledge Graph ID of the place. It's returned as provider_id in the [local results](https://serpapi.com/maps-local-results) and [place results](https://serpapi.com/maps-place-results) of [Google Maps API](https://serpapi.com/google-maps-api), along with a ready-to-use serpapi_google_maps_order_providers_link for places with an \"Order online\" button. It's also the mid parameter of Google's \"Order online\" links (e.g., /g/11b72q8fvj in https://www.google.com/viewer/chooseprovider?mid=/g/11b72q8fvj). |\n| `gl` | string | No | Parameter defines the country to use for the Google Maps Order Providers search. It's a two-letter country code. (e.g., us for the United States, uk for United Kingdom, or fr for France). Defaults to us. Head to the [Google countries page](https://serpapi.com/google-countries) for a full list of supported Google countries. The country sets the currency format of the fees (e.g., US$0.50 instead of $0.50 outside the United States). It doesn't need to match the place's location. |\n| `hl` | string | No | Parameter defines the language to use for the Google Maps Order Providers search. It's a two or three-letter language code. (e.g., en for English, es for Spanish, or fr for French), optionally followed by a two-letter or three-digit region code (e.g., en-gb for British English, or es-419 for Latin American Spanish). Defaults to en. Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages. The language applies to the text Google writes for the providers, such as delivery and pickup times and fees, and to some provider names. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"delivery_providers\": [\n    {\n      \"delivery_time\": \"Delivers in 18–40 min\",\n      \"fees\": [\n        \"Delivery fees start at $0.50\"\n      ],\n      \"link\": \"https://www.ubereats.com/store/fukumoto-medina/Ylbf0efwXhq2vD6nKioBRA?utm_campaign=CM2508147-search-free-nonbrand-google-pas_e_all_acq_Global&utm_medium=sear...\",\n      \"position\": 1,\n      \"source\": \"Uber Eats\",\n      \"source_icon\": \"https://lh3.googleusercontent.com/sbdef/AD3YGY2WFiTsmpfXfhtGzpOwE2KMN4Oq0FoATbiZD9RDpBpt29yj1XgqqrngHAcl-npVmDsK6cUSja1d_Ys_bZV3hekr86OyBg\"\n    }\n  ],\n  \"pickup_providers\": [\n    {\n      \"fees\": [\n        \"No fee\"\n      ],\n      \"link\": \"https://www.ubereats.com/store/fukumoto-medina/Ylbf0efwXhq2vD6nKioBRA?diningMode=PICKUP&utm_campaign=CM2508147-search-free-nonbrand-google-pas_e_all_acq_Glob...\",\n      \"pickup_time\": \"Ready in 18 min\",\n      \"position\": 1,\n      \"source\": \"Uber Eats\",\n      \"source_icon\": \"https://lh3.googleusercontent.com/sbdef/AD3YGY2WFiTsmpfXfhtGzpOwE2KMN4Oq0FoATbiZD9RDpBpt29yj1XgqqrngHAcl-npVmDsK6cUSja1d_Ys_bZV3hekr86OyBg\"\n    }\n  ],\n  \"place_info\": {\n    \"data_cid\": \"13059930650541086236\",\n    \"data_id\": \"0x8644b5aff1dac007:0xb53e31bb70bcd61c\",\n    \"place_id\": \"ChIJB8Da8a-1RIYRHNa8cLsxPrU\",\n    \"title\": \"Fukumoto\"\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:33:36 UTC\",\n    \"google_maps_order_providers_url\": \"https://www.google.com/viewer/chooseprovider?mid=/g/11b72q8fvj&hl=en&gl=us\",\n    \"id\": \"6b315a0098cf65d8ce2ee787\",\n    \"json_endpoint\": \"https://serpapi.com/searches/Zv82iN6Vx6R7wU3o42TFIuQsYSR5McesnCwzMT5WeIE/6b315a0098cf65d8ce2ee787.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/Zv82iN6Vx6R7wU3o42TFIuQsYSR5McesnCwzMT5WeIE/6b315a0098cf65d8ce2ee787.md\",\n    \"processed_at\": \"2026-12-27 18:33:36 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/Zv82iN6Vx6R7wU3o42TFIuQsYSR5McesnCwzMT5WeIE/6b315a0098cf65d8ce2ee787.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.42\n  },\n  \"search_parameters\": {\n    \"engine\": \"google_maps_order_providers\",\n    \"gl\": \"us\",\n    \"hl\": \"en\",\n    \"kgmid\": \"/g/11b72q8fvj\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `delivery_providers[].source` | Name of the delivery platform or service. |\n| `delivery_providers[].delivery_time` | Estimated time window required to fulfill and deliver the order. |\n| `delivery_providers[].fees[]` | Fee disclosures for delivery or service charges. |\n| `delivery_providers[].link` | Direct URL to place an order through the provider. |\n| `pickup_providers[].source` | Name of the pickup platform or service. |\n| `pickup_providers[].pickup_time` | Estimated preparation time before the order is ready for collection. |\n| `place_info.title` | Name of the business or venue. |\n| `place_info.place_id` | Unique Google Place identifier for the location. |\n\n## Notes\n\n- The kgmid parameter requires a Google Knowledge Graph ID formatted as a path, such as /g/11b72q8fvj.\n- The gl country code controls currency formatting for fee values, while the hl language code localizes text strings.\n- Locations that do not offer online ordering through Google Maps return empty arrays for delivery and pickup providers.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-maps/order-providers",
+  "created_at": "2026-12-27T18:08:25.061Z"
+}

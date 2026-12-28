@@ -1,0 +1,56 @@
+{
+  "name": "crypto-market/bitcoin-network",
+  "display_name": "Crypto Market Bitcoin Network Status",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get real-time Bitcoin network metrics including recommended transaction fees, current difficulty, hash rate, and historical difficulty adjustments based on a specified time window.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/bitcoin-network"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "period": {
+        "type": "string",
+        "description": "How far back the difficulty adjustments go: 1m (default), 3m or 1y."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002937)",
+    "formula_variables": [],
+    "reference_price": 0.002937,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002937
+      }
+    ]
+  },
+  "readme": "# Crypto Market Bitcoin Network Status API\n\nThis endpoint returns key operational metrics for the Bitcoin network, including recommended fee rates across various confirmation speeds, hash rate, and latest block height. It also provides a history of difficulty adjustments across a chosen duration. An optional period parameter configures how far back historical adjustments extend.\n\n## Use cases\n\n- Estimate optimal transaction fee rates in satoshis per virtual byte for different confirmation targets.\n- Monitor total network computational capacity and current mining difficulty levels.\n- Track the latest confirmed block height to evaluate blockchain synchronization.\n- Analyze historical mining difficulty adjustments across monthly, quarterly, or yearly intervals.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/bitcoin-network\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `period` | string | No | How far back the difficulty adjustments go: 1m (default), 3m or 1y. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bitcoin_network\",\n  \"platform\": \"crypto_market\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:13:25+00:00\",\n    \"current_difficulty\": 126670117964737.3,\n    \"current_hashrate_hs\": 880053377502388800000,\n    \"difficulty_history\": [\n      {\n        \"adjustment\": 0.9282320141792297,\n        \"difficulty\": 134676186573113.9,\n        \"height\": 979776,\n        \"recorded_at\": \"2026-12-12T07:16:40+00:00\"\n      }\n    ],\n    \"economy_fee_sat_vb\": 1,\n    \"fastest_fee_sat_vb\": 3,\n    \"half_hour_fee_sat_vb\": 1,\n    \"hour_fee_sat_vb\": 1,\n    \"latest_block_height\": 981792,\n    \"minimum_fee_sat_vb\": 1,\n    \"platform\": \"crypto_market\",\n    \"updated_at\": \"2026-12-27T18:13:25+00:00\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.current_difficulty` | Current mining difficulty target of the Bitcoin network. |\n| `results.current_hashrate_hs` | Estimated total network hash rate expressed in hashes per second. |\n| `results.latest_block_height` | Highest block index recorded on the network at collection time. |\n| `results.fastest_fee_sat_vb` | Recommended transaction fee rate in satoshis per virtual byte for priority confirmation. |\n| `results.hour_fee_sat_vb` | Recommended transaction fee rate in satoshis per virtual byte for confirmation within one hour. |\n| `results.difficulty_history[].difficulty` | Target difficulty value established at the specified block height. |\n| `results.difficulty_history[].adjustment` | Relative change factor applied during the difficulty adjustment event. |\n| `results.difficulty_history[].height` | Block height at which the difficulty adjustment took place. |\n\n## Notes\n\n- The optional period parameter accepts 1m, 3m, or 1y, defaulting to 1m when omitted.\n- All recommended fee metrics are expressed in satoshis per virtual byte.\n- An empty request payload returns the latest network snapshot with one month of difficulty history.\n\n## Pricing\n\n$0.002937 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/bitcoin-network",
+  "created_at": "2026-12-27T17:47:54.254Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "shopee/trending-searches",
+  "display_name": "Shopee Trending Searches",
+  "type": "api",
+  "vendor": "Shopee",
+  "vendor_slug": "shopee",
+  "description": "List current trending search terms across regional Shopee marketplaces by country code.",
+  "tags": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopee/trending-searches"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "country": {
+        "type": "string",
+        "description": "Sets the region code and takes precedence over region and URL inference. For search, profile, shop and shop_info, defaults to id (Indonesia) when unspecified; shop_info reads it from the domain when you pass a shop link. Configured domain detection includes sg, my, th, ph, vn, br, tw, mx, co, and cl, though a recognized domain does not guarantee data for every region. shop_info, product_specs and reviews accept only tw, vn, sg, my, ph, th, id, br and mx, and shop_info and reviews reject any other value. product_detail, product_specs and reviews usually read the region from the product URL, and a product is only found in its own market. categories, search_suggest and home_feed accept tw, vn, sg, my, ph, th, id, br and mx and default to sg; trending_searches accepts the same except br, where Shopee shows no trending searches. For these four, uppercase codes are accepted and other values are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Shopee Trending Searches API\n\nThis API returns active trending search keywords, their ranks, and associated image links for regional Shopee storefronts. It accepts an optional country code and defaults to Singapore when left unspecified. Results reflect platform-ordered keywords refreshed roughly every 30 minutes.\n\n## Use cases\n\n- Track fast-moving consumer search interests across Southeast Asian and Latin American markets.\n- Identify high-demand search terms for product title and keyword optimization.\n- Monitor sudden spikes in brand and product queries throughout the day.\n- Display real-time marketplace search suggestions in seller analytics dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopee/trending-searches\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Sets the region code and takes precedence over region and URL inference. For search, profile, shop and shop_info, defaults to id (Indonesia) when unspecified; shop_info reads it from the domain when you pass a shop link. Configured domain detection includes sg, my, th, ph, vn, br, tw, mx, co, and cl, though a recognized domain does not guarantee data for every region. shop_info, product_specs and reviews accept only tw, vn, sg, my, ph, th, id, br and mx, and shop_info and reviews reject any other value. product_detail, product_specs and reviews usually read the region from the product URL, and a product is only found in its own market. categories, search_suggest and home_feed accept tw, vn, sg, my, ph, th, id, br and mx and default to sg; trending_searches accepts the same except br, where Shopee shows no trending searches. For these four, uppercase codes are accepted and other values are rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_searches\",\n  \"count\": 35,\n  \"platform\": \"shopee\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:54:59+00:00\",\n      \"image_url\": \"https://down-sg.img.susercontent.com/file/sg-11134301-824hl-menqhgh8cg043e\",\n      \"keyword\": \"Apple Official Store iPhone\",\n      \"platform\": \"shopee\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the executed query action. |\n| `count` | The total number of trending search items returned in the response. |\n| `platform` | The e-commerce platform name. |\n| `results[]` | The list of trending search keyword entries. |\n| `results[].collected_at` | The timestamp indicating when the search keyword entry was captured. |\n| `results[].image_url` | The image URL associated with the trending search term. |\n| `results[].keyword` | The trending search phrase or term. |\n| `results[].platform` | The platform identifier for the item. |\n| `results[].rank` | The numerical rank of the keyword in the trending list. |\n\n## Notes\n\n- Supported country codes include tw, vn, sg, my, ph, th, id, and mx; specifying br or unsupported values produces an error.\n- Defaults to sg when the country parameter is omitted.\n- The API returns between 10 and 35 terms per store without search volume figures.\n- Pagination is not supported, though the limit parameter can restrict the number of returned entries.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopee/trending-searches",
+  "created_at": "2026-12-27T14:28:09.393Z"
+}

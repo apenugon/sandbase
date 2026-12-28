@@ -1,0 +1,63 @@
+{
+  "name": "douban/group-topics",
+  "display_name": "Douban Group Topics",
+  "type": "api",
+  "vendor": "Douban",
+  "vendor_slug": "douban",
+  "description": "List topics from a Douban group sorted by newest activity, with pinned topics at the top of the first page.",
+  "tags": [
+    "api",
+    "douban",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "douban",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douban/group-topics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "group_id"
+    ],
+    "properties": {
+      "group_id": {
+        "type": "string",
+        "example": "https://www.douban.com/group/692275/",
+        "description": "A Douban group: its numeric ID (692275 in douban.com/group/692275) or the group link https://www.douban.com/group/692275/. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 topics per page; the first page starts with the pinned topics. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.043188)",
+    "formula_variables": [],
+    "reference_price": 0.043188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.043188
+      }
+    ]
+  },
+  "readme": "# Douban Group Topics API\n\nRetrieves discussion topics from a specific Douban group, returning 20 items per page. Requests require either a numeric group ID or a complete Douban group URL. Output includes topic titles, author details, reply and like metrics, timestamps, and pagination cursors.\n\n## Use cases\n\n- Monitor community discussions and trending subjects within interest-based groups.\n- Track discussion volume and user participation rates using reply and like counts.\n- Identify frequent contributors and active members within specific forum communities.\n- Collect thread metadata for topic modeling and sentiment analysis of group conversations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douban/group-topics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"group_id\": \"https://www.douban.com/group/692275/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group_id` | string | Yes | A Douban group: its numeric ID (692275 in douban.com/group/692275) or the group link https://www.douban.com/group/692275/. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 topics per page; the first page starts with the pinned topics. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"group_topics\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.owB9pp8VDsGuTALHYAH-GKG4JDIkFy51J_MOo0rYoZzgsu7-ZgCo-WAr4JDc_btoAbwUdTUAs4-H_14CwZxmeHJTVqGDuzH8v4um2YTfPpDbdZVtbWEkSljcrvLqJ9aQz7l-2B2NZpgmhWbkCybp2pwc-...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"douban\",\n  \"results\": [\n    {\n      \"author_id\": \"53141190\",\n      \"author_name\": \"老甜子\",\n      \"author_username\": \"smileforyou\",\n      \"collected_at\": \"2026-12-27T18:13:50+00:00\",\n      \"cover_url\": \"https://img3.doubanio.com/view/group_topic/sqxs/public/p758829699.jpg\",\n      \"id\": \"509944719\",\n      \"is_elite\": false,\n      \"like_count\": 0,\n      \"platform\": \"douban\",\n      \"posted_at\": \"2026-12-27T12:32:41+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 9,\n      \"title\": \"我对种菜种花有一种近乎执着的热情\",\n      \"url\": \"https://www.douban.com/group/topic/509944719/?_spm_id=NTMxNDExOTA\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the topic. |\n| `results[].title` | Title of the topic thread. |\n| `results[].url` | Web link to the topic on Douban. |\n| `results[].posted_at` | Timestamp indicating when the topic was originally posted. |\n| `results[].author_name` | Display name of the author. |\n| `results[].author_id` | Unique identifier of the author. |\n| `results[].reply_count` | Total count of replies on the topic. |\n| `results[].like_count` | Total count of likes on the topic. |\n| `results[].is_elite` | Indicates whether the topic is marked as featured or elite. |\n| `next_page_token` | Opaque cursor string to supply as page_token in the subsequent request for the next page. |\n\n## Notes\n\n- The group_id parameter accepts either a raw numeric ID or a full URL in the format https://www.douban.com/group/692275/.\n- Each call returns 20 topics, with pinned threads positioned at the start of the first page.\n- Pass next_page_token into page_token to fetch subsequent pages; the last page omits this token.\n- Full topic text and user replies are not included and require the separate group_topic endpoint.\n\n## Pricing\n\n$0.043188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douban/group-topics",
+  "created_at": "2026-12-27T14:49:34.916Z"
+}

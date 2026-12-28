@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/search-suggest",
+  "display_name": "Bilibili Search Suggestions",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get autocomplete search suggestions from Bilibili based on a partial or full search keyword.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "原神",
+        "description": "The text typed into Bilibili's search box, usually in Chinese."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Bilibili Search Suggestions API\n\nThis endpoint returns real-time search query suggestions and related keywords directly from Bilibili. It requires a text query string as input. Each entry includes the suggested phrase, its ranking position, and the direct URL to the full search results page.\n\n## Use cases\n\n- Power search autocomplete dropdowns in custom interfaces exploring Bilibili content.\n- Discover trending search phrases and query variations for specific topics or games.\n- Analyze related search terms to support keyword discovery on Chinese video platforms.\n- Generate direct links to Bilibili search result pages for suggested topics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"原神\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The text typed into Bilibili's search box, usually in Chinese. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 10,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"keyword\": \"原神\",\n      \"platform\": \"bilibili\",\n      \"rank\": 1,\n      \"url\": \"https://search.bilibili.com/all?keyword=%E5%8E%9F%E7%A5%9E\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The search action identifier returned by the service. |\n| `count` | The total number of search suggestion items returned. |\n| `platform` | The platform identifier for the response. |\n| `results[]` | The list of suggested search terms and related metadata. |\n| `results[].keyword` | The suggested search query text. |\n| `results[].platform` | The platform name associated with the individual suggestion. |\n| `results[].rank` | The display order or priority rank of the suggested term. |\n| `results[].url` | The direct Bilibili search URL corresponding to the suggested query. |\n\n## Notes\n\n- Keywords are commonly entered in simplified Chinese.\n- Results are ordered sequentially based on the rank value.\n- The endpoint returns up to 10 suggestions per request.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/search-suggest",
+  "created_at": "2026-12-27T17:46:28.299Z"
+}

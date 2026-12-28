@@ -1,0 +1,73 @@
+{
+  "name": "product-recalls/eu-recall-stats",
+  "display_name": "Product Recalls EU Alert Statistics",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "List aggregate counts of European Union Safety Gate product safety alerts grouped by category, origin, country, or risk factors.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/eu-recall-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 100 rows."
+      },
+      "group_by": {
+        "type": "string",
+        "description": "What to count by: category (default), notifying_country, country_of_origin, risk_level or risk_type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.0045
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Product Recalls EU Alert Statistics API\n\nThis endpoint returns historical aggregate counts of EU Safety Gate alerts ranked by volume. Users can select aggregation fields such as category, notifying country, country of origin, risk level, or risk type. An optional limit parameter controls the number of ranked groups returned in the response.\n\n## Use cases\n\n- Compare product categories with the highest volume of consumer safety notices in the EU market.\n- Identify the top notifying countries submitting safety gate alerts over time.\n- Analyze the frequency of specific risk types across monitored consumer products.\n- Track the primary originating countries for recalled goods.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/eu-recall-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group_by` | string | No | What to count by: category (default), notifying_country, country_of_origin, risk_level or risk_type. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"eu_recall_stats\",\n  \"count\": 100,\n  \"platform\": \"product_recalls\",\n  \"results\": [\n    {\n      \"alert_count\": 6971,\n      \"attribution\": \"European Commission Safety Gate (RAPEX) alerts via Opendatasoft public dataset healthref-europe-rapex-en (CC0 1.0 Universal).\",\n      \"collected_at\": \"2026-12-27T14:54:49+00:00\",\n      \"group_by\": \"category\",\n      \"group_count\": 131,\n      \"group_key\": \"Toys\",\n      \"license\": \"CC0-1.0\",\n      \"platform\": \"product_recalls\",\n      \"rank\": 1,\n      \"source\": \"eu_safety_gate\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of aggregate rows returned in the current response. |\n| `results[].alert_count` | Total number of alerts recorded for the specific group. |\n| `results[].group_by` | Dimension used to aggregate the alert totals. |\n| `results[].group_count` | Total number of distinct groups available for the chosen dimension. |\n| `results[].group_key` | Name or identifier of the grouped category, country, or risk. |\n| `results[].rank` | Ordinal position of the group sorted by alert count in descending order. |\n| `results[].source` | Identifier of the system providing the alert records. |\n\n## Notes\n\n- Accepted values for group_by are category, notifying_country, country_of_origin, risk_level, and risk_type.\n- The limit parameter accepts integer values between 1 and 100, defaulting to 100.\n- Omitting the group_by parameter defaults the aggregation to product category.\n\n## Pricing\n\n$0.0045 per block of 100 rows: the default 100 rows cost $0.0045, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/eu-recall-stats",
+  "created_at": "2026-12-27T13:25:12.612Z"
+}

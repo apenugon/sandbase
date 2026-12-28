@@ -1,19 +1,50 @@
 name,type,vendor,pricing_model,usd_per_call,usd_per_1m_input_tokens,usd_per_1m_output_tokens,usd_from,usd_to,free_daily_quota,modes,endpoint
 1688/category/info,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/category/items,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
+1688/crossborder-products,api,1688,formula,,,,0.019791,0.019791,,sync,POST /v1/run
+1688/crossborder-recommend-products,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/custom-made-categories,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/custom-made-products,api,1688,formula,,,,0.006708,0.006708,,sync,POST /v1/run
+1688/dropship-filters,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/dropship-products,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/enterprise-mall-categories,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/enterprise-mall-products,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/expert-choice-categories,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/expert-choice-products,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/factory-products,api,1688,formula,,,,0.007603,0.007603,,sync,POST /v1/run
+1688/factory-profile,api,1688,formula,,,,0.001917,0.001917,,sync,POST /v1/run
+1688/factory-reviews,api,1688,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+1688/flash-sample-products,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/gold-factories,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/gold-factories-categories,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 1688/item/description-images,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/item/detail,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/item/detail-by-url,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/item/reviews,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/item/shipping,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
+1688/product-review-overview,api,1688,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+1688/ranked-factories,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/ranked-factories-categories,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/recommended-factories,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/recommended-factories-filters,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/search-suggest,api,1688,formula,,,,0.007603,0.007603,,sync,POST /v1/run
 1688/search/by-image,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/search/cross-border,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/search/cross-border-by-image,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/search/factories,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/search/items,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
+1688/selected-shops,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/selected-shops-categories,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 1688/shop/categories,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/shop/info,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
 1688/shop/items-by-url,api,1688,per_call,0.014286,,,,,,sync,POST /v1/run
+1688/similar-factories,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/strict-selection-categories,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/strict-selection-products,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/top-suppliers,api,1688,formula,,,,0.045,0.045,,sync,POST /v1/run
+1688/top-suppliers-categories,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/trending-searches,api,1688,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+1688/wholesale-products,api,1688,formula,,,,0.007603,0.007603,,sync,POST /v1/run
 aaa/ev-charging-prices,api,AAA,per_call,0.01,,,,,,async,POST /v1/run
 aaa/highest-recorded-prices,api,AAA,per_call,0.01,,,,,,async,POST /v1/run
 aaa/lowest-metro-prices,api,AAA,per_call,0.01,,,,,,async,POST /v1/run
@@ -27,6 +58,12 @@ aaa/price-change-by-state,api,AAA,per_call,0.02,,,,,,async,POST /v1/run
 aaa/search-news-articles,api,AAA,per_call,0.01,,,,,,async,POST /v1/run
 aaa/state-gas-prices,api,AAA,per_call,0.01,,,,,,async,POST /v1/run
 aaa/state-price-details,api,AAA,per_call,0.01,,,,,,async,POST /v1/run
+academic-data/citation-counts,api,Academic Data,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+academic-data/data-repositories,api,Academic Data,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+academic-data/journals,api,Academic Data,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+academic-data/publishers,api,Academic Data,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+academic-data/research-trends,api,Academic Data,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+academic-data/retractions,api,Academic Data,formula,,,,0.014395,0.014395,,sync,POST /v1/run
 accuweather/list-cities,api,AccuWeather,per_call,0.01,,,,,,async,POST /v1/run
 accuweather/search-locations,api,AccuWeather,per_call,0.01,,,,,,async,POST /v1/run
 accuweather/weather,api,AccuWeather,per_call,0.05,,,,,,async,POST /v1/run
@@ -35,6 +72,7 @@ ace/ace-step/audio-inpaint,audio,ACE Studio,formula,,,,0.012,0.012,,async,POST /
 ace/ace-step/audio-outpaint,audio,ACE Studio,formula,,,,0.018,0.018,,async,POST /v1/run
 ace/ace-step/audio-to-audio,audio,ACE Studio,formula,,,,0.012,0.012,,async,POST /v1/run
 ace/ace-step/prompt-to-audio,audio,ACE Studio,formula,,,,0.001,0.048,,async,POST /v1/run
+advance-auto-parts/search,api,Advance Auto Parts,per_call,0.01,,,,,,sync,POST /v1/run
 adyntel/google-ads,api,Adyntel,formula,,,,0.112,0.112,,sync,POST /v1/run
 adyntel/google-keywords,api,Adyntel,formula,,,,0.112,0.112,,sync,POST /v1/run
 adyntel/linkedin-company-ads,api,Adyntel,formula,,,,0.112,0.112,,sync,POST /v1/run
@@ -86,6 +124,15 @@ ahrefs/site-explorer-refdomains-history,api,Ahrefs,usage_based,,,,0.00387,0.0038
 ahrefs/site-explorer-top-pages,api,Ahrefs,usage_based,,,,0.014835,0.014835,,async,POST /v1/run
 ahrefs/site-explorer-total-search-volume-history,api,Ahrefs,usage_based,,,,0.007095,0.007095,,async,POST /v1/run
 ahrefs/site-explorer-url-rating-history,api,Ahrefs,usage_based,,,,0.00129,0.00129,,async,POST /v1/run
+ai-models/cloud-pricing-detail,api,AI Models,formula,,,,0.001,0.001,,sync,POST /v1/run
+ai-models/cloud-vendors,api,AI Models,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+ai-models/model-spec-detail,api,AI Models,formula,,,,0.001,0.001,,sync,POST /v1/run
+ai-models/model-specs,api,AI Models,formula,,,,0.012,0.012,,sync,POST /v1/run
+ai-models/model-vendors,api,AI Models,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+airbnb/calendar,api,Airbnb,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+airbnb/host,api,Airbnb,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+airbnb/property-detail,api,Airbnb,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+airbnb/reviews,api,Airbnb,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 airbnb/search,api,Airbnb,per_call,0.01,,,,,,sync,POST /v1/run
 akta/companies,api,Akta,usage_based,,,,0.01,0.01,,async,POST /v1/run
 akta/company-headcount-trends,api,Akta,per_call,0.125,,,,,,async,POST /v1/run
@@ -222,8 +269,11 @@ alibaba/wan/3.0/video-edit,video,Alibaba,formula,,,,1,1,,async,POST /v1/run
 alibaba/wan/3.0/video-extend,video,Alibaba,formula,,,,2,2,,async,POST /v1/run
 alibaba/z-image/base,image,Alibaba,per_call,0.01,,,,,,async,POST /v1/run
 alibaba/z-image/turbo/edit,image,Alibaba,per_call,0.005,,,,,,async,POST /v1/run
+aliexpress/ratings,api,AliExpress,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 aliexpress/reviews,api,AliExpress,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 aliexpress/search/products,api,AliExpress,per_call,0.014286,,,,,,sync,POST /v1/run
+aliexpress/shop-info,api,AliExpress,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+aliexpress/variants,api,AliExpress,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 amap/cities,api,AMap,formula,,,,0.01,0.01,,sync,POST /v1/run
 amap/district,api,AMap,formula,,,,0.01,0.01,,sync,POST /v1/run
 amap/place-basic,api,AMap,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -249,17 +299,29 @@ amazon-fr/suggestions,api,Amazon France,formula,,,,0.01,0.01,,sync,POST /v1/run
 amazon/asins,api,Amazon,usage_based,,,,0.0033,0.0033,,sync,POST /v1/run
 amazon/autocomplete,api,Amazon,per_call,0.00015,,,,,,async,POST /v1/run
 amazon/best-sellers,api,Amazon,per_call,0.014286,,,,,,sync,POST /v1/run
+amazon/bulk-search-volume,api,Amazon,formula,,,,0.017271,0.017271,,sync,POST /v1/run
+amazon/categories,api,Amazon,formula,,,,0.001,0.001,,sync,POST /v1/run
 amazon/category-products,api,Amazon,per_call,0.014286,,,,,,sync,POST /v1/run
 amazon/deals,api,Amazon,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 amazon/fresh,api,Amazon,per_call,0.01,,,,,,sync,POST /v1/run
+amazon/keyword-intersections,api,Amazon,formula,,,,0.017271,0.017271,,sync,POST /v1/run
 amazon/offers,api,Amazon,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+amazon/pharmacy-product,api,Amazon,per_call,0.01,,,,,,sync,POST /v1/run
+amazon/pharmacy-search,api,Amazon,per_call,0.01,,,,,,sync,POST /v1/run
 amazon/product,api,Amazon,per_call,0.015,,,,,,async,POST /v1/run
+amazon/product-competitors,api,Amazon,formula,,,,0.017271,0.017271,,sync,POST /v1/run
 amazon/product-detail,api,Amazon,per_call,0.014286,,,,,,sync,POST /v1/run
+amazon/product-stock,api,Amazon,formula,,,,0.008396,0.008396,,sync,POST /v1/run
+amazon/promotion,api,Amazon,per_call,0.01,,,,,,sync,POST /v1/run
+amazon/rank-overview,api,Amazon,formula,,,,0.017271,0.017271,,sync,POST /v1/run
+amazon/ranked-keywords,api,Amazon,formula,,,,0.42,2.1,,sync,POST /v1/run
+amazon/ratings,api,Amazon,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 amazon/reviews,api,Amazon,usage_based,,,,0.016,0.016,,sync,POST /v1/run
 amazon/search,api,Amazon,per_call,0.015,,,,,,async,POST /v1/run
 amazon/search-products,api,Amazon,per_call,0.014286,,,,,,sync,POST /v1/run
 amazon/seller,api,Amazon,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 amazon/seller-products,api,Amazon,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+amazon/seller-reviews,api,Amazon,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 anthropic/claude-fable-5,llm,Anthropic,per_token,,10,50,,,,sync,POST /v1/chat/completions
 anthropic/claude-fable-5.1,llm,Anthropic,per_token,,10,50,,,,sync,POST /v1/chat/completions
 anthropic/claude-fable-5.2,llm,Anthropic,per_token,,8,40,,,,sync,POST /v1/chat/completions
@@ -287,15 +349,25 @@ apollo/company-record,api,Apollo,per_call,0.01975,,,,,,sync,POST /v1/run
 apollo/company-search,api,Apollo,per_call,0.01975,,,,,,sync,POST /v1/run
 apollo/people-match,api,Apollo,per_call,0.01975,,,,,,sync,POST /v1/run
 apollo/people-search,api,Apollo,per_call,0.012,,,,,,sync,POST /v1/run
+app-store/bulk-metrics,api,App Store,formula,,,,0.017271,0.017271,,sync,POST /v1/run
+app-store/competitors,api,App Store,formula,,,,0.017271,0.017271,,sync,POST /v1/run
+app-store/developer-apps,api,App Store,formula,,,,0.004791,0.004791,,sync,POST /v1/run
+app-store/keyword-intersection,api,App Store,formula,,,,0.017271,0.017271,,sync,POST /v1/run
+app-store/keywords-for-app,api,App Store,formula,,,,0.017271,0.017271,,sync,POST /v1/run
 app-store/product,api,App Store,per_call,0.00015,,,,,,async,POST /v1/run
 app-store/reviews,api,App Store,per_call,0.00015,,,,,,async,POST /v1/run
 app-store/search,api,App Store,per_call,0.00015,,,,,yes,async,POST /v1/run
+app-store/search-suggestions,api,App Store,formula,,,,0.012,0.012,,sync,POST /v1/run
+app-store/top-chart,api,App Store,formula,,,,0.004791,0.004791,,sync,POST /v1/run
+app-store/top-charts,api,App Store,per_call,0.01,,,,,,sync,POST /v1/run
 apple-maps/place,api,Apple Maps,per_call,0.01,,,,,,sync,POST /v1/run
 apple-maps/search,api,Apple Maps,per_call,0.01,,,,,,sync,POST /v1/run
+apple-maps/search-suggest,api,Apple Maps,formula,,,,0.0015,0.0015,,sync,POST /v1/run
 artificial-analysis/cost-per-task,api,Artificial Analysis,per_call,0.05,,,,,,async,POST /v1/run
 artificial-analysis/llm-providers-leaderboard,api,Artificial Analysis,per_call,0.01,,,,,,async,POST /v1/run
 artificial-analysis/models-list,api,Artificial Analysis,per_call,0.02,,,,,,async,POST /v1/run
 artificial-analysis/search-models,api,Artificial Analysis,per_call,0.01,,,,,,async,POST /v1/run
+arxiv/category-papers,api,Arxiv,formula,,,,0.027604,0.027604,,sync,POST /v1/run
 arxiv/category-taxonomy,api,arXiv,per_call,0.03,,,,,,sync,POST /v1/run
 arxiv/count-papers-by-comment,api,arXiv,per_call,0.09,,,,,,sync,POST /v1/run
 arxiv/paper,api,arXiv,per_call,0.03,,,,,,sync,POST /v1/run
@@ -306,6 +378,23 @@ ashby/jobs,api,Ashby,formula,,,,0.01,0.01,,sync,POST /v1/run
 asos/product,api,ASOS,usage_based,,,,0.0009,0.0009,,sync,POST /v1/run
 asos/search,api,ASOS,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 async/tts-pro/1.0,audio,Async,formula,,,,0.00055,0.00055,,async,POST /v1/run
+ats-jobs/company-jobs,api,ATS Job Boards,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+ats-jobs/company-stats,api,ATS Job Boards,formula,,,,0.009,0.009,,sync,POST /v1/run
+ats-jobs/compare-companies,api,ATS Job Boards,formula,,,,0.045,0.045,,sync,POST /v1/run
+ats-jobs/compensation,api,ATS Job Boards,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+ats-jobs/departments,api,ATS Job Boards,formula,,,,0.045,0.045,,sync,POST /v1/run
+ats-jobs/detect-ats,api,ATS Job Boards,formula,,,,0.001667,0.001667,,sync,POST /v1/run
+ats-jobs/employers,api,ATS Job Boards,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+ats-jobs/greenhouse-departments,api,ATS Job Boards,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+ats-jobs/greenhouse-offices,api,ATS Job Boards,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+ats-jobs/hiring-leaderboard,api,ATS Job Boards,formula,,,,0.045,0.045,,sync,POST /v1/run
+ats-jobs/job-detail,api,ATS Job Boards,formula,,,,0.001,0.001,,sync,POST /v1/run
+ats-jobs/keyword-counts,api,ATS Job Boards,formula,,,,0.045,0.045,,sync,POST /v1/run
+ats-jobs/locations,api,ATS Job Boards,formula,,,,0.045,0.045,,sync,POST /v1/run
+ats-jobs/recent-jobs,api,ATS Job Boards,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+ats-jobs/remote-jobs,api,ATS Job Boards,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+ats-jobs/salary-benchmarks,api,ATS Job Boards,formula,,,,0.045,0.045,,sync,POST /v1/run
+ats-jobs/search,api,ATS Job Boards,formula,,,,0.016791,0.016791,,sync,POST /v1/run
 autozone/product,api,AutoZone,per_call,0.01,,,,,,sync,POST /v1/run
 autozone/scrape/category,api,AutoZone,per_call,0.012,,,,,,async,POST /v1/run
 autozone/search,api,AutoZone,per_call,0.01,,,,,,sync,POST /v1/run
@@ -332,6 +421,7 @@ ballotpedia/statewide-races,api,Ballotpedia,formula,,,,0.01,0.01,,sync,POST /v1/
 bangumi/calendar,api,Bangumi,formula,,,,0.045,0.045,,sync,POST /v1/run
 bangumi/search-subjects,api,Bangumi,formula,,,,0.045,0.045,,sync,POST /v1/run
 bangumi/subject-detail,api,Bangumi,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+barnes-and-noble/search,api,Barnes & Noble,per_call,0.01,,,,,,sync,POST /v1/run
 bbb/complaints,api,BBB,formula,,,,0.002,0.002,,sync,POST /v1/run
 bbb/profile,api,BBB,formula,,,,0.002,0.002,,sync,POST /v1/run
 bbb/reviews,api,BBB,formula,,,,0.002,0.002,,sync,POST /v1/run
@@ -390,6 +480,22 @@ bilibili/app/search-by-type,api,Bilibili,per_call,0.001,,,,,yes,sync,POST /v1/ru
 bilibili/app/user-info,api,Bilibili,per_call,0.001,,,,,,sync,POST /v1/run
 bilibili/app/user-videos,api,Bilibili,per_call,0.001,,,,,,sync,POST /v1/run
 bilibili/app/video-comments,api,Bilibili,per_call,0.001,,,,,,sync,POST /v1/run
+bilibili/bangumi-detail,api,Bilibili,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+bilibili/bangumi-episodes,api,Bilibili,formula,,,,0.018896,0.018896,,sync,POST /v1/run
+bilibili/bangumi-index,api,Bilibili,formula,,,,0.027,0.027,,sync,POST /v1/run
+bilibili/bangumi-ranking,api,Bilibili,formula,,,,0.0675,0.0675,,sync,POST /v1/run
+bilibili/bangumi-review-list,api,Bilibili,formula,,,,0.015272,0.015272,,sync,POST /v1/run
+bilibili/bangumi-reviews,api,Bilibili,formula,,,,0.003605,0.003605,,sync,POST /v1/run
+bilibili/bangumi-timeline,api,Bilibili,formula,,,,0.06,0.06,,sync,POST /v1/run
+bilibili/category-videos,api,Bilibili,formula,,,,0.020562,0.020562,,sync,POST /v1/run
+bilibili/dynamic-comment-replies,api,Bilibili,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+bilibili/dynamic-comments,api,Bilibili,formula,,,,0.001,0.001,,sync,POST /v1/run
+bilibili/event-detail,api,Bilibili,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+bilibili/events,api,Bilibili,formula,,,,0.019188,0.019188,,sync,POST /v1/run
+bilibili/followers,api,Bilibili,formula,,,,0.001,0.001,,sync,POST /v1/run
+bilibili/game-comment-replies,api,Bilibili,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+bilibili/game-reviews,api,Bilibili,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+bilibili/game-score,api,Bilibili,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 bilibili/huahuo/live-upper-portrait,api,Bilibili,per_call,0.006,,,,,,sync,POST /v1/run
 bilibili/huahuo/popular-avid-list,api,Bilibili,per_call,0.006,,,,,,sync,POST /v1/run
 bilibili/huahuo/popular-goods-industry-up-list,api,Bilibili,per_call,0.006,,,,,,sync,POST /v1/run
@@ -408,13 +514,25 @@ bilibili/huahuo/upper-overlap-uppers,api,Bilibili,per_call,0.006,,,,,,sync,POST 
 bilibili/huahuo/upper-representative,api,Bilibili,per_call,0.006,,,,,,sync,POST /v1/run
 bilibili/huahuo/upper-seek-info,api,Bilibili,per_call,0.006,,,,,,sync,POST /v1/run
 bilibili/huahuo/upper-similar,api,Bilibili,per_call,0.006,,,,,,sync,POST /v1/run
+bilibili/manga-ranking,api,Bilibili,formula,,,,0.06,0.06,,sync,POST /v1/run
+bilibili/popular-precious,api,Bilibili,formula,,,,0.045,0.045,,sync,POST /v1/run
+bilibili/popular-weekly,api,Bilibili,formula,,,,0.045,0.045,,sync,POST /v1/run
+bilibili/ranking,api,Bilibili,formula,,,,0.009959,0.009959,,sync,POST /v1/run
+bilibili/resolve-links,api,Bilibili,formula,,,,0.001,0.001,,sync,POST /v1/run
+bilibili/search-suggest,api,Bilibili,formula,,,,0.001,0.001,,sync,POST /v1/run
 bilibili/search-video,api,Bilibili,per_call,0.014286,,,,,,sync,POST /v1/run
+bilibili/topic-dynamics,api,Bilibili,formula,,,,0.036,0.036,,sync,POST /v1/run
+bilibili/topic-info,api,Bilibili,formula,,,,0.001791,0.001791,,sync,POST /v1/run
+bilibili/topic-search,api,Bilibili,formula,,,,0.035979,0.035979,,sync,POST /v1/run
+bilibili/transcript,api,Bilibili,formula,,,,0.036,0.036,,sync,POST /v1/run
 bilibili/user-detail,api,Bilibili,per_call,0.014286,,,,,,sync,POST /v1/run
+bilibili/user-search,api,Bilibili,formula,,,,0.001,0.001,,sync,POST /v1/run
 bilibili/user-video-list,api,Bilibili,per_call,0.014286,,,,,,sync,POST /v1/run
 bilibili/video-caption,api,Bilibili,per_call,0.014286,,,,,,sync,POST /v1/run
 bilibili/video-comment,api,Bilibili,per_call,0.014286,,,,,,sync,POST /v1/run
 bilibili/video-danmu,api,Bilibili,per_call,0.014286,,,,,,sync,POST /v1/run
 bilibili/video-detail,api,Bilibili,per_call,0.014286,,,,,,sync,POST /v1/run
+bilibili/video-related,api,Bilibili,formula,,,,0.045,0.045,,sync,POST /v1/run
 bilibili/web/all-live-areas,api,Bilibili,per_call,0.001,,,,,,sync,POST /v1/run
 bilibili/web/bangumi-comments,api,Bilibili,per_call,0.001,,,,,,sync,POST /v1/run
 bilibili/web/bangumi-detail,api,Bilibili,per_call,0.001,,,,,,sync,POST /v1/run
@@ -462,6 +580,8 @@ bing-shopping/product,api,Bing Shopping,per_call,0.01,,,,,,sync,POST /v1/run
 bing-shopping/search,api,Bing Shopping,per_call,0.015,,,,,,async,POST /v1/run
 bing/copilot,api,Bing,per_call,0.015,,,,,,sync,POST /v1/run
 bing/images,api,Bing,per_call,0.015,,,,,,sync,POST /v1/run
+bing/maps-place-detail,api,Bing,formula,,,,0.001,0.001,,sync,POST /v1/run
+bing/maps-search,api,Bing,formula,,,,0.001,0.001,,sync,POST /v1/run
 bing/news,api,Bing,per_call,0.01,,,,,,sync,POST /v1/run
 bing/reverse-image,api,Bing,per_call,0.01,,,,,,sync,POST /v1/run
 bing/search,api,Bing,per_call,0.01,,,,,,sync,POST /v1/run
@@ -474,12 +594,17 @@ bluesky/post-likes,api,Bluesky,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 bluesky/post-quotes,api,Bluesky,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 bluesky/post-replies,api,Bluesky,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 bluesky/post-reposts,api,Bluesky,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+bluesky/post-thread,api,Bluesky,formula,,,,0.00225,0.00225,,sync,POST /v1/run
 bluesky/profile,api,Bluesky,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 bluesky/search,api,Bluesky,usage_based,,,,0.00282,0.00282,,sync,POST /v1/run
+bluesky/search-people,api,Bluesky,formula,,,,0.002084,0.02084,,sync,POST /v1/run
 bluesky/search-users,api,Bluesky,usage_based,,,,0.00197,0.00197,,sync,POST /v1/run
 bluesky/user-posts,api,Bluesky,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 bol/product,api,bol.com,formula,,,,0.01,0.01,,sync,POST /v1/run
 bol/search,api,bol.com,formula,,,,0.01,0.01,,sync,POST /v1/run
+booking/prices,api,Booking,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+booking/profile,api,Booking,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+booking/reviews,api,Booking,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 booking/search,api,Booking.com,per_call,0.01,,,,,,sync,POST /v1/run
 boss-zhipin/recommend-jobs,api,BOSS Zhipin,per_call,0.03,,,,,,sync,POST /v1/run
 brave/ai-mode,api,Brave,per_call,0.01,,,,,,sync,POST /v1/run
@@ -584,6 +709,7 @@ china-gov-procurement/latest-tenders,api,China Government Procurement,formula,,,
 china-gov-procurement/tender-categories,api,China Government Procurement,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 china-gov-procurement/tender-detail,api,China Government Procurement,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 china-gov-procurement/tenders,api,China Government Procurement,formula,,,,0.024,0.024,,sync,POST /v1/run
+chrome-web-store/search,api,Chrome Web Store,per_call,0.01,,,,,,sync,POST /v1/run
 cisa-kev/aa-advisory,api,CISA,formula,,,,0.01,0.01,,sync,POST /v1/run
 cisa-kev/aa-indicators,api,CISA,formula,,,,0.01,0.01,,sync,POST /v1/run
 cisa-kev/aa-latest,api,CISA,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -690,7 +816,26 @@ companies-house/persons-with-significant-control,api,Companies House,formula,,,,
 companies-house/psc-latest-part,api,Companies House,formula,,,,0.01,0.01,,sync,POST /v1/run
 companies-house/psc-status,api,Companies House,formula,,,,0.01,0.01,,sync,POST /v1/run
 companies-house/search,api,Companies House,formula,,,,0.01,0.01,,sync,POST /v1/run
+company-data/brand-search,api,Company Data,formula,,,,0.001,0.001,,sync,POST /v1/run
+company-data/peers,api,Company Data,formula,,,,0.03,0.03,,sync,POST /v1/run
+company-registry/bic-lookup,api,Company Registry,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+company-registry/charges,api,Company Registry,formula,,,,0.004791,0.004791,,sync,POST /v1/run
+company-registry/commercial-register,api,Company Registry,formula,,,,0.001791,0.001791,,sync,POST /v1/run
+company-registry/companies-by-country,api,Company Registry,formula,,,,0.024,0.024,,sync,POST /v1/run
+company-registry/corporate-hierarchy,api,Company Registry,formula,,,,0.048,0.048,,sync,POST /v1/run
+company-registry/detail,api,Company Registry,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+company-registry/filings,api,Company Registry,formula,,,,0.03,0.03,,sync,POST /v1/run
+company-registry/finland-search,api,Company Registry,formula,,,,0.038395,0.038395,,sync,POST /v1/run
+company-registry/legal-forms,api,Company Registry,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+company-registry/lei-issuers,api,Company Registry,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+company-registry/lei-lookup,api,Company Registry,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+company-registry/officers,api,Company Registry,formula,,,,0.001791,0.001791,,sync,POST /v1/run
+company-registry/registration-authorities,api,Company Registry,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+company-registry/search,api,Company Registry,formula,,,,0.012,0.012,,sync,POST /v1/run
+company-registry/securities,api,Company Registry,formula,,,,0.024,0.024,,sync,POST /v1/run
+company-registry/trade-licenses,api,Company Registry,formula,,,,0.045,0.045,,sync,POST /v1/run
 congress/trades,api,US Congress,usage_based,,,,0.00905,0.00905,,sync,POST /v1/run
+costco/search,api,Costco,per_call,0.01,,,,,,sync,POST /v1/run
 coupang/best-sellers,api,Coupang,formula,,,,0.042605,0.042605,,sync,POST /v1/run
 coupang/category-products,api,Coupang,formula,,,,0.044646,0.044646,,sync,POST /v1/run
 coupang/product-detail,api,Coupang,formula,,,,0.003666,0.003666,,sync,POST /v1/run
@@ -715,6 +860,45 @@ crunchbase/investor-profile,api,Crunchbase,per_call,0.01,,,,,,async,POST /v1/run
 crunchbase/organization-profile,api,Crunchbase,per_call,0.02,,,,,,async,POST /v1/run
 crunchbase/search-investors,api,Crunchbase,per_call,0.02,,,,,,async,POST /v1/run
 crunchbase/search-organizations,api,Crunchbase,per_call,0.02,,,,,,async,POST /v1/run
+crypto-market/bitcoin-network,api,Crypto Market,formula,,,,0.002937,0.002937,,sync,POST /v1/run
+crypto-market/chain-tvl-history,api,Crypto Market,formula,,,,0.015647,0.015647,,sync,POST /v1/run
+crypto-market/defi-chains,api,Crypto Market,formula,,,,0.010854,0.010854,,sync,POST /v1/run
+crypto-market/defi-fees,api,Crypto Market,formula,,,,0.035812,0.035812,,sync,POST /v1/run
+crypto-market/defi-hacks,api,Crypto Market,formula,,,,0.060063,0.060063,,sync,POST /v1/run
+crypto-market/defi-protocols,api,Crypto Market,formula,,,,0.010854,0.010854,,sync,POST /v1/run
+crypto-market/defi-yields,api,Crypto Market,formula,,,,0.010854,0.010854,,sync,POST /v1/run
+crypto-market/dex-search,api,Crypto Market,formula,,,,0.007209,0.007209,,sync,POST /v1/run
+crypto-market/dex-trending,api,Crypto Market,formula,,,,0.007791,0.007791,,sync,POST /v1/run
+crypto-market/etf-aum-history,api,Crypto Market,formula,,,,0.018063,0.018063,,sync,POST /v1/run
+crypto-market/etf-list,api,Crypto Market,formula,,,,0.045,0.045,,sync,POST /v1/run
+crypto-market/etf-net-flows,api,Crypto Market,formula,,,,0.018063,0.018063,,sync,POST /v1/run
+crypto-market/exchange-detail,api,Crypto Market,formula,,,,0.002063,0.002063,,sync,POST /v1/run
+crypto-market/exchange-markets,api,Crypto Market,formula,,,,0.012063,0.012063,,sync,POST /v1/run
+crypto-market/exchange-ranking,api,Crypto Market,formula,,,,0.018479,0.018479,,sync,POST /v1/run
+crypto-market/fundraising-rounds,api,Crypto Market,formula,,,,0.045,0.045,,sync,POST /v1/run
+crypto-market/global-metrics,api,Crypto Market,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+crypto-market/governance-proposals,api,Crypto Market,formula,,,,0.048,0.048,,sync,POST /v1/run
+crypto-market/klines,api,Crypto Market,formula,,,,0.001,0.001,,sync,POST /v1/run
+crypto-market/long-short-ratio,api,Crypto Market,formula,,,,0.003605,0.003605,,sync,POST /v1/run
+crypto-market/mindshare-ranking,api,Crypto Market,formula,,,,0.045,0.045,,sync,POST /v1/run
+crypto-market/options-summary,api,Crypto Market,formula,,,,0.012,0.012,,sync,POST /v1/run
+crypto-market/order-book,api,Crypto Market,formula,,,,0.001,0.001,,sync,POST /v1/run
+crypto-market/perp-funding,api,Crypto Market,formula,,,,0.006,0.006,,sync,POST /v1/run
+crypto-market/rwa-tokens,api,Crypto Market,formula,,,,0.012063,0.012063,,sync,POST /v1/run
+crypto-market/stablecoins,api,Crypto Market,formula,,,,0.010854,0.010854,,sync,POST /v1/run
+crypto-market/tge-status,api,Crypto Market,formula,,,,0.014395,0.014395,,sync,POST /v1/run
+crypto-market/token-chart,api,Crypto Market,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+crypto-market/token-history,api,Crypto Market,formula,,,,0.005105,0.005105,,sync,POST /v1/run
+crypto-market/token-holders,api,Crypto Market,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+crypto-market/token-price,api,Crypto Market,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+crypto-market/token-ranking,api,Crypto Market,formula,,,,0.014395,0.071975,,sync,POST /v1/run
+crypto-market/token-security,api,Crypto Market,formula,,,,0.001,0.001,,sync,POST /v1/run
+crypto-market/token-supply-history,api,Crypto Market,formula,,,,0.014395,0.014395,,sync,POST /v1/run
+crypto-market/tokenomics,api,Crypto Market,formula,,,,0.014395,0.014395,,sync,POST /v1/run
+crypto-market/trending-tokens,api,Crypto Market,formula,,,,0.012,0.012,,sync,POST /v1/run
+crypto-market/whale-transfers,api,Crypto Market,formula,,,,0.045,0.045,,sync,POST /v1/run
+crypto-news/feed,api,Crypto News,formula,,,,0.007209,0.021627,,sync,POST /v1/run
+crypto-news/search,api,Crypto News,formula,,,,0.007209,0.036045,,sync,POST /v1/run
 dailymotion/channel,api,Dailymotion,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 dailymotion/channel-videos,api,Dailymotion,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 dailymotion/comments,api,Dailymotion,formula,,,,0.002084,0.01042,,sync,POST /v1/run
@@ -935,12 +1119,20 @@ dongchedi/series-prices,api,Dongchedi,formula,,,,0.039521,0.039521,,sync,POST /v
 dongchedi/video-categories,api,Dongchedi,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 dongchedi/videos,api,Dongchedi,formula,,,,0.076312,0.076312,,sync,POST /v1/run
 doordash/search,api,DoorDash,per_call,0.01,,,,,,sync,POST /v1/run
+doordash/store,api,DoorDash,per_call,0.01,,,,,,sync,POST /v1/run
+douban/celebrity-detail,api,Douban,formula,,,,0.005396,0.005396,,sync,POST /v1/run
+douban/group-info,api,Douban,formula,,,,0.001,0.001,,sync,POST /v1/run
+douban/group-topic,api,Douban,formula,,,,0.002084,0.01042,,sync,POST /v1/run
+douban/group-topics,api,Douban,formula,,,,0.043188,0.043188,,sync,POST /v1/run
 douban/movie-comments,api,Douban,per_call,0.014286,,,,,,sync,POST /v1/run
 douban/movie-review-detail,api,Douban,per_call,0.014286,,,,,,sync,POST /v1/run
 douban/movie-reviews,api,Douban,per_call,0.014286,,,,,,sync,POST /v1/run
 douban/recent-hot-movie,api,Douban,per_call,0.014286,,,,,,sync,POST /v1/run
 douban/recent-hot-tv,api,Douban,per_call,0.014286,,,,,,sync,POST /v1/run
+douban/search,api,Douban,formula,,,,0.002084,0.006252,,sync,POST /v1/run
+douban/subject-collection,api,Douban,formula,,,,0.012,0.012,,sync,POST /v1/run
 douban/subject-detail,api,Douban,per_call,0.014286,,,,,,sync,POST /v1/run
+douban/user-info,api,Douban,formula,,,,0.009,0.009,,sync,POST /v1/run
 douyin/app-v3/brand-hot-search-list,api,Douyin,per_call,0.001,,,,,,sync,POST /v1/run
 douyin/app-v3/brand-hot-search-list-detail,api,Douyin,per_call,0.001,,,,,yes,sync,POST /v1/run
 douyin/app-v3/generate-short-url,api,Douyin,per_call,0.001,,,,,,sync,POST /v1/run
@@ -1086,6 +1278,8 @@ douyin/index/report-search,api,Douyin,per_call,0.001,,,,,,sync,POST /v1/run
 douyin/index/topic-query,api,Douyin,per_call,0.001,,,,,,sync,POST /v1/run
 douyin/index/topic-suggest,api,Douyin,per_call,0.001,,,,,,sync,POST /v1/run
 douyin/index/valid-date-for-relation,api,Douyin,per_call,0.001,,,,,,sync,POST /v1/run
+douyin/live-product-search,api,Douyin,formula,,,,0.001,0.001,,sync,POST /v1/run
+douyin/resolve-links,api,Douyin,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 douyin/search-image,api,Douyin,per_call,0.028571,,,,,,sync,POST /v1/run
 douyin/search-user,api,Douyin,per_call,0.014286,,,,,,sync,POST /v1/run
 douyin/search-video,api,Douyin,per_call,0.014286,,,,,,sync,POST /v1/run
@@ -1111,7 +1305,10 @@ douyin/search/video-search-v1,api,Douyin,per_call,0.015,,,,,,sync async,POST /v1
 douyin/search/video-search-v2,api,Douyin,per_call,0.015,,,,,,sync,POST /v1/run
 douyin/search/video-search-v3,api,Douyin,per_call,0.01,,,,,,sync,POST /v1/run
 douyin/search/video-search-v4,api,Douyin,per_call,0.01,,,,,,sync,POST /v1/run
+douyin/transcript,api,Douyin,formula,,,,0.001,0.001,,sync,POST /v1/run
+douyin/trending-history,api,Douyin,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 douyin/user-detail,api,Douyin,per_call,0.014286,,,,,,sync,POST /v1/run
+douyin/user-mixes,api,Douyin,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 douyin/user-video-list,api,Douyin,per_call,0.014286,,,,,,sync,POST /v1/run
 douyin/video-comment,api,Douyin,per_call,0.014286,,,,,,sync,POST /v1/run
 douyin/video-detail,api,Douyin,per_call,0.014286,,,,,,sync,POST /v1/run
@@ -1292,15 +1489,29 @@ eastmoney/real-time-hot-queries,api,Eastmoney,per_call,0.03,,,,,,sync,POST /v1/r
 eastmoney/screen-stocks,api,Eastmoney,per_call,0.03,,,,,,sync,POST /v1/run
 eastmoney/stock-detail,api,Eastmoney,per_call,0.03,,,,,,sync,POST /v1/run
 ebay/accepted-offers,api,eBay,usage_based,,,,0.003,0.003,,sync,POST /v1/run
+ebay/categories,api,eBay,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 ebay/product,api,eBay,per_call,0.015,,,,,,async,POST /v1/run
 ebay/product-reviews,api,eBay,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+ebay/reviews,api,eBay,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 ebay/search,api,eBay,per_call,0.015,,,,,,async,POST /v1/run
+ebay/search-suggest,api,eBay,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 ebay/seller-feedback,api,eBay,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 ebay/seller-listings,api,eBay,usage_based,,,,0.00213,0.00213,,sync,POST /v1/run
+ebay/seller-sold,api,eBay,formula,,,,0.003583,0.003583,,sync,POST /v1/run
 ebay/sold-listings,api,eBay,usage_based,,,,0.003,0.003,,sync,POST /v1/run
+ebay/store,api,eBay,formula,,,,0.002084,0.006252,,sync,POST /v1/run
 ecb/fx-rates,api,European Central Bank,formula,,,,0.01,0.01,,sync,POST /v1/run
 ecb/search-dataflows,api,European Central Bank,formula,,,,0.01,0.01,,sync,POST /v1/run
 ecb/series,api,European Central Bank,formula,,,,0.01,0.01,,sync,POST /v1/run
+economic-data/country-snapshot,api,Economic Data,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+economic-data/currencies,api,Economic Data,formula,,,,0.012,0.012,,sync,POST /v1/run
+economic-data/eu-dataset,api,Economic Data,formula,,,,0.12,0.12,,sync,POST /v1/run
+economic-data/eu-inflation,api,Economic Data,formula,,,,0.027583,0.027583,,sync,POST /v1/run
+economic-data/us-cash-balance,api,Economic Data,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+economic-data/us-debt,api,Economic Data,formula,,,,0.012,0.012,,sync,POST /v1/run
+economic-data/us-debt-auctions,api,Economic Data,formula,,,,0.015354,0.015354,,sync,POST /v1/run
+economic-data/us-debt-interest-rates,api,Economic Data,formula,,,,0.012,0.012,,sync,POST /v1/run
+economic-data/us-treasury-exchange-rates,api,Economic Data,formula,,,,0.016791,0.016791,,sync,POST /v1/run
 edinet/documents,api,EDINET,usage_based,,,,1e-05,1e-05,,sync,POST /v1/run
 elevenlabs/audio-isolation,audio,ElevenLabs,formula,,,,0.1,0.1,,async,POST /v1/run
 elevenlabs/dubbing,video,ElevenLabs,formula,,,,0.6,0.6,,async,POST /v1/run
@@ -1372,6 +1583,7 @@ etsy/category-listings,api,Etsy,usage_based,,,,0.00107,0.00107,,sync,POST /v1/ru
 etsy/listing,api,Etsy,formula,,,,0.01,0.01,,sync,POST /v1/run
 etsy/listing-variations,api,Etsy,formula,,,,0.01,0.01,,sync,POST /v1/run
 etsy/product,api,Etsy,usage_based,,,,0.00187,0.00187,,sync,POST /v1/run
+etsy/reviews,api,Etsy,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 etsy/search,api,Etsy,usage_based,,,,0.0009,0.0009,,sync,POST /v1/run
 etsy/search-suggestions,api,Etsy,formula,,,,0.01,0.01,,sync,POST /v1/run
 etsy/shop,api,Etsy,usage_based,,,,0.0009,0.0009,,sync,POST /v1/run
@@ -1397,7 +1609,23 @@ eurostat/industrial-production-by-product,api,Eurostat,formula,,,,0.01,0.01,,syn
 eurostat/price-level-indices,api,Eurostat,formula,,,,0.01,0.01,,sync,POST /v1/run
 eurostat/query-data,api,Eurostat,formula,,,,0.01,0.01,,sync,POST /v1/run
 eurostat/search-datasets,api,Eurostat,formula,,,,0.01,0.01,,sync,POST /v1/run
+eventbrite/city-events,api,Eventbrite,formula,,,,0.002459,0.002459,,sync,POST /v1/run
+eventbrite/city-featured-events,api,Eventbrite,formula,,,,0.002459,0.002459,,sync,POST /v1/run
+eventbrite/city-venues,api,Eventbrite,formula,,,,0.045,0.045,,sync,POST /v1/run
+eventbrite/event-categories,api,Eventbrite,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+eventbrite/event-detail,api,Eventbrite,formula,,,,0.001,0.001,,sync,POST /v1/run
+eventbrite/events-by-date,api,Eventbrite,formula,,,,0.002459,0.002459,,sync,POST /v1/run
+eventbrite/free-events,api,Eventbrite,formula,,,,0.002459,0.002459,,sync,POST /v1/run
+eventbrite/free-events-by-date,api,Eventbrite,formula,,,,0.002459,0.002459,,sync,POST /v1/run
+eventbrite/nearby-cities,api,Eventbrite,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+eventbrite/online-events,api,Eventbrite,formula,,,,0.002459,0.002459,,sync,POST /v1/run
+eventbrite/organizer-collections,api,Eventbrite,formula,,,,0.002459,0.002459,,sync,POST /v1/run
+eventbrite/organizer-detail,api,Eventbrite,formula,,,,0.002876,0.002876,,sync,POST /v1/run
+eventbrite/organizer-events,api,Eventbrite,formula,,,,0.002459,0.002459,,sync,POST /v1/run
+eventbrite/popular-cities,api,Eventbrite,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 eventbrite/search,api,Eventbrite,per_call,0.01,,,,,,sync,POST /v1/run
+eventbrite/top-organizers,api,Eventbrite,formula,,,,0.023041,0.023041,,sync,POST /v1/run
+eventbrite/trending-searches,api,Eventbrite,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 exa/answer,api,Exa,per_call,0.0075,,,,,,sync,POST /v1/run
 exa/contents,api,Exa,per_call,0.0045,,,,,,sync,POST /v1/run
 exa/search,api,Exa,per_call,0.0105,,,,,,sync,POST /v1/run
@@ -1424,6 +1652,7 @@ facebook/photos,api,Facebook,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 facebook/post,api,Facebook,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 facebook/post-comments,api,Facebook,per_call,0.028571,,,,,,sync,POST /v1/run
 facebook/post-transcript,api,Facebook,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+facebook/posts-batch,api,Facebook,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 facebook/profile,api,Facebook,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 facebook/profile-events,api,Facebook,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 facebook/profile-id,api,Facebook,per_call,0.028571,,,,,,sync,POST /v1/run
@@ -1453,6 +1682,7 @@ fda/devices-device-classifications,api,FDA,formula,,,,0.01,0.01,,sync,POST /v1/r
 fda/devices-device-udi,api,FDA,formula,,,,0.01,0.01,,sync,POST /v1/run
 fda/devices-pma-approvals,api,FDA,formula,,,,0.01,0.01,,sync,POST /v1/run
 fda/patent-challenges-paragraph-iv-certifications,api,FDA,formula,,,,0.01,0.01,,sync,POST /v1/run
+fda/recall-stats,api,FDA,formula,,,,0.027583,0.027583,,sync,POST /v1/run
 fda/records-complete-response-letter,api,FDA,formula,,,,0.01,0.01,,sync,POST /v1/run
 fda/records-complete-response-letters,api,FDA,formula,,,,0.01,0.01,,sync,POST /v1/run
 fda/records-device-clearances,api,FDA,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -1577,6 +1807,8 @@ flickr/tag,api,Flickr,formula,,,,0.014395,0.014395,,sync,POST /v1/run
 flickr/user-favorites,api,Flickr,formula,,,,0.014395,0.014395,,sync,POST /v1/run
 flickr/user-posts,api,Flickr,formula,,,,0.036,0.18,,sync,POST /v1/run
 flightradar24/flights,api,Flightradar24,per_call,0.01,,,,,,sync,POST /v1/run
+flipkart/product,api,Flipkart,per_call,0.01,,,,,,sync,POST /v1/run
+flipkart/search,api,Flipkart,per_call,0.01,,,,,,sync,POST /v1/run
 flipp/get-flyer,api,Flipp,formula,,,,0.01,0.01,,sync,POST /v1/run
 flipp/list-flyers,api,Flipp,formula,,,,0.01,0.01,,sync,POST /v1/run
 flipp/search-deals,api,Flipp,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -1656,16 +1888,23 @@ getapp/software-integrations,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
 getapp/software-pricing,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
 getapp/software-reviews,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
 github/advisory,api,GitHub,formula,,,,0.01,0.01,,sync,POST /v1/run
+github/commit-detail,api,GitHub,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+github/discussion-detail,api,GitHub,formula,,,,0.001,0.001,,sync,POST /v1/run
 github/file,api,GitHub,formula,,,,0.002,0.002,,sync,POST /v1/run
 github/issue-comments,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/issue-counts,api,GitHub,formula,,,,0.01,0.01,,sync,POST /v1/run
 github/labels,api,GitHub,formula,,,,0.01,0.01,,sync,POST /v1/run
 github/latest-release,api,GitHub,formula,,,,0.01,0.01,,sync,POST /v1/run
 github/malware-advisories,api,GitHub,formula,,,,0.01,0.01,,sync,POST /v1/run
+github/mcp-servers,api,GitHub,formula,,,,0.045,0.045,,sync,POST /v1/run
+github/org-members,api,GitHub,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+github/pull-detail,api,GitHub,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 github/releases,api,GitHub,formula,,,,0.01,0.01,,sync,POST /v1/run
 github/repo-advisories,api,GitHub,formula,,,,0.01,0.01,,sync,POST /v1/run
 github/repository,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+github/repository-commits,api,GitHub,formula,,,,0.036,0.144,,sync,POST /v1/run
 github/repository-contributors,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+github/repository-discussions,api,GitHub,formula,,,,0.06,0.06,,sync,POST /v1/run
 github/repository-forks,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/repository-issues,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/repository-readme,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
@@ -1682,9 +1921,13 @@ github/user-followers,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/user-following,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/user-pull-requests,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/user-repositories,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+github/workflow-runs,api,GitHub,formula,,,,0.045,0.045,,sync,POST /v1/run
 glassdoor/companies,api,Glassdoor,per_call,0.01,,,,,,sync,POST /v1/run
+glassdoor/interviews,api,Glassdoor,formula,,,,0.002084,0.02084,,sync,POST /v1/run
 glassdoor/jobs,api,Glassdoor,per_call,0.01,,,,,,sync,POST /v1/run
+glassdoor/profile,api,Glassdoor,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 glassdoor/reviews,api,Glassdoor,per_call,0.01,,,,,,sync,POST /v1/run
+glassdoor/salaries,api,Glassdoor,formula,,,,0.002084,0.02084,,sync,POST /v1/run
 glassdoor/search-jobs,api,Glassdoor,formula,,,,0.01,0.01,,sync,POST /v1/run
 glassdoor/suggest-employers,api,Glassdoor,formula,,,,0.01,0.01,,sync,POST /v1/run
 glassdoor/suggest-keywords,api,Glassdoor,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -1710,24 +1953,56 @@ google-hotels/search,api,Google Hotels,per_call,0.015,,,,,,sync,POST /v1/run
 google-maps/autocomplete,api,Google Maps,per_call,0.01,,,,,,sync,POST /v1/run
 google-maps/contributor-reviews,api,Google Maps,per_call,0.00015,,,,,,async,POST /v1/run
 google-maps/directions,api,Google Maps,per_call,0.01,,,,,,sync,POST /v1/run
+google-maps/order-providers,api,Google Maps,per_call,0.01,,,,,,sync,POST /v1/run
 google-maps/photo-metadata,api,Google Maps,per_call,0.00015,,,,,,sync,POST /v1/run
 google-maps/photos,api,Google Maps,per_call,0.01,,,,,,sync,POST /v1/run
 google-maps/posts,api,Google Maps,per_call,0.01,,,,,,sync,POST /v1/run
 google-maps/reviews,api,Google Maps,per_call,0.00015,,,,,,async,POST /v1/run
+google-maps/reviews-profile,api,Google Maps,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 google-maps/search,api,Google Maps,per_call,0.01,,,,,,sync,POST /v1/run
+google-maps/traffic,api,Google Maps,per_call,0.01,,,,,,sync,POST /v1/run
+google-news/article-link,api,Google News,formula,,,,0.001,0.001,,sync,POST /v1/run
+google-news/breaking-news,api,Google News,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+google-news/editions,api,Google News,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+google-news/entity-news,api,Google News,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+google-news/local-news,api,Google News,formula,,,,0.024,0.024,,sync,POST /v1/run
+google-news/publication-news,api,Google News,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+google-news/story-coverage,api,Google News,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+google-news/top-headlines,api,Google News,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+google-news/topic-sections,api,Google News,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+google-news/topics,api,Google News,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+google-play/app-data-safety,api,Google Play,formula,,,,0.004791,0.004791,,sync,POST /v1/run
+google-play/app-permissions,api,Google Play,formula,,,,0.004791,0.004791,,sync,POST /v1/run
 google-play/apps,api,Google Play,per_call,0.00015,,,,,,sync,POST /v1/run
+google-play/autocomplete,api,Google Play,per_call,0.01,,,,,,sync,POST /v1/run
+google-play/book-author,api,Google Play,formula,,,,0.009,0.009,,sync,POST /v1/run
+google-play/book-categories,api,Google Play,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 google-play/books,api,Google Play,per_call,0.00015,,,,,,sync,POST /v1/run
+google-play/bulk-metrics,api,Google Play,formula,,,,0.017271,0.017271,,sync,POST /v1/run
+google-play/competitors,api,Google Play,formula,,,,0.017271,0.017271,,sync,POST /v1/run
+google-play/developer-apps,api,Google Play,formula,,,,0.003583,0.003583,,sync,POST /v1/run
 google-play/games,api,Google Play,per_call,0.00015,,,,,,sync,POST /v1/run
+google-play/keyword-intersection,api,Google Play,formula,,,,0.017271,0.017271,,sync,POST /v1/run
+google-play/keywords-for-app,api,Google Play,formula,,,,0.017271,0.017271,,sync,POST /v1/run
 google-play/movies,api,Google Play,per_call,0.00015,,,,,,async,POST /v1/run
 google-play/product,api,Google Play,per_call,0.00015,,,,,,sync,POST /v1/run
 google-play/reviews,api,Google Play,per_call,0.00015,,,,,yes,async,POST /v1/run
+google-play/search-suggest,api,Google Play,formula,,,,0.011,0.011,,sync,POST /v1/run
+google-play/similar-apps,api,Google Play,formula,,,,0.004791,0.004791,,sync,POST /v1/run
 google-shopping/immersive-product,api,Google Shopping,per_call,0.01,,,,,,sync,POST /v1/run
 google-shopping/product,api,Google Shopping,per_call,0.00015,,,,,,sync,POST /v1/run
 google-shopping/search,api,Google Shopping,per_call,0.015,,,,,,async,POST /v1/run
 google/ads,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/ads-transparency,api,Google,per_call,0.015,,,,,,sync,POST /v1/run
+google/ads-transparency-ad-detail,api,Google,formula,,,,0.002396,0.002396,,sync,POST /v1/run
 google/ads-transparency-ad-details,api,Google,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+google/ads-transparency-advertiser-detail,api,Google,formula,,,,0.002396,0.002396,,sync,POST /v1/run
 google/ads-transparency-advertiser-search,api,Google,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+google/ads-transparency-political-ads,api,Google,formula,,,,0.011,0.011,,sync,POST /v1/run
+google/ads-transparency-political-stats,api,Google,formula,,,,0.009,0.009,,sync,POST /v1/run
+google/ads-transparency-removed-ad-detail,api,Google,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+google/ads-transparency-removed-ads,api,Google,formula,,,,0.118791,0.118791,,sync,POST /v1/run
+google/ads-transparency-search-suggest,api,Google,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 google/ai-mode,api,Google,usage_based,,,,0.002,0.002,,sync,POST /v1/run
 google/ai-overview,api,Google,usage_based,,,,0.0015,0.0015,,sync,POST /v1/run
 google/autocomplete,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
@@ -1802,10 +2077,14 @@ google/nano-banana-pro/edit,image,Google,formula,,,,0.1362,0.2422,,async,POST /v
 google/news,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/patent-details,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/patents,api,Google,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+google/places-sites,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
+google/related-questions,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/scholar,api,Google,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 google/scholar-author,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
+google/scholar-case-law,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/search,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/short-videos,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
+google/sports,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/translate,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/travel-explore,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/trends,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
@@ -1825,6 +2104,26 @@ google/veo3.1/reference-to-video,video,Google,formula,,,,1.6,4.8,,async,POST /v1
 google/veo3.1/text-to-video,video,Google,formula,,,,0.8,4.8,,async,POST /v1/run
 google/veo3.1/video-extend,video,Google,formula,,,,1.4,2.8,,async,POST /v1/run
 google/videos,api,Google,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+gov-contracts/au-contracts,api,Government Contracts,formula,,,,0.024,0.024,,sync,POST /v1/run
+gov-contracts/cl-tender-detail,api,Government Contracts,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+gov-contracts/cl-tenders,api,Government Contracts,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+gov-contracts/eu-awards,api,Government Contracts,formula,,,,0.019188,0.019188,,sync,POST /v1/run
+gov-contracts/eu-tender-detail,api,Government Contracts,formula,,,,0.002876,0.002876,,sync,POST /v1/run
+gov-contracts/pl-tender-detail,api,Government Contracts,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+gov-contracts/pl-tenders,api,Government Contracts,formula,,,,0.024,0.024,,sync,POST /v1/run
+gov-contracts/ua-recent-tenders,api,Government Contracts,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+gov-contracts/ua-tender-detail,api,Government Contracts,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+gov-contracts/ua-tenders,api,Government Contracts,formula,,,,0.028791,0.028791,,sync,POST /v1/run
+gov-contracts/uk-tenders,api,Government Contracts,formula,,,,0.024,0.024,,sync,POST /v1/run
+gov-contracts/us-agencies,api,Government Contracts,formula,,,,0.003,0.003,,sync,POST /v1/run
+gov-contracts/us-grant-detail,api,Government Contracts,formula,,,,0.001437,0.001437,,sync,POST /v1/run
+gov-contracts/us-grants,api,Government Contracts,formula,,,,0.019188,0.019188,,sync,POST /v1/run
+gov-contracts/us-spending-by-agency,api,Government Contracts,formula,,,,0.024,0.024,,sync,POST /v1/run
+gov-contracts/us-spending-by-industry,api,Government Contracts,formula,,,,0.024,0.024,,sync,POST /v1/run
+gov-contracts/us-spending-by-product,api,Government Contracts,formula,,,,0.024,0.024,,sync,POST /v1/run
+gov-contracts/us-spending-by-state,api,Government Contracts,formula,,,,0.067188,0.067188,,sync,POST /v1/run
+gov-contracts/us-spending-trend,api,Government Contracts,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+gov-contracts/us-top-recipients,api,Government Contracts,formula,,,,0.024,0.024,,sync,POST /v1/run
 graded-cards/graded-cert,api,Graded Cards,usage_based,,,,0.00338,0.00338,,sync,POST /v1/run
 graded-cards/population,api,Graded Cards,usage_based,,,,0.00338,0.00338,,sync,POST /v1/run
 graded-cards/population-search,api,Graded Cards,usage_based,,,,0.00225,0.00225,,sync,POST /v1/run
@@ -1834,11 +2133,15 @@ greenhouse/job,api,Greenhouse,formula,,,,0.01,0.01,,sync,POST /v1/run
 greenhouse/jobs,api,Greenhouse,formula,,,,0.01,0.01,,sync,POST /v1/run
 greenhouse/offices,api,Greenhouse,formula,,,,0.01,0.01,,sync,POST /v1/run
 greenhouse/search,api,Greenhouse,formula,,,,0.01,0.01,,sync,POST /v1/run
+grokipedia/article,api,Grokipedia,formula,,,,0.001791,0.001791,,sync,POST /v1/run
 ground-travel/search,api,Ground Travel,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 guba/post-detail,api,Eastmoney Guba,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 guba/stock-posts,api,Eastmoney Guba,formula,,,,0.045,0.045,,sync,POST /v1/run
+hacker-news/ask-stories,api,Hacker News,formula,,,,0.00625,0.00625,,sync,POST /v1/run
+hacker-news/front-page,api,Hacker News,formula,,,,0.008166,0.008166,,sync,POST /v1/run
 hacker-news/profile,api,Hacker News,usage_based,,,,0.0015,0.0015,,sync,POST /v1/run
 hacker-news/search,api,Hacker News,usage_based,,,,0.0015,0.0015,,sync,POST /v1/run
+hacker-news/show-stories,api,Hacker News,formula,,,,0.00625,0.00625,,sync,POST /v1/run
 hacker-news/story,api,Hacker News,usage_based,,,,0.0015,0.0015,,sync,POST /v1/run
 hacker-news/story-comments,api,Hacker News,usage_based,,,,0.0015,0.0015,,sync,POST /v1/run
 heygen/avatar5/digital-twin,video,HeyGen,formula,,,,0.6,0.6,,async,POST /v1/run
@@ -1916,10 +2219,13 @@ house-clerk/members,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
 house-clerk/vote,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
 house-clerk/votes,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
 huggingface/card,api,Hugging Face,formula,,,,0.01,0.01,,sync,POST /v1/run
+huggingface/daily-papers,api,Hugging Face,formula,,,,0.045,0.045,,sync,POST /v1/run
 huggingface/dataset,api,Hugging Face,formula,,,,0.01,0.01,,sync,POST /v1/run
 huggingface/datasets,api,Hugging Face,formula,,,,0.01,0.01,,sync,POST /v1/run
 huggingface/model,api,Hugging Face,formula,,,,0.01,0.01,,sync,POST /v1/run
 huggingface/models,api,Hugging Face,formula,,,,0.01,0.01,,sync,POST /v1/run
+huggingface/search-spaces,api,Hugging Face,formula,,,,0.010791,0.010791,,sync,POST /v1/run
+huggingface/user-info,api,Hugging Face,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 hunter/companies-find,api,Hunter,per_call,0.0049,,,,,,async,POST /v1/run
 hunter/discover-ai,api,Hunter,per_call,0.1,,,,,,async,POST /v1/run
 hupu/board-threads,api,Hupu,formula,,,,0.045,0.045,,sync,POST /v1/run
@@ -1950,6 +2256,7 @@ ideogram/4.5,image,Ideogram,formula,,,,0.03,0.22,,async,POST /v1/run
 ideogram/4.5/edit,image,Ideogram,formula,,,,0.008,0.22,,async,POST /v1/run
 ideogram/4.6,image,Ideogram,formula,,,,0.008,0.1,,async,POST /v1/run
 ideogram/4.6/edit,image,Ideogram,formula,,,,0.008,0.22,,async,POST /v1/run
+ideogram/4.6/layerize,image,Ideogram,formula,,,,0.94,0.94,,async,POST /v1/run
 ikea/availability,api,IKEA,formula,,,,0.01,0.01,,sync,POST /v1/run
 ikea/discover,api,IKEA,formula,,,,0.01,0.01,,sync,POST /v1/run
 ikea/materials-care,api,IKEA,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -2025,17 +2332,22 @@ instagram/audio-reels,api,Instagram,usage_based,,,,0.0011,0.0011,,sync,POST /v1/
 instagram/basic-profile,api,Instagram,usage_based,,,,0.001,0.001,,sync,POST /v1/run
 instagram/comment-replies,api,Instagram,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 instagram/embed,api,Instagram,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+instagram/engagement,api,Instagram,formula,,,,0.001,0.001,,sync,POST /v1/run
 instagram/hashtag-analytics,api,Instagram,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 instagram/hashtag-recent-posts,api,Instagram,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 instagram/hashtag-top-posts,api,Instagram,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 instagram/highlight-detail,api,Instagram,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 instagram/location-posts,api,Instagram,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 instagram/media-transcript,api,Instagram,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+instagram/persona,api,Instagram,formula,,,,0.001,0.001,,sync,POST /v1/run
+instagram/popular,api,Instagram,per_call,0.01,,,,,,sync,POST /v1/run
 instagram/post-comments,api,Instagram,per_call,0.014286,,,,,,sync,POST /v1/run
 instagram/post-detail,api,Instagram,per_call,0.014286,,,,,,sync,POST /v1/run
 instagram/post-likers,api,Instagram,usage_based,,,,0.0024,0.0024,,sync,POST /v1/run
 instagram/profile,api,Instagram,usage_based,,,,0.001,0.001,,sync,POST /v1/run
+instagram/profiles-batch,api,Instagram,formula,,,,0.001,0.001,,sync,POST /v1/run
 instagram/reel-transcript,api,Instagram,usage_based,,,,0.0083,0.0083,,sync,POST /v1/run
+instagram/resolve-links,api,Instagram,formula,,,,0.001,0.001,,sync,POST /v1/run
 instagram/search,api,Instagram,usage_based,,,,0.0036,0.0036,,sync,POST /v1/run
 instagram/search-locations,api,Instagram,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 instagram/search-profiles,api,Instagram,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
@@ -2151,12 +2463,21 @@ iqiyi/toplist,api,iQIYI,formula,,,,0.054,0.054,,sync,POST /v1/run
 iqiyi/trending-searches,api,iQIYI,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 iqiyi/video,api,iQIYI,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 iqiyi/video-heat,api,iQIYI,formula,,,,0.001,0.001,,sync,POST /v1/run
+jd/answers,api,JD.com,formula,,,,0.003666,0.003666,,sync,POST /v1/run
+jd/hot-search-words,api,JD.com,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 jd/item/comments,api,JD.com,per_call,0.028571,,,,,,sync,POST /v1/run
 jd/item/description-images,api,JD.com,per_call,0.021429,,,,,,sync,POST /v1/run
 jd/item/detail,api,JD.com,per_call,0.028571,,,,,,sync,POST /v1/run
 jd/item/price,api,JD.com,per_call,0.021429,,,,,,sync,POST /v1/run
+jd/product-review-overview,api,JD.com,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+jd/products-category,api,JD.com,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+jd/question-answers,api,JD.com,formula,,,,0.003666,0.003666,,sync,POST /v1/run
+jd/questions,api,JD.com,formula,,,,0.003666,0.003666,,sync,POST /v1/run
+jd/search-suggest,api,JD.com,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 jd/search/items,api,JD.com,per_call,0.021429,,,,,,sync,POST /v1/run
+jd/shop-info,api,JD.com,formula,,,,0.003666,0.003666,,sync,POST /v1/run
 jd/shop/items,api,JD.com,per_call,0.028571,,,,,,sync,POST /v1/run
+jd/skus,api,JD.com,formula,,,,0.003666,0.3666,,sync,POST /v1/run
 jlcpcb/get-part,api,JLCPCB,formula,,,,0.01,0.01,,sync,POST /v1/run
 jlcpcb/list-categories,api,JLCPCB,formula,,,,0.01,0.01,,sync,POST /v1/run
 jlcpcb/search-parts,api,JLCPCB,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -2172,10 +2493,33 @@ justwatch/search-titles,api,JustWatch,formula,,,,0.01,0.01,,sync,POST /v1/run
 justwatch/season-episodes,api,JustWatch,formula,,,,0.01,0.01,,sync,POST /v1/run
 justwatch/title-detail,api,JustWatch,formula,,,,0.01,0.01,,sync,POST /v1/run
 justwatch/title-offers,api,JustWatch,formula,,,,0.01,0.01,,sync,POST /v1/run
+kalshi/candlesticks,api,Kalshi,formula,,,,0.010209,0.010209,,sync,POST /v1/run
+kalshi/category-tags,api,Kalshi,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+kalshi/combo-collections,api,Kalshi,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+kalshi/combo-events,api,Kalshi,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+kalshi/event-detail,api,Kalshi,formula,,,,0.001,0.001,,sync,POST /v1/run
+kalshi/events,api,Kalshi,formula,,,,0.010209,0.010209,,sync,POST /v1/run
+kalshi/exchange-schedule,api,Kalshi,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+kalshi/exchange-status,api,Kalshi,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+kalshi/fee-changes,api,Kalshi,formula,,,,0.045,0.045,,sync,POST /v1/run
+kalshi/incentive-programs,api,Kalshi,formula,,,,0.045,0.045,,sync,POST /v1/run
+kalshi/incentive-schedules,api,Kalshi,formula,,,,0.045,0.045,,sync,POST /v1/run
+kalshi/leaderboard,api,Kalshi,formula,,,,0.045,0.045,,sync,POST /v1/run
+kalshi/live-prices,api,Kalshi,formula,,,,0.001,0.001,,sync,POST /v1/run
+kalshi/live-score,api,Kalshi,formula,,,,0.001,0.001,,sync,POST /v1/run
 kalshi/markets,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
 kalshi/markets-by-ticker,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
 kalshi/markets-orderbook,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
+kalshi/milestones,api,Kalshi,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+kalshi/play-by-play,api,Kalshi,formula,,,,0.001,0.001,,sync,POST /v1/run
+kalshi/search,api,Kalshi,formula,,,,0.010209,0.010209,,sync,POST /v1/run
+kalshi/series,api,Kalshi,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+kalshi/series-detail,api,Kalshi,formula,,,,0.001,0.001,,sync,POST /v1/run
+kalshi/sport-filters,api,Kalshi,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+kalshi/structured-targets,api,Kalshi,formula,,,,0.009584,0.009584,,sync,POST /v1/run
+kalshi/trader-profile,api,Kalshi,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 kalshi/trades,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
+kalshi/weather-index,api,Kalshi,formula,,,,0.001,0.001,,sync,POST /v1/run
 kbb/lease-deals,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
 kbb/obd-codes,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
 kbb/years,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
@@ -2216,8 +2560,12 @@ kuaishou/app/user-post-v2,api,Kuaishou,per_call,0.01,,,,,,sync,POST /v1/run
 kuaishou/app/video-comment,api,Kuaishou,per_call,0.001,,,,,yes,sync,POST /v1/run
 kuaishou/app/video-sub-comments,api,Kuaishou,per_call,0.001,,,,,,sync,POST /v1/run
 kuaishou/app/videos-batch,api,Kuaishou,per_call,0.04,,,,,,sync,POST /v1/run
+kuaishou/product-detail,api,Kuaishou,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+kuaishou/reviews,api,Kuaishou,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 kuaishou/search-user,api,Kuaishou,per_call,0.014286,,,,,,sync,POST /v1/run
 kuaishou/search-video,api,Kuaishou,per_call,0.014286,,,,,,sync,POST /v1/run
+kuaishou/shop-info,api,Kuaishou,formula,,,,0.009,0.009,,sync,POST /v1/run
+kuaishou/transcript,api,Kuaishou,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 kuaishou/user-detail,api,Kuaishou,per_call,0.014286,,,,,,sync,POST /v1/run
 kuaishou/user-video-list,api,Kuaishou,per_call,0.014286,,,,,,sync,POST /v1/run
 kuaishou/web/generate-share-short-url,api,Kuaishou,per_call,0.001,,,,,,sync,POST /v1/run
@@ -2352,6 +2700,7 @@ linkedin/company-employees,api,LinkedIn,usage_based,,,,0.006,0.006,,sync,POST /v
 linkedin/company-posts,api,LinkedIn,usage_based,,,,0.0029,0.0029,,sync,POST /v1/run
 linkedin/company-posts-thin,api,LinkedIn,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 linkedin/company-thin,api,LinkedIn,usage_based,,,,0.001,0.001,,sync,POST /v1/run
+linkedin/followers,api,LinkedIn,formula,,,,0.001,0.001,,sync,POST /v1/run
 linkedin/group,api,LinkedIn,usage_based,,,,0.0013,0.0013,,sync,POST /v1/run
 linkedin/group-posts,api,LinkedIn,usage_based,,,,0.0026,0.0026,,sync,POST /v1/run
 linkedin/jobs,api,LinkedIn,usage_based,,,,0.0195,0.0195,,sync,POST /v1/run
@@ -2395,6 +2744,7 @@ lowendtalk/category-posts,api,LowEndTalk,formula,,,,0.001188,0.00594,,sync,POST 
 lowendtalk/comments,api,LowEndTalk,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 lowendtalk/latest-posts,api,LowEndTalk,formula,,,,0.001188,0.00594,,sync,POST /v1/run
 lowendtalk/post-detail,api,LowEndTalk,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+lowes/search,api,Lowe's,per_call,0.01,,,,,,sync,POST /v1/run
 luma/ray/3.2/image-to-video,video,Luma,formula,,,,0.5,12,,async,POST /v1/run
 luma/ray/3.2/text-to-video,video,Luma,formula,,,,0.5,4,,async,POST /v1/run
 makerworld/get-maker,api,MakerWorld,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -2455,6 +2805,16 @@ mastodon/servers,api,Mastodon,formula,,,,0.012605,0.012605,,sync,POST /v1/run
 mastodon/timeline,api,Mastodon,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 mastodon/trending,api,Mastodon,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 mastodon/user-posts,api,Mastodon,formula,,,,0.002084,0.01042,,sync,POST /v1/run
+mcp-registry/mcp-spaces,api,MCP Registry,formula,,,,0.026979,0.026979,,sync,POST /v1/run
+mcp-registry/namespace-servers,api,MCP Registry,formula,,,,0.006958,0.006958,,sync,POST /v1/run
+mcp-registry/package-servers,api,MCP Registry,formula,,,,0.006958,0.006958,,sync,POST /v1/run
+mcp-registry/recent-servers,api,MCP Registry,formula,,,,0.006958,0.006958,,sync,POST /v1/run
+mcp-registry/registry-stats,api,MCP Registry,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+mcp-registry/remote-servers,api,MCP Registry,formula,,,,0.006958,0.006958,,sync,POST /v1/run
+mcp-registry/search,api,MCP Registry,formula,,,,0.006958,0.006958,,sync,POST /v1/run
+mcp-registry/server-detail,api,MCP Registry,formula,,,,0.001,0.001,,sync,POST /v1/run
+mcp-registry/server-versions,api,MCP Registry,formula,,,,0.007188,0.007188,,sync,POST /v1/run
+mcp-registry/space-detail,api,MCP Registry,formula,,,,0.001,0.001,,sync,POST /v1/run
 medium/article-detail,api,Medium,formula,,,,0.002374,0.002374,,sync,POST /v1/run
 medium/comments,api,Medium,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 medium/followers,api,Medium,formula,,,,0.009291,0.009291,,sync,POST /v1/run
@@ -2483,6 +2843,7 @@ meituan/must-play-cities,api,Meituan,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 meituan/must-play-list,api,Meituan,formula,,,,0.045,0.045,,sync,POST /v1/run
 meituan/shop-detail,api,Meituan,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 meituan/shop-photos,api,Meituan,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+mercado-libre/search,api,Mercado Libre,per_call,0.01,,,,,,sync,POST /v1/run
 mercari/product,api,Mercari,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 mercari/search,api,Mercari,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 mercari/sold-listings,api,Mercari,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
@@ -2631,6 +2992,7 @@ moonshotai/kimi-k2.5,llm,Moonshotai,per_token,,0.6,3,,,,sync,POST /v1/chat/compl
 moonshotai/kimi-k2.6,llm,Moonshotai,per_token,,0.95,4,,,,sync,POST /v1/chat/completions
 moonshotai/kimi-k3,llm,Moonshotai,per_token,,3,15,,,,sync,POST /v1/chat/completions
 moonshotai/kimi-k3.1-pro,llm,Moonshotai,per_token,,2,10,,,,sync,POST /v1/chat/completions
+moonshotai/kimi-k3.2-flash,llm,Moonshotai,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 mureka/8/instrumental,audio,Mureka,formula,,,,0.045,0.045,,async,POST /v1/run
 mureka/8/song,audio,Mureka,formula,,,,0.3,0.3,,async,POST /v1/run
 mureka/8/song/extend,audio,Mureka,formula,,,,0.1,0.1,,async,POST /v1/run
@@ -2682,6 +3044,26 @@ nasdaq/stock-news,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
 nasdaq/stock-quote,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
 nasdaq/stock-screener,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
 nasdaq/stock-sec-filings,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
+natural-hazards/airport-briefing,api,Natural Hazards,formula,,,,0.001249,0.001249,,sync,POST /v1/run
+natural-hazards/airport-weather,api,Natural Hazards,formula,,,,0.010188,0.010188,,sync,POST /v1/run
+natural-hazards/airports,api,Natural Hazards,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+natural-hazards/aviation-hazards,api,Natural Hazards,formula,,,,0.058791,0.058791,,sync,POST /v1/run
+natural-hazards/earthquake-detail,api,Natural Hazards,formula,,,,0.001,0.001,,sync,POST /v1/run
+natural-hazards/earthquake-stats,api,Natural Hazards,formula,,,,0.009,0.009,,sync,POST /v1/run
+natural-hazards/earthquakes,api,Natural Hazards,formula,,,,0.012,0.012,,sync,POST /v1/run
+natural-hazards/event-categories,api,Natural Hazards,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+natural-hazards/japan-areas,api,Natural Hazards,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+natural-hazards/japan-forecast,api,Natural Hazards,formula,,,,0.009,0.009,,sync,POST /v1/run
+natural-hazards/japan-quake-detail,api,Natural Hazards,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+natural-hazards/japan-quakes,api,Natural Hazards,formula,,,,0.048,0.048,,sync,POST /v1/run
+natural-hazards/japan-volcanoes,api,Natural Hazards,formula,,,,0.018479,0.018479,,sync,POST /v1/run
+natural-hazards/japan-warnings,api,Natural Hazards,formula,,,,0.009,0.009,,sync,POST /v1/run
+natural-hazards/natural-events,api,Natural Hazards,formula,,,,0.048,0.048,,sync,POST /v1/run
+natural-hazards/nearby-airports,api,Natural Hazards,formula,,,,0.016791,0.016791,,sync,POST /v1/run
+natural-hazards/significant-earthquakes,api,Natural Hazards,formula,,,,0.012,0.012,,sync,POST /v1/run
+natural-hazards/space-weather,api,Natural Hazards,formula,,,,0.020897,0.020897,,sync,POST /v1/run
+natural-hazards/space-weather-summary,api,Natural Hazards,formula,,,,0.009,0.009,,sync,POST /v1/run
+natural-hazards/tsunami-earthquakes,api,Natural Hazards,formula,,,,0.012,0.012,,sync,POST /v1/run
 naukri/company-jobs,api,Naukri,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 naukri/search,api,Naukri,formula,,,,0.002084,0.008336,,sync,POST /v1/run
 naver/ai-mode,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
@@ -2692,12 +3074,19 @@ naver/blog-get-post-comments,api,Naver,formula,,,,0.01,0.01,,sync,POST /v1/run
 naver/blog-list-blog-posts,api,Naver,formula,,,,0.01,0.01,,sync,POST /v1/run
 naver/blog-search,api,Naver,usage_based,,,,0.032,0.032,,sync,POST /v1/run
 naver/blog-search-blogs,api,Naver,formula,,,,0.01,0.01,,sync,POST /v1/run
+naver/flights,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
+naver/knowledge-in,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
 naver/maps,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
+naver/news-by-section,api,Naver,formula,,,,0.016188,0.016188,,sync,POST /v1/run
+naver/news-comments,api,Naver,formula,,,,0.001791,0.001791,,sync,POST /v1/run
+naver/news-rankings,api,Naver,formula,,,,0.027,0.027,,sync,POST /v1/run
 naver/place-detail,api,Naver,formula,,,,0.01,0.01,,sync,POST /v1/run
 naver/place-photos,api,Naver,formula,,,,0.01,0.01,,sync,POST /v1/run
 naver/place-review-stats,api,Naver,formula,,,,0.01,0.01,,sync,POST /v1/run
 naver/place-visitor-reviews,api,Naver,formula,,,,0.01,0.01,,sync,POST /v1/run
+naver/qa-search,api,Naver,formula,,,,0.006,0.006,,sync,POST /v1/run
 naver/search,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
+naver/search-suggest,api,Naver,formula,,,,0.002396,0.002396,,sync,POST /v1/run
 netease-music/album-detail,api,NetEase Cloud Music,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 netease-music/artist-bio,api,NetEase Cloud Music,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 netease-music/artist-detail,api,NetEase Cloud Music,formula,,,,0.025001,0.025001,,sync,POST /v1/run
@@ -2738,6 +3127,7 @@ newegg/product,api,Newegg,formula,,,,0.01,0.01,,sync,POST /v1/run
 newegg/reviews,api,Newegg,formula,,,,0.01,0.01,,sync,POST /v1/run
 newegg/search,api,Newegg,formula,,,,0.01,0.01,,sync,POST /v1/run
 nextdoor/business,api,Nextdoor,usage_based,,,,0.00242,0.00242,,sync,POST /v1/run
+nextdoor/directory,api,Nextdoor,formula,,,,0.002084,0.004168,,sync,POST /v1/run
 nextdoor/search,api,Nextdoor,usage_based,,,,0.0648,0.0648,,sync,POST /v1/run
 nike/availability,api,Nike,formula,,,,0.01,0.01,,sync,POST /v1/run
 nike/product,api,Nike,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -2786,6 +3176,7 @@ ofac/reference-lists,api,OFAC,formula,,,,0.01,0.01,,sync,POST /v1/run
 ofac/search,api,OFAC,formula,,,,0.01,0.01,,sync,POST /v1/run
 ofac/source-status,api,OFAC,formula,,,,0.01,0.01,,sync,POST /v1/run
 olx/product-detail,api,OLX,formula,,,,0.001791,0.001791,,sync,POST /v1/run
+omio/search,api,Omio,per_call,0.01,,,,,,sync,POST /v1/run
 open-meteo/air-quality,api,Open-Meteo,per_call,0.0001,,,,,,sync,POST /v1/run
 open-meteo/archive,api,Open-Meteo,per_call,0.0001,,,,,,sync,POST /v1/run
 open-meteo/climate,api,Open-Meteo,per_call,0.0001,,,,,,sync,POST /v1/run
@@ -2853,6 +3244,8 @@ opoint/search-advanced,api,Opoint,per_call,0.06,,,,,,async,POST /v1/run
 opoint/search-by-ids,api,Opoint,per_call,0.06,,,,,,async,POST /v1/run
 opoint/search-headlines,api,Opoint,per_call,0.06,,,,,,async,POST /v1/run
 opoint/suggest,api,Opoint,formula,,,,0,0,,async,POST /v1/run
+oreilly-auto-parts/product,api,O'Reilly Auto Parts,per_call,0.01,,,,,,sync,POST /v1/run
+oreilly-auto-parts/search,api,O'Reilly Auto Parts,per_call,0.01,,,,,,sync,POST /v1/run
 oriane/instagram-posts-search,api,Oriane,formula,,,,0.42,0.42,,sync,POST /v1/run
 oriane/instagram-profile-lookup,api,Oriane,formula,,,,0.084,0.084,,sync,POST /v1/run
 oriane/instagram-profiles-search,api,Oriane,formula,,,,0.42,0.42,,sync,POST /v1/run
@@ -2866,6 +3259,19 @@ oriane/youtube-video-lookup,api,Oriane,formula,,,,0.084,0.084,,sync,POST /v1/run
 overture-maps/place,api,Overture Maps,formula,,,,0.01,0.01,,sync,POST /v1/run
 overture-maps/places-in-bbox,api,Overture Maps,formula,,,,0.01,0.01,,sync,POST /v1/run
 overture-maps/places-nearby,api,Overture Maps,formula,,,,0.01,0.01,,sync,POST /v1/run
+owler/company,api,Owler,formula,,,,0.001791,0.001791,,sync,POST /v1/run
+package-registry/crate-dependents,api,Package Registry,formula,,,,0.014395,0.014395,,sync,POST /v1/run
+package-registry/crate-downloads,api,Package Registry,formula,,,,0.001667,0.001667,,sync,POST /v1/run
+package-registry/crate-rankings,api,Package Registry,formula,,,,0.007188,0.007188,,sync,POST /v1/run
+package-registry/docker-image,api,Package Registry,formula,,,,0.001,0.001,,sync,POST /v1/run
+package-registry/docker-publisher,api,Package Registry,formula,,,,0.018,0.018,,sync,POST /v1/run
+package-registry/docker-search,api,Package Registry,formula,,,,0.018,0.018,,sync,POST /v1/run
+package-registry/docker-tags,api,Package Registry,formula,,,,0.014395,0.014395,,sync,POST /v1/run
+package-registry/gem-versions,api,Package Registry,formula,,,,0.09,0.09,,sync,POST /v1/run
+package-registry/homebrew-rankings,api,Package Registry,formula,,,,0.06,0.06,,sync,POST /v1/run
+package-registry/package-detail,api,Package Registry,formula,,,,0.001,0.001,,sync,POST /v1/run
+package-registry/pub-dev-search,api,Package Registry,formula,,,,0.006,0.006,,sync,POST /v1/run
+package-registry/search,api,Package Registry,formula,,,,0.016791,0.016791,,sync,POST /v1/run
 particle/advertising-co-occurrence,api,Particle,formula,,,,0.05,0.05,,sync,POST /v1/run
 particle/advertising-company,api,Particle,formula,,,,0.01,0.01,,sync,POST /v1/run
 particle/advertising-company-overview,api,Particle,formula,,,,0.05,0.05,,sync,POST /v1/run
@@ -2990,10 +3396,62 @@ pinduoduo/shop-products,api,Pinduoduo,formula,,,,0.008334,0.008334,,sync,POST /v
 pinduoduo/subsidy-check,api,Pinduoduo,formula,,,,0.009,0.009,,sync,POST /v1/run
 pinduoduo/subsidy-products,api,Pinduoduo,formula,,,,0.045,0.045,,sync,POST /v1/run
 pinduoduo/trending-searches,api,Pinduoduo,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+pinterest/ad-detail,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/ads,api,Pinterest,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+pinterest/advertiser-search,api,Pinterest,formula,,,,0.002396,0.002396,,sync,POST /v1/run
 pinterest/board,api,Pinterest,per_call,0.018,,,,,,sync,POST /v1/run
+pinterest/board-collaborators,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/board-detail,api,Pinterest,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+pinterest/board-recent-pins,api,Pinterest,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+pinterest/board-recommendations,api,Pinterest,formula,,,,0.026396,0.026396,,sync,POST /v1/run
+pinterest/board-search,api,Pinterest,formula,,,,0.036,0.036,,sync,POST /v1/run
+pinterest/board-sections,api,Pinterest,formula,,,,0.06,0.06,,sync,POST /v1/run
+pinterest/comment-likers,api,Pinterest,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+pinterest/comment-replies,api,Pinterest,formula,,,,0.048,0.048,,sync,POST /v1/run
+pinterest/comments,api,Pinterest,formula,,,,0.024,0.024,,sync,POST /v1/run
+pinterest/domain-info,api,Pinterest,formula,,,,0.009,0.009,,sync,POST /v1/run
+pinterest/featured-boards,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/followers-list,api,Pinterest,formula,,,,0.071749,0.071749,,sync,POST /v1/run
+pinterest/following-list,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/image-search,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/interest-search,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/keyword-audience,api,Pinterest,formula,,,,0.024,0.024,,sync,POST /v1/run
+pinterest/keyword-trend,api,Pinterest,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+pinterest/merchant-info,api,Pinterest,formula,,,,0.009,0.009,,sync,POST /v1/run
 pinterest/pin,api,Pinterest,per_call,0.018,,,,,,sync,POST /v1/run
+pinterest/pin-keywords,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/pin-stats,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/product-categories,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/product-category-trends,api,Pinterest,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+pinterest/product-search,api,Pinterest,formula,,,,0.032396,0.032396,,sync,POST /v1/run
+pinterest/profile,api,Pinterest,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+pinterest/related-keyword-trends,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/related-pins,api,Pinterest,formula,,,,0.002876,0.002876,,sync,POST /v1/run
+pinterest/resolve-pin,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
 pinterest/search,api,Pinterest,per_call,0.018,,,,,,sync,POST /v1/run
+pinterest/search-refinements,api,Pinterest,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+pinterest/search-suggest,api,Pinterest,formula,,,,0.003583,0.003583,,sync,POST /v1/run
+pinterest/seasonal-moment-trends,api,Pinterest,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+pinterest/seasonal-moments,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/section-pins,api,Pinterest,formula,,,,0.024,0.024,,sync,POST /v1/run
+pinterest/shop-search,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/similar-pins,api,Pinterest,formula,,,,0.048,0.048,,sync,POST /v1/run
+pinterest/today-articles,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/topic-categories,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/topic-info,api,Pinterest,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+pinterest/topic-pins,api,Pinterest,formula,,,,0.036,0.036,,sync,POST /v1/run
+pinterest/trend-reports,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/trending-keywords,api,Pinterest,formula,,,,0.06,0.06,,sync,POST /v1/run
+pinterest/trending-product-categories,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/trending-topics,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
 pinterest/user-boards,api,Pinterest,per_call,0.018,,,,,,sync,POST /v1/run
+pinterest/user-created-pins,api,Pinterest,formula,,,,0.003583,0.003583,,sync,POST /v1/run
+pinterest/user-following-boards,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/user-pin-search,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
+pinterest/user-posts,api,Pinterest,formula,,,,0.002084,0.006252,,sync,POST /v1/run
+pinterest/user-saved-pins,api,Pinterest,formula,,,,0.001,0.001,,sync,POST /v1/run
+pinterest/user-search,api,Pinterest,formula,,,,0.036,0.036,,sync,POST /v1/run
+pinterest/user-story-pins,api,Pinterest,formula,,,,0.045,0.045,,sync,POST /v1/run
 pipixia/app/hashtag-detail,api,Pipixia,per_call,0.001,,,,,,sync,POST /v1/run
 pipixia/app/hashtag-post-list,api,Pipixia,per_call,0.001,,,,,,sync,POST /v1/run
 pipixia/app/home-feed,api,Pipixia,per_call,0.001,,,,,yes,sync,POST /v1/run
@@ -3125,6 +3583,16 @@ product-hunt/post-detail,api,Product Hunt,formula,,,,0.001,0.001,,sync,POST /v1/
 product-hunt/profile,api,Product Hunt,formula,,,,0.004167,0.004167,,sync,POST /v1/run
 product-hunt/reviews,api,Product Hunt,formula,,,,0.002084,0.006252,,sync,POST /v1/run
 product-hunt/trending,api,Product Hunt,formula,,,,0.002084,0.004168,,sync,POST /v1/run
+product-recalls/eu-recall-detail,api,Product Recalls,formula,,,,0.001917,0.001917,,sync,POST /v1/run
+product-recalls/eu-recall-stats,api,Product Recalls,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+product-recalls/eu-recalls,api,Product Recalls,formula,,,,0.004188,0.004188,,sync,POST /v1/run
+product-recalls/identifier-search,api,Product Recalls,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+product-recalls/recall-totals,api,Product Recalls,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+product-recalls/search,api,Product Recalls,formula,,,,0.004188,0.004188,,sync,POST /v1/run
+product-recalls/uk-recall-detail,api,Product Recalls,formula,,,,0.001917,0.001917,,sync,POST /v1/run
+product-recalls/uk-recalls,api,Product Recalls,formula,,,,0.004188,0.004188,,sync,POST /v1/run
+product-recalls/us-recall-detail,api,Product Recalls,formula,,,,0.001,0.001,,sync,POST /v1/run
+product-recalls/us-recalls,api,Product Recalls,formula,,,,0.001,0.001,,sync,POST /v1/run
 ptt/board-categories,api,PTT,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 ptt/board-posts,api,PTT,formula,,,,0.019188,0.019188,,sync,POST /v1/run
 ptt/comments,api,PTT,formula,,,,0.001,0.001,,sync,POST /v1/run
@@ -3192,6 +3660,7 @@ reddit/app/user-comments,api,Reddit,per_call,0.001,,,,,,sync,POST /v1/run
 reddit/app/user-posts,api,Reddit,per_call,0.001,,,,,,sync,POST /v1/run
 reddit/app/user-profile,api,Reddit,per_call,0.001,,,,,,sync,POST /v1/run
 reddit/app/user-trophies,api,Reddit,per_call,0.001,,,,,,sync,POST /v1/run
+reddit/painpoint,api,Reddit,formula,,,,0.108,0.324,,sync,POST /v1/run
 reddit/post,api,Reddit,usage_based,,,,0.0005,0.0005,,sync,POST /v1/run
 reddit/post-comments,api,Reddit,usage_based,,,,0.0006,0.0006,,sync,POST /v1/run
 reddit/post-transcript,api,Reddit,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
@@ -3207,6 +3676,7 @@ reddit/user-comments,api,Reddit,usage_based,,,,0.0006,0.0006,,sync,POST /v1/run
 reddit/user-posts,api,Reddit,usage_based,,,,0.00038,0.00038,,sync,POST /v1/run
 redfin/property,api,Redfin,usage_based,,,,0.0008,0.0008,,sync,POST /v1/run
 redfin/search,api,Redfin,per_call,0.00015,,,,,,async,POST /v1/run
+researchgate/publications,api,ResearchGate,per_call,0.01,,,,,,sync,POST /v1/run
 resemble-ai/chatterbox-hd/speech-to-speech,audio,Resemble AI,formula,,,,0.02,0.02,,async,POST /v1/run
 resemble-ai/chatterbox-hd/text-to-speech,audio,Resemble AI,formula,,,,0.00296,0.00296,,async,POST /v1/run
 resemble-ai/chatterbox/speech-to-speech,audio,Resemble AI,formula,,,,0.015,0.015,,async,POST /v1/run
@@ -3380,9 +3850,16 @@ shop-app/product-details,api,Shop,per_call,0.03,,,,,,sync,POST /v1/run
 shop-app/search-autocomplete,api,Shop,per_call,0.03,,,,,,sync,POST /v1/run
 shop-app/search-merchants-by-category,api,Shop,per_call,0.03,,,,,,sync,POST /v1/run
 shop-app/search-products,api,Shop,per_call,0.03,,,,,,sync,POST /v1/run
+shopee/categories,api,Shopee,formula,,,,0.001,0.001,,sync,POST /v1/run
+shopee/flash-sales,api,Shopee,formula,,,,0.025397,0.025397,,sync,POST /v1/run
+shopee/home-feed,api,Shopee,formula,,,,0.045,0.045,,sync,POST /v1/run
+shopee/official-shops,api,Shopee,formula,,,,0.045,0.045,,sync,POST /v1/run
+shopee/search-suggest,api,Shopee,formula,,,,0.001,0.001,,sync,POST /v1/run
 shopee/search/facets,api,Shopee,per_call,0.028571,,,,,,sync,POST /v1/run
+shopee/trending-searches,api,Shopee,formula,,,,0.001,0.001,,sync,POST /v1/run
 shopify/catalog-lookup-catalog,api,Shopify,formula,,,,0.01,0.01,,sync,POST /v1/run
 shopify/catalog-search-catalog,api,Shopify,formula,,,,0.01,0.01,,sync,POST /v1/run
+shopify/collections,api,Shopify,formula,,,,0.097188,0.097188,,sync,POST /v1/run
 shopify/product,api,Shopify,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 shopify/products,api,Shopify,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 shopify/search,api,Shopify,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
@@ -3393,6 +3870,7 @@ similarweb/marketing-channel-share,api,Similarweb,formula,,,,0.5,0.5,,sync,POST 
 similarweb/outgoing-referrals,api,Similarweb,formula,,,,0.3,0.3,,sync,POST /v1/run
 similarweb/ppc-spend,api,Similarweb,formula,,,,0.075,0.075,,sync,POST /v1/run
 similarweb/referrals,api,Similarweb,formula,,,,0.3,0.3,,sync,POST /v1/run
+similarweb/search,api,Similarweb,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 similarweb/traffic-engagement,api,Similarweb,formula,,,,0.075,0.075,,sync,POST /v1/run
 similarweb/website-top-geographies,api,Similarweb,formula,,,,0.225,0.225,,sync,POST /v1/run
 sketchfab/get-model,api,Sketchfab,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -3401,27 +3879,67 @@ sketchfab/search-models,api,Sketchfab,formula,,,,0.01,0.01,,sync,POST /v1/run
 skills-sh/get-skill,api,skills.sh,formula,,,,0.002,0.002,,sync,POST /v1/run
 skills-sh/list-leaderboard,api,skills.sh,formula,,,,0.002,0.002,,sync,POST /v1/run
 skills-sh/search-skills,api,skills.sh,formula,,,,0.002,0.002,,sync,POST /v1/run
+skyscanner/autocomplete,api,Skyscanner,per_call,0.01,,,,,,sync,POST /v1/run
+skyscanner/car-rental,api,Skyscanner,per_call,0.01,,,,,,sync,POST /v1/run
+skyscanner/flights,api,Skyscanner,per_call,0.01,,,,,,sync,POST /v1/run
+skyscanner/hotels,api,Skyscanner,per_call,0.01,,,,,,sync,POST /v1/run
 slickdeals/deal,api,Slickdeals,usage_based,,,,0.00213,0.00213,,sync,POST /v1/run
 slickdeals/search,api,Slickdeals,usage_based,,,,0.00213,0.00213,,sync,POST /v1/run
 smartrecruiters/find-companies,api,SmartRecruiters,formula,,,,0.01,0.01,,sync,POST /v1/run
 smartrecruiters/get-job,api,SmartRecruiters,formula,,,,0.01,0.01,,sync,POST /v1/run
 smartrecruiters/list-company-jobs,api,SmartRecruiters,formula,,,,0.01,0.01,,sync,POST /v1/run
 smartrecruiters/search-jobs,api,SmartRecruiters,formula,,,,0.01,0.01,,sync,POST /v1/run
+snapchat/highlights,api,Snapchat,formula,,,,0.002459,0.002459,,sync,POST /v1/run
 snapchat/profile,api,Snapchat,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 snapchat/spotlight,api,Snapchat,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+snapchat/stories,api,Snapchat,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+snapchat/user-posts,api,Snapchat,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+snapchat/video,api,Snapchat,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 sonilo/1.1/text-to-music,audio,Sonilo,formula,,,,0.0025,1.5,,async,POST /v1/run
 sonilo/1.1/text-to-sound-effects,audio,Sonilo,formula,,,,0.0018,0.324,,async,POST /v1/run
 sonilo/1.1/video-to-music,audio,Sonilo,formula,,,,0.27,0.27,,async,POST /v1/run
 sonilo/1.1/video-to-sound-effects,audio,Sonilo,formula,,,,0.27,0.27,,async,POST /v1/run
+soundcloud/artist,api,SoundCloud,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+soundcloud/artist-albums,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/artist-feed,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/artist-likes,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/artist-links,api,SoundCloud,formula,,,,0.001249,0.001249,,sync,POST /v1/run
+soundcloud/artist-playlists,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/artist-spotlight,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/artist-top-tracks,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/artist-tracks,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/chart-selections,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/comments,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/followers,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/following,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/likers,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/playlist,api,SoundCloud,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+soundcloud/playlist-likers,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/playlist-reposters,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/related-tracks,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/reposters,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/search,api,SoundCloud,formula,,,,0.002084,0.01042,,sync,POST /v1/run
+soundcloud/search-albums,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/search-playlists,api,SoundCloud,formula,,,,0.002084,0.006252,,sync,POST /v1/run
+soundcloud/search-users,api,SoundCloud,formula,,,,0.002084,0.006252,,sync,POST /v1/run
+soundcloud/tag,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
 soundcloud/track,api,SoundCloud,per_call,0.00015,,,,,,async,POST /v1/run
+soundcloud/track-playlists,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/user-comments,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
+soundcloud/user-reposts,api,SoundCloud,formula,,,,0.00575,0.00575,,sync,POST /v1/run
 speridlabs/idol,image,speridlabs,per_call,0.1,,,,,,async,POST /v1/run
 spotify/album,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 spotify/artist,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+spotify/episode,api,Spotify,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+spotify/lyrics,api,Spotify,formula,,,,0.001791,0.001791,,sync,POST /v1/run
 spotify/play-count,api,Spotify,usage_based,,,,0.0022,0.0022,,sync,POST /v1/run
+spotify/playlist,api,Spotify,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 spotify/podcast,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 spotify/podcast-episodes,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+spotify/profile,api,Spotify,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 spotify/search,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 spotify/track,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+spotify/user,api,Spotify,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 sprouts/product,api,Sprouts Farmers Market,per_call,0.00015,,,,,,async,POST /v1/run
 sprouts/search,api,Sprouts Farmers Market,per_call,0.00015,,,,,,async,POST /v1/run
 sspai/feed,api,SSPAI,formula,,,,0.012,0.012,,sync,POST /v1/run
@@ -3461,6 +3979,7 @@ stackoverflow/post-detail,api,Stack Overflow,formula,,,,0.001,0.001,,sync,POST /
 stackoverflow/profile,api,Stack Overflow,formula,,,,0.009,0.009,,sync,POST /v1/run
 stackoverflow/search,api,Stack Overflow,formula,,,,0.006,0.006,,sync,POST /v1/run
 stackoverflow/trending,api,Stack Overflow,formula,,,,0.006,0.006,,sync,POST /v1/run
+startpage/search,api,Startpage,per_call,0.01,,,,,,sync,POST /v1/run
 statcan/changed-tables,api,Statistics Canada,formula,,,,0.01,0.01,,sync,POST /v1/run
 statcan/daily-release,api,Statistics Canada,formula,,,,0.01,0.01,,sync,POST /v1/run
 statcan/daily-releases,api,Statistics Canada,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -3497,7 +4016,13 @@ stockx/get-product,api,StockX,formula,,,,0.01,0.01,,sync,POST /v1/run
 stockx/get-sales,api,StockX,formula,,,,0.01,0.01,,sync,POST /v1/run
 stockx/search-products,api,StockX,formula,,,,0.01,0.01,,sync,POST /v1/run
 stubhub/search,api,StubHub,formula,,,,0.01,0.01,,sync,POST /v1/run
+substack/comments,api,Substack,formula,,,,0.002084,0.01042,,sync,POST /v1/run
+substack/notes,api,Substack,formula,,,,0.002084,0.016672,,sync,POST /v1/run
+substack/post-search,api,Substack,formula,,,,0.002876,0.002876,,sync,POST /v1/run
 substack/posts,api,Substack,usage_based,,,,0.0444,0.0444,,sync,POST /v1/run
+substack/profile,api,Substack,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+substack/publication,api,Substack,formula,,,,0.002084,0.002084,,sync,POST /v1/run
+substack/search,api,Substack,formula,,,,0.002084,0.006252,,sync,POST /v1/run
 successfactors/get-job,api,SAP SuccessFactors,formula,,,,0.01,0.01,,sync,POST /v1/run
 successfactors/search-jobs,api,SAP SuccessFactors,formula,,,,0.01,0.01,,sync,POST /v1/run
 sunbiz/entity,api,Florida Sunbiz,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -3508,6 +4033,7 @@ sunbiz/fictitious-names-by-owner,api,Florida Sunbiz,formula,,,,0.01,0.01,,sync,P
 sunbiz/search,api,Florida Sunbiz,formula,,,,0.01,0.01,,sync,POST /v1/run
 sync/lipsync/3.0/image-to-video,video,Sync Labs,formula,,,,0.675,0.675,,async,POST /v1/run
 sync/lipsync/3.0/video-to-video,video,Sync Labs,formula,,,,0.675,0.675,,async,POST /v1/run
+taobao/category-products,api,Taobao,formula,,,,0.028791,0.028791,,sync,POST /v1/run
 taobao/item/description-images,api,Taobao,per_call,0.021429,,,,,,sync,POST /v1/run
 taobao/item/detail,api,Taobao,per_call,0.021429,,,,,,sync,POST /v1/run
 taobao/item/detail-v2,api,Taobao,per_call,0.02,,,,,,sync,POST /v1/run
@@ -3517,6 +4043,7 @@ taobao/search/items,api,Taobao,per_call,0.028571,,,,,,sync,POST /v1/run
 taobao/shop-item-list,api,Taobao,per_call,0.028571,,,,,,sync,POST /v1/run
 taobao/shop/detail,api,Taobao,per_call,0.021429,,,,,,sync,POST /v1/run
 taobao/shop/items,api,Taobao,per_call,0.021429,,,,,,sync,POST /v1/run
+taobao/trending-searches,api,Taobao,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 taptap/app-detail,api,TapTap,formula,,,,0.002313,0.002313,,sync,POST /v1/run
 taptap/reviews,api,TapTap,formula,,,,0.022563,0.022563,,sync,POST /v1/run
 taptap/top-chart,api,TapTap,formula,,,,0.012063,0.012063,,sync,POST /v1/run
@@ -3526,6 +4053,10 @@ target/search,api,Target,per_call,0.015,,,,,,async,POST /v1/run
 tavily/extract,api,Tavily,formula,,,,0.0016,0.0016,,sync,POST /v1/run
 tavily/map,api,Tavily,formula,,,,0.04,0.04,,sync,POST /v1/run
 tavily/search,api,Tavily,formula,,,,0.008,0.016,,sync,POST /v1/run
+telegram/group,api,Telegram,formula,,,,0.001,0.001,,sync,POST /v1/run
+telegram/members,api,Telegram,formula,,,,0.001,0.05,,sync,POST /v1/run
+telegram/search,api,Telegram,formula,,,,0.001,0.005,,sync,POST /v1/run
+telegram/user-profile,api,Telegram,formula,,,,0.001,0.001,,sync,POST /v1/run
 telegram/web/batch-channel-info,api,Telegram,per_call,0.008,,,,,,sync,POST /v1/run
 telegram/web/channel-info,api,Telegram,per_call,0.001,,,,,,sync,POST /v1/run
 telegram/web/channel-posts,api,Telegram,per_call,0.001,,,,,yes,sync,POST /v1/run
@@ -3591,6 +4122,27 @@ tendata/trade/importers-summary,api,Tendata,usage_based,,,,0.064,0.064,,async,PO
 tendata/trade/origin-countries,api,Tendata,usage_based,,,,0.016,0.016,,async,POST /v1/run
 tendata/trade/record-count,api,Tendata,formula,,,,0,0,,async,POST /v1/run
 tendata/trade/volume-trend,api,Tendata,usage_based,,,,0.019,0.019,,async,POST /v1/run
+tesco/product,api,Tesco,per_call,0.01,,,,,,sync,POST /v1/run
+tesco/search,api,Tesco,per_call,0.01,,,,,,sync,POST /v1/run
+thomasnet/company,api,Thomasnet,formula,,,,0.002084,0.04168,,sync,POST /v1/run
+thomasnet/search,api,Thomasnet,formula,,,,0.002084,0.02084,,sync,POST /v1/run
+threads/communities,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/engagement,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/feed,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/followers,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/followers-list,api,Threads,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+threads/following-list,api,Threads,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+threads/location-posts,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/post-activity,api,Threads,formula,,,,0.001896,0.001896,,sync,POST /v1/run
+threads/posts-batch,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/profiles-batch,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/search-suggest,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/suggested-profiles,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/thread,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/topic-posts,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/trend-posts,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/trending,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
+threads/user-media,api,Threads,formula,,,,0.001,0.001,,sync,POST /v1/run
 threads/web/post-detail,api,Threads,per_call,0.002,,,,,,sync,POST /v1/run
 threads/web/post-detail-v2,api,Threads,per_call,0.002,,,,,,sync,POST /v1/run
 threads/web/post-detail-v3,api,Threads,per_call,0.002,,,,,,sync,POST /v1/run
@@ -3606,6 +4158,8 @@ threads/web/user-info-by-id,api,Threads,per_call,0.002,,,,,yes,sync,POST /v1/run
 threads/web/user-posts,api,Threads,per_call,0.002,,,,,yes,sync,POST /v1/run
 threads/web/user-replies,api,Threads,per_call,0.002,,,,,,sync,POST /v1/run
 threads/web/user-reposts,api,Threads,per_call,0.002,,,,,,sync,POST /v1/run
+thumbtack/reviews,api,Thumbtack,per_call,0.01,,,,,,sync,POST /v1/run
+thumbtack/search,api,Thumbtack,per_call,0.01,,,,,,sync,POST /v1/run
 tieba/comments,api,Baidu Tieba,formula,,,,0.024063,0.024063,,sync,POST /v1/run
 tieba/forum-posts,api,Baidu Tieba,formula,,,,0.063063,0.063063,,sync,POST /v1/run
 tieba/search,api,Baidu Tieba,formula,,,,0.042063,0.042063,,sync,POST /v1/run
@@ -3708,6 +4262,7 @@ tiktok/creator/video-audience-stats,api,TikTok,per_call,0.001,,,,,,sync,POST /v1
 tiktok/creator/video-detailed-stats,api,TikTok,per_call,0.001,,,,,,sync,POST /v1/run
 tiktok/creator/video-list-analytics,api,TikTok,per_call,0.001,,,,,,sync,POST /v1/run
 tiktok/creator/video-to-product-stats,api,TikTok,per_call,0.001,,,,,,sync,POST /v1/run
+tiktok/discover,api,TikTok,per_call,0.01,,,,,,sync,POST /v1/run
 tiktok/followers,api,TikTok,usage_based,,,,0.0008,0.0008,,sync,POST /v1/run
 tiktok/following,api,TikTok,usage_based,,,,0.0008,0.0008,,sync,POST /v1/run
 tiktok/hashtag-videos,api,TikTok,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
@@ -3737,6 +4292,7 @@ tiktok/song-videos,api,TikTok,usage_based,,,,0.0006,0.0006,,sync,POST /v1/run
 tiktok/top-ads-search,api,TikTok,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 tiktok/trending-feed,api,TikTok,usage_based,,,,0.0008,0.0008,,sync,POST /v1/run
 tiktok/trending-hashtags,api,TikTok,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+tiktok/trending-hashtags-history,api,TikTok,formula,,,,0.001209,0.001209,,sync,POST /v1/run
 tiktok/user-post,api,TikTok,per_call,0.014286,,,,,,sync,POST /v1/run
 tiktok/user-stories,api,TikTok,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 tiktok/video,api,TikTok,usage_based,,,,0.0004,0.0004,,sync,POST /v1/run
@@ -3828,7 +4384,11 @@ toutiao/app/comments,api,Toutiao,per_call,0.001,,,,,,sync,POST /v1/run
 toutiao/app/user-id,api,Toutiao,per_call,0.001,,,,,,sync,POST /v1/run
 toutiao/app/user-info,api,Toutiao,per_call,0.001,,,,,yes,sync,POST /v1/run
 toutiao/app/video-info,api,Toutiao,per_call,0.001,,,,,yes,sync,POST /v1/run
+toutiao/comment-replies,api,Toutiao,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+toutiao/hot,api,Toutiao,formula,,,,0.009959,0.009959,,sync,POST /v1/run
+toutiao/profile-search,api,Toutiao,formula,,,,0.001,0.005,,sync,POST /v1/run
 toutiao/search,api,Toutiao,per_call,0.071429,,,,,,sync,POST /v1/run
+toutiao/user-posts,api,Toutiao,formula,,,,0.001,0.005,,sync,POST /v1/run
 toutiao/web/article-info,api,Toutiao,per_call,0.001,,,,,,sync,POST /v1/run
 toutiao/web/video-info,api,Toutiao,per_call,0.001,,,,,,sync,POST /v1/run
 trader-joes/product,api,Trader Joe's,per_call,0.01,,,,,,sync,POST /v1/run
@@ -3898,6 +4458,8 @@ trustpilot/company-reviews,api,Trustpilot,usage_based,,,,0.0008,0.0008,,sync,POS
 trustpilot/search-companies,api,Trustpilot,per_call,0.03,,,,,,async,POST /v1/run
 truth-social/post,api,Truth Social,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 truth-social/profile,api,Truth Social,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
+truth-social/replies,api,Truth Social,formula,,,,0.002084,0.01042,,sync,POST /v1/run
+truth-social/trending,api,Truth Social,formula,,,,0.002084,0.01042,,sync,POST /v1/run
 truth-social/user-posts,api,Truth Social,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 tumblr/community-search,api,Tumblr,formula,,,,0.002521,0.002521,,sync,POST /v1/run
 tumblr/post-detail,api,Tumblr,formula,,,,0.001,0.001,,sync,POST /v1/run
@@ -3915,6 +4477,7 @@ twitch/list-channel-videos,api,Twitch,formula,,,,0.01,0.01,,sync,POST /v1/run
 twitch/live-streams,api,Twitch,per_call,0.03,,,,,,sync,POST /v1/run
 twitch/search-streamers,api,Twitch,per_call,0.03,,,,,,sync,POST /v1/run
 twitch/streamer-profile,api,Twitch,per_call,0.03,,,,,,sync,POST /v1/run
+twitch/top-games,api,Twitch,formula,,,,0.002084,0.04168,,sync,POST /v1/run
 twitter/article,api,X (Twitter),usage_based,,,,0.00054,0.00054,,sync,POST /v1/run
 twitter/bulk/tweet-search,api,Twitter,usage_based,,,,0.0006,0.0006,,async,POST /v1/run
 twitter/community,api,X (Twitter),usage_based,,,,0.0001,0.0001,,sync,POST /v1/run
@@ -3971,6 +4534,7 @@ twitter/web/user-tweet-replies,api,Twitter,per_call,0.001,,,,,,sync,POST /v1/run
 typesafe/jev-1.13,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completions
 typesafe/jev-1.14,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completions
 typesafe/jev-1.16,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completions
+uber-eats/search,api,Uber Eats,per_call,0.01,,,,,,sync,POST /v1/run
 un-comtrade/data-availability,api,UN Comtrade,formula,,,,0.01,0.01,,sync,POST /v1/run
 un-comtrade/dataset-metadata,api,UN Comtrade,formula,,,,0.01,0.01,,sync,POST /v1/run
 un-comtrade/mbs-series,api,UN Comtrade,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -4005,7 +4569,21 @@ upspring/advertisers-search,api,Upspring,formula,,,,0.05,0.05,,sync,POST /v1/run
 upspring/advertisers-similar,api,Upspring,formula,,,,0.05,0.05,,sync,POST /v1/run
 upspring/taxonomy-vertical,api,Upspring,formula,,,,0.001,0.001,,sync,POST /v1/run
 upspring/taxonomy-verticals,api,Upspring,formula,,,,0.001,0.001,,sync,POST /v1/run
+upwork/freelancers,api,Upwork,formula,,,,0.002084,0.04168,,sync,POST /v1/run
+upwork/job-detail,api,Upwork,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 upwork/jobs,api,Upwork,usage_based,,,,0.007,0.007,,sync,POST /v1/run
+us-regulations/agencies,api,US Regulations,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+us-regulations/agency-stats,api,US Regulations,formula,,,,0.045,0.045,,sync,POST /v1/run
+us-regulations/cfr-part,api,US Regulations,formula,,,,0.031667,0.031667,,sync,POST /v1/run
+us-regulations/cfr-section,api,US Regulations,formula,,,,0.002876,0.002876,,sync,POST /v1/run
+us-regulations/document-detail,api,US Regulations,formula,,,,0.001667,0.001667,,sync,POST /v1/run
+us-regulations/open-comments,api,US Regulations,formula,,,,0.033584,0.033584,,sync,POST /v1/run
+us-regulations/presidential-documents,api,US Regulations,formula,,,,0.033584,0.033584,,sync,POST /v1/run
+us-regulations/public-inspection,api,US Regulations,formula,,,,0.033584,0.033584,,sync,POST /v1/run
+us-regulations/publication-trend,api,US Regulations,formula,,,,0.045,0.045,,sync,POST /v1/run
+us-regulations/sanctions-detail,api,US Regulations,formula,,,,0.002396,0.002396,,sync,POST /v1/run
+us-regulations/sanctions-vessels,api,US Regulations,formula,,,,0.002501,0.002501,,sync,POST /v1/run
+us-regulations/search,api,US Regulations,formula,,,,0.033584,0.033584,,sync,POST /v1/run
 usaspending/agencies-agency,api,USAspending,formula,,,,0.01,0.01,,sync,POST /v1/run
 usaspending/awards-award,api,USAspending,formula,,,,0.01,0.01,,sync,POST /v1/run
 usaspending/awards-award-search,api,USAspending,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -4037,6 +4615,25 @@ veed/clean-audio,audio,VEED,formula,,,,0.0125,0.0125,,async,POST /v1/run
 veed/fabric/2.0,video,VEED,formula,,,,36,36,,async,POST /v1/run
 veed/lipsync/2.0,video,VEED,formula,,,,0.35,0.35,,async,POST /v1/run
 veed/reframe,video,VEED,formula,,,,5,5,,async,POST /v1/run
+vehicle-data/complaint-stats,api,Vehicle Data,formula,,,,0.045,0.045,,sync,POST /v1/run
+vehicle-data/complaints,api,Vehicle Data,formula,,,,0.024,0.024,,sync,POST /v1/run
+vehicle-data/dimensions,api,Vehicle Data,formula,,,,0.045,0.045,,sync,POST /v1/run
+vehicle-data/investigations,api,Vehicle Data,formula,,,,0.072,0.072,,sync,POST /v1/run
+vehicle-data/makes,api,Vehicle Data,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+vehicle-data/manufacturer-detail,api,Vehicle Data,formula,,,,0.002876,0.002876,,sync,POST /v1/run
+vehicle-data/manufacturer-wmis,api,Vehicle Data,formula,,,,0.003,0.003,,sync,POST /v1/run
+vehicle-data/manufacturers,api,Vehicle Data,formula,,,,0.288,0.288,,sync,POST /v1/run
+vehicle-data/models,api,Vehicle Data,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+vehicle-data/recall-detail,api,Vehicle Data,formula,,,,0.001188,0.001188,,sync,POST /v1/run
+vehicle-data/recall-stats,api,Vehicle Data,formula,,,,0.045,0.045,,sync,POST /v1/run
+vehicle-data/recalls,api,Vehicle Data,formula,,,,0.024,0.024,,sync,POST /v1/run
+vehicle-data/safety-ratings,api,Vehicle Data,formula,,,,0.02302,0.02302,,sync,POST /v1/run
+vehicle-data/vehicle-types,api,Vehicle Data,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+vehicle-data/vehicle-variables,api,Vehicle Data,formula,,,,0.0045,0.0045,,sync,POST /v1/run
+vehicle-data/vin-batch-decode,api,Vehicle Data,formula,,,,0.018584,0.018584,,sync,POST /v1/run
+vehicle-data/vin-decode,api,Vehicle Data,formula,,,,0.001,0.001,,sync,POST /v1/run
+vehicle-data/vin-safety-summary,api,Vehicle Data,formula,,,,0.012,0.012,,sync,POST /v1/run
+vehicle-data/wmi-decode,api,Vehicle Data,formula,,,,0.003,0.003,,sync,POST /v1/run
 velabreakout/breakouts,api,Vela Breakout,per_call,0.02,,,,,,async,POST /v1/run
 velabreakout/company,api,Vela Breakout,per_call,0.01,,,,,,async,POST /v1/run
 velabreakout/groups,api,Vela Breakout,formula,,,,0,0,,async,POST /v1/run
@@ -4070,11 +4667,27 @@ vk/community-posts,api,VK,formula,,,,0.018,0.018,,sync,POST /v1/run
 vk/user-posts,api,VK,formula,,,,0.007645,0.038225,,sync,POST /v1/run
 vk/video-search,api,VK,formula,,,,0.024,0.12,,sync,POST /v1/run
 vrbo/listing,api,Vrbo,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+vrbo/property,api,Vrbo,per_call,0.01,,,,,,sync,POST /v1/run
 vrbo/search,api,Vrbo,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+vulnerabilities/advisory-detail,api,Vulnerabilities,formula,,,,0.001146,0.001146,,sync,POST /v1/run
+vulnerabilities/cve-detail,api,Vulnerabilities,formula,,,,0.001667,0.001667,,sync,POST /v1/run
+vulnerabilities/cve-history,api,Vulnerabilities,formula,,,,0.045,0.045,,sync,POST /v1/run
+vulnerabilities/cve-triage,api,Vulnerabilities,formula,,,,0.001791,0.001791,,sync,POST /v1/run
+vulnerabilities/epss-history,api,Vulnerabilities,formula,,,,0.039042,0.039042,,sync,POST /v1/run
+vulnerabilities/epss-scores,api,Vulnerabilities,formula,,,,0.001249,0.001249,,sync,POST /v1/run
+vulnerabilities/epss-top,api,Vulnerabilities,formula,,,,0.025188,0.025188,,sync,POST /v1/run
+vulnerabilities/kev-vendors,api,Vulnerabilities,formula,,,,0.045,0.045,,sync,POST /v1/run
+vulnerabilities/kev-weaknesses,api,Vulnerabilities,formula,,,,0.045,0.045,,sync,POST /v1/run
+vulnerabilities/packages-batch,api,Vulnerabilities,formula,,,,0.001,0.001,,sync,POST /v1/run
+vulnerabilities/product-search,api,Vulnerabilities,formula,,,,0.038395,0.038395,,sync,POST /v1/run
+walmart/bestsellers,api,Walmart,formula,,,,0.001,0.001,,sync,POST /v1/run
+walmart/categories,api,Walmart,formula,,,,0.001,0.001,,sync,POST /v1/run
+walmart/category-products,api,Walmart,formula,,,,0.001,0.001,,sync,POST /v1/run
 walmart/product,api,Walmart,usage_based,,,,0.001,0.001,,sync,POST /v1/run
 walmart/product-reviews,api,Walmart,per_call,0.015,,,,,,async,POST /v1/run
 walmart/scrape/product,api,Walmart,per_call,0.01,,,,,,async,POST /v1/run
 walmart/search,api,Walmart,per_call,0.015,,,,,,async,POST /v1/run
+walmart/search-suggest,api,Walmart,formula,,,,0.001,0.001,,sync,POST /v1/run
 walmart/seller,api,Walmart,per_call,0.01,,,,,,sync,POST /v1/run
 watsons/scrape/category,api,Watsons,per_call,0.021,,,,,,async,POST /v1/run
 waveinflu/creator-search,api,Waveinflu,formula,,,,0.004977,0.4977,,sync,POST /v1/run
@@ -4085,6 +4698,10 @@ wayback-machine/history,api,Internet Archive,formula,,,,0.01,0.01,,sync,POST /v1
 wayback-machine/oldest,api,Internet Archive,formula,,,,0.01,0.01,,sync,POST /v1/run
 wayfair/search,api,Wayfair,per_call,0.00015,,,,,,async,POST /v1/run
 weather-underground/historical-airport-temperature-series,api,Weather Underground,per_call,0.01,,,,,,async,POST /v1/run
+web-reader/check-robots,api,Web Reader,formula,,,,0.001,0.001,,sync,POST /v1/run
+web-reader/crawl-site,api,Web Reader,formula,,,,0.002937,0.002937,,sync,POST /v1/run
+web-reader/read-url,api,Web Reader,formula,,,,0.001,0.001,,sync,POST /v1/run
+web-reader/read-urls,api,Web Reader,formula,,,,0.001791,0.001791,,sync,POST /v1/run
 web3-career/company-jobs,api,Web3.career,per_call,0.01,,,,,,async,POST /v1/run
 web3-career/intelligence-report,api,Web3.career,per_call,0.01,,,,,,async,POST /v1/run
 web3-career/job-detail,api,Web3.career,per_call,0.01,,,,,,async,POST /v1/run
@@ -4118,10 +4735,14 @@ wechat-channels/video-sub-comment,api,WeChat Channels,per_call,0.021429,,,,,,syn
 wechat-channels/video-title,api,WeChat Channels,per_call,0.021429,,,,,,sync,POST /v1/run
 wechat-mp/account-basic-info,api,WeChat MP,per_call,0.142857,,,,,,sync,POST /v1/run
 wechat-mp/account-history-articles,api,WeChat MP,per_call,0.042857,,,,,,sync,POST /v1/run
+wechat-mp/account-principal,api,WeChat MP,formula,,,,0.008334,0.008334,,sync,POST /v1/run
+wechat-mp/account-search,api,WeChat MP,formula,,,,0.024,0.48,,sync,POST /v1/run
 wechat-mp/article-comment,api,WeChat MP,per_call,0.028571,,,,,,sync,POST /v1/run
 wechat-mp/article-detail,api,WeChat MP,per_call,0.021429,,,,,,sync,POST /v1/run
 wechat-mp/article-metrics,api,WeChat MP,per_call,0.021429,,,,,,sync,POST /v1/run
+wechat-mp/article-search,api,WeChat MP,formula,,,,0.012,0.06,,sync,POST /v1/run
 wechat-mp/convert-article-link,api,WeChat MP,per_call,0.014286,,,,,,sync,POST /v1/run
+wechat-mp/mini-program-search,api,WeChat MP,formula,,,,0.008334,0.008334,,sync,POST /v1/run
 wechat-mp/search-suggestions,api,WeChat MP,per_call,0.114286,,,,,,sync,POST /v1/run
 wechat-mp/search-wechat-index,api,WeChat MP,per_call,0.114286,,,,,,sync,POST /v1/run
 wechat-mp/v2/account-articles,api,WeChat MP,per_call,0.01,,,,,,sync,POST /v1/run
@@ -4139,6 +4760,7 @@ wechat-search/search-article,api,WeChat Search,per_call,0.114286,,,,,,sync,POST 
 wechat-search/search-miniprogram,api,WeChat Search,per_call,0.114286,,,,,,sync,POST /v1/run
 wechat-search/v2/search,api,WeChat Search,per_call,0.01,,,,,,sync,POST /v1/run
 wechat-search/v2/search-videos,api,WeChat Search,per_call,0.01,,,,,,sync,POST /v1/run
+weibo/ai-search-index,api,Weibo,formula,,,,0.009,0.009,,sync,POST /v1/run
 weibo/app/ai-smart-search,api,Weibo,per_call,0.001,,,,,,sync,POST /v1/run
 weibo/app/home-recommend-feed,api,Weibo,per_call,0.001,,,,,,sync,POST /v1/run
 weibo/app/hot-search,api,Weibo,per_call,0.001,,,,,yes,sync,POST /v1/run
@@ -4160,15 +4782,28 @@ weibo/app/user-timeline,api,Weibo,per_call,0.001,,,,,yes,sync,POST /v1/run
 weibo/app/user-videos,api,Weibo,per_call,0.001,,,,,,sync,POST /v1/run
 weibo/app/video-detail,api,Weibo,per_call,0.001,,,,,yes,sync,POST /v1/run
 weibo/app/video-featured-feed,api,Weibo,per_call,0.001,,,,,,sync,POST /v1/run
+weibo/article-detail,api,Weibo,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+weibo/channel-videos,api,Weibo,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 weibo/fans,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
 weibo/followers,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
 weibo/hot-search,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
+weibo/keyword-stats,api,Weibo,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+weibo/keyword-trend,api,Weibo,formula,,,,0.045,0.045,,sync,POST /v1/run
+weibo/live-room,api,Weibo,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+weibo/live-rooms,api,Weibo,formula,,,,0.045,0.045,,sync,POST /v1/run
 weibo/post-comments,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
 weibo/search-all,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
+weibo/topic-info,api,Weibo,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+weibo/topic-trend,api,Weibo,formula,,,,0.045,0.045,,sync,POST /v1/run
+weibo/trending-detail,api,Weibo,formula,,,,0.025001,0.025001,,sync,POST /v1/run
+weibo/trending-today,api,Weibo,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 weibo/tv-component,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
+weibo/user-about,api,Weibo,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 weibo/user-detail,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
 weibo/user-post,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
+weibo/user-super-topics,api,Weibo,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 weibo/user-video-list,api,Weibo,per_call,0.014286,,,,,,sync,POST /v1/run
+weibo/video-channels,api,Weibo,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 weibo/web-v2/advanced-search,api,Weibo,per_call,0.001,,,,,yes,sync,POST /v1/run
 weibo/web-v2/ai-related-search,api,Weibo,per_call,0.001,,,,,,sync,POST /v1/run
 weibo/web-v2/ai-search,api,Weibo,per_call,0.001,,,,,,sync,POST /v1/run
@@ -4215,8 +4850,13 @@ wellfound/trending-jobs,api,Wellfound,per_call,0.01,,,,,,async,POST /v1/run
 wellfound/trending-startups,api,Wellfound,per_call,0.02,,,,,,async,POST /v1/run
 whole-foods/product,api,Whole Foods Market,per_call,0.00015,,,,,,async,POST /v1/run
 whole-foods/search,api,Whole Foods Market,per_call,0.00015,,,,,,async,POST /v1/run
+wikipedia/article,api,Wikipedia,formula,,,,0.001791,0.001791,,sync,POST /v1/run
+wikipedia/article-search,api,Wikipedia,formula,,,,0.11975,0.11975,,sync,POST /v1/run
+wikipedia/category-members,api,Wikipedia,formula,,,,0.129583,0.129583,,sync,POST /v1/run
+wikipedia/langlinks,api,Wikipedia,formula,,,,0.001062,0.001062,,sync,POST /v1/run
 wikipedia/reference-languages,api,Wikipedia,formula,,,,0.001,0.001,,sync,POST /v1/run
 wikipedia/reference-projects,api,Wikipedia,formula,,,,0.001,0.001,,sync,POST /v1/run
+wikipedia/summary,api,Wikipedia,formula,,,,0.001,0.001,,sync,POST /v1/run
 wikipedia/wikidata-item,api,Wikipedia,formula,,,,0.002,0.002,,sync,POST /v1/run
 wikipedia/wikidata-labels,api,Wikipedia,formula,,,,0.002,0.002,,sync,POST /v1/run
 wikipedia/wikidata-property,api,Wikipedia,formula,,,,0.002,0.002,,sync,POST /v1/run
@@ -4293,8 +4933,15 @@ xe/live-exchange-rate,api,XE,per_call,0.03,,,,,,sync,POST /v1/run
 xe/live-rates,api,XE,formula,,,,0.01,0.01,,sync,POST /v1/run
 xe/popular-currency-pairings,api,XE,per_call,0.03,,,,,,sync,POST /v1/run
 xe/rate-history,api,XE,formula,,,,0.01,0.01,,sync,POST /v1/run
+xianyu/channel-feed,api,Xianyu,formula,,,,0.045,0.045,,sync,POST /v1/run
+xianyu/home-feed,api,Xianyu,formula,,,,0.002979,0.002979,,sync,POST /v1/run
 xianyu/item/detail,api,Xianyu,per_call,0.028571,,,,,,sync,POST /v1/run
+xianyu/search-suggest,api,Xianyu,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 xianyu/search/items,api,Xianyu,per_call,0.028571,,,,,,sync,POST /v1/run
+xianyu/seller-info,api,Xianyu,formula,,,,0.004791,0.004791,,sync,POST /v1/run
+xianyu/seller-items,api,Xianyu,formula,,,,0.002979,0.002979,,sync,POST /v1/run
+xianyu/seller-reviews,api,Xianyu,formula,,,,0.024,0.024,,sync,POST /v1/run
+xianyu/trending-searches,api,Xianyu,formula,,,,0.001209,0.001209,,sync,POST /v1/run
 xiaohongshu/app-v2/creator-hot-inspiration-feed,api,Xiaohongshu,per_call,0.01,,,,,,sync,POST /v1/run
 xiaohongshu/app-v2/creator-inspiration-feed,api,Xiaohongshu,per_call,0.01,,,,,,sync,POST /v1/run
 xiaohongshu/app-v2/image-note-detail,api,Xiaohongshu,per_call,0.01,,,,,,sync,POST /v1/run
@@ -4317,9 +4964,12 @@ xiaohongshu/app-v2/video-note-detail,api,Xiaohongshu,per_call,0.01,,,,,,sync,POS
 xiaohongshu/creator-hot-inspiration-feed,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
 xiaohongshu/ec/product-detail,api,Xiaohongshu,per_call,0.028571,,,,,,sync,POST /v1/run
 xiaohongshu/ec/search-products,api,Xiaohongshu,per_call,0.028571,,,,,,sync,POST /v1/run
+xiaohongshu/followers-list,api,Xiaohongshu,formula,,,,0.008334,0.008334,,sync,POST /v1/run
+xiaohongshu/following-list,api,Xiaohongshu,formula,,,,0.008334,0.008334,,sync,POST /v1/run
 xiaohongshu/hot-search,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
 xiaohongshu/note-comment,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
 xiaohongshu/note-detail,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
+xiaohongshu/note-location,api,Xiaohongshu,formula,,,,0.008334,0.008334,,sync,POST /v1/run
 xiaohongshu/pgy-v2/blogger-user-id,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
 xiaohongshu/pgy-v2/blogger-v2,api,Xiaohongshu,per_call,0.071429,,,,,,sync,POST /v1/run
 xiaohongshu/pgy-v2/content-square-search-note-v2,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
@@ -4356,6 +5006,7 @@ xiaohongshu/pgy/note-detail,api,Xiaohongshu,per_call,0.02,,,,,,sync,POST /v1/run
 xiaohongshu/search-note,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
 xiaohongshu/search-recommend,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
 xiaohongshu/search-user,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
+xiaohongshu/transcript,api,Xiaohongshu,formula,,,,0.025001,0.025001,,sync,POST /v1/run
 xiaohongshu/user,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
 xiaohongshu/user-note-list,api,Xiaohongshu,per_call,0.021429,,,,,,sync,POST /v1/run
 xiaohongshu/web-v3/homefeed,api,Xiaohongshu,per_call,0.01,,,,,,sync,POST /v1/run
@@ -4393,17 +5044,26 @@ yahoo-auctions-jp/search-completed-listings,api,Yahoo! Auctions Japan,per_call,0
 yahoo-auctions-jp/search-listings,api,Yahoo! Auctions Japan,per_call,0.03,,,,,,sync,POST /v1/run
 yahoo-auctions-jp/seller,api,Yahoo! Auctions Japan,formula,,,,0.01,0.01,,sync,POST /v1/run
 yahoo-auctions-jp/suggest,api,Yahoo! Auctions Japan,formula,,,,0.01,0.01,,sync,POST /v1/run
+yahoo-finance/analyst,api,Yahoo Finance,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 yahoo-finance/closing-price,api,Yahoo Finance,usage_based,,,,0.00099,0.00099,,sync,POST /v1/run
 yahoo-finance/company-profile,api,Yahoo Finance,per_call,0.05,,,,,,async,POST /v1/run
+yahoo-finance/earnings,api,Yahoo Finance,formula,,,,0.012,0.012,,sync,POST /v1/run
+yahoo-finance/financials,api,Yahoo Finance,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 yahoo-finance/historical-data,api,Yahoo Finance,per_call,0.05,,,,,,async,POST /v1/run
+yahoo-finance/institutional-holdings,api,Yahoo Finance,formula,,,,0.012,0.012,,sync,POST /v1/run
+yahoo-finance/options,api,Yahoo Finance,formula,,,,0.002084,0.002084,,sync,POST /v1/run
 yahoo-finance/quote,api,Yahoo Finance,usage_based,,,,0.00099,0.00099,,sync,POST /v1/run
 yahoo-finance/search-tickers,api,Yahoo Finance,per_call,0.05,,,,,,async,POST /v1/run
+yahoo-finance/statistics,api,Yahoo Finance,formula,,,,0.012,0.012,,sync,POST /v1/run
 yahoo-finance/stock-news,api,Yahoo Finance,per_call,0.05,,,,,,async,POST /v1/run
+yahoo-finance/trending,api,Yahoo Finance,formula,,,,0.002084,0.04168,,sync,POST /v1/run
 yahoo/images,api,Yahoo,per_call,0.015,,,,,,sync,POST /v1/run
 yahoo/search,api,Yahoo,per_call,0.01,,,,,,sync,POST /v1/run
 yahoo/trends,api,Yahoo,per_call,0.01,,,,,,sync,POST /v1/run
 yahoo/videos,api,Yahoo,per_call,0.015,,,,,,sync,POST /v1/run
 yandex/images,api,Yandex,per_call,0.015,,,,,,sync,POST /v1/run
+yandex/market,api,Yandex,formula,,,,0.033584,0.16792,,sync,POST /v1/run
+yandex/reviews,api,Yandex,formula,,,,0.002084,0.02084,,sync,POST /v1/run
 yandex/search,api,Yandex,per_call,0.01,,,,,,sync,POST /v1/run
 yandex/videos,api,Yandex,per_call,0.015,,,,,,sync,POST /v1/run
 ycombinator/company,api,Y Combinator,per_call,0.01,,,,,,async,POST /v1/run
@@ -4422,6 +5082,9 @@ yellowpages/search-filters,api,Yellow Pages,per_call,0.03,,,,,,sync,POST /v1/run
 yelp/place,api,Yelp,per_call,0.01,,,,,,sync,POST /v1/run
 yelp/reviews,api,Yelp,per_call,0.00015,,,,,,sync,POST /v1/run
 yelp/search,api,Yelp,per_call,0.00015,,,,,yes,sync,POST /v1/run
+youku/channel-feed,api,Youku,formula,,,,0.096,0.096,,sync,POST /v1/run
+youku/episodes,api,Youku,formula,,,,0.036,0.036,,sync,POST /v1/run
+youku/search-suggest,api,Youku,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 youku/search-video,api,Youku,per_call,0.014286,,,,,,sync,POST /v1/run
 youku/user-detail,api,Youku,per_call,0.014286,,,,,,sync,POST /v1/run
 youku/video-detail,api,Youku,per_call,0.014286,,,,,,sync,POST /v1/run
@@ -4433,10 +5096,16 @@ youtube/channel-shorts,api,YouTube,per_call,0.014286,,,,,,sync,POST /v1/run
 youtube/channel-videos,api,YouTube,per_call,0.014286,,,,,,sync,POST /v1/run
 youtube/comment-replies,api,YouTube,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 youtube/community-post,api,YouTube,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+youtube/followers,api,YouTube,formula,,,,0.001,0.001,,sync,POST /v1/run
+youtube/game-lives,api,YouTube,formula,,,,0.045,0.045,,sync,POST /v1/run
+youtube/music-charts,api,YouTube,formula,,,,0.045,0.045,,sync,POST /v1/run
+youtube/music-new-releases,api,YouTube,formula,,,,0.045,0.045,,sync,POST /v1/run
 youtube/playlist,api,YouTube,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+youtube/recommended-shorts,api,YouTube,formula,,,,0.001188,0.001188,,sync,POST /v1/run
 youtube/search,api,YouTube,usage_based,,,,0.0005,0.0005,,sync,POST /v1/run
 youtube/search-hashtag,api,YouTube,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 youtube/search-shorts,api,YouTube,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+youtube/top-games,api,YouTube,formula,,,,0.045,0.045,,sync,POST /v1/run
 youtube/trending-shorts,api,YouTube,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 youtube/video,api,YouTube,usage_based,,,,0.0008,0.0008,,sync,POST /v1/run
 youtube/video-captions,api,YouTube,per_call,0.014286,,,,,,sync,POST /v1/run
@@ -4487,8 +5156,12 @@ z-ai/glm-5.3-flashx,llm,Z-Ai,per_token,,0.37,1.25,,,,sync,POST /v1/chat/completi
 z-ai/glm-5.4,llm,Z-Ai,per_token,,1.4,4.4,,,,sync,POST /v1/chat/completions
 z-image/turbo,image,Z-Image,per_call,0.015,,,,,,async,POST /v1/run
 zhihu/answer-list,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
+zhihu/collection-contents,api,Zhihu,formula,,,,0.045,0.045,,sync,POST /v1/run
+zhihu/question-comments,api,Zhihu,formula,,,,0.001,0.001,,sync,POST /v1/run
+zhihu/related-questions,api,Zhihu,formula,,,,0.001,0.001,,sync,POST /v1/run
 zhihu/search,api,Zhihu,per_call,0.028571,,,,,,sync,POST /v1/run
 zhihu/user-articles,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
+zhihu/user-columns,api,Zhihu,formula,,,,0.045,0.045,,sync,POST /v1/run
 zhihu/user-follow-collections,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
 zhihu/user-follow-columns,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
 zhihu/user-follow-topics,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
@@ -4496,6 +5169,7 @@ zhihu/user-followees,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
 zhihu/user-followers,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
 zhihu/user-included-articles,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
 zhihu/user-info,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
+zhihu/user-questions,api,Zhihu,formula,,,,0.045,0.045,,sync,POST /v1/run
 zhihu/web/ai-search-stream,api,Zhihu,per_call,0.005,,,,,,sync,POST /v1/run
 zhihu/web/answer-detail,api,Zhihu,per_call,0.001,,,,,yes,sync,POST /v1/run
 zhihu/web/article-search-v3,api,Zhihu,per_call,0.001,,,,,yes,sync,POST /v1/run
@@ -4559,6 +5233,7 @@ zhuanzhuan/seller-info,api,Zhuanzhuan,formula,,,,0.009,0.009,,sync,POST /v1/run
 zhuanzhuan/seller-items,api,Zhuanzhuan,formula,,,,0.045,0.045,,sync,POST /v1/run
 zhuanzhuan/trending-searches,api,Zhuanzhuan,formula,,,,0.0045,0.0045,,sync,POST /v1/run
 zillow/agent-profile,api,Zillow,per_call,0.0008,,,,,yes,sync,POST /v1/run
+zillow/agents,api,Zillow,formula,,,,0.002084,0.02084,,sync,POST /v1/run
 zillow/mortgage-rates,api,Zillow,per_call,0.05,,,,,,async,POST /v1/run
 zillow/open-houses,api,Zillow,per_call,0.03,,,,,,async,POST /v1/run
 zillow/property-details,api,Zillow,per_call,0.0008,,,,,yes,sync,POST /v1/run

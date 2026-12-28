@@ -1,0 +1,59 @@
+{
+  "name": "spotify/user",
+  "display_name": "Spotify User Profile Details",
+  "type": "api",
+  "vendor": "Spotify",
+  "vendor_slug": "spotify",
+  "description": "Get public profile information, verification status, and public playlists for a Spotify user account using their username or profile URL.",
+  "tags": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/spotify/user"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "spotify",
+        "description": "A Spotify username, such as spotify, or an open.spotify.com/user/<username> link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Spotify User Profile Details API\n\nThis endpoint retrieves profile details for a specified Spotify user, including display name, avatar, verification status, and up to 10 public playlists. It requires a Spotify username or a full user profile URL as the primary input. Non-existent accounts return empty results.\n\n## Use cases\n\n- Display public user profiles and avatar images within third-party music dashboards.\n- Monitor popular public playlists curated by brand accounts and curators.\n- Check verification status for music influencers and artist profiles.\n- Extract follower counts for top playlists belonging to specific Spotify accounts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/spotify/user\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"spotify\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A Spotify username, such as spotify, or an open.spotify.com/user/<username> link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user\",\n  \"platform\": \"spotify\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T14:55:37+00:00\",\n    \"image_url\": \"https://i.scdn.co/image/ab6775700000ee8555c25988a6ac314394d3fbf5\",\n    \"is_verified\": true,\n    \"name\": \"Spotify\",\n    \"platform\": \"spotify\",\n    \"playlists\": [\n      {\n        \"follower_count\": 33369142,\n        \"id\": \"37i9dQZF1DXcBWIGoYBM5M\",\n        \"image_url\": \"https://i.scdn.co/image/ab67706f000000029b225159885d147e0f77859c\",\n        \"name\": \"Today’s Top Hits\",\n        \"url\": \"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M\"\n      }\n    ],\n    \"url\": \"https://open.spotify.com/user/spotify\",\n    \"username\": \"spotify\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.username` | The unique handle identifying the Spotify user. |\n| `results.name` | The display name shown on the user's profile. |\n| `results.image_url` | The direct link to the user's avatar image. |\n| `results.is_verified` | A boolean flag showing whether the user account has a verified badge. |\n| `results.url` | The full web link to the user profile on Spotify. |\n| `results.playlists[].id` | The unique identifier for a public playlist. |\n| `results.playlists[].name` | The title of the public playlist. |\n| `results.playlists[].follower_count` | The total number of followers for the public playlist. |\n| `results.playlists[].image_url` | The direct link to the cover artwork for the playlist. |\n| `results.playlists[].url` | The full web link to the playlist on Spotify. |\n\n## Notes\n\n- Accepts either a plain Spotify username or a full open.spotify.com user URL.\n- Returns at most 10 public playlists in the initial playlist list.\n- Follower count and following count appear only when visible on the platform.\n- Querying a user that does not exist returns an empty result object.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/spotify/user",
+  "created_at": "2026-12-27T13:28:09.976Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "academic-data/data-repositories",
+  "display_name": "Academic Data Data Repositories",
+  "type": "api",
+  "vendor": "Academic Data",
+  "vendor_slug": "academic-data",
+  "description": "List and search research data repositories by keyword across repository names and registered domains.",
+  "tags": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/academic-data/data-repositories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Words from the repository name or its domain, such as zenodo or marine; every repository when left out."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Academic Data Data Repositories API\n\nThis endpoint returns records for research data repositories, including repository names, identifiers, web domains, and client types. Requests accept an optional keyword to filter by name or domain, or no parameters to browse all entries. Results return up to 20 items per page.\n\n## Use cases\n\n- Find data repositories associated with a specific institutional domain.\n- Locate topic-specific research repositories using keyword terms.\n- Compile a directory of repository identifiers and homepage URLs.\n- Analyze registry additions across different client types and join years.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/academic-data/data-repositories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Words from the repository name or its domain, such as zenodo or marine; every repository when left out. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"data_repositories\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.FY56nwVD0MzRfeJTr7lwzZWTpR0vci55vYcfaLz8EsucN_XFFpPRDgAY75s2EIN4uHZx_OF902pj1toDGmENkybalVW6wYXPy9sE0PK2LeOGzBVPPxntf-prJST06g8dwIcOGifafCtmOKmCWC-xXh4nh...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"academic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Metadata provided by DataCite (https://datacite.org) under CC0; abstracts excluded.\",\n      \"client_type\": \"periodical\",\n      \"collected_at\": \"2026-12-27T14:44:33+00:00\",\n      \"domains\": \"sanad.iau.ir\",\n      \"joined_year\": 2026,\n      \"license\": \"CC0-1.0\",\n      \"name\": \"\\\"Developmental Psychology: Iranian Psychologists - روانشناسی تحولی: روانشناسان ایرانی \\\"\",\n      \"platform\": \"academic_data\",\n      \"rank\": 1,\n      \"repository_id\": \"rhtq.rjxpkl\",\n      \"source\": \"datacite\",\n      \"symbol\": \"RHTQ.RJXPKL\",\n      \"total_count\": 4674,\n      \"updated_at\": \"2026-06-30T10:15:28+00:00\",\n      \"url\": \"https://sanad.iau.ir/journal/jip/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].repository_id` | Unique identifier assigned to the repository. |\n| `results[].name` | Official name of the research data repository or publication client. |\n| `results[].client_type` | Category of the registered entity, such as repository or periodical. |\n| `results[].domains` | Registered web domains linked to the repository. |\n| `results[].joined_year` | Calendar year the repository entered the registry. |\n| `results[].url` | Direct web address of the repository. |\n| `results[].symbol` | Symbol code assigned to the repository in the registry. |\n| `next_page_token` | Token string passed into page_token on the following call to retrieve the next page. |\n\n## Notes\n\n- Leaving the keyword parameter empty returns all repositories.\n- Each request returns up to 20 repository records.\n- To access subsequent pages, pass the received next_page_token into page_token while keeping other parameters identical.\n- The final page of results omits next_page_token.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/academic-data/data-repositories",
+  "created_at": "2026-12-27T12:42:49.11Z"
+}

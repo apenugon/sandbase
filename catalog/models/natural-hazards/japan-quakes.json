@@ -1,0 +1,64 @@
+{
+  "name": "natural-hazards/japan-quakes",
+  "display_name": "Natural Hazards Japan Earthquake Reports",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "List recent earthquake reports across Japan with intensity measurements, with options to filter by epicenter keyword and minimum magnitude.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/japan-quakes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Epicenter name in Japanese or English, such as Ibaraki. Optional."
+      },
+      "min_magnitude": {
+        "type": "string",
+        "description": "Smallest magnitude, 0 to 10, such as 5. Optional."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.048)",
+    "formula_variables": [],
+    "reference_price": 0.048,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.048
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Japan Earthquake Reports API\n\nThis endpoint returns the latest earthquake reports in Japan, detailing magnitude, epicenter locations, and maximum seismic intensity. Requests can filter results using Japanese or English location keywords and a minimum magnitude value. Each record includes a report identifier that links to detailed intensity reports.\n\n## Use cases\n\n- Display recent seismic events on an interactive map of Japan.\n- Filter for tremors above a specific magnitude threshold to notify regional monitoring teams.\n- Collect report identifiers to retrieve in-depth event data from subsequent endpoints.\n- Track historical tremor frequency across specific Japanese prefectures for research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/japan-quakes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Epicenter name in Japanese or English, such as Ibaraki. Optional. |\n| `min_magnitude` | string | No | Smallest magnitude, 0 to 10, such as 5. Optional. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"japan_quakes\",\n  \"count\": 20,\n  \"platform\": \"natural_hazards\",\n  \"results\": [\n    {\n      \"attribution\": \"Source: Japan Meteorological Agency website (https://www.jma.go.jp/). Data processed and formatted by this API.\",\n      \"collected_at\": \"2026-12-27T14:54:02+00:00\",\n      \"coordinates_code\": \"+32.6+130.7+0/\",\n      \"epicenter\": \"熊本県熊本地方\",\n      \"epicenter_en\": \"Kumamoto Region, Kumamoto Prefecture\",\n      \"event_id\": \"20261227221335\",\n      \"license\": \"CC-BY-4.0-compatible\",\n      \"magnitude\": 1.9,\n      \"max_intensity\": \"1\",\n      \"occurred_at\": \"2026-12-27T13:13:00+00:00\",\n      \"platform\": \"natural_hazards\",\n      \"rank\": 1,\n      \"report_at\": \"2026-12-27T13:20:00+00:00\",\n      \"report_id\": \"20261227222007_20261227221335_VXSE5k_1.json\",\n      \"source\": \"jma\",\n      \"title\": \"震源・震度情報\",\n      \"title_en\": \"Earthquake and Seismic Intensity Information\",\n      \"total_count\": 199\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of earthquake reports returned in the response. |\n| `results[].report_id` | Unique identifier for the earthquake report. |\n| `results[].event_id` | Identifier assigned to the specific seismic event. |\n| `results[].epicenter` | Epicenter location name in Japanese. |\n| `results[].epicenter_en` | Epicenter location name in English. |\n| `results[].magnitude` | Calculated magnitude value of the earthquake. |\n| `results[].max_intensity` | Maximum observed seismic intensity on the Japanese Shindo scale. |\n| `results[].occurred_at` | Timestamp indicating when the earthquake occurred. |\n| `results[].coordinates_code` | Hypocenter latitude, longitude, and depth encoded as a coordinate string. |\n\n## Notes\n\n- Pagination is not supported; the endpoint returns at most 20 recent records.\n- Setting the limit parameter restricts the count of returned items but does not alter available results.\n- The keyword parameter accepts epicenter names in either English or Japanese.\n- The min_magnitude parameter accepts values between 0 and 10 as strings.\n\n## Pricing\n\n$0.048 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/japan-quakes",
+  "created_at": "2026-12-27T13:19:39.946Z"
+}

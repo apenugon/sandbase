@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/user-following-boards",
+  "display_name": "Pinterest Followed Boards by Account",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List the Pinterest boards that a specific user follows using their username. Returns board metadata, follower counts, pin totals, and owner details.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/user-following-boards"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "ohjoy",
+        "description": "The username from the profile link pinterest.com/<username>/, with or without a leading @. An account that does not exist returns an empty result."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same. Each page is one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinterest Followed Boards by Account API\n\nThis endpoint returns the collection of Pinterest boards followed by a given user account. It requires a Pinterest username and supports pagination for accounts following multiple boards. Output includes board names, descriptions, owner profiles, pin counts, and follower totals.\n\n## Use cases\n\n- Analyze competitor interests by monitoring the boards industry accounts follow.\n- Map content affinity and topic trends across curated boards followed by niche influencers.\n- Identify influential board owners within specific subject areas for partnership outreach.\n- Track changes in an account's curated topic list over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/user-following-boards\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"ohjoy\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The username from the profile link pinterest.com/<username>/, with or without a leading @. An account that does not exist returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same. Each page is one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_following_boards\",\n  \"count\": 23,\n  \"next_page_token\": \"pt1.Tce8ZiR8K-rmqQxxaPNDPxet9qa5M20bz5lVyOzrqKSfI3-aYy_ZImqQ-iNkVOe6wAH154D4PtVAbW2BoMquZSdw_OgTqdsQXCKnAhwJoVDwxm0POI7PySTwKO0_PL0aseu_hEGB0DmAH-YXT3tSOlbvQ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collaborator_count\": 1,\n      \"collected_at\": \"2026-12-27T18:16:18+00:00\",\n      \"cover_image_url\": \"https://i.pinimg.com/474x/3f/60/df/3f60df942f2758d399a112625c56b79b.jpg\",\n      \"created_at\": \"2024-06-18T18:17:07+00:00\",\n      \"description\": \"Introducing the Oh Joy! for At Home collection - bright and lively looks for less from designer and lifestyle expert Joy Cho. Create joyful, modern spaces wi...\",\n      \"follower_count\": 101458,\n      \"id\": \"382383893301400445\",\n      \"is_collaborative\": true,\n      \"name\": \"Oh Joy! x At Home\",\n      \"owner_avatar_url\": \"https://i.pinimg.com/280x280_RS/cd/35/7e/cd357e1a053a9829e4beeed85738e8b7.jpg\",\n      \"owner_id\": \"382383962019877586\",\n      \"owner_name\": \"At Home\",\n      \"owner_url\": \"https://www.pinterest.com/athomestores/\",\n      \"owner_username\": \"athomestores\",\n      \"pin_count\": 63,\n      \"platform\": \"pinterest\",\n      \"privacy\": \"public\",\n      \"rank\": 1,\n      \"section_count\": 0,\n      \"url\": \"https://www.pinterest.com/athomestores/oh-joy-x-at-home/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of followed boards returned in the current response page. |\n| `next_page_token` | The token used to retrieve the subsequent page of followed boards. |\n| `results[].id` | The unique numerical identifier for the Pinterest board. |\n| `results[].name` | The display name of the followed board. |\n| `results[].follower_count` | The total number of users following the board. |\n| `results[].pin_count` | The total number of pins saved to the board. |\n| `results[].is_collaborative` | Indicates whether the board allows multiple contributors. |\n| `results[].owner_username` | The username of the Pinterest account that owns the board. |\n| `results[].url` | The full web address of the board on Pinterest. |\n\n## Notes\n\n- The username parameter accepts handles with or without an initial @ symbol.\n- Provide next_page_token from a previous response to paginate through additional results.\n- An invalid or nonexistent username returns an empty result set.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/user-following-boards",
+  "created_at": "2026-12-27T17:36:46.439Z"
+}

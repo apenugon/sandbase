@@ -1,0 +1,59 @@
+{
+  "name": "yahoo-finance/statistics",
+  "display_name": "Yahoo Finance Key Statistics",
+  "type": "api",
+  "vendor": "Yahoo Finance",
+  "vendor_slug": "yahoo-finance",
+  "description": "Look up key financial statistics, valuation metrics, and share information for a single US-listed stock ticker.",
+  "tags": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-finance/statistics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "One US-listed ticker, such as MSFT or BRK.B; a leading $ is removed. Pass one symbol, not a company name or a list. Only US-listed tickers are covered."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Yahoo Finance Key Statistics API\n\nThis endpoint returns categorized financial statistics for a specified equity, including valuation metrics, operational dates, and share figures. It requires a single US-listed ticker symbol as input. Depending on the symbol, the response groups metrics into sections with display values, raw figures, and brief text summaries.\n\n## Use cases\n\n- Compare enterprise values and market capitalizations across US equities.\n- Retrieve upcoming estimated earnings dates and ex-dividend dates for calendar alerts.\n- Track year-over-year changes in shares outstanding to monitor dilution.\n- Display formatted valuation ratios and key indicators on equity research dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-finance/statistics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"AAPL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | One US-listed ticker, such as MSFT or BRK.B; a leading $ is removed. Pass one symbol, not a company name or a list. Only US-listed tickers are covered. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"statistics\",\n  \"platform\": \"yahoo_finance\",\n  \"results\": {\n    \"platform\": \"yahoo_finance\",\n    \"sections\": [\n      {\n        \"items\": [\n          {\n            \"key\": \"marketcap\",\n            \"label\": \"Market Cap\",\n            \"raw_value\": \"5,023,339,351,940\",\n            \"value\": \"5.02T\"\n          }\n        ],\n        \"section\": \"valuation\",\n        \"summary\": \"Apple has a market cap or net worth of $5.02 trillion. The enterprise value is $4.98 trillion.\"\n      }\n    ],\n    \"symbol\": \"AAPL\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.symbol` | The ticker symbol evaluated in the request. |\n| `results.sections[].section` | The category name grouping related financial metrics. |\n| `results.sections[].summary` | A brief text explanation summarizing the metrics within the section. |\n| `results.sections[].items[].key` | The unique programmatic identifier for the statistic. |\n| `results.sections[].items[].label` | The human-readable title of the metric. |\n| `results.sections[].items[].value` | The formatted display string representing the statistic value. |\n| `results.sections[].items[].raw_value` | The unrounded or exact numerical figure for the metric when available. |\n\n## Notes\n\n- Only one US-listed ticker symbol is supported per request; company names or multiple symbols are rejected.\n- Any leading dollar sign ($) in the keyword input is automatically stripped.\n- Some requests return a baseline of roughly 40 common metrics and omit the section summary fields.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-finance/statistics",
+  "created_at": "2026-12-27T13:44:27.963Z"
+}

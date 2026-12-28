@@ -1,0 +1,67 @@
+{
+  "name": "github/repository-discussions",
+  "display_name": "GitHub Repository Discussions",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "List discussions from a GitHub repository, with optional category filtering and pagination support.",
+  "tags": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/repository-discussions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://github.com/vercel/next.js",
+        "description": "A GitHub repository link such as https://github.com/vercel/next.js, or owner/repo."
+      },
+      "category": {
+        "type": "string",
+        "description": "Keep one category, written as in the discussion links, such as ideas or show-and-tell."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.06)",
+    "formula_variables": [],
+    "reference_price": 0.06,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.06
+      }
+    ]
+  },
+  "readme": "# GitHub Repository Discussions API\n\nThis endpoint returns community discussions hosted on a target GitHub repository. It takes a repository URL or slug, an optional category slug to narrow the topics, and an optional token for navigating subsequent pages. Repositories without a Discussions tab yield an empty results list.\n\n## Use cases\n\n- Monitor user feedback and feature suggestions submitted to open-source project discussions.\n- Track unanswered community questions across specific repository categories like Q&A.\n- Archive historical discussion threads, author usernames, and engagement counts for project analytics.\n- Identify trending repository topics by comparing upvote and comment totals.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/repository-discussions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://github.com/vercel/next.js\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A GitHub repository link such as https://github.com/vercel/next.js, or owner/repo. |\n| `category` | string | No | Keep one category, written as in the discussion links, such as ideas or show-and-tell. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"repository_discussions\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.ey1yia4GpSkhYBKsosvjZkGHILtTvIwpuCbYduPgAx6c8avLhSY1KSJVlOdEz3Y9jrHzXa2XW4Zq5Qpkz5kaDllgWqhfupSoj-HGZz68uAntYa65FgIBSuowdwGcXHBqsp2p_7zfWZ9HaFKqCZfX7amhP...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"github\",\n  \"results\": [\n    {\n      \"author_username\": \"25mohit\",\n      \"comment_count\": 0,\n      \"is_answered\": false,\n      \"number\": 103940,\n      \"platform\": \"github\",\n      \"posted_at\": \"2026-12-27T14:21:57+00:00\",\n      \"rank\": 1,\n      \"repository\": \"vercel/next.js\",\n      \"title\": \"Catch SEO regressions in Next.js before deploying\",\n      \"upvote_count\": 1,\n      \"url\": \"https://github.com/vercel/next.js/discussions/103940\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of discussion items returned in the current page. |\n| `next_page_token` | A pagination token to pass as page_token in the next request to fetch the following set of results. |\n| `pagination.has_more` | Indicates whether additional pages of discussions exist. |\n| `results[].author_username` | The GitHub username of the account that started the discussion. |\n| `results[].comment_count` | The total count of comments and replies on the discussion. |\n| `results[].is_answered` | Whether the discussion has an accepted answer. |\n| `results[].number` | The sequential number identifying the discussion thread within the repository. |\n| `results[].posted_at` | The timestamp when the discussion was opened, in ISO 8601 format. |\n| `results[].title` | The headline or subject line of the discussion. |\n| `results[].upvote_count` | The total number of upvotes the discussion received. |\n\n## Notes\n\n- The url parameter accepts full links like https://github.com/vercel/next.js or repository slugs formatted as owner/repo.\n- Repositories with the Discussions feature disabled return an empty list in results.\n- To retrieve the next page, pass next_page_token into page_token while keeping all other query arguments identical.\n- The final page of results omits the next_page_token field.\n\n## Pricing\n\n$0.06 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/repository-discussions",
+  "created_at": "2026-12-27T13:08:01.951Z"
+}

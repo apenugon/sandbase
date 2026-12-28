@@ -1,0 +1,56 @@
+{
+  "name": "weibo/video-channels",
+  "display_name": "Weibo Video Channels",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "List all video categories and sub-channels on Weibo along with their unique identifiers.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/video-channels"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Weibo Video Channels API\n\nThis endpoint returns the complete taxonomy of Weibo video channels, including main categories like food, games, and music, alongside their nested sub-channels. Each category includes unique IDs that feed into channel-specific video listing endpoints. No parameters are required to run this query.\n\n## Use cases\n\n- Discover category IDs to retrieve videos from designated content verticals.\n- Map out the taxonomy of Weibo video categories for catalog organization.\n- Inspect sub-channels available within specific entertainment and lifestyle topics.\n- Populate category navigation menus in external content monitoring tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/video-channels\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video_channels\",\n  \"count\": 17,\n  \"platform\": \"weibo\",\n  \"results\": [\n    {\n      \"id\": \"4379553934581913\",\n      \"platform\": \"weibo\",\n      \"sub_channels\": [\n        {\n          \"id\": \"4379553938776235\",\n          \"title\": \"真香现场\"\n        }\n      ],\n      \"title\": \"美食\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific API action executed for the request. |\n| `count` | The total number of main channels returned in the response. |\n| `platform` | The source social media platform name. |\n| `results[].id` | The unique numerical identifier for the main video channel. |\n| `results[].title` | The display name of the main video channel in Chinese. |\n| `results[].sub_channels[].id` | The unique numerical identifier for the nested sub-channel. |\n| `results[].sub_channels[].title` | The display name of the nested sub-channel in Chinese. |\n\n## Notes\n\n- No parameters are required to fetch the complete channel list.\n- Setting the limit parameter restricts the maximum number of main channel objects returned.\n- The channel and sub-channel IDs obtained from this endpoint can be used to query channel videos.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/video-channels",
+  "created_at": "2026-12-27T14:33:27.947Z"
+}

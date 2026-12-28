@@ -1,0 +1,71 @@
+{
+  "name": "airbnb/property-detail",
+  "display_name": "Airbnb Property Details",
+  "type": "api",
+  "vendor": "Airbnb",
+  "vendor_slug": "airbnb",
+  "description": "Look up detailed listing information for an Airbnb property using its room URL or listing ID.",
+  "tags": [
+    "api",
+    "airbnb",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "airbnb",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/airbnb/property-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.airbnb.com/rooms/12937",
+        "description": "Identifies the target resource based on the action: pass a /rooms/<property_id> URL or property ID for property_detail, reviews, or calendar, or a /users/show/<host_id> URL or host ID for host. Property and host identifiers are not interchangeable."
+      },
+      "city": {
+        "type": "string",
+        "description": "Specifies the free-text city name filter for property detail queries. Enter a city name, not a property ID or country code."
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Sets the maximum property price filter as a numeric value. It must be greater than or equal to min_price. Use this to filter search results, not to constrain single API request costs or overall lodging budgets. Filtering uses whole numbers: decimals round up (145.98 becomes 146)."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Sets the minimum property price filter as a numeric value when paired with max_price. This parameter filters listing search results and does not set an API usage cap. Filtering uses whole numbers: decimals round down (39.81 becomes 39)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Airbnb Property Details API\n\nRetrieve detailed metadata for an Airbnb listing, including host identity, guest capacity, amenities, review scores, and geographic coordinates. Provide a property URL or room ID to query the listing. Optional filters allow narrowing searches by city and price boundaries.\n\n## Use cases\n\n- Evaluate guest capacity, bed counts, and amenities across regional short-term rental listings.\n- Track host credentials and superhost status for competitive hospitality benchmarking.\n- Extract geographical coordinates and location strings to map rental clusters.\n- Collect review scores and review volume to analyze guest satisfaction trends.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/airbnb/property-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.airbnb.com/rooms/12937\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Identifies the target resource based on the action: pass a /rooms/<property_id> URL or property ID for property_detail, reviews, or calendar, or a /users/show/<host_id> URL or host ID for host. Property and host identifiers are not interchangeable. |\n| `city` | string | No | Specifies the free-text city name filter for property detail queries. Enter a city name, not a property ID or country code. |\n| `max_price` | string | No | Sets the maximum property price filter as a numeric value. It must be greater than or equal to min_price. Use this to filter search results, not to constrain single API request costs or overall lodging budgets. Filtering uses whole numbers: decimals round up (145.98 becomes 146). |\n| `min_price` | string | No | Sets the minimum property price filter as a numeric value when paired with max_price. This parameter filters listing search results and does not set an API usage cap. Filtering uses whole numbers: decimals round down (39.81 becomes 39). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"property_detail\",\n  \"platform\": \"airbnb\",\n  \"results\": {\n    \"amenities\": [\n      \"Garden view\"\n    ],\n    \"beds\": 2,\n    \"host_name\": \"Orestes\",\n    \"id\": \"12937\",\n    \"is_superhost\": true,\n    \"lat\": 40.7469,\n    \"lng\": -73.9463,\n    \"location\": \"Queens, New York, United States\",\n    \"person_capacity\": 2,\n    \"platform\": \"airbnb\",\n    \"property_type\": \"townhouse\",\n    \"rating\": 4.92,\n    \"rating_scale\": 5,\n    \"review_count\": 514,\n    \"room_type\": \"private_room\",\n    \"text\": \"Private room, dedicated bath in a single-family townhouse, where I live and work (architect/photographer ).\\nTotally renovated Queen Anne Historic Townhouse o...\",\n    \"title\": \"1 Stop to Midtown! Private Bedroom, Landmark House\",\n    \"url\": \"https://www.airbnb.com/rooms/12937\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier of the property listing. |\n| `results.title` | Headline title displayed on the property listing. |\n| `results.property_type` | Categorical code representing the building style, such as townhouse or apartment. |\n| `results.room_type` | Category indicating the privacy level of the accommodation, such as private_room. |\n| `results.person_capacity` | Maximum number of guests permitted in the property. |\n| `results.amenities[]` | Individual feature or service provided at the property. |\n| `results.rating` | Average guest review score out of the rating scale. |\n| `results.is_superhost` | Indicates whether the host holds superhost status. |\n\n## Notes\n\n- The url parameter accepts either a complete property URL or a numeric room ID.\n- Property identifiers and host identifiers are distinct and cannot be interchanged.\n- Attributes such as room_type and property_type return as lowercase codes.\n- Price and currency fields may be omitted from the response.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/airbnb/property-detail",
+  "created_at": "2026-12-27T12:46:01.985Z"
+}

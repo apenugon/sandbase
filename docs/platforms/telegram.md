@@ -1,11 +1,15 @@
-# Telegram API: 7 endpoints with pricing and code examples
+# Telegram API: 11 endpoints with pricing and code examples
 
-Call 7 Telegram endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 11 Telegram endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 2 endpoints with a shared daily allowance](../browse/free-quota.md#quota-telegram) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`telegram/group`](../models/telegram/group.md) | Look up public group metadata, member counts, and configured administrator bots for a specified Telegram group. | from $0.001 per run, depending on parameters |
+| [`telegram/members`](../models/telegram/members.md) | List visible members of a public Telegram group using its username or link. | from $0.001 to $0.05 per run, depending on parameters |
+| [`telegram/search`](../models/telegram/search.md) | Search public Telegram channel messages matching a keyword query. Returns matching posts along with channel metadata, view counts, and… | from $0.001 to $0.005 per run, depending on parameters |
+| [`telegram/user-profile`](../models/telegram/user-profile.md) | Get public profile details for a Telegram personal account or bot using a username or profile link. | from $0.001 per run, depending on parameters |
 | [`telegram/web/batch-channel-info`](../models/telegram/web/batch-channel-info.md) | Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once. | $0.008 per call |
 | [`telegram/web/channel-info`](../models/telegram/web/channel-info.md) | Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the public web preview. | $0.001 per call |
 | [`telegram/web/channel-posts`](../models/telegram/web/channel-posts.md) | Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor… | $0.001 per call (free daily quota) |
@@ -19,7 +23,7 @@ Call 7 Telegram endpoints through SandBase with one API key: no separate account
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "telegram/web/batch-channel-info", "channels": "telegram"}'
+  -d '{"model": "telegram/group", "username": "DatascienceChats"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

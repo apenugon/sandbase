@@ -1,0 +1,68 @@
+{
+  "name": "vulnerabilities/kev-weaknesses",
+  "display_name": "Vulnerabilities Exploited Weaknesses",
+  "type": "api",
+  "vendor": "Vulnerabilities",
+  "vendor_slug": "vulnerabilities",
+  "description": "List Common Weakness Enumeration (CWE) categories ranked by the number of known exploited vulnerabilities linked to them. Filter by keyword and sort by vulnerability count, ransomware association, or identifier.",
+  "tags": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vulnerabilities/kev-weaknesses"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order of the results: kev_count (default), ransomware_count or cwe_id."
+      },
+      "order": {
+        "type": "string",
+        "description": "desc for highest or newest first (default) or asc for the reverse."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Only weakness types whose ID contains this text, such as CWE-78. Optional."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Vulnerabilities Exploited Weaknesses API\n\nThis endpoint returns counts of known exploited CVEs grouped by weakness type. It accepts optional filters for specific CWE identifier substrings alongside sorting and ordering controls. Responses include up to 20 weakness entries per page.\n\n## Use cases\n\n- Prioritize secure code reviews based on the software weakness types adversaries exploit most often.\n- Track weakness categories most frequently linked to ransomware campaigns.\n- Audit security remediation roadmaps against dominant historical CWE patterns.\n- Inspect representative CVE IDs for specific weakness classes under active exploitation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vulnerabilities/kev-weaknesses\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Only weakness types whose ID contains this text, such as CWE-78. Optional. |\n| `order` | string | No | desc for highest or newest first (default) or asc for the reverse. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `sort` | string | No | Order of the results: kev_count (default), ransomware_count or cwe_id. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"kev_weaknesses\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.8Od6bBa4QSFcYSkR2pNnuqJuLSbCmFAlSGFn29WxnUAnNeFNpWUoISgLLzngLUokirwcAaS7T5tZmhhQ_8S0IjMGixNsk5MItfMFSpqxTd1hONiK2xU3MJ8Q5JWGOazEGPYQ-idFeJhX2SZr73rhI1cso...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vulnerabilities\",\n  \"results\": [\n    {\n      \"attribution\": \"CISA Known Exploited Vulnerabilities Catalog via cisagov/kev-data (CC0 1.0 Public Domain).\",\n      \"collected_at\": \"2026-12-27T14:59:23+00:00\",\n      \"cwe_id\": \"CWE-78\",\n      \"kev_count\": 123,\n      \"latest_added_date\": \"2026-12-23\",\n      \"license\": \"CC0-1.0\",\n      \"platform\": \"vulnerabilities\",\n      \"rank\": 1,\n      \"ransomware_count\": 12,\n      \"sample_cve_ids\": [\n        \"CVE-2026-125615\"\n      ],\n      \"source\": \"cisa_kev\",\n      \"total_count\": 208\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of weakness records returned in the current response page. |\n| `next_page_token` | Token to pass as page_token in the subsequent call to retrieve the next page. |\n| `pagination.has_more` | Boolean indicator showing whether additional pages of records are available. |\n| `results[].cwe_id` | Standard Common Weakness Enumeration identifier, such as CWE-78. |\n| `results[].kev_count` | Total count of known exploited vulnerabilities cataloged under this weakness. |\n| `results[].ransomware_count` | Total number of vulnerabilities under this weakness linked to known ransomware campaigns. |\n| `results[].latest_added_date` | Calendar date when the most recent vulnerability for this weakness entered the catalog. |\n| `results[].sample_cve_ids[]` | List of representative Common Vulnerabilities and Exposures identifiers exhibiting this weakness. |\n| `results[].rank` | Rank position of the weakness type within the sorted result set. |\n\n## Notes\n\n- Leave page_token empty on the initial request, then pass next_page_token back to fetch successive pages of 20 items.\n- Sorting supports kev_count, ransomware_count, or cwe_id in descending (desc) or ascending (asc) order.\n- The keyword parameter matches substrings within weakness identifiers, such as CWE-78.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vulnerabilities/kev-weaknesses",
+  "created_at": "2026-12-27T14:37:23.625Z"
+}

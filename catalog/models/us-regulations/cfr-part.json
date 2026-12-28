@@ -1,0 +1,82 @@
+{
+  "name": "us-regulations/cfr-part",
+  "display_name": "US Regulations CFR Part Text",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "Get ordered regulatory section text within a specified Code of Federal Regulations title and part.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/cfr-part"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "cfr_title",
+      "part"
+    ],
+    "properties": {
+      "part": {
+        "type": "string",
+        "example": "701",
+        "description": "A CFR part number such as 701, the part on cfr_search rows. An unknown part returns an empty result."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 50). Billed per block of 50 rows."
+      },
+      "cfr_title": {
+        "type": "integer",
+        "example": 21,
+        "description": "A CFR title number from 1 to 50, such as 21 for food and drugs or 15 for commerce and foreign trade; cfr_titles has every name."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.031667 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 50) * 1.0)) / 50.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.031667,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.031667
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.031667
+      }
+    ]
+  },
+  "readme": "# US Regulations CFR Part Text API\n\nThis endpoint returns the full text of sections within a specific CFR part in sequential order. It requires a CFR title number between 1 and 50 and a valid part identifier string.\n\n## Use cases\n\n- Review cosmetic labeling standards outlined in Title 21 Part 701.\n- Extract full part-level regulatory language for internal compliance systems.\n- Audit sequential section rules for commerce and foreign trade operations.\n- Display complete regulation texts inside legal research tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/cfr-part\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cfr_title\": 21, \"part\": \"701\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cfr_title` | integer | Yes | A CFR title number from 1 to 50, such as 21 for food and drugs or 15 for commerce and foreign trade; cfr_titles has every name. |\n| `part` | string | Yes | A CFR part number such as 701, the part on cfr_search rows. An unknown part returns an empty result. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 50). Billed per block of 50 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cfr_part\",\n  \"count\": 10,\n  \"platform\": \"us_regulations\",\n  \"results\": [\n    {\n      \"attribution\": \"Full regulatory text parsed from official U.S. Government Publishing Office GovInfo bulk XML (https://www.govinfo.gov/bulkdata/ECFR).\",\n      \"cfr_title\": 21,\n      \"heading\": \"§ 701.1   Misbranding.\",\n      \"is_truncated\": false,\n      \"license\": \"US-Public-Domain\",\n      \"part\": \"701\",\n      \"platform\": \"us_regulations\",\n      \"rank\": 1,\n      \"section\": \"701.1\",\n      \"source\": \"govinfo\",\n      \"text\": \"(a) Among representations in labeling of a cosmetic which render such cosmetic misbranded is a false or misleading representation with respect to another cos...\",\n      \"updated_at\": \"2026-12-23\",\n      \"xml_url\": \"https://www.govinfo.gov/bulkdata/ECFR/title-21/ECFR-title21.xml\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of regulatory sections returned in the current response. |\n| `results[].cfr_title` | CFR title number associated with the section. |\n| `results[].part` | CFR part number containing the section. |\n| `results[].section` | Specific section identifier within the CFR part. |\n| `results[].heading` | Section symbol, number, and title text. |\n| `results[].text` | Full regulatory text of the section. |\n| `results[].is_truncated` | Indicates whether the returned section text was cut off due to length caps. |\n| `results[].rank` | Sequential order index of the section within the specified part. |\n| `results[].updated_at` | Date stamp showing when the regulation entry was recorded. |\n\n## Notes\n\n- Requires a CFR title integer from 1 to 50 and a part string such as \"701\".\n- Returns up to 50 sections per call, with each section capped at 25,000 characters.\n- Queries for unknown part numbers yield an empty results array.\n\n## Pricing\n\n$0.031667 per block of 50 rows: the default 50 rows cost $0.031667, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/cfr-part",
+  "created_at": "2026-12-27T14:27:25.912Z"
+}

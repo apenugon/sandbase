@@ -1,6 +1,6 @@
-# TikTok API: 176 endpoints with pricing and code examples
+# TikTok API: 178 endpoints with pricing and code examples
 
-Call 176 TikTok endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 178 TikTok endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 27 endpoints with a shared daily allowance](../browse/free-quota.md#quota-tiktok) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
@@ -94,6 +94,7 @@ Call 176 TikTok endpoints through SandBase with one API key: no separate account
 | [`tiktok/creator/video-detailed-stats`](../models/tiktok/creator/video-detailed-stats.md) | Returns segmented performance statistics for a TikTok video, including follower growth, completion rates, and engagement metrics. | $0.001 per call |
 | [`tiktok/creator/video-list-analytics`](../models/tiktok/creator/video-list-analytics.md) | Returns video records and performance metrics for a TikTok Shop creator within a specific date range. Supports pagination and custom… | $0.001 per call |
 | [`tiktok/creator/video-to-product-stats`](../models/tiktok/creator/video-to-product-stats.md) | Returns promotional metrics linking a TikTok video to a specific product, including views, clicks, orders, and revenue trends over time… | $0.001 per call |
+| [`tiktok/discover`](../models/tiktok/discover.md) | Search and retrieve video listings from TikTok Discover topic pages using keyword queries. Returns engagement metrics, creator profiles,… | $0.01 per call |
 | [`tiktok/followers`](../models/tiktok/followers.md) | List the followers of a TikTok account by username, returning each follower's profile basics. | about $0.0008 per call |
 | [`tiktok/following`](../models/tiktok/following.md) | List the accounts a TikTok user follows (handle, display name, follower count, bio) by username. | about $0.0008 per call |
 | [`tiktok/hashtag-videos`](../models/tiktok/hashtag-videos.md) | List recent TikTok videos for a hashtag (creator, caption, views, likes, shares). | about $0.0012 per call |
@@ -123,6 +124,7 @@ Call 176 TikTok endpoints through SandBase with one API key: no separate account
 | [`tiktok/top-ads-search`](../models/tiktok/top-ads-search.md) | Search TikTok Creative Center top video ads by keyword, with campaign objective, performance percentile, and time-window filters. | about $0.0012 per call |
 | [`tiktok/trending-feed`](../models/tiktok/trending-feed.md) | Sample TikTok's For You feed as served to a viewer in one country (caption, views, likes, comments, author). Returns a rotating sample,… | about $0.0008 per call |
 | [`tiktok/trending-hashtags`](../models/tiktok/trending-hashtags.md) | Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count, video views, and… | about $0.0012 per call |
+| [`tiktok/trending-hashtags-history`](../models/tiktok/trending-hashtags-history.md) | Retrieve historical snapshots of trending TikTok hashtags across countries, industries, and custom date ranges. | from $0.001209 per run, depending on parameters |
 | [`tiktok/user-post`](../models/tiktok/user-post.md) | Get posts published by a TikTok user identified by secUid, with cursor pagination and latest or popular sorting. Use it to browse a… | $0.014286 per call |
 | [`tiktok/user-stories`](../models/tiktok/user-stories.md) | Get active public stories and engagement metrics for a TikTok user by handle. | about $0.0011 per call |
 | [`tiktok/video`](../models/tiktok/video.md) | Fetch a single TikTok video by URL with its caption and engagement counts (views, likes, comments, shares, saves). | about $0.0004 per call |

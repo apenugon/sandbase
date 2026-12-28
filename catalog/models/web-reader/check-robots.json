@@ -1,0 +1,59 @@
+{
+  "name": "web-reader/check-robots",
+  "display_name": "Web Reader Robots.txt Crawler Check",
+  "type": "api",
+  "vendor": "Web Reader",
+  "vendor_slug": "web-reader",
+  "description": "Look up crawler access permissions for a public web address based on the host site's robots.txt directives.",
+  "tags": [
+    "api",
+    "web-reader",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "web-reader",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/web-reader/check-robots"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.python.org/about/",
+        "description": "Address to check, with its path, because the rules go by path. Only public http and https addresses on port 80 or 443, with no user name or password; private and local addresses are refused before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Web Reader Robots.txt Crawler Check API\n\nCheck whether general web crawlers can read a target address according to the host site's robots.txt file. The request requires a full HTTP or HTTPS URL including the path to evaluate. The endpoint checks site rules without accessing the target page itself.\n\n## Use cases\n\n- Verify crawler permissions before indexing content from a target website.\n- Audit internal web paths to confirm public pages remain accessible to search engines.\n- Check whether automated data extraction is permitted on specific subdirectories.\n- Validate access compliance across lists of external documentation links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/web-reader/check-robots\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.python.org/about/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Address to check, with its path, because the rules go by path. Only public http and https addresses on port 80 or 443, with no user name or password; private and local addresses are refused before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"check_robots\",\n  \"platform\": \"web_reader\",\n  \"results\": {\n    \"is_allowed\": true,\n    \"matched_path\": \"/about/\",\n    \"platform\": \"web_reader\",\n    \"robots_http_status\": 200,\n    \"robots_url\": \"https://www.python.org/robots.txt\",\n    \"rule_count\": 2,\n    \"url\": \"https://www.python.org/about/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific operation executed for the request. |\n| `results.is_allowed` | Indicates whether general crawlers are permitted to access the path. |\n| `results.matched_path` | The URL path string evaluated against the robots.txt directives. |\n| `results.robots_http_status` | The HTTP status code returned when retrieving the robots.txt file. |\n| `results.robots_url` | The full address of the robots.txt file that was inspected. |\n| `results.rule_count` | The number of matching directives applied during the check. |\n| `results.url` | The original target address evaluated in the request. |\n\n## Notes\n\n- Requires a public HTTP or HTTPS address on port 80 or 443 with no embedded credentials.\n- Private and local network addresses are rejected.\n- Sites without an accessible robots.txt file are evaluated as allowed by default.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/web-reader/check-robots",
+  "created_at": "2026-12-27T13:40:05.287Z"
+}

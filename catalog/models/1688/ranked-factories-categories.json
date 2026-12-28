@@ -1,0 +1,60 @@
+{
+  "name": "1688/ranked-factories-categories",
+  "display_name": "1688 Available Factory Rankings",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List available factory leaderboard rankings on 1688 for a specified leaf category or retrieve platform-recommended rankings when no category is supplied.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/ranked-factories-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A leaf category ID; with it you get the rankings related to that category, without it the ones the platform recommends."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# 1688 Available Factory Rankings API\n\nThis API returns existing 1688 factory rankings, detailing category associations, rank types, and ranking titles. Pass an optional leaf category ID to inspect leaderboards specific to that niche, or omit it to view platform-suggested rankings. An optional limit parameter restricts the total number of returned rows.\n\n## Use cases\n\n- Discovering supported factory leaderboard types such as popularity, strength, or service for a specific category.\n- Mapping category and ranking identifiers prior to querying specific ranked supplier lists.\n- Populating supplier leaderboard navigation options inside procurement tools.\n- Tracking recommended factory categories and spotlighted industries across 1688.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/ranked-factories-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A leaf category ID; with it you get the rankings related to that category, without it the ones the platform recommends. |\n| `limit` | integer | No | Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ranked_factories_categories\",\n  \"count\": 28,\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"category_id\": \"201356611\",\n      \"category_name\": \"盘\",\n      \"collected_at\": \"2026-12-27T14:45:35+00:00\",\n      \"platform\": \"1688\",\n      \"rank\": 1,\n      \"rank_type\": \"popularity\",\n      \"rank_type_label\": \"热度榜\",\n      \"ranking_brief\": \"10万买家定制\",\n      \"ranking_name\": \"盘热度榜\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of ranking entries returned. |\n| `results[].category_id` | The unique identifier of the category linked to the ranking. |\n| `results[].category_name` | The localized name of the category. |\n| `results[].rank` | The display sequence number of the ranking list. |\n| `results[].rank_type` | The classification code for the ranking, such as popularity, strength, or service. |\n| `results[].rank_type_label` | The localized label for the ranking classification. |\n| `results[].ranking_brief` | A short descriptive tagline summarizing the qualification or focus of the ranking. |\n| `results[].ranking_name` | The full title of the factory ranking list. |\n\n## Notes\n\n- Supplying a leaf category_id filters results to rankings tied to that category; omitting it returns platform recommendations.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of rows returned.\n- Leaving out the limit parameter returns the complete list of available rankings for the query.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/ranked-factories-categories",
+  "created_at": "2026-12-27T12:44:03.417Z"
+}

@@ -1,0 +1,87 @@
+{
+  "name": "crypto-news/feed",
+  "display_name": "Crypto News Article Feed",
+  "type": "api",
+  "vendor": "Crypto News",
+  "vendor_slug": "crypto-news",
+  "description": "List cryptocurrency news articles filtered by specific crypto projects or media outlets.",
+  "tags": [
+    "api",
+    "crypto-news",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-news",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-news/feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 20). Billed per block of 20 rows."
+      },
+      "source": {
+        "type": "string",
+        "description": "One outlet for feed: coindesk, cointelegraph, theblock, decrypt, dlnews, blockbeats, bitcoincom, coinpedia, ambcrypto, cryptodaily, cryptopotato, phemex, panews, odaily, tradingview, chaincatcher or techflow."
+      },
+      "project": {
+        "type": "string",
+        "description": "Only articles about these projects for feed, comma-separated names such as bitcoin,ethereum."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007209 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.007209,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.007209
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.007209
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.021627
+      }
+    ]
+  },
+  "readme": "# Crypto News Article Feed API\n\nThis endpoint returns recent cryptocurrency news stories with headlines, summaries, source outlets, and external links. You can query the entire feed or restrict results to designated projects and individual media sources.\n\n## Use cases\n\n- Track incoming headlines for designated assets such as Bitcoin or Ethereum.\n- Aggregate stories from multiple cryptocurrency media outlets into a central dashboard.\n- Feed market news summaries into automated sentiment analysis pipelines.\n- Display relevant industry coverage alongside portfolio tracking interfaces.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-news/feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `project` | string | No | Only articles about these projects for feed, comma-separated names such as bitcoin,ethereum. |\n| `source` | string | No | One outlet for feed: coindesk, cointelegraph, theblock, decrypt, dlnews, blockbeats, bitcoincom, coinpedia, ambcrypto, cryptodaily, cryptopotato, phemex, panews, odaily, tradingview, chaincatcher or techflow. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"feed\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.HbTXruRqOlgdDQDUXwBqUiIkxQn0RoRsgMVqrdpRdtqG_v_g7Qe3h_MrR4lwdYXNUscGlpPvDtD-koq5PVd6dVPJfo407IjiCOJo08PV0sP_mVIOSG3lGtFiBHqDYNaM1Kh0KP76QhH1osbKWmW7FqwPk...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_news\",\n  \"results\": [\n    {\n      \"platform\": \"crypto_news\",\n      \"project_name\": null,\n      \"published_at\": \"2026-12-27T14:46:45+00:00\",\n      \"source\": \"TECHFLOW\",\n      \"summary\": \"深潮 TechFlow 消息，12 月 27 日，Jupiter DAO已投票通过将主动质押奖励（ASR）计划延长至2027年，获得83%的支持票。根据提案，ASR季度奖励将削减50%，降至2500万枚JUP，年度分配总额为1亿枚JUP，资金将来自DAO现有财库，不涉及新增代币发行或解锁。\",\n      \"title\": \"Jupiter DAO提案获批将ASR计划延长至2027年，JUP季度奖励削减50%\",\n      \"url\": \"https://www.techflowpost.com/newsletter/151390/jupiter-dao-approves-asr-extension-to-2027-jup-quarterly-rewards-cut-50\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Headline of the news article. |\n| `results[].summary` | Short overview or text excerpt from the article. |\n| `results[].source` | Identifier of the media outlet that released the article. |\n| `results[].url` | Direct link to the full story online. |\n| `results[].published_at` | ISO 8601 timestamp indicating when the article appeared. |\n| `results[].project_name` | Crypto project matched to the article, or null if unassigned. |\n| `next_page_token` | Cursor string to provide in page_token to fetch the next set of results. |\n| `pagination.has_more` | Boolean indicating whether additional pages exist. |\n\n## Notes\n\n- To paginate, pass the next_page_token into page_token while keeping all other parameters unchanged.\n- The project filter accepts comma-separated names, matching articles whose title or summary references any listed name.\n- The source filter accepts one outlet identifier at a time from supported options such as coindesk, cointelegraph, or decrypt.\n- The limit parameter accepts integer values from 1 to 50 and defaults to 20.\n\n## Pricing\n\n$0.007209 per block of 20 rows: the default 20 rows cost $0.007209, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-news/feed",
+  "created_at": "2026-12-27T12:52:17.181Z"
+}

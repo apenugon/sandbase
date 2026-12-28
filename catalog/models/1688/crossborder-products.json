@@ -1,0 +1,68 @@
+{
+  "name": "1688/crossborder-products",
+  "display_name": "1688 Cross-Border Product Pool",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List cross-border wholesale products from 1688 with prices, minimum order quantities, and supplier metrics. Filter items by category ID and cross-border attributes or sort by price and sales volume.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/crossborder-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort order: default (used when left out), price_asc, price_desc, sales_desc or sales_asc."
+      },
+      "filters": {
+        "type": "string",
+        "description": "Up to 12 cross-border filter IDs, comma-separated or as an array, such as FEATURED_SOURCE:AMAZON_HOT,COUNTRY_CERTIFICATION:CE."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 30 products per page, at most 2,000 for one set of conditions; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A 1688 category ID, top level or finest, such as 201547801."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.019791)",
+    "formula_variables": [],
+    "reference_price": 0.019791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.019791
+      }
+    ]
+  },
+  "readme": "# 1688 Cross-Border Product Pool API\n\nThis API returns cross-border product listings from 1688, including unit prices in CNY, sales figures, shipping speed labels, and shop ratings. Queries accept optional category IDs, feature filter tags, and sort rules. Results return up to 30 items per page with a token for sequential navigation.\n\n## Use cases\n\n- Identify high-volume wholesale items suitable for international retail catalogs.\n- Evaluate supplier fulfillment speeds and 30-day customer repurchase rates across categories.\n- Compare factory unit prices and minimum order requirements for specific export items.\n- Track trending products and certified source manufacturers on 1688.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/crossborder-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A 1688 category ID, top level or finest, such as 201547801. |\n| `filters` | string | No | Up to 12 cross-border filter IDs, comma-separated or as an array, such as FEATURED_SOURCE:AMAZON_HOT,COUNTRY_CERTIFICATION:CE. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 30 products per page, at most 2,000 for one set of conditions; each page counts as one call. |\n| `sort` | string | No | Sort order: default (used when left out), price_asc, price_desc, sales_desc or sales_asc. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"crossborder_products\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.zCMtCQ2D4fAvYSrJqb7AIa7ClY_V_P31O1LZf0ISXLMMjdnw-zOP4vC9pTbUpiaT_hk0sC0pgRK3NfXA-B2ZRhSJGL4zT4OvxBTLkoZdi0VKq0Swk2p4L6-qnEPeHdjZIkff7ZtPtNiSmVLoNXMHRCANM...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:46:02+00:00\",\n      \"currency\": \"CNY\",\n      \"id\": \"1092855963534\",\n      \"image_urls\": [\n        \"https://cbu01.alicdn.com/img/ibank/O1CN01DYZbT4bYTWD2R3rs_!!2222488335992-0-cib.jpg\"\n      ],\n      \"is_weight_dimension_calibrated\": true,\n      \"listed_at\": \"2026-10-25\",\n      \"min_order_quantity\": 5,\n      \"pickup_within_48h_rate\": 100,\n      \"platform\": \"1688\",\n      \"price\": 0.08,\n      \"rank\": 1,\n      \"repurchase_30d_rate\": 41,\n      \"sales_count\": 100000,\n      \"sales_count_estimated\": true,\n      \"sales_count_label\": \"10万+\",\n      \"seller_login_id\": \"三摩指店家\",\n      \"seller_member_id\": \"b2b-22224883359921c984\",\n      \"selling_points\": [\n        \"先采后付\"\n      ],\n      \"shipping_time_label\": \"10h发货\",\n      \"shop_name\": \"三摩指科技(惠州)有限公司\",\n      \"shop_rating\": 4,\n      \"title\": \"跨境牛皮纸果冻胶贴穿戴甲工具包假指甲贴套装无痕贴片胶美甲\",\n      \"trust_pass_years\": 1,\n      \"url\": \"https://detail.1688.com/offer/1092855963534.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique product identifier on 1688. |\n| `results[].title` | Full title of the product listing. |\n| `results[].price` | Unit price of the item denominated in Chinese Yuan (CNY). |\n| `results[].min_order_quantity` | Minimum unit count required for an order. |\n| `results[].sales_count` | Numerical sales count for the product. |\n| `results[].pickup_within_48h_rate` | Percentage of orders picked up for delivery within 48 hours, from 0 to 100. |\n| `results[].repurchase_30d_rate` | Percentage of customers who placed repeat orders within 30 days, from 0 to 100. |\n| `results[].shop_name` | Registered name of the seller or manufacturing company. |\n| `next_page_token` | Pagination token required to fetch the next set of 30 products. |\n\n## Notes\n\n- Each page returns 30 items, and a single query retrieves a maximum of 2,000 products across all pages.\n- Pass the received next_page_token value into page_token on subsequent calls with all other parameters identical.\n- The filters parameter accepts up to 12 cross-border filter tags separated by commas.\n- All monetary values use Chinese Yuan (CNY), and rate values represent percentages from 0 to 100.\n\n## Pricing\n\n$0.019791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/crossborder-products",
+  "created_at": "2026-12-27T12:43:00.904Z"
+}

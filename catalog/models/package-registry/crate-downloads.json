@@ -1,0 +1,63 @@
+{
+  "name": "package-registry/crate-downloads",
+  "display_name": "Package Registry Rust Crate Daily Downloads",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "Retrieve daily download counts for a specified Rust crate over the past 90 days across all versions.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/crate-downloads"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "name"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "serde",
+        "description": "Crate name such as serde or tokio, or a crates.io link. A crate that does not exist returns an empty result."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001667)",
+    "formula_variables": [],
+    "reference_price": 0.001667,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001667
+      }
+    ]
+  },
+  "readme": "# Package Registry Rust Crate Daily Downloads API\n\nThis API returns day-by-day download metrics for an individual Rust crate aggregated across all its versions for the last 90 days. Users supply a crate name or a crates.io URL to retrieve chronological historical data. Results are ordered starting from the oldest recorded date.\n\n## Use cases\n\n- Track adoption velocity and usage patterns for a given Rust dependency.\n- Compare day-to-day download shifts across the ecosystem to identify trending packages.\n- Analyze seasonal or weekday variations in software download activity.\n- Display download charts within developer tools and open-source project dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/crate-downloads\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"serde\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `name` | string | Yes | Crate name such as serde or tokio, or a crates.io link. A crate that does not exist returns an empty result. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"crate_downloads\",\n  \"count\": 90,\n  \"platform\": \"package_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Rust crate metadata from crates.io API (https://crates.io/api/v1/), accessed within official <=1 req/s crawler policy with persistent local caching.\",\n      \"collected_at\": \"2026-12-27T14:54:20+00:00\",\n      \"date\": \"2026-09-29\",\n      \"downloads_count\": 5312721,\n      \"license\": \"Public-Registry-Metadata\",\n      \"name\": \"serde\",\n      \"platform\": \"package_registry\",\n      \"rank\": 1,\n      \"source\": \"crates\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of daily download records returned in the response. |\n| `results[].name` | Name of the requested Rust crate. |\n| `results[].date` | Date for which the download total was measured. |\n| `results[].downloads_count` | Total downloads recorded for all versions of the crate on this date. |\n| `results[].rank` | Sequence position of the day within the chronological result set. |\n| `results[].collected_at` | Timestamp indicating when the metric was logged. |\n| `results[].source` | Identifier of the upstream repository source. |\n\n## Notes\n\n- Accepts either a plain crate name or a direct crates.io link.\n- Providing a non-existent crate name yields an empty results array.\n- The limit parameter restricts the maximum number of daily entries returned.\n\n## Pricing\n\n$0.001667 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/crate-downloads",
+  "created_at": "2026-12-27T13:21:57.337Z"
+}

@@ -1,6 +1,6 @@
-# Bluesky API: 12 endpoints with pricing and code examples
+# Bluesky API: 14 endpoints with pricing and code examples
 
-Call 12 Bluesky endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 14 Bluesky endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -12,8 +12,10 @@ Call 12 Bluesky endpoints through SandBase with one API key: no separate account
 | [`bluesky/post-quotes`](../models/bluesky/post-quotes.md) | List posts that quote a specific Bluesky post using its web URL or AT Protocol URI. | about $0.00085 per call |
 | [`bluesky/post-replies`](../models/bluesky/post-replies.md) | List direct replies to a Bluesky post using its URL or AT URI. Returns reply text, author details, and engagement metrics. | about $0.00085 per call |
 | [`bluesky/post-reposts`](../models/bluesky/post-reposts.md) | List accounts that reposted a specific Bluesky post using the post URL or URI. Returns profile details including handles, display names,… | about $0.00085 per call |
+| [`bluesky/post-thread`](../models/bluesky/post-thread.md) | Retrieve a Bluesky post along with its full public reply tree using a post link or AT URI. Supports limiting the total number of returned… | from $0.00225 per run, depending on parameters |
 | [`bluesky/profile`](../models/bluesky/profile.md) | Get a Bluesky user's public profile by handle - display name, bio, follower and post counts as clean JSON. | about $0.0011 per call |
 | [`bluesky/search`](../models/bluesky/search.md) | Search public Bluesky posts by keyword, sorted by recency or engagement rank. Returns post content, author details, and counts for likes,… | about $0.00282 per call |
+| [`bluesky/search-people`](../models/bluesky/search-people.md) | Search for Bluesky user accounts matching a query term. Returns profile records with usernames, display names, bios, and identifiers. | from $0.002084 to $0.02084 per run, depending on parameters |
 | [`bluesky/search-users`](../models/bluesky/search-users.md) | Search Bluesky user accounts by matching query terms against display names, handles, and profile bios. | about $0.00197 per call |
 | [`bluesky/user-posts`](../models/bluesky/user-posts.md) | List a Bluesky account's recent posts (text, author handle, like, reply, and repost counts) by handle as clean JSON. | about $0.0011 per call |
 

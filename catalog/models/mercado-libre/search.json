@@ -1,0 +1,67 @@
+{
+  "name": "mercado-libre/search",
+  "display_name": "Mercado Libre Product Search",
+  "type": "api",
+  "vendor": "Mercado Libre",
+  "vendor_slug": "mercado-libre",
+  "description": "Search Mercado Libre marketplace listings to retrieve organic product results, pricing details, seller names, ratings, and filter criteria.",
+  "tags": [
+    "api",
+    "mercado-libre",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "mercado-libre",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mercado-libre/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "iphone",
+        "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Mercado Libre search."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Parameter is used for sorting results. Available options:price_asc: lowest price firstprice_desc: highest price first"
+      },
+      "start": {
+        "type": "string",
+        "description": "Parameter defines the result offset. It skips the given number of results. It's used for pagination. (e.g., 0 (default) is the first page of results, 48 is the 2nd page of results, 96 is the 3rd page of results, etc.). Mercado Libre serves up to 42 pages, so the maximum value is 2015."
+      },
+      "filters": {
+        "type": "string",
+        "description": "Parameter defines the filters to apply, like a brand, a condition, or a price range. You can find their values in filters of the results: each option has a value. Separate several values with ,. For example, BRAND:591,ITEM_CONDITION:2230284 shows only new (ITEM_CONDITION:2230284) Nespresso (BRAND:591) products."
+      },
+      "mercado_libre_domain": {
+        "type": "string",
+        "description": "Parameter defines the Mercado Libre domain to use. It defaults to mercadolivre.com.br. Available options: mercadolivre.com.br - Brazil (Brasil) (default) mercadolibre.com.ar - Argentina mercadolibre.com.mx - Mexico (México) mercadolibre.cl - Chile mercadolibre.com.co - Colombia mercadolibre.com.pe - Peru (Perú) mercadolibre.com.uy - Uruguay"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Mercado Libre Product Search API\n\nThis endpoint returns product listings from Mercado Libre search pages, including prices, item conditions, seller names, and available facets. It requires a search query string and supports optional parameters for regional domains, filters, sorting orders, and pagination offsets.\n\n## Use cases\n\n- Compare catalog prices and discounts across different Latin American regional domains.\n- Identify top-ranking merchants and authorized distributors for consumer electronics.\n- Track product customer ratings and installment terms for competitive analysis.\n- Extract category filter IDs and item condition counts for market research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mercado-libre/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"iphone\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the query you want to search. You can use anything that you would use in a regular Mercado Libre search. |\n| `mercado_libre_domain` | string | No | Parameter defines the Mercado Libre domain to use. It defaults to mercadolivre.com.br. Available options: mercadolivre.com.br - Brazil (Brasil) (default) mercadolibre.com.ar - Argentina mercadolibre.com.mx - Mexico (México) mercadolibre.cl - Chile mercadolibre.com.co - Colombia mercadolibre.com.pe - Peru (Perú) mercadolibre.com.uy - Uruguay |\n| `filters` | string | No | Parameter defines the filters to apply, like a brand, a condition, or a price range. You can find their values in filters of the results: each option has a value. Separate several values with ,. For example, BRAND:591,ITEM_CONDITION:2230284 shows only new (ITEM_CONDITION:2230284) Nespresso (BRAND:591) products. |\n| `sort` | string | No | Parameter is used for sorting results. Available options:price_asc: lowest price firstprice_desc: highest price first |\n| `start` | string | No | Parameter defines the result offset. It skips the given number of results. It's used for pagination. (e.g., 0 (default) is the first page of results, 48 is the 2nd page of results, 96 is the 3rd page of results, etc.). Mercado Libre serves up to 42 pages, so the maximum value is 2015. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"filters\": [\n    {\n      \"id\": \"ITEM_CONDITION\",\n      \"name\": \"Condição\",\n      \"options\": [\n        {\n          \"count\": 320,\n          \"link\": \"https://lista.mercadolivre.com.br/celulares-telefones/celulares-smartphones/iphone/novo/iphone_NoIndex_True\",\n          \"name\": \"Novo\",\n          \"serpapi_link\": \"https://serpapi.com/search.json?engine=mercado_libre&filters=category%3AMLB1055%2CITEM_CONDITION%3A2230284&mercado_libre_domain=mercadolivre.com.br&q=iphone\",\n          \"value\": \"ITEM_CONDITION:2230284\"\n        }\n      ]\n    }\n  ],\n  \"organic_results\": [\n    {\n      \"discount\": \"44% OFF\",\n      \"installments\": \"ou R$ 3.399 em 10x R$ 339,91 sem juros\",\n      \"link\": \"https://www.mercadolivre.com.br/iphone-16e-128-gb-preto-distribuidor-autorizado/p/MLB1046215784\",\n      \"old_price\": {\n        \"extracted\": 5799.0,\n        \"raw\": \"R$ 5.799\"\n      },\n      \"position\": 1,\n      \"price\": {\n        \"currency\": \"R$\",\n        \"extracted\": 3229.0,\n        \"raw\": \"R$ 3.229\"\n      },\n      \"product_id\": \"MLB1046215784\",\n      \"rating\": 4.9,\n      \"seller\": \"Apple\",\n      \"shipping\": \"Amanhã | Grátis\",\n      \"thumbnail\": \"https://http2.mlstatic.com/D_Q_NP_2X_961264-MLA95713213402_102025-E.webp\",\n      \"title\": \"iPhone 16e (128 GB) - Preto - Distribuidor Autorizado\"\n    }\n  ],\n  \"pagination\": {\n    \"current\": 1,\n    \"next\": \"https://lista.mercadolivre.com.br/iphone_Desde_49_NoIndex_True\"\n  },\n  \"search_information\": {\n    \"organic_results_state\": \"Results for exact spelling\",\n    \"total_results\": 4132\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:09 UTC\",\n    \"id\": \"6b315a21bb4143cd41c05383\",\n    \"json_endpoint\": \"https://serpapi.com/searches/kaqmiUrW1N5EDF5q3iQMcWYX67n2JyDjDatHwcuQYw4/6b315a21bb4143cd41c05383.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/kaqmiUrW1N5EDF5q3iQMcWYX67n2JyDjDatHwcuQYw4/6b315a21bb4143cd41c05383.md\",\n    \"mercado_libre_url\": \"https://lista.mercadolivre.com.br/iphone\",\n    \"processed_at\": \"2026-12-27 18:34:09 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/kaqmiUrW1N5EDF5q3iQMcWYX67n2JyDjDatHwcuQYw4/6b315a21bb4143cd41c05383.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 3.35\n  },\n  \"search_parameters\": {\n    \"engine\": \"mercado_libre\",\n    \"mercado_libre_domain\": \"mercadolivre.com.br\",\n    \"q\": \"iphone\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=mercado_libre&mercado_libre_domain=mercadolivre.com.br&q=iphone&start=48\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].title` | The title or display name of the listed product. |\n| `organic_results[].product_id` | The unique product identifier on Mercado Libre. |\n| `organic_results[].price.extracted` | The current numeric listing price. |\n| `organic_results[].old_price.extracted` | The original numeric listing price before discounts. |\n| `organic_results[].seller` | The name of the merchant or brand selling the item. |\n| `organic_results[].rating` | The average review rating for the product. |\n| `filters[].options[].value` | The parameter value string applied to restrict search results. |\n| `search_information.total_results` | The total number of matching listings found for the query. |\n\n## Notes\n\n- The `mercado_libre_domain` parameter defaults to `mercadolivre.com.br` and supports domains for Argentina, Mexico, Chile, Colombia, Peru, and Uruguay.\n- Pagination advances via the `start` parameter in increments of 48, with a maximum value of 2015 across 42 pages.\n- Filter strings accept comma-separated key-value pairs copied from the response `filters[].options[].value` field.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mercado-libre/search",
+  "created_at": "2026-12-27T18:11:47.811Z"
+}

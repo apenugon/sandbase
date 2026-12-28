@@ -1,0 +1,86 @@
+{
+  "name": "substack/notes",
+  "display_name": "Substack Creator Notes",
+  "type": "api",
+  "vendor": "Substack",
+  "vendor_slug": "substack",
+  "description": "List short-form notes and restacks for a specific Substack creator using their username or profile URL.",
+  "tags": [
+    "api",
+    "substack",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "substack",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/substack/notes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 25,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 25). Billed per block of 25 rows."
+      },
+      "username": {
+        "type": "string",
+        "example": "astralcodexten",
+        "description": "Specifies the target creator handle for profile or notes, accepted as a plain handle (with optional @ prefix) or a full substack.com/@user link. The notes action fetches short creator changes rather than long-form publication posts."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 25) * 1.0)) / 25.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 25
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.016672
+      }
+    ]
+  },
+  "readme": "# Substack Creator Notes API\n\nThis endpoint returns short-form notes and restacked items associated with a Substack profile. It requires a creator handle or profile link, with optional controls for result limits and pagination. The response includes timestamps, note IDs, author details, and referenced post links.\n\n## Use cases\n\n- Track short-form posts and shared commentary from target newsletter authors.\n- Collect restacked post links to analyze content recommendations across creators.\n- Monitor author activity timestamps to measure posting frequency.\n- Archive public notes from a creator feed into an external database.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/substack/notes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"astralcodexten\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the target creator handle for profile or notes, accepted as a plain handle (with optional @ prefix) or a full substack.com/@user link. The notes action fetches short creator changes rather than long-form publication posts. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 25). Billed per block of 25 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"notes\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.0dxmi1JKKGCWRD9KpogzFvW74dF2f_IMHgEto4j6OzRxH_AYynpgY2w5WGdqS-XUXE1MDHg_V2tYFfqF4jKbEVqjuMtd1xcLNTDDjaUy2YrBVocnMJFagXV8jxW-YCthAGF1V1m9QBUXmjRA1EAGKamTE...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"substack\",\n  \"results\": [\n    {\n      \"author_name\": \"Scott Alexander\",\n      \"author_username\": \"astralcodexten\",\n      \"id\": \"p-230721394\",\n      \"kind\": \"restack\",\n      \"platform\": \"substack\",\n      \"posted_at\": \"2026-12-24T20:48:59.010000+00:00\",\n      \"restacked_post\": {\n        \"title\": \"What Child Is This\",\n        \"url\": \"https://www.astralcodexten.com/p/what-child-is-this\"\n      }\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of items returned in the current response. |\n| `next_page_token` | Cursor string used to retrieve the next page of results. |\n| `pagination.has_more` | Boolean flag indicating whether additional pages exist. |\n| `results[].id` | Unique identifier for the note or restack item. |\n| `results[].author_username` | Handle of the user who posted the note. |\n| `results[].kind` | Classification of the entry, such as a restack. |\n| `results[].posted_at` | Timestamp showing when the item was posted, in ISO 8601 format. |\n| `results[].restacked_post.title` | Headline of the referenced post attached to a restack. |\n| `results[].restacked_post.url` | Direct link to the referenced post. |\n\n## Notes\n\n- Accepts handles as a plain username, with an optional leading '@', or as a full profile URL.\n- The limit parameter accepts values from 1 to 200, defaulting to 25 items per request.\n- Pass the next_page_token value into subsequent requests without modifying other parameters to fetch more results.\n\n## Pricing\n\n$0.002084 per block of 25 rows: the default 25 rows cost $0.002084, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/substack/notes",
+  "created_at": "2026-12-27T14:32:28.145Z"
+}

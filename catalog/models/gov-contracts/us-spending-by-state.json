@@ -1,0 +1,89 @@
+{
+  "name": "gov-contracts/us-spending-by-state",
+  "display_name": "Government Contracts Spending by State",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Get federal award totals, population counts, and per-capita spending figures across US states and territories.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/us-spending-by-state"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 60,
+        "maximum": 60,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 60 (default 60). Billed per block of 60 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words such as software or cybersecurity, 3 to 100 characters. Optional."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last day, such as 2026-09-30. On its own it counts from 2007-10-01."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day, such as 2025-10-01, no earlier than 2007-10-01. Without either date you get the current federal fiscal year."
+      },
+      "award_category": {
+        "type": "string",
+        "description": "Kind of award: contracts (default), grants, loans or other for direct payments and the rest."
+      },
+      "location_basis": {
+        "type": "string",
+        "description": "Which place decides the state: performance where the work is done (default) or recipient where the recipient is."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.067188 * Math.ceil(Math.min(60.0, Math.max(1.0, (params.limit ?? 60) * 1.0)) / 60.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.067188,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.067188
+      },
+      {
+        "params": {
+          "limit": 60
+        },
+        "usd": 0.067188
+      }
+    ]
+  },
+  "readme": "# Government Contracts Spending by State API\n\nThis endpoint returns aggregated federal award totals grouped by US state or territory, along with resident population and per-capita calculations. You can filter results by award category, specific keywords, custom date intervals, and location basis. When no dates are specified, totals cover the current federal fiscal year.\n\n## Use cases\n\n- Compare federal contracting dollars awarded across different states.\n- Evaluate per-capita federal funding distribution for research or defense keywords.\n- Contrast awards based on where work is performed versus where recipient organizations reside.\n- Track year-over-year federal grant and loan totals by state.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/us-spending-by-state\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `award_category` | string | No | Kind of award: contracts (default), grants, loans or other for direct payments and the rest. |\n| `end_date` | string | No | Last day, such as 2026-09-30. On its own it counts from 2007-10-01. |\n| `keyword` | string | No | Search words such as software or cybersecurity, 3 to 100 characters. Optional. |\n| `location_basis` | string | No | Which place decides the state: performance where the work is done (default) or recipient where the recipient is. |\n| `start_date` | string | No | First day, such as 2025-10-01, no earlier than 2007-10-01. Without either date you get the current federal fiscal year. |\n| `limit` | integer | No | Rows to return, 1 to 60 (default 60). Billed per block of 60 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_spending_by_state\",\n  \"count\": 56,\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"attribution\": \"Public domain U.S. federal award data from USAspending.gov (https://api.usaspending.gov).\",\n      \"award_amount\": 143435324398.16,\n      \"collected_at\": \"2026-12-27T14:52:07+00:00\",\n      \"currency\": \"USD\",\n      \"license\": \"US-Public-Domain\",\n      \"per_capita_amount\": 16617.87,\n      \"period_end\": \"2026-12-31\",\n      \"period_start\": \"2025-10-01\",\n      \"platform\": \"gov_contracts\",\n      \"population\": 8631393,\n      \"rank\": 1,\n      \"source\": \"usaspending\",\n      \"state_code\": \"VA\",\n      \"state_name\": \"Virginia\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of state and territory records returned. |\n| `results[].state_code` | Two-letter postal abbreviation of the US state or territory. |\n| `results[].state_name` | Full name of the US state or territory. |\n| `results[].rank` | Position of the state ordered by total award amount. |\n| `results[].award_amount` | Total aggregated federal funding amount in US dollars. |\n| `results[].population` | Recorded population count for the state or territory. |\n| `results[].per_capita_amount` | Average award funding per resident in US dollars. |\n| `results[].period_start` | First date included in the spending aggregation. |\n| `results[].period_end` | Last date included in the spending aggregation. |\n\n## Notes\n\n- Dates must follow the YYYY-MM-DD format and cannot precede 2007-10-01.\n- The limit parameter accepts integer values from 1 to 60, defaulting to 60.\n- Award category accepts contracts, grants, loans, or other.\n- Location basis defaults to performance location but can be switched to recipient location.\n\n## Pricing\n\n$0.067188 per block of 60 rows: the default 60 rows cost $0.067188, up to 60 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/us-spending-by-state",
+  "created_at": "2026-12-27T13:12:36.316Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "ats-jobs/greenhouse-departments",
+  "display_name": "ATS Job Boards Greenhouse Departments",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "List the department hierarchy and open job counts for an employer on Greenhouse using company identifiers or job board URLs.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/greenhouse-departments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "company": {
+        "type": "string",
+        "example": "stripe",
+        "description": "The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first."
+      },
+      "only_open": {
+        "type": "string",
+        "description": "true keeps only departments or offices with open jobs."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Greenhouse Departments API\n\nThis endpoint returns the department tree for an employer hosted on Greenhouse, including parent and child relationships and the count of active listings. It requires an employer board name, system identifier, or job board URL. Responses return up to 100 departments per page with cursor pagination.\n\n## Use cases\n\n- Map an employer's organizational hierarchy and team structure across business units.\n- Track hiring activity and headcount demand across specific departments over time.\n- Filter for active departments with open listings while omitting inactive groups.\n- Resolve internal department identifiers and parent categories for recruitment reporting.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/greenhouse-departments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"stripe\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first. |\n| `only_open` | string | No | true keeps only departments or offices with open jobs. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"greenhouse_departments\",\n  \"count\": 100,\n  \"next_page_token\": \"pt1.LrYGHNbRYWrq4EB2ZJR27df1uF5dBzdxoaWQaDpI9NwzgtRIXi5U729QUyXyESSNjOtSlo0TYThBEajrF7ff70yMvAofWqJuKoiZlESpzMKuQmphzrTMngyVsxj08dJdeamCWIywhVHEXgHom_I11viM8...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ats_jobs\",\n  \"results\": [\n    {\n      \"child_ids\": [],\n      \"collected_at\": \"2026-12-27T18:12:30+00:00\",\n      \"company\": \"stripe\",\n      \"department_id\": \"81431\",\n      \"name\": \"1185 Account Executives (EMEA)\",\n      \"open_job_count\": 37,\n      \"parent_id\": \"81962\",\n      \"platform\": \"ats_jobs\",\n      \"rank\": 1,\n      \"total_count\": 1084\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].department_id` | Unique identifier assigned to the department by Greenhouse. |\n| `results[].name` | Title or label of the department or sub-team. |\n| `results[].open_job_count` | Number of active job openings currently listed under this department. |\n| `results[].parent_id` | Identifier of the parent department, or null if it is a top-level department. |\n| `results[].child_ids` | List of department identifiers nested directly under this department. |\n| `results[].company` | Employer board identifier associated with the records. |\n| `next_page_token` | Token to supply as page_token in the next request to fetch the subsequent page. |\n| `pagination.has_more` | Indicates whether additional pages of department records remain. |\n\n## Notes\n\n- Accepts company inputs as a simple board name, a system-prefixed string such as ashby:linear, or a full career board URL.\n- Set only_open to true to return only departments or offices that currently have active job openings.\n- Pagination delivers up to 100 records per call; pass next_page_token into page_token until next_page_token is null or missing.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/greenhouse-departments",
+  "created_at": "2026-12-27T14:45:48.896Z"
+}

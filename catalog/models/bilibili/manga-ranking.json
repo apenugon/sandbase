@@ -1,0 +1,56 @@
+{
+  "name": "bilibili/manga-ranking",
+  "display_name": "Bilibili Manga Rankings",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List top-ranked series from Bilibili Manga leaderboards using optional board category filters. Returns metadata, follower counts, and ranking positions for up to 50 titles.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/manga-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "rank_type": {
+        "type": "string",
+        "description": "Which board: new (default), chinese, japanese, free, rising, bestselling or finished."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.06)",
+    "formula_variables": [],
+    "reference_price": 0.06,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.06
+      }
+    ]
+  },
+  "readme": "# Bilibili Manga Rankings API\n\nThis endpoint returns up to 50 entries from a selected Bilibili Manga leaderboard. Users can filter by ranking categories such as new, rising, bestselling, or finished works. When no rank type is specified, the endpoint returns the leaderboard for new releases.\n\n## Use cases\n\n- Track top-performing new comic releases on Bilibili Manga over time.\n- Identify trending Chinese or Japanese localized comics to study genre popularity.\n- Collect series metadata and follower numbers for bestselling and finished titles.\n- Detect breakout titles by comparing current leaderboard rank against previous rank.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/manga-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `rank_type` | string | No | Which board: new (default), chinese, japanese, free, rising, bestselling or finished. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"manga_ranking\",\n  \"count\": 50,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"authors\": [\n        \"西修\"\n      ],\n      \"chapter_count\": 111,\n      \"cover_url\": \"https://i0.hdslb.com/bfs/manga-static/c160c00ac7fb4a3d577fbd619bd5c3799799678a.png\",\n      \"description\": \"想成为魔女的男人竟然那么无敌？\",\n      \"follower_count\": 162233,\n      \"id\": \"42022\",\n      \"is_finished\": false,\n      \"last_rank\": 1,\n      \"latest_chapter_id\": \"2168938\",\n      \"latest_chapter_label\": \"第111狩\",\n      \"platform\": \"bilibili\",\n      \"rank\": 1,\n      \"styles\": [\n        \"热血\"\n      ],\n      \"tags\": [\n        \"阳光\"\n      ],\n      \"title\": \"魔男伊奇\",\n      \"url\": \"https://manga.bilibili.com/detail/mc42022\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of manga entries returned in the response list. |\n| `results[].id` | Unique identifier for the manga series. |\n| `results[].title` | Title of the manga series. |\n| `results[].rank` | Current position of the title on the leaderboard. |\n| `results[].last_rank` | Previous position of the title on the leaderboard. |\n| `results[].follower_count` | Number of users subscribed to or following the series. |\n| `results[].chapter_count` | Total number of available chapters. |\n| `results[].authors[]` | Names of authors, artists, or studios credited on the title. |\n| `results[].is_finished` | Boolean status showing whether the series has concluded serialization. |\n\n## Notes\n\n- Accepted values for `rank_type` are `new`, `chinese`, `japanese`, `free`, `rising`, `bestselling`, and `finished`.\n- Defaults to `new` when `rank_type` is omitted.\n- Returns a single batch of up to 50 entries per request without page-based pagination.\n\n## Pricing\n\n$0.06 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/manga-ranking",
+  "created_at": "2026-12-27T17:45:05.499Z"
+}

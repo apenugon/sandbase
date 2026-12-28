@@ -1,0 +1,92 @@
+{
+  "name": "natural-hazards/earthquakes",
+  "display_name": "Natural Hazards Earthquake Search",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "Search global earthquake records by magnitude, location, alert level, and date range.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/earthquakes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "newest (default), oldest, strongest or weakest."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last day, YYYY-MM-DD, UTC, included."
+      },
+      "latitude": {
+        "type": "string",
+        "description": "Latitude of the center point, -90 to 90; pass it with longitude."
+      },
+      "longitude": {
+        "type": "string",
+        "description": "Longitude of the center point, -180 to 180; pass it with latitude."
+      },
+      "radius_km": {
+        "type": "string",
+        "description": "Distance from the center point in kilometers, 1 to 20001; 500 when left out."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day, YYYY-MM-DD, UTC; the last 30 days when left out. Older events work too, but those before 1970 have no time."
+      },
+      "alert_level": {
+        "type": "string",
+        "description": "USGS damage alert level: green, yellow, orange or red."
+      },
+      "max_magnitude": {
+        "type": "string",
+        "description": "Largest magnitude, 0 to 10; not below the smallest one."
+      },
+      "min_magnitude": {
+        "type": "string",
+        "description": "Smallest magnitude, 0 to 10; 4 when left out."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Earthquake Search API\n\nThis endpoint returns seismic events worldwide, defaulting to magnitude 4.0 and higher from the past 30 days. You can filter results by geographic coordinates, radius, magnitude range, damage alert level, and date bounds. Responses return 20 records per page alongside a pagination token for subsequent calls.\n\n## Use cases\n\n- Track recent seismic activity near specific coordinates within a custom kilometer radius.\n- Filter historical earthquake events by minimum magnitude and alert level for geological research.\n- Monitor global earthquakes that triggered tsunami warnings across a selected date window.\n- Retrieve focal depth and place descriptions to assess regional tremor exposure.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/earthquakes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `alert_level` | string | No | USGS damage alert level: green, yellow, orange or red. |\n| `end_date` | string | No | Last day, YYYY-MM-DD, UTC, included. |\n| `latitude` | string | No | Latitude of the center point, -90 to 90; pass it with longitude. |\n| `longitude` | string | No | Longitude of the center point, -180 to 180; pass it with latitude. |\n| `max_magnitude` | string | No | Largest magnitude, 0 to 10; not below the smallest one. |\n| `min_magnitude` | string | No | Smallest magnitude, 0 to 10; 4 when left out. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `radius_km` | string | No | Distance from the center point in kilometers, 1 to 20001; 500 when left out. |\n| `sort` | string | No | newest (default), oldest, strongest or weakest. |\n| `start_date` | string | No | First day, YYYY-MM-DD, UTC; the last 30 days when left out. Older events work too, but those before 1970 have no time. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"earthquakes\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.2YGgNv3FGcfUvbvntbizZo943rqtRL5f4ETuqOk0aitbxG93pCw-Na4tNxVJR7osL43oNCB4NWmJ0v2HCgXxqRODKInOqB8V6x0uFKy32jBkRhKraDKIfhdzlSdOZvuNY6Ru6vgwYQpvoqmiYFZdwtvmL...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"natural_hazards\",\n  \"results\": [\n    {\n      \"attribution\": \"Earthquake data provided by U.S. Geological Survey (https://earthquake.usgs.gov); not an official USGS product or endorsement.\",\n      \"collected_at\": \"2026-12-27T14:53:42+00:00\",\n      \"depth_km\": 10,\n      \"event_id\": \"us7000u8tp\",\n      \"event_type\": \"earthquake\",\n      \"felt_count\": 4,\n      \"has_tsunami_alert\": false,\n      \"latitude\": 32.9329,\n      \"license\": \"US-Public-Domain\",\n      \"longitude\": 76.3612,\n      \"magnitude\": 4.9,\n      \"magnitude_type\": \"mb\",\n      \"occurred_at\": \"2026-12-27T12:29:03+00:00\",\n      \"place\": \"47 km NNE of Chamba, India\",\n      \"platform\": \"natural_hazards\",\n      \"rank\": 1,\n      \"significance\": 371,\n      \"source\": \"usgs\",\n      \"status\": \"reviewed\",\n      \"title\": \"M 4.9 - 47 km NNE of Chamba, India\",\n      \"updated_at\": \"2026-12-27T13:52:19+00:00\",\n      \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8tp\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of earthquake records returned in the current page. |\n| `next_page_token` | The token passed into subsequent queries to retrieve the next page of results. |\n| `results[].event_id` | The unique identifier assigned to the seismic event. |\n| `results[].magnitude` | The measured size or strength of the earthquake. |\n| `results[].place` | The plain-text geographical location description of the epicenter. |\n| `results[].occurred_at` | The UTC date and time when the earthquake occurred. |\n| `results[].depth_km` | The depth of the earthquake below the surface in kilometers. |\n| `results[].has_tsunami_alert` | Indicates whether a tsunami warning was issued for the event. |\n\n## Notes\n\n- Pass the next_page_token value as page_token to fetch the next page while keeping all other parameters unchanged.\n- When omitted, min_magnitude defaults to 4 and start_date defaults to the last 30 days.\n- Events recorded before 1970 do not include an occurred_at timestamp.\n- Latitude and longitude must be supplied together, with radius_km defaulting to 500.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/earthquakes",
+  "created_at": "2026-12-27T13:18:54.414Z"
+}

@@ -1,0 +1,98 @@
+{
+  "name": "zillow/agents",
+  "display_name": "Zillow Real Estate Agents",
+  "type": "api",
+  "vendor": "Zillow",
+  "vendor_slug": "zillow",
+  "description": "Search real estate agents on Zillow by state abbreviation, with optional filters for city, brokerage, and rating. Returns agent profiles, contact details, review counts, and office locations.",
+  "tags": [
+    "api",
+    "zillow",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "zillow",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zillow/agents"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "description": "Filters agent results by city. Keep it consistent with the state supplied in keyword."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 20). Billed per block of 20 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "TX",
+        "description": "A city, region, or ZIP-code location for search. In agents, it instead represents a US state abbreviation such as TX; it is not an agent-name query."
+      },
+      "brokerage": {
+        "type": "string",
+        "description": "Filters agent results by a brokerage-name substring. It is not a property construction or home-type filter."
+      },
+      "min_rating": {
+        "type": "integer",
+        "description": "The minimum average rating for agents, as an integer from 0 to 5. When set, unrated professionals are excluded. It applies only to the agent category. Decimals round down."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.02084
+      }
+    ]
+  },
+  "readme": "# Zillow Real Estate Agents API\n\nThis endpoint returns Zillow agent profiles for a specified US state. Users can narrow results using city names, brokerage keywords, and minimum average star ratings. Each entry includes the agent's name, phone number, address, rating, review count, and profile URL.\n\n## Use cases\n\n- Finding top-rated real estate professionals in a target city or state.\n- Verifying agent contact details and brokerage affiliations for local directories.\n- Comparing review volumes and ratings across different real estate firms.\n- Identifying top-performing agents for partnership outreach.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zillow/agents\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"TX\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | A city, region, or ZIP-code location for search. In agents, it instead represents a US state abbreviation such as TX; it is not an agent-name query. |\n| `brokerage` | string | No | Filters agent results by a brokerage-name substring. It is not a property construction or home-type filter. |\n| `city` | string | No | Filters agent results by city. Keep it consistent with the state supplied in keyword. |\n| `min_rating` | integer | No | The minimum average rating for agents, as an integer from 0 to 5. When set, unrated professionals are excluded. It applies only to the agent category. Decimals round down. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"agents\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1._1KRMIi9oVjk35avf19WEGCmrqPy3sSMf_F834WG0z2WtQGmkBuDGjPVb_zKxDKNbZ5gp5ItoId-94WNRCktEUvKK9Bneh-Oy6ig0M-mmkYhRY8U6pKNPZfW7r2IDrAoVhhma7GQlBlLehSASrm-8KDUJ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"zillow\",\n  \"results\": [\n    {\n      \"address\": \"3620 The Star Blvd., Suite 1205\",\n      \"avatar_url\": \"https://photos.zillowstatic.com/fp/1ad27fdf65f1d176e92b6697e15a8369-h_l.jpg\",\n      \"business_name\": \"Monument Realty At The Star\",\n      \"city\": \"Frisco\",\n      \"id\": \"X1-ZU1173cnok81atl_4aijn\",\n      \"is_top_agent\": true,\n      \"name\": \"Monument Realty\",\n      \"phone\": \"(214) 271-4759\",\n      \"platform\": \"zillow\",\n      \"postal_code\": \"75034\",\n      \"rating\": 5,\n      \"rating_scale\": 5,\n      \"review_count\": 4186,\n      \"state\": \"TX\",\n      \"types\": [\n        \"consumer\"\n      ],\n      \"url\": \"https://www.zillow.com/profile/Monument%20Realty%20Star\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Full name of the agent or real estate group. |\n| `results[].business_name` | Name of the brokerage or real estate team. |\n| `results[].phone` | Direct or office contact phone number for the agent. |\n| `results[].rating` | Average review score on a five-point scale. |\n| `results[].review_count` | Total number of client reviews submitted for the agent. |\n| `results[].is_top_agent` | Boolean flag indicating whether the professional has a top agent status. |\n| `results[].city` | City where the agent or office is located. |\n| `results[].url` | Web link to the agent's Zillow profile page. |\n| `next_page_token` | Cursor string used to retrieve the subsequent page of results. |\n\n## Notes\n\n- The keyword parameter requires a two-letter US state abbreviation instead of an agent name or address.\n- Pass the next_page_token value into subsequent requests with identical parameters to retrieve the next set of results.\n- Results can be limited between 1 and 200 items per request, defaulting to 20.\n- Setting min_rating accepts integers from 0 to 5 and excludes unrated professionals from the output.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zillow/agents",
+  "created_at": "2026-12-27T14:27:15.981Z"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "soundcloud/playlist-reposters",
+  "display_name": "SoundCloud Playlist Reposters",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List SoundCloud accounts that reposted a specific playlist or album, ordered from most recent to oldest. Takes a playlist identifier and an optional page token.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/playlist-reposters"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "playlist_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "playlist_id": {
+        "type": "string",
+        "description": "The numeric ID of a playlist or album, the id on search_playlists, search_albums or artist_playlists rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Playlist Reposters API\n\nThis endpoint returns user profiles that reposted a specific playlist or album on SoundCloud. It requires the numeric playlist identifier and returns up to 20 profiles per page. Pagination continues by supplying the token from the previous response.\n\n## Use cases\n\n- Identify influential accounts that amplify a specific playlist or album.\n- Track recent audience engagement and repost distribution for music curation sets.\n- Analyze follower counts and profile metrics of users sharing your releases.\n- Discover active listeners who curate music within the same genre.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/playlist-reposters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"playlist_id\": \"801471273\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `playlist_id` | string | Yes | The numeric ID of a playlist or album, the id on search_playlists, search_albums or artist_playlists rows. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"playlist_reposters\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.j1yzcK-_4YUZm3Na-R_uA7QuSPIq2L8XiuyUhQZ_Dy5GfaSHZZh6kiswoE8aqqISQe8ejm25KkZaypi2IDCKG6QlE2Jqrpzw5uXDQKq5B37wBAMxI7Nq9z0LWT7bt-W0BE8IntcXIb1qxhj-ZDfPZK-BW...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://i1.sndcdn.com/avatars-4s3ia94Zfcy4xF1F-izY5hg-large.jpg\",\n      \"bio\": \"Techno ♡\\nDarktechno ♡\\nHardtechno ♡\\nAcidtechno♡\",\n      \"follower_count\": 142,\n      \"following_count\": 1592,\n      \"id\": \"1596726324\",\n      \"is_pro\": true,\n      \"is_verified\": false,\n      \"like_count\": 3327,\n      \"platform\": \"soundcloud\",\n      \"playlist_count\": 36,\n      \"track_count\": 0,\n      \"url\": \"https://soundcloud.com/hecktopascal\",\n      \"username\": \"𝕯𝖊𝖗𝕳𝖊𝖎𝖘𝖊𝖂𝖆𝖎\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of reposting profiles returned in the current response page. |\n| `next_page_token` | Cursor token passed back as page_token to fetch the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of reposters are available. |\n| `results[].id` | Unique numeric identifier for the SoundCloud user. |\n| `results[].username` | Display name of the user who reposted the playlist. |\n| `results[].url` | Direct link to the reposter's SoundCloud profile. |\n| `results[].follower_count` | Total count of accounts following this user. |\n| `results[].is_pro` | Specifies whether the user holds a paid SoundCloud Pro subscription. |\n| `results[].is_verified` | Indicates if the account has an official verification badge. |\n\n## Notes\n\n- Requires a valid numeric playlist_id string as input.\n- Returns up to 20 profiles per page sorted in reverse chronological order.\n- Omit page_token on the first call, then pass next_page_token for subsequent requests until absent.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/playlist-reposters",
+  "created_at": "2026-12-27T17:56:18.548Z"
+}

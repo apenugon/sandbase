@@ -1,0 +1,63 @@
+{
+  "name": "company-registry/detail",
+  "display_name": "Company Registry Company Record",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "Look up an official company profile from an international or national register using its registration number.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_id"
+    ],
+    "properties": {
+      "registry": {
+        "type": "string",
+        "description": "Which official register to use: gleif (worldwide, companies with an LEI), uk (Companies House), fr (France), cz (Czechia, detail only), tw (Taiwan, approved companies only), sg (Singapore), pl or pl_associations (Poland, companies or associations and foundations, detail only), or a US state in search: us_ny, us_pa, us_tx, us_co, us_or, us_ct. The default is gleif; officers takes uk (the default) or fr."
+      },
+      "company_id": {
+        "type": "string",
+        "example": "HWUPKR0MPOU8FGXBT394",
+        "description": "The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Company Registry Company Record API\n\nThis endpoint returns official registration details for a single company from registers such as GLEIF, the UK, France, Czechia, Taiwan, Singapore, or Poland. Requests require a valid company identifier, such as an LEI, SIREN, or local registration code, along with an optional registry code. The returned fields vary by jurisdiction, reflecting the data fields maintained by each official registry.\n\n## Use cases\n\n- Verify corporate legal status and legal names for onboarding business clients.\n- Collect headquarters and registered office addresses for corporate records.\n- Inspect LEI renewal dates and associated BIC codes for financial institutions.\n- Check historical and alternate company names during compliance reviews.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_id\": \"HWUPKR0MPOU8FGXBT394\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_id` | string | Yes | The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge. |\n| `registry` | string | No | Which official register to use: gleif (worldwide, companies with an LEI), uk (Companies House), fr (France), cz (Czechia, detail only), tw (Taiwan, approved companies only), sg (Singapore), pl or pl_associations (Poland, companies or associations and foundations, detail only), or a US state in search: us_ny, us_pa, us_tx, us_co, us_or, us_ct. The default is gleif; officers takes uk (the default) or fr. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"detail\",\n  \"platform\": \"company_registry\",\n  \"results\": {\n    \"bic_codes\": [\n      \"APLEUS66XXX\"\n    ],\n    \"category\": \"GENERAL\",\n    \"city\": \"Cupertino\",\n    \"collected_at\": \"2026-12-27T14:48:05+00:00\",\n    \"company_id\": \"HWUPKR0MPOU8FGXBT394\",\n    \"country\": \"US\",\n    \"founded_on\": \"1977-01-03T00:00:00+00:00\",\n    \"headquarters_address\": \"One Apple Park Way, Cupertino, US-CA, 95014, US\",\n    \"jurisdiction\": \"US-CA\",\n    \"legal_form\": \"H1UM\",\n    \"lei\": \"HWUPKR0MPOU8FGXBT394\",\n    \"license\": \"CC0 1.0\",\n    \"managing_lou\": \"5493001KJTIIGC8Y1R12\",\n    \"name\": \"Apple Inc.\",\n    \"next_renewal_at\": \"2027-03-08T17:27:20+00:00\",\n    \"other_names\": [\n      \"Apple Computer, Inc.\"\n    ],\n    \"platform\": \"company_registry\",\n    \"postal_code\": \"95014\",\n    \"registered_address\": \"C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale, US-CA, 91203, US\",\n    \"registration_authority\": \"RA000598\",\n    \"registration_id\": \"806592\",\n    \"registration_status\": \"ISSUED\",\n    \"registry\": \"gleif\",\n    \"source_registry\": \"GLEIF Global LEI Index\",\n    \"status\": \"active\",\n    \"updated_at\": \"2026-03-03T16:34:33+00:00\",\n    \"url\": \"https://search.gleif.org/#/record/HWUPKR0MPOU8FGXBT394\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.company_id` | The official identifier assigned to the company by the chosen register. |\n| `results.name` | The primary registered legal name of the entity. |\n| `results.status` | The current corporate standing, such as active. |\n| `results.headquarters_address` | The primary operational street address for the organization. |\n| `results.registered_address` | The formal address filed with the incorporation authority. |\n| `results.founded_on` | The timestamp indicating when the entity was incorporated or formed. |\n| `results.bic_codes[]` | A Bank Identifier Code connected to the legal entity. |\n| `results.source_registry` | The specific official authority or index providing the entry. |\n\n## Notes\n\n- Input numbers must match local rules, such as 20 characters for an LEI, 9 digits for a French SIREN, or an 8-digit IČO for Czechia.\n- Nonexistent identifiers and struck-off Polish companies return an empty results object.\n- Fields not captured by a particular jurisdiction's registry are excluded from the output.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/detail",
+  "created_at": "2026-12-27T12:50:14.014Z"
+}

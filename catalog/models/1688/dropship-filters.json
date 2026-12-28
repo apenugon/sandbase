@@ -1,0 +1,51 @@
+{
+  "name": "1688/dropship-filters",
+  "display_name": "1688 Dropshipping Selection Filters",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "Lists the available product category hierarchies, range boundaries, sorting options, and tag filters for 1688 dropship and wholesale selections. Requires no input parameters.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/dropship-filters"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# 1688 Dropshipping Selection Filters API\n\nThis endpoint returns the complete filtering metadata for 1688 dropshipping and wholesale products, including category trees, sort options, and numeric range boundaries. It accepts an empty request body without requiring parameters. The retrieved IDs and filter keys can be applied directly to downstream dropshipping product search endpoints.\n\n## Use cases\n\n- Populate category navigation menus and subcategory trees for sourcing workflows.\n- Map platform tag IDs such as shipping label options into search requests.\n- Retrieve valid sort keys to order product search queries.\n- Discover valid price and sales volume range limits for product filtering.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/dropship-filters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"dropship_filters\",\n  \"platform\": \"alibaba1688\",\n  \"results\": {\n    \"categories\": [\n      {\n        \"category_id\": \"130822220\",\n        \"category_name\": \"个护/家清\",\n        \"children\": [\n          {\n            \"category_id\": \"122196011\",\n            \"category_name\": \"衣物清洁护理\",\n            \"children\": [\n              {\n                \"category_id\": \"202295005\",\n                \"category_name\": \"衣物去渍湿巾\"\n              }\n            ]\n          }\n        ]\n      }\n    ],\n    \"collected_at\": \"2026-12-27T14:45:07+00:00\",\n    \"platform\": \"1688\",\n    \"range_filters\": [\n      {\n        \"label\": \"代发价格\",\n        \"param_max\": \"max_price\",\n        \"param_min\": \"min_price\"\n      }\n    ],\n    \"sorts\": [\n      {\n        \"label\": \"综合排序\",\n        \"sort\": \"default\"\n      }\n    ],\n    \"tag_filters\": [\n      {\n        \"filter_id\": \"industry_offer_tags:441218\",\n        \"group_label\": \"密文面单\",\n        \"is_exclusive\": false,\n        \"label\": \"淘宝\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.categories[].category_id` | The unique identifier for a top-level product category. |\n| `results.categories[].children[].children[].category_id` | The unique identifier for a leaf product category. |\n| `results.range_filters[].param_min` | The parameter name representing the minimum threshold of a numeric range filter. |\n| `results.range_filters[].presets[].min` | The lower bound value for a predefined range option. |\n| `results.sorts[].sort` | The sorting key value supported by search endpoints. |\n| `results.tag_filters[].filter_id` | The specific filter identifier string passed to search queries. |\n| `results.tag_filters[].is_exclusive` | Indicates whether the tag filter cannot be combined with other tags. |\n\n## Notes\n\n- This endpoint takes an empty JSON object as its request body and requires no input parameters.\n- Categories are arranged hierarchically, and only leaf category IDs should be passed to downstream product queries.\n- Tag filter identifiers use a prefixed key-value format such as industry_offer_tags:441218.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/dropship-filters",
+  "created_at": "2026-12-27T12:43:40.018Z"
+}

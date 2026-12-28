@@ -1,0 +1,59 @@
+{
+  "name": "jd/shop-info",
+  "display_name": "JD.com Shop Details",
+  "type": "api",
+  "vendor": "JD.com",
+  "vendor_slug": "jd",
+  "description": "Retrieve store metadata, follower metrics, and operational status for a JD.com merchant using a shop ID or storefront URL.",
+  "tags": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jd/shop-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop_id"
+    ],
+    "properties": {
+      "shop_id": {
+        "type": "string",
+        "example": "16374386",
+        "description": "The JD.com shop: the digit string (the shop_id in product_detail or shop rows) or https://mall.jd.com/index-<digits>.html without a query or fragment; not a product ID. A shop that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003666)",
+    "formula_variables": [],
+    "reference_price": 0.003666,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003666
+      }
+    ]
+  },
+  "readme": "# JD.com Shop Details API\n\nThis endpoint retrieves profile information for a designated JD.com merchant. It returns data such as storefront name, follower volume, operational status, and branding image links. Input requires either a numeric shop identifier or a standard JD mall URL.\n\n## Use cases\n\n- Verify whether a merchant operates as an official JD self-operated outlet or a third-party seller.\n- Track store follower volume over time to evaluate merchant popularity.\n- Map merchant identifiers and storefront names to internal vendor records.\n- Detect closed or inactive storefronts across an e-commerce monitoring list.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jd/shop-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop_id\": \"16374386\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop_id` | string | Yes | The JD.com shop: the digit string (the shop_id in product_detail or shop rows) or https://mall.jd.com/index-<digits>.html without a query or fragment; not a product ID. A shop that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_info\",\n  \"platform\": \"jd\",\n  \"results\": {\n    \"banner_url\": \"https://img14.360buyimg.com/cms/jfs/t1/116711/9/5903/7673/5eb69897Ef97a88f6/ad177abb4324982f.jpg\",\n    \"follower_count\": 1937162,\n    \"is_closed\": false,\n    \"is_jd_self\": false,\n    \"logo_url\": \"https://img30.360buyimg.com/popshop/jfs/t1/219212/25/48864/28554/673c5da4F726e626e/6c1f0a293b79c085.png\",\n    \"platform\": \"jd\",\n    \"seller_id\": \"18073428\",\n    \"shop_id\": \"16374386\",\n    \"shop_name\": \"华为官方旗舰店\",\n    \"shop_url\": \"https://mall.jd.com/index-16374386.html\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.shop_id` | Unique numeric identifier for the storefront. |\n| `results.shop_name` | Public name of the merchant store. |\n| `results.seller_id` | Unique identifier for the underlying seller account. |\n| `results.shop_url` | Direct URL pointing to the merchant storefront on JD.com. |\n| `results.follower_count` | Total count of registered users following the store. |\n| `results.is_jd_self` | Boolean indicator showing if the store is directly operated by JD.com. |\n| `results.is_closed` | Boolean indicator showing whether the store is currently closed. |\n| `results.logo_url` | Web link to the image file used for the storefront logo. |\n| `results.banner_url` | Web link to the image file used for the storefront banner. |\n\n## Notes\n\n- Accepts either a digit string or a full URL matching the pattern https://mall.jd.com/index-<digits>.html.\n- Do not include URL queries, URL fragments, or product identifiers in the shop_id parameter.\n- Querying a shop that does not exist yields an empty result.\n\n## Pricing\n\n$0.003666 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jd/shop-info",
+  "created_at": "2026-12-27T13:14:52.36Z"
+}

@@ -1,0 +1,76 @@
+{
+  "name": "gov-contracts/us-spending-trend",
+  "display_name": "Government Contracts Spending Over Time",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Get US federal spending totals aggregated by fiscal quarter, month, or fiscal year. Filter results by award category, date range, and keyword.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/us-spending-trend"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words such as software or cybersecurity, 3 to 100 characters. Optional."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last day, such as 2026-09-30. On its own it counts from 2007-10-01."
+      },
+      "group_by": {
+        "type": "string",
+        "description": "Length of each row: quarter for fiscal quarters (default), month or fiscal_year."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day, such as 2025-10-01, no earlier than 2007-10-01. Without either date you get the current federal fiscal year."
+      },
+      "award_category": {
+        "type": "string",
+        "description": "Kind of award: contracts (default), idvs for framework agreements, grants, loans or other for direct payments and the rest."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.016791)",
+    "formula_variables": [],
+    "reference_price": 0.016791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.016791
+      }
+    ]
+  },
+  "readme": "# Government Contracts Spending Over Time API\n\nThis endpoint retrieves US federal award totals broken down into time buckets such as fiscal quarters, months, or fiscal years. Users can filter data using date boundaries, award classifications, and search terms. Omitting dates returns data for the active federal fiscal year starting on October 1.\n\n## Use cases\n\n- Track federal contract obligation trends across quarterly fiscal periods.\n- Analyze annual grant and loan allocations matching specific technology keywords.\n- Compare quarterly agency award volumes for cybersecurity initiatives over multi-year spans.\n- Examine historical contract distribution shifts before setting corporate proposal strategies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/us-spending-trend\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `award_category` | string | No | Kind of award: contracts (default), idvs for framework agreements, grants, loans or other for direct payments and the rest. |\n| `end_date` | string | No | Last day, such as 2026-09-30. On its own it counts from 2007-10-01. |\n| `group_by` | string | No | Length of each row: quarter for fiscal quarters (default), month or fiscal_year. |\n| `keyword` | string | No | Search words such as software or cybersecurity, 3 to 100 characters. Optional. |\n| `start_date` | string | No | First day, such as 2025-10-01, no earlier than 2007-10-01. Without either date you get the current federal fiscal year. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_spending_trend\",\n  \"count\": 5,\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"attribution\": \"Public domain U.S. federal award data from USAspending.gov (https://api.usaspending.gov).\",\n      \"award_amount\": 151598886504.1,\n      \"collected_at\": \"2026-12-27T14:52:07+00:00\",\n      \"contract_obligations\": 151598886504.1,\n      \"currency\": \"USD\",\n      \"direct_obligations\": 0,\n      \"fiscal_quarter\": \"1\",\n      \"fiscal_year\": \"2026\",\n      \"grant_obligations\": 0,\n      \"idv_obligations\": 0,\n      \"license\": \"US-Public-Domain\",\n      \"loan_obligations\": 0,\n      \"other_obligations\": 0,\n      \"period_label\": \"FY2026-Q1\",\n      \"platform\": \"gov_contracts\",\n      \"rank\": 1,\n      \"source\": \"usaspending\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of time periods included in the response. |\n| `results[].period_label` | The human-readable label for the time bucket, such as the fiscal year and quarter. |\n| `results[].award_amount` | The total dollar amount obligated for awards during this period. |\n| `results[].contract_obligations` | The dollar value assigned specifically to contract obligations in this period. |\n| `results[].currency` | The three-letter currency code for the reported award amounts, typically USD. |\n| `results[].fiscal_quarter` | The federal fiscal quarter number corresponding to the reporting row. |\n| `results[].fiscal_year` | The four-digit federal fiscal year of the reported period. |\n| `results[].rank` | The sequential order index of the period row within the result set. |\n\n## Notes\n\n- Dates must follow the YYYY-MM-DD format and cannot precede 2007-10-01.\n- Groupings accept quarter, month, or fiscal_year, defaulting to fiscal quarters.\n- Omitting start and end dates limits the data retrieval to the current federal fiscal year.\n- Setting the limit parameter restricts the maximum count of returned time periods.\n\n## Pricing\n\n$0.016791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/us-spending-trend",
+  "created_at": "2026-12-27T13:12:40.031Z"
+}

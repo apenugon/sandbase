@@ -1,0 +1,113 @@
+{
+  "name": "1688/dropship-products",
+  "display_name": "1688 Dropshipping Product Picks",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "Search and list dropshipping products on 1688 by keyword or category ID with recent sales volume, fulfillment rates, and supplier metrics.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/dropship-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort order: default (used when left out), price_asc, price_desc, dropship_sales_30d (most dropship units in 30 days first), dropship_sales_7d (most in 7 days first) or newest."
+      },
+      "filters": {
+        "type": "string",
+        "description": "Up to 12 filter_id values from tag_filters of dropship_filters, comma-separated or as an array, such as auction_tags:2283330,industry_offer_tags:441218."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "保温杯",
+        "description": "Search words in Chinese. Up to 60 characters, without & = < > \" or \\. Give keyword, category_id or both."
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Highest dropship price in yuan; one end alone is fine."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Lowest dropship price in yuan, up to two decimals; one end alone is fine."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 50 products per page, at most 200 pages; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A finest-level category_id (one without children) from the categories tree of dropship_filters. Give keyword, category_id or both."
+      },
+      "dropship_sales_7d_count_max": {
+        "type": "integer",
+        "description": "Highest dropship units in the last 7 days, a whole number; one end alone is fine."
+      },
+      "dropship_sales_7d_count_min": {
+        "type": "integer",
+        "description": "Lowest dropship units in the last 7 days, a whole number; one end alone is fine."
+      },
+      "dropship_sales_30d_count_max": {
+        "type": "integer",
+        "description": "Highest dropship units in the last 30 days, a whole number; one end alone is fine."
+      },
+      "dropship_sales_30d_count_min": {
+        "type": "integer",
+        "description": "Lowest dropship units in the last 30 days, a whole number; one end alone is fine."
+      },
+      "shop_dropship_sales_7d_count_max": {
+        "type": "integer",
+        "description": "Highest the shop's dropship units in the last 7 days, a whole number; one end alone is fine."
+      },
+      "shop_dropship_sales_7d_count_min": {
+        "type": "integer",
+        "description": "Lowest the shop's dropship units in the last 7 days, a whole number; one end alone is fine."
+      },
+      "shop_dropship_sales_30d_count_max": {
+        "type": "integer",
+        "description": "Highest the shop's dropship units in the last 30 days, a whole number; one end alone is fine."
+      },
+      "shop_dropship_sales_30d_count_min": {
+        "type": "integer",
+        "description": "Lowest the shop's dropship units in the last 30 days, a whole number; one end alone is fine."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Dropshipping Product Picks API\n\nThis endpoint returns 1688 dropshipping items along with unit prices in CNY, recent sales trends, logistics metrics, and supplier rankings. Requests require a Chinese keyword, a category ID, or both. You can narrow results by price, sales thresholds, and tag filters, then advance through pages using pagination tokens.\n\n## Use cases\n\n- Find trending wholesale items based on 7-day and 30-day dropship order counts.\n- Identify suppliers with high 24-hour and 48-hour pickup rates for reliable fulfillment.\n- Compare dropship unit prices against sales velocity to source profitable products.\n- Filter merchandise compatible with specific encrypted waybill platforms like Taobao, Douyin, or Pinduoduo.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/dropship-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"保温杯\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A finest-level category_id (one without children) from the categories tree of dropship_filters. Give keyword, category_id or both. |\n| `dropship_sales_30d_count_max` | integer | No | Highest dropship units in the last 30 days, a whole number; one end alone is fine. |\n| `dropship_sales_30d_count_min` | integer | No | Lowest dropship units in the last 30 days, a whole number; one end alone is fine. |\n| `dropship_sales_7d_count_max` | integer | No | Highest dropship units in the last 7 days, a whole number; one end alone is fine. |\n| `dropship_sales_7d_count_min` | integer | No | Lowest dropship units in the last 7 days, a whole number; one end alone is fine. |\n| `filters` | string | No | Up to 12 filter_id values from tag_filters of dropship_filters, comma-separated or as an array, such as auction_tags:2283330,industry_offer_tags:441218. |\n| `keyword` | string | No | Search words in Chinese. Up to 60 characters, without & = < > \" or \\. Give keyword, category_id or both. |\n| `max_price` | string | No | Highest dropship price in yuan; one end alone is fine. |\n| `min_price` | string | No | Lowest dropship price in yuan, up to two decimals; one end alone is fine. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 50 products per page, at most 200 pages; each page counts as one call. |\n| `shop_dropship_sales_30d_count_max` | integer | No | Highest the shop's dropship units in the last 30 days, a whole number; one end alone is fine. |\n| `shop_dropship_sales_30d_count_min` | integer | No | Lowest the shop's dropship units in the last 30 days, a whole number; one end alone is fine. |\n| `shop_dropship_sales_7d_count_max` | integer | No | Highest the shop's dropship units in the last 7 days, a whole number; one end alone is fine. |\n| `shop_dropship_sales_7d_count_min` | integer | No | Lowest the shop's dropship units in the last 7 days, a whole number; one end alone is fine. |\n| `sort` | string | No | Sort order: default (used when left out), price_asc, price_desc, dropship_sales_30d (most dropship units in 30 days first), dropship_sales_7d (most in 7 days first) or newest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"dropship_products\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.72AKm5RUEdoGo2uxjWnDuHEGMp5Z9GGls0UM9Ga3JgVYDtm9Nsu3eU09hVN7MJCiHOeTchL90X6S1rm-EqUqGFJ8l1WPJLGdLbCnl0-1CQeDpcGbEqr9oKj_hiK5QsBgCzE8kdwqIekpwf7Pi7mHx4S1d...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:45:01+00:00\",\n      \"currency\": \"CNY\",\n      \"distributor_listing_count\": 900,\n      \"distributor_listing_count_estimated\": true,\n      \"distributor_listing_count_label\": \"900+\",\n      \"dropship_hot_value\": 2318,\n      \"dropship_sales_30d_count\": 9990,\n      \"dropship_sales_30d_count_label\": \"9k+\",\n      \"dropship_sales_30d_trend\": [\n        84\n      ],\n      \"dropship_sales_7d_count\": 3000,\n      \"dropship_sales_7d_count_estimated\": true,\n      \"dropship_sales_7d_count_label\": \"3k+\",\n      \"encrypted_waybill_platforms\": [\n        {\n          \"code\": \"thyny\",\n          \"name\": \"淘宝(菜鸟)\"\n        }\n      ],\n      \"expected_ship_within_hours\": 6,\n      \"frequent_courier_name\": \"中通快递\",\n      \"has_24h_pickup_guarantee\": false,\n      \"has_48h_pickup_guarantee\": true,\n      \"has_pay_later\": true,\n      \"high_experience_score_platforms\": [\n        \"淘宝\"\n      ],\n      \"high_logistics_score_platforms\": [\n        \"淘宝\"\n      ],\n      \"id\": \"981756275319\",\n      \"image_urls\": [\n        \"https://cbu01.alicdn.com/img/ibank/O1CN01oJcrHZ1H2BsEwWgNS_!!2216020030699-0-cib.jpg\"\n      ],\n      \"is_dropship_free_shipping\": false,\n      \"is_strength_merchant\": false,\n      \"is_super_factory\": false,\n      \"listed_at\": \"2025-10-05T03:03:37+00:00\",\n      \"material_pack_status\": \"supported\",\n      \"pickup_within_24h_rate\": 94.2,\n      \"pickup_within_48h_rate\": 100,\n      \"platform\": \"1688\",\n      \"price\": 3.15,\n      \"quality_refund_rate\": 0,\n      \"rank\": 1,\n      \"seller_category_rank\": {\n        \"category_name\": \"饮水用具\",\n        \"rank\": 6\n      },\n      \"seller_user_id\": \"2218129906483\",\n      \"shop_name\": \"义乌市德翘贸易有限公司\",\n      \"title\": \"爆款316不锈钢加厚便携保温杯简约家用茶水分离大容量便携水壶\",\n      \"trust_pass_years\": 3,\n      \"url\": \"https://detail.1688.com/offer/981756275319.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Product listing title in Chinese. |\n| `results[].price` | Dropship unit price in Chinese Yuan (CNY). |\n| `results[].dropship_sales_30d_count` | Total dropship units ordered over the preceding 30 days. |\n| `results[].dropship_sales_30d_trend[]` | Sequential data points reflecting the 30-day dropship sales trend. |\n| `results[].pickup_within_24h_rate` | Percentage of packages handed over to the courier within 24 hours, from 0 to 100. |\n| `results[].encrypted_waybill_platforms[].name` | Name of the e-commerce logistics platform supported for encrypted shipping labels. |\n| `results[].frequent_courier_name` | Primary courier service used by the supplier to dispatch shipments. |\n| `next_page_token` | Pagination token to provide as page_token in the next request to fetch subsequent items. |\n\n## Notes\n\n- Provide keyword, category_id, or both; keywords must be in Chinese text up to 60 characters without punctuation symbols like & = < > \" or \\.\n- Each page returns 50 products up to a ceiling of 200 pages; pass next_page_token directly into page_token while keeping other parameters identical.\n- All prices are reported in Chinese Yuan (CNY), and rate metrics represent percentages between 0 and 100.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/dropship-products",
+  "created_at": "2026-12-27T12:43:42.684Z"
+}

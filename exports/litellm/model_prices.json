@@ -579,6 +579,13 @@
   "output_cost_per_token": 1e-05,
   "max_input_tokens": 1048576
  },
+ "sandbase/moonshotai/kimi-k3.2-flash": {
+  "litellm_provider": "openai",
+  "mode": "chat",
+  "input_cost_per_token": 3e-07,
+  "output_cost_per_token": 1.2e-06,
+  "max_input_tokens": 1048576
+ },
  "sandbase/openai/gpt-4.1": {
   "litellm_provider": "openai",
   "mode": "chat",

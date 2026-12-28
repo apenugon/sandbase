@@ -1,0 +1,79 @@
+{
+  "name": "economic-data/eu-dataset",
+  "display_name": "Economic Data Eurostat Table Observations",
+  "type": "api",
+  "vendor": "Economic Data",
+  "vendor_slug": "economic-data",
+  "description": "Retrieve country-level statistical figures from a Eurostat dataset table across specified countries and time periods. Filter observations by table dimensions such as age, sex, or measurement unit.",
+  "tags": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/economic-data/eu-dataset"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "dataset_code",
+      "geo",
+      "start_period"
+    ],
+    "properties": {
+      "geo": {
+        "type": "string",
+        "example": "FR,ES",
+        "description": "Eurostat area codes separated by commas, such as DE,FR: EU, EFTA and candidate countries and aggregates such as EU27_2020. Greece is EL. Country level only, no regions within a country."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "filters": {
+        "type": "string",
+        "description": "Extra filters on the table's dimensions as dimension=value pairs joined with &, such as sex=T&age=TOTAL. The dimensions on returned rows show the names and values. Optional."
+      },
+      "dataset_code": {
+        "type": "string",
+        "example": "une_rt_m",
+        "description": "Eurostat table code, such as une_rt_m for unemployment or nama_10_pc for GDP per person: the dataset_code on eu_dataset_search rows. A table that does not exist returns an empty result."
+      },
+      "start_period": {
+        "type": "string",
+        "example": "2025-01",
+        "description": "First period, written the way the table counts time: 2024, 2025-Q1, 2025-S1 or 2025-01."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.12)",
+    "formula_variables": [],
+    "reference_price": 0.12,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.12
+      }
+    ]
+  },
+  "readme": "# Economic Data Eurostat Table Observations API\n\nThis endpoint returns up to 100 observations from a designated Eurostat dataset, ordered newest period first. It requires a dataset code, one or more comma-separated country codes, and a starting period. You can narrow the output using key-value dimension filters.\n\n## Use cases\n\n- Track monthly national unemployment rates across multiple European economies.\n- Retrieve annual gross domestic product figures per person for cross-country benchmarking.\n- Feed demographic and labor indicators into automated macroeconomic dashboards.\n- Extract historical inflation and consumer price indices for quantitative risk models.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/economic-data/eu-dataset\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"dataset_code\": \"une_rt_m\", \"geo\": \"FR,ES\", \"start_period\": \"2025-01\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `dataset_code` | string | Yes | Eurostat table code, such as une_rt_m for unemployment or nama_10_pc for GDP per person: the dataset_code on eu_dataset_search rows. A table that does not exist returns an empty result. |\n| `geo` | string | Yes | Eurostat area codes separated by commas, such as DE,FR: EU, EFTA and candidate countries and aggregates such as EU27_2020. Greece is EL. Country level only, no regions within a country. |\n| `start_period` | string | Yes | First period, written the way the table counts time: 2024, 2025-Q1, 2025-S1 or 2025-01. |\n| `filters` | string | No | Extra filters on the table's dimensions as dimension=value pairs joined with &, such as sex=T&age=TOTAL. The dimensions on returned rows show the names and values. Optional. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"eu_dataset\",\n  \"count\": 100,\n  \"platform\": \"economic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Source: Eurostat (https://ec.europa.eu/eurostat). Filtered to EU-27/EFTA/candidate countries per Eurostat copyright notice.\",\n      \"collected_at\": \"2026-12-27T14:49:51+00:00\",\n      \"dataset_code\": \"une_rt_m\",\n      \"dimensions\": {\n        \"age\": \"TOTAL\",\n        \"freq\": \"M\",\n        \"geo\": \"FR\",\n        \"s_adj\": \"NSA\",\n        \"sex\": \"F\",\n        \"time\": \"2026-10\",\n        \"unit\": \"PC_ACT\"\n      },\n      \"geo\": \"FR\",\n      \"geo_name\": \"France\",\n      \"license\": \"Eurostat-Commercial-Reuse\",\n      \"period\": \"2026-10\",\n      \"platform\": \"economic_data\",\n      \"rank\": 1,\n      \"source\": \"eurostat\",\n      \"title\": \"Unemployment by sex and age - monthly data\",\n      \"updated_at\": \"2026-12-22T11:00:00+01:00\",\n      \"value\": 7.9\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of statistical observations returned in the response. |\n| `results[].dataset_code` | Eurostat table identifier code corresponding to the requested dataset. |\n| `results[].geo` | Eurostat area code representing the country or regional aggregate. |\n| `results[].geo_name` | Full name of the country or territory. |\n| `results[].period` | Reporting time period for the recorded metric. |\n| `results[].value` | Numeric data value recorded for the specified dimensions and period. |\n| `results[].dimensions` | Key-value mapping of categorical breakdown attributes such as sex, age, frequency, or unit. |\n| `results[].title` | Descriptive title of the Eurostat dataset. |\n\n## Notes\n\n- Area codes must use country-level designations such as DE, FR, or EL for Greece, as regional subdivisions are unsupported.\n- The start_period parameter must follow the time format of the target table, such as 2024, 2025-Q1, 2025-S1, or 2025-01.\n- Results return at most 100 rows per call, sorted with the newest time period first.\n- Requests that span excessively broad portions of very large tables return an empty result.\n\n## Pricing\n\n$0.12 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/economic-data/eu-dataset",
+  "created_at": "2026-12-27T13:01:24.614Z"
+}

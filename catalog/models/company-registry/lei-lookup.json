@@ -1,0 +1,62 @@
+{
+  "name": "company-registry/lei-lookup",
+  "display_name": "Company Registry LEI by Company Number",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "Look up a company's Legal Entity Identifier (LEI) using its national registration number. Returns LEI records alongside the entity name, country, and issuing registration authority.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/lei-lookup"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "registration_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      },
+      "registration_id": {
+        "type": "string",
+        "description": "The company's number in its national register, such as the French SIREN 775670417."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Company Registry LEI by Company Number API\n\nThis endpoint retrieves Legal Entity Identifier (LEI) records associated with a national company registration number. Because identical numbers can exist across multiple jurisdictions, each record includes the country code and registration authority to distinguish between entities. Requests require a registration number and accept an optional pagination token.\n\n## Use cases\n\n- Match a local company registration code like a French SIREN to an international LEI.\n- Verify counterparty identity for international financial transactions and regulatory filings.\n- Identify the registration authority and legal name associated with an unfamiliar business number.\n- Distinguish between corporations sharing the same national ID number in different jurisdictions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/lei-lookup\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"registration_id\": \"775670417\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `registration_id` | string | Yes | The company's number in its national register, such as the French SIREN 775670417. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"lei_lookup\",\n  \"count\": 1,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"address\": \"22 AVENUE MONTAIGNE, PARIS, FR-75C, 75008, FR\",\n      \"bic_codes\": [\n        \"LVMHFRPPXXX\"\n      ],\n      \"city\": \"PARIS\",\n      \"collected_at\": \"2026-12-27T14:48:16+00:00\",\n      \"company_id\": \"IOG4E947OATN0KJYSD45\",\n      \"country\": \"FR\",\n      \"founded_on\": \"1970-12-31T23:00:00+00:00\",\n      \"jurisdiction\": \"FR\",\n      \"legal_form\": \"TPNT\",\n      \"lei\": \"IOG4E947OATN0KJYSD45\",\n      \"license\": \"CC0 1.0\",\n      \"name\": \"LVMH MOET HENNESSY LOUIS VUITTON\",\n      \"platform\": \"company_registry\",\n      \"postal_code\": \"75008\",\n      \"rank\": 1,\n      \"registration_authority\": \"RA000189\",\n      \"registration_id\": \"775670417\",\n      \"registry\": \"gleif\",\n      \"source_registry\": \"GLEIF Global LEI Index\",\n      \"status\": \"active\",\n      \"total_count\": 1,\n      \"updated_at\": \"2026-12-16T21:03:18+00:00\",\n      \"url\": \"https://search.gleif.org/#/record/IOG4E947OATN0KJYSD45\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].lei` | The Legal Entity Identifier string assigned to the business. |\n| `results[].registration_id` | The national company registration number queried. |\n| `results[].registration_authority` | The identifier of the national authority that issued the company number. |\n| `results[].country` | The two-letter country code of the entity's jurisdiction. |\n| `results[].name` | The legal name of the entity associated with the LEI. |\n| `results[].source_registry` | The registry database providing the company information. |\n| `results[].license` | The open-data terms governing the record. |\n| `next_page_token` | The pagination token required to fetch the next set of results, or null when on the final page. |\n\n## Notes\n\n- Pass the national identifier such as a French SIREN in registration_id.\n- Multiple entities across different countries can share the same registration number; inspect country and registration_authority to separate them.\n- Results return up to 20 entries per page; pass next_page_token into page_token on subsequent calls until it returns null.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/lei-lookup",
+  "created_at": "2026-12-27T12:50:26.57Z"
+}

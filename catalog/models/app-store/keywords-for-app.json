@@ -1,0 +1,66 @@
+{
+  "name": "app-store/keywords-for-app",
+  "display_name": "App Store App Keyword Rankings",
+  "type": "api",
+  "vendor": "App Store",
+  "vendor_slug": "app-store",
+  "description": "List search keyword rankings for an iOS application in the United States App Store using its numeric app ID or store link.",
+  "tags": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/app-store/keywords-for-app"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum."
+      },
+      "app_id": {
+        "type": "string",
+        "description": "Apple's numeric app ID, such as 324684580, or the app's apps.apple.com link, from which the digits after id are taken. A Bundle ID such as com.example.app is not accepted and is rejected before the call runs."
+      },
+      "country": {
+        "type": "string",
+        "description": "Storefront for keywords_for_app. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017271)",
+    "formula_variables": [],
+    "reference_price": 0.017271,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017271
+      }
+    ]
+  },
+  "readme": "# App Store App Keyword Rankings API\n\nThis endpoint returns search keyword ranking positions for a target iOS application. It requires an Apple numeric app ID or a full App Store URL. Data is limited to the United States storefront.\n\n## Use cases\n\n- Track search term positions for an application in the US App Store.\n- Compare keyword visibility between competing apps using their numeric IDs.\n- Audit organic search rankings following modifications to app store metadata.\n- Identify top-ranking search queries associated with a specific application.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/app-store/keywords-for-app\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_id\": \"389801252\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_id` | string | Yes | Apple's numeric app ID, such as 324684580, or the app's apps.apple.com link, from which the digits after id are taken. A Bundle ID such as com.example.app is not accepted and is rejected before the call runs. |\n| `country` | string | No | Storefront for keywords_for_app. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs. |\n| `limit` | integer | No | The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum. |\n\n## Notes\n\n- Accepts a numeric Apple app ID or an apps.apple.com URL, but rejects bundle IDs such as com.example.app.\n- Only the United States storefront is supported; omit the country parameter or set it to us.\n- The limit parameter accepts integers between 1 and 100, with higher values capped at 100.\n\n## Pricing\n\n$0.017271 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/app-store/keywords-for-app",
+  "created_at": "2026-12-27T12:47:39.388Z"
+}

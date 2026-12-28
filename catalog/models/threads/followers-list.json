@@ -1,0 +1,63 @@
+{
+  "name": "threads/followers-list",
+  "display_name": "Threads Account Followers",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List recent followers for a specified Threads profile using a username or profile URL.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/followers-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "zuck",
+        "description": "The Threads account whose followers you want: a username (a leading @ is fine) or a profile link such as https://www.threads.com/@mosseri. Threads shows only about the latest 50 followers of another account."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 rows and is one call. Tokens last 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Threads Account Followers API\n\nThis endpoint returns the latest followers of a target Threads account, including account identifiers, follower counts, and verification status. It requires a Threads username or profile link, with optional page tokens to retrieve additional results.\n\n## Use cases\n\n- Inspect recent audience additions to track account growth.\n- Analyze follower account details, such as verification and privacy settings.\n- Identify overlapping followers between competing creators.\n- Gather follower profile URLs and display names for creator research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/followers-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"zuck\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The Threads account whose followers you want: a username (a leading @ is fine) or a profile link such as https://www.threads.com/@mosseri. Threads shows only about the latest 50 followers of another account. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 rows and is one call. Tokens last 24 hours; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"followers_list\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.5Q1wobD-DZf7Kkv_pY9UaWU-ELZqk4amMZ7L5Ujcyn8YZAnthOkrwXEp1fqOY3nGFQQD3gzykAm49teLOzLHtC7MKjOAIcv-sSCNjeYnZhX_7Ym_1FGNQUwFskQjO3M1ZPes_c4m2h4jC-MUZIyFYOE38...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://scontent-lax3-2.cdninstagram.com/v/t51.82787-19/557676683_17847422763572359_5774352147411796568_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&_nc_map=ur...\",\n      \"display_name\": \"Annand\",\n      \"follower_count\": 4,\n      \"is_private\": false,\n      \"is_verified\": false,\n      \"of_user\": \"zuck\",\n      \"of_user_follower_count\": 6510279,\n      \"of_user_following_count\": 462,\n      \"platform\": \"threads\",\n      \"rank\": 1,\n      \"url\": \"https://www.threads.com/@annand6885\",\n      \"user_id\": \"77233548358\",\n      \"username\": \"annand6885\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of follower records returned in the current page. |\n| `next_page_token` | Cursor token used to fetch the subsequent page of results. |\n| `pagination.has_more` | Indicates whether additional follower pages exist. |\n| `results[].username` | Handle of the follower account. |\n| `results[].display_name` | Public name displayed on the follower profile. |\n| `results[].user_id` | Unique numeric identifier of the follower account. |\n| `results[].follower_count` | Total follower count of the follower profile. |\n| `results[].is_verified` | Indicates whether the follower account has a verified badge. |\n| `results[].is_private` | Indicates whether the follower account is set to private. |\n| `results[].of_user_follower_count` | Total follower count of the queried account at the time of the request. |\n\n## Notes\n\n- Accepts a plain handle, a handle prefixed with '@', or a full Threads profile link.\n- Threads only exposes approximately the 50 most recent followers for any given profile.\n- Results return up to 10 entries per page; supply the received next_page_token value into page_token to fetch following pages.\n- Page tokens expire after 24 hours, and the final page omits next_page_token.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/followers-list",
+  "created_at": "2026-12-27T14:22:20.026Z"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "moonshotai/kimi-k3.2-flash",
+  "display_name": "MoonshotAI: Kimi K3.2 Flash",
+  "type": "llm",
+  "vendor": "Moonshotai",
+  "vendor_slug": "moonshotai",
+  "description": "Kimi K3.2 Flash is Moonshot AI's first Flash-tier model, a fast and low-cost multimodal reasoning model with a 1M-token context window. It accepts text, image and video input, always runs in thinking mode, and is built for high-volume, latency-sensitive work such as agent sub-tasks, batch processing and tool calling.",
+  "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "capabilities": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "chat_completions": "POST /v1/chat/completions",
+    "responses": "POST /v1/responses",
+    "messages": "POST /v1/messages"
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 0.3,
+      "output": 1.2,
+      "cache_read_multiplier": 0.02,
+      "cache_write_multiplier": 1
+    }
+  },
+  "page_url": "https://www.sandbase.ai/model/moonshotai/kimi-k3.2-flash",
+  "published_at": "2026-12-25T00:00:00Z",
+  "created_at": "2026-12-27T13:24:13.522Z",
+  "context_length": 1048576
+}

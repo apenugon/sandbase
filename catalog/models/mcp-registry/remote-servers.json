@@ -1,0 +1,64 @@
+{
+  "name": "mcp-registry/remote-servers",
+  "display_name": "MCP Registry Remote Servers",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "List remote Model Context Protocol servers accessible via network endpoints, filtered by transport protocol or search terms.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/remote-servers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Search word, such as “playwright” or “github”, up to 100 characters. In search it is matched against server names, titles and descriptions; in mcp_spaces it adds a topic. Required in search, optional elsewhere."
+      },
+      "transport": {
+        "type": "string",
+        "description": "Protocol of the remote endpoint: streamable-http or sse. Leave it out for both."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006958)",
+    "formula_variables": [],
+    "reference_price": 0.006958,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006958
+      }
+    ]
+  },
+  "readme": "# MCP Registry Remote Servers API\n\nThis endpoint returns listings of remote Model Context Protocol (MCP) servers along with their network addresses and transport types. Users can filter entries by search terms or select protocols such as streamable-http or sse. Responses deliver up to 20 servers per call with pagination tokens.\n\n## Use cases\n\n- Locate active HTTP streaming endpoints for integrating cloud-hosted MCP tools.\n- Filter remote tools compatible specifically with server-sent events.\n- Catalog available remote services matching a particular tool category or framework.\n- Verify endpoint URLs and software licenses across registered remote MCP utilities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/remote-servers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Search word, such as “playwright” or “github”, up to 100 characters. In search it is matched against server names, titles and descriptions; in mcp_spaces it adds a topic. Required in search, optional elsewhere. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `transport` | string | No | Protocol of the remote endpoint: streamable-http or sse. Leave it out for both. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"remote_servers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.4-sUOSbl5L2tS8Dzq2TukCd1T2OoWaBM6b6oC299JSccbqVCF0brpH5e_ftPG_ygsILtFJAU8odRvNH85PjbTfQLMYopKy5rKrkDXSNxV0e4cgLRqf4Bd0aRsvtw6Qk_6OzIxoLv4FyrraCEFUO1_8aJE...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"mcp_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Official Model Context Protocol Registry API (https://registry.modelcontextprotocol.io/v0.1/). Individual third-party MCP servers carry their own repository ...\",\n      \"collected_at\": \"2026-12-27T14:53:34+00:00\",\n      \"description\": \"Create meeting polls, compare time zones, and share voting links. No account needed to start.\",\n      \"has_packages\": false,\n      \"has_remotes\": true,\n      \"homepage_url\": \"https://colleague.ac/polls/\",\n      \"is_latest\": true,\n      \"license\": \"Apache-2.0 / MIT\",\n      \"name\": \"ac.colleague/meeting-polls\",\n      \"namespace\": \"ac.colleague\",\n      \"packages\": [],\n      \"platform\": \"mcp_registry\",\n      \"published_at\": \"2026-12-19T09:34:45+00:00\",\n      \"rank\": 1,\n      \"remotes\": [\n        {\n          \"type\": \"streamable-http\",\n          \"url\": \"https://colleague.ac/polls/mcp\"\n        }\n      ],\n      \"source\": \"mcp_official\",\n      \"status\": \"active\",\n      \"title\": \"Colleague Meeting Polls\",\n      \"updated_at\": \"2026-12-19T09:34:45+00:00\",\n      \"version\": \"0.2.0\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Unique identifier of the server within its namespace. |\n| `results[].title` | Human-readable display title of the server. |\n| `results[].description` | Summary explaining the features and capabilities of the server. |\n| `results[].remotes[].type` | Transport protocol used to connect to the remote endpoint, such as streamable-http or sse. |\n| `results[].remotes[].url` | Network address where the remote server listens for connections. |\n| `results[].license` | Software license terms governing usage of the server code. |\n| `results[].version` | Current release version string of the server. |\n| `next_page_token` | Cursor token passed into subsequent calls to retrieve the next page of results. |\n\n## Notes\n\n- Each page contains up to 20 results.\n- Pass the returned next_page_token value as page_token to fetch the following page with all other parameters unchanged.\n- The transport parameter accepts streamable-http or sse; leaving it empty returns endpoints for both protocols.\n- The keyword parameter accepts query strings up to 100 characters.\n\n## Pricing\n\n$0.006958 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/remote-servers",
+  "created_at": "2026-12-27T13:52:26.185Z"
+}

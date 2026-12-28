@@ -1,0 +1,59 @@
+{
+  "name": "google/ads-transparency-removed-ad-detail",
+  "display_name": "Google Ads Transparency Removed Ad Details",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Look up enforcement and targeting details for an ad taken down from Google Ads using its ad identifier or URL.",
+  "tags": [
+    "api",
+    "google",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/ads-transparency-removed-ad-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "ad_id"
+    ],
+    "properties": {
+      "ad_id": {
+        "type": "string",
+        "example": "CR12788668000362299393",
+        "description": "An ad ID starting with CR, such as CR03239682681637699585 (the ad_id on ads and removed_ads rows), or a Transparency Center ad link. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Google Ads Transparency Removed Ad Details API\n\nThis endpoint returns detailed records for an ad taken down by Google Ads, including policy violations, geographic distribution, and targeting rules. It requires a Google Ads Transparency ad identifier beginning with CR or a direct Transparency Center link.\n\n## Use cases\n\n- Audit policy violations cited for ads taken down from Google networks.\n- Verify the first and last active dates and geographical spread of prohibited ad creatives.\n- Analyze demographic, geographic, and contextual targeting criteria used by non-compliant ads.\n- Track enforcement methods such as automated detection versus human review across specific ad campaigns.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/ads-transparency-removed-ad-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ad_id\": \"CR12788668000362299393\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ad_id` | string | Yes | An ad ID starting with CR, such as CR03239682681637699585 (the ad_id on ads and removed_ads rows), or a Transparency Center ad link. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"removed_ad_detail\",\n  \"platform\": \"google_ads_transparency\",\n  \"results\": {\n    \"ad_id\": \"CR12788668000362299393\",\n    \"collected_at\": \"2026-12-27T14:51:01+00:00\",\n    \"eea_total\": {\n      \"first_shown_date\": \"2026-11-13\",\n      \"last_shown_date\": \"2026-11-13\",\n      \"surfaces\": []\n    },\n    \"first_shown_at\": \"2026-11-13T08:00:00+00:00\",\n    \"last_shown_at\": \"2026-11-13T08:00:00+00:00\",\n    \"platform\": \"google_ads_transparency\",\n    \"regions\": [\n      {\n        \"country_code\": \"ES\",\n        \"first_shown_date\": \"2026-11-13\",\n        \"full_name\": \"Spain\",\n        \"geo_id\": \"2724\",\n        \"last_shown_date\": \"2026-11-13\",\n        \"name\": \"Spain\",\n        \"surfaces\": [],\n        \"type\": \"country\"\n      }\n    ],\n    \"removed_at\": \"2026-11-13T15:54:02+00:00\",\n    \"targeting\": {\n      \"ages_excluded\": [],\n      \"ages_included\": [],\n      \"categories\": [\n        {\n          \"is_excluded\": true,\n          \"is_included\": true,\n          \"type\": \"demographics\"\n        }\n      ],\n      \"genders_excluded\": [],\n      \"genders_included\": [],\n      \"locations_excluded\": [],\n      \"locations_included\": []\n    },\n    \"url\": \"https://adstransparency.google.com/removed/creative/CR12788668000362299393\",\n    \"violations\": [\n      {\n        \"country_codes\": [],\n        \"decision_basis\": \"google_investigation\",\n        \"enforcement\": \"human_reviewed\",\n        \"geo_ids\": [],\n        \"policy_code\": \"account_suspended\",\n        \"policy_id\": \"1\",\n        \"policy_name\": \"Account suspension\",\n        \"policy_type\": \"account\",\n        \"policy_url\": \"https://support.google.com/adspolicy/answer/2375414\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.ad_id` | Unique creative identifier for the ad. |\n| `results.removed_at` | Timestamp indicating when the ad was taken down. |\n| `results.first_shown_at` | Timestamp when the ad was first displayed to users. |\n| `results.last_shown_at` | Timestamp when the ad was last displayed to users. |\n| `results.regions[]` | List of geographic locations where the ad was displayed, including country codes and date ranges. |\n| `results.targeting.categories[]` | Targeting categories applied to the ad, noting whether each category was included or excluded. |\n| `results.violations[].policy_name` | Name of the Google advertising policy that was breached. |\n| `results.violations[].enforcement` | Mechanism used to enforce the violation, such as automated detection or human review. |\n| `results.violations[].policy_url` | Link to the official documentation for the violated advertising policy. |\n\n## Notes\n\n- The ad_id parameter must begin with CR or provide a valid Google Ads Transparency Center link.\n- Requests with invalid ad identifier formats fail validation.\n- If an ad identifier cannot be found, the response returns empty results.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/ads-transparency-removed-ad-detail",
+  "created_at": "2026-12-27T13:06:31.11Z"
+}

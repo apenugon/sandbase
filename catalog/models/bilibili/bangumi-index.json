@@ -1,0 +1,68 @@
+{
+  "name": "bilibili/bangumi-index",
+  "display_name": "Bilibili Anime and Film Catalog",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List anime, movies, series, and documentaries from the Bilibili library with category and ranking filters. Filter by media category and sort by views, ratings, or follower counts.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/bangumi-index"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: most_followed (default), most_viewed, top_rated, newest (release date) or recently_updated. Keep it the same while you page."
+      },
+      "order": {
+        "type": "string",
+        "description": "Direction: desc (default) from high to low or new to old, asc the other way. top_rated only goes desc; asc with it returns 422."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Each page has 20 titles and is one call. Leave it out for the first page, then pass back next_page_token as received, with season_type, sort and order unchanged; the last page has no next_page_token."
+      },
+      "season_type": {
+        "type": "string",
+        "description": "What to browse: anime (default), chinese_anime, movie, documentary, tv or variety."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.027)",
+    "formula_variables": [],
+    "reference_price": 0.027,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.027
+      }
+    ]
+  },
+  "readme": "# Bilibili Anime and Film Catalog API\n\nThis endpoint returns paginated listings of media from Bilibili's catalog, including anime, movies, TV series, documentaries, and variety shows. Requests accept media categories, sort criteria, and sorting direction. Responses include title metadata, ratings, episode counts, and pagination tokens.\n\n## Use cases\n\n- Tracking top-rated animated series on Bilibili.\n- Monitoring newly released Chinese animation titles and episodes.\n- Cataloging documentary and film titles for entertainment databases.\n- Auditing popularity metrics such as subscriber counts across media genres.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/bangumi-index\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `order` | string | No | Direction: desc (default) from high to low or new to old, asc the other way. top_rated only goes desc; asc with it returns 422. |\n| `page_token` | string | No | Page token. Each page has 20 titles and is one call. Leave it out for the first page, then pass back next_page_token as received, with season_type, sort and order unchanged; the last page has no next_page_token. |\n| `season_type` | string | No | What to browse: anime (default), chinese_anime, movie, documentary, tv or variety. |\n| `sort` | string | No | Order: most_followed (default), most_viewed, top_rated, newest (release date) or recently_updated. Keep it the same while you page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bangumi_index\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.5rCQNrgJ4dwvLsxArrMKjHQg4Rqh1Yt1b6Y5oinONwu-E-kJMqynFItzkJ2dJmcXIzpn7oLRzjCX2s-VxpYFJY2Aj-PDb-dwJuqScTwf_423O8dQp6R4CJAfjPqgrES7Y9vKgsJYbJqhEK6UG77pGO8Dz...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"badge\": \"大会员\",\n      \"cover_url\": \"https://i0.hdslb.com/bfs/bangumi/image/6c1ca4159442a6de3577bbee5e583be72b00499f.jpg\",\n      \"first_episode_id\": \"15014\",\n      \"is_finished\": true,\n      \"is_vip_only\": true,\n      \"latest_episode_label\": \"全11话\",\n      \"media_id\": \"835\",\n      \"platform\": \"bilibili\",\n      \"rating\": 9.6,\n      \"rating_scale\": 5,\n      \"season_id\": \"835\",\n      \"season_type\": \"anime\",\n      \"sort_label\": \"554.3万追番\",\n      \"subtitle\": \"难忘的催泪夏天\",\n      \"title\": \"我们仍未知道那天所看见的花的名字。\",\n      \"total_count\": 924,\n      \"url\": \"https://www.bilibili.com/bangumi/play/ss835\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token string used in subsequent requests to fetch the next page of results. |\n| `pagination.has_more` | Boolean indicator showing whether additional pages exist. |\n| `results[].title` | Official title of the show, anime, or film. |\n| `results[].season_id` | Unique identifier for the season or media release. |\n| `results[].rating` | Average user rating score for the media item. |\n| `results[].sort_label` | Metric display text representing the selected sort dimension, such as subscriber or view totals. |\n| `results[].is_vip_only` | Boolean flag indicating whether viewing access requires a VIP membership badge. |\n| `results[].url` | Direct URL link to view the media entry on Bilibili. |\n\n## Notes\n\n- Each page returns up to 20 titles; pass next_page_token into page_token to fetch subsequent pages.\n- Sorting by top_rated only supports desc order, and requesting asc returns a 422 error.\n- Keep season_type, sort, and order consistent across consecutive pagination requests.\n- The final page omits next_page_token and sets pagination.has_more to false.\n\n## Pricing\n\n$0.027 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/bangumi-index",
+  "created_at": "2026-12-27T17:44:30.51Z"
+}

@@ -1,0 +1,86 @@
+{
+  "name": "pinterest/user-posts",
+  "display_name": "Pinterest User Posts",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Retrieve pins posted by a specified Pinterest profile using their username handle. Returns media links, engagement metrics, board details, and associated product information.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/user-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 20). Billed per block of 20 rows."
+      },
+      "username": {
+        "type": "string",
+        "example": "pinterest",
+        "description": "Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.006252
+      }
+    ]
+  },
+  "readme": "# Pinterest User Posts API\n\nThis endpoint returns a list of pins associated with a specific Pinterest profile. It delivers details on images, save counts, board assignments, and external product links. Requests require a valid user handle and support cursor-based pagination.\n\n## Use cases\n\n- Track pin activity and content themes from specific brand or creator accounts.\n- Collect engagement metrics such as saves and reactions across recent posts.\n- Extract linked product data and destination URLs for retail catalog analysis.\n- Archive image assets and layout dimensions for visual portfolio audits.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/user-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"pinterest\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_posts\",\n  \"count\": 19,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i.pinimg.com/140x140_RS/1c/b5/61/1cb561c8e7b9c709f78d110a4b5f0863.jpg\",\n      \"author_id\": \"424605208526455283\",\n      \"author_is_verified\": true,\n      \"author_name\": \"Pinterest\",\n      \"author_url\": \"https://www.pinterest.com/pinterest/\",\n      \"author_username\": \"pinterest\",\n      \"board_id\": \"424605139808130666\",\n      \"board_name\": \"Gifts for him on sale\",\n      \"board_url\": \"https://www.pinterest.com/pinterest/gifts-for-him-on-sale/\",\n      \"collected_at\": \"2026-12-27T18:14:47+00:00\",\n      \"dominant_color\": \"#b0b8d7\",\n      \"external_link\": \"https://www.levis.com/US/en_US/accessories/men/woven-boxer-briefs-3-pack/p/0046L0133\",\n      \"has_shop_product\": true,\n      \"height\": 1760,\n      \"id\": \"424605071146468183\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/bc/5b/36/bc5b36d81ed19b9fb100fdbf92b7c7d7.webp\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/bc/5b/36/bc5b36d81ed19b9fb100fdbf92b7c7d7.webp\"\n      ],\n      \"is_ad\": false,\n      \"is_in_stock\": true,\n      \"is_repost\": true,\n      \"link_site_name\": \"levi.com\",\n      \"link_title\": \"Woven Boxer Briefs (3-Pack)\",\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2026-12-02T03:16:20+00:00\",\n      \"price\": {\n        \"currency\": \"USD\",\n        \"value\": 24.98\n      },\n      \"product_id\": \"8f1bf012-65ce-45e3-9c9a-03487cd84a58\",\n      \"product_name\": \"Woven Boxer Briefs (3-Pack)\",\n      \"rank\": 1,\n      \"reaction_count\": 0,\n      \"repin_count\": 33,\n      \"save_count\": 33,\n      \"source_domain\": \"levis.com\",\n      \"text\": \"About this Style These Loose Woven Boxer Briefs are made from comfortable, breathable 100% cotton and feature a loose, classic fit and elasticized waistband....\",\n      \"thread_id\": \"3999401011118055296\",\n      \"title\": \"Woven Boxer Briefs (3-Pack)\",\n      \"url\": \"https://www.pinterest.com/pin/424605071146468183/\",\n      \"width\": 1760\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the pin. |\n| `results[].title` | Title of the pin. |\n| `results[].board_name` | Name of the board containing the pin. |\n| `results[].image_url` | Direct URL for the primary pin image. |\n| `results[].save_count` | Number of times users saved or repinned the post. |\n| `results[].external_link` | Destination URL associated with the pin. |\n| `results[].price.value` | Monetary value listed for shoppable product pins. |\n| `next_page_token` | Token to fetch the next set of results, or null on the final page. |\n\n## Notes\n\n- Provide the user handle with or without a leading '@' symbol; full profile URLs are not accepted.\n- The limit parameter controls the number of results returned per request, accepting values between 1 and 50 with a default of 20.\n- Pass next_page_token into page_token to retrieve subsequent pages; tokens expire after 24 hours.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/user-posts",
+  "created_at": "2026-12-27T17:36:48.959Z"
+}

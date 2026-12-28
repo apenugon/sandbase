@@ -1,0 +1,72 @@
+{
+  "name": "google-play/developer-apps",
+  "display_name": "Google Play Developer Apps",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "List all Google Play applications released by a specific developer using their numeric developer ID or exact store name.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/developer-apps"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "language": {
+        "type": "string",
+        "description": "Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Pagination token: pass back next_page_token from the previous response to get the next page; omit it for the first page. Keep every other parameter unchanged. Tokens last 24 hours and each page is one call."
+      },
+      "developer_id": {
+        "type": "string",
+        "description": "A developer's numeric ID (the developer_id from profile, such as 5700313618786177705) or a developer page link. Give either this or developer_name, not both."
+      },
+      "developer_name": {
+        "type": "string",
+        "description": "The developer name exactly as the store shows it, such as Google LLC. Give either this or developer_id; the numeric ID is more reliable, and the two lookups can return somewhat different lists."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003583)",
+    "formula_variables": [],
+    "reference_price": 0.003583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003583
+      }
+    ]
+  },
+  "readme": "# Google Play Developer Apps API\n\nThis API retrieves a catalog of Google Play applications associated with a specific publisher. Queries require either a numeric developer ID or an exact developer name. Each entry includes metadata such as package IDs, store URLs, ratings, install counts, and pricing information.\n\n## Use cases\n\n- Audit the complete portfolio of applications released by a competing publisher.\n- Monitor install volume and review scores across all tools managed by a single studio.\n- Track new software catalog additions from specific Android publishers over time.\n- Verify store metadata, categories, and ratings for internal developer accounts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/developer-apps\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"developer_id\": \"5700313618786177705\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted. |\n| `developer_id` | string | No | A developer's numeric ID (the developer_id from profile, such as 5700313618786177705) or a developer page link. Give either this or developer_name, not both. |\n| `developer_name` | string | No | The developer name exactly as the store shows it, such as Google LLC. Give either this or developer_id; the numeric ID is more reliable, and the two lookups can return somewhat different lists. |\n| `language` | string | No | Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language. |\n| `page_token` | string | No | Pagination token: pass back next_page_token from the previous response to get the next page; omit it for the first page. Keep every other parameter unchanged. Tokens last 24 hours and each page is one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"developer_apps\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.Ixl34AanqZZhZkcVsD2Vq5p1pd1pTnFL-G5I-Xs9-Qx_thZ8ks3s76cMvz1eJmSP-TWTiHqeUxLIqDcDqNExBRAyrGusDXDZfZXsQ1iOjo8GLGHnrYJPC4PZAB_aVOsTlZrzGl2dCE-deRr9t_d2xhWbP...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_play\",\n  \"results\": [\n    {\n      \"app_id\": \"com.google.android.youtube\",\n      \"category\": \"Video Players & Editors\",\n      \"collected_at\": \"2026-12-27T14:51:43+00:00\",\n      \"content_rating\": \"Teen\",\n      \"currency\": \"USD\",\n      \"description\": \"Get the official YouTube app on Android phones and tablets. See what the world is watching -- from the hottest music videos to what’s popular in gaming, fash...\",\n      \"developer\": \"Google LLC\",\n      \"developer_id\": \"5700313618786177705\",\n      \"icon_url\": \"https://play-lh.googleusercontent.com/QNmuZQc9I6Zbe3mWnSr0hycnENqGFCI5p3yE29Hkxtf22T0IWS6zTrpxULLyyjWpB7ONAXDsDQXnXcVWokl3eg\",\n      \"installs\": \"10,000,000,000+\",\n      \"is_free\": true,\n      \"min_installs\": 10000000000,\n      \"name\": \"YouTube\",\n      \"platform\": \"google_play\",\n      \"price\": 0,\n      \"rank\": 1,\n      \"score\": 3.8056738,\n      \"url\": \"https://play.google.com/store/apps/details?id=com.google.android.youtube\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of application records returned in the current response page. |\n| `next_page_token` | The cursor string to pass into the next request to fetch subsequent entries. |\n| `pagination.has_more` | A boolean indicating whether additional pages of applications exist. |\n| `results[].app_id` | The unique Android package name identifying the application. |\n| `results[].name` | The title of the application as displayed on the Google Play store. |\n| `results[].score` | The average user rating score on a five-point scale. |\n| `results[].installs` | The formatted text representation of the download range shown on the store. |\n| `results[].min_installs` | The lower bound integer value for the total number of installations. |\n| `results[].is_free` | A boolean indicating if the app is available without an upfront price. |\n| `results[].content_rating` | The maturity and age guidance rating assigned to the application. |\n\n## Notes\n\n- Provide either developer_id or developer_name in the query, but do not supply both.\n- First pages return up to 50 items when searching by developer_id and up to 20 when using developer_name, while later pages return up to 100 items.\n- To retrieve subsequent pages, pass next_page_token into page_token while keeping all other parameters unchanged.\n- Developers with no live applications return an empty results list.\n\n## Pricing\n\n$0.003583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/developer-apps",
+  "created_at": "2026-12-27T13:09:14.667Z"
+}

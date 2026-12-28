@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/artist-albums",
+  "display_name": "SoundCloud Artist Albums",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List public albums released by a specific SoundCloud artist using their profile URL, numeric user ID, or track link.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/artist-albums"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/flume",
+        "description": "An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Artist Albums API\n\nThis endpoint retrieves public albums from a chosen SoundCloud artist profile. It accepts an artist profile URL, numeric artist ID, or track link as input. Results include track counts, playback durations, genres, and engagement metrics.\n\n## Use cases\n\n- Catalog an artist's discography for music research and metadata archives.\n- Track album engagement metrics such as likes and repost counts across an artist profile.\n- Identify multi-track album releases to differentiate major projects from standalone singles.\n- Audit genre classifications across all long-form releases by a musician.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/artist-albums\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/flume\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_albums\",\n  \"count\": 11,\n  \"next_page_token\": \"pt1.nM7z-6bLzRs7-x-AbKA_WXaGRa_gvWbn2T6wjMEE_S3A2dkpJEvjPmZkeFVsvfj09rhs7Asag3Pv6pG4N9AWjZEItW9hJYpDjIwzEmnXlCNFLILQTSMd6-LPlXMQCFkF2_-fRrv2PTxbdTjb3v73YOH1Y...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artist_id\": \"2976616\",\n      \"artist_name\": \"Flume\",\n      \"artist_url\": \"https://soundcloud.com/flume\",\n      \"artist_verified\": true,\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-545908a4-40e4-4c6b-845e-7acf27ded429-0-large.jpg\",\n      \"duration_sec\": 1931,\n      \"duration_seconds\": 1931,\n      \"genre\": \"Electronic\",\n      \"id\": \"2042574897\",\n      \"is_album\": true,\n      \"like_count\": 1030,\n      \"platform\": \"soundcloud\",\n      \"posted_at\": \"2025-08-22T00:00:00+00:00\",\n      \"repost_count\": 71,\n      \"title\": \"DUMB\",\n      \"track_count\": 10,\n      \"url\": \"https://soundcloud.com/flume/sets/dumb-499556491\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numeric identifier for the album. |\n| `results[].title` | Title of the album. |\n| `results[].track_count` | Total number of tracks included in the album. |\n| `results[].duration_seconds` | Total length of all tracks in the album combined, measured in seconds. |\n| `results[].genre` | Musical genre assigned to the album. |\n| `results[].like_count` | Total number of user likes on the album. |\n| `results[].repost_count` | Total number of user reposts for the album. |\n| `next_page_token` | Opaque string used as page_token in the next request to fetch the next page of albums. |\n\n## Notes\n\n- Accepts an artist profile link, a numeric artist ID, or a track URL that resolves to its uploader.\n- Returns up to 20 albums per page.\n- Pass next_page_token into page_token to fetch subsequent pages.\n- An artist profile with no albums returns an empty results list.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/artist-albums",
+  "created_at": "2026-12-27T17:55:45.711Z"
+}

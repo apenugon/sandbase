@@ -1,0 +1,59 @@
+{
+  "name": "amazon/pharmacy-product",
+  "display_name": "Amazon Pharmacy Product Details",
+  "type": "api",
+  "vendor": "Amazon",
+  "vendor_slug": "amazon",
+  "description": "Retrieve medication details, dosage forms, variant combinations, and supply options by ASIN.",
+  "tags": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon/pharmacy-product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "asin"
+    ],
+    "properties": {
+      "asin": {
+        "type": "string",
+        "example": "B0846GGMSS",
+        "description": "Parameter defines the Amazon Standard Identification Number (ASIN) of the medication. It contains 10 letters or digits. Use an ASIN from the [Amazon Pharmacy API](https://serpapi.com/amazon-pharmacy-api) or the returned product_results.variant_combinations to select a medication, form, and strength."
+      },
+      "language": {
+        "type": "string",
+        "description": "Parameter defines the language to use for the product page. It can be set to en_US (English, default) or es_US (Spanish, translated)."
+      },
+      "delivery_zip": {
+        "type": "string",
+        "description": "Parameter defines a five-digit US ZIP code for delivery eligibility for the default quantity. Pass it as a string to preserve leading zeroes (e.g., 02108). When omitted, product_results.delivery isn't returned."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Amazon Pharmacy Product Details API\n\nGet structured medication information from Amazon Pharmacy using a 10-character ASIN. The response includes drug specifications, dosage strengths, usage instructions, side effects, and equivalent generic options. Optional parameters allow selecting the display language and providing a US postal code to check delivery availability.\n\n## Use cases\n\n- Compare medication strengths and form variations for a pharmaceutical item.\n- Display dosage instructions and reported side effect warnings on a healthcare reference portal.\n- Map brand-name prescription drugs to their equivalent generic counterparts.\n- Evaluate quantity and supply duration tiers for prescription fulfillment planning.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon/pharmacy-product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"asin\": \"B0846GGMSS\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asin` | string | Yes | Parameter defines the Amazon Standard Identification Number (ASIN) of the medication. It contains 10 letters or digits. Use an ASIN from the [Amazon Pharmacy API](https://serpapi.com/amazon-pharmacy-api) or the returned product_results.variant_combinations to select a medication, form, and strength. |\n| `language` | string | No | Parameter defines the language to use for the product page. It can be set to en_US (English, default) or es_US (Spanish, translated). |\n| `delivery_zip` | string | No | Parameter defines a five-digit US ZIP code for delivery eligibility for the default quantity. Pass it as a string to preserve leading zeroes (e.g., 02108). When omitted, product_results.delivery isn't returned. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"generic_version\": {\n    \"asin\": \"B08429CF3B\",\n    \"link\": \"https://pharmacy.amazon.com/dp/B08429CF3B\",\n    \"serpapi_link\": \"https://serpapi.com/search.json?asin=B08429CF3B&device=desktop&engine=amazon_pharmacy_product&language=en_US\",\n    \"thumbnail\": \"https://m.media-amazon.com/images/I/21jAbapttrL.jpg\",\n    \"title\": \"Levothyroxine\"\n  },\n  \"medication_details\": [\n    {\n      \"text\": \"LEVOTHYROXINE (lee voe thye ROX een) treats low thyroid levels (hypothyroidism) in your body. It works by replacing a thyroid hormone normally made by the bo...\",\n      \"title\": \"About Levoxyl\"\n    }\n  ],\n  \"medication_details_copyright\": \"Copyright Elsevier Inc.\",\n  \"medication_details_disclaimer\": \"This is a summary of information about this product. It is not medical advice. Ask your health care professional for complete information about this product ...\",\n  \"pricing_options\": [\n    {\n      \"currency\": \"USD\",\n      \"extracted_insurance_estimate\": 3.0,\n      \"extracted_retail_price\": 36.3,\n      \"frequency\": \"1 per day\",\n      \"insurance_estimate\": \"$3.00\",\n      \"position\": 1,\n      \"quantity\": \"30 tablets\",\n      \"retail_price\": \"$36.30\",\n      \"selected\": true,\n      \"supply\": \"30 days\"\n    }\n  ],\n  \"product_results\": {\n    \"asin\": \"B0846GGMSS\",\n    \"badges\": [\n      \"Rx required\"\n    ],\n    \"description\": \"LEVOTHYROXINE (lee voe thye ROX een) treats low thyroid levels (hypothyroidism) in your body. It works by replacing a thyroid hormone normally made by the bo...\",\n    \"form\": \"TABLET\",\n    \"link\": \"https://pharmacy.amazon.com/dp/B0846GGMSS\",\n    \"strength\": \"50 MCG\",\n    \"subtitle\": \"Brand for Levothyroxine\",\n    \"subtitle_links\": [\n      {\n        \"asin\": \"B08429CF3B\",\n        \"link\": \"https://pharmacy.amazon.com/dp/B08429CF3B\",\n        \"serpapi_link\": \"https://serpapi.com/search.json?asin=B08429CF3B&device=desktop&engine=amazon_pharmacy_product&language=en_US\",\n        \"text\": \"Levothyroxine\"\n      }\n    ],\n    \"thumbnail\": \"https://m.media-amazon.com/images/I/1127RDRhfdL.jpg\",\n    \"title\": \"Levoxyl, 50 MCG Tablet\",\n    \"variant_combinations\": [\n      {\n        \"asin\": \"B0845VCL71\",\n        \"dimensions\": {\n          \"form\": \"TABLET\",\n          \"strength\": \"25 MCG\"\n        },\n        \"link\": \"https://pharmacy.amazon.com/dp/B0845VCL71\",\n        \"position\": 1,\n        \"serpapi_link\": \"https://serpapi.com/search.json?asin=B0845VCL71&device=desktop&engine=amazon_pharmacy_product&language=en_US\"\n      }\n    ]\n  },\n  \"search_metadata\": {\n    \"amazon_pharmacy_product_url\": \"https://pharmacy.amazon.com/dp/B0846GGMSS?language=en_US\",\n    \"created_at\": \"2026-12-27 18:33:45 UTC\",\n    \"id\": \"6b315a09e3567a9d9186e483\",\n    \"json_endpoint\": \"https://serpapi.com/searches/KNniswL3yZHMP_RojDM53Gj1nJwTopXEZjjaqd8nDrM/6b315a09e3567a9d9186e483.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/KNniswL3yZHMP_RojDM53Gj1nJwTopXEZjjaqd8nDrM/6b315a09e3567a9d9186e483.md\",\n    \"processed_at\": \"2026-12-27 18:33:45 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/KNniswL3yZHMP_RojDM53Gj1nJwTopXEZjjaqd8nDrM/6b315a09e3567a9d9186e483.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.57\n  },\n  \"search_parameters\": {\n    \"asin\": \"B0846GGMSS\",\n    \"device\": \"desktop\",\n    \"engine\": \"amazon_pharmacy_product\",\n    \"language\": \"en_US\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `product_results.title` | Full name and dosage specification of the selected medication. |\n| `product_results.form` | Physical administration form of the medicine, such as tablet or capsule. |\n| `product_results.strength` | Dosage strength measurement of the active ingredient. |\n| `product_results.variant_combinations[]` | List of alternative form and strength configurations available for the medication. |\n| `generic_version.asin` | Unique product identifier for the generic equivalent medication. |\n| `medication_details[].text` | Descriptive guidance covering usage instructions, indications, or potential side effects. |\n| `pricing_options[].supply` | Time duration covered by the specified package option. |\n| `pricing_options[].quantity` | Total unit count or volume included in the package option. |\n\n## Notes\n\n- The asin parameter must be a 10-character alphanumeric identifier.\n- The delivery_zip parameter requires a five-digit string to preserve leading zeros.\n- Delivery information is omitted from the response when delivery_zip is not provided.\n- Supported values for language are en_US and es_US.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon/pharmacy-product",
+  "created_at": "2026-12-27T18:00:30.673Z"
+}

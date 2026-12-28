@@ -1,0 +1,59 @@
+{
+  "name": "spotify/episode",
+  "display_name": "Spotify Podcast Episode Details",
+  "type": "api",
+  "vendor": "Spotify",
+  "vendor_slug": "spotify",
+  "description": "Get metadata and media details for a specific Spotify podcast episode using its URL, URI, or episode ID.",
+  "tags": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/spotify/episode"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://open.spotify.com/episode/5occfu31yAPibi0GNjQBNT",
+        "description": "The podcast episode: an open.spotify.com/episode/ link, a spotify:episode: URI or the 22-character episode ID."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Spotify Podcast Episode Details API\n\nThis endpoint returns detailed information for an individual Spotify podcast episode, including the title, description, duration, parent show details, and available media links. It requires an episode web URL, a Spotify URI, or a 22-character episode ID as input. Optional fields like HTML descriptions and preview links appear only when provided by the platform.\n\n## Use cases\n\n- Extract episode show notes and duration to populate an external podcast directory.\n- Check whether an episode contains explicit content or includes a video feed.\n- Retrieve audio preview URLs and artwork links to embed in media player widgets.\n- Track episode release dates and host information for podcast analytics dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/spotify/episode\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://open.spotify.com/episode/5occfu31yAPibi0GNjQBNT\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The podcast episode: an open.spotify.com/episode/ link, a spotify:episode: URI or the 22-character episode ID. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"episode\",\n  \"platform\": \"spotify\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T14:55:36+00:00\",\n    \"description\": \"Deric Poston and Ehsan Ahmad are stand-up comedians and hosts of \\\"The Solid Show with Deric and Ehsan.\\\"www.youtube.com/@TheSolidShow1www.patreon.com/cw/TheSo...\",\n    \"description_html\": \"<p>Deric Poston and Ehsan Ahmad are stand-up comedians and hosts of &#34;The Solid Show with Deric and Ehsan.&#34;<br />www.youtube.com/&#64;TheSolidShow1<br...\",\n    \"duration_ms\": 10380000,\n    \"has_video\": true,\n    \"id\": \"5occfu31yAPibi0GNjQBNT\",\n    \"image_url\": \"https://i.scdn.co/image/ab6765630000ba8ae606616f9cbb2f67d159b93c\",\n    \"is_explicit\": true,\n    \"is_playable\": true,\n    \"name\": \"#2588 - Deric Poston & Ehsan Ahmad\",\n    \"platform\": \"spotify\",\n    \"preview_url\": \"https://p.scdn.co/mp3-preview/c4da18b53733eb094c637d560ea447f7e6a328cc.mp3\",\n    \"published_at\": \"2026-11-27T18:00:00+00:00\",\n    \"publisher\": \"Joe Rogan\",\n    \"show_id\": \"4rOoJ6Egrf8K2IrywzwOMk\",\n    \"show_name\": \"The Joe Rogan Experience\",\n    \"show_url\": \"https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk\",\n    \"thumbnail_url\": \"https://image-cdn-ak.spotifycdn.com/image/ab6772ab000030aef1901b94fd2a12dc222ad177\",\n    \"url\": \"https://open.spotify.com/episode/5occfu31yAPibi0GNjQBNT\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique 22-character identifier of the episode. |\n| `results.name` | The title of the podcast episode. |\n| `results.description` | The plain text summary or show notes for the episode. |\n| `results.duration_ms` | The runtime of the episode in milliseconds. |\n| `results.published_at` | The ISO 8601 timestamp indicating when the episode became available, accurate to the minute. |\n| `results.is_explicit` | A boolean indicating whether the episode contains explicit content. |\n| `results.has_video` | A boolean indicating whether the episode includes a video stream. |\n| `results.show_name` | The title of the podcast show associated with the episode. |\n| `results.preview_url` | A direct URL to an audio sample from the episode. |\n\n## Notes\n\n- Accepts an open.spotify.com episode link, a spotify:episode: URI, or a 22-character ID.\n- The timestamp in published_at provides time precision down to the minute.\n- Fields such as description_html, language, video_preview_url, and thumbnail_url are omitted if unavailable.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/spotify/episode",
+  "created_at": "2026-12-27T13:27:49.81Z"
+}

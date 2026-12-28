@@ -1,0 +1,80 @@
+{
+  "name": "gov-contracts/pl-tenders",
+  "display_name": "Government Contracts Polish Tender Search",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Search public procurement notices from the Polish BZP bulletin by keyword, CPV code, buyer name, or publication date range.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/pl-tenders"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "buyer": {
+        "type": "string",
+        "description": "Words from the buyer's name, such as szpital or gmina, up to 200 characters. Optional."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Words in Polish to find in the notice title, such as tomograf or remont drogi, up to 100 characters. Optional."
+      },
+      "cpv_code": {
+        "type": "string",
+        "description": "CPV code of what is bought: all 8 digits, such as 72212000 for application software programming, or the first 2 to 7, such as 7221. Finer codes below it are included. Take codes from cpv_codes on any row."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last publication day, such as 2026-12-15. Sent alone, it covers the 31 days up to it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First publication day, such as 2026-12-01, no earlier than 2021-01-01 and at most 30 days before end_date, or before today without it. Without either date you get the last 7 days."
+      },
+      "notice_type": {
+        "type": "string",
+        "description": "Kind of notice: contract_notice for tenders (the default), tender_result_notice for results, agreement change notice for contract changes, notice change notice for corrections, agreement_intention_notice for planned contracts, contract_performing_notice for completed contracts, small_contract_notice for small contracts, competition_notice and competition_result_notice for design contests, concession_notice, concession_intention_agreement_notice and concession_agreement_notice for concessions, or circumstances_fulfillment_notice for conditions met."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Government Contracts Polish Tender Search API\n\nThis endpoint returns public procurement notices from Poland's BZP bulletin starting from 2021. You can filter tenders by Polish title keywords, CPV classification codes, buyer organization names, notice categories, and publication dates up to a 31-day window. Results return 20 entries per page sorted by publication date.\n\n## Use cases\n\n- Track new public procurement tenders matching specific CPV codes across Polish municipalities.\n- Monitor contract awards and results announced by specific Polish public authorities.\n- Alert sales teams to government procurement requests for proposals containing targeted Polish keywords.\n- Collect historical procurement records within specific 31-day timeframes for market research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/pl-tenders\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `buyer` | string | No | Words from the buyer's name, such as szpital or gmina, up to 200 characters. Optional. |\n| `cpv_code` | string | No | CPV code of what is bought: all 8 digits, such as 72212000 for application software programming, or the first 2 to 7, such as 7221. Finer codes below it are included. Take codes from cpv_codes on any row. |\n| `end_date` | string | No | Last publication day, such as 2026-12-15. Sent alone, it covers the 31 days up to it. |\n| `keyword` | string | No | Words in Polish to find in the notice title, such as tomograf or remont drogi, up to 100 characters. Optional. |\n| `notice_type` | string | No | Kind of notice: contract_notice for tenders (the default), tender_result_notice for results, agreement change notice for contract changes, notice change notice for corrections, agreement_intention_notice for planned contracts, contract_performing_notice for completed contracts, small_contract_notice for small contracts, competition_notice and competition_result_notice for design contests, concession_notice, concession_intention_agreement_notice and concession_agreement_notice for concessions, or circumstances_fulfillment_notice for conditions met. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `start_date` | string | No | First publication day, such as 2026-12-01, no earlier than 2021-01-01 and at most 30 days before end_date, or before today without it. Without either date you get the last 7 days. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"pl_tenders\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.xHqJJYablAY2UEV2PNwKcq89IFUW_wKZP2EgnTAphIxxfS2IeQOp2Kz1gesC6YDspxy6GtA-M-MxhwrDLDy054xVZz_u3wxGo5k1uINopFD53t0RuYoAVqmUxR5TVWBwG4VcaUdIgXq--UtrrsMyt5TRH...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"attribution\": \"Poland Public Procurement Office eZamowienia BZP API (https://ezamowienia.gov.pl).\",\n      \"buyer_city\": \"Świecie\",\n      \"buyer_country\": \"PL\",\n      \"buyer_name\": \"Vistula-Park Świecie Sp. z o.o.\",\n      \"buyer_region\": \"kujawsko-pomorskie\",\n      \"collected_at\": \"2026-12-27T14:52:22+00:00\",\n      \"contract_natures\": [\n        \"services\"\n      ],\n      \"cpv_codes\": [\n        \"90910000\"\n      ],\n      \"deadline_at\": \"2026-12-29T08:00:00+00:00\",\n      \"is_below_eu_threshold\": true,\n      \"license\": \"PL-Open-Government-API\",\n      \"notice_number\": \"2026/BZP 00608393/01\",\n      \"notice_type\": \"contract_notice\",\n      \"ocid\": \"ocds-148610-26457ddb-3bb1-4ada-a5a0-9270693c92d4\",\n      \"platform\": \"gov_contracts\",\n      \"published_at\": \"2026-12-21T05:44:19+00:00\",\n      \"rank\": 1,\n      \"source\": \"pl_ezamowienia\",\n      \"title\": \"Kompleksowe utrzymanie czystości wewnątrz Hali Widowiskowo-Sportowej, Parku Wodnego w Świeciu\",\n      \"total_count\": 956,\n      \"url\": \"https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/08df5f25-750f-f1ae-2a2b-3b0001daa5ce\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of procurement notices returned in the current page. |\n| `next_page_token` | The token to supply in the subsequent request to retrieve the next page of results. |\n| `results[].notice_number` | The official BZP bulletin identifier for the procurement notice. |\n| `results[].title` | The title of the procurement contract in Polish. |\n| `results[].buyer_name` | The name of the purchasing organization or authority. |\n| `results[].cpv_codes[]` | Common Procurement Vocabulary codes classifying the goods or services. |\n| `results[].deadline_at` | The deadline timestamp for submitting bids or requests to participate. |\n| `results[].published_at` | The timestamp when the notice appeared in the BZP bulletin. |\n| `results[].url` | The direct web link to view the complete notice on the official e-Zamówienia portal. |\n\n## Notes\n\n- Date ranges cannot exceed 31 days per query; if omitted, results default to the last 7 days.\n- The start_date cannot be earlier than 2021-01-01.\n- Paginate through results by passing next_page_token as page_token in the subsequent query with identical filters.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/pl-tenders",
+  "created_at": "2026-12-27T13:11:51.948Z"
+}

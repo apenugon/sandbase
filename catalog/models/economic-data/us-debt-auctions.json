@@ -1,0 +1,64 @@
+{
+  "name": "economic-data/us-debt-auctions",
+  "display_name": "Economic Data US Treasury Auctions",
+  "type": "api",
+  "vendor": "Economic Data",
+  "vendor_slug": "economic-data",
+  "description": "List US Treasury auction results including security terms, issue dates, maturity dates, and coupon rates, with optional filters for security type and start date.",
+  "tags": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/economic-data/us-debt-auctions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "Earliest issue date, such as 2026-01-31. Leave it out for all auctions."
+      },
+      "security_type": {
+        "type": "string",
+        "description": "Kind of security: bill, note or bond. Leave it out for all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.015354)",
+    "formula_variables": [],
+    "reference_price": 0.015354,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.015354
+      }
+    ]
+  },
+  "readme": "# Economic Data US Treasury Auctions API\n\nThis endpoint returns historical and recent US Treasury auction records sorted with the latest issue date first. Users can filter results by security type such as bill, note, or bond, or provide an earliest issue date. Each call returns up to 20 records and provides a token for cursor-based pagination.\n\n## Use cases\n\n- Track historical coupon rates across varying maturity terms for fixed-income analysis.\n- Monitor recent Treasury bill, note, and bond issuance schedules and terms.\n- Retrieve CUSIP identifiers and maturity dates for government debt instruments.\n- Feed debt auction metrics into macroeconomic models and bond yield dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/economic-data/us-debt-auctions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `security_type` | string | No | Kind of security: bill, note or bond. Leave it out for all. |\n| `start_date` | string | No | Earliest issue date, such as 2026-01-31. Leave it out for all auctions. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_debt_auctions\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.bdO4sqnn7qf1GzsiCF0ZeR2BoyZ-Cfhxoppf1G1lqxeBDZB3wuIcY3jwaOmpGSlBrwseRwpfPqsN8pxdGXLG3vR8_o7VQ18pA-vv_Nl6NhdNOPI-psni4FKorcoE7fAgUKx8FW7LEzHQxXmlmCLgSbNBk...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"economic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Source: U.S. Department of the Treasury, Fiscal Data (https://fiscaldata.treasury.gov), Public Domain.\",\n      \"collected_at\": \"2026-12-27T14:50:00+00:00\",\n      \"cusip\": \"91282CRR4\",\n      \"issue_date\": \"2026-10-30\",\n      \"license\": \"US-Public-Domain\",\n      \"maturity_date\": \"2031-10-15\",\n      \"platform\": \"economic_data\",\n      \"rank\": 1,\n      \"security_term\": \"5-Year\",\n      \"security_type\": \"Note\",\n      \"source\": \"us_treasury\",\n      \"total_count\": 11154\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of auction records returned in the current page. |\n| `next_page_token` | The pagination token required to retrieve the subsequent page of records. |\n| `pagination.has_more` | Boolean flag indicating whether additional pages of auction records exist. |\n| `results[].cusip` | The standard nine-character CUSIP identifier assigned to the Treasury security. |\n| `results[].security_type` | The classification of the debt instrument, such as Bill, Note, or Bond. |\n| `results[].security_term` | The duration of the security from issuance to maturity, such as 5-Year or 13-Week. |\n| `results[].issue_date` | The date when the Treasury issued the security, in YYYY-MM-DD format. |\n| `results[].maturity_date` | The date when the security reaches full maturity, in YYYY-MM-DD format. |\n| `results[].coupon_rate_pct` | The annual interest rate percentage designated on the security, when applicable. |\n| `results[].total_count` | The total count of auction records matching the query criteria across all pages. |\n\n## Notes\n\n- Omit all parameters to retrieve the most recent auctions across all security classifications.\n- Set security_type to 'bill', 'note', or 'bond' to restrict results to a specific instrument type.\n- Provide start_date in YYYY-MM-DD format to filter for auctions issued on or after that date.\n- Pass next_page_token into page_token on subsequent requests with identical filters until next_page_token is null.\n\n## Pricing\n\n$0.015354 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/economic-data/us-debt-auctions",
+  "created_at": "2026-12-27T13:01:37.687Z"
+}

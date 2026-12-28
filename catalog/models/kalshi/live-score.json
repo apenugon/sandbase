@@ -1,0 +1,59 @@
+{
+  "name": "kalshi/live-score",
+  "display_name": "Kalshi Live Game Score",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Get the current or final score and game status for an athletic event using a milestone identifier.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/live-score"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "milestone_id"
+    ],
+    "properties": {
+      "milestone_id": {
+        "type": "string",
+        "example": "4fdc6cf5-addc-4ff7-8645-c5b3347543aa",
+        "description": "The milestone's ID, the id on milestones rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Kalshi Live Game Score API\n\nThis endpoint returns current and final scoring data, clock status, and event progression for a specified match. It requires the unique milestone identifier linked to the target game. If an event milestone lacks scoring data, the response returns empty.\n\n## Use cases\n\n- Display real-time match scores and remaining time in a sports dashboard.\n- Track event completion and winning outcomes to verify prediction market resolutions.\n- Monitor live play descriptions and official review statuses during games.\n- Archive historical match outcomes and final scores for completed sporting events.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/live-score\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"milestone_id\": \"4fdc6cf5-addc-4ff7-8645-c5b3347543aa\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `milestone_id` | string | Yes | The milestone's ID, the id on milestones rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"live_score\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"away_score\": 23,\n    \"clock\": \"00:00\",\n    \"details\": {\n      \"away_points\": 23,\n      \"home_points\": 20,\n      \"is_under_review\": false,\n      \"pending_try\": false,\n      \"result_pending\": false\n    },\n    \"home_score\": 20,\n    \"last_play\": \"68 yard field goal attempt by Justin Tucker is NO GOOD. Holder: M.Araiza.\",\n    \"milestone_id\": \"4fdc6cf5-addc-4ff7-8645-c5b3347543aa\",\n    \"period\": 4,\n    \"platform\": \"kalshi\",\n    \"status\": \"closed\",\n    \"type\": \"football_game\",\n    \"updated_at\": \"2026-12-22T05:05:15+00:00\",\n    \"winner\": \"d1d64188-5cd5-4feb-97ff-8542c9dbeb43\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.away_score` | Points or goals accumulated by the away team. |\n| `results.home_score` | Points or goals accumulated by the home team. |\n| `results.clock` | Remaining match time in the active period. |\n| `results.period` | Current quarter, half, or session number of the match. |\n| `results.status` | State of the match, such as closed or in progress. |\n| `results.last_play` | Text description of the most recent on-field action. |\n| `results.winner` | Identifier of the winning participant once the game concludes. |\n| `results.details.is_under_review` | Indicates whether the previous action is under official referee review. |\n\n## Notes\n\n- The milestone_id parameter requires a valid UUID string.\n- Milestones without score information yield an empty result object.\n- Fields inside the details object change based on the specific sport.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/live-score",
+  "created_at": "2026-12-27T17:52:54.726Z"
+}

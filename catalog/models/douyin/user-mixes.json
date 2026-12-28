@@ -1,0 +1,63 @@
+{
+  "name": "douyin/user-mixes",
+  "display_name": "Douyin Account Collections",
+  "type": "api",
+  "vendor": "Douyin",
+  "vendor_slug": "douyin",
+  "description": "List video collections and mix series curated by a Douyin user using their account secUid or profile URL.",
+  "tags": [
+    "api",
+    "douyin",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "douyin",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douyin/user-mixes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "example": "https://www.douyin.com/user/MS4wLjABAAAAk1tZ-L085zZf2yW_H5dnVFZWyk8Rt8v4RAvf9KhTyPoVdMDxTs7Q_rvgTJGWXezS",
+        "description": "The account whose collections you want: its secUid (starting MS4w) or a profile link https://www.douyin.com/user/<secUid>. Nicknames, Douyin IDs and short links are not accepted."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for user_mixes. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, keeping user_id unchanged. Tokens last 24 hours; the last page has no next_page_token. A page holds up to 20 collections."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Douyin Account Collections API\n\nThis endpoint returns video compilations and series playlists associated with a specified Douyin creator. It requires a profile URL or secUid and supports cursor-based pagination. Each result provides collection details including title, episode counts, view metrics, and cover images.\n\n## Use cases\n\n- Catalog all multi-part video series featured on a creator profile.\n- Track total play counts and episode numbers across account playlists.\n- Extract direct collection URLs and thumbnail images for content analysis.\n- Audit how creators organize thematic video compilations over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douyin/user-mixes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"https://www.douyin.com/user/MS4wLjABAAAAk1tZ-L085zZf2yW_H5dnVFZWyk8Rt8v4RAvf9KhTyPoVdMDxTs7Q_rvgTJGWXezS\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | The account whose collections you want: its secUid (starting MS4w) or a profile link https://www.douyin.com/user/<secUid>. Nicknames, Douyin IDs and short links are not accepted. |\n| `page_token` | string | No | Page token for user_mixes. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, keeping user_id unchanged. Tokens last 24 hours; the last page has no next_page_token. A page holds up to 20 collections. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_mixes\",\n  \"count\": 5,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"douyin\",\n  \"results\": [\n    {\n      \"author_id\": \"MS4wLjABAAAAk1tZ-L085zZf2yW_H5dnVFZWyk8Rt8v4RAvf9KhTyPoVdMDxTs7Q_rvgTJGWXezS\",\n      \"author_name\": \"木木英语\",\n      \"cover_image_url\": \"https://p3-sign.douyinpic.com/obj/tos-cn-i-dy/96fb8664b0944d8cadc1c86e19227e0c?lk3s=f3356eed&x-expires=1798401600&x-signature=vn%2FdftU2P5E4Dtuyp%2BADRerr7Js...\",\n      \"created_at\": \"2026-06-17T08:00:09+00:00\",\n      \"episode_count\": 2,\n      \"mix_id\": \"7652271117670811711\",\n      \"name\": \"英语单词\",\n      \"platform\": \"douyin\",\n      \"play_count\": 7803,\n      \"updated_at\": \"2026-06-24T14:46:21+00:00\",\n      \"url\": \"https://www.douyin.com/collection/7652271117670811711\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].mix_id` | The unique identifier for the video collection. |\n| `results[].name` | The title of the collection. |\n| `results[].author_id` | The secUid of the account owner. |\n| `results[].author_name` | The display name of the account owner. |\n| `results[].cover_image_url` | Direct URL to the collection's cover image. |\n| `results[].episode_count` | The total number of videos contained in the collection. |\n| `results[].play_count` | The total number of views logged for the collection. |\n| `results[].url` | Direct web link to the collection on Douyin. |\n| `pagination.has_more` | Indicates whether additional pages of collections are available. |\n\n## Notes\n\n- Accepts only a secUid starting with 'MS4w' or a full profile link; nicknames, Douyin IDs, and short links are not supported.\n- A single page returns up to 20 collections.\n- To retrieve subsequent pages, supply the next_page_token from the previous response while keeping user_id unchanged.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douyin/user-mixes",
+  "created_at": "2026-12-27T12:55:08.334Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "walmart/bestsellers",
+  "display_name": "Walmart Category Bestsellers",
+  "type": "api",
+  "vendor": "Walmart",
+  "vendor_slug": "walmart",
+  "description": "List ranked bestseller products for a specific Walmart US category. Provide a category ID and an optional page token to navigate up to 25 pages of ranked items.",
+  "tags": [
+    "api",
+    "walmart",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "walmart",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/walmart/bestsellers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged. About 40 products per page and rank continues from the previous page, up to page 25; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "3944",
+        "description": "A Walmart US category: an id from categories, such as 3944 or 3944_1060825."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Walmart Category Bestsellers API\n\nThis endpoint returns top-selling products in Walmart US categories, including sales ranks, pricing, inventory flags, and review metrics. It requires a category ID and accepts a pagination token for consecutive pages. Products maintain continuous rank values across up to 25 result pages.\n\n## Use cases\n\n- Track category ranking shifts for competing items across Walmart departments.\n- Monitor product pricing and stock availability among top-selling merchandise.\n- Extract review counts and average ratings for high-volume consumer goods.\n- Identify dominant third-party merchants and direct retail listings within a specific category.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/walmart/bestsellers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"3944\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | A Walmart US category: an id from categories, such as 3944 or 3944_1060825. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged. About 40 products per page and rank continues from the previous page, up to page 25; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bestsellers\",\n  \"count\": 40,\n  \"next_page_token\": \"pt1.v1K_t5o0NMc-ZXsMCf9fUGpmIMOFNgnp3969-llMu2TI7AkR44PDwZzKjdxIrTPiTqhTlRdOH_R53vFqqJYqmV4ClEU4vHnI3wi9KNzwgVv9IbkXxttMLTFNebtiJGalCse4l7TdwLqgNkfM3879RSpY4...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"walmart\",\n  \"results\": [\n    {\n      \"category_id\": \"3944\",\n      \"category_name\": \"Electronics\",\n      \"category_page_count\": 25,\n      \"collected_at\": \"2026-12-27T14:59:32+00:00\",\n      \"currency\": \"USD\",\n      \"image_url\": \"https://i5.walmartimages.com/seo/TurboTax-Standard-2026-Federal-State-Tax-Return-Windows-11-Mac-15-Digital-Download_3269a914-8f9c-4e43-9b1d-b7ceb49c0c79.a858...\",\n      \"image_urls\": [\n        \"https://i5.walmartimages.com/seo/TurboTax-Standard-2026-Federal-State-Tax-Return-Windows-11-Mac-15-Digital-Download_3269a914-8f9c-4e43-9b1d-b7ceb49c0c79.a858...\"\n      ],\n      \"in_stock\": true,\n      \"is_sponsored\": false,\n      \"item_id\": \"21378620541\",\n      \"name\": \"TurboTax Standard 2026 Federal & State Tax Return, Windows 11 & Mac 15 (Digital Download)\",\n      \"platform\": \"walmart\",\n      \"price\": 79.99,\n      \"rank\": 1,\n      \"rating\": 2.3,\n      \"rating_scale\": 5,\n      \"review_count\": 3,\n      \"seller_name\": \"Walmart.com\",\n      \"url\": \"https://www.walmart.com/ip/21378620541\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Cursor string passed to the next request to fetch the subsequent page of items. |\n| `pagination.has_more` | Boolean indicator that specifies if additional result pages are available. |\n| `results[].item_id` | Unique product identifier assigned by Walmart. |\n| `results[].name` | Full title of the product listing. |\n| `results[].price` | Current item price based on the default delivery address. |\n| `results[].rank` | Numeric sales position of the item within the requested category. |\n| `results[].rating` | Average user rating score on a scale defined by rating_scale. |\n| `results[].seller_name` | Name of the merchant or storefront selling the product. |\n\n## Notes\n\n- Supply category identifiers in standard Walmart formats, such as 3944 or subcategory format 3944_1060825.\n- Omit page_token on the first call, then pass the exact next_page_token from the previous response for subsequent pages.\n- Results return approximately 40 products per page and span up to 25 pages with continuous rank numbers.\n- Prices reflect the store default delivery destination in the United States.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/walmart/bestsellers",
+  "created_at": "2026-12-27T14:30:44.679Z"
+}

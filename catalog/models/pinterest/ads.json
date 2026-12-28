@@ -1,0 +1,83 @@
+{
+  "name": "pinterest/ads",
+  "display_name": "Pinterest Ad Search",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List advertisements running on Pinterest filtered by country, date range, and demographic targeting criteria.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/ads"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "country"
+    ],
+    "properties": {
+      "age": {
+        "type": "string",
+        "description": "Only ads aimed at this age group: 18-24, 25-34, 35-44, 45-49, 50-54, 55-64 or 65+ (one value)."
+      },
+      "gender": {
+        "type": "string",
+        "description": "Only ads aimed at this gender: female or male."
+      },
+      "country": {
+        "type": "string",
+        "example": "de",
+        "description": "Two-letter code of the country the ads ran in: AT, BE, BG, BR, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last day (YYYY-MM-DD), at most 31 days after start_date. When left out, today (UTC), or 30 days after start_date (not past today) if only that is given. For a longer span, query it in parts."
+      },
+      "advertiser": {
+        "type": "string",
+        "description": "Only this advertiser's ads. Use the name exactly as advertiser_search returns it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day (YYYY-MM-DD), at the earliest one year and one day ago; when left out, 30 days before end_date. Ads whose run overlaps the range are included."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Pinterest Ad Search API\n\nThis endpoint returns Pinterest ads along with their creative assets, targeting criteria, and reach metrics. Requests require a two-letter country code and can be refined by advertiser name, target age group, target gender, and date range. Each result provides image links, country-level reach intervals, and demographic buckets.\n\n## Use cases\n\n- Monitor competitor visual creatives and promotional headlines in specific geographic regions.\n- Inspect demographic targeting settings such as age brackets and gender selection for commercial pins.\n- Track estimated audience reach bands across various countries for brand campaigns.\n- Review historical advertising activity across custom 31-day date windows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/ads\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"country\": \"de\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | Yes | Two-letter code of the country the ads ran in: AT, BE, BG, BR, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR. |\n| `advertiser` | string | No | Only this advertiser's ads. Use the name exactly as advertiser_search returns it. |\n| `age` | string | No | Only ads aimed at this age group: 18-24, 25-34, 35-44, 45-49, 50-54, 55-64 or 65+ (one value). |\n| `end_date` | string | No | Last day (YYYY-MM-DD), at most 31 days after start_date. When left out, today (UTC), or 30 days after start_date (not past today) if only that is given. For a longer span, query it in parts. |\n| `gender` | string | No | Only ads aimed at this gender: female or male. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n| `start_date` | string | No | First day (YYYY-MM-DD), at the earliest one year and one day ago; when left out, 30 days before end_date. Ads whose run overlaps the range are included. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ads\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.DLXYK0A97YZrrFelq0_GTNM9Fk8VDG3XQA5GLAyZGOCANjz8zM0WEGUrElcmPBuSemkyhTqmp_239TesazfFGZ3atqqBnvUO6ZJIKTsIHzGlyhi_XXVAZeUZzu6RP4NpL8VIAk-ZManl7ExPv90WsKoeK...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"age_buckets\": [\n        \"18+\"\n      ],\n      \"collected_at\": \"2026-12-27T18:15:34+00:00\",\n      \"countries\": [\n        \"Austria\"\n      ],\n      \"genders\": [\n        \"UNSPECIFIED\"\n      ],\n      \"has_excluded_locations\": false,\n      \"has_keywords\": false,\n      \"has_negative_keywords\": false,\n      \"id\": \"4607323240151824448\",\n      \"image_url\": \"https://i.pinimg.com/474x/f2/5c/13/f25c131b20ded6e1d47b46c3d97c19dd.jpg\",\n      \"is_commercial\": true,\n      \"is_local_inventory\": false,\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"reach_by_country\": {\n        \"Austria\": \"0 - 10000\",\n        \"Belgium\": \"0 - 10000\",\n        \"Brazil\": \"0 - 10000\",\n        \"Czech Republic\": \"0 - 10000\",\n        \"Denmark\": \"0 - 10000\",\n        \"Finland\": \"0 - 10000\",\n        \"France\": \"0 - 10000\",\n        \"Germany\": \"0 - 10000\",\n        \"Greece\": \"0 - 10000\",\n        \"Ireland\": \"0 - 10000\",\n        \"Italy\": \"0 - 10000\",\n        \"Luxembourg\": \"0 - 10000\",\n        \"Netherlands\": \"0 - 10000\",\n        \"Poland\": \"0 - 10000\",\n        \"Sweden\": \"0 - 10000\"\n      },\n      \"reach_eu_label\": \"0 - 10000\",\n      \"title\": \"Drebella CY0357 Olive Green Chiffon Halter V-Neck Sleeveless Long A-Line Prom Dress With Corset Same as Picture-US24W\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the advertisement. |\n| `results[].title` | Headline or product description displayed on the ad. |\n| `results[].image_url` | URL to the image creative used in the ad. |\n| `results[].countries[]` | Country where the advertisement was shown. |\n| `results[].age_buckets[]` | Target age group assigned to the advertisement. |\n| `results[].genders[]` | Target gender criteria specified for the ad. |\n| `results[].reach_by_country` | Object mapping country names to estimated impression reach ranges. |\n| `results[].reach_eu_label` | Estimated reach range across European Union territories. |\n| `results[].is_commercial` | Flag indicating whether the pin is flagged as commercial advertising. |\n| `next_page_token` | Cursor token passed to retrieve the subsequent page of ads. |\n\n## Notes\n\n- The date interval between start_date and end_date can span up to 31 days, going back at most one year and one day from today.\n- For pagination, supply next_page_token into page_token on the next request while keeping all other parameters identical.\n- The country parameter accepts two-letter codes such as DE, FR, or AT.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/ads",
+  "created_at": "2026-12-27T17:35:39.178Z"
+}

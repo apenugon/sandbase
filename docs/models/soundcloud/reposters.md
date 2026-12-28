@@ -1,0 +1,187 @@
+# SoundCloud Track Reposters API: pricing, parameters and code examples
+
+`soundcloud/reposters` · data API · SoundCloud · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/soundcloud.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=soundcloud%2Freposters#inspect)
+
+**Price:** from $0.00575 per run, depending on parameters · **Modes:** sync
+
+List SoundCloud profiles that reposted a specific track, ordered from most recent to oldest. Requires a numeric track ID.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.00575 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.00575)`
+
+## Call it
+
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "soundcloud/reposters", "track_id": "1785749355"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('soundcloud/reposters', {'track_id': '1785749355'})
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
+```
+
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
+
+```js
+import { SandBase } from "./dist/index.js";
+
+const result = await new SandBase().run("soundcloud/reposters", {
+  "track_id": "1785749355"
+});
+console.log(result.output ?? result.outputs ?? result);
+```
+
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "soundcloud/reposters", sandbase.Params{
+		"track_id": "1785749355",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+Same call via the path form: `POST /v1/api/soundcloud/reposters` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `track_id` | string | yes | The track's numeric ID, the id on search, artist_tracks or tag rows.  |
+| `page_token` | string |  | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token.  |
+
+## Details
+
+This endpoint returns SoundCloud accounts that reposted a given track, sorted from most recent to oldest. It requires a track ID and provides user profile details such as follower counts, location, and account verification status. Results paginate with 20 profiles per page.
+
+### Use cases
+
+- Analyze audience demographics by inspecting the country and city locations of users sharing a track.
+- Identify influential listeners who amplified a release by evaluating follower counts.
+- Track engagement reach over time by monitoring new reposting accounts.
+- Map distribution networks connecting music tracks to active community curators.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/soundcloud/reposters" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"track_id": "1785749355"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `track_id` | string | Yes | The track's numeric ID, the id on search, artist_tracks or tag rows. |
+| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "reposters",
+  "count": 20,
+  "next_page_token": "pt1.Qz3BUoW3eIz25C5PtPrGX0HafEQM2J6n9mOVDXExQ_UNOHncl5JdJme2D2J9nuCx6jvHim1XRQFLRHBlGcTvlE7Z_tJjKCPvrSrhqQ00C4TphSLdIOl9RTtPyuhje3VE16royRKN1OYmN6ok4t5NQ0Mk5...",
+  "pagination": {
+    "has_more": true,
+    "page": 1,
+    "stop_reason": null
+  },
+  "platform": "soundcloud",
+  "results": [
+    {
+      "avatar_url": "https://a1.sndcdn.com/images/default_avatar_large.png",
+      "city": "Istanbul",
+      "country": "TR",
+      "follower_count": 0,
+      "following_count": 14,
+      "id": "1738584755",
+      "is_pro": false,
+      "is_verified": false,
+      "like_count": 163,
+      "platform": "soundcloud",
+      "playlist_count": 0,
+      "track_count": 0,
+      "url": "https://soundcloud.com/ahmeetrave",
+      "username": "Ahmeetrave"
+    }
+  ]
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `results[].id` | The unique numeric identifier of the user who reposted the track. |
+| `results[].username` | The display name of the reposting user. |
+| `results[].url` | The direct URL to the reposting user's SoundCloud profile. |
+| `results[].follower_count` | The total number of followers the user has. |
+| `results[].country` | The two-letter country code listed on the user's profile. |
+| `results[].is_verified` | Indicates whether the profile is verified. |
+| `next_page_token` | The token used to fetch the subsequent page of accounts. |
+| `pagination.has_more` | Indicates whether additional pages of reposters are available. |
+
+### Notes
+
+- Each page returns up to 20 user profiles.
+- Omit page_token on the initial call, then supply next_page_token to fetch subsequent pages.
+- The final page of results does not include a next_page_token.
+
+### Pricing
+
+$0.00575 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/soundcloud/reposters.json`](../../../catalog/models/soundcloud/reposters.json) · Store page: https://www.sandbase.ai/model/soundcloud/reposters

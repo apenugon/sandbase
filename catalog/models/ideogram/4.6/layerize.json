@@ -1,0 +1,126 @@
+{
+  "name": "ideogram/4.6/layerize",
+  "display_name": "Ideogram 4.6 Layerize",
+  "type": "image",
+  "vendor": "Ideogram",
+  "vendor_slug": "ideogram",
+  "description": "Ideogram 4.6 Layerize splits a flat image into a rebuilt background and separate transparent layers that line up with the original, so posters, ads and product shots can be edited piece by piece.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image URL",
+        "description": "The flat image to split into layers. JPEG, PNG or WebP, up to 50 MB."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Separate the headline, the product bottle and the background"
+        ],
+        "maxLength": 2048,
+        "minLength": 1,
+        "description": "The elements to separate into layers. Leave empty to let the model pick every distinct object."
+      },
+      "resolution": {
+        "enum": [
+          "auto",
+          "1K",
+          "2K"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "auto",
+        "description": "Resolution tier of the layers. auto lets the model choose."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Layers in drawing order: the first is the background, each later layer is drawn on top. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.94",
+    "formula_variables": [],
+    "reference_price": 0.94,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.94
+      }
+    ]
+  },
+  "readme": "# Ideogram 4.6 Layerize\n\nIdeogram 4.6 Layerize splits a flat image into a rebuilt background plus separate transparent layers. Stack the outputs in order to rebuild the original picture.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image to split. JPEG, PNG or WebP, up to 50 MB. |\n| `prompt` | string | — | What to separate into layers, up to 2,048 characters. Leave empty to let the model choose. |\n| `resolution` | `auto` / `1K` / `2K` | `auto` | Resolution tier of the layers. Does not change the price. |\n\n## Output\n\n`outputs` is a list of PNG URLs in drawing order. The first item is the background; each later layer is transparent outside its object and is drawn on top of the previous ones.\n\n## Billing\n\n$0.94 per run, regardless of how many layers are returned (up to 30 foreground layers). Failed runs are not charged.\n\n## Also on SandBase\nRelated: `ideogram/4.6`, `ideogram/4.6/edit`.\n",
+  "page_url": "https://www.sandbase.ai/model/ideogram/4.6/layerize",
+  "created_at": "2026-12-27T13:24:44.891Z"
+}

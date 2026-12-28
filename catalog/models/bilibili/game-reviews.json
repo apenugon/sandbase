@@ -1,0 +1,67 @@
+{
+  "name": "bilibili/game-reviews",
+  "display_name": "Bilibili Game Reviews",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve user reviews, ratings, and author details for specific titles listed in Bilibili Game Center using a game identifier or URL.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/game-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "game_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Review order: default, helpful or latest; default when left out. Keep it the same on every page."
+      },
+      "game_id": {
+        "type": "string",
+        "example": "111392",
+        "description": "The numeric ID of a game in Bilibili's game center, or the link to its detail page, https://www.biligame.com/detail/?id=<game ID>. A value without a recognizable game ID returns 422."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Usually 10 rows per page, set by the platform; each page is one call. Tokens last 24 hours, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Bilibili Game Reviews API\n\nFetch user reviews and overall sentiment data for games hosted on Bilibili Game Center. Requests require a numeric game ID or game detail URL, with optional sorting preferences. Responses include text reviews, numeric ratings, reaction counts, and author profile details.\n\n## Use cases\n\n- Analyze player feedback and sentiment trends over time for specific mobile titles.\n- Monitor device performance issues reported by users in review comments.\n- Track competitor game ratings and reception across version releases.\n- Collect detailed game feedback from verified platform users for market research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/game-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"game_id\": \"111392\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `game_id` | string | Yes | The numeric ID of a game in Bilibili's game center, or the link to its detail page, https://www.biligame.com/detail/?id=<game ID>. A value without a recognizable game ID returns 422. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Usually 10 rows per page, set by the platform; each page is one call. Tokens last 24 hours, and the last page has no next_page_token. |\n| `sort` | string | No | Review order: default, helpful or latest; default when left out. Keep it the same on every page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"game_reviews\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.H5INS-_gULVWchkoXhB_oBfgbVhddhW-XcBuCu8hZFDPUSZJiTWtkTbzZXmqz8P9J6ZS-ffvLR7lypP49gMGiyK55IVCS_yHTalZGZGZ7ohK3WEYFo34Br8OAqXFWG1gzsoek8_JCkUfnlg_qNTav4bPr...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i2.hdslb.com/bfs/face/adf8bc36df04a0cf3e000f8c7ec97f8f5509093a.jpg\",\n      \"author_id\": \"3546882500462774\",\n      \"author_level\": 5,\n      \"author_name\": \"执政王\",\n      \"author_url\": \"https://space.bilibili.com/3546882500462774\",\n      \"device_name\": \"iQOO 8 Pro\",\n      \"dislike_count\": 1,\n      \"game_id\": \"111392\",\n      \"game_review_count\": 38162,\n      \"id\": \"CM2137201312662687744\",\n      \"is_rating_only\": false,\n      \"like_count\": 1,\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-12-27T14:57:55+00:00\",\n      \"rating\": 10,\n      \"rating_scale\": 10,\n      \"reply_count\": 0,\n      \"text\": \"从开服玩到现在，这是我目前觉得最好玩的二游，卡池不歪是一件，官方听劝是一件…但是，游戏资源越来越少，养成压力越来越大了，深渊第二层需要两队，而我只有夏璐比队，夏儿和璐璐卡不久前才算完全练好，阿比还在发展中…而超限小玉队还是六十级，深渊我打算源千代+兰香子+米砂，可是米砂60级乱配紫装，兰香子72级无专武混乱金装，...\",\n      \"url\": \"https://www.biligame.com/detail/?id=111392\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of review entries returned in the current response page. |\n| `next_page_token` | A string token passed into subsequent requests to retrieve the next page of reviews. |\n| `pagination.has_more` | Indicates whether additional pages of reviews remain to be fetched. |\n| `results[].id` | The unique identifier assigned to the user review. |\n| `results[].author_name` | The platform display name of the user who posted the review. |\n| `results[].device_name` | The mobile device model reported by the user when submitting the review. |\n| `results[].rating` | The numeric rating given by the reviewer. |\n| `results[].rating_scale` | The maximum possible rating value on the evaluation scale. |\n| `results[].text` | The written content of the user review. |\n| `results[].like_count` | The total number of upvotes or likes received by the review. |\n\n## Notes\n\n- Requests accept either a numeric game ID or the full Bilibili game detail URL.\n- Pagination uses a next_page_token that remains valid for 24 hours.\n- Sort order can be set to default, helpful, or latest, and must remain consistent across paginated requests.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/game-reviews",
+  "created_at": "2026-12-27T17:45:00.571Z"
+}

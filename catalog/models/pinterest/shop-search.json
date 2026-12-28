@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/shop-search",
+  "display_name": "Pinterest Shop Product Search",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Search shoppable product Pins from Pinterest's Window Shop by keyword. Returns product listings with merchant links, images, titles, and engagement counts.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/shop-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "living room",
+        "description": "Words to search Pinterest's Window Shop for, up to 100 characters. Returns Pins you can buy from directly."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same. Each page is one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinterest Shop Product Search API\n\nThis API retrieves shoppable Pins from Pinterest's Window Shop based on a search query. It returns item descriptions, image assets, direct merchant URLs, and repin counts. Requests require a keyword and accept an optional page token for pagination.\n\n## Use cases\n\n- Track merchandise listings and retailers appearing across Pinterest Window Shop queries.\n- Collect merchant product URLs and high-resolution catalog images for e-commerce competitive research.\n- Monitor repin counts on shoppable Pins to gauge product interest.\n- Analyze product titles and descriptions for catalog discovery trends.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/shop-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"living room\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to search Pinterest's Window Shop for, up to 100 characters. Returns Pins you can buy from directly. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same. Each page is one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_search\",\n  \"count\": 8,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:16:18+00:00\",\n      \"comment_count\": 0,\n      \"external_link\": \"https://www.potterybarn.com/products/pearce-3-piece-l-shaped-sectional-with-wedge/?pkey=cpearce-sofas-sectionals&isx=0.0.8900#opi2436689585\",\n      \"height\": 640,\n      \"id\": \"247557310753286300\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/17/0c/8f/170c8f45856eae5492e312876e04a96a.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/17/0c/8f/170c8f45856eae5492e312876e04a96a.jpg\"\n      ],\n      \"is_repost\": false,\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2018-09-30T20:22:37+00:00\",\n      \"rank\": 1,\n      \"repin_count\": 4,\n      \"source_domain\": \"potterybarn.com\",\n      \"url\": \"https://www.pinterest.com/pin/247557310753286300/\",\n      \"width\": 640\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the Pin. |\n| `results[].title` | Product title associated with the Pin. |\n| `results[].text` | Description text for the listed product. |\n| `results[].external_link` | Direct URL leading to the product on the merchant website. |\n| `results[].source_domain` | Domain name of the retailer hosting the product. |\n| `results[].image_url` | Direct URL to the main image of the Pin. |\n| `results[].repin_count` | Number of times users saved or repinned the item. |\n| `next_page_token` | Pagination token to pass in the next request to fetch the subsequent page of results. |\n\n## Notes\n\n- Keywords accept search strings up to 100 characters.\n- Pagination uses next_page_token, which must be passed unchanged into page_token for subsequent calls.\n- Author and board fields are omitted because results originate exclusively from Window Shop product listings.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/shop-search",
+  "created_at": "2026-12-27T17:36:29.301Z"
+}

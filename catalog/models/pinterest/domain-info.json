@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/domain-info",
+  "display_name": "Pinterest Website Domain Details",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Look up Pinterest platform metadata, internal identifiers, and associated pin thumbnails for a target website domain.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/domain-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domain"
+    ],
+    "properties": {
+      "domain": {
+        "type": "string",
+        "example": "etsy.com",
+        "description": "A website domain such as etsy.com, or a full URL on that site (the host name is used, without www.). A domain Pinterest has not recorded returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Pinterest Website Domain Details API\n\nRetrieve Pinterest domain records, platform IDs, and sample pin thumbnails for any target website. The endpoint accepts a domain name or a full URL. If Pinterest has no record for the requested site, it returns empty results.\n\n## Use cases\n\n- Verify whether a specific merchant or brand domain is indexed on Pinterest.\n- Retrieve representative pin image thumbnails associated with a website domain.\n- Obtain Pinterest's internal platform identifier for a target web property.\n- Check domain favicon assets and record timestamps for external link monitoring.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/domain-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domain\": \"etsy.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domain` | string | Yes | A website domain such as etsy.com, or a full URL on that site (the host name is used, without www.). A domain Pinterest has not recorded returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"domain_info\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:15:38+00:00\",\n    \"domain\": \"etsy.com\",\n    \"favicon_url\": \"https://www.google.com/s2/favicons?domain=etsy.com\",\n    \"id\": \"631841297568654660\",\n    \"platform\": \"pinterest\",\n    \"thumbnail_urls\": [\n      \"https://i.pinimg.com/originals/ec/13/43/ec1343b63ea2f175666f49de03b30390.jpg\"\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The API action executed for the request. |\n| `platform` | The source platform name. |\n| `results.collected_at` | Timestamp indicating when the domain details were retrieved. |\n| `results.domain` | The queried website domain name. |\n| `results.favicon_url` | URL pointing to the domain's favicon icon. |\n| `results.id` | Pinterest's unique internal identifier for the domain. |\n| `results.thumbnail_urls[]` | URLs of sample pin images linked to the queried domain. |\n\n## Notes\n\n- Accepts a domain name or a full URL; the host name is extracted and prefixes like 'www.' are ignored.\n- Domains not recorded by Pinterest yield empty results.\n- The thumbnail list contains direct image links hosted on Pinterest content delivery networks.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/domain-info",
+  "created_at": "2026-12-27T17:35:55.599Z"
+}

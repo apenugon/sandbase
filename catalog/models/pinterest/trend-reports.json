@@ -1,0 +1,56 @@
+{
+  "name": "pinterest/trend-reports",
+  "display_name": "Pinterest Trend Reports",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Retrieve curated Pinterest trend reports containing trending topics, descriptions, related search terms, and sample pin identifiers.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/trend-reports"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "region": {
+        "type": "string",
+        "description": "Region; US when left out. One of US, CA, GB+IE."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest Trend Reports API\n\nThis endpoint returns trending editorial reports and visual themes from Pinterest for a specified territory. It accepts an optional region parameter to tailor localized trend rankings and keywords.\n\n## Use cases\n\n- Identify emerging design, fashion, and lifestyle themes across specific regions.\n- Extract popular search terms linked to curated visual topics.\n- Gather sample pin identifiers for content curation and market research.\n- Track changes in regional search trends over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/trend-reports\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `region` | string | No | Region; US when left out. One of US, CA, GB+IE. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trend_reports\",\n  \"count\": 4,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:15:21+00:00\",\n      \"description\": \"Less scroll, more soul. Make this the year of scrapbooks, vinyl records, and creative hobbies that are full of charm. Embrace the beauty of hard copy by writ...\",\n      \"id\": \"7a419966-cb64-430a-889a-4a71c995321d\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/40/0f/0a/400f0a61a01d7b2316129289181b8ff0.jpg\"\n      ],\n      \"keywords\": [\n        \"journal ideas\"\n      ],\n      \"keywords_by_region\": {\n        \"CA\": [\n          \"analog bag\"\n        ],\n        \"GB+IE\": [\n          \"fiction books worth reading\"\n        ],\n        \"US\": [\n          \"journal ideas\"\n        ]\n      },\n      \"pin_ids\": [\n        \"871516965424249794\"\n      ],\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"title\": \"Your Analog Year Vision Board\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of trend reports returned in the response. |\n| `results[].id` | The unique identifier of the trend report. |\n| `results[].title` | The headline of the trend report. |\n| `results[].description` | A summary detailing the theme and visual focus of the trend. |\n| `results[].rank` | The position of the report within the trend list. |\n| `results[].keywords[]` | Search terms linked to the overall trend. |\n| `results[].keywords_by_region` | Lists of related search queries broken down by country code. |\n| `results[].image_urls[]` | Direct links to representative preview images for the report. |\n| `results[].pin_ids[]` | Identifiers of individual pins associated with the trend. |\n\n## Notes\n\n- The region parameter accepts US, CA, or GB+IE, and defaults to US when omitted.\n- Each report entry provides search keywords segmented across multiple regional markets.\n- Optional fields like start_date and topic_ids appear only on select trend reports.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/trend-reports",
+  "created_at": "2026-12-27T17:36:38.737Z"
+}

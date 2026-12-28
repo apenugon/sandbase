@@ -1,0 +1,67 @@
+{
+  "name": "crypto-market/token-supply-history",
+  "display_name": "Crypto Market Daily Token Supply",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Look up daily historical token supply metrics, circulating percentages, and market valuations for a specific cryptocurrency symbol.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/token-supply-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "symbol"
+    ],
+    "properties": {
+      "to": {
+        "type": "string",
+        "description": "Last date, YYYY-MM-DD in UTC, inclusive; today when left out."
+      },
+      "from": {
+        "type": "string",
+        "description": "First date, YYYY-MM-DD in UTC, inclusive; 90 days in total up to to when left out. A range of more than 400 days returns 422, so split longer periods into several calls."
+      },
+      "symbol": {
+        "type": "string",
+        "example": "ARB",
+        "description": "Token symbol, such as ARB, OP or BTC. When several tokens share a symbol, the largest by market cap is used; name and slug in the rows tell you which. An unknown symbol returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Crypto Market Daily Token Supply API\n\nThis endpoint returns daily records of token supply metrics, market capitalization, and trading volume ordered chronologically. It requires a token symbol and accepts optional start and end date filters. When dates are omitted, the response defaults to the last 90 days.\n\n## Use cases\n\n- Track circulating supply expansion and token dilution over time.\n- Plot daily historical market capitalization against circulating token counts.\n- Audit token unlock schedules by monitoring sudden changes in circulating supply.\n- Correlate daily trading volume with token issuance rates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/token-supply-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"symbol\": \"ARB\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `symbol` | string | Yes | Token symbol, such as ARB, OP or BTC. When several tokens share a symbol, the largest by market cap is used; name and slug in the rows tell you which. An unknown symbol returns an empty result. |\n| `from` | string | No | First date, YYYY-MM-DD in UTC, inclusive; 90 days in total up to to when left out. A range of more than 400 days returns 422, so split longer periods into several calls. |\n| `to` | string | No | Last date, YYYY-MM-DD in UTC, inclusive; today when left out. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"token_supply_history\",\n  \"count\": 89,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"circulating_pct\": 67.86,\n      \"circulating_supply\": 6785574605,\n      \"daily_supply_change\": 0,\n      \"date\": \"2026-09-29T00:00:00+00:00\",\n      \"market_cap_usd\": 1378237572.93,\n      \"name\": \"Arbitrum\",\n      \"platform\": \"crypto_market\",\n      \"price_usd\": 0.2031117405,\n      \"slug\": \"arbitrum\",\n      \"symbol\": \"ARB\",\n      \"total_supply\": 10000000000,\n      \"volume_24h_usd\": 315721193.94\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of daily records returned in the response. |\n| `results[].date` | Timestamp marking the start of the UTC day. |\n| `results[].symbol` | Ticker symbol of the evaluated token. |\n| `results[].circulating_supply` | Number of tokens circulating on the specified date. |\n| `results[].total_supply` | Current total token supply recorded today across all rows. |\n| `results[].circulating_pct` | Percentage of total supply circulating on that date. |\n| `results[].daily_supply_change` | Net change in circulating supply compared to the prior day. |\n| `results[].market_cap_usd` | Token market capitalization in US dollars. |\n| `results[].price_usd` | Token price in US dollars on that date. |\n| `results[].volume_24h_usd` | Trading volume in US dollars over the 24-hour period. |\n\n## Notes\n\n- Date parameters must follow the YYYY-MM-DD UTC format.\n- Date ranges spanning more than 400 days return a 422 error code.\n- Unrecognized symbols or timeframes before tracking began return an empty results array.\n- When several assets share the same symbol, the token with the highest market capitalization is returned.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/token-supply-history",
+  "created_at": "2026-12-27T17:50:46.761Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "youtube/recommended-shorts",
+  "display_name": "YouTube Recommended Shorts",
+  "type": "api",
+  "vendor": "YouTube",
+  "vendor_slug": "youtube",
+  "description": "List recommended YouTube Shorts along with video titles, runtimes, URLs, and creator details using optional pagination tokens.",
+  "tags": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/youtube/recommended-shorts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received. About 40 Shorts per page, sometimes a few more or fewer, and pages in one chain do not repeat a Short; each page is one call. Tokens last 24 hours."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# YouTube Recommended Shorts API\n\nThis endpoint returns an algorithmic feed of recommended YouTube Shorts. It provides video metadata, preview thumbnails, and author profile information. Initial requests require an empty request body, while subsequent queries take a pagination token.\n\n## Use cases\n\n- Collect trending short-form video themes and titles across YouTube.\n- Monitor creators and channels surfaced by recommendation algorithms.\n- Supply external content discovery feeds with short-form video links and thumbnails.\n- Analyze common descriptions, durations, and hashtags used in recommended videos.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/youtube/recommended-shorts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received. About 40 Shorts per page, sometimes a few more or fewer, and pages in one chain do not repeat a Short; each page is one call. Tokens last 24 hours. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recommended_shorts\",\n  \"count\": 1,\n  \"next_page_token\": \"pt1.kYTooaSn1-lYvqh3QiVwIdeMYq1Ilr1tcwqoBzrYe5sAfG4Txndj0XNLfg7hrvkm-yWUSfLGb653UHoNcMTVBHsIlCox5NdwoZIFcZPS_SrqKefH2MTNjo7lnI1wuS792l_noEqB-9JBtE6-6QS7tOliC...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"youtube\",\n  \"results\": [\n    {\n      \"author_id\": \"UCZ77HHWS_hQle6-TKp7QH6Q\",\n      \"author_name\": \"Marvin vanegas\",\n      \"author_url\": \"https://www.youtube.com/channel/UCZ77HHWS_hQle6-TKp7QH6Q\",\n      \"duration\": \"00:02:45\",\n      \"id\": \"APbCk1omkVY\",\n      \"platform\": \"youtube\",\n      \"text\": \"\\\"This Boy Is a Chess Prodigy\\\"☠️🔥 | Searching for Bobby Fischer |#Trending #Shorts\\n\\n🎬 Editor: @Marvinvanegas-r6o\\n🛠️ Software Used: After Effects 2024\\n🎵 Track:...\",\n      \"thumbnail_url\": \"https://i.ytimg.com/vi/APbCk1omkVY/frame0.jpg\",\n      \"title\": \"\\\"This Boy Is a Chess Prodigy\\\"☠️🔥 | Searching for Bobby Fischer |#Trending #Shorts\",\n      \"type\": \"short\",\n      \"url\": \"https://www.youtube.com/shorts/APbCk1omkVY\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token string used to retrieve the next page of results. |\n| `pagination.has_more` | Boolean flag indicating whether more pages are available. |\n| `results[].id` | Unique identifier for the YouTube Short. |\n| `results[].title` | Title of the video. |\n| `results[].url` | Direct URL to view the Short on YouTube. |\n| `results[].author_id` | Unique channel identifier for the video creator. |\n| `results[].author_name` | Display name of the channel creator. |\n| `results[].duration` | Total playback time formatted as hours, minutes, and seconds. |\n| `results[].thumbnail_url` | URL pointing to the video preview thumbnail image. |\n\n## Notes\n\n- Omit page_token on the initial request, then pass the exact next_page_token value to view subsequent pages.\n- Each page returns around 40 Shorts, with unique items across a single pagination chain.\n- Page tokens expire after 24 hours.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/youtube/recommended-shorts",
+  "created_at": "2026-12-27T13:46:25.885Z"
+}

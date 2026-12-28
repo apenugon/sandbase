@@ -1,0 +1,84 @@
+{
+  "name": "vehicle-data/complaints",
+  "display_name": "Vehicle Data Owner Safety Complaints",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "List vehicle safety complaints filed by owners with NHTSA by make, model, model year, or component.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/complaints"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "make": {
+        "type": "string",
+        "description": "Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model name such as F-150 or CAMRY; part of the name works."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component."
+      },
+      "component": {
+        "type": "string",
+        "description": "Component words matched against the official component names, such as AIR BAGS, BRAKES, STEERING or ELECTRICAL."
+      },
+      "fire_only": {
+        "type": "string",
+        "description": "true keeps only complaints in which the owner reported a fire."
+      },
+      "crash_only": {
+        "type": "string",
+        "description": "true keeps only complaints in which the owner reported a crash."
+      },
+      "model_year": {
+        "type": "integer",
+        "description": "Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Owner Safety Complaints API\n\nThis API returns unverified vehicle safety complaints submitted by vehicle owners, ordered with the newest reports first. Each record includes the vehicle specifications, affected component, incident narrative, state, and reports of crashes, fires, injuries, or deaths. You can filter results by make, model, year, specific component names, or incident attributes such as crashes and fires.\n\n## Use cases\n\n- Monitor emerging component failures reported by drivers for specific vehicle models.\n- Filter and audit vehicle safety histories for severe crash or fire incidents.\n- Examine owner accounts of electrical or steering defects across commercial fleets.\n- Cross-reference customer-reported defects against model year reliability benchmarks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/complaints\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `component` | string | No | Component words matched against the official component names, such as AIR BAGS, BRAKES, STEERING or ELECTRICAL. |\n| `crash_only` | string | No | true keeps only complaints in which the owner reported a crash. |\n| `fire_only` | string | No | true keeps only complaints in which the owner reported a fire. |\n| `keyword` | string | No | Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component. |\n| `make` | string | No | Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes. |\n| `model` | string | No | Model name such as F-150 or CAMRY; part of the name works. |\n| `model_year` | integer | No | Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"complaints\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.nqTBlQ1L_m58cnp6FC90XZEPowajQgbgzv7IpIvEPqeWw9nxKQyUBTPuka3esFiOL0TyUCVAnsQs_Ro_gHV_5BjlLNmWZUayj6QRMxESfLcRSKDPG_0bZ_1VLOPrpWPMYXykP4jtVz1H0J5nBwyFpDExQ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Public safety recall, complaint, and defect investigation data from U.S. DOT NHTSA ODI bulk files (https://static.nhtsa.gov/odi/ffdd/).\",\n      \"collected_at\": \"2026-12-27T14:59:10+00:00\",\n      \"component\": \"ELECTRICAL SYSTEM\",\n      \"data_updated_at\": \"2026-12-26\",\n      \"death_count\": 0,\n      \"id\": \"2282051\",\n      \"incident_date\": \"2026-11-23\",\n      \"injured_count\": 0,\n      \"is_crash\": false,\n      \"is_fire\": false,\n      \"license\": \"US-Public-Domain\",\n      \"make\": \"RAM\",\n      \"manufacturer\": \"Chrysler (FCA US, LLC)\",\n      \"model\": \"PROMASTER\",\n      \"model_year\": 2022,\n      \"odi_number\": \"11787649\",\n      \"platform\": \"vehicle_data\",\n      \"rank\": 1,\n      \"received_at\": \"2026-12-23\",\n      \"source\": \"nhtsa_odi\",\n      \"state_code\": \"DE\",\n      \"summary\": \"This 2022 Ram ProMaster 3500 commercial vehicle experienced two separate in-motion losses of electric power steering assist (steering wheel lockup) that near...\",\n      \"total_count\": 229741\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of complaint records returned in the current page. |\n| `next_page_token` | Opaque token to pass into page_token to retrieve the subsequent page of complaints. |\n| `results[].odi_number` | Unique identification number assigned to the complaint by the Office of Defects Investigation. |\n| `results[].make` | Vehicle manufacturer brand name. |\n| `results[].model` | Vehicle model name. |\n| `results[].model_year` | Four-digit model year of the vehicle. |\n| `results[].component` | Vehicle component category identified in the complaint. |\n| `results[].summary` | First 1,000 characters of the vehicle owner's description of the issue. |\n| `results[].is_crash` | True if the owner reported that a crash occurred as part of the incident. |\n| `results[].is_fire` | True if the owner reported that a fire occurred as part of the incident. |\n\n## Notes\n\n- Complaints represent unverified statements from vehicle owners and are not official determinations of a defect.\n- Pass next_page_token into the page_token parameter to access the next page of 20 results; the last page omits next_page_token.\n- Incident filters crash_only and fire_only accept the string true to restrict results to events with reported collisions or fires.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/complaints",
+  "created_at": "2026-12-27T13:36:21.337Z"
+}

@@ -1,22 +1,29 @@
-# Douban API: 6 endpoints with pricing and code examples
+# Douban API: 13 endpoints with pricing and code examples
 
-Call 6 Douban endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 13 Douban endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`douban/celebrity-detail`](../models/douban/celebrity-detail.md) | Get profile details for a Douban film celebrity using their numeric ID or profile URL. | from $0.005396 per run, depending on parameters |
+| [`douban/group-info`](../models/douban/group-info.md) | Retrieve public profile information, community metrics, and metadata for a Douban group using its numeric ID or web URL. | from $0.001 per run, depending on parameters |
+| [`douban/group-topic`](../models/douban/group-topic.md) | Fetch content, metadata, and reader replies for a specific Douban group topic using its webpage URL. | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`douban/group-topics`](../models/douban/group-topics.md) | List topics from a Douban group sorted by newest activity, with pinned topics at the top of the first page. | from $0.043188 per run, depending on parameters |
 | [`douban/movie-comments`](../models/douban/movie-comments.md) | Short comments (one-line reviews) on a Douban movie or TV subject with rating, user and location, sorted by time or score. | $0.014286 per call |
 | [`douban/movie-review-detail`](../models/douban/movie-review-detail.md) | Get a single Douban long-form review by its review ID. Use it to inspect a known review after discovering it in a subject's review list. | $0.014286 per call |
 | [`douban/movie-reviews`](../models/douban/movie-reviews.md) | Get paginated Douban long-form reviews for a movie or TV subject, ordered by time or popularity. Use it to browse in-depth audience… | $0.014286 per call |
 | [`douban/recent-hot-movie`](../models/douban/recent-hot-movie.md) | Get a paginated list of movies currently featured in Douban's recent-hot collection. Use it to discover popular movie titles and continue… | $0.014286 per call |
 | [`douban/recent-hot-tv`](../models/douban/recent-hot-tv.md) | Get a paginated list of TV titles currently featured in Douban's recent-hot collection. Use it to discover popular series and continue… | $0.014286 per call |
+| [`douban/search`](../models/douban/search.md) | Search for Douban media items including movies, books, and music by keyword and category filters. | from $0.002084 to $0.006252 per run, depending on parameters |
+| [`douban/subject-collection`](../models/douban/subject-collection.md) | Retrieve ranked entries from official Douban charts and collections using a collection identifier. | from $0.012 per run, depending on parameters |
 | [`douban/subject-detail`](../models/douban/subject-detail.md) | Get the public detail page data for a Douban movie or TV subject by subject ID. Use it to inspect a known title before requesting its… | $0.014286 per call |
+| [`douban/user-info`](../models/douban/user-info.md) | Look up public profile information for a Douban account using a profile URL, custom username, or numeric user ID. | from $0.009 per run, depending on parameters |
 
 ## Quick start
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "douban/movie-comments", "subjectId": "1292052"}'
+  -d '{"model": "douban/celebrity-detail", "url": "1054521"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

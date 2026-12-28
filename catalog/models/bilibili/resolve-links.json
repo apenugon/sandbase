@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/resolve-links",
+  "display_name": "Bilibili Video Link Resolver",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Resolve Bilibili video URLs, b23.tv short links, BV IDs, or AV numbers into canonical video identifiers and web addresses.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/resolve-links"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.bilibili.com/video/BV1DYjA6KEJ7",
+        "description": "The video to convert, in any of four forms: BV ID, av number (av170001 or just the digits), video link, or b23.tv short link. Anything else returns 422."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Bilibili Video Link Resolver API\n\nThis API normalizes various forms of Bilibili video references into unified identifiers. It accepts full video links, b23.tv short links, standard BV strings, or numeric AV references as input. The output returns the canonical desktop URL, standard BV ID, and the numeric archive identifier (aid).\n\n## Use cases\n\n- Expand b23.tv short share links into permanent video web addresses.\n- Convert legacy AV numbers into modern BV format identifiers.\n- Normalize user-submitted video links into consistent IDs before database storage.\n- Obtain the internal numeric aid needed for downstream Bilibili video endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/resolve-links\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.bilibili.com/video/BV1DYjA6KEJ7\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The video to convert, in any of four forms: BV ID, av number (av170001 or just the digits), video link, or b23.tv short link. Anything else returns 422. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"resolve_links\",\n  \"platform\": \"bilibili\",\n  \"results\": {\n    \"aid\": \"116770799295304\",\n    \"id\": \"BV1DYjA6KEJ7\",\n    \"platform\": \"bilibili\",\n    \"url\": \"https://www.bilibili.com/video/BV1DYjA6KEJ7\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The operation performed by the endpoint. |\n| `platform` | The platform identified for the request. |\n| `results` | An object containing the resolved video details. |\n| `results.aid` | The numeric archive identifier of the video. |\n| `results.id` | The canonical BV identifier of the video. |\n| `results.platform` | The platform of the resolved video resource. |\n| `results.url` | The standard web URL for the resolved video. |\n\n## Notes\n\n- Accepts four input formats: BV ID, AV number with or without the 'av' prefix, full video URL, or b23.tv short link.\n- Input strings that do not match one of the four supported video link formats return a 422 error.\n- Resolves one link or identifier per request.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/resolve-links",
+  "created_at": "2026-12-27T17:46:26.574Z"
+}

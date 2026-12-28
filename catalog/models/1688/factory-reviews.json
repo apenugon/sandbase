@@ -1,0 +1,63 @@
+{
+  "name": "1688/factory-reviews",
+  "display_name": "1688 Shop Product Reviews",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List customer reviews across all products of a 1688 factory or shop by seller member ID.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/factory-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "member_id"
+    ],
+    "properties": {
+      "member_id": {
+        "type": "string",
+        "example": "b2b-2049233943",
+        "description": "The seller's member ID, mostly starting with b2b- (such as b2b-2049233943): the member_id on factory and shop rows or seller_member_id on product rows; a shop link carrying memberId= also works. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 10 reviews per page; each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# 1688 Shop Product Reviews API\n\nThis endpoint returns customer feedback and ratings across all items offered by a specific 1688 seller or factory. It accepts a seller member ID and provides review text, images, ratings, order details, buyer profile indicators, and associated product metadata. Subsequent pages can be retrieved using pagination tokens.\n\n## Use cases\n\n- Audit customer satisfaction and recurring quality complaints across a prospective manufacturer's catalog.\n- Track buyer sentiment and feedback trends for specific suppliers over time.\n- Identify repeat customer ratios and buyer tier distribution for factory reliability checks.\n- Collect real product photos uploaded by customers to evaluate production finishes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/factory-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"member_id\": \"b2b-2049233943\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `member_id` | string | Yes | The seller's member ID, mostly starting with b2b- (such as b2b-2049233943): the member_id on factory and shop rows or seller_member_id on product rows; a shop link carrying memberId= also works. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 10 reviews per page; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"factory_reviews\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.DziWiW0HUxstg-aWOO_m8olts6posVvXJcbQCJnuxUxT61M-gk5l4MoXKdtOwLlqVIsUAErqTaM85zxuR6-UROuCW_Ha0tMp9NgbcH4xi3SZYhqas_3XqtrA6ZSAojxulvemUNZ4h6_s0g1KPGsrsgfTb...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"buyer_level\": \"L3\",\n      \"buyer_nick\": \"t**6\",\n      \"collected_at\": \"2026-12-27T14:45:28+00:00\",\n      \"content\": \"I bought this several times. \\nYou can follow me on TikTok PROSIVA GLOBAL IMPORTS 🇬🇭 for free links of suppliers\",\n      \"is_anonymous\": false,\n      \"is_repeat_buyer\": false,\n      \"is_system_review\": false,\n      \"platform\": \"1688\",\n      \"product_id\": \"807719171106\",\n      \"product_price\": 11.54,\n      \"product_title\": \"不锈钢真空美式小口瓶户外保温杯大容量运动水杯保冷水杯跨境定制\",\n      \"product_url\": \"https://detail.1688.com/offer/807719171106.html\",\n      \"published_at\": \"2026-12-23T00:09:49+00:00\",\n      \"quantity\": 4,\n      \"rank\": 1,\n      \"rating\": 5,\n      \"rating_scale\": 5,\n      \"review_id\": \"41633138184\",\n      \"seller_nick\": \"金**易\",\n      \"sku_text\": \"颜色：小口瓶 紫蓝色橡胶漆；容量：500ml | 颜色：小口瓶 橙色橡胶漆；容量：500ml | 颜色：小口瓶 灰色橡胶漆；容量：500ml\",\n      \"unit\": \"个\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].review_id` | Unique identifier for the customer review. |\n| `results[].content` | Text feedback submitted by the buyer. |\n| `results[].rating` | Numeric score given by the buyer out of the rating scale. |\n| `results[].images[]` | URL of an image uploaded with the customer review. |\n| `results[].product_id` | Identifier of the item evaluated in the review. |\n| `results[].product_title` | Title of the evaluated product. |\n| `results[].sku_text` | Selected specifications and variant options of the item. |\n| `results[].buyer_nick` | Masked username of the customer who left the review. |\n| `results[].is_repeat_buyer` | Indicates whether the reviewer has ordered from the seller before. |\n| `next_page_token` | Token to pass into page_token on the next request to retrieve the following page. |\n\n## Notes\n\n- The member_id parameter accepts a seller's member ID (typically starting with b2b-) or a shop link containing memberId=.\n- Each call returns up to 10 reviews per page.\n- To access subsequent pages, pass the next_page_token value into the page_token parameter with all other parameters unchanged.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/factory-reviews",
+  "created_at": "2026-12-27T12:43:52.872Z"
+}

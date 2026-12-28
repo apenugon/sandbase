@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/user-created-pins",
+  "display_name": "Pinterest Account Original Pins",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List original Pins attributed to a specific Pinterest profile using an account username. Returns media links, engagement counts, product details, and board information.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/user-created-pins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "pinterest",
+        "description": "The username from the profile link pinterest.com/<username>/, with or without a leading @. Only the Created tab comes back; for every Pin on the profile use user_saved_pins."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003583)",
+    "formula_variables": [],
+    "reference_price": 0.003583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003583
+      }
+    ]
+  },
+  "readme": "# Pinterest Account Original Pins API\n\nThis endpoint retrieves Pins displayed under the original uploads section of a Pinterest profile. It requires a Pinterest username, accepted with or without a leading symbol, and an optional pagination token for subsequent pages. Each record includes metadata such as titles, media dimensions, engagement metrics, and source URLs.\n\n## Use cases\n\n- Extract video and image assets uploaded directly by a specific brand account.\n- Track repin and save metrics for original content attributed to an influencer.\n- Audit linked destination domains and shop product URLs attached to a user's Pins.\n- Monitor content formatting and dimensions used across an organization's visual campaigns.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/user-created-pins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"pinterest\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The username from the profile link pinterest.com/<username>/, with or without a leading @. Only the Created tab comes back; for every Pin on the profile use user_saved_pins. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_created_pins\",\n  \"count\": 15,\n  \"next_page_token\": \"pt1.PyA20NiHpRpCGDIh-vd0diL0hT6InMceRbSjjz7EY6WHKdP4b1a5jMW3Xt0nrqMSEKbOgPc-cbauyNTfa_o8psA4OfKRR4i-KW_kNiMBQNPIdjpsvIGbVFga0Hlpxf0VQD-gZJeWFbwwvG4lv7PtffX73...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"alt_text\": \"a woman is writing on a book with a pen\",\n      \"author_avatar_url\": \"https://i.pinimg.com/140x140_RS/1c/b5/61/1cb561c8e7b9c709f78d110a4b5f0863.jpg\",\n      \"author_id\": \"424605208526455283\",\n      \"author_is_verified\": true,\n      \"author_name\": \"Pinterest\",\n      \"author_url\": \"https://www.pinterest.com/pinterest/\",\n      \"author_username\": \"pinterest\",\n      \"author_website_domain\": \"pinterest.com\",\n      \"board_id\": \"424605139808070499\",\n      \"board_name\": \"(Me)dia Mindfulness\",\n      \"board_url\": \"https://www.pinterest.com/pinterest/media-mindfulness/\",\n      \"collected_at\": \"2026-12-27T18:15:51+00:00\",\n      \"comment_count\": 0,\n      \"dominant_color\": \"#7a5e54\",\n      \"duration_sec\": 9.88,\n      \"duration_seconds\": 9.88,\n      \"external_link\": \"http://pinterest.com/\",\n      \"has_shop_product\": true,\n      \"height\": 1080,\n      \"id\": \"424605071145711021\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/e7/a2/45/e7a24502f763ecbc839213320cd50db6.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/e7/a2/45/e7a24502f763ecbc839213320cd50db6.jpg\"\n      ],\n      \"is_ad\": false,\n      \"is_in_stock\": true,\n      \"is_repost\": false,\n      \"link_title\": \"ZN Baseline\",\n      \"media_type\": \"video\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2026-08-18T17:18:01+00:00\",\n      \"price\": {\n        \"currency\": \"USD\",\n        \"value\": 9.99\n      },\n      \"product_id\": \"940dcd85-c7b5-4a1c-8f7a-d9e919d66d1e\",\n      \"product_name\": \"ZN Baseline\",\n      \"rank\": 1,\n      \"reaction_count\": 0,\n      \"repin_count\": 1,\n      \"save_count\": 1,\n      \"source_domain\": \"pinterest.com\",\n      \"text\": \"ZN D'||(SELECT pg_sleep(4))::text||' desc\",\n      \"thread_id\": \"3779621156790327360\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the Pin. |\n| `results[].title` | Display title of the Pin. |\n| `results[].media_type` | Format of the attached media, such as image or video. |\n| `results[].image_url` | Direct URL to the primary image asset. |\n| `results[].video_url` | Direct URL to the MP4 video file when available. |\n| `results[].board_name` | Name of the board where the Pin is stored. |\n| `results[].save_count` | Number of times users have saved this Pin. |\n| `results[].price.value` | Listed numerical amount for Pins with attached shopping information. |\n| `next_page_token` | Cursor string used to retrieve the next page of results. |\n\n## Notes\n\n- Pass the username with or without a leading '@' character.\n- For pagination, pass the next_page_token string into page_token while keeping other parameters identical.\n- Pins saved from other accounts are excluded, and recent uploads may experience a display delay.\n\n## Pricing\n\n$0.003583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/user-created-pins",
+  "created_at": "2026-12-27T17:36:45.208Z"
+}

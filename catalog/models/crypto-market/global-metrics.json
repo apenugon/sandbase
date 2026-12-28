@@ -1,0 +1,51 @@
+{
+  "name": "crypto-market/global-metrics",
+  "display_name": "Crypto Market Global Market Metrics",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get aggregate cryptocurrency market statistics, including total market capitalization, 24-hour trading volume, asset dominance percentages, and sector-level metrics. Requires no input parameters.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/global-metrics"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Crypto Market Global Market Metrics API\n\nThis endpoint returns high-level metrics for the global cryptocurrency market in a single payload. It provides figures for total market capitalization, aggregate volume, Bitcoin and Ethereum dominance, and sector statistics for DeFi, stablecoins, and derivatives. No request parameters are required.\n\n## Use cases\n\n- Display overall cryptocurrency market capitalization and 24-hour volume on a financial dashboard.\n- Track shifts in Bitcoin and Ethereum market dominance percentages over time.\n- Monitor trading activity and market capitalization within decentralized finance and stablecoin sectors.\n- Audit the count of active tokens, trading pairs, and exchanges across the market.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/global-metrics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"global_metrics\",\n  \"platform\": \"crypto_market\",\n  \"results\": {\n    \"active_exchange_count\": 991,\n    \"active_pair_count\": 101961,\n    \"active_token_count\": 7620,\n    \"altcoin_market_cap_usd\": 803163329372.0739,\n    \"altcoin_volume_24h_usd\": 17778796656.06474,\n    \"btc_dominance_change_24h\": 0.123772068962,\n    \"btc_dominance_pct\": 55.677739248962,\n    \"collected_at\": \"2026-12-27T18:13:25+00:00\",\n    \"defi_change_24h_pct\": -15.162307267609,\n    \"defi_market_cap_usd\": 58487899081.10674,\n    \"defi_volume_24h_usd\": 4330439734.056341,\n    \"derivatives_change_24h_pct\": -7.610463125896,\n    \"derivatives_volume_24h_usd\": 318643012743.6618,\n    \"eth_dominance_change_24h\": 0.052925227152,\n    \"eth_dominance_pct\": 10.846044747152,\n    \"platform\": \"crypto_market\",\n    \"stablecoin_change_24h_pct\": -21.735966040059,\n    \"stablecoin_market_cap_usd\": 263747052481.57962,\n    \"stablecoin_volume_24h_usd\": 31548354513.9156,\n    \"total_market_cap_usd\": 1812099192962.009,\n    \"total_token_count\": 40429,\n    \"total_volume_24h_usd\": 31646517998.01,\n    \"updated_at\": \"2026-12-27T18:08:59+00:00\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.total_market_cap_usd` | The total market capitalization of all tracked cryptocurrencies in US dollars. |\n| `results.total_volume_24h_usd` | The aggregate 24-hour trading volume across all tracked markets in US dollars. |\n| `results.btc_dominance_pct` | The percentage of total cryptocurrency market capitalization held by Bitcoin. |\n| `results.eth_dominance_pct` | The percentage of total cryptocurrency market capitalization held by Ethereum. |\n| `results.defi_market_cap_usd` | The combined market capitalization of decentralized finance tokens in US dollars. |\n| `results.stablecoin_market_cap_usd` | The total market capitalization of all tracked stablecoins in US dollars. |\n| `results.derivatives_volume_24h_usd` | The aggregate 24-hour trading volume for cryptocurrency derivative contracts in US dollars. |\n| `results.active_token_count` | The number of distinct tokens actively traded across tracked platforms. |\n\n## Notes\n\n- No request parameters are accepted or required.\n- All financial values are calculated and presented in USD.\n- Timestamps use ISO 8601 formatting with UTC timezone offsets.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/global-metrics",
+  "created_at": "2026-12-27T17:48:38.741Z"
+}

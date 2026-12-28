@@ -1,0 +1,58 @@
+{
+  "name": "xianyu/seller-info",
+  "display_name": "Xianyu Seller Profile Details",
+  "type": "api",
+  "vendor": "Xianyu",
+  "vendor_slug": "xianyu",
+  "description": "Get public profile details, reputation scores, and listing metrics for a specific Xianyu seller using their seller ID or profile link.",
+  "tags": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xianyu/seller-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "seller_id"
+    ],
+    "properties": {
+      "seller_id": {
+        "type": "string",
+        "description": "The Xianyu seller: a numeric seller ID (the seller_id returned by item_detail and seller_items) or a seller profile link https://www.goofish.com/personal?userId=<digits>. Other forms return 422; a seller that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# Xianyu Seller Profile Details API\n\nRetrieve public seller information from Xianyu, including account metadata, follower counts, and location. It returns credit ratings and shop evaluation metrics when available for the account. Input requires a numeric seller ID or a personal profile link.\n\n## Use cases\n\n- Verify seller credibility and Zhima credit status before initiating transactions.\n- Monitor inventory volume and catalog size across competitor merchants.\n- Assess store quality ratings and positive feedback percentages for commercial vendors.\n- Extract profile information such as nicknames and avatars for user directories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xianyu/seller-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"seller_id\": \"3575855987\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `seller_id` | string | Yes | The Xianyu seller: a numeric seller ID (the seller_id returned by item_detail and seller_items) or a seller profile link https://www.goofish.com/personal?userId=<digits>. Other forms return 422; a seller that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"seller_info\",\n  \"platform\": \"xianyu\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T15:00:38+00:00\",\n    \"follower_count\": 66,\n    \"following_count\": 21,\n    \"ip_location\": \"河南省\",\n    \"platform\": \"xianyu\",\n    \"review_count\": 173,\n    \"seller_avatar_url\": \"https://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png\",\n    \"seller_bio\": \"无拘无束！\",\n    \"seller_credit_level\": 5,\n    \"seller_id\": \"3575855987\",\n    \"seller_name\": \"云自闲86\",\n    \"seller_url\": \"https://www.goofish.com/personal?userId=3575855987\",\n    \"seller_zhima_level\": \"卖家信用极好\",\n    \"shop_level\": \"L3\",\n    \"shop_positive_rate\": 100,\n    \"shop_review_count\": 122,\n    \"total_product_count\": 279\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.seller_id` | The unique numeric identifier of the seller account. |\n| `results.seller_name` | The public display name of the seller. |\n| `results.ip_location` | The geographical province or region displayed on the profile. |\n| `results.total_product_count` | The total number of listings displayed on the profile, including both available and sold items. |\n| `results.seller_zhima_level` | The Zhima credit rating label assigned to the seller. |\n| `results.seller_credit_level` | The numeric credit tier of the seller account. |\n| `results.shop_level` | The level tier assigned to accounts operating a Xianyu shop. |\n| `results.shop_positive_rate` | The percentage of positive customer feedback received by the shop. |\n\n## Notes\n\n- Accepts either a numeric seller ID or a full personal profile link containing the user ID.\n- Unsupported input formats result in a 422 response.\n- A seller ID that does not exist yields an empty result object.\n- Shop fields including shop_level, shop_positive_rate, and shop_review_count only appear for accounts operating a shop.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xianyu/seller-info",
+  "created_at": "2026-12-27T14:32:15.502Z"
+}

@@ -1,0 +1,81 @@
+{
+  "name": "flipkart/search",
+  "display_name": "Flipkart Product Search",
+  "type": "api",
+  "vendor": "Flipkart",
+  "vendor_slug": "flipkart",
+  "description": "Search Flipkart product listings and retrieve prices, ratings, discounts, and item details. Accepts search keywords or category IDs along with location and filter parameters.",
+  "tags": [
+    "api",
+    "flipkart",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "flipkart",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flipkart/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "iphone",
+        "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Flipkart search (e.g., iphone, running shoes, or atta 5kg). It's required unless category_id is set."
+      },
+      "page": {
+        "type": "string",
+        "description": "Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). Flipkart returns 24 or 40 results per page, depending on the category, and up to 1,000 results per search: up to 41 pages."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Parameter defines the sorting of the results. It defaults to relevance. Available options: relevance - Relevance (default) popularity - Popularity price_asc - Price: low to high price_desc - Price: high to low newest - Newest first discount - Discount **Like on Flipkart, discount is available for some searches only (e.g., headphones), and searches in a category without q have no relevance: Flipkart then sorts the results its default way.**"
+      },
+      "facet": {
+        "type": "string",
+        "description": "Parameter defines the filters to apply, like Flipkart's filters (e.g., brands, colors, sizes, customer ratings, or discounts). It's a comma-separated list of filter IDs (e.g., facets.brand%5B%5D=PUMA,facets.rating%5B%5D=4%E2%98%85+%26+above for PUMA and 4★ & above). Filter IDs are available in filters[].options[].id of the results."
+      },
+      "spelling": {
+        "type": "string",
+        "description": "Parameter defines whether to fix the spelling of misspelled queries, like Flipkart. It can be set to true (default) to search for the spelling fix (e.g., iphone for iphnoe), as shown in search_information.spelling_fix, or false to search for the query as typed, like the **Show results for iphnoe instead** link on Flipkart."
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Parameter defines the maximum price of the products, in Indian rupees (e.g., 2000)."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Parameter defines the minimum price of the products, in Indian rupees (e.g., 500). **Like on Flipkart, some products can be priced below it, most of them sponsored.**"
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Parameter defines the category to search in, like the sid parameter of Flipkart's URLs (e.g., tyy,4io for Mobiles). It can be used without q to get the products of the category, like browsing it on Flipkart. Category IDs are available in categories[].id of the results."
+      },
+      "delivery_zip": {
+        "type": "string",
+        "description": "Parameter defines the Indian ZIP code to deliver to (e.g., 110001 for New Delhi), like the delivery location selected on Flipkart. It's used for the delivery dates and the availability of the products. Without it, Flipkart doesn't show delivery dates."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Flipkart Product Search API\n\nThis endpoint returns organic product listings, category trees, active filters, and popular products from Flipkart. It requires either a text query or a category identifier. Optional parameters allow filtering by price range, facet values, sorting preferences, and delivery postal codes.\n\n## Use cases\n\n- Track competitor pricing and discount percentages across specific electronics categories.\n- Monitor item availability and delivery timelines for distinct Indian postal codes.\n- Aggregate customer review counts and star rating distributions for consumer sentiment analysis.\n- Build a catalog comparison tool that evaluates brand offerings and specifications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flipkart/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"iphone\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | No | Parameter defines the query you want to search. You can use anything that you would use in a regular Flipkart search (e.g., iphone, running shoes, or atta 5kg). It's required unless category_id is set. |\n| `delivery_zip` | string | No | Parameter defines the Indian ZIP code to deliver to (e.g., 110001 for New Delhi), like the delivery location selected on Flipkart. It's used for the delivery dates and the availability of the products. Without it, Flipkart doesn't show delivery dates. |\n| `category_id` | string | No | Parameter defines the category to search in, like the sid parameter of Flipkart's URLs (e.g., tyy,4io for Mobiles). It can be used without q to get the products of the category, like browsing it on Flipkart. Category IDs are available in categories[].id of the results. |\n| `sort` | string | No | Parameter defines the sorting of the results. It defaults to relevance. Available options: relevance - Relevance (default) popularity - Popularity price_asc - Price: low to high price_desc - Price: high to low newest - Newest first discount - Discount **Like on Flipkart, discount is available for some searches only (e.g., headphones), and searches in a category without q have no relevance: Flipkart then sorts the results its default way.** |\n| `facet` | string | No | Parameter defines the filters to apply, like Flipkart's filters (e.g., brands, colors, sizes, customer ratings, or discounts). It's a comma-separated list of filter IDs (e.g., facets.brand%5B%5D=PUMA,facets.rating%5B%5D=4%E2%98%85+%26+above for PUMA and 4★ & above). Filter IDs are available in filters[].options[].id of the results. |\n| `min_price` | string | No | Parameter defines the minimum price of the products, in Indian rupees (e.g., 500). **Like on Flipkart, some products can be priced below it, most of them sponsored.** |\n| `max_price` | string | No | Parameter defines the maximum price of the products, in Indian rupees (e.g., 2000). |\n| `spelling` | string | No | Parameter defines whether to fix the spelling of misspelled queries, like Flipkart. It can be set to true (default) to search for the spelling fix (e.g., iphone for iphnoe), as shown in search_information.spelling_fix, or false to search for the query as typed, like the **Show results for iphnoe instead** link on Flipkart. |\n| `page` | string | No | Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). Flipkart returns 24 or 40 results per page, depending on the category, and up to 1,000 results per search: up to 41 pages. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"buying_guide\": {\n    \"link\": \"https://www.flipkart.com/buying-guide/mobiles?sid=tyy,4io\",\n    \"title\": \"Mobiles buying guide\"\n  },\n  \"categories\": [\n    {\n      \"id\": \"tyy\",\n      \"link\": \"https://www.flipkart.com/mobiles-accessories/pr?sid=tyy&q=iphone\",\n      \"serpapi_link\": \"https://serpapi.com/search.json?category_id=tyy&engine=flipkart&q=iphone\",\n      \"title\": \"Mobiles & Accessories\"\n    }\n  ],\n  \"filters\": [\n    {\n      \"id\": \"network_type\",\n      \"name\": \"Network Type\",\n      \"options\": [\n        {\n          \"id\": \"facets.network_type%5B%5D=5G\",\n          \"name\": \"5G\",\n          \"serpapi_link\": \"https://serpapi.com/search.json?engine=flipkart&facet=facets.network_type%255B%255D%3D5G&q=iphone\"\n        }\n      ]\n    }\n  ],\n  \"organic_results\": [\n    {\n      \"badges\": [\n        \"Bestseller\"\n      ],\n      \"benefit\": \"1 year warranty by APPLE\",\n      \"brand\": \"Apple\",\n      \"discount\": \"10% off\",\n      \"extracted_discount\": 10,\n      \"extracted_old_price\": 99900,\n      \"extracted_price\": 89100,\n      \"flipkart_assured\": true,\n      \"highlights\": [\n        \"256 GB ROM\"\n      ],\n      \"link\": \"https://www.flipkart.com/apple-iphone-17-black-256-gb/p/itmc61b40459dd98?pid=MOBHQV9YCUG4ZQZK&lid=LSTMOBHQV9YCUG4ZQZKIDTZAG&marketplace=FLIPKART&q=iphone&sto...\",\n      \"link_clean\": \"https://www.flipkart.com/apple-iphone-17-black-256-gb/p/itmc61b40459dd98?pid=MOBHQV9YCUG4ZQZK\",\n      \"offers\": [\n        \"Upto ₹63,000 Off on Exchange\"\n      ],\n      \"old_price\": \"₹99,900\",\n      \"position\": 1,\n      \"price\": \"₹89,100\",\n      \"product_id\": \"MOBHQV9YCUG4ZQZK\",\n      \"rating\": 4.6,\n      \"ratings\": [\n        {\n          \"count\": 2216,\n          \"stars\": 1\n        }\n      ],\n      \"ratings_count\": 54188,\n      \"reviews\": 3701,\n      \"serpapi_flipkart_product_link\": \"https://serpapi.com/search.json?engine=flipkart_product&product_id=MOBHQV9YCUG4ZQZK\",\n      \"thumbnail\": \"https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/2/p/o/-original-imahqvad9pbyujab.jpeg?q=70\",\n      \"thumbnails\": [\n        \"https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/2/p/o/-original-imahqvad9pbyujab.jpeg?q=70\"\n      ],\n      \"title\": \"Apple iPhone 17 (Black, 256 GB)\",\n      \"warranty\": \"Apple One (1) Year Limited Warranty\"\n    }\n  ],\n  \"popular_products\": {\n    \"products\": [\n      {\n        \"extracted_price\": 79900,\n        \"highlights\": [\n          \"256 GB ROM\"\n        ],\n        \"link\": \"https://www.flipkart.com/apple-iphone-17e-soft-pink-256-gb/p/itm35757475b7892?pid=MOBHQV9YGA23XAFA&marketplace=FLIPKART\",\n        \"most_helpful_review\": {\n          \"author\": \"Hardik  Parekh\",\n          \"date\": \"4 months ago\",\n          \"rating\": 5,\n          \"text\": \"iPhone 17e — Short-term review\\nOverall: 8.5/10 👍\\n🔋 Battery: Excellent, easily lasts a full day.\\n⚡ Performance: Very fast; A19 is more than enough.\\n📱 Display:...\",\n          \"title\": \"Fabulous!\",\n          \"verified_purchase\": true\n        },\n        \"most_recent_review\": {\n          \"author\": \"Vaitheeswaran R\",\n          \"date\": \"2 months ago\",\n          \"rating\": 4,\n          \"text\": \"Best choice if you wish to upgrade from iPhone X,11,12,13,14. If you don’t care much about camera features like ultra-wide, cinematic mode and notch display,...\",\n          \"title\": \"Pretty good\",\n          \"verified_purchase\": true\n        },\n        \"position\": 1,\n        \"price\": \"₹79,900\",\n        \"product_id\": \"MOBHQV9YGA23XAFA\",\n        \"rating\": 4.5,\n        \"ratings\": [\n          {\n            \"count\": 32,\n            \"stars\": 1\n          }\n        ],\n        \"ratings_count\": 599,\n        \"reviews\": 64,\n        \"serpapi_flipkart_product_link\": \"https://serpapi.com/search.json?engine=flipkart_product&product_id=MOBHQV9YGA23XAFA\",\n        \"thumbnail\": \"https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/x/f/5/-original-imahqvadcpvrhbeh.jpeg?q=70\",\n        \"title\": \"Apple iPhone 17e (Soft Pink, 256 GB)\"\n      }\n    ],\n    \"title\": \"Reviews for Popular Mobiles\"\n  },\n  \"price_list\": {\n    \"products\": [\n      {\n        \"extracted_price\": 130900,\n        \"link\": \"https://www.flipkart.com/apple-iphone-17-pro-cosmic-orange-256-gb/p/itm76fe37ca9ea8c?pid=MOBHFN6YR8HF5BQ9&lid=LSTMOBHFN6YR8HF5BQ9QOBG1S&marketplace=FLIPKART\",\n        \"position\": 1,\n        \"price\": \"Rs. 130900\",\n        \"title\": \"Apple iPhone 17 Pro (Cosmic Orange, 256 GB)\"\n      }\n    ],\n    \"title\": \"Mobiles Price List\",\n    \"updated_at\": \"2026-12-28\"\n  },\n  \"search_information\": {\n    \"query_displayed\": \"iphone\",\n    \"total_results\": 428\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:33:59 UTC\",\n    \"flipkart_url\": \"https://www.flipkart.com/search?q=iphone\",\n    \"id\": \"6b315a179f4a3732958da775\",\n    \"json_endpoint\": \"https://serpapi.com/searches/I6pblH2YJt6Mx-42Yv6wR1-2j5bQ7r6MdbVW1yA-6v8/6b315a179f4a3732958da775.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/I6pblH2YJt6Mx-42Yv6wR1-2j5bQ7r6MdbVW1yA-6v8/6b315a179f4a3732958da775.md\",\n    \"processed_at\": \"2026-12-27 18:33:59 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/I6pblH2YJt6Mx-42Yv6wR1-2j5bQ7r6MdbVW1yA-6v8/6b315a179f4a3732958da775.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 1.06\n  },\n  \"search_parameters\": {\n    \"engine\": \"flipkart\",\n    \"q\": \"iphone\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=flipkart&page=2&q=iphone\",\n    \"other_pages\": {\n      \"10\": \"https://serpapi.com/search.json?engine=flipkart&page=10&q=iphone\",\n      \"11\": \"https://serpapi.com/search.json?engine=flipkart&page=11&q=iphone\",\n      \"2\": \"https://serpapi.com/search.json?engine=flipkart&page=2&q=iphone\",\n      \"3\": \"https://serpapi.com/search.json?engine=flipkart&page=3&q=iphone\",\n      \"4\": \"https://serpapi.com/search.json?engine=flipkart&page=4&q=iphone\",\n      \"5\": \"https://serpapi.com/search.json?engine=flipkart&page=5&q=iphone\",\n      \"6\": \"https://serpapi.com/search.json?engine=flipkart&page=6&q=iphone\",\n      \"7\": \"https://serpapi.com/search.json?engine=flipkart&page=7&q=iphone\",\n      \"8\": \"https://serpapi.com/search.json?engine=flipkart&page=8&q=iphone\",\n      \"9\": \"https://serpapi.com/search.json?engine=flipkart&page=9&q=iphone\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].product_id` | The unique product identifier assigned by Flipkart. |\n| `organic_results[].title` | The full listing title of the product. |\n| `organic_results[].extracted_price` | The current selling price as a numeric value. |\n| `organic_results[].extracted_discount` | The discount percentage applied to the original price. |\n| `organic_results[].rating` | The average customer rating score out of 5 stars. |\n| `organic_results[].ratings_count` | The total number of user ratings submitted for the listing. |\n| `organic_results[].highlights` | A list of key product specifications and features. |\n| `categories[].id` | The category identifier used for narrowing search results. |\n\n## Notes\n\n- Either q or category_id must be provided to run a search.\n- Pagination returns 24 or 40 results per page up to a maximum of 1,000 results across 41 pages.\n- Setting delivery_zip returns location-specific product availability and delivery estimates.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flipkart/search",
+  "created_at": "2026-12-27T18:06:23.963Z"
+}

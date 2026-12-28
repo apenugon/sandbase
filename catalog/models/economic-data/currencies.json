@@ -1,0 +1,64 @@
+{
+  "name": "economic-data/currencies",
+  "display_name": "Economic Data Supported Currencies",
+  "type": "api",
+  "vendor": "Economic Data",
+  "vendor_slug": "economic-data",
+  "description": "List supported fiat currencies, cryptocurrencies, and precious metals alongside their available historical date ranges based on optional keyword and asset type filters.",
+  "tags": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/economic-data/currencies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Currency code or English name, such as dollar or EUR. Optional."
+      },
+      "currency_type": {
+        "type": "string",
+        "description": "Keep only fiat, crypto or metal. Leave it out for all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Economic Data Supported Currencies API\n\nThis endpoint returns currency metadata including codes, names, symbols, asset types, and historical date coverage. You can filter items by asset class or query specific codes and names using keyword matching. An optional limit parameter truncates the number of returned entries.\n\n## Use cases\n\n- Verify whether a specific fiat or cryptocurrency is available before querying exchange rate history.\n- Inspect the earliest and latest available rate dates for a given currency code.\n- Populate currency selection menus filtered by fiat, crypto, or precious metal categories.\n- Find standard symbols and ISO numeric codes corresponding to currency abbreviations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/economic-data/currencies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `currency_type` | string | No | Keep only fiat, crypto or metal. Leave it out for all. |\n| `keyword` | string | No | Currency code or English name, such as dollar or EUR. Optional. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"currencies\",\n  \"count\": 200,\n  \"platform\": \"economic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Source: Frankfurter v2 composite exchange rates (https://frankfurter.dev), free for commercial use.\",\n      \"collected_at\": \"2026-12-27T14:50:04+00:00\",\n      \"currency_code\": \"AAVE\",\n      \"currency_name\": \"Aave\",\n      \"currency_type\": \"crypto\",\n      \"end_date\": \"2026-12-25\",\n      \"license\": \"Frankfurter-Commercial-OK\",\n      \"platform\": \"economic_data\",\n      \"rank\": 1,\n      \"source\": \"frankfurter\",\n      \"start_date\": \"2020-10-10\",\n      \"symbol\": \"AAVE\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of currency records returned in the response. |\n| `results[].currency_code` | Ticker or standard code identifying the currency. |\n| `results[].currency_name` | Full English name of the currency, token, or metal. |\n| `results[].currency_type` | Asset classification, such as fiat, crypto, or metal. |\n| `results[].symbol` | Standard graphical symbol or sign representing the currency. |\n| `results[].start_date` | Earliest date with available exchange rate data. |\n| `results[].end_date` | Latest date with available exchange rate data. |\n| `results[].rank` | Relative index or sorting position of the currency entry. |\n\n## Notes\n\n- Set currency_type to fiat, crypto, or metal to restrict results by asset category, or omit it to include all.\n- The keyword parameter matches currency codes and full English names.\n- The limit parameter accepts an integer of 1 or higher to restrict the maximum number of returned results.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/economic-data/currencies",
+  "created_at": "2026-12-27T13:01:19.518Z"
+}

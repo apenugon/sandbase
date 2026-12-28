@@ -1,0 +1,63 @@
+{
+  "name": "crypto-market/long-short-ratio",
+  "display_name": "Crypto Market Long/Short Ratio",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get the ratio of long versus short accounts for cryptocurrency perpetual contracts over time. Provide a coin symbol and an optional time interval to retrieve the latest 100 data points.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/long-short-ratio"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "symbol"
+    ],
+    "properties": {
+      "period": {
+        "type": "string",
+        "description": "Time between points: 5m, 1h (default) or 1d."
+      },
+      "symbol": {
+        "type": "string",
+        "example": "BTC",
+        "description": "Coin, such as BTC or ETH."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003605)",
+    "formula_variables": [],
+    "reference_price": 0.003605,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003605
+      }
+    ]
+  },
+  "readme": "# Crypto Market Long/Short Ratio API\n\nThis endpoint returns historical long-to-short position ratios for perpetual contracts across various cryptocurrencies. It outputs the most recent 100 observations grouped by intervals of five minutes, one hour, or one day. Requests require a coin symbol such as BTC or ETH, alongside an optional interval parameter.\n\n## Use cases\n\n- Track changes in trader market sentiment over time for major cryptocurrencies.\n- Incorporate perpetual position imbalances into automated algorithmic trading indicators.\n- Chart long versus short account distributions on market analytics dashboards.\n- Backtest trading models against historical account positioning data.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/long-short-ratio\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"symbol\": \"BTC\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `symbol` | string | Yes | Coin, such as BTC or ETH. |\n| `period` | string | No | Time between points: 5m, 1h (default) or 1d. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"long_short_ratio\",\n  \"count\": 100,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:13:42+00:00\",\n      \"long_short_ratio\": 1.49,\n      \"period\": \"1H\",\n      \"platform\": \"crypto_market\",\n      \"recorded_at\": \"2026-12-27T18:00:00+00:00\",\n      \"symbol\": \"BTC\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The identifier of the executed API action. |\n| `count` | The total number of records returned in the response. |\n| `platform` | The name of the platform providing the data. |\n| `results[]` | The list of historical long-to-short ratio measurements. |\n| `results[].collected_at` | The timestamp when the data point was gathered. |\n| `results[].long_short_ratio` | The ratio of accounts holding long positions relative to short positions. |\n| `results[].period` | The time aggregation interval applied to the data point. |\n| `results[].recorded_at` | The timestamp marking the start of the measured interval. |\n| `results[].symbol` | The cryptocurrency trading symbol. |\n\n## Notes\n\n- The period parameter accepts '5m', '1h', or '1d', defaulting to '1h' if omitted.\n- Responses return a fixed batch of up to 100 recent data points.\n- Timestamps are provided in ISO 8601 format with UTC time zone offsets.\n\n## Pricing\n\n$0.003605 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/long-short-ratio",
+  "created_at": "2026-12-27T17:48:45.852Z"
+}

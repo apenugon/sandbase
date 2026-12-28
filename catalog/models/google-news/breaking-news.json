@@ -1,0 +1,72 @@
+{
+  "name": "google-news/breaking-news",
+  "display_name": "Google News Breaking News Timeline",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "List breaking news articles across multiple topics combined into a single chronological feed. Filter results by edition country, language, time window, and category topics.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/breaking-news"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "hours": {
+        "type": "integer",
+        "description": "How many hours to look back, 1 to 168. Default 24."
+      },
+      "topics": {
+        "type": "string",
+        "description": "One to four topic names separated by commas, such as world,business. Default world,business,technology."
+      },
+      "country": {
+        "type": "string",
+        "description": "Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009584)",
+    "formula_variables": [],
+    "reference_price": 0.009584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009584
+      }
+    ]
+  },
+  "readme": "# Google News Breaking News Timeline API\n\nThis endpoint returns a consolidated timeline of recent news stories sorted newest first across up to four topics. It requires topic identifiers, country, and language parameters to select the edition, with an optional lookback window in hours. Responses include article headlines, source metadata, redirect URLs, and links to related coverage of the same event.\n\n## Use cases\n\n- Monitor breaking global headlines across business, technology, and world news in real time.\n- Track related articles and coverage density for major ongoing news events.\n- Aggregate localized national news feeds filtered by specific country and language editions.\n- Build automated dashboards that display the latest news updates from the past 24 hours.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/breaking-news\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO. |\n| `hours` | integer | No | How many hours to look back, 1 to 168. Default 24. |\n| `language` | string | No | Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `topics` | string | No | One to four topic names separated by commas, such as world,business. Default world,business,technology. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"breaking_news\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1._bxyQHCHzE7sdMAev-LYhSEpQmyo6Rwri2m9b1yfgLM2QjypEjoctC6ZHrqzTsH5wYJ-gNeICTB845eCydKlyY21KYx5I3xwwU3DnZlCopqca3Zj-nIV1SAbLQ_8ZjK0agDiR5cyU3D99EEpzVcHFwtnW...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_news\",\n  \"results\": [\n    {\n      \"country_code\": \"US\",\n      \"id\": \"CBMitwFBVV95cUxOaHpSUGhxeXVpRWNvVzNPT0VXSl85am8tcFl6SlRwdmh1anNZU3Via2U0LTAxMFRuODM1akJGY1dKN2huQVUxV0tfcGRzMm4zRUNFUXJkNllHT0VIUVZCd3cxNjB5aDlWQVNEWXBTX0pte...\",\n      \"language\": \"en-US\",\n      \"platform\": \"google_news\",\n      \"published_at\": \"2026-12-27T14:00:11+00:00\",\n      \"rank\": 1,\n      \"related_count\": 0,\n      \"source\": \"Reuters\",\n      \"source_domain\": \"reuters.com\",\n      \"source_url\": \"https://www.reuters.com\",\n      \"title\": \"Brazil retirement home fire kills at least 14 on Christmas Day\",\n      \"total_count\": 117,\n      \"url\": \"https://news.google.com/rss/articles/CBMitwFBVV95cUxOaHpSUGhxeXVpRWNvVzNPT0VXSl85am8tcFl6SlRwdmh1anNZU3Via2U0LTAxMFRuODM1akJGY1dKN2huQVUxV0tfcGRzMm4zRUNFUXJk...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of primary news articles returned in the current response page. |\n| `next_page_token` | Token to supply as page_token in the subsequent request to fetch the next page of results. |\n| `results[].id` | Unique identifier for the news article entry. |\n| `results[].title` | Headline of the news article. |\n| `results[].published_at` | UTC timestamp indicating when the article was published. |\n| `results[].source` | Display name of the news publisher. |\n| `results[].source_domain` | Root web domain of the publisher. |\n| `results[].url` | Google News link that redirects to the full article on the original source site. |\n| `results[].related_articles[].title` | Headline of an additional article covering the same story. |\n| `results[].total_count` | Total count of articles found across the entire feed matching the selected parameters. |\n\n## Notes\n\n- The topics parameter accepts one to four comma-separated category names and defaults to world,business,technology.\n- Country and language parameters must match valid edition pairs, defaulting to country code us.\n- The hours parameter controls how far back to retrieve articles, accepting integers between 1 and 168.\n- Pagination uses next_page_token passed as page_token with identical parameters; the final page omits next_page_token.\n\n## Pricing\n\n$0.009584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/breaking-news",
+  "created_at": "2026-12-27T13:09:19.25Z"
+}

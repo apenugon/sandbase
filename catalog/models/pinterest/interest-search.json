@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/interest-search",
+  "display_name": "Pinterest Interest Search",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Search Pinterest's official interest categories by keyword to retrieve matching taxonomy topics and their IDs.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/interest-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "christmas",
+        "description": "Words to search Pinterest's official interests for, up to 100 characters. Each row's id works as topic_id in topic_info and topic_pins."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinterest Interest Search API\n\nThis endpoint looks up official Pinterest interest topics based on a search keyword. It returns category names, taxonomy hierarchy paths, rank positions, and topic IDs. These IDs can be passed into subsequent requests to inspect specific topics or their associated pins.\n\n## Use cases\n\n- Discover official Pinterest interest taxonomy categories related to specific product themes.\n- Retrieve topic IDs required to query Pinterest topic details and pin listings.\n- Map internal product catalogs and tags to standard Pinterest topic paths.\n- Analyze interest category rankings and hierarchy structures for consumer trends.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/interest-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"christmas\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to search Pinterest's official interests for, up to 100 characters. Each row's id works as topic_id in topic_info and topic_pins. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"interest_search\",\n  \"count\": 10,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:16:21+00:00\",\n      \"id\": \"958415991991\",\n      \"name\": \"Christmas\",\n      \"path\": \"Event Planning > Christmas\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"url\": \"https://www.pinterest.com/ideas/christmas/958415991991/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of interest results returned in the response. |\n| `results[]` | List of matching Pinterest interest categories. |\n| `results[].id` | Unique identifier for the Pinterest interest topic. |\n| `results[].name` | Display name of the interest topic. |\n| `results[].path` | Taxonomy hierarchy path for the category. |\n| `results[].rank` | Search relevance position for the interest result. |\n| `results[].url` | Direct URL to the interest topic page on Pinterest. |\n| `results[].collected_at` | Timestamp indicating when the record was retrieved. |\n\n## Notes\n\n- The keyword parameter accepts a text string up to 100 characters.\n- Each returned id functions as the topic_id parameter in related topic detail and pin endpoints.\n- Results include hierarchical path strings separated by standard delimiter symbols.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/interest-search",
+  "created_at": "2026-12-27T17:36:03.997Z"
+}

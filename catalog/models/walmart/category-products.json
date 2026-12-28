@@ -1,0 +1,67 @@
+{
+  "name": "walmart/category-products",
+  "display_name": "Walmart Category Products",
+  "type": "api",
+  "vendor": "Walmart",
+  "vendor_slug": "walmart",
+  "description": "List product listings from a Walmart US category by category identifier, with options to sort and paginate through results.",
+  "tags": [
+    "api",
+    "walmart",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "walmart",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/walmart/category-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort order: relevance (default), price_asc, price_desc, popular, top_rated or newest. Other values are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same. About 40 products per page, up to page 25; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "3944",
+        "description": "A Walmart US category: an id from categories, such as 3944 or 3944_1060825."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Walmart Category Products API\n\nThis endpoint returns product listings and category metadata for Walmart US store categories. You provide a category identifier and optional sorting criteria to retrieve items with names, ratings, inventory status, and seller information. Pagination tokens allow navigation across up to 25 pages of category listings.\n\n## Use cases\n\n- Track competitor product availability and pricing variations across specific retail departments.\n- Monitor sponsored item placement within electronics and home appliance categories.\n- Aggregate product review counts and average ratings for market research on retail brands.\n- Build catalog feeds populated with structured item identifiers, titles, and image links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/walmart/category-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"3944\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | A Walmart US category: an id from categories, such as 3944 or 3944_1060825. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same. About 40 products per page, up to page 25; each page counts as one call. |\n| `sort` | string | No | Sort order: relevance (default), price_asc, price_desc, popular, top_rated or newest. Other values are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_products\",\n  \"count\": 49,\n  \"next_page_token\": \"pt1.NMSY-GsYJc92x7xOk88IyEzdlPSBo67pe6D-GWPff_jVgANi1ZDHGURtUv3u2O7pSrmiTUmWOTnaxxa8XqmP4lNAuRfOEQdRUocOIQz_yeEcrUAi1QwG_K_oDodJ_U9UUr0VuSAPmaxILmRz1urFAt8iY...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"walmart\",\n  \"results\": [\n    {\n      \"category_id\": \"3944\",\n      \"category_name\": \"Electronics\",\n      \"category_page_count\": 25,\n      \"category_total_count\": 900010,\n      \"collected_at\": \"2026-12-27T14:59:31+00:00\",\n      \"currency\": \"USD\",\n      \"image_url\": \"https://i5.walmartimages.com/seo/Hisense-55-M7-Mini-LED-QLED-4K-UHD-Google-Smart-TV-55M7SG-2026-Model-Hi-QLED-MiniLED-Full-Array-Local-Dimming-Dolby-Vision-H...\",\n      \"image_urls\": [\n        \"https://i5.walmartimages.com/seo/Hisense-55-M7-Mini-LED-QLED-4K-UHD-Google-Smart-TV-55M7SG-2026-Model-Hi-QLED-MiniLED-Full-Array-Local-Dimming-Dolby-Vision-H...\"\n      ],\n      \"in_stock\": true,\n      \"is_sponsored\": true,\n      \"item_id\": \"19117160038\",\n      \"name\": \"Hisense 55\\\" M7 Mini-LED QLED 4K UHD Smart Google TV (55M7SG, 2026 Model) - Hi - QLED, MiniLED, Full Array Local Dimming, Dolby Vision, HDR10+, Built-in Subwo...\",\n      \"platform\": \"walmart\",\n      \"price\": 284,\n      \"rating\": 4.4,\n      \"rating_scale\": 5,\n      \"review_count\": 3425,\n      \"seller_name\": \"Walmart.com\",\n      \"url\": \"https://www.walmart.com/ip/19117160038\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token used to retrieve the subsequent page of category results. |\n| `pagination.has_more` | Boolean indicating whether additional pages of products exist. |\n| `results[].item_id` | Unique identifier assigned to the product by the platform. |\n| `results[].name` | Full title of the listed product. |\n| `results[].price` | Current numerical price of the item according to the default delivery address. |\n| `results[].in_stock` | Boolean indicating if the product is currently available. |\n| `results[].is_sponsored` | Flag showing whether the product listing is a promoted placement. |\n| `results[].rating` | Average user rating score for the product. |\n| `results[].seller_name` | Name of the merchant or entity fulfilling the product. |\n\n## Notes\n\n- Applies exclusively to the Walmart US store.\n- Pagination supports up to 25 pages of about 40 products each using next_page_token.\n- Accepted values for sort are relevance, price_asc, price_desc, popular, top_rated, and newest.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/walmart/category-products",
+  "created_at": "2026-12-27T14:30:53.123Z"
+}

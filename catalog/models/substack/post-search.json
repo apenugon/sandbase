@@ -1,0 +1,63 @@
+{
+  "name": "substack/post-search",
+  "display_name": "Substack Post Search",
+  "type": "api",
+  "vendor": "Substack",
+  "vendor_slug": "substack",
+  "description": "Search public Substack posts across all publications by keyword. Returns matching articles with engagement metrics, excerpts, author details, and publication metadata.",
+  "tags": [
+    "api",
+    "substack",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "substack",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/substack/post-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "ai",
+        "description": "Words to find in public posts across all of Substack, not limited to one publication, such as ai or semiconductor, up to 200 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with keyword unchanged. Pages hold up to 12 posts and each is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002876)",
+    "formula_variables": [],
+    "reference_price": 0.002876,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002876
+      }
+    ]
+  },
+  "readme": "# Substack Post Search API\n\nThis endpoint finds Substack posts across all publications that match a provided keyword string. It returns up to 12 results per page along with text previews, engagement numbers, and author profiles. Pass the returned pagination token to step through subsequent pages.\n\n## Use cases\n\n- Monitor mentions of specific topics, technologies, or industry keywords across newsletter publications.\n- Identify top-performing Substack posts based on like counts, comment volumes, and repost metrics.\n- Discover writers and niche publications covering specific subjects.\n- Track competitor brands or product references within newsletter editorial content.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/substack/post-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"ai\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to find in public posts across all of Substack, not limited to one publication, such as ai or semiconductor, up to 200 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with keyword unchanged. Pages hold up to 12 posts and each is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_search\",\n  \"count\": 7,\n  \"next_page_token\": \"pt1.K1GnUc7D7287S7IeDURmFhhKinp5Z9bYa-g0uNPFBhmsNn4s7X6cCK8BMVXcuVL_yB4BrMOf5Kx2PKgp-bjf5RKSaa9qUyuu-Dy_-bXrQLeCORJTCH-hR8Y0jyV3tgz8e2gy7O3QUOXq0oQauggG-aXIJ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"substack\",\n  \"results\": [\n    {\n      \"audience\": \"everyone\",\n      \"author_name\": \"Tayla Burrell\",\n      \"author_username\": \"taylaburrell\",\n      \"collected_at\": \"2026-12-27T14:55:54+00:00\",\n      \"comment_count\": 33,\n      \"description\": \"The only 12-week program you need to go from \\\"I should do more with AI\\\" to \\\"AI is running my work and life\\\"\",\n      \"id\": \"229071653\",\n      \"image_url\": \"https://substack-post-media.s3.amazonaws.com/public/images/0aa65041-6259-472f-955a-91715ef5a1f7_1200x630.png\",\n      \"like_count\": 111,\n      \"platform\": \"substack\",\n      \"post_type\": \"newsletter\",\n      \"posted_at\": \"2026-12-23T21:01:31.572000+00:00\",\n      \"publication_handle\": \"taylaburrell\",\n      \"publication_id\": \"6200443\",\n      \"publication_name\": \"Dangerously Educated\",\n      \"publication_url\": \"https://taylaburrell.substack.com\",\n      \"rank\": 1,\n      \"repost_count\": 9,\n      \"slug\": \"your-2027-ai-maxxing-roadmap-realistic\",\n      \"subscriber_count\": 29000,\n      \"subscriber_count_display\": \"29K+\",\n      \"subtitle\": \"The only 12-week program you need to go from \\\"I should do more with AI\\\" to \\\"AI is running my work and life\\\"\",\n      \"tags\": [\n        \"Start here\"\n      ],\n      \"text\": \"Hello from Queenstown! I'm road-tripping around the South Island of New Zealand (my dad's home country) until about 2 January, so this one comes to you from ...\",\n      \"title\": \"Your 2027 AI-Maxxing Roadmap (realistic edition)\",\n      \"url\": \"https://taylaburrell.substack.com/p/your-2027-ai-maxxing-roadmap-realistic\",\n      \"word_count\": 3421\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of matching post items returned in the current page. |\n| `next_page_token` | The opaque token to pass in the subsequent request to retrieve the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of results are available. |\n| `results[].title` | The headline of the Substack post. |\n| `results[].text` | A short excerpt or snippet of the post body. |\n| `results[].author_username` | The Substack handle of the post author. |\n| `results[].publication_name` | The display name of the publication where the post appears. |\n| `results[].like_count` | The total number of likes registered on the post. |\n| `results[].repost_count` | The total number of times the post was restacked or reposted. |\n| `results[].posted_at` | The timestamp when the post appeared online, in ISO 8601 format. |\n\n## Notes\n\n- Keywords can contain up to 200 characters.\n- Each response delivers up to 12 post entries per page.\n- Omit page_token on the initial call, then supply next_page_token with the original keyword to fetch the next set of results.\n- The last page of results does not contain a next_page_token value.\n\n## Pricing\n\n$0.002876 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/substack/post-search",
+  "created_at": "2026-12-27T14:32:33.53Z"
+}

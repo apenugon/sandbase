@@ -1,0 +1,87 @@
+{
+  "name": "booking/prices",
+  "display_name": "Booking Hotel Room Prices",
+  "type": "api",
+  "vendor": "Booking",
+  "vendor_slug": "booking",
+  "description": "Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates.",
+  "tags": [
+    "api",
+    "booking",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "booking",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/booking/prices"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.booking.com/hotel/jp/park-hyatt-tokyo.html",
+        "description": "Specifies the full URL to a single property page, preferably using the /hotel/ path format. Used by profile to fetch details, reviews to retrieve property reviews, and prices to check room rates. Destination search URLs are not supported."
+      },
+      "days": {
+        "type": "integer",
+        "description": "Specifies how many calendar days ahead to query for prices, defaulting to 7 and constrained to 1–30 (values outside this range are clamped). Determines the query date window, not the length of stay for individual room rates."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "rooms": {
+        "type": "integer",
+        "description": "Specifies the number of rooms for price queries, accepting an integer and defaulting to 1. Determines the requested room count rather than the number of returned room options. Search operates with a fixed count of 1 room."
+      },
+      "adults": {
+        "type": "integer",
+        "description": "Specifies the adult guest count for price queries, accepting an integer and defaulting to 2. Used as a price query parameter only; does not cap returned room options or initiate a booking. Search operates with a fixed count of 2 adults."
+      },
+      "check_in": {
+        "type": "string",
+        "description": "Specifies the check-in date in YYYY-MM-DD format. Search and profile actions require both check_in and check_out to pass stay dates. For prices, this acts as the start date when start_date is omitted. Does not make bookings."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Specifies the currency for property price displays, defaulting to USD. Accepts listed lowercase codes for search and profile actions, and uppercase three-letter codes for prices. This parameter does not change EveryInfra API billing."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "Specifies the start date for daily price lookups in prices using YYYY-MM-DD format. Overrides check_in when both are provided. Does not represent review posting dates or property opening dates."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Booking Hotel Room Prices API\n\nThis endpoint returns room rates, bed arrangements, meal plans, and availability details for a designated hotel. It requires a property URL and accepts optional parameters for guest count, room quantity, start date, calendar query window, and currency.\n\n## Use cases\n\n- Track daily rate fluctuations for specific room types over a multi-day calendar window.\n- Compare pricing differences between refundable and non-refundable options for a hotel.\n- Verify meal plan inclusions and maximum guest capacities across available rooms.\n- Audit available inventory by inspecting remaining room counts for selected dates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/booking/prices\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.booking.com/hotel/jp/park-hyatt-tokyo.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the full URL to a single property page, preferably using the /hotel/ path format. Used by profile to fetch details, reviews to retrieve property reviews, and prices to check room rates. Destination search URLs are not supported. |\n| `adults` | integer | No | Specifies the adult guest count for price queries, accepting an integer and defaulting to 2. Used as a price query parameter only; does not cap returned room options or initiate a booking. Search operates with a fixed count of 2 adults. |\n| `check_in` | string | No | Specifies the check-in date in YYYY-MM-DD format. Search and profile actions require both check_in and check_out to pass stay dates. For prices, this acts as the start date when start_date is omitted. Does not make bookings. |\n| `currency` | string | No | Specifies the currency for property price displays, defaulting to USD. Accepts listed lowercase codes for search and profile actions, and uppercase three-letter codes for prices. This parameter does not change EveryInfra API billing. |\n| `days` | integer | No | Specifies how many calendar days ahead to query for prices, defaulting to 7 and constrained to 1–30 (values outside this range are clamped). Determines the query date window, not the length of stay for individual room rates. |\n| `rooms` | integer | No | Specifies the number of rooms for price queries, accepting an integer and defaulting to 1. Determines the requested room count rather than the number of returned room options. Search operates with a fixed count of 1 room. |\n| `start_date` | string | No | Specifies the start date for daily price lookups in prices using YYYY-MM-DD format. Overrides check_in when both are provided. Does not represent review posting dates or property opening dates. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"prices\",\n  \"count\": 87,\n  \"platform\": \"booking\",\n  \"results\": [\n    {\n      \"bed_type\": \"1 king bed\",\n      \"check_in\": \"2026-12-27\",\n      \"check_out\": \"2026-12-28\",\n      \"currency\": \"USD\",\n      \"hotel_name\": \"Park Hyatt Tokyo\",\n      \"id\": \"17981012\",\n      \"is_breakfast_included\": false,\n      \"is_refundable\": false,\n      \"max_guests\": 2,\n      \"meal_plan\": \"Very good breakfast US$47\",\n      \"platform\": \"booking\",\n      \"price\": 1592.64,\n      \"room_name\": \"King Room with City View\",\n      \"room_size_sqm\": 45,\n      \"rooms_left\": 2,\n      \"url\": \"https://www.booking.com/hotel/jp/park-hyatt-tokyo.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].hotel_name` | Name of the hotel property. |\n| `results[].room_name` | Name and category of the room. |\n| `results[].price` | Room rate for the specified stay window in the requested currency. |\n| `results[].currency` | Currency code applied to the room rate. |\n| `results[].check_in` | Check-in date for the quoted room rate in YYYY-MM-DD format. |\n| `results[].check_out` | Check-out date for the quoted room rate in YYYY-MM-DD format. |\n| `results[].is_breakfast_included` | Indicates whether breakfast is included in the rate. |\n| `results[].is_refundable` | Indicates whether the rate allows for a refundable cancellation. |\n| `results[].max_guests` | Maximum number of guests allowed for the room rate. |\n| `results[].rooms_left` | Number of remaining rooms available at this rate. |\n\n## Notes\n\n- The url parameter must specify a direct hotel property page, such as a link using the /hotel/ path format.\n- Dates must use the YYYY-MM-DD format, and start_date overrides check_in when both are provided.\n- The days parameter sets the forward query window between 1 and 30 days, defaulting to 7.\n- Fields such as rooms_left, room_view, min_stay, and max_guests may be absent from some result items.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/booking/prices",
+  "created_at": "2026-12-27T12:52:22.222Z"
+}

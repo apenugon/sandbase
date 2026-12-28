@@ -1,0 +1,63 @@
+{
+  "name": "package-registry/pub-dev-search",
+  "display_name": "Package Registry Dart and Flutter Package Search",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "Search for Dart and Flutter packages matching a keyword query. Returns package names, direct links, and registry rankings.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/pub-dev-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "camera",
+        "description": "Search word such as camera or http, up to 100 characters. English words work best."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006)",
+    "formula_variables": [],
+    "reference_price": 0.006,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006
+      }
+    ]
+  },
+  "readme": "# Package Registry Dart and Flutter Package Search API\n\nSearch pub.dev for Dart and Flutter packages matching a search keyword. Each response provides up to 10 packages with their names, direct links, and search rankings. Pass the package name to a detail endpoint to retrieve version numbers, scores, and dependencies.\n\n## Use cases\n\n- Find relevant Flutter libraries for camera and image processing features.\n- Check the search ranking of a specific Dart utility package across pub.dev.\n- Discover alternative packages when evaluating third-party dependencies for an application.\n- Populate automated dependency search tools with package names and URLs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/pub-dev-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"camera\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search word such as camera or http, up to 100 characters. English words work best. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"pub_dev_search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.ai56QZ2V3ihcJS5WhMHZ3kJOpL_Dj3plBkPZLWEArJDu5zNJ3ofAx64dAmjOwL3gR81INz2DDi0BSzN3ELA8fTANAsqufow6jE_DGFsRv0nOdRyqJ79cx_JHNPiX5_qUVB408z5piaAl-FW7GzgMXz2tb...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"package_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Dart and Flutter package metadata and scores from pub.dev API (https://pub.dev/api/).\",\n      \"collected_at\": \"2026-12-27T14:54:17+00:00\",\n      \"license\": \"Public-Registry-Metadata\",\n      \"name\": \"camera\",\n      \"platform\": \"package_registry\",\n      \"rank\": 1,\n      \"source\": \"pub_dev\",\n      \"url\": \"https://pub.dev/packages/camera\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of package results returned in the current page. |\n| `next_page_token` | The cursor token to pass in the subsequent request to retrieve the next page of results. |\n| `pagination.has_more` | A boolean flag indicating whether additional pages of results are available. |\n| `pagination.page` | The current page index of the search results. |\n| `results[].name` | The identifier name of the Dart or Flutter package. |\n| `results[].rank` | The numeric search result rank assigned to the package. |\n| `results[].url` | The direct web link to the package on pub.dev. |\n| `results[].attribution` | The attribution statement associated with the package metadata. |\n\n## Notes\n\n- Provide a search string in keyword up to 100 characters, preferably in English.\n- Pagination yields 10 packages per page for up to 10 pages.\n- To fetch the next page, pass next_page_token into page_token while keeping all other parameters unchanged.\n- The final page of results does not include a next_page_token.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/pub-dev-search",
+  "created_at": "2026-12-27T13:22:36.828Z"
+}

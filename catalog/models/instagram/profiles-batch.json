@@ -1,0 +1,75 @@
+{
+  "name": "instagram/profiles-batch",
+  "display_name": "Instagram Profiles in Bulk",
+  "type": "api",
+  "vendor": "Instagram",
+  "vendor_slug": "instagram",
+  "description": "Fetch profile details, audience counts, and recent posts for multiple Instagram accounts using a list of usernames or URLs.",
+  "tags": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/instagram/profiles-batch"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "usernames"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows."
+      },
+      "usernames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "natgeo",
+          "nasa"
+        ],
+        "description": "Instagram accounts for profiles_batch, as an array of up to 20 entries; a comma-separated string is not accepted. Each entry is a username such as natgeo (a leading @ is dropped) or a profile link. List each account once; a different capitalization is still the same account. A request with an unrecognized entry, a duplicate or more than 20 entries is rejected with a 422. Billed per account; accounts not found are listed in missed. If an account cannot be read right now but was read in the last 2 hours, its row is that earlier read, with fetched_at showing when it was read."
+      },
+      "with_recent_posts": {
+        "type": "string",
+        "description": "Optional, defaults to true. Pass a JSON boolean only; strings such as \"false\" are rejected. Pass false when you do not need recent posts: the result may leave out recent_posts, and sometimes highlight_count and business_address, usually comes back faster, and costs the same."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.max(1.0, len(params.usernames ?? []) * 1.0))",
+    "formula_variables": [
+      "params.usernames"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Instagram Profiles in Bulk API\n\nThis endpoint returns comprehensive profile metadata, including follower metrics, verification status, and recent posts, for up to 20 Instagram accounts per request. Provide an array of usernames or profile links to retrieve batch information. You can optionally omit recent posts to receive profile data faster.\n\n## Use cases\n\n- Audit audience counts and engagement metrics across competitor accounts.\n- Enrich influencer database records with current biographies and external links.\n- Check verification badges and account categories across brand ambassadors.\n- Retrieve the latest media items and reels for multiple creators simultaneously.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/instagram/profiles-batch\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"usernames\": [\"natgeo\", \"nasa\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `usernames` | array<string> | Yes | Instagram accounts for profiles_batch, as an array of up to 20 entries; a comma-separated string is not accepted. Each entry is a username such as natgeo (a leading @ is dropped) or a profile link. List each account once; a different capitalization is still the same account. A request with an unrecognized entry, a duplicate or more than 20 entries is rejected with a 422. Billed per account; accounts not found are listed in missed. If an account cannot be read right now but was read in the last 2 hours, its row is that earlier read, with fetched_at showing when it was read. |\n| `with_recent_posts` | string | No | Optional, defaults to true. Pass a JSON boolean only; strings such as \"false\" are rejected. Pass false when you do not need recent posts: the result may leave out recent_posts, and sometimes highlight_count and business_address, usually comes back faster, and costs the same. |\n| `limit` | integer | No | The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profiles_batch\",\n  \"count\": 2,\n  \"platform\": \"instagram\",\n  \"results\": [\n    {\n      \"account_type\": \"business\",\n      \"avatar_hd_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-19/683576066_18653628823019133_9051036240972105113_n.jpg?_nc_cat=1&ig_cache_key=GAKLvih9nsRnYEVCAJlFVLiB...\",\n      \"avatar_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-19/683576066_18653628823019133_9051036240972105113_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key...\",\n      \"bio\": \"Step into wonder and find your inner explorer with National Geographic 🌎\",\n      \"bio_links_detail\": [\n        {\n          \"type\": \"external\",\n          \"url\": \"http://visitstore.bio/natgeo\"\n        }\n      ],\n      \"display_name\": \"National Geographic\",\n      \"external_url\": \"http://visitstore.bio/natgeo\",\n      \"external_urls\": [\n        {\n          \"url\": \"http://visitstore.bio/natgeo\"\n        }\n      ],\n      \"fbid\": \"17841400573960012\",\n      \"follower_count\": 266981492,\n      \"following_count\": 195,\n      \"has_reels\": true,\n      \"highlight_count\": 2,\n      \"input\": \"natgeo\",\n      \"is_business\": true,\n      \"is_private\": false,\n      \"is_professional\": true,\n      \"is_verified\": true,\n      \"platform\": \"instagram\",\n      \"post_count\": 32322,\n      \"recent_posts\": [\n        {\n          \"audio_url\": \"https://scontent-lax7-1.cdninstagram.com/o1/v/t2/f2/m78/AQMqmiG4UOlXMvPbm53BdPQ_XxrYZdTWQlZzCC-7rflrINkwURFJMhpjNicn51TwXWB5AA6Ja1AGyBVpTGEbTB12cyLqTWruYn1vK...\",\n          \"author_avatar_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-19/671228929_18580192582026754_8891876061107531151_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key...\",\n          \"author_follower_count\": 266981492,\n          \"author_id\": \"284634753\",\n          \"author_is_private\": false,\n          \"author_is_verified\": true,\n          \"author_name\": \"Pixar\",\n          \"author_username\": \"pixar\",\n          \"coauthors\": [\n            \"natgeo\"\n          ],\n          \"comment_count\": 514,\n          \"duration_estimated\": true,\n          \"duration_sec\": 13,\n          \"hashtags\": [\n            \"TheRealFindingNemo\"\n          ],\n          \"height\": 1920,\n          \"id\": \"4052434852665353978\",\n          \"image_url\": \"https://scontent-lax3-2.cdninstagram.com/v/t51.82787-15/960247535_18655362100026754_4032991296797586406_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=109&_nc_map=urlgen_...\",\n          \"is_comments_disabled\": false,\n          \"is_paid_partnership\": false,\n          \"is_pinned\": true,\n          \"like_count\": 125931,\n          \"media_type\": \"video\",\n          \"mentions\": [\n            \"natgeo\"\n          ],\n          \"music\": {\n            \"artist\": \"pixar\",\n            \"audio_id\": \"28601665282843118\",\n            \"is_original\": true,\n            \"is_trending\": false,\n            \"title\": \"Original audio\",\n            \"url\": \"https://www.instagram.com/reels/audio/28601665282843118/\"\n          },\n          \"platform\": \"instagram\",\n          \"post_id\": \"Dg9JAcch-b6\",\n          \"posted_at\": \"2026-12-15T17:00:06+00:00\",\n          \"product_type\": \"clips\",\n          \"repost_count\": 4162,\n          \"share_count\": 18644,\n          \"tagged_users\": [\n            \"natgeo\"\n          ],\n          \"text\": \"See you in reef city.\\n\\nDon’t miss @natgeo’s #TheRealFindingNemo, streaming on @disneyplus and @hulu 1/21 at 9p.\\n\\nWatch #FindingNemo on @disneyplus.\",\n          \"url\": \"https://www.instagram.com/reel/Dg9JAcch-b6/\",\n          \"video_hd_expires_at\": \"2027-01-01T02:45:18+00:00\",\n          \"video_hd_height\": 1920,\n          \"video_hd_url\": \"https://scontent-lax3-2.cdninstagram.com/o1/v/t2/f2/m367/AQMu4zuI-60xxv3VC_VrEtAeaY5ko8iQ-A_qqohEy6eTqBVgnKBk0JC78PyTjvF_MjDXb3am-Vg4GRlxIxXTdq0PM58XEQnWpcjm...\",\n          \"video_url\": \"https://scontent-lax7-1.cdninstagram.com/o1/v/t2/f2/m86/AQOsiURVoAWuHmbLu7lOLxVK66Hj-I3VrIFRmPuxj6Ce-kyAwLpunF7aXa27fjJd9oWN1kos7DbNCHZeNQnB6UpkrEcKCHV1ful3T...\",\n          \"video_url_expires_at\": \"2026-12-29T02:14:31+00:00\",\n          \"width\": 1080\n        }\n      ],\n      \"threads_username\": \"natgeo\",\n      \"url\": \"https://www.instagram.com/natgeo/\",\n      \"user_id\": \"787132\",\n      \"username\": \"natgeo\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of profile records returned in the response. |\n| `results[].username` | The Instagram handle of the retrieved profile. |\n| `results[].follower_count` | The total number of accounts following this profile. |\n| `results[].following_count` | The total number of accounts this profile follows. |\n| `results[].is_verified` | Indicates whether the account has a verified badge. |\n| `results[].bio_links_detail[].url` | The destination URL for an external link listed in the profile bio. |\n| `results[].recent_posts[].like_count` | The number of likes received by a recent post. |\n| `results[].recent_posts[].media_type` | The media format of the post, such as image or video. |\n\n## Notes\n\n- The usernames array accepts up to 20 unique account handles or full URLs per request, and requests with duplicates or more than 20 entries fail with a 422 status.\n- Leading @ symbols in usernames are automatically ignored.\n- Set with_recent_posts to false as a boolean to omit recent post arrays and accelerate response times.\n- Accounts that cannot be accessed immediately may return cached data if retrieved within the previous 2 hours.\n\n## Pricing\n\n$0.001 per item in `usernames`. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/instagram/profiles-batch",
+  "created_at": "2026-12-27T13:14:02.234Z"
+}

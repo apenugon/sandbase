@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/advertiser-search",
+  "display_name": "Pinterest Advertiser Search",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Search for Pinterest advertisers by name prefix and retrieve matching account names with their search ranks.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/advertiser-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "nike",
+        "description": "The first letters of an advertiser's name (case-insensitive, up to 100 characters). Pass a returned name as the advertiser of ads."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Pinterest Advertiser Search API\n\nThis API returns a list of Pinterest advertisers matching a query keyword. It requires the beginning characters of an advertiser's name to match active profiles. The returned names can be used to locate specific brand advertisements on Pinterest.\n\n## Use cases\n\n- Auto-complete brand names when querying Pinterest advertising data.\n- Identify exact advertiser account names prior to retrieving ad campaign details.\n- Discover competing brands actively advertising on Pinterest.\n- Validate advertiser presence and ranking for brand monitoring dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/advertiser-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"nike\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The first letters of an advertiser's name (case-insensitive, up to 100 characters). Pass a returned name as the advertiser of ads. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"advertiser_search\",\n  \"count\": 18,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:15:33+00:00\",\n      \"name\": \"Nike\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific search action executed by the endpoint. |\n| `count` | The total number of matching advertiser records returned. |\n| `platform` | The target social media platform for the query. |\n| `results[].collected_at` | The ISO 8601 timestamp indicating when the result was captured. |\n| `results[].name` | The verified name of the advertiser account. |\n| `results[].platform` | The platform where the advertiser account exists. |\n| `results[].rank` | The numerical order of relevance for the advertiser result. |\n\n## Notes\n\n- The keyword parameter is case-insensitive and supports up to 100 characters.\n- The results list is empty if no advertisers match the provided prefix.\n- Advertiser names returned in the response can be passed into ads query endpoints.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/advertiser-search",
+  "created_at": "2026-12-27T17:35:40.824Z"
+}

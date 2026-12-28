@@ -1,0 +1,60 @@
+{
+  "name": "us-regulations/agencies",
+  "display_name": "US Regulations Federal Agency Directory",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "List and search federal agencies cataloged in the Federal Register by keyword. Results include agency names, abbreviations, descriptions, website links, and unique slugs.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/agencies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# US Regulations Federal Agency Directory API\n\nThis endpoint returns directory records for United States federal agencies, including their identifiers and administrative descriptions. Provide an optional search keyword to locate specific agencies, or browse all records through pagination tokens. Each entry contains a slug string that identifies the agency across other regulatory search endpoints.\n\n## Use cases\n\n- Look up an agency slug to filter subsequent regulatory and document searches.\n- Search for specific government bureaus or commissions by name or acronym.\n- Assemble a master directory of federal departments, sub-agencies, and their parent entities.\n- Extract official website links and operational background descriptions for administrative bodies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/agencies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"agencies\",\n  \"count\": 200,\n  \"next_page_token\": \"pt1.RjpJXnd1AJWiecpGFeKj2LtP2QenbDgQNMKnNL7Lo16nNBjq0eN_0plZXTrqKYCkj-5z_4PT3SdxsEqINk_JfH6CHY264laAl5IqzvDIAJQgjwzBKAjVIRI5nRhDInZvTvDO_OYP3HRVQj_5siwTPnUVX...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"us_regulations\",\n  \"results\": [\n    {\n      \"agency_id\": \"557\",\n      \"attribution\": \"Data from U.S. Federal Register API (https://www.federalregister.gov). Note: It is not an official legal edition; refer to official GovInfo PDF.\",\n      \"description\": \"ACTION was established by Reorganization Plan No. 1 of 1971, effective July 1, 1971. ACTION's purpose was to mobilize Americans for voluntary service through...\",\n      \"license\": \"US-Public-Domain\",\n      \"name\": \"ACTION\",\n      \"platform\": \"us_regulations\",\n      \"rank\": 1,\n      \"short_name\": \"ACTION\",\n      \"slug\": \"action\",\n      \"source\": \"federal_register\",\n      \"total_count\": 474,\n      \"url\": \"https://www.federalregister.gov/agencies/action\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].agency_id` | Unique numerical identifier assigned to the agency. |\n| `results[].name` | Full official title of the federal agency. |\n| `results[].short_name` | Abbreviated name or acronym for the agency. |\n| `results[].slug` | URL-friendly string identifier used to filter other endpoints by agency. |\n| `results[].description` | Text summary outlining the agency's history, scope, and statutory authority. |\n| `results[].website` | Official website URL of the agency, when available. |\n| `next_page_token` | Token to supply as page_token in the next request to fetch the following page. |\n| `pagination.has_more` | Boolean indicating whether additional records remain after the current page. |\n\n## Notes\n\n- Leave page_token empty on the initial request, then pass back next_page_token without modifying other parameters to navigate pages.\n- The keyword parameter accepts search strings up to 100 characters.\n- Each page contains up to 200 agency records, and the final page omits next_page_token.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/agencies",
+  "created_at": "2026-12-27T14:27:04.139Z"
+}

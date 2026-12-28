@@ -1,0 +1,67 @@
+{
+  "name": "kuaishou/transcript",
+  "display_name": "Kuaishou Video Transcript",
+  "type": "api",
+  "vendor": "Kuaishou",
+  "vendor_slug": "kuaishou",
+  "description": "Retrieve spoken dialogue transcripts with timestamps and segment breakdowns from a Kuaishou video link. Optional parameters extract structured attributes or generate summaries, quotes, selling points, or chapters.",
+  "tags": [
+    "api",
+    "kuaishou",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "kuaishou",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kuaishou/transcript"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.kuaishou.com/short-video/5253167710900670377",
+        "description": "The Kuaishou video: its link (https://www.kuaishou.com/short-video/<video ID>), a v.kuaishou.com short link, or the whole share text copied from the Kuaishou app (it only needs to contain the link)."
+      },
+      "preset": {
+        "type": "string",
+        "description": "Runs one extra step on the transcript and puts the result in the row's postprocess object. Pick one of summary (a summary plus up to five key points), quotes (verbatim lines, each with its start time in seconds), selling_points (products mentioned, with their selling points, price or offer, and call to action) or chapters (chapters with start time, title and summary). summary, quotes and selling_points cost an extra $0.002 per transcript ($2 per 1,000); chapters costs an extra $0.004 ($4 per 1,000). The extra is charged only when the step succeeds, not when it fails, finds nothing, the transcript exceeds 20,000 characters, or your balance can't cover the extra. Either way, the transcript is returned and billed at its normal price. Pass preset or extract, not both."
+      },
+      "extract": {
+        "type": "string",
+        "description": "Pulls the fields you name out of the transcript: an array of 1 to 10 entries, each name or name: what to extract. Names must start with a lowercase letter and contain only lowercase letters, digits and underscores. Values come back in the row's postprocess.result.fields; a field the transcript doesn't mention is null. Costs an extra $0.004 per transcript ($4 per 1,000), charged only when the step succeeds, not when it fails, every field is null, the transcript exceeds 20,000 characters, or your balance can't cover the extra. Either way, the transcript is returned and billed at its normal price. Pass extract or preset, not both."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Kuaishou Video Transcript API\n\nThis endpoint transcribes speech from Kuaishou short videos into full text and timestamped segments. It accepts standard video URLs, short links, or copied app share strings containing a valid link. You can also specify preset transformations or custom extraction rules to structure the transcribed dialogue.\n\n## Use cases\n\n- Index video dialogue to enable keyword search across short-form video libraries.\n- Extract product mentions and selling points from influencer e-commerce videos.\n- Generate timestamped subtitles and captions for video playback interfaces.\n- Produce automatic summaries and chapter outlines from spoken content.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kuaishou/transcript\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.kuaishou.com/short-video/5253167710900670377\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The Kuaishou video: its link (https://www.kuaishou.com/short-video/<video ID>), a v.kuaishou.com short link, or the whole share text copied from the Kuaishou app (it only needs to contain the link). |\n| `extract` | string | No | Pulls the fields you name out of the transcript: an array of 1 to 10 entries, each name or name: what to extract. Names must start with a lowercase letter and contain only lowercase letters, digits and underscores. Values come back in the row's postprocess.result.fields; a field the transcript doesn't mention is null. Costs an extra $0.004 per transcript ($4 per 1,000), charged only when the step succeeds, not when it fails, every field is null, the transcript exceeds 20,000 characters, or your balance can't cover the extra. Either way, the transcript is returned and billed at its normal price. Pass extract or preset, not both. |\n| `preset` | string | No | Runs one extra step on the transcript and puts the result in the row's postprocess object. Pick one of summary (a summary plus up to five key points), quotes (verbatim lines, each with its start time in seconds), selling_points (products mentioned, with their selling points, price or offer, and call to action) or chapters (chapters with start time, title and summary). summary, quotes and selling_points cost an extra $0.002 per transcript ($2 per 1,000); chapters costs an extra $0.004 ($4 per 1,000). The extra is charged only when the step succeeds, not when it fails, finds nothing, the transcript exceeds 20,000 characters, or your balance can't cover the extra. Either way, the transcript is returned and billed at its normal price. Pass preset or extract, not both. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"transcript\",\n  \"platform\": \"kuaishou\",\n  \"results\": {\n    \"duration_sec\": 81.731,\n    \"duration_seconds\": 81.731,\n    \"has_transcript\": true,\n    \"id\": \"5253167710900670377\",\n    \"language\": \"zh\",\n    \"platform\": \"kuaishou\",\n    \"segment_count\": 48,\n    \"segments\": [\n      {\n        \"end\": 1.89,\n        \"start\": 0.27,\n        \"text\": \"不会画眼影的姐妹啊\"\n      }\n    ],\n    \"text\": \"不会画眼影的姐妹啊\\n真的别再乱买眼影盘了\\n你就选这种搭配好的四色眼影\\n不用动脑配色省心太多了\\n而且呀它是这种软糯的土豆泥质地\\n上手就很好取粉\\n你看底色细闪全都给你配齐了\\n不飞粉不显脏\\n一根手指随便涂抹两下\\n就是一个氛围感满满的眼妆了\\n像我们经常接送孩子\\n上班赶时间的宝妈学生党\\n你就买这一盘四色的\\n可以画出来四种截...\",\n    \"text_source\": \"speech\",\n    \"url\": \"https://www.kuaishou.com/short-video/3x6z258cu6ppeq2\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.has_transcript` | Indicates whether spoken audio was detected and converted into text. |\n| `results.text` | The complete transcribed text of the spoken dialogue in the video. |\n| `results.language` | The detected language code of the spoken dialogue. |\n| `results.duration_seconds` | The total video duration in seconds. |\n| `results.segment_count` | The total number of timestamped speech segments returned. |\n| `results.segments[].start` | The start timestamp of the speech segment in seconds. |\n| `results.segments[].end` | The end timestamp of the speech segment in seconds. |\n| `results.segments[].text` | The transcribed speech text corresponding to this specific segment. |\n| `results.text_source` | The origin of the text, indicating it stems from spoken audio rather than on-screen captions. |\n\n## Notes\n\n- Accepts standard video URLs, v.kuaishou.com short links, or raw share text containing a link.\n- Only spoken audio is transcribed; on-screen text and burned-in captions are omitted.\n- Videos longer than 30 minutes are unsupported.\n- Image posts, videos without spoken words, or unavailable videos yield empty results or set has_transcript to false.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kuaishou/transcript",
+  "created_at": "2026-12-27T13:16:10.307Z"
+}

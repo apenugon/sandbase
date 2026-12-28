@@ -1,0 +1,58 @@
+{
+  "name": "eventbrite/event-detail",
+  "display_name": "Eventbrite Event Details",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "Look up full details for an individual Eventbrite event using its event ID or URL. Returns venue location, dates and times in UTC, ticket pricing ranges, refund rules, and organizer statistics.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/event-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "event"
+    ],
+    "properties": {
+      "event": {
+        "type": "string",
+        "description": "The event's numeric ID, the id on event rows, or its eventbrite.com/e/ link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Eventbrite Event Details API\n\nThis endpoint retrieves comprehensive information for a single event on Eventbrite. It requires an event ID or full event URL as the input parameter. Results provide venue address, schedule, category, price range, ticket status, and organizer profile data.\n\n## Use cases\n\n- Verify the schedule, venue address, and age restrictions for an upcoming event.\n- Monitor ticket sales status and availability ranges across scheduled dates.\n- Extract organizer history and attendee metrics to evaluate event hosts.\n- Ingest event descriptions and taxonomy categories into a local directory.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/event-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event\": \"2004320234777\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `event` | string | Yes | The event's numeric ID, the id on event rows, or its eventbrite.com/e/ link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"event_detail\",\n  \"platform\": \"eventbrite\",\n  \"results\": {\n    \"address\": \"1510 North Wells Street, Chicago, IL 60610\",\n    \"age_restriction\": \"21+\",\n    \"attendance_mode\": \"Offline\",\n    \"breadcrumbs\": [\n      \"United States Events\"\n    ],\n    \"category\": \"Holiday\",\n    \"city\": \"Chicago\",\n    \"country\": \"US\",\n    \"currency\": \"USD\",\n    \"duration_minutes\": 240,\n    \"end_at\": \"2027-01-01T07:00:00+00:00\",\n    \"event_type\": \"SocialEvent\",\n    \"format\": \"Party\",\n    \"has_donation_tickets\": false,\n    \"has_external_tickets\": false,\n    \"id\": \"2004320234777\",\n    \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197199034%2F140392844482%2F1%2Foriginal.20261103-192502?crop=focalpoint&fit=crop&w=940&auto=for...\",\n    \"is_free\": false,\n    \"is_organizer_verified\": false,\n    \"is_refund_allowed\": false,\n    \"is_series\": false,\n    \"is_super_organizer\": false,\n    \"is_timed_entry\": false,\n    \"language\": \"en-US\",\n    \"organizer_attendee_count\": 19878,\n    \"organizer_event_count\": 285,\n    \"organizer_hosting_years\": 10,\n    \"organizer_id\": \"8714260795\",\n    \"organizer_name\": \"Four Corners\",\n    \"organizer_url\": \"https://www.eventbrite.com/o/four-corners-8714260795\",\n    \"platform\": \"eventbrite\",\n    \"price_high\": 181.33,\n    \"price_low\": 91.71,\n    \"refund_policy\": \"custom\",\n    \"refund_valid_days\": 30,\n    \"region\": \"IL\",\n    \"sales_status\": \"sold_out\",\n    \"start_at\": \"2027-01-01T03:00:00+00:00\",\n    \"status\": \"EventScheduled\",\n    \"subcategory\": \"New Years Eve\",\n    \"text\": \"Join us on Thursday, December 31 for a New Year's Eve party! Tickets include a call drink package, appetizers, champagne toast & DJ\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier for the event. |\n| `results.title` | Title or name of the event. |\n| `results.start_at` | Event start timestamp formatted in UTC ISO 8601. |\n| `results.venue_name` | Name of the venue hosting the event. |\n| `results.address` | Physical street address, city, state, and postal code of the venue. |\n| `results.sales_status` | Current status of ticket sales, such as sold out. |\n| `results.organizer_name` | Name of the organization or host running the event. |\n| `results.tickets[].availability` | Availability status for the specified ticket tier. |\n\n## Notes\n\n- Accepts a numeric event ID or a full eventbrite.com/e/ link as the event parameter.\n- All timestamps in the response are returned in UTC.\n- Pricing values are expressed as numeric floats alongside their associated currency code.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/event-detail",
+  "created_at": "2026-12-27T15:12:57.943Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "crypto-market/dex-trending",
+  "display_name": "Crypto Market Trending DEX Pools",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List trending pools, boosted tokens, or new token profiles across decentralized exchanges. Filter by a specific blockchain network or retrieve data across all supported chains.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/dex-trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "chain": {
+        "type": "string",
+        "description": "Only one chain, such as solana, ethereum, base or bsc; all chains when left out."
+      },
+      "list_type": {
+        "type": "string",
+        "description": "Which list: pools (default, trending pools), boosts (tokens with paid promotion) or profiles (tokens that just published a profile)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007791)",
+    "formula_variables": [],
+    "reference_price": 0.007791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007791
+      }
+    ]
+  },
+  "readme": "# Crypto Market Trending DEX Pools API\n\nThis endpoint returns ranking metrics for active decentralized exchange pools, boosted tokens, and recent token profiles up to 30 items per request. Users specify a list category and can optionally filter by a single blockchain network. Omitting the chain parameter returns activity across all supported networks.\n\n## Use cases\n\n- Track top-ranking liquidity pools on networks like Solana, Ethereum, or Base by 24-hour trading volume.\n- Identify recently added token profiles across decentralized exchanges.\n- Monitor price changes and trade counts for heavily boosted tokens.\n- Screen decentralized markets for sudden spikes in buy and sell activity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/dex-trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `chain` | string | No | Only one chain, such as solana, ethereum, base or bsc; all chains when left out. |\n| `list_type` | string | No | Which list: pools (default, trending pools), boosts (tokens with paid promotion) or profiles (tokens that just published a profile). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"dex_trending\",\n  \"count\": 22,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"address\": \"7HYeEa8BZoKKjSrUXFVMRcLTStfoVPEJHZBByqAJu1tg\",\n      \"boost_amount\": 100,\n      \"buy_count_24h\": 60483,\n      \"chain_id\": \"solana\",\n      \"change_24h_pct\": -97.64,\n      \"collected_at\": \"2026-12-27T18:13:36+00:00\",\n      \"description\": \"bro i've been pointing at this for 3 hours and my arm is numb. just buy 1 sol worth 👆 $1SOL\",\n      \"fdv_usd\": 1609,\n      \"liquidity_usd\": 1722.19,\n      \"name\": \"1SOL / SOL\",\n      \"platform\": \"crypto_market\",\n      \"pool_created_at\": \"2026-12-26T22:29:38+00:00\",\n      \"pool_id\": \"solana_7HYeEa8BZoKKjSrUXFVMRcLTStfoVPEJHZBByqAJu1tg\",\n      \"price_usd\": 1.609e-06,\n      \"rank\": 1,\n      \"sell_count_24h\": 36848,\n      \"url\": \"https://dexscreener.com/solana/7hyeea8bzokkjsruxfvmrcltstfovpejhzbbyqaju1tg\",\n      \"volume_24h_usd\": 1470478.51\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of items returned in the response. |\n| `results[].rank` | The current ranking position of the pool or token within the selected list. |\n| `results[].name` | The name of the trading pair or token. |\n| `results[].chain_id` | The blockchain network identifier where the pool operates. |\n| `results[].price_usd` | The current unit price denominated in US dollars. |\n| `results[].volume_24h_usd` | The total trading volume in US dollars over the trailing 24 hours. |\n| `results[].liquidity_usd` | The total value of pooled assets denominated in US dollars. |\n| `results[].buy_count_24h` | The total count of buy transactions recorded in the last 24 hours. |\n| `results[].sell_count_24h` | The total count of sell transactions recorded in the last 24 hours. |\n\n## Notes\n\n- The list_type parameter accepts pools, boosts, or profiles, defaulting to pools when omitted.\n- Supply a single chain name such as solana, ethereum, base, or bsc to restrict results, or leave it blank for all chains.\n- Each call returns a maximum of 30 results sorted by rank.\n\n## Pricing\n\n$0.007791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/dex-trending",
+  "created_at": "2026-12-27T17:48:16.92Z"
+}

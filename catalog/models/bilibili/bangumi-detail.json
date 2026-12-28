@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/bangumi-detail",
+  "display_name": "Bilibili Anime and Film Details",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve metadata, viewership statistics, ratings, and related seasons for a Bilibili anime, film, or series by season ID.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/bangumi-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "season_id"
+    ],
+    "properties": {
+      "season_id": {
+        "type": "string",
+        "example": "33802",
+        "description": "Season ID: the number, the ss form such as ss33802, or a link such as https://www.bilibili.com/bangumi/play/ss33802. The season_id of a bangumi_timeline row works too. An episode (ep) link is not accepted. A season that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Bilibili Anime and Film Details API\n\nThis endpoint provides metadata and audience engagement metrics for a specific season of an anime, film, or documentary on Bilibili. It requires a season identifier, which can be supplied as a raw number, an 'ss' prefixed code, or a complete season URL. The response includes franchise season references but excludes the detailed episode list.\n\n## Use cases\n\n- Track audience engagement statistics such as total view counts, danmaku counts, and coin totals across different seasons.\n- Retrieve franchise season listings to map relationships between prequels, sequels, and related media.\n- Extract production staff credits, voice cast lists, and genre tags for media databases.\n- Monitor user ratings and review volume for completed or airing titles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/bangumi-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"season_id\": \"33802\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `season_id` | string | Yes | Season ID: the number, the ss form such as ss33802, or a link such as https://www.bilibili.com/bangumi/play/ss33802. The season_id of a bangumi_timeline row works too. An episode (ep) link is not accepted. A season that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bangumi_detail\",\n  \"platform\": \"bilibili\",\n  \"results\": {\n    \"areas\": [\n      \"日本\"\n    ],\n    \"cast\": \"菜月昴：小林裕介\\n爱蜜莉雅：高桥李依\\n帕克：内山夕实\\n雷姆：水濑祈\\n拉姆：村川梨衣\\n碧翠丝：新井里美\\n罗兹瓦尔·L·梅札斯：子安武人\\n嘉飞尔·汀泽尔：冈本信彦\\n奥托·苏文：天崎滉平\\n弗雷德莉卡·鲍尔曼：名冢佳织\\n佩特拉·雷蒂：高野麻里佳\\n琉兹·毕尔玛：田中爱美\\n艾尔莎·葛兰西尔特：能登麻美子\\n艾姬多娜：坂本真绫\",\n    \"coin_count\": 1457779,\n    \"comment_count\": 459039,\n    \"cover_url\": \"https://i0.hdslb.com/bfs/bangumi/image/f2425cbdb07cc93bd0d3ba1c0099bfe78f5dc58a.png\",\n    \"danmaku_count\": 2205069,\n    \"description\": \"我一定会拯救你。\\n在打倒了魔女教大罪司教「怠惰」担当——培提其乌斯·罗曼尼康帝之后，菜月昴和爱蜜莉雅又得以重新开始。\\n克服了艰难的诀别，两人终于和解，然而这只是新一轮风波的序幕。\\n超乎想象的绝境危机，接踵而至的残酷现实。\\n少年将再次直面残酷的命运。\",\n    \"episode_count\": 13,\n    \"follower_count\": 8102080,\n    \"is_finished\": true,\n    \"is_vip_only\": true,\n    \"latest_episode_label\": \"已完结, 全13话\",\n    \"like_count\": 2051145,\n    \"media_id\": \"28229233\",\n    \"media_url\": \"https://www.bilibili.com/bangumi/media/md28229233/\",\n    \"platform\": \"bilibili\",\n    \"posted_at\": \"2020-07-08T15:00:00+00:00\",\n    \"rating\": 9.7,\n    \"rating_count\": 126122,\n    \"rating_scale\": 5,\n    \"season_id\": \"33802\",\n    \"seasons\": [\n      {\n        \"badge\": \"大会员\",\n        \"cover_url\": \"https://i0.hdslb.com/bfs/bangumi/image/3c125e1aad08643e3eff2fb7d45e740c1a052725.png\",\n        \"episode_label\": \"全13话\",\n        \"follower_count\": 7105392,\n        \"media_id\": \"28224394\",\n        \"season_id\": \"29590\",\n        \"title\": \"第一季（新编集版）\",\n        \"view_count\": 132174061\n      }\n    ],\n    \"series_follow_text\": \"1055万系列追番\",\n    \"series_id\": \"2118\",\n    \"series_title\": \"Re：从零开始的异世界生活\",\n    \"share_count\": 142700,\n    \"staff\": \"原作: 长月达平\\n导演: 渡边政治\\n音乐: 末广健一郎\\n人物原案: 大塚真一郎\\n人物设定: 坂井久太\\n系列构成: 横谷昌宏\\n美术监督: 高峯义人\\n色彩设计: 坂本いづみ\\n总作画监督: 坂井久太\\n摄影监督: 峰岸健太郎\\n道具设计: 岩畑刚一、铃木典孝\\n剪辑: 须藤瞳\\n音响监督: 明田川仁\\n音效: 古谷友二\\n音乐制作...\",\n    \"styles\": [\n      \"小说改\"\n    ],\n    \"title\": \"Re：从零开始的异世界生活 第二季 前半\",\n    \"url\": \"https://www.bilibili.com/bangumi/play/ss33802\",\n    \"view_count\": 173565405\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the requested season or film. |\n| `results.season_id` | The unique identifier of the queried season. |\n| `results.rating` | The average user rating score, which is omitted until sufficient ratings are recorded. |\n| `results.view_count` | The cumulative number of views for the season. |\n| `results.follower_count` | The total count of users following this release. |\n| `results.is_vip_only` | Indicates whether access to the content requires a VIP subscription. |\n| `results.cast` | The voice actor and character listing. |\n| `results.seasons[]` | The list of all released seasons belonging to the parent series. |\n| `results.seasons[].season_id` | The season identifier for an associated release in the franchise. |\n\n## Notes\n\n- Accepts a numeric ID, an 'ss' code such as 'ss33802', or a full season URL; episode links ('ep') are not accepted.\n- Querying a nonexistent season returns an empty result object.\n- The rating field is omitted until a sufficient number of user ratings are recorded.\n- Episode listings are not included in this endpoint.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/bangumi-detail",
+  "created_at": "2026-12-27T14:55:04.344Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "soundcloud/chart-selections",
+  "display_name": "SoundCloud Chart Selections",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List curated playlist groups featured on the SoundCloud Charts page, including category titles, playlist links, and track counts.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/chart-selections"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Chart Selections API\n\nThis endpoint returns the curated groups of playlists featured on SoundCloud's Charts section, such as emerging artist showcases and trending genres. Each group provides playlist details including URLs, track totals, and artwork images. The request body takes no parameters.\n\n## Use cases\n\n- Monitor featured playlist categories displayed across SoundCloud's charts.\n- Collect direct links and IDs for trending genre-specific playlists.\n- Identify emerging artist selections highlighted by SoundCloud curators.\n- Feed current chart playlist metadata into external music discovery tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/chart-selections\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"chart_selections\",\n  \"count\": 3,\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:16:51+00:00\",\n      \"id\": \"soundcloud:selections:buzzing\",\n      \"platform\": \"soundcloud\",\n      \"playlist_count\": 8,\n      \"playlists\": [\n        {\n          \"artwork_url\": \"https://i1.sndcdn.com/artworks-gNN73XjhH3RTWrgL-Fr7suQ-large.jpg\",\n          \"id\": \"1988906940\",\n          \"title\": \"Buzzing Mexico\",\n          \"track_count\": 49,\n          \"url\": \"https://soundcloud.com/buzzing-playlists/sets/buzzing-mexico\"\n        }\n      ],\n      \"rank\": 1,\n      \"title\": \"Artists to watch out for\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of chart selection categories returned. |\n| `results[].id` | Unique identifier for the chart selection group. |\n| `results[].title` | Name of the chart selection category. |\n| `results[].rank` | Display order rank of the category on the Charts page. |\n| `results[].playlist_count` | Number of playlists contained within the category. |\n| `results[].playlists[].id` | Unique identifier for the playlist. |\n| `results[].playlists[].title` | Title of the playlist. |\n| `results[].playlists[].url` | Web URL pointing to the playlist on SoundCloud. |\n| `results[].playlists[].track_count` | Total number of tracks in the playlist. |\n| `results[].playlists[].artwork_url` | Image URL for the playlist cover artwork. |\n\n## Notes\n\n- No request parameters are required; supply an empty JSON object.\n- Track counts and artwork URLs are not present for system-generated genre sets.\n- Categories are ordered sequentially according to the rank field.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/chart-selections",
+  "created_at": "2026-12-27T17:56:04.076Z"
+}

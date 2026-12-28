@@ -1,0 +1,69 @@
+{
+  "name": "app-store/keyword-intersection",
+  "display_name": "App Store Keyword Intersection",
+  "type": "api",
+  "vendor": "App Store",
+  "vendor_slug": "app-store",
+  "description": "Get shared search keywords and rank positions across multiple iOS apps in the US App Store. Takes 2 to 10 Apple app IDs to find overlapping rankings.",
+  "tags": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/app-store/keyword-intersection"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_ids"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum."
+      },
+      "app_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The apps for bulk_metrics (1 to 20) or keyword_intersection (2 to 10), as an array or a comma-separated string of Apple numeric IDs, the digits after id in an app link, such as 324684580. Only the US store is covered. On bulk_metrics each app gets one row and an app without data is left out; on keyword_intersection each row is one keyword they all rank for. Any other count is rejected before the call runs."
+      },
+      "country": {
+        "type": "string",
+        "description": "Storefront for keyword_intersection. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017271)",
+    "formula_variables": [],
+    "reference_price": 0.017271,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017271
+      }
+    ]
+  },
+  "readme": "# App Store Keyword Intersection API\n\nThis endpoint returns keywords that all specified iOS applications rank for in search results, including each app's position. It requires between 2 and 10 numeric Apple app IDs and targets the US storefront. Results can be constrained using an optional limit parameter.\n\n## Use cases\n\n- Compare search keyword rankings across direct competitor apps.\n- Identify overlapping search terms shared by leading apps in a category.\n- Evaluate keyword overlap before planning metadata optimization strategies.\n- Benchmark an app's search positions against a group of peer apps on mutual keywords.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/app-store/keyword-intersection\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_ids\": [\"324684580\", \"1017492454\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_ids` | array<string> | Yes | The apps for bulk_metrics (1 to 20) or keyword_intersection (2 to 10), as an array or a comma-separated string of Apple numeric IDs, the digits after id in an app link, such as 324684580. Only the US store is covered. On bulk_metrics each app gets one row and an app without data is left out; on keyword_intersection each row is one keyword they all rank for. Any other count is rejected before the call runs. |\n| `country` | string | No | Storefront for keyword_intersection. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs. |\n| `limit` | integer | No | The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum. |\n\n## Notes\n\n- Accepts between 2 and 10 numeric Apple app IDs formatted as an array of strings.\n- Coverage is restricted to the US storefront; pass \"us\" or omit the country parameter.\n- The limit parameter accepts values from 1 to 100, and larger values are automatically capped at 100.\n\n## Pricing\n\n$0.017271 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/app-store/keyword-intersection",
+  "created_at": "2026-12-27T12:47:32.943Z"
+}

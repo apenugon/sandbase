@@ -1,0 +1,64 @@
+{
+  "name": "vulnerabilities/epss-top",
+  "display_name": "Vulnerabilities Top EPSS CVE Scores",
+  "type": "api",
+  "vendor": "Vulnerabilities",
+  "vendor_slug": "vulnerabilities",
+  "description": "List Common Vulnerabilities and Exposures (CVEs) with the highest Exploit Prediction Scoring System (EPSS) scores for a given calendar date or the most recent day.",
+  "tags": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vulnerabilities/epss-top"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "date": {
+        "type": "string",
+        "description": "Which day's scores to read, YYYY-MM-DD, not before 2021-04-14. Leave it out for the latest day."
+      },
+      "min_score": {
+        "type": "string",
+        "description": "Lowest EPSS score to include, from 0 to 0.9999. Leave it out for 0.9."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025188)",
+    "formula_variables": [],
+    "reference_price": 0.025188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025188
+      }
+    ]
+  },
+  "readme": "# Vulnerabilities Top EPSS CVE Scores API\n\nThis endpoint returns vulnerability records ordered by their EPSS probability scores at 20 items per page. Users can query the latest available scores or specify a historical date alongside a minimum score threshold. Each entry contains the CVE identifier, probability score, percentile rank, and daily position.\n\n## Use cases\n\n- Prioritize security patching queues around vulnerabilities with the highest probability of active exploitation.\n- Track daily shifts in vulnerability exploit likelihood by inspecting records for specific calendar dates.\n- Filter vulnerability scanner alerts to surface CVEs meeting or exceeding custom score thresholds.\n- Benchmark internal security assessments against globally ranked daily threat probabilities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vulnerabilities/epss-top\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date` | string | No | Which day's scores to read, YYYY-MM-DD, not before 2021-04-14. Leave it out for the latest day. |\n| `min_score` | string | No | Lowest EPSS score to include, from 0 to 0.9999. Leave it out for 0.9. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"epss_top\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.G-KrVMvHSYmMNm9mAgk3Sq_v-vJQTkFhAGqiyPnxKqQgHLuoOF0AClnJq8XSoSxuIqOPqbi4pGtjHgdwuqEhh7eBW31dpV8gY0-YV9tUsX5wosbU73w8Pl5qXw-nUoaB9m3nH9vZ-LF5IDPa-GqZZu6H9...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vulnerabilities\",\n  \"results\": [\n    {\n      \"attribution\": \"EPSS scores provided by FIRST.org Exploit Prediction Scoring System (https://www.first.org/epss).\",\n      \"collected_at\": \"2026-12-27T14:59:20+00:00\",\n      \"cve_id\": \"CVE-2026-48282\",\n      \"epss_percentile\": 0.99958,\n      \"epss_score\": 0.99818,\n      \"license\": \"FIRST-EPSS-Public\",\n      \"platform\": \"vulnerabilities\",\n      \"rank\": 1,\n      \"score_date\": \"2026-12-27\",\n      \"source\": \"epss\",\n      \"total_count\": 882\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of vulnerability records returned in the current response page. |\n| `next_page_token` | Opaque cursor string passed to retrieve the next page of results. |\n| `pagination.has_more` | Boolean indicator showing whether additional result pages remain. |\n| `results[].cve_id` | Standard Common Vulnerabilities and Exposures identifier assigned to the flaw. |\n| `results[].epss_score` | Calculated probability of the vulnerability being exploited, ranging from 0 to 1. |\n| `results[].epss_percentile` | Relative percentile ranking of the CVE score compared to all other scored vulnerabilities. |\n| `results[].rank` | Numerical position of the CVE sorted from highest to lowest score for the day. |\n| `results[].score_date` | Calendar date in YYYY-MM-DD format on which the evaluation was conducted. |\n\n## Notes\n\n- The date parameter accepts YYYY-MM-DD values on or after 2021-04-14 and defaults to the latest available day when omitted.\n- The min_score filter defaults to 0.9 and accepts string values between 0 and 0.9999.\n- To paginate, provide the next_page_token value as page_token while leaving all other request parameters unchanged.\n- The final page of results omits next_page_token and sets pagination.has_more to false.\n\n## Pricing\n\n$0.025188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vulnerabilities/epss-top",
+  "created_at": "2026-12-27T14:37:12.16Z"
+}

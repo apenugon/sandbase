@@ -1,0 +1,85 @@
+{
+  "name": "natural-hazards/aviation-hazards",
+  "display_name": "Natural Hazards Aviation Weather Hazards",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "List active SIGMET and AIRMET advisories or nearby pilot weather reports filtered by hazard type, bulletin scope, or airport station code.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/aviation-hazards"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 200,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 200). Billed per block of 200 rows."
+      },
+      "hazard": {
+        "type": "string",
+        "description": "Hazard code such as TS, TURB, ICE, VA or CONVECTIVE; not for pilot_reports."
+      },
+      "station": {
+        "type": "string",
+        "description": "ICAO code of the airport to search around, such as KORD; required for pilot_reports and only used there."
+      },
+      "bulletin": {
+        "type": "string",
+        "description": "international for SIGMETs worldwide (default), us for US SIGMETs and AIRMETs, or pilot_reports, which needs station."
+      },
+      "radius_nm": {
+        "type": "string",
+        "description": "Distance from station in nautical miles, 1 to 500; 200 when left out. Only for pilot_reports."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.058791 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 200) * 1.0)) / 200.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.058791,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.058791
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.058791
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Aviation Weather Hazards API\n\nThis endpoint provides active SIGMET and AIRMET weather advisories worldwide or within the United States, as well as pilot reports around a specified airport. Queries accept filters for bulletin category, specific hazard codes, and airport distance radiuses. Responses supply raw message transcripts alongside structured altitude ranges and validity intervals.\n\n## Use cases\n\n- Monitoring active volcanic ash and turbulence SIGMET advisories across international flight information regions.\n- Retrieving local pilot weather reports within a defined nautical mile radius of a destination airport.\n- Displaying convective and icing warnings on an informational aviation operations display.\n- Checking altitude floors and ceilings for weather restrictions during preliminary route reviews.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/aviation-hazards\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `bulletin` | string | No | international for SIGMETs worldwide (default), us for US SIGMETs and AIRMETs, or pilot_reports, which needs station. |\n| `hazard` | string | No | Hazard code such as TS, TURB, ICE, VA or CONVECTIVE; not for pilot_reports. |\n| `radius_nm` | string | No | Distance from station in nautical miles, 1 to 500; 200 when left out. Only for pilot_reports. |\n| `station` | string | No | ICAO code of the airport to search around, such as KORD; required for pilot_reports and only used there. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 200). Billed per block of 200 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"aviation_hazards\",\n  \"count\": 140,\n  \"platform\": \"natural_hazards\",\n  \"results\": [\n    {\n      \"attribution\": \"Aviation weather data from NOAA Aviation Weather Center (https://aviationweather.gov); for informational reference, not an official flight briefing product.\",\n      \"base_ft\": 0,\n      \"bulletin\": \"international\",\n      \"collected_at\": \"2026-12-27T14:53:54+00:00\",\n      \"fir_id\": \"WAAF\",\n      \"fir_name\": \"WAAF UJUNG PANDANG\",\n      \"hazard\": \"VA\",\n      \"icao\": \"WAAA\",\n      \"license\": \"US-Public-Domain\",\n      \"platform\": \"natural_hazards\",\n      \"qualifier\": \"ERUPTION MT IBU\",\n      \"rank\": 1,\n      \"raw_text\": \"WVID21 WAAA 270900\\nWAAF SIGMET 14 VALID 270900/271500 WAAA- WAAF UJUNG PANDANG FIR VA\\nERUPTION MT IBU PSN N0129 E12738 VA CLD OBS AT 0840Z WI N0128 E12742\\n- ...\",\n      \"source\": \"noaa_awc\",\n      \"top_ft\": 7000,\n      \"total_count\": 140,\n      \"valid_from_at\": \"2026-12-27T09:00:00+00:00\",\n      \"valid_to_at\": \"2026-12-27T15:00:00+00:00\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of hazard records returned in the current response. |\n| `results[].hazard` | Code identifying the weather hazard type, such as VA for volcanic ash or TS for thunderstorms. |\n| `results[].fir_name` | Name of the Flight Information Region covering the airspace affected by the advisory. |\n| `results[].base_ft` | Lower altitude boundary of the reported hazard in feet. |\n| `results[].top_ft` | Upper altitude boundary of the reported hazard in feet. |\n| `results[].valid_from_at` | Timestamp indicating when the advisory takes effect in ISO 8601 format. |\n| `results[].valid_to_at` | Timestamp indicating when the advisory expires in ISO 8601 format. |\n| `results[].raw_text` | Unparsed alphanumeric text string of the weather bulletin. |\n\n## Notes\n\n- Querying pilot reports requires setting bulletin to pilot_reports and specifying an ICAO airport code in station.\n- Pagination is not supported; each query returns up to 200 items in a single response.\n- The hazard parameter filters for codes like TS, TURB, ICE, VA, or CONVECTIVE, but does not apply when querying pilot reports.\n\n## Pricing\n\n$0.058791 per block of 200 rows: the default 200 rows cost $0.058791, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/aviation-hazards",
+  "created_at": "2026-12-27T13:18:38.86Z"
+}

@@ -1,0 +1,81 @@
+{
+  "name": "natural-hazards/natural-events",
+  "display_name": "Natural Hazards Natural Events",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "List active and concluded natural hazard events including wildfires, storms, volcanoes, and sea ice. Filter by category, open or closed status, and historical lookback windows up to 365 days.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/natural-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "days": {
+        "type": "integer",
+        "description": "How many days to look back, 1 to 365; 30 when left out."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 50). Billed per block of 50 rows."
+      },
+      "status": {
+        "type": "string",
+        "description": "open for ongoing events (default) or closed for events that ended."
+      },
+      "category": {
+        "type": "string",
+        "description": "Event category from event_categories; wildfires, volcanoes, severeStorms, seaLakeIce and floods usually have events."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.048 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 50) * 1.0)) / 50.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.048,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.048
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.048
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Natural Events API\n\nThis endpoint returns records of natural hazard events around the globe with coordinates, timestamps, and magnitude measurements. Optional query parameters allow filtering by event category, open or closed status, and day lookback window. Each record includes links to external sources and tracking identifiers.\n\n## Use cases\n\n- Plotting active wildfires and tropical storms on geographic map interfaces.\n- Tracking iceberg locations and sea ice extent in polar waters.\n- Auditing regional natural hazard occurrences across the preceding 365 days.\n- Informing environmental research tools with recent flood and volcanic activity records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/natural-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Event category from event_categories; wildfires, volcanoes, severeStorms, seaLakeIce and floods usually have events. |\n| `days` | integer | No | How many days to look back, 1 to 365; 30 when left out. |\n| `status` | string | No | open for ongoing events (default) or closed for events that ended. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 50). Billed per block of 50 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"natural_events\",\n  \"count\": 33,\n  \"platform\": \"natural_hazards\",\n  \"results\": [\n    {\n      \"attribution\": \"Natural event index from NASA EONET (https://eonet.gsfc.nasa.gov); original source links provided per event; not an official NASA product.\",\n      \"categories\": [\n        \"severeStorms\"\n      ],\n      \"category_labels\": [\n        \"Severe Storms\"\n      ],\n      \"collected_at\": \"2026-12-27T14:53:48+00:00\",\n      \"event_id\": \"EONET_27376\",\n      \"is_closed\": false,\n      \"latest_event_at\": \"2026-12-25T06:00:00+00:00\",\n      \"latitude\": -15.3,\n      \"license\": \"CC0-1.0\",\n      \"longitude\": -148.9,\n      \"magnitude_unit\": \"kts\",\n      \"magnitude_value\": 35,\n      \"platform\": \"natural_hazards\",\n      \"rank\": 1,\n      \"source\": \"nasa_eonet\",\n      \"source_links\": [\n        {\n          \"id\": \"JTWC\",\n          \"url\": \"https://www.metoc.navy.mil/jtwc/products/sh0827.tcw\"\n        }\n      ],\n      \"title\": \"Tropical Cyclone 08P\",\n      \"url\": \"https://eonet.gsfc.nasa.gov/api/v3/events/EONET_27376\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].event_id` | Unique identifier assigned to the event. |\n| `results[].title` | Descriptive name of the natural event. |\n| `results[].categories[]` | Category identifier associated with the hazard type. |\n| `results[].category_labels[]` | Human-readable label for the event category. |\n| `results[].latitude` | Latitude coordinate where the event was recorded. |\n| `results[].longitude` | Longitude coordinate where the event was recorded. |\n| `results[].magnitude_value` | Numeric magnitude or size recorded for the event. |\n| `results[].magnitude_unit` | Unit of measurement applied to the magnitude value. |\n| `results[].is_closed` | Flag indicating whether the event has ended. |\n| `results[].source_links[].url` | Web address for original source documentation of the event. |\n\n## Notes\n\n- The limit parameter accepts integers from 1 to 50, with a maximum of 50 results per call and no pagination.\n- The days parameter defaults to 30 and accepts values between 1 and 365.\n- The status parameter defaults to open for active hazards and can be set to closed for ended events.\n\n## Pricing\n\n$0.048 per block of 50 rows: the default 50 rows cost $0.048, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/natural-events",
+  "created_at": "2026-12-27T13:19:56.131Z"
+}

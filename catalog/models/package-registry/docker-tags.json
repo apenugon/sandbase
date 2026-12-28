@@ -1,0 +1,67 @@
+{
+  "name": "package-registry/docker-tags",
+  "display_name": "Package Registry Docker Image Tags",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "List image tags, digests, and architecture metadata for a Docker Hub repository.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/docker-tags"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "repository"
+    ],
+    "properties": {
+      "tag": {
+        "type": "string",
+        "description": "Only tags whose name contains this text, such as alpine or 3.13. Optional."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "repository": {
+        "type": "string",
+        "example": "nginx",
+        "description": "Docker Hub image such as grafana/grafana; official images can be written as just nginx. A hub.docker.com link also works. An image that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Package Registry Docker Image Tags API\n\nThis endpoint returns tags associated with a specified Docker Hub image, ordered with the most recently updated tags first. It requires an image repository identifier or URL and supports optional filtering by tag name. Each response includes 20 tags per page alongside image size, digest, and architecture details.\n\n## Use cases\n\n- Find available image tags for a specific base image before configuring container builds.\n- Filter repository tags to locate releases targeted to specific distributions like Alpine.\n- Check supported hardware architectures and operating systems for third-party container images.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/docker-tags\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"repository\": \"nginx\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `repository` | string | Yes | Docker Hub image such as grafana/grafana; official images can be written as just nginx. A hub.docker.com link also works. An image that does not exist returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `tag` | string | No | Only tags whose name contains this text, such as alpine or 3.13. Optional. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"docker_tags\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.xF5ov7U411fTz1VyVdTd-EBiWEraFcqb1SSJBcKKIxF16GCnd81BVvXPJK_6bNyBb5rohsPOPcxg61oXkScjUcfzWsbnBhkvT5afJBgvQr--jUQJCY7f0nWhmERPuOnL766gF0Q_Da4nnSt7cf8HAefll...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"package_registry\",\n  \"results\": [\n    {\n      \"architectures\": [\n        \"386\"\n      ],\n      \"attribution\": \"Public repository metadata from Docker Hub v2 API (https://hub.docker.com/v2/).\",\n      \"collected_at\": \"2026-12-27T14:54:37+00:00\",\n      \"digest\": \"sha256:ce19b4fca0fc70ae4e03b71d56d3be6703f458e6a778ce87c7380b37550be5e5\",\n      \"license\": \"Public-Registry-Metadata\",\n      \"operating_systems\": [\n        \"linux\"\n      ],\n      \"platform\": \"package_registry\",\n      \"pulled_at\": \"2026-12-27T14:52:19+00:00\",\n      \"pushed_at\": \"2026-12-24T07:52:17+00:00\",\n      \"rank\": 1,\n      \"repository\": \"library/nginx\",\n      \"size_bytes\": 75901261,\n      \"source\": \"docker_hub\",\n      \"status\": \"active\",\n      \"tag\": \"stable-trixie-perl\",\n      \"total_count\": 1465,\n      \"updated_at\": \"2026-12-24T07:52:17+00:00\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].tag` | Name of the container image tag. |\n| `results[].digest` | SHA256 digest identifying the specific image manifest. |\n| `results[].size_bytes` | Total size of the image layers in bytes. |\n| `results[].architectures[]` | Hardware CPU architectures supported by the image tag. |\n| `results[].operating_systems[]` | Operating systems compatible with the image tag. |\n| `results[].pushed_at` | ISO timestamp indicating when the tag was uploaded. |\n| `results[].updated_at` | ISO timestamp indicating when the tag record was last modified. |\n| `next_page_token` | Opaque string passed into page_token to retrieve the subsequent batch of tags. |\n\n## Notes\n\n- Official images can be specified as a single name like nginx, while community images require the user/repo format such as grafana/grafana.\n- Each request delivers up to 20 results ordered by the latest updated timestamp.\n- To read subsequent pages, pass next_page_token into page_token without modifying any other parameters.\n- Repositories that do not exist return an empty results list.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/docker-tags",
+  "created_at": "2026-12-27T13:22:19.019Z"
+}

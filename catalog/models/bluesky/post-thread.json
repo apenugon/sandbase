@@ -1,0 +1,63 @@
+{
+  "name": "bluesky/post-thread",
+  "display_name": "Bluesky Post and Reply Thread",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "Retrieve a Bluesky post along with its full public reply tree using a post link or AT URI. Supports limiting the total number of returned entries.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/post-thread"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+        "description": "The post for post_thread: a link such as https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l or its at:// URI; the id or url of a user_posts row works as it is."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00225)",
+    "formula_variables": [],
+    "reference_price": 0.00225,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00225
+      }
+    ]
+  },
+  "readme": "# Bluesky Post and Reply Thread API\n\nThis endpoint retrieves a single Bluesky post and all connected public replies in a single response without pagination. The initial result contains the root post, followed by nested replies that reference parent identifiers and hierarchy depth. Requests require a Bluesky post URL or AT URI, alongside an optional limit parameter.\n\n## Use cases\n\n- Reconstruct full conversation threads for sentiment analysis and topic modeling.\n- Track user feedback and reaction metrics across every branch of a discussion.\n- Archive public conversations and nested commentary originating from a specific post.\n- Detect influential community replies within high-engagement threads.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/post-thread\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The post for post_thread: a link such as https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l or its at:// URI; the id or url of a user_posts row works as it is. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_thread\",\n  \"count\": 515,\n  \"platform\": \"bluesky\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka\",\n      \"author_id\": \"did:plc:z72i7hdynmk6r22z27h6tvur\",\n      \"author_name\": \"Bluesky\",\n      \"author_url\": \"https://bsky.app/profile/bsky.app\",\n      \"author_username\": \"bsky.app\",\n      \"bookmark_count\": 303,\n      \"comment_count\": 8817,\n      \"depth\": 0,\n      \"id\": \"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l\",\n      \"is_quote\": false,\n      \"is_reply\": false,\n      \"is_repost\": false,\n      \"lang\": \"en\",\n      \"like_count\": 63929,\n      \"platform\": \"bluesky\",\n      \"posted_at\": \"2024-10-17T07:06:51.491000+00:00\",\n      \"quote_count\": 734,\n      \"repost_count\": 9589,\n      \"text\": \"👋  Bluesky is an open social network that gives creators independence from platforms, developers the freedom to build, and users a choice in their experience...\",\n      \"thread_reply_count\": 514,\n      \"url\": \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of items returned in the results array. |\n| `results[].id` | The AT URI identifier of the post or reply. |\n| `results[].depth` | The nesting level within the conversation tree, where 0 is the root post. |\n| `results[].parent_id` | The AT URI of the post or reply that this item answers. |\n| `results[].thread_reply_count` | The total number of replies in the tree, reported on the root post. |\n| `results[].text` | The textual body content of the post or reply. |\n| `results[].author_username` | The handle of the account that authored the item. |\n| `results[].like_count` | The total number of likes received by the item. |\n\n## Notes\n\n- Accepts standard bsky.app web links or at:// URIs as the post URL parameter.\n- The root post always appears first in the results array at depth 0.\n- The full reply tree returns in a single request without pagination.\n- Setting the limit parameter truncates results to the specified count without changing response structure.\n\n## Pricing\n\n$0.00225 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/post-thread",
+  "created_at": "2026-12-27T12:49:06.556Z"
+}

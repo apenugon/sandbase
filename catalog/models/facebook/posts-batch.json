@@ -1,0 +1,70 @@
+{
+  "name": "facebook/posts-batch",
+  "display_name": "Facebook Posts in Bulk",
+  "type": "api",
+  "vendor": "Facebook",
+  "vendor_slug": "facebook",
+  "description": "Retrieve content, author details, and engagement metrics for multiple Facebook posts using an array of post links.",
+  "tags": [
+    "api",
+    "facebook",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "facebook",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/facebook/posts-batch"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "urls"
+    ],
+    "properties": {
+      "urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "https://www.facebook.com/natgeo/posts/pfbid0HU3KcPLayjw7oP31PnVBx5wVtyfxCnzgjhZjBY9ZZKkS5uZV1Ri9StyRJ5NxerQPl"
+        ],
+        "description": "Facebook post links for posts_batch, as an array of up to 20 entries; a comma-separated string is not accepted. Each entry is the link to one post: /posts/, /permalink/, /reel/, /videos/, /watch/?v=, /photo and /share/ links all work, as do m.facebook.com and fb.watch short links. Page, group home and Ad Library links are not posts. List each post once. A request with an unrecognized entry, a duplicate or more than 20 entries is rejected with a 422. Billed per post; posts not found (deleted, visible to friends only, wrong link) are listed in missed."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.max(1.0, len(params.urls ?? []) * 1.0))",
+    "formula_variables": [
+      "params.urls"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Facebook Posts in Bulk API\n\nThis endpoint returns metadata, text content, author profiles, and engagement metrics for public Facebook posts. You provide an array of up to 20 post URLs, including standard posts, reels, videos, photos, or mobile links. The response provides comment numbers, share counts, timestamps, and reaction breakdowns for each found entry.\n\n## Use cases\n\n- Track engagement metrics like likes, shares, and comments across specific campaign posts.\n- Collect post text and author metadata for archival and sentiment analysis.\n- Inspect reaction breakdowns to evaluate public response across emotions like love, haha, and wow.\n- Monitor multiple video, reel, or photo URLs in batches to gather current interaction counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/facebook/posts-batch\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"urls\": [\"https://www.facebook.com/natgeo/posts/pfbid0HU3KcPLayjw7oP31PnVBx5wVtyfxCnzgjhZjBY9ZZKkS5uZV1Ri9StyRJ5NxerQPl\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `urls` | array<string> | Yes | Facebook post links for posts_batch, as an array of up to 20 entries; a comma-separated string is not accepted. Each entry is the link to one post: /posts/, /permalink/, /reel/, /videos/, /watch/?v=, /photo and /share/ links all work, as do m.facebook.com and fb.watch short links. Page, group home and Ad Library links are not posts. List each post once. A request with an unrecognized entry, a duplicate or more than 20 entries is rejected with a 422. Billed per post; posts not found (deleted, visible to friends only, wrong link) are listed in missed. |\n| `limit` | integer | No | The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"posts_batch\",\n  \"count\": 1,\n  \"platform\": \"facebook\",\n  \"results\": [\n    {\n      \"audience_type\": \"public\",\n      \"author_avatar_url\": \"https://scontent-lga3-3.xx.fbcdn.net/v/t39.30808-1/475979419_1182307929933302_8257114326919725462_n.jpg?stp=cp0_dst-jpg_tt6&cstp=mx400x400&ctp=s50x50&_nc_cat...\",\n      \"author_id\": \"100044623170418\",\n      \"author_name\": \"National Geographic\",\n      \"author_url\": \"https://www.facebook.com/natgeo\",\n      \"author_username\": \"natgeo\",\n      \"comment_count\": 398,\n      \"id\": \"1724864702344286\",\n      \"input\": \"https://www.facebook.com/natgeo/posts/pfbid0HU3KcPLayjw7oP31PnVBx5wVtyfxCnzgjhZjBY9ZZKkS5uZV1Ri9StyRJ5NxerQPl\",\n      \"is_paid_partnership\": false,\n      \"like_count\": 259,\n      \"platform\": \"facebook\",\n      \"posted_at\": \"2026-11-16T17:10:16+00:00\",\n      \"reactions\": {\n        \"care\": 1,\n        \"haha\": 37,\n        \"like\": 204,\n        \"love\": 13,\n        \"wow\": 4\n      },\n      \"share_count\": 29,\n      \"text\": \"What's the weirdest thing your pet has ever brought home?\",\n      \"url\": \"https://www.facebook.com/natgeo/posts/pfbid02MByHSrx4Ua14q5amGdMSNg778ByF2T4vAeojJB3UTEDXsgFja7u52GPYNfjkXL6Nl\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the post. |\n| `results[].author_name` | Display name of the profile or page that posted the content. |\n| `results[].text` | Text caption or message body of the post. |\n| `results[].posted_at` | Timestamp of when the post appeared, in ISO 8601 format. |\n| `results[].like_count` | Total count of standard likes on the post. |\n| `results[].comment_count` | Total count of comments on the post. |\n| `results[].share_count` | Total count of shares for the post. |\n| `results[].reactions.haha` | Total count of haha reactions on the post. |\n\n## Notes\n\n- Accepts an array of up to 20 post URLs per request; requests with duplicates, unrecognized formats, or more than 20 entries return a 422 error.\n- Supported URL types include /posts/, /permalink/, /reel/, /videos/, /watch/?v=, /photo, /share/, m.facebook.com, and fb.watch short links.\n- Links pointing to page homes, group timelines, or Ad Library pages are not accepted.\n\n## Pricing\n\n$0.002084 per item in `urls`. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/facebook/posts-batch",
+  "created_at": "2026-12-27T13:05:01.914Z"
+}

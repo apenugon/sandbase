@@ -1,0 +1,86 @@
+{
+  "name": "crypto-news/search",
+  "display_name": "Crypto News Article Search",
+  "type": "api",
+  "vendor": "Crypto News",
+  "vendor_slug": "crypto-news",
+  "description": "Search cryptocurrency news articles by keyword, ordered from newest to oldest. Returns headlines, summaries, URLs, timestamps, and source outlets.",
+  "tags": [
+    "api",
+    "crypto-news",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-news",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-news/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "bitcoin ETF",
+        "description": "Search words for search, 2 to 100 characters, such as bitcoin ETF; results are ordered from newest to oldest."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007209 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.007209,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.007209
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.007209
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.036045
+      }
+    ]
+  },
+  "readme": "# Crypto News Article Search API\n\nThis endpoint searches news articles across cryptocurrency news platforms using text keywords. Results return in reverse chronological order with article summaries and direct links. Requests require a keyword string and accept optional pagination tokens and item limits.\n\n## Use cases\n\n- Monitor media coverage and breaking headlines for specific cryptocurrency tokens or protocols.\n- Track regulatory filings and ETF developments across major crypto journalism outlets.\n- Aggregate recent industry news summaries into a centralized market intelligence dashboard.\n- Collect chronological text excerpts for cryptocurrency sentiment analysis pipelines.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-news/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"bitcoin ETF\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words for search, 2 to 100 characters, such as bitcoin ETF; results are ordered from newest to oldest. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.QwGhmWF-C_RWCDz5huE9S9d7QHquRuO_XB7WGXEJqs3Cp-8nVk4S_VHmPYGDKkQ4hT0eyhsxfhvtrWf8IiSLx8hnY-VGLvfTqRAmRhMK1S7eejRd1POOuHU8iHDleJbbd_6heU3BuZAUjl9JndoCyOpzJ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_news\",\n  \"results\": [\n    {\n      \"platform\": \"crypto_news\",\n      \"project_name\": null,\n      \"published_at\": \"2026-12-27T13:04:56+00:00\",\n      \"source\": \"CRYPTOSLATE\",\n      \"summary\": \"Bitcoin’s 2.05% drop on Coinbase between the early close and the funds’ usual valuation time could explain most of the reported premiums.\",\n      \"title\": \"Why Grayscale’s Bitcoin ETFs showed premiums above 2% on Christmas Eve\",\n      \"url\": \"https://cryptoslate.com/why-grayscales-bitcoin-etfs-showed-premiums-above-2-on-christmas-eve/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of article records returned in the current response. |\n| `next_page_token` | Cursor string to pass in the next request to fetch the following page of results. |\n| `pagination.has_more` | Indicates whether additional matching articles exist beyond the current page. |\n| `results[].title` | Headline of the news article. |\n| `results[].summary` | Short text excerpt summarizing the article content. |\n| `results[].source` | Name of the news outlet that released the article. |\n| `results[].published_at` | Timestamp showing when the article appeared, formatted in ISO 8601. |\n| `results[].url` | Direct web link to the full article on the source website. |\n| `results[].project_name` | Associated cryptocurrency project name if detected, otherwise null. |\n\n## Notes\n\n- The keyword parameter accepts a string between 2 and 100 characters.\n- The limit parameter controls the number of results per page, ranging from 1 to 100 with a default of 20.\n- To retrieve subsequent pages, pass the returned next_page_token into page_token while keeping other parameters identical.\n- Each page token remains valid for 24 hours, and the final page omits the next_page_token field.\n\n## Pricing\n\n$0.007209 per block of 20 rows: the default 20 rows cost $0.007209, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-news/search",
+  "created_at": "2026-12-27T12:52:19.294Z"
+}

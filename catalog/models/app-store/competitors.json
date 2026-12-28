@@ -1,0 +1,66 @@
+{
+  "name": "app-store/competitors",
+  "display_name": "App Store Competitor Overlap",
+  "type": "api",
+  "vendor": "App Store",
+  "vendor_slug": "app-store",
+  "description": "List competing iOS app IDs and keyword-overlap metrics for a specified application in the US App Store.",
+  "tags": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/app-store/competitors"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum."
+      },
+      "app_id": {
+        "type": "string",
+        "description": "Specifies Apple's numeric app identifier, such as the digits after id in an application link. You can also pass a full App Store app URL, and the platform will extract the numeric ID. Do not pass a Bundle ID in com.example.app format."
+      },
+      "country": {
+        "type": "string",
+        "description": "Storefront for competitors. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017271)",
+    "formula_variables": [],
+    "reference_price": 0.017271,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017271
+      }
+    ]
+  },
+  "readme": "# App Store Competitor Overlap API\n\nThis endpoint returns competitor app identifiers and keyword-overlap statistics for a specified iOS application. It requires a numeric Apple app ID or a standard App Store product URL. The returned data covers the US storefront and contains numeric IDs and overlap metrics rather than app names.\n\n## Use cases\n\n- Identify direct keyword competitors for a target iOS application in the US storefront.\n- Measure the degree of search keyword overlap between an app and adjacent market alternatives.\n- Extract competitor app IDs for batch input into app detail lookups.\n- Track competitor rank correlation based on search overlap figures.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/app-store/competitors\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_id\": \"389801252\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_id` | string | Yes | Specifies Apple's numeric app identifier, such as the digits after id in an application link. You can also pass a full App Store app URL, and the platform will extract the numeric ID. Do not pass a Bundle ID in com.example.app format. |\n| `country` | string | No | Storefront for competitors. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs. |\n| `limit` | integer | No | The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum. |\n\n## Notes\n\n- Accepts a numeric Apple ID or a full App Store URL, but rejects reverse-domain bundle IDs.\n- Coverage is restricted to the US storefront; leave country blank or set it to us.\n- The limit parameter accepts values from 1 to 100 and caps any higher number at 100.\n\n## Pricing\n\n$0.017271 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/app-store/competitors",
+  "created_at": "2026-12-27T12:47:26.432Z"
+}

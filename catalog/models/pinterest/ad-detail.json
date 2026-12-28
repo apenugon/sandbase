@@ -1,0 +1,58 @@
+{
+  "name": "pinterest/ad-detail",
+  "display_name": "Pinterest Ad Details",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Retrieve targeting criteria, estimated reach, and creative metadata for a specific Pinterest advertisement using its numeric ad ID.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/ad-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "ad_id"
+    ],
+    "properties": {
+      "ad_id": {
+        "type": "string",
+        "description": "The id of an ads row (a numeric string)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest Ad Details API\n\nThis endpoint returns detailed metadata for a Pinterest ad, including advertiser identity, creative assets, and targeting demographics. It requires a valid numeric ad identifier. The response provides geographic reach estimates, target age brackets, and gender targeting criteria.\n\n## Use cases\n\n- Analyze competitor ad targeting criteria including target countries and age groups on Pinterest.\n- Monitor estimated reach ranges for commercial campaigns operating across EU territories.\n- Verify advertiser names and creative assets for brand compliance reviews.\n- Archive ad metadata and snapshot timestamps for advertising intelligence databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/ad-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ad_id\": \"4598808636507155712\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ad_id` | string | Yes | The id of an ads row (a numeric string). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ad_detail\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"advertiser_names\": [\n      \"Glided - Premium Handyhüllen\"\n    ],\n    \"age_buckets\": [\n      \"18+\"\n    ],\n    \"collected_at\": \"2026-12-27T18:15:35+00:00\",\n    \"countries\": [\n      \"Germany\"\n    ],\n    \"genders\": [\n      \"UNSPECIFIED\"\n    ],\n    \"has_excluded_locations\": false,\n    \"has_keywords\": false,\n    \"has_negative_keywords\": false,\n    \"id\": \"4598808636507155712\",\n    \"image_url\": \"https://i.pinimg.com/474x/97/1f/25/971f25dced9e233e4e730a4b0957129f.jpg\",\n    \"is_commercial\": true,\n    \"is_local_inventory\": false,\n    \"platform\": \"pinterest\",\n    \"reach_by_country\": {\n      \"Germany\": \"0 - 10000\"\n    },\n    \"reach_eu_label\": \"0 - 10000\",\n    \"title\": \"Purple Water - iPhone 14 Plus Handyhülle - Tough case\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numeric identifier of the advertisement. |\n| `results.title` | The title or headline displayed on the ad creative. |\n| `results.advertiser_names[]` | Names of advertisers associated with the promotion. |\n| `results.age_buckets[]` | Target age demographics designated for the ad. |\n| `results.countries[]` | Target countries where the ad is distributed. |\n| `results.genders[]` | Target gender segments selected for the campaign. |\n| `results.image_url` | Direct URL pointing to the creative image. |\n| `results.reach_by_country` | Estimated reach ranges mapped by target country. |\n| `results.collected_at` | ISO 8601 timestamp indicating when the ad record was retrieved. |\n\n## Notes\n\n- The `ad_id` parameter must be supplied as a numeric string.\n- Reach figures are provided as estimated range intervals rather than exact counts.\n- Targeting arrays such as `countries` and `genders` vary depending on the advertiser's campaign configuration.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/ad-detail",
+  "created_at": "2026-12-27T14:19:43.756Z"
+}

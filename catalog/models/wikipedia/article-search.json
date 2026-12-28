@@ -1,0 +1,67 @@
+{
+  "name": "wikipedia/article-search",
+  "display_name": "Wikipedia Article Search",
+  "type": "api",
+  "vendor": "Wikipedia",
+  "vendor_slug": "wikipedia",
+  "description": "Search Wikipedia articles matching a keyword across language editions and get snippets, URLs, word counts, and relevance ranks.",
+  "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wikipedia/article-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "Singapore",
+        "description": "The words to search for in article_search, such as Singapore or Albert Einstein, up to 200 characters, searched in the language edition."
+      },
+      "language": {
+        "type": "string",
+        "description": "Wikipedia language code, such as en, zh, ja, de, fr or simple; English (en) when left out. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 articles per page; each page counts as one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.11975)",
+    "formula_variables": [],
+    "reference_price": 0.11975,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.11975
+      }
+    ]
+  },
+  "readme": "# Wikipedia Article Search API\n\nThis API retrieves Wikipedia articles matching a query string ordered by site relevance. It requires a search keyword and supports filtering by specific language editions. Each page returns up to 20 results with plain-text excerpts, article identifiers, and word counts.\n\n## Use cases\n\n- Retrieve Wikipedia page links and summaries for entity linking in data pipelines.\n- Compare total article counts for specific topics across different language editions.\n- Gather article lengths and timestamps to evaluate documentation depth on given subjects.\n- Display background reference snippets in research or education tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wikipedia/article-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"Singapore\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The words to search for in article_search, such as Singapore or Albert Einstein, up to 200 characters, searched in the language edition. |\n| `language` | string | No | Wikipedia language code, such as en, zh, ja, de, fr or simple; English (en) when left out. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 articles per page; each page counts as one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"article_search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.uHZ15ywdvkYWlzaltCWFgL0jezd7JoxXp18fU8grb-_Vuz4pskFlO4YA3aWo9Jnx4jYndDduDwe8_argj8i21c_vcpAe7Mci-FIa_mzI7sk2b8meaYuE25Bgbk7J_WrbV4Yx8AafRHrD0L3GC_Mkay5Qw...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"wikipedia\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T15:00:12+00:00\",\n      \"excerpt\": \"Singapore, officially the Republic of Singapore, is an island country and city-state in Southeast Asia. Its territory comprises a main island, over 60\",\n      \"id\": \"27318\",\n      \"language\": \"en\",\n      \"platform\": \"wikipedia\",\n      \"rank\": 1,\n      \"title\": \"Singapore\",\n      \"total_count\": 137631,\n      \"updated_at\": \"2026-12-22T02:56:10+00:00\",\n      \"url\": \"https://en.wikipedia.org/wiki/Singapore\",\n      \"word_count\": 27942\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique Wikipedia page identifier. |\n| `results[].title` | The title of the Wikipedia article. |\n| `results[].url` | The direct web address of the article. |\n| `results[].excerpt` | A plain-text snippet showing query matches from the article content. |\n| `results[].word_count` | The total word count of the article text. |\n| `results[].rank` | The relevance position of the article in the search results. |\n| `results[].total_count` | The overall number of matching articles reported by Wikipedia for the query. |\n| `results[].updated_at` | The timestamp when the article was last modified. |\n| `next_page_token` | A pagination string to provide as page_token to fetch the next set of results. |\n\n## Notes\n\n- The keyword parameter accepts query strings up to 200 characters.\n- Language defaults to en when omitted; valid codes include zh, ja, de, fr, or simple.\n- Each request returns up to 20 articles ordered by site relevance.\n- To retrieve the next page, pass next_page_token into page_token while keeping other parameters identical.\n\n## Pricing\n\n$0.11975 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wikipedia/article-search",
+  "created_at": "2026-12-27T13:42:13.656Z"
+}

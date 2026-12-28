@@ -494,6 +494,12 @@
    "owned_by": "moonshotai"
   },
   {
+   "id": "moonshotai/kimi-k3.2-flash",
+   "object": "model",
+   "created": 0,
+   "owned_by": "moonshotai"
+  },
+  {
    "id": "openai/gpt-4.1",
    "object": "model",
    "created": 0,

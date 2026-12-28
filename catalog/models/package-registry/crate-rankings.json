@@ -1,0 +1,60 @@
+{
+  "name": "package-registry/crate-rankings",
+  "display_name": "Package Registry Rust Crate Rankings",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "List top-ranked Rust crates from crates.io by all-time downloads, recent downloads, newest releases, or recent modifications.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/crate-rankings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "ranking": {
+        "type": "string",
+        "description": "Which list: most_downloaded of all time (default), trending for most downloaded recently, newest or changed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007188)",
+    "formula_variables": [],
+    "reference_price": 0.007188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007188
+      }
+    ]
+  },
+  "readme": "# Package Registry Rust Crate Rankings API\n\nThis endpoint returns ranking leaderboards for Rust crates from crates.io. Callers can select rankings by all-time downloads, trending velocity, newest additions, or recently changed packages. Each entry contains crate metadata, download counts, version details, and repository links.\n\n## Use cases\n\n- Track the most widely used dependencies across the Rust software ecosystem.\n- Discover newly registered crates gaining early traction.\n- Monitor active crates that recently released revisions.\n- Audit dependency popularity by comparing 90-day and all-time download counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/crate-rankings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ranking` | string | No | Which list: most_downloaded of all time (default), trending for most downloaded recently, newest or changed. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"crate_rankings\",\n  \"count\": 10,\n  \"platform\": \"package_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Rust crate metadata from crates.io API (https://crates.io/api/v1/), accessed within official <=1 req/s crawler policy with persistent local caching.\",\n      \"collected_at\": \"2026-12-27T14:54:28+00:00\",\n      \"created_at\": \"2018-10-29T14:28:15+00:00\",\n      \"description\": \"A Rust port of Google's SwissTable hash map\",\n      \"downloads_90d_count\": 1195580983,\n      \"downloads_count\": 3746530525,\n      \"license\": \"Public-Registry-Metadata\",\n      \"name\": \"hashbrown\",\n      \"newest_version\": \"0.17.2\",\n      \"platform\": \"package_registry\",\n      \"rank\": 1,\n      \"repository_url\": \"https://github.com/rust-lang/hashbrown\",\n      \"source\": \"crates\",\n      \"stable_version\": \"0.17.2\",\n      \"updated_at\": \"2026-11-22T01:08:02+00:00\",\n      \"url\": \"https://crates.io/crates/hashbrown\",\n      \"version\": \"0.17.2\",\n      \"version_count\": 57\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | The position of the crate within the selected ranking list. |\n| `results[].name` | The registered crate name on crates.io. |\n| `results[].description` | A brief summary of what the crate does. |\n| `results[].version` | The current version string for the crate. |\n| `results[].downloads_count` | The total lifetime download count for the crate. |\n| `results[].downloads_90d_count` | The download count recorded over the past 90 days. |\n| `results[].repository_url` | The web address of the source code repository. |\n| `results[].updated_at` | The ISO 8601 timestamp when the crate was last modified. |\n\n## Notes\n\n- Supported values for the `ranking` parameter are `most_downloaded`, `trending`, `newest`, and `changed`.\n- The default ranking list is `most_downloaded` if the parameter is omitted.\n- The `limit` parameter accepts an integer of 1 or greater to restrict how many results return from the standard top 10 list.\n\n## Pricing\n\n$0.007188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/crate-rankings",
+  "created_at": "2026-12-27T13:22:00.944Z"
+}

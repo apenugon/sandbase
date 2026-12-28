@@ -1,0 +1,59 @@
+{
+  "name": "substack/profile",
+  "display_name": "Substack Creator Profile Details",
+  "type": "api",
+  "vendor": "Substack",
+  "vendor_slug": "substack",
+  "description": "Look up account metadata, follower counts, and associated newsletters for any Substack author using their handle or profile URL.",
+  "tags": [
+    "api",
+    "substack",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "substack",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/substack/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "astralcodexten",
+        "description": "Specifies the target creator handle for profile or notes, accepted as a plain handle (with optional @ prefix) or a full substack.com/@user link. The notes action fetches short creator changes rather than long-form publication posts."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Substack Creator Profile Details API\n\nThis endpoint returns public metadata for a Substack user profile, including follower metrics, account registration timestamps, and newsletter affiliations. It requires a creator handle or a full profile link. Reader metrics such as subscriber counts appear only when explicitly displayed by the account owner.\n\n## Use cases\n\n- Track creator follower metrics over time to evaluate audience growth.\n- Identify all newsletters and blogs administered by a specific author.\n- Verify creator identity details and account registration dates for directory listings.\n- Enrich talent discovery databases with author display names and avatar links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/substack/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"astralcodexten\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the target creator handle for profile or notes, accepted as a plain handle (with optional @ prefix) or a full substack.com/@user link. The notes action fetches short creator changes rather than long-form publication posts. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"substack\",\n  \"results\": {\n    \"avatar_url\": \"https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fp...\",\n    \"created_at\": \"2021-04-16T05:06:04.745000+00:00\",\n    \"display_name\": \"Scott Alexander\",\n    \"follower_count\": 313050,\n    \"platform\": \"substack\",\n    \"profile_url\": \"https://substack.com/@astralcodexten\",\n    \"publications\": [\n      {\n        \"handle\": \"astralcodexten\",\n        \"name\": \"Astral Codex Ten\",\n        \"role\": \"admin\",\n        \"url\": \"https://www.astralcodexten.com\"\n      }\n    ],\n    \"user_id\": \"12009663\",\n    \"username\": \"astralcodexten\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.username` | The unique handle identifying the user on Substack. |\n| `results.display_name` | The public name shown on the creator's profile. |\n| `results.follower_count` | The exact number of accounts following this user. |\n| `results.created_at` | The timestamp indicating when the account was registered. |\n| `results.avatar_url` | The direct image link to the creator's profile avatar. |\n| `results.publications[].name` | The title of a newsletter associated with the account. |\n| `results.publications[].role` | The administrative standing of the author within the newsletter, such as admin. |\n| `results.publications[].url` | The web address for the newsletter homepage. |\n| `results.user_id` | The internal numerical identifier assigned to the user. |\n\n## Notes\n\n- The username input accepts a plain handle, an @-prefixed handle, or a full substack.com/@user profile URL.\n- The follower_count is exact, whereas subscriber counts are rounded and only returned if the creator chooses to display them publicly.\n- Subscriber counts measure audience size across newsletters rather than direct profile followers.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/substack/profile",
+  "created_at": "2026-12-27T14:32:38.446Z"
+}

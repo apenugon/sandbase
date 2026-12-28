@@ -1,0 +1,60 @@
+{
+  "name": "1688/enterprise-mall-products",
+  "display_name": "1688 Enterprise Procurement Mall Products",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List products from the 1688 enterprise procurement mall for a specific category or across all categories.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/enterprise-mall-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page; each page counts as one call."
+      },
+      "category_name": {
+        "type": "string",
+        "description": "A level-1 category name of the enterprise mall (the name on enterprise_mall_categories, in Chinese); leave it out for all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Enterprise Procurement Mall Products API\n\nThis endpoint returns items listed in the 1688 enterprise procurement mall, including product titles, prices in CNY, sales volumes, and image links. Queries accept an optional category name in Chinese and return up to 20 results per page.\n\n## Use cases\n\n- Track product rankings and sales figures across enterprise categories.\n- Monitor wholesale product price points and active service guarantees.\n- Extract product images and catalog titles for inventory analysis.\n- Identify items tagged as direct-sale or high-interest by buyers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/enterprise-mall-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_name` | string | No | A level-1 category name of the enterprise mall (the name on enterprise_mall_categories, in Chinese); leave it out for all. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"enterprise_mall_products\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.6yc4I8Gb-AFujXEWPH3oVh_S1F1D0D_x7ffJmBxF8RzewkYrxAOEncOSw_fv-S3lHMLNU6jaz6hBiJ4YayqNJme1kYZ2Inty34OBdp3vfoQzk-RgBJC4W0XOSidcNSjotUSnartFjFRm15epGgFjyymLz...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:46:12+00:00\",\n      \"currency\": \"CNY\",\n      \"id\": \"997682878971\",\n      \"image_urls\": [\n        \"https://cbu01.alicdn.com/img/ibank/O1CN011psj7Y1Xb1jjcCJHm_!!4140552941-0-cib.jpg\"\n      ],\n      \"platform\": \"1688\",\n      \"price\": 12,\n      \"rank\": 1,\n      \"sales_count\": 102807,\n      \"sales_count_label\": \"10w+\",\n      \"service_tags\": [\n        \"品质优选\"\n      ],\n      \"tags\": [\n        \"自营\"\n      ],\n      \"title\": \"利达妮浴室拖鞋女士新款卫生间速干防滑漏水居家居洗澡凉拖鞋男士\",\n      \"url\": \"https://detail.1688.com/offer/997682878971.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique product identifier on 1688. |\n| `results[].title` | Title of the product. |\n| `results[].price` | Product price in Chinese Yuan (CNY). |\n| `results[].sales_count` | Recorded sales count as an integer. |\n| `results[].rank` | Display position ranking of the product on the list. |\n| `results[].image_urls[]` | URL link to a product image. |\n| `results[].service_tags[]` | Service guarantee labels provided for the item. |\n| `results[].url` | Direct link to the product listing page on 1688. |\n| `next_page_token` | Cursor token used to request the next page of results. |\n\n## Notes\n\n- Set category_name to a valid level-1 category name in Chinese, or leave it empty to query all categories.\n- Each response contains up to 20 items per page.\n- To retrieve the next page, pass the value of next_page_token into page_token without altering other parameters.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/enterprise-mall-products",
+  "created_at": "2026-12-27T12:43:45.595Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/board-recent-pins",
+  "display_name": "Pinterest Board Latest Pins",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List recent pins from a Pinterest board using a board URL or path.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/board-recent-pins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.pinterest.com/pinterest/official-news/",
+        "description": "A board link, https://www.pinterest.com/<username>/<board>/; a relative path works too. Returns up to the 50 newest Pins, in one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Pinterest Board Latest Pins API\n\nThis endpoint returns up to 50 of the newest pins on a specific Pinterest board. It accepts a full Pinterest board URL or a relative path as input. Output records include pin captions, media URLs, author metadata, and engagement statistics.\n\n## Use cases\n\n- Track newly pinned content and visual assets across competitor boards.\n- Monitor engagement metrics such as saves and repins on specific brand boards.\n- Extract pin image URLs and external destination links for visual research.\n- Archive recent board posts, descriptions, and author information.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/board-recent-pins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.pinterest.com/pinterest/official-news/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A board link, https://www.pinterest.com/<username>/<board>/; a relative path works too. Returns up to the 50 newest Pins, in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"board_recent_pins\",\n  \"count\": 49,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i.pinimg.com/60x60_RS/1c/b5/61/1cb561c8e7b9c709f78d110a4b5f0863.jpg\",\n      \"author_follower_count\": 6278067,\n      \"author_id\": \"424605208526455283\",\n      \"author_name\": \"Pinterest\",\n      \"author_url\": \"https://www.pinterest.com/pinterest/\",\n      \"author_username\": \"pinterest\",\n      \"board_id\": \"424605139806979476\",\n      \"board_name\": \"Official news\",\n      \"board_url\": \"https://www.pinterest.com/pinterest/official-news/\",\n      \"collected_at\": \"2026-12-27T18:15:14+00:00\",\n      \"dominant_color\": \"#aa9e96\",\n      \"external_link\": \"https://www.pinterest.com/today/best/ideas-in-every-shape-and-size/113552/?utm_campaign=Consumer_InclusiveTech_Pinterest_US_Hero_972023&amp;utm_source=Pinterest\",\n      \"id\": \"424605071136961057\",\n      \"image_url\": \"https://i.pinimg.com/originals/dc/59/c7/dc59c78056607f0250deb7611d387731.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/dc/59/c7/dc59c78056607f0250deb7611d387731.jpg\"\n      ],\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"repin_count\": 55,\n      \"save_count\": 58,\n      \"source_domain\": \"pinterest.com\",\n      \"text\": \"Your favorite plus-size fashion tastemakers helped Pinterest develop new tech that champions diversity. Now you'll see more body shapes, sizes and skin tones...\",\n      \"url\": \"https://www.pinterest.com/pin/424605071136961057/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of pins returned in the response. |\n| `results[].id` | The unique identifier of the pin. |\n| `results[].text` | The caption or description text associated with the pin. |\n| `results[].image_url` | The direct URL to the primary image for the pin. |\n| `results[].save_count` | The number of times users have saved the pin. |\n| `results[].repin_count` | The number of times the pin has been repinned. |\n| `results[].board_name` | The display name of the board containing the pin. |\n| `results[].author_username` | The username of the Pinterest account that owns the board. |\n\n## Notes\n\n- Accepts either a full board URL or a relative board path.\n- Returns up to 50 of the newest pins in a single request.\n- Results contain engagement counts and direct links to pin media.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/board-recent-pins",
+  "created_at": "2026-12-27T17:35:44.607Z"
+}

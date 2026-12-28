@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/board-collaborators",
+  "display_name": "Pinterest Board Collaborators",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List the collaborators of a Pinterest group board using its URL or path. Returns user profile details, follower counts, and verification statuses for each contributor.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/board-collaborators"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.pinterest.com/bradytolbert/ceiling-treatments/",
+        "description": "A board link, https://www.pinterest.com/<username>/<board>/; a relative path works too. A board that is not a group board returns an empty result."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinterest Board Collaborators API\n\nThis endpoint retrieves user accounts that collaborate on a Pinterest group board. It requires a board URL or relative path and returns profile information including usernames, pin counts, and follower metrics. Single-user boards that are not group boards return an empty list.\n\n## Use cases\n\n- Identify influential creators co-managing shared niche boards.\n- Map collaborative networks between Pinterest accounts and partner brands.\n- Audit active contributors on company-owned group boards.\n- Track roster changes across industry group boards over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/board-collaborators\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.pinterest.com/bradytolbert/ceiling-treatments/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A board link, https://www.pinterest.com/<username>/<board>/; a relative path works too. A board that is not a group board returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"board_collaborators\",\n  \"count\": 1,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://i.pinimg.com/280x280_RS/91/f9/2b/91f92b4a680332582689ddc291763468.jpg\",\n      \"board_count\": 90,\n      \"collected_at\": \"2026-12-27T18:16:06+00:00\",\n      \"follower_count\": 532792,\n      \"is_private\": false,\n      \"is_verified\": true,\n      \"is_verified_merchant\": false,\n      \"name\": \"Emily Henderson\",\n      \"pin_count\": 58087,\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"url\": \"https://www.pinterest.com/em_henderson/\",\n      \"user_id\": \"66217194429612129\",\n      \"username\": \"em_henderson\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].username` | The account handle of the collaborator. |\n| `results[].user_id` | The unique numerical identifier for the collaborator's account. |\n| `results[].name` | The public display name of the collaborator. |\n| `results[].follower_count` | The total number of followers the collaborator has. |\n| `results[].pin_count` | The total number of pins saved by the collaborator across all boards. |\n| `results[].board_count` | The total number of boards belonging to the collaborator. |\n| `results[].is_verified` | Indicates whether the collaborator possesses a verified Pinterest account. |\n| `pagination.has_more` | Indicates whether more pages of collaborators exist. |\n| `next_page_token` | The token to supply in the page_token field for fetching subsequent results. |\n\n## Notes\n\n- The url parameter accepts both full URLs and relative board paths.\n- Standard non-group boards yield an empty results list.\n- To retrieve subsequent pages, pass the next_page_token value into page_token while keeping the board URL unchanged.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/board-collaborators",
+  "created_at": "2026-12-27T17:35:42.308Z"
+}

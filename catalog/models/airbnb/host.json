@@ -1,0 +1,59 @@
+{
+  "name": "airbnb/host",
+  "display_name": "Airbnb Host Profiles",
+  "type": "api",
+  "vendor": "Airbnb",
+  "vendor_slug": "airbnb",
+  "description": "Look up public host profile details, ratings, and listing references using an Airbnb host ID or user profile URL.",
+  "tags": [
+    "api",
+    "airbnb",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "airbnb",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/airbnb/host"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.airbnb.com/users/show/506220867",
+        "description": "Identifies the target resource based on the action: pass a /rooms/<property_id> URL or property ID for property_detail, reviews, or calendar, or a /users/show/<host_id> URL or host ID for host. Property and host identifiers are not interchangeable."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Airbnb Host Profiles API\n\nThis endpoint returns public metadata for an Airbnb host, including their bio, languages spoken, superhost status, overall rating, and review counts. It requires a valid host profile URL or numeric host identifier. The response also includes a sample list of property URLs managed by the host.\n\n## Use cases\n\n- Verify superhost badges and aggregate ratings for specific property operators.\n- Evaluate host portfolio scale by reading total listing counts and associated property links.\n- Extract host biographical text and spoken languages for hospitality research.\n- Monitor reputation metrics like review volumes and scores across multi-unit operators.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/airbnb/host\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.airbnb.com/users/show/506220867\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Identifies the target resource based on the action: pass a /rooms/<property_id> URL or property ID for property_detail, reviews, or calendar, or a /users/show/<host_id> URL or host ID for host. Property and host identifiers are not interchangeable. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"host\",\n  \"platform\": \"airbnb\",\n  \"results\": {\n    \"avatar_url\": \"https://a0.muscache.com/im/pictures/user/User/original/5880a965-c340-46b5-a4fa-da2cf076ecba.jpeg\",\n    \"id\": \"506220867\",\n    \"is_superhost\": false,\n    \"languages\": [\n      \"English\"\n    ],\n    \"listing_count\": 4,\n    \"listing_urls\": [\n      \"https://www.airbnb.com/rooms/854065432551935839\"\n    ],\n    \"name\": \"Riya\",\n    \"platform\": \"airbnb\",\n    \"rating\": 4.81,\n    \"rating_scale\": 5,\n    \"review_count\": 116,\n    \"text\": \"I along with my friend jagriti manage this property . We love being in mountains but miss the luxury and comfort of plains , so we built around on the model ...\",\n    \"url\": \"https://www.airbnb.com/users/show/506220867\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numerical identifier for the Airbnb host account. |\n| `results.name` | The public display name of the host. |\n| `results.is_superhost` | Boolean indicator showing whether the host holds Superhost status. |\n| `results.languages[]` | Languages listed by the host in their profile settings. |\n| `results.listing_count` | The total number of listings managed by the host. |\n| `results.listing_urls[]` | Web addresses for properties operated by this host, capped at 10 items. |\n| `results.rating` | The average review rating score across the host's listings. |\n| `results.review_count` | The total count of reviews accumulated by the host. |\n| `results.text` | The public bio or description provided on the host's profile. |\n\n## Notes\n\n- Accepts either a full user profile URL formatted as /users/show/<host_id> or a raw numeric host ID.\n- Host IDs and room property IDs are not interchangeable.\n- The listing_urls array returns at most 10 property URLs even when listing_count is higher.\n- The joined_at timestamp may be absent on certain profile requests.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/airbnb/host",
+  "created_at": "2026-12-27T12:45:59.415Z"
+}

@@ -1,0 +1,77 @@
+{
+  "name": "natural-hazards/tsunami-earthquakes",
+  "display_name": "Natural Hazards Earthquakes With Tsunami Flag",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "List earthquakes flagged by the USGS for potential oceanic association based on lookback days and minimum magnitude thresholds.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/tsunami-earthquakes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "days": {
+        "type": "integer",
+        "description": "How many days to look back, 1 to 730; 365 when left out."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 100 rows."
+      },
+      "min_magnitude": {
+        "type": "string",
+        "description": "Smallest magnitude, 0 to 10; 5 when left out."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.012
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Earthquakes With Tsunami Flag API\n\nThis endpoint retrieves seismic events marked with a tsunami flag from the USGS catalog. Users can filter events by setting a time window up to 730 days and choosing a minimum magnitude cutoff. Each record includes coordinates, depth, magnitude, intensity assessments, and alert indicators.\n\n## Use cases\n\n- Analyze historical seismic activity in oceanic trenches to assess regional hazard patterns.\n- Filter high-magnitude offshore seismic events for display on oceanographic research dashboards.\n- Correlate offshore tremor data with marine sensor stations during post-event evaluations.\n- Inspect global alert levels and ground shaking metrics for insurance risk exposure studies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/tsunami-earthquakes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `days` | integer | No | How many days to look back, 1 to 730; 365 when left out. |\n| `min_magnitude` | string | No | Smallest magnitude, 0 to 10; 5 when left out. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tsunami_earthquakes\",\n  \"count\": 20,\n  \"platform\": \"natural_hazards\",\n  \"results\": [\n    {\n      \"alert_level\": \"green\",\n      \"attribution\": \"Earthquake data provided by U.S. Geological Survey (https://earthquake.usgs.gov); not an official USGS product or endorsement.\",\n      \"collected_at\": \"2026-12-27T14:53:46+00:00\",\n      \"depth_km\": 118.503,\n      \"event_id\": \"us7000u7qu\",\n      \"event_type\": \"earthquake\",\n      \"has_tsunami_alert\": true,\n      \"latitude\": 52.2169,\n      \"license\": \"US-Public-Domain\",\n      \"longitude\": -174.9995,\n      \"magnitude\": 5.5,\n      \"magnitude_type\": \"mb\",\n      \"mmi\": 3.534,\n      \"occurred_at\": \"2026-12-21T20:47:04+00:00\",\n      \"place\": \"54 km W of Atka, Alaska\",\n      \"platform\": \"natural_hazards\",\n      \"rank\": 1,\n      \"significance\": 465,\n      \"source\": \"usgs\",\n      \"status\": \"reviewed\",\n      \"title\": \"M 5.5 - 54 km W of Atka, Alaska\",\n      \"total_count\": 20,\n      \"updated_at\": \"2026-12-26T20:57:05+00:00\",\n      \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7qu\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].event_id` | Unique identifier assigned to the earthquake by the monitoring network. |\n| `results[].magnitude` | Reported magnitude value of the seismic event. |\n| `results[].place` | Text description of the geographic location relative to nearby landmarks. |\n| `results[].latitude` | Latitude coordinate of the earthquake epicenter in decimal degrees. |\n| `results[].longitude` | Longitude coordinate of the earthquake epicenter in decimal degrees. |\n| `results[].depth_km` | Depth of the earthquake hypocenter in kilometers. |\n| `results[].has_tsunami_alert` | Boolean indicator showing whether the event carries a tsunami evaluation flag. |\n| `results[].alert_level` | USGS PAGER impact alert classification such as green or yellow. |\n| `results[].occurred_at` | Timestamp indicating when the event took place in UTC. |\n| `results[].significance` | Calculated event significance score based on magnitude, felt reports, and ground motion. |\n\n## Notes\n\n- The tsunami flag denotes large oceanic seismic activity and does not confirm that a tsunami took place.\n- The limit parameter accepts values from 1 to 100, and the endpoint does not offer pagination.\n- The days parameter ranges from 1 to 730 and defaults to 365 when omitted.\n- This data is for informational review only and must not guide navigation, evacuation, or safety actions.\n\n## Pricing\n\n$0.012 per block of 100 rows: the default 100 rows cost $0.012, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/tsunami-earthquakes",
+  "created_at": "2026-12-27T13:20:18.66Z"
+}

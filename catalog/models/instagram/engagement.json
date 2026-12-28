@@ -1,0 +1,63 @@
+{
+  "name": "instagram/engagement",
+  "display_name": "Instagram Account Engagement Statistics",
+  "type": "api",
+  "vendor": "Instagram",
+  "vendor_slug": "instagram",
+  "description": "Look up engagement metrics, posting schedules, and top-performing content for an Instagram profile based on recent posts.",
+  "tags": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/instagram/engagement"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "posts": {
+        "type": "integer",
+        "description": "How many of the account's latest posts engagement counts: an integer from 3 to 60, 24 if left out. Pinned posts are counted; the latest are taken by post time."
+      },
+      "username": {
+        "type": "string",
+        "example": "nasa",
+        "description": "Identifies an Instagram account handle without the @ symbol or as a full profile URL. Used by profile, persona, user_posts, and reels to fetch account data, and by engagement to work out one account's engagement. The followers action returns only total follower counts, whereas followers_list and following_list return account lists."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Instagram Account Engagement Statistics API\n\nThis endpoint returns engagement metrics such as average interactions, like counts, posting frequency, and media format breakdowns for an Instagram account. It requires an account username or URL, with an optional post sample size setting. The response also lists the account's top-performing posts and active posting hours.\n\n## Use cases\n\n- Evaluate an influencer's average interactions and engagement rate before starting a campaign.\n- Identify optimal posting windows by analyzing an account's top posting hours in UTC.\n- Inspect the media mix ratio across carousels, standard images, and reels for competitor benchmarks.\n- Review top-performing posts to analyze captions and engagement drivers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/instagram/engagement\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"nasa\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Identifies an Instagram account handle without the @ symbol or as a full profile URL. Used by profile, persona, user_posts, and reels to fetch account data, and by engagement to work out one account's engagement. The followers action returns only total follower counts, whereas followers_list and following_list return account lists. |\n| `posts` | integer | No | How many of the account's latest posts engagement counts: an integer from 3 to 60, 24 if left out. Pinned posts are counted; the latest are taken by post time. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"engagement\",\n  \"platform\": \"instagram\",\n  \"results\": {\n    \"avg_comment_count\": 1993.4,\n    \"avg_interactions\": 457326.2,\n    \"avg_like_count\": 455332.8,\n    \"avg_view_count\": 4695297,\n    \"display_name\": \"NASA\",\n    \"engagement_rate\": 0.4381,\n    \"follower_count\": 104397165,\n    \"is_verified\": true,\n    \"media_mix\": {\n      \"carousel\": 6,\n      \"image\": 11,\n      \"reel\": 7\n    },\n    \"median_interactions\": 386076.5,\n    \"median_like_count\": 384853,\n    \"period_end\": \"2026-12-25T15:30:00+00:00\",\n    \"period_start\": \"2026-12-04T17:45:00+00:00\",\n    \"platform\": \"instagram\",\n    \"posts_by_hour_utc\": [\n      0\n    ],\n    \"posts_by_weekday_utc\": [\n      1\n    ],\n    \"posts_per_week\": 8,\n    \"sample_size\": 24,\n    \"top_hours_utc\": [\n      16\n    ],\n    \"top_posts\": [\n      {\n        \"comment_count\": 7682,\n        \"interactions\": 1781726,\n        \"like_count\": 1774044,\n        \"posted_at\": \"2026-12-25T15:30:00+00:00\",\n        \"text\": \"Merry Christmas from NASA—and the universe! 🎄\\n\\nThis cosmic Christmas tree is a star cluster located about 2,500 light-years from Earth, phot\",\n        \"url\": \"https://www.instagram.com/p/DhV6BgVjfta/\"\n      }\n    ],\n    \"url\": \"https://www.instagram.com/nasa/\",\n    \"username\": \"nasa\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.engagement_rate` | Calculated interaction rate based on interactions per post relative to follower count. |\n| `results.avg_interactions` | Average number of total interactions across the sampled posts. |\n| `results.follower_count` | Total follower count of the target account. |\n| `results.media_mix` | Distribution of post types across carousel, image, and reel formats in the sample. |\n| `results.posts_per_week` | Estimated average number of posts made per week during the sample period. |\n| `results.top_hours_utc[]` | Hours of the day in UTC when the account posts most frequently. |\n| `results.top_posts[].interactions` | Total combined count of likes and comments for the post. |\n| `results.top_posts[].url` | Direct URL to the post on Instagram. |\n\n## Notes\n\n- The username field accepts either a plain handle without the @ symbol or a full profile URL.\n- The posts parameter accepts an integer between 3 and 60, defaulting to 24 when not provided.\n- Pinned posts are included in the sample, which selects posts in order of publication time.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/instagram/engagement",
+  "created_at": "2026-12-27T13:13:52.674Z"
+}

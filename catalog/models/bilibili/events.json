@@ -1,0 +1,60 @@
+{
+  "name": "bilibili/events",
+  "display_name": "Bilibili Ticketed Events",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List upcoming shows, conventions, exhibitions, and themed venues from Bilibili's ticket shop. Filter listings across China by city code and event category.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "city_id": {
+        "type": "string",
+        "description": "Six-digit code of a Chinese city or province; leave it out for the whole country. 310000 Shanghai, 110000 Beijing, 440100 Guangzhou, 440300 Shenzhen, 330100 Hangzhou, 510100 Chengdu, 500000 Chongqing. The city_id of a row works too."
+      },
+      "event_type": {
+        "type": "string",
+        "description": "all (default), performance, exhibition (exhibitions and conventions) or local_life (themed restaurants and other local activities)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.019188)",
+    "formula_variables": [],
+    "reference_price": 0.019188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.019188
+      }
+    ]
+  },
+  "readme": "# Bilibili Ticketed Events API\n\nThis endpoint returns the first 16 ticketed events listed on Bilibili in default ranking order. You can filter results by six-digit Chinese administrative region code and category type, such as performances, exhibitions, and local activities. Each record includes event metadata, venue coordinates, dates, and ticket price ranges in CNY.\n\n## Use cases\n\n- Track upcoming anime conventions and gaming exhibitions across specific Chinese cities.\n- Map offline promotional venues and themed pop-up cafes using venue geographic coordinates.\n- Monitor ticket sale schedules and availability status for live stage performances.\n- Analyze user interest levels across offline events using wishlist counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | No | Six-digit code of a Chinese city or province; leave it out for the whole country. 310000 Shanghai, 110000 Beijing, 440100 Guangzhou, 440300 Shenzhen, 330100 Hangzhou, 510100 Chengdu, 500000 Chongqing. The city_id of a row works too. |\n| `event_type` | string | No | all (default), performance, exhibition (exhibitions and conventions) or local_life (themed restaurants and other local activities). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"events\",\n  \"count\": 16,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"category\": \"其他活动\",\n      \"city\": \"长春市\",\n      \"city_id\": \"220100\",\n      \"cover_url\": \"https://i1.hdslb.com/bfs/openplatform/202612/QpCnlbmw1798013000_1798013000732.jpg\",\n      \"currency\": \"CNY\",\n      \"date_label\": \"2027.01.01 - 01.02\",\n      \"district\": \"二道区\",\n      \"id\": \"1009325\",\n      \"is_exclusive\": true,\n      \"is_free\": false,\n      \"latitude\": 43.895288,\n      \"longitude\": 125.384976,\n      \"platform\": \"bilibili\",\n      \"price_max\": 20,\n      \"price_min\": 20,\n      \"sale_ended_at\": \"2027-01-02T07:59:59+00:00\",\n      \"sale_started_at\": \"2026-12-04T16:00:00+00:00\",\n      \"sale_status\": \"预售中\",\n      \"started_at\": \"2027-01-01T05:00:00+00:00\",\n      \"tags\": [\n        \"独家\"\n      ],\n      \"title\": \"【免费活动】长春·第十六届幻想动漫节\",\n      \"url\": \"https://show.bilibili.com/platform/detail.html?id=1009325\",\n      \"venue_id\": \"24083\",\n      \"venue_name\": \"长拖1958文创园\",\n      \"wish_count\": 5\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of event items returned in the response. |\n| `results[].id` | Unique identifier for the ticketed event. |\n| `results[].title` | Title of the event. |\n| `results[].category` | Event category, such as exhibitions, performances, or themed cafes. |\n| `results[].city` | Name of the city where the event takes place. |\n| `results[].venue_name` | Name of the venue hosting the event. |\n| `results[].price_min` | Lowest ticket cost for the event in Chinese Yuan. |\n| `results[].sale_status` | Current ticket sales phase, such as pre-sale. |\n| `results[].wish_count` | Number of users who added the event to their wishlist. |\n\n## Notes\n\n- Returns up to 16 events per query in Bilibili's default display order.\n- Omit city_id to retrieve listings nationwide across China.\n- Accepted event_type values are all, performance, exhibition, and local_life.\n\n## Pricing\n\n$0.019188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/events",
+  "created_at": "2026-12-27T17:44:53.559Z"
+}

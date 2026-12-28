@@ -1,0 +1,71 @@
+{
+  "name": "kalshi/candlesticks",
+  "display_name": "Kalshi Market Price Candles",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Get historical price candlesticks and trade volume for a specific Kalshi market ticker over time.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/candlesticks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "ticker"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "ticker": {
+        "type": "string",
+        "example": "KXFEDDECISION-27JAN-H25",
+        "description": "A market ticker such as KXFEDDECISION-27JAN-H25: the ticker on markets rows or inside event_detail."
+      },
+      "interval": {
+        "type": "string",
+        "description": "Length of one candle: minute, hour (default) or day."
+      },
+      "lookback_hours": {
+        "type": "integer",
+        "description": "How many hours back to read, 1 to 2160. Left out, minute candles cover 24 hours, hour candles 7 days and day candles 30 days."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010209)",
+    "formula_variables": [],
+    "reference_price": 0.010209,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.010209
+      }
+    ]
+  },
+  "readme": "# Kalshi Market Price Candles API\n\nReturns historical open, high, low, and close prices for a single Kalshi market, sorted with the oldest candle first. Requests require a market ticker and accept optional interval durations and lookback windows. Intervals without trade activity omit execution prices while preserving closing bid and ask values.\n\n## Use cases\n\n- Plot open, high, low, and close price charts for contract price trends.\n- Track trading volume and open interest changes across hourly or daily windows.\n- Inspect closing bid and ask spreads across intervals with zero executed trades.\n- Backtest prediction market trading strategies against historical price movements.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/candlesticks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ticker\": \"KXFEDDECISION-27JAN-H25\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ticker` | string | Yes | A market ticker such as KXFEDDECISION-27JAN-H25: the ticker on markets rows or inside event_detail. |\n| `interval` | string | No | Length of one candle: minute, hour (default) or day. |\n| `lookback_hours` | integer | No | How many hours back to read, 1 to 2160. Left out, minute candles cover 24 hours, hour candles 7 days and day candles 30 days. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"candlesticks\",\n  \"count\": 166,\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"close\": 0.84,\n      \"high\": 0.85,\n      \"low\": 0.84,\n      \"open\": 0.84,\n      \"open_interest\": 948066.97,\n      \"platform\": \"kalshi\",\n      \"previous\": 0.85,\n      \"ticker\": \"KXFEDDECISION-27JAN-H25\",\n      \"time_at\": \"2026-12-20T19:00:00+00:00\",\n      \"volume\": 11.51,\n      \"yes_ask_close\": 0.85,\n      \"yes_bid_close\": 0.84\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of candlestick records returned in the response. |\n| `results[].ticker` | The market ticker symbol for the candle data. |\n| `results[].time_at` | The timestamp for the start of the candlestick interval. |\n| `results[].open` | The first executed trade price during the candle period. |\n| `results[].high` | The highest executed trade price during the candle period. |\n| `results[].low` | The lowest executed trade price during the candle period. |\n| `results[].close` | The last executed trade price during the candle period. |\n| `results[].volume` | The total volume traded during the candle interval. |\n| `results[].open_interest` | The total active open interest at the close of the interval. |\n| `results[].yes_bid_close` | The final yes bid price recorded at the end of the interval. |\n\n## Notes\n\n- Interval options include 'minute', 'hour', and 'day', with 'hour' applied by default.\n- When lookback_hours is omitted, minute intervals return 24 hours, hour intervals return 7 days, and day intervals return 30 days.\n- Periods with no executed trades lack open, high, low, and close values, but still include yes_bid_close and yes_ask_close.\n- Results are ordered chronologically, starting from the oldest candle.\n\n## Pricing\n\n$0.010209 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/candlesticks",
+  "created_at": "2026-12-27T13:25:27.687Z"
+}

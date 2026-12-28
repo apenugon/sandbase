@@ -1,0 +1,71 @@
+{
+  "name": "threads/topic-posts",
+  "display_name": "Threads Posts Under a Topic",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List posts tagged with a specific topic or community on Threads. Filter results by topic name and sort by popularity or recency.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/topic-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "topic"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order for topic_posts, location_posts and trend_posts: top for most popular (default) or recent for newest."
+      },
+      "topic": {
+        "type": "string",
+        "example": "bakingthreads",
+        "description": "Topic or community name for topic_posts, such as bakingthreads, with or without #."
+      },
+      "topic_id": {
+        "type": "string",
+        "description": "Topic ID for topic_posts: a post's topic_id or the id of a communities row. Optional; results are more precise with it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Posts Under a Topic API\n\nRetrieve posts associated with a designated Threads topic or community tag. Requests require a topic name, with optional parameters for topic identifiers and sort preference. Results return post copy, author details, engagement metrics, and embedded media assets.\n\n## Use cases\n\n- Track conversations and emerging trends within specific topic communities.\n- Monitor public engagement and opinion around targeted subjects.\n- Identify active participants and high-engagement posts in niche interest groups.\n- Collect user-generated media and links associated with a shared topic tag.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/topic-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"topic\": \"bakingthreads\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `topic` | string | Yes | Topic or community name for topic_posts, such as bakingthreads, with or without #. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token. |\n| `sort` | string | No | Order for topic_posts, location_posts and trend_posts: top for most popular (default) or recent for newest. |\n| `topic_id` | string | No | Topic ID for topic_posts: a post's topic_id or the id of a communities row. Optional; results are more precise with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"topic_posts\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.0U5jKksyxuAYtAwz0DJ87X2kalv3AI-Slr_YH5iLfa-zjMaucvlY8Bn6WaBSg6LsZJeobM9zs0x7NdXToQmJEo3T3MjaBifFlYcgwtk9pP8ce1ZPDz0umzqfCcEcj3I31rUQQxfzTtD6iWyQYaE9Iq45a...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-19/613094250_17886031959424538_1977220381608535587_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=ur...\",\n      \"author_badge\": {\n        \"type\": \"MEMBER\"\n      },\n      \"author_id\": \"72929000537\",\n      \"author_is_private\": false,\n      \"author_is_verified\": false,\n      \"author_name\": \"Katie Skorupski\",\n      \"author_username\": \"foxydoodleski13\",\n      \"code\": \"DhdLrQuljkp\",\n      \"comment_count\": 3,\n      \"counts_hidden\": false,\n      \"id\": \"4061453790368643369\",\n      \"image_count\": 3,\n      \"image_urls\": [\n        \"https://scontent-lax3-2.cdninstagram.com/v/t51.82787-15/960727914_17936172813424538_5472173198551634205_n.jpg?stp=cp6_dst-jpegr_e35_tt6&_nc_cat=100&_nc_map=u...\"\n      ],\n      \"is_edited\": false,\n      \"is_federated\": false,\n      \"is_paid_partnership\": false,\n      \"is_pinned\": false,\n      \"is_reply\": false,\n      \"is_spoiler\": false,\n      \"language\": \"en\",\n      \"like_count\": 3,\n      \"media\": [\n        {\n          \"alt_text\": \"Photo by Katie Skorupski on December 27, 2026. May be an image of kitchen appliance, kitchenware and text.\",\n          \"height\": 3168,\n          \"type\": \"image\",\n          \"url\": \"https://scontent-lax3-2.cdninstagram.com/v/t51.82787-15/960727914_17936172813424538_5472173198551634205_n.jpg?stp=cp6_dst-jpegr_e35_tt6&_nc_cat=100&_nc_map=u...\",\n          \"width\": 2376\n        }\n      ],\n      \"media_type\": \"carousel\",\n      \"media_url\": \"https://scontent-lax3-2.cdninstagram.com/v/t51.82787-15/960727914_17936172813424538_5472173198551634205_n.jpg?stp=cp6_dst-jpegr_e35_tt6&_nc_cat=100&_nc_map=u...\",\n      \"platform\": \"threads\",\n      \"posted_at\": \"2026-12-27T14:50:42+00:00\",\n      \"quote_count\": 0,\n      \"reply_control\": \"everyone\",\n      \"repost_count\": 0,\n      \"text\": \"I need help I’ve had this sweet 7-quart girl a few weeks now and she needs a name.  She likes making cookies and frosting but has had the grinder on her for ...\",\n      \"thread_id\": \"17967073811999479\",\n      \"thread_length\": 1,\n      \"thread_position\": 1,\n      \"topic\": \"Baking Threads\",\n      \"topic_emoji\": \"🥖\",\n      \"topic_id\": \"18382464616068587\",\n      \"topic_info\": {\n        \"display_name\": \"Baking Threads\",\n        \"id\": \"18317136106118601\",\n        \"is_community\": true,\n        \"member_count\": 126661,\n        \"name\": \"bakingthreads\",\n        \"url\": \"https://www.threads.com/search?q=bakingthreads&serp_type=tags&tag_id=18317136106118601\"\n      },\n      \"topic_is_community\": true,\n      \"topic_name\": \"Baking Threads\",\n      \"url\": \"https://www.threads.com/@foxydoodleski13/post/DhdLrQuljkp\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numeric identifier for the Threads post. |\n| `results[].text` | The text body of the post. |\n| `results[].author_username` | The username of the account that posted the entry. |\n| `results[].like_count` | Total count of likes on the post. |\n| `results[].comment_count` | Total count of replies on the post. |\n| `results[].media[].url` | Direct link to an image or video attached to the post. |\n| `results[].topic_info.member_count` | Total member count for the associated topic community. |\n| `next_page_token` | Pagination token required to fetch the next set of 10 posts. |\n\n## Notes\n\n- The topic parameter accepts names with or without the leading '#' character.\n- Each page yields up to 10 posts, and page tokens remain valid for 24 hours.\n- Results can be sorted by 'top' for popularity (default) or 'recent' for newest entries.\n- Author follower counts are not returned in this endpoint and require a profile lookup using the author username.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/topic-posts",
+  "created_at": "2026-12-27T14:22:52.723Z"
+}

@@ -1,0 +1,76 @@
+{
+  "name": "youku/search-suggest",
+  "display_name": "Youku Search Suggestions",
+  "type": "api",
+  "vendor": "Youku",
+  "vendor_slug": "youku",
+  "description": "Get autocomplete search queries suggested by Youku for a specific keyword.",
+  "tags": [
+    "api",
+    "youku",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "youku",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/youku/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 20,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 20 (default 20). Billed per block of 20 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "甄嬛传",
+        "description": "What you would type in Youku's search box, up to 100 characters."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045 * Math.ceil(Math.min(20.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.0045
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Youku Search Suggestions API\n\nThis API returns the search box suggestions that Youku displays as a user types. It accepts a search keyword and an optional limit on the number of returned suggestions.\n\n## Use cases\n\n- Power autocomplete dropdowns in third-party video search applications.\n- Discover popular search terms and phrases related to Chinese television shows.\n- Track query recommendations associated with specific actor or drama names.\n- Analyze related search queries to understand viewer interest patterns.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/youku/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"甄嬛传\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What you would type in Youku's search box, up to 100 characters. |\n| `limit` | integer | No | Rows to return, 1 to 20 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 6,\n  \"platform\": \"youku\",\n  \"results\": [\n    {\n      \"platform\": \"youku\",\n      \"query\": \"甄嬛传\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier of the API action performed. |\n| `count` | Total number of suggestion items returned in the response. |\n| `platform` | Name of the source video platform. |\n| `results[]` | List of search suggestion records. |\n| `results[].platform` | Platform identifier for the specific suggestion. |\n| `results[].query` | Suggested search query string. |\n| `results[].rank` | Display order rank of the suggestion in the search interface. |\n\n## Notes\n\n- The keyword parameter accepts query strings up to 100 characters in length.\n- The limit parameter controls the number of results, accepting values from 1 to 20 with a default of 20.\n- Suggestions are returned in descending order of relevance according to the rank field.\n\n## Pricing\n\n$0.0045 per block of 20 rows: the default 20 rows cost $0.0045, up to 20 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/youku/search-suggest",
+  "created_at": "2026-12-27T14:29:27.313Z"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "pinterest/comment-likers",
+  "display_name": "Pinterest Comment Likers",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List users who liked a specific Pinterest comment using its comment identifier. Returns profile details such as usernames, follower counts, and board statistics.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/comment-likers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "comment_id"
+    ],
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "The id of a comments row (a numeric string)."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Pinterest Comment Likers API\n\nThis endpoint retrieves the profiles of users who liked a designated Pinterest comment. It requires a numeric comment ID and supports cursor-based pagination. Each result item includes profile metrics, verification states, and profile URLs.\n\n## Use cases\n\n- Identify active audience members reacting to comments on branded pins.\n- Analyze the follower and board counts of users engaging with specific discussions.\n- Inspect engagement patterns and check for automated or private accounts.\n- Collect user profiles for social media audience research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/comment-likers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"comment_id\": \"5063403518780547656\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `comment_id` | string | Yes | The id of a comments row (a numeric string). |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comment_likers\",\n  \"count\": 24,\n  \"next_page_token\": \"pt1.UGVFAOsXW_L0XcAhWBPpL7L342EjFeCgX6tl3FUkPPYmYLIIiC0xltOE83h9LhPbnMxgZFl735erUqqx-B2joLBSNPy08vaCLc35rxjvs6taVqcAeYRm31Iga6BLUZV-4U-cjeJWsWf1m_SkjFBAeJ8X3...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://i.pinimg.com/280x280_RS/8f/31/fb/8f31fb3611beeb52749a06451197836d.jpg\",\n      \"board_count\": 11,\n      \"collected_at\": \"2026-12-27T18:15:47+00:00\",\n      \"follower_count\": 6,\n      \"is_private\": false,\n      \"is_verified\": false,\n      \"is_verified_merchant\": false,\n      \"name\": \"gabi04\",\n      \"pin_count\": 457,\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"url\": \"https://www.pinterest.com/gabrielasofiame/\",\n      \"user_id\": \"810085189131703928\",\n      \"username\": \"gabrielasofiame\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of liker profiles returned in the current page. |\n| `next_page_token` | The pagination token used to request the subsequent page of results. |\n| `pagination.has_more` | Indicates whether additional pages of likers are available. |\n| `results[].user_id` | The unique numeric identifier of the Pinterest user. |\n| `results[].username` | The handle of the user account. |\n| `results[].name` | The display name of the user. |\n| `results[].follower_count` | The total number of followers following the user. |\n| `results[].board_count` | The total number of boards created by the user. |\n| `results[].is_private` | Whether the user's account is set to private. |\n\n## Notes\n\n- The comment_id parameter requires a numeric string representing the comment.\n- Leave page_token out on the initial request, then pass next_page_token from the response to fetch subsequent pages.\n- Profiles marked as private may not include metrics such as pin_count, board_count, or follower_count.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/comment-likers",
+  "created_at": "2026-12-27T17:35:51.358Z"
+}

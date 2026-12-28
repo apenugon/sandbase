@@ -1,0 +1,60 @@
+{
+  "name": "crypto-market/etf-list",
+  "display_name": "Crypto Market Crypto ETF Listings",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List Bitcoin and Ethereum exchange-traded funds with metrics including price, assets under management, trading volume, and fees. Filter funds by asset category.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/etf-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category": {
+        "type": "string",
+        "description": "Which funds: btc (default) or eth."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Crypto Market Crypto ETF Listings API\n\nThis endpoint returns market data for cryptocurrency exchange-traded funds, covering asset sizes, market prices, trading activity, and net asset value variances. Requests accept an asset category filter and an optional limit to constrain the number of returned records. The output provides ranked fund records alongside collection timestamps.\n\n## Use cases\n\n- Track aggregate assets under management across spot Bitcoin funds.\n- Monitor premiums and discounts to net asset value for Ethereum funds.\n- Compare annual expense ratios across different fund providers.\n- Analyze daily trading volume rankings to evaluate secondary market liquidity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/etf-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Which funds: btc (default) or eth. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"etf_list\",\n  \"count\": 20,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"aum_usd\": 33169282672.08,\n      \"collected_at\": \"2026-12-27T18:13:36+00:00\",\n      \"country_code\": \"us\",\n      \"etf_category\": \"BTC\",\n      \"etf_type\": \"Spot\",\n      \"market_cap_usd\": 35357668000,\n      \"name\": \"iShares Bitcoin Trust\",\n      \"net_fee_pct\": 0.25,\n      \"platform\": \"crypto_market\",\n      \"premium_discount_pct\": -0.18,\n      \"price_usd\": 28.1,\n      \"rank\": 1,\n      \"ticker\": \"IBIT\",\n      \"volume_usd\": 1862274092.3016\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].ticker` | Trading ticker symbol for the fund on its listing exchange. |\n| `results[].name` | Full name of the fund. |\n| `results[].rank` | Ordinal position of the fund based on total assets under management. |\n| `results[].aum_usd` | Total assets under management in US dollars. |\n| `results[].price_usd` | Latest recorded share price in US dollars. |\n| `results[].volume_usd` | Recorded trading volume in US dollars. |\n| `results[].premium_discount_pct` | Percentage deviation of the market price from the underlying net asset value. |\n| `results[].net_fee_pct` | Annual sponsor management fee expressed as a percentage. |\n\n## Notes\n\n- The category parameter accepts either btc or eth, defaulting to btc when omitted.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of entries returned.\n- Omitting the limit parameter returns every fund matching the selected category.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/etf-list",
+  "created_at": "2026-12-27T17:48:21.805Z"
+}

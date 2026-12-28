@@ -1,0 +1,59 @@
+{
+  "name": "vulnerabilities/advisory-detail",
+  "display_name": "Vulnerabilities Security Advisory Details",
+  "type": "api",
+  "vendor": "Vulnerabilities",
+  "vendor_slug": "vulnerabilities",
+  "description": "Get detailed security advisory records from the OSV database using an advisory identifier or link.",
+  "tags": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vulnerabilities/advisory-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "advisory_id"
+    ],
+    "properties": {
+      "advisory_id": {
+        "type": "string",
+        "example": "GHSA-jf85-cpcp-j695",
+        "description": "Advisory ID in OSV, such as GHSA-jf85-cpcp-j695, PYSEC-2021-439, USN-6986-1 or CVE-2021-44228; osv.dev and github.com/advisories links also work. An advisory that does not exist returns an empty result. Chainguard and Wolfi advisories are not available."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001146)",
+    "formula_variables": [],
+    "reference_price": 0.001146,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001146
+      }
+    ]
+  },
+  "readme": "# Vulnerabilities Security Advisory Details API\n\nThis endpoint returns vulnerability descriptions, affected packages, and remediation versions for a specified security advisory. It requires an advisory identifier such as a GHSA, CVE, USN, or direct OSV URL. Queries for missing or unrecognized identifiers return an empty result.\n\n## Use cases\n\n- Audit software dependency manifests to verify whether reported vulnerabilities impact specific library versions.\n- Retrieve fixed version numbers to guide automated dependency remediation workflows.\n- Cross-reference CVE entries with ecosystem-specific identifiers like GHSA and PYSEC.\n- Display severity scores and vulnerability summaries inside internal developer security dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vulnerabilities/advisory-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"advisory_id\": \"GHSA-jf85-cpcp-j695\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `advisory_id` | string | Yes | Advisory ID in OSV, such as GHSA-jf85-cpcp-j695, PYSEC-2021-439, USN-6986-1 or CVE-2021-44228; osv.dev and github.com/advisories links also work. An advisory that does not exist returns an empty result. Chainguard and Wolfi advisories are not available. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"advisory_detail\",\n  \"platform\": \"vulnerabilities\",\n  \"results\": {\n    \"advisory_id\": \"GHSA-jf85-cpcp-j695\",\n    \"affected_packages\": [\n      {\n        \"ecosystem\": \"npm\",\n        \"fixed\": [\n          \"4.17.12\"\n        ],\n        \"introduced\": [\n          \"0\"\n        ],\n        \"package_name\": \"lodash\",\n        \"purl\": \"pkg:npm/lodash\",\n        \"versions_count\": 0\n      }\n    ],\n    \"aliases\": [\n      \"CVE-2019-10744\"\n    ],\n    \"attribution\": \"Open-source vulnerability data from OSV.dev (https://osv.dev); Chainguard and Wolfi commercial-restricted advisories are excluded.\",\n    \"collected_at\": \"2026-12-27T14:59:20+00:00\",\n    \"details\": \"Versions of `lodash` before 4.17.12 are vulnerable to Prototype Pollution.  The function `defaultsDeep` allows a malicious user to modify the prototype of `O...\",\n    \"license\": \"OSV-Multi-Open-Source\",\n    \"platform\": \"vulnerabilities\",\n    \"published_at\": \"2019-07-10T19:45:23+00:00\",\n    \"references\": [\n      \"https://nvd.nist.gov/vuln/detail/CVE-2019-10744\"\n    ],\n    \"severities\": [\n      {\n        \"type\": \"CVSS_V3\",\n        \"vector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H\"\n      }\n    ],\n    \"source\": \"osv\",\n    \"summary\": \"Prototype Pollution in lodash\",\n    \"updated_at\": \"2026-09-10T03:47:55.238868+00:00\",\n    \"url\": \"https://osv.dev/vulnerability/GHSA-jf85-cpcp-j695\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.advisory_id` | Unique identifier of the vulnerability advisory. |\n| `results.summary` | Brief summary describing the security flaw. |\n| `results.details` | Full text explanation of the vulnerability and its operational impact. |\n| `results.affected_packages[].package_name` | Name of the software package impacted by the vulnerability. |\n| `results.affected_packages[].ecosystem` | Package registry or language ecosystem associated with the affected package. |\n| `results.affected_packages[].fixed[]` | Package versions that contain a fix for the vulnerability. |\n| `results.aliases[]` | Alternative vulnerability identifiers such as CVE or vendor-specific IDs. |\n| `results.severities[].vector` | CVSS vector string defining the severity metrics of the issue. |\n| `results.references[]` | External web links to advisories, pull requests, and errata. |\n\n## Notes\n\n- Accepts standard identifier strings such as GHSA-jf85-cpcp-j695 or full URLs from osv.dev and github.com/advisories.\n- Non-existent advisory identifiers return an empty result without throwing an error.\n- Advisories from Chainguard and Wolfi are excluded from the dataset.\n\n## Pricing\n\n$0.001146 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vulnerabilities/advisory-detail",
+  "created_at": "2026-12-27T14:36:39.84Z"
+}

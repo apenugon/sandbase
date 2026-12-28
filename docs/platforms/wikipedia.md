@@ -1,11 +1,16 @@
-# Wikipedia API: 5 endpoints with pricing and code examples
+# Wikipedia API: 10 endpoints with pricing and code examples
 
-Call 5 Wikipedia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 10 Wikipedia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`wikipedia/article`](../models/wikipedia/article.md) | Look up full content, metadata, sections, categories, and references for a Wikipedia article using its page link. | from $0.001791 per run, depending on parameters |
+| [`wikipedia/article-search`](../models/wikipedia/article-search.md) | Search Wikipedia articles matching a keyword across language editions and get snippets, URLs, word counts, and relevance ranks. | from $0.11975 per run, depending on parameters |
+| [`wikipedia/category-members`](../models/wikipedia/category-members.md) | List articles and subcategories belonging to a specified Wikipedia category. | from $0.129583 per run, depending on parameters |
+| [`wikipedia/langlinks`](../models/wikipedia/langlinks.md) | List all alternate language editions of a given Wikipedia article along with their localized titles, URLs, and language names. | from $0.001062 per run, depending on parameters |
 | [`wikipedia/reference-languages`](../models/wikipedia/reference-languages.md) | List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or build a project… | about $0.001 per call |
 | [`wikipedia/reference-projects`](../models/wikipedia/reference-projects.md) | List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such as `ptwiki` for… | about $0.001 per call |
+| [`wikipedia/summary`](../models/wikipedia/summary.md) | Get the opening summary, descriptive metadata, coordinates, and preview images for a Wikipedia article using its URL. | from $0.001 per run, depending on parameters |
 | [`wikipedia/wikidata-item`](../models/wikipedia/wikidata-item.md) | Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with qualifiers and… | about $0.002 per call |
 | [`wikipedia/wikidata-labels`](../models/wikipedia/wikidata-labels.md) | Get the name of a Wikidata item or property in every language, keyed by language code. | about $0.002 per call |
 | [`wikipedia/wikidata-property`](../models/wikipedia/wikidata-property.md) | Read a Wikidata property by PID: its labels, descriptions, datatype and statements. | about $0.002 per call |
@@ -15,7 +20,7 @@ Call 5 Wikipedia endpoints through SandBase with one API key: no separate accoun
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "wikipedia/reference-languages"}'
+  -d '{"model": "wikipedia/article", "url": "https://en.wikipedia.org/wiki/Mount_Everest"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

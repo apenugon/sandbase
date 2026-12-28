@@ -1,0 +1,59 @@
+{
+  "name": "zhihu/related-questions",
+  "display_name": "Zhihu Related Questions",
+  "type": "api",
+  "vendor": "Zhihu",
+  "vendor_slug": "zhihu",
+  "description": "List up to five related questions for a given Zhihu question URL or numeric identifier.",
+  "tags": [
+    "api",
+    "zhihu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "zhihu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhihu/related-questions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.zhihu.com/question/265808959",
+        "description": "A Zhihu question link (https://www.zhihu.com/question/<question ID>), an answer link under it, or the numeric question ID. Up to 5 related questions come back, without paging. A link that is not a question returns 422."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Zhihu Related Questions API\n\nRetrieve related questions recommended by Zhihu for a specific discussion. The endpoint takes a full question URL, an answer link under that question, or a numeric question ID. It outputs question details including answer totals, follower counts, and direct links.\n\n## Use cases\n\n- Discovering alternative community queries on a given topic.\n- Mapping thematic clusters across related user inquiries.\n- Identifying active discussions linked to a central question.\n- Building recommendation links between relevant discussion threads.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhihu/related-questions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.zhihu.com/question/265808959\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Zhihu question link (https://www.zhihu.com/question/<question ID>), an answer link under it, or the numeric question ID. Up to 5 related questions come back, without paging. A link that is not a question returns 422. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"related_questions\",\n  \"count\": 4,\n  \"platform\": \"zhihu\",\n  \"results\": [\n    {\n      \"answer_count\": 3,\n      \"comment_count\": 0,\n      \"follower_count\": 4,\n      \"id\": \"586851444\",\n      \"platform\": \"zhihu\",\n      \"posted_at\": \"2023-02-28T23:21:43+00:00\",\n      \"title\": \"怎样学习 python 爬虫最有效果？\",\n      \"type\": \"question\",\n      \"updated_at\": \"2023-02-28T23:21:43+00:00\",\n      \"url\": \"https://www.zhihu.com/question/586851444\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of related questions returned in the results. |\n| `results[].id` | The numeric identifier of the related question. |\n| `results[].title` | The title text of the related question. |\n| `results[].url` | The direct web address of the related question. |\n| `results[].answer_count` | The number of answers submitted for the question. |\n| `results[].comment_count` | The number of comments attached to the question. |\n| `results[].follower_count` | The number of members following the question. |\n| `results[].posted_at` | The ISO 8601 timestamp indicating when the question appeared. |\n\n## Notes\n\n- Accepts a full Zhihu question URL, a specific answer URL under that question, or the numeric question ID.\n- Returns up to 5 related questions without pagination parameters.\n- Passing an invalid or non-question URL results in an HTTP 422 status.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhihu/related-questions",
+  "created_at": "2026-12-27T14:27:46.735Z"
+}

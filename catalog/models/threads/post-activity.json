@@ -1,0 +1,67 @@
+{
+  "name": "threads/post-activity",
+  "display_name": "Threads Post Activity",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List user interactions such as likes, reposts, and quotes for a given Threads post URL.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/post-activity"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.threads.com/@openai/post/DW7RXR7EnRC",
+        "description": "Specifies the full post URL (e.g., https://www.threads.com/@username/post/POST_CODE) for post_detail, comments, thread and post_activity actions. threads.net links and short links such as https://www.threads.com/t/<post code> also work for thread and post_activity; for thread, the URL of any post in the thread returns the whole thread. The comments action does not guarantee extraction of all nested comment threads."
+      },
+      "type": {
+        "type": "string",
+        "description": "Which activity post_activity returns: like, repost or quote. Leave it out or pass all to get the three mixed together."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 100 rows; the row count varies, so a short page is not the end. Tokens last 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001896)",
+    "formula_variables": [],
+    "reference_price": 0.001896,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001896
+      }
+    ]
+  },
+  "readme": "# Threads Post Activity API\n\nThis endpoint retrieves engagement activity for a specified Threads post, detailing accounts that interacted with it. It requires a post URL and accepts optional parameters to filter by interaction type and paginate through results.\n\n## Use cases\n\n- Audit user engagement types on specific brand announcements.\n- Identify influential accounts that reposted or liked a post.\n- Track the chronological distribution of post interactions over time.\n- Filter engagement records specifically for quotes or reposts to evaluate reach.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/post-activity\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.threads.com/@openai/post/DW7RXR7EnRC\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the full post URL (e.g., https://www.threads.com/@username/post/POST_CODE) for post_detail, comments, thread and post_activity actions. threads.net links and short links such as https://www.threads.com/t/<post code> also work for thread and post_activity; for thread, the URL of any post in the thread returns the whole thread. The comments action does not guarantee extraction of all nested comment threads. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 100 rows; the row count varies, so a short page is not the end. Tokens last 24 hours; the last page has no next_page_token. |\n| `type` | string | No | Which activity post_activity returns: like, repost or quote. Leave it out or pass all to get the three mixed together. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_activity\",\n  \"count\": 100,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"acted_at\": \"2026-11-18T18:49:41+00:00\",\n      \"avatar_url\": \"https://scontent-lax7-1.cdninstagram.com/v/t51.82787-19/849379387_18144014410542505_315048781548273324_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&_nc_map=url...\",\n      \"display_name\": \"biswanath hembarm\",\n      \"is_private\": false,\n      \"platform\": \"threads\",\n      \"post_stats\": {\n        \"comment_count\": 28,\n        \"like_count\": 219,\n        \"quote_count\": 9,\n        \"repost_count\": 23,\n        \"url\": \"https://www.threads.com/@openai/post/DW7RXR7EnRC\",\n        \"view_count\": 32924\n      },\n      \"type\": \"like\",\n      \"url\": \"https://www.threads.com/@biswanathhembarm\",\n      \"user_id\": \"16219974504\",\n      \"username\": \"biswanathhembarm\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Cursor token for retrieving the subsequent page of activity, or null when no more pages exist. |\n| `results[].acted_at` | Timestamp indicating when the interaction occurred, formatted in ISO 8601. |\n| `results[].type` | Classification of the interaction, such as like, repost, or quote. |\n| `results[].username` | The unique Threads handle of the interacting account. |\n| `results[].display_name` | The visible profile name of the interacting user. |\n| `results[].is_private` | Flag indicating whether the interacting account is set to private. |\n| `results[].post_stats.like_count` | Total count of likes on the target post at the time of retrieval. |\n| `results[].post_stats.view_count` | Total view count recorded for the target post. |\n\n## Notes\n\n- Accepts standard threads.com URLs, threads.net links, and short URLs.\n- Activity can be filtered by setting type to like, repost, or quote, or left blank to return all types.\n- Pagination tokens remain valid for 24 hours, with each page returning up to 100 rows.\n\n## Pricing\n\n$0.001896 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/post-activity",
+  "created_at": "2026-12-27T14:22:29.275Z"
+}

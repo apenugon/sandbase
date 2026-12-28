@@ -1,0 +1,60 @@
+{
+  "name": "amazon/categories",
+  "display_name": "Amazon Best Sellers Category Tree",
+  "type": "api",
+  "vendor": "Amazon",
+  "vendor_slug": "amazon",
+  "description": "List one tier of the Amazon US Best Sellers category tree per request using an optional parent category identifier.",
+  "tags": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon/categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Leave it out for the top level of the Amazon US Best Sellers tree. Pass a row's id, such as electronics or electronics/281407, for the level below it; below the last level the list is empty."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Amazon Best Sellers Category Tree API\n\nThis endpoint returns one level of the Amazon US Best Sellers category taxonomy per call. Provide a category identifier to inspect its subcategories, or omit it to retrieve the top-level departments. Below the deepest level, the endpoint returns an empty results list.\n\n## Use cases\n\n- Map the entire Amazon US Best Sellers taxonomy by recursively traversing category identifiers.\n- Discover subcategory branches under specific departments such as electronics or appliances.\n- Collect canonical Amazon Best Sellers URLs for targeted category tracking.\n- Display interactive navigation menus matching Amazon US department structures.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon/categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | Leave it out for the top level of the Amazon US Best Sellers tree. Pass a row's id, such as electronics or electronics/281407, for the level below it; below the last level the list is empty. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"categories\",\n  \"count\": 40,\n  \"platform\": \"amazon\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:46:57+00:00\",\n      \"id\": \"amazon-devices\",\n      \"level\": 1,\n      \"name\": \"Amazon Devices & Accessories\",\n      \"platform\": \"amazon\",\n      \"url\": \"https://www.amazon.com/gp/bestsellers/amazon-devices/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the action executed by the endpoint. |\n| `count` | The total number of category items returned in the results array. |\n| `platform` | The target marketplace name, set to amazon. |\n| `results[].id` | The unique identifier of the category used to query its child categories. |\n| `results[].level` | The hierarchical depth of the category in the tree, starting at 1 for top-level departments. |\n| `results[].name` | The display name of the category. |\n| `results[].url` | The full Amazon web address for the Best Sellers page of this category. |\n| `results[].collected_at` | The timestamp indicating when the category record was retrieved. |\n\n## Notes\n\n- Omit category_id to inspect top-level categories, or pass a category identifier to fetch its immediate subcategories.\n- The results array is empty when querying a leaf category that has no further child categories.\n- The limit parameter caps the returned list size but does not provide offset or cursor pagination.\n- This endpoint covers the Amazon US store exclusively.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon/categories",
+  "created_at": "2026-12-27T12:44:06.802Z"
+}

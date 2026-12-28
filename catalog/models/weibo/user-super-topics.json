@@ -1,0 +1,62 @@
+{
+  "name": "weibo/user-super-topics",
+  "display_name": "Weibo Account Super Topic",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "Get the dedicated super topic fan community for a Weibo account using its user ID.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/user-super-topics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "user_id": {
+        "type": "string",
+        "description": "Numeric Weibo UID, or a profile link that contains /u/<UID>. Nicknames are not accepted and return 422; look them up first with user_search. It returns the super topic about this account, at most one."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Weibo Account Super Topic API\n\nThis endpoint returns the dedicated super topic community associated with a specified Weibo user ID or profile URL. Returned data includes community metadata such as member counts, descriptions, up to two featured posts, and trending community posts. Accounts that do not have an associated super topic return an empty results list.\n\n## Use cases\n\n- Monitor fan community growth and member counts for designated creator profiles.\n- Extract featured announcements and trending community posts tied to brand accounts.\n- Track community descriptions and forum guidelines across verified public figures.\n- Analyze popular fan-submitted content and interactions within an account's primary forum.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/user-super-topics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"1195054531\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | Numeric Weibo UID, or a profile link that contains /u/<UID>. Nicknames are not accepted and return 422; look them up first with user_search. It returns the super topic about this account, at most one. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_super_topics\",\n  \"count\": 1,\n  \"platform\": \"weibo\",\n  \"results\": [\n    {\n      \"description\": \"欢迎大家讨论动植物、自然观察、博物阅读等话题。请勿发布违规内容或无意义水贴，请勿在本超话宣推不相关内容！\",\n      \"featured_posts\": [\n        {\n          \"author_avatar_url\": \"https://tvax2.sinaimg.cn/crop.0.0.1080.1080.1024/499d3692ly8i6y1leuc98j20u00u0q4l.jpg?KID=imgbed,tva&Expires=1798394392&ssig=Fh7fTXNhU9\",\n          \"author_id\": \"1235039890\",\n          \"author_name\": \"寧缺毋濫5134\",\n          \"author_username\": \"寧缺毋濫5134\",\n          \"author_verified\": true,\n          \"author_verified_type\": \"personal\",\n          \"comment_count\": 9,\n          \"cover_image_url\": \"https://wx3.sinaimg.cn/orj480/499d3692gy1i87vlfk4yxj20u00gvq4s.jpg\",\n          \"device\": \"大国重器的HarmonyOS设备\",\n          \"duration_sec\": 149,\n          \"hashtags\": [\n            \"全网热点共创计划\"\n          ],\n          \"id\": \"5243105394562185\",\n          \"ip_location\": \"广东\",\n          \"is_long_text\": false,\n          \"is_pinned\": false,\n          \"is_repost\": false,\n          \"is_truncated\": false,\n          \"like_count\": 24,\n          \"links\": [\n            \"https://video.weibo.com/show?fid=1034:5242966457909276\"\n          ],\n          \"links_detail\": [\n            {\n              \"short_url\": \"http://t.cn/AXUhvlU3\",\n              \"title\": \"寧缺毋濫5134的微博视频\",\n              \"url\": \"https://video.weibo.com/show?fid=1034:5242966457909276\"\n            }\n          ],\n          \"mblogid\": \"Qi5mPj8PD\",\n          \"platform\": \"weibo\",\n          \"play_count\": 1663,\n          \"posted_at\": \"2025-12-12T11:00:01+00:00\",\n          \"repost_count\": 1,\n          \"text\": \"东北虎野性的呼唤，雪地里的捕猎高手，森林真正的主人[赞]#全网热点共创计划##东北虎王##捕猎能手# http://t.cn/AXUhvlU3\",\n          \"type\": \"post\",\n          \"url\": \"https://weibo.com/1235039890/Qi5mPj8PD\",\n          \"video_id\": \"5242966457909276\",\n          \"video_url\": \"https://f.video.weibocdn.com/u0/EHQ95uSygx08tGyUN2Ig01041201N1R00E010.mp4?label=mp4_720p&template=1048x588.25.0&ori=0&ps=1CwnkDw1GXwCQx&Expires=1798387192&ss...\"\n        }\n      ],\n      \"hot_posts\": [\n        {\n          \"author_avatar_url\": \"https://tvax1.sinaimg.cn/crop.0.0.1080.1080.1024/a252151fly8hnp3cc85mfj20u00u0adi.jpg?KID=imgbed,tva&Expires=1798394392&ssig=frIUovtjwX\",\n          \"author_id\": \"2723288351\",\n          \"author_name\": \"忆成风之翼TTS\",\n          \"author_username\": \"忆成风之翼TTS\",\n          \"author_verified\": false,\n          \"comment_count\": 5,\n          \"device\": \"荣耀X50\",\n          \"hashtags\": [\n            \"忆丶自然笔记\"\n          ],\n          \"id\": \"5380624840131791\",\n          \"image_count\": 2,\n          \"image_urls\": [\n            \"https://wx1.sinaimg.cn/large/a252151fly1ikf18p30cbj21h11yr1ky.jpg\"\n          ],\n          \"ip_location\": \"安徽\",\n          \"is_long_text\": false,\n          \"is_pinned\": false,\n          \"is_repost\": false,\n          \"is_truncated\": false,\n          \"like_count\": 2,\n          \"mblogid\": \"RxPq40yhF\",\n          \"platform\": \"weibo\",\n          \"posted_at\": \"2026-12-26T22:33:12+00:00\",\n          \"repost_count\": 0,\n          \"text\": \"#忆丶自然笔记# 『早安自然』【传奇耐杀王】昨天下午看到一只毛毛虫，居然还活着！\\n应该是毛健夜蛾幼虫，也叫葱兰夜蛾，主要就是吃葱莲叶子的，经历了前段时间的两场大雪和那么低的温度，居然都没死，你就说坚挺不吧！\",\n          \"type\": \"post\",\n          \"url\": \"https://weibo.com/2723288351/RxPq40yhF\"\n        }\n      ],\n      \"icon_url\": \"https://wx1.sinaimg.cn/thumbnail/8b6dd8a0gy1gdiwdg3ip7j20u00u3wk3.jpg\",\n      \"id\": \"100808243f656841134dc1869dacfd86c16b9d\",\n      \"member_count\": 363000,\n      \"member_count_label\": \"36.3万\",\n      \"name\": \"博物杂志\",\n      \"platform\": \"weibo\",\n      \"url\": \"https://weibo.com/p/100808243f656841134dc1869dacfd86c16b9d/super_index\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the super topic. |\n| `results[].name` | Display title of the super topic community. |\n| `results[].description` | Official community rules and topic description text. |\n| `results[].member_count` | Total member count as rounded by Weibo. |\n| `results[].member_count_label` | Original text label representing the member count. |\n| `results[].featured_posts[].text` | Post content of a featured community entry. |\n| `results[].hot_posts[].like_count` | Total number of likes on a trending community post. |\n| `results[].url` | Direct URL to the super topic web page. |\n\n## Notes\n\n- Input requires a numeric Weibo UID or a profile URL containing /u/<UID>; user nicknames are not accepted.\n- Returns at most one super topic matching the subject account, returning an empty list if none exists.\n- Setting the limit parameter restricts the maximum count of returned entries but does not fetch additional records.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/user-super-topics",
+  "created_at": "2026-12-27T14:33:24.143Z"
+}

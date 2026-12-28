@@ -1,0 +1,98 @@
+{
+  "name": "airbnb/reviews",
+  "display_name": "Airbnb Listing Reviews",
+  "type": "api",
+  "vendor": "Airbnb",
+  "vendor_slug": "airbnb",
+  "description": "List guest reviews, ratings, reviewer names, and timestamps for an Airbnb listing URL or property ID.",
+  "tags": [
+    "api",
+    "airbnb",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "airbnb",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/airbnb/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.airbnb.com/rooms/12937",
+        "description": "Identifies the target resource based on the action: pass a /rooms/<property_id> URL or property ID for property_detail, reviews, or calendar, or a /users/show/<host_id> URL or host ID for host. Property and host identifiers are not interchangeable."
+      },
+      "lang": {
+        "type": "string",
+        "description": "Specifies the language and region combination using compact codes such as enus for en-US, zhcn for zh-CN, or jajp for ja-JP. Pass one of the exact listed allowed values rather than generic two-letter language codes like en."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Sorts guest reviews by newest (default), relevance, or top_rated. This parameter applies only to review order, not listing prices."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "since": {
+        "type": "string",
+        "description": "Sets a YYYY-MM-DD start date with action-dependent scope: for reviews, it sets the starting review date; for calendar, it sets the date window start and overrides start_date and check_in."
+      },
+      "locale": {
+        "type": "string",
+        "description": "Sets the Airbnb page display locale (default en-US), such as en-US or zh-CN. Do not pass locale alongside lang; lang takes precedence and overrides the language selection. This parameter does not filter reviews by reviewer nationality."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.01042
+      }
+    ]
+  },
+  "readme": "# Airbnb Listing Reviews API\n\nThis endpoint returns guest reviews and ratings for a specified Airbnb property. Users supply an Airbnb property URL or ID, with optional filters for language, sort order, start date, and result limits. The output provides review text, submission timestamps, star scores, and author names.\n\n## Use cases\n\n- Analyze guest sentiment and recurring feedback across competitor listings.\n- Track historical review ratings over time for vacation rental properties.\n- Extract guest commentary to evaluate host responsiveness and unit cleanliness.\n- Aggregate multilingual reviews to evaluate international traveler experiences.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/airbnb/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.airbnb.com/rooms/12937\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Identifies the target resource based on the action: pass a /rooms/<property_id> URL or property ID for property_detail, reviews, or calendar, or a /users/show/<host_id> URL or host ID for host. Property and host identifiers are not interchangeable. |\n| `lang` | string | No | Specifies the language and region combination using compact codes such as enus for en-US, zhcn for zh-CN, or jajp for ja-JP. Pass one of the exact listed allowed values rather than generic two-letter language codes like en. |\n| `locale` | string | No | Sets the Airbnb page display locale (default en-US), such as en-US or zh-CN. Do not pass locale alongside lang; lang takes precedence and overrides the language selection. This parameter does not filter reviews by reviewer nationality. |\n| `since` | string | No | Sets a YYYY-MM-DD start date with action-dependent scope: for reviews, it sets the starting review date; for calendar, it sets the date window start and overrides start_date and check_in. |\n| `sort` | string | No | Sorts guest reviews by newest (default), relevance, or top_rated. This parameter applies only to review order, not listing prices. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 20,\n  \"platform\": \"airbnb\",\n  \"results\": [\n    {\n      \"author_name\": \"José Guillermo\",\n      \"id\": \"1843563999162147297\",\n      \"language\": \"es\",\n      \"platform\": \"airbnb\",\n      \"posted_at\": \"2026-12-18T15:12:34+00:00\",\n      \"rating\": 5,\n      \"rating_scale\": 5,\n      \"text\": \"Orestes es un excelente anfitrión. Su apoyo incondicional incluso antes de la fecha de ingreso fue fabuloso. La ubicación ni hablar todo está cerca a unas cu...\",\n      \"url\": \"https://www.airbnb.com/rooms/12937\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of review records returned in the current response. |\n| `results[]` | List of guest review objects for the listing. |\n| `results[].author_name` | Name of the guest who submitted the review. |\n| `results[].id` | Unique identifier for the review. |\n| `results[].language` | Two-letter language code of the review text. |\n| `results[].posted_at` | ISO 8601 timestamp showing when the review was submitted. |\n| `results[].rating` | Numerical score assigned by the reviewer. |\n| `results[].text` | Full text content of the review. |\n\n## Notes\n\n- The `url` parameter accepts either a full property URL containing `/rooms/<property_id>` or the standalone numeric property ID.\n- The `limit` parameter accepts integers from 1 to 100, defaulting to 20.\n- If both `lang` and `locale` are supplied, `lang` takes precedence.\n- The `since` parameter filters reviews to those submitted on or after a YYYY-MM-DD date.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/airbnb/reviews",
+  "created_at": "2026-12-27T12:46:04.383Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "yahoo-finance/institutional-holdings",
+  "display_name": "Yahoo Finance Institutional Holdings",
+  "type": "api",
+  "vendor": "Yahoo Finance",
+  "vendor_slug": "yahoo-finance",
+  "description": "Get institutional ownership metrics, position changes, and top institutional holders for a US-listed stock ticker.",
+  "tags": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-finance/institutional-holdings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "One US-listed ticker, such as NVDA or BRK.B; a leading $ is removed. Pass one symbol, not a company name or a list. Only US-listed tickers are covered."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Yahoo Finance Institutional Holdings API\n\nThis endpoint returns institutional ownership totals, aggregate holder position adjustments, and a list of major institutional holders for a stock. It requires a single US-listed ticker symbol as the query keyword.\n\n## Use cases\n\n- Track overall institutional ownership percentages for US-listed companies.\n- Identify the largest institutional shareholders and their total position values.\n- Inspect the volume of shares acquired or liquidated by top funds in recent reporting periods.\n- Compare the ratio of institutions increasing their holdings against those decreasing positions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-finance/institutional-holdings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"AAPL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | One US-listed ticker, such as NVDA or BRK.B; a leading $ is removed. Pass one symbol, not a company name or a list. Only US-listed tickers are covered. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"institutional_holdings\",\n  \"platform\": \"yahoo_finance\",\n  \"results\": {\n    \"decreased_holders\": 3436,\n    \"decreased_shares\": 227767936,\n    \"holders\": 6531,\n    \"holdings_value_usd\": 3859685000000,\n    \"increased_holders\": 2696,\n    \"increased_shares\": 276874524,\n    \"institutional_ownership_pct\": 76.84,\n    \"new_holders\": 180,\n    \"new_shares\": 39476118,\n    \"platform\": \"yahoo_finance\",\n    \"shares_held\": 11165807728,\n    \"shares_outstanding\": 14532000000,\n    \"sold_out_holders\": 90,\n    \"sold_out_shares\": 9575225,\n    \"symbol\": \"AAPL\",\n    \"top_holders\": [\n      {\n        \"change_pct\": 1.919,\n        \"change_shares\": 26856752,\n        \"name\": \"Vanguard Group Inc\",\n        \"reported_at\": \"2025-12-31\",\n        \"shares\": 1426283914,\n        \"value_usd\": 493023561000\n      }\n    ],\n    \"unchanged_holders\": 399,\n    \"unchanged_shares\": 10661165268\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.symbol` | Stock ticker symbol evaluated in the query. |\n| `results.holders` | Total count of institutional holders reported. |\n| `results.institutional_ownership_pct` | Percentage of outstanding shares held by institutional entities. |\n| `results.shares_held` | Total number of shares held across all institutional investors. |\n| `results.shares_outstanding` | Total number of outstanding shares issued by the company. |\n| `results.top_holders[].name` | Name of the institutional shareholder. |\n| `results.top_holders[].shares` | Number of shares held by the institution. |\n| `results.top_holders[].value_usd` | Total valuation of the institution's position in US dollars. |\n| `results.top_holders[].change_shares` | Net change in share count compared to the prior reporting period. |\n| `results.top_holders[].reported_at` | Filing or report date associated with the disclosed position. |\n\n## Notes\n\n- Only single US-listed ticker symbols are supported; company names or ticker lists are not accepted.\n- A leading dollar sign in the ticker symbol is automatically ignored.\n- For certain tickers, top holders may cap at 10 rows, and detailed change counts or aggregate values may be omitted.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-finance/institutional-holdings",
+  "created_at": "2026-12-27T13:44:20.889Z"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "crypto-market/chain-tvl-history",
+  "display_name": "Crypto Market Total Value Locked History",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get daily historical total value locked metrics in USD for specific blockchains or across all chains combined. Provide an optional chain name and select a lookback duration between 1 and 90 days.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/chain-tvl-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "days": {
+        "type": "integer",
+        "description": "How many days to go back from today, 1 to 90; the default is 30."
+      },
+      "chain": {
+        "type": "string",
+        "description": "Name of the blockchain, such as Ethereum or Solana; leave it out for all chains."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.015647)",
+    "formula_variables": [],
+    "reference_price": 0.015647,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.015647
+      }
+    ]
+  },
+  "readme": "# Crypto Market Total Value Locked History API\n\nThis endpoint returns day-by-day total value locked metrics in USD for individual blockchain networks or the broader decentralized finance market. Callers can supply a chain identifier and configure the lookback duration between 1 and 90 days. An optional limit parameter caps the total number of records returned.\n\n## Use cases\n\n- Track historical liquidity growth across decentralized finance ecosystems over time.\n- Compare daily capital retention trends on specific networks like Ethereum or Solana.\n- Plot total value locked trendlines on market analytics dashboards.\n- Assess macro shifts in aggregate on-chain collateral across multi-week windows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/chain-tvl-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `chain` | string | No | Name of the blockchain, such as Ethereum or Solana; leave it out for all chains. |\n| `days` | integer | No | How many days to go back from today, 1 to 90; the default is 30. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"chain_tvl_history\",\n  \"count\": 30,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:13:31+00:00\",\n      \"date\": \"2026-11-28\",\n      \"platform\": \"crypto_market\",\n      \"recorded_at\": \"2026-11-28T00:00:00+00:00\",\n      \"tvl_usd\": 67652000516\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The internal action name executed for this query. |\n| `count` | The total number of day records included in the results list. |\n| `platform` | The platform identifier associated with the request. |\n| `results[]` | A list of daily valuation records ordered chronologically. |\n| `results[].collected_at` | The ISO 8601 timestamp indicating when the data point was captured. |\n| `results[].date` | The calendar date for the valuation entry in YYYY-MM-DD format. |\n| `results[].platform` | The platform source associated with the specific daily entry. |\n| `results[].recorded_at` | The ISO 8601 timestamp marking the start of the measured daily interval. |\n| `results[].tvl_usd` | The total value locked measured in US dollars on that date. |\n\n## Notes\n\n- Omit the chain parameter to retrieve aggregated total value locked across all tracked chains.\n- The days parameter accepts integer values from 1 to 90 and defaults to 30.\n- Setting the limit parameter restricts the output array to the requested count without expanding the underlying date query.\n\n## Pricing\n\n$0.015647 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/chain-tvl-history",
+  "created_at": "2026-12-27T17:47:57.465Z"
+}

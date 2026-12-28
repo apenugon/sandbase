@@ -1,0 +1,75 @@
+{
+  "name": "eventbrite/free-events-by-date",
+  "display_name": "Eventbrite Free Events by Date",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List free Eventbrite events filtered by date range, location, category, or keyword. Returns venue addresses, geographic coordinates, start times, and direct ticket links.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/free-events-by-date"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "date_range"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Only events that match these words, 1 to 100 characters; leave it out for all."
+      },
+      "category": {
+        "type": "string",
+        "description": "Only one category, such as music or business; event_categories lists them all. Every category by default."
+      },
+      "location": {
+        "type": "string",
+        "description": "Eventbrite place slug, a city such as tx--austin or a country such as united-kingdom; united-states by default."
+      },
+      "date_range": {
+        "type": "string",
+        "example": "this-month",
+        "description": "When the event takes place: today, tomorrow, this-weekend, this-week, next-week or this-month, in the event's local time."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002459)",
+    "formula_variables": [],
+    "reference_price": 0.002459,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002459
+      }
+    ]
+  },
+  "readme": "# Eventbrite Free Events by Date API\n\nRetrieve free Eventbrite events scheduled within a designated time window and geographic area. Supply a date range such as today, tomorrow, or this-month, alongside optional location, keyword, and category filters. Responses provide batches of 20 events complete with venue information and direct links.\n\n## Use cases\n\n- Display upcoming free local community gatherings inside a city guide application.\n- Track recurring fitness meetups and open club runs across metropolitan areas.\n- Aggregate no-cost weekend entertainment choices for regional tourism calendars.\n- Notify neighborhood groups about upcoming seasonal holiday celebrations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/free-events-by-date\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"date_range\": \"this-month\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date_range` | string | Yes | When the event takes place: today, tomorrow, this-weekend, this-week, next-week or this-month, in the event's local time. |\n| `category` | string | No | Only one category, such as music or business; event_categories lists them all. Every category by default. |\n| `keyword` | string | No | Only events that match these words, 1 to 100 characters; leave it out for all. |\n| `location` | string | No | Eventbrite place slug, a city such as tx--austin or a country such as united-kingdom; united-states by default. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"free_events_by_date\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.xq6GEajP9G3GnddBAMFvw_vpI7KWSgUADbA8hhphswmRkIKHsnOI_dkzwkhmix2CX8uqCrpbmHKr0YM8-i8aQooNJ3zyO_eHwKuWiEUJgCXzMpCj4g9CRBm4Idok1LG9N2Bo61QxnlgL8xoEk4vjOAO8V...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"address\": \"2520 Piedmont Rd NE, Atlanta, GA 30324\",\n      \"city\": \"Atlanta\",\n      \"collected_at\": \"2026-12-27T18:14:17+00:00\",\n      \"country\": \"US\",\n      \"end_date\": \"2026-12-27\",\n      \"end_time\": \"21:00\",\n      \"id\": \"313979339657\",\n      \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197697848%2F213642457492%2F1%2Foriginal.20261110-171821?crop=focalpoint&fit=crop&auto=format%2C...\",\n      \"is_cancelled\": false,\n      \"is_online\": false,\n      \"language\": \"en-us\",\n      \"latitude\": 33.8239046,\n      \"longitude\": -84.3676974,\n      \"organizer_id\": \"13918197129\",\n      \"platform\": \"eventbrite\",\n      \"published_at\": \"2022-04-05T00:32:47+00:00\",\n      \"rank\": 1,\n      \"region\": \"GA\",\n      \"start_date\": \"2026-12-27\",\n      \"start_time\": \"17:00\",\n      \"summary\": \"EVERY SUNDAY\",\n      \"tags\": [\n        \"Hip Hop / Rap\"\n      ],\n      \"tickets_url\": \"https://www.eventbrite.com/checkout-external?eid=313979339657\",\n      \"timezone\": \"America/New_York\",\n      \"title\": \"ROOFTOP VYBEZ SUNDAY FUNDAY | EVERY SUNDAY\",\n      \"url\": \"https://www.eventbrite.com/e/rooftop-vybez-sunday-funday-every-sunday-tickets-313979339657\",\n      \"venue_name\": \"Visions Resturant & Lounge\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique Eventbrite event identifier. |\n| `results[].title` | Name of the event. |\n| `results[].start_date` | Local calendar date when the event begins in YYYY-MM-DD format. |\n| `results[].start_time` | Local start time in 24-hour HH:MM format. |\n| `results[].venue_name` | Name of the physical venue or host facility. |\n| `results[].address` | Full street address of the event location. |\n| `results[].latitude` | Geographic latitude coordinate of the venue. |\n| `results[].longitude` | Geographic longitude coordinate of the venue. |\n| `results[].tickets_url` | Direct URL to reserve tickets on Eventbrite. |\n| `next_page_token` | Token to pass as page_token in the next request to fetch subsequent results. |\n\n## Notes\n\n- Valid date_range inputs are today, tomorrow, this-weekend, this-week, next-week, and this-month, calculated in the event's local time.\n- The default location is united-states unless specified using a country or city slug such as tx--austin.\n- Pagination delivers up to 20 results per call; pass next_page_token into page_token while keeping other parameters unchanged.\n- When reaching the final page of results, next_page_token is omitted from the response.\n\n## Pricing\n\n$0.002459 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/free-events-by-date",
+  "created_at": "2026-12-27T15:13:11.543Z"
+}

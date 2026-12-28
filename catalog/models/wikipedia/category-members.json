@@ -1,0 +1,67 @@
+{
+  "name": "wikipedia/category-members",
+  "display_name": "Wikipedia Category Members",
+  "type": "api",
+  "vendor": "Wikipedia",
+  "vendor_slug": "wikipedia",
+  "description": "List articles and subcategories belonging to a specified Wikipedia category.",
+  "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wikipedia/category-members"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category"
+    ],
+    "properties": {
+      "category": {
+        "type": "string",
+        "example": "Singapore",
+        "description": "A Wikipedia category name for category_members, such as Singapore, with or without the Category: prefix; a subcategory row's title can be passed back as it is."
+      },
+      "language": {
+        "type": "string",
+        "description": "Wikipedia language code, such as en, zh, ja, de, fr or simple; English (en) when left out. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 50 members per page; each page counts as one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.129583)",
+    "formula_variables": [],
+    "reference_price": 0.129583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.129583
+      }
+    ]
+  },
+  "readme": "# Wikipedia Category Members API\n\nThis endpoint returns the members of a specific Wikipedia category, separating them into articles and subcategories. It requires a category name and optionally accepts a language code and pagination token. Each page provides up to 50 entries.\n\n## Use cases\n\n- Discover all subcategories under a broad topic to map knowledge hierarchies.\n- Collect article titles and URLs associated with a specific subject.\n- Traverse nested categories programmatically by feeding subcategory titles into subsequent queries.\n- Extract page IDs for entity resolution and corpus construction.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wikipedia/category-members\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category\": \"Singapore\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | Yes | A Wikipedia category name for category_members, such as Singapore, with or without the Category: prefix; a subcategory row's title can be passed back as it is. |\n| `language` | string | No | Wikipedia language code, such as en, zh, ja, de, fr or simple; English (en) when left out. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 50 members per page; each page counts as one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_members\",\n  \"count\": 27,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"wikipedia\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T15:00:16+00:00\",\n      \"id\": \"27318\",\n      \"language\": \"en\",\n      \"platform\": \"wikipedia\",\n      \"rank\": 1,\n      \"title\": \"Singapore\",\n      \"type\": \"article\",\n      \"url\": \"https://en.wikipedia.org/wiki/Singapore\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of items returned in the current page. |\n| `next_page_token` | The pagination token for retrieving the next page of results, or null if no further pages exist. |\n| `pagination.has_more` | Indicates whether additional pages of members remain to be fetched. |\n| `results[].id` | The unique Wikipedia page identifier. |\n| `results[].title` | The title of the article, portal, or subcategory. |\n| `results[].type` | The item classification, indicating whether the entry is an article or a subcategory. |\n| `results[].url` | The direct web address of the Wikipedia page. |\n| `results[].rank` | The sequential order position of the item within the response page. |\n\n## Notes\n\n- The category parameter accepts names with or without the 'Category:' prefix.\n- A subcategory title from the results can be passed directly as the category parameter in subsequent calls.\n- Responses return up to 50 members per page; pass next_page_token into page_token to fetch additional records.\n- The language parameter defaults to English ('en') when omitted.\n\n## Pricing\n\n$0.129583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wikipedia/category-members",
+  "created_at": "2026-12-27T13:42:17.958Z"
+}

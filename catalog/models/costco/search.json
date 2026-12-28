@@ -1,0 +1,93 @@
+{
+  "name": "costco/search",
+  "display_name": "Costco Product Search",
+  "type": "api",
+  "vendor": "Costco",
+  "vendor_slug": "costco",
+  "description": "Search for products on Costco by keyword or category to retrieve matching items, pricing, inventory availability, ratings, and filter facets.",
+  "tags": [
+    "api",
+    "costco",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "costco",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/costco/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Parameter defines the search query. You can use anything that you would use in a regular Costco search (e.g., coffee, paper towels, or Kirkland Signature). **q or category is required.**"
+      },
+      "ps": {
+        "type": "string",
+        "description": "Parameter defines the number of results per page, from 1 to 120. It defaults to 24, as on costco.com."
+      },
+      "page": {
+        "type": "string",
+        "description": "Parameter defines the page number of the results, from 1 (default) to 17895697 (e.g., 1 is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.)."
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the sorting order of the results. It defaults to best_match. top_rated and newest are only on costco.com and costco.ca, and brand_a_to_z and best_sellers only on the business sites. Available options: best_match - Best match (default) price_high_to_low - Price (high to low) price_low_to_high - Price (low to high) top_rated - Ratings (high to low) newest - Newest brand_a_to_z - Brand (A to Z) best_sellers - Best sellers"
+      },
+      "category": {
+        "type": "string",
+        "description": "Parameter defines the Costco category to search in, as in the category page URL (e.g., coffee-espresso-makers for https://www.costco.com/coffee-espresso-makers.html). It can be used with or without q. The Category options in filters of the JSON results have a serpapi_link to the search in that category."
+      },
+      "language": {
+        "type": "string",
+        "description": "Parameter defines the language of the results. It defaults to en_US on costco.com and costcobusinessdelivery.com, and to en_CA on costco.ca and costcobusinesscentre.ca, which also support fr_CA (French)."
+      },
+      "store_id": {
+        "type": "string",
+        "description": "Parameter defines the Costco warehouse, like My Warehouse of a Costco search. Its value is the 1 to 5 digit warehouse number, as in the warehouse page URL (e.g., 110 for https://www.costco.com/w/-/wa/issaquah/110). Head to [Costco warehouse locations](https://www.costco.com/w/-/locations) to find a warehouse. It changes warehouse prices and availability, and the Buy In Warehouse and Pick-Up filters. It defaults to the closest warehouse to delivery_zip, or to 110 (Issaquah, WA) on costco.com and 1316 (Thorncliffe Park, ON) on costco.ca. On the business sites, it's the 1 to 5 digit number of a Costco Business Center (e.g., 115 for the Lynnwood Business Center, or 595 for the Scarborough Business Centre), which adds its prices and availability. Without it, the business sites don't show prices."
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Parameter defines the highest price of the results as an integer between 0 and 99999999 (must be greater than or equal to min_price), in the currency of the Costco site (e.g., 100)."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Parameter defines the lowest price of the results as an integer between 0 and 99999999, in the currency of the Costco site: US dollars on costco.com and costcobusinessdelivery.com, Canadian dollars on costco.ca and costcobusinesscentre.ca (e.g., 25)."
+      },
+      "refinement": {
+        "type": "string",
+        "description": "Parameter defines the filters to apply, like the refinement parameter of a Costco search URL. Its value is key=value, with , between the values of a key and \\ | \\ | between keys (e.g., brands=Kirkland Signature\\ | \\ | rating=(4,5)\\ | \\ | price=(25,50)). price values must be integer ranges and rating values can have decimals (e.g., rating=(4.5,5)), with the upper bound greater than or equal to the lower bound; multiple rating ranges must overlap. mdoPickup=true requires a location with a distribution pickup center. The business sites only support the keys of their own filters. Each option in filters of the JSON results has its value, and a serpapi_link to the search with that option applied."
+      },
+      "delivery_zip": {
+        "type": "string",
+        "description": "Parameter defines the ZIP code to deliver to, like the Delivery Location of a Costco search: a 5-digit US ZIP code optionally followed by ZIP+4 on costco.com (e.g., 10001 or 98027-1234), or a Canadian postal code on costco.ca (e.g., M5V 3L9). It changes which products can be delivered and their delivery availability. It defaults to 98027 on costco.com and M4V 2H7 on costco.ca. The business sites don't support it."
+      },
+      "costco_domain": {
+        "type": "string",
+        "description": "Parameter defines the Costco site to use. It defaults to costco.com. Available options: costco.com - United States (default) costco.ca - Canada costcobusinessdelivery.com - United States (Business) costcobusinesscentre.ca - Canada (Business)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Costco Product Search API\n\nThis API returns product listings, pricing details, delivery statuses, and filter options from Costco search queries. Requests require either a text search term or a category identifier, with optional settings for warehouse location, delivery postal code, and sorting. Results can be localized across standard and business storefronts in the United States and Canada.\n\n## Use cases\n\n- Monitor warehouse inventory and delivery availability across specific postal codes.\n- Track promotional discounts and product pricing changes over time.\n- Compare customer review scores and feedback counts across various product categories.\n- Extract structured filter facets such as departments and delivery programs for catalog browsing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/costco/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | No | Parameter defines the search query. You can use anything that you would use in a regular Costco search (e.g., coffee, paper towels, or Kirkland Signature). **q or category is required.** |\n| `costco_domain` | string | No | Parameter defines the Costco site to use. It defaults to costco.com. Available options: costco.com - United States (default) costco.ca - Canada costcobusinessdelivery.com - United States (Business) costcobusinesscentre.ca - Canada (Business) |\n| `language` | string | No | Parameter defines the language of the results. It defaults to en_US on costco.com and costcobusinessdelivery.com, and to en_CA on costco.ca and costcobusinesscentre.ca, which also support fr_CA (French). |\n| `delivery_zip` | string | No | Parameter defines the ZIP code to deliver to, like the Delivery Location of a Costco search: a 5-digit US ZIP code optionally followed by ZIP+4 on costco.com (e.g., 10001 or 98027-1234), or a Canadian postal code on costco.ca (e.g., M5V 3L9). It changes which products can be delivered and their delivery availability. It defaults to 98027 on costco.com and M4V 2H7 on costco.ca. The business sites don't support it. |\n| `store_id` | string | No | Parameter defines the Costco warehouse, like My Warehouse of a Costco search. Its value is the 1 to 5 digit warehouse number, as in the warehouse page URL (e.g., 110 for https://www.costco.com/w/-/wa/issaquah/110). Head to [Costco warehouse locations](https://www.costco.com/w/-/locations) to find a warehouse. It changes warehouse prices and availability, and the Buy In Warehouse and Pick-Up filters. It defaults to the closest warehouse to delivery_zip, or to 110 (Issaquah, WA) on costco.com and 1316 (Thorncliffe Park, ON) on costco.ca. On the business sites, it's the 1 to 5 digit number of a Costco Business Center (e.g., 115 for the Lynnwood Business Center, or 595 for the Scarborough Business Centre), which adds its prices and availability. Without it, the business sites don't show prices. |\n| `sort_by` | string | No | Parameter defines the sorting order of the results. It defaults to best_match. top_rated and newest are only on costco.com and costco.ca, and brand_a_to_z and best_sellers only on the business sites. Available options: best_match - Best match (default) price_high_to_low - Price (high to low) price_low_to_high - Price (low to high) top_rated - Ratings (high to low) newest - Newest brand_a_to_z - Brand (A to Z) best_sellers - Best sellers |\n| `category` | string | No | Parameter defines the Costco category to search in, as in the category page URL (e.g., coffee-espresso-makers for https://www.costco.com/coffee-espresso-makers.html). It can be used with or without q. The Category options in filters of the JSON results have a serpapi_link to the search in that category. |\n| `refinement` | string | No | Parameter defines the filters to apply, like the refinement parameter of a Costco search URL. Its value is key=value, with , between the values of a key and \\ / \\ / between keys (e.g., brands=Kirkland Signature\\ / \\ / rating=(4,5)\\ / \\ / price=(25,50)). price values must be integer ranges and rating values can have decimals (e.g., rating=(4.5,5)), with the upper bound greater than or equal to the lower bound; multiple rating ranges must overlap. mdoPickup=true requires a location with a distribution pickup center. The business sites only support the keys of their own filters. Each option in filters of the JSON results has its value, and a serpapi_link to the search with that option applied. |\n| `min_price` | string | No | Parameter defines the lowest price of the results as an integer between 0 and 99999999, in the currency of the Costco site: US dollars on costco.com and costcobusinessdelivery.com, Canadian dollars on costco.ca and costcobusinesscentre.ca (e.g., 25). |\n| `max_price` | string | No | Parameter defines the highest price of the results as an integer between 0 and 99999999 (must be greater than or equal to min_price), in the currency of the Costco site (e.g., 100). |\n| `page` | string | No | Parameter defines the page number of the results, from 1 (default) to 17895697 (e.g., 1 is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). |\n| `ps` | string | No | Parameter defines the number of results per page, from 1 to 120. It defaults to 24, as on costco.com. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"filters\": [\n    {\n      \"key\": \"Category\",\n      \"value\": [\n        {\n          \"count\": 53,\n          \"link\": \"https://www.costco.com/appliances.html?keyword=coffee\",\n          \"name\": \"Appliances\",\n          \"serpapi_link\": \"https://serpapi.com/search.json?category=appliances&device=desktop&engine=costco&q=coffee\"\n        }\n      ]\n    }\n  ],\n  \"organic_results\": [\n    {\n      \"badges\": [\n        \"2-Day Delivery\"\n      ],\n      \"delivery_availability\": \"Available\",\n      \"extracted_price\": 20.99,\n      \"link\": \"https://www.costco.com/p/-/kirkland-signature-colombian-coffee-dark-roast-3-lbs/100361434\",\n      \"position\": 1,\n      \"price\": \"$20.99\",\n      \"product_id\": \"100361434\",\n      \"promotion\": \"$4 OFF\",\n      \"rating\": 4.7688,\n      \"reviews\": 9358,\n      \"thumbnail\": \"https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:0900b973-9c82-4620-b41a-1d05021ca1f0/as/100361434-847__1.avif?width=350&height=350&fit=contain\",\n      \"title\": \"Kirkland Signature Colombian Coffee, Dark Roast, 3 lbs\",\n      \"warehouse_availability\": \"In Stock\"\n    }\n  ],\n  \"search_information\": {\n    \"location\": {\n      \"postal_code\": \"98027\",\n      \"store_id\": \"110\",\n      \"store_name\": \"Issaquah\"\n    },\n    \"organic_results_state\": \"Results for exact spelling\",\n    \"total_results\": 586\n  },\n  \"search_metadata\": {\n    \"costco_url\": \"https://www.costco.com/s?keyword=coffee\",\n    \"created_at\": \"2026-12-27 18:33:55 UTC\",\n    \"id\": \"6b315a13708a3701a606fd7d\",\n    \"json_endpoint\": \"https://serpapi.com/searches/6sTSuYsihHefkrRdY2cpV4NZXBjSxZVWM2fQFunR_HM/6b315a13708a3701a606fd7d.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/6sTSuYsihHefkrRdY2cpV4NZXBjSxZVWM2fQFunR_HM/6b315a13708a3701a606fd7d.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/6sTSuYsihHefkrRdY2cpV4NZXBjSxZVWM2fQFunR_HM/6b315a13708a3701a606fd7d.prettify\",\n    \"processed_at\": \"2026-12-27 18:33:55 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/6sTSuYsihHefkrRdY2cpV4NZXBjSxZVWM2fQFunR_HM/6b315a13708a3701a606fd7d.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.69\n  },\n  \"search_parameters\": {\n    \"device\": \"desktop\",\n    \"engine\": \"costco\",\n    \"q\": \"coffee\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=2&q=coffee\",\n    \"other_pages\": {\n      \"10\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=10&q=coffee\",\n      \"11\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=11&q=coffee\",\n      \"2\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=2&q=coffee\",\n      \"3\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=3&q=coffee\",\n      \"4\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=4&q=coffee\",\n      \"5\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=5&q=coffee\",\n      \"6\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=6&q=coffee\",\n      \"7\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=7&q=coffee\",\n      \"8\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=8&q=coffee\",\n      \"9\": \"https://serpapi.com/search.json?device=desktop&engine=costco&page=9&q=coffee\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].title` | The full name of the listed product. |\n| `organic_results[].product_id` | The unique item identifier assigned by Costco. |\n| `organic_results[].price` | The formatted product price string including currency symbol. |\n| `organic_results[].rating` | The average customer review rating on a five-point scale. |\n| `organic_results[].reviews` | The total count of customer reviews submitted for the item. |\n| `organic_results[].delivery_availability` | The shipping availability status for the requested postal code. |\n| `organic_results[].warehouse_availability` | The in-store inventory status at the selected warehouse location. |\n| `filters[].key` | The facet or refinement category name available for narrowing search results. |\n\n## Notes\n\n- Either q or category is required for every search request.\n- Setting store_id and delivery_zip adjusts local warehouse inventory, pricing, and available delivery methods.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/costco/search",
+  "created_at": "2026-12-27T18:04:29.898Z"
+}

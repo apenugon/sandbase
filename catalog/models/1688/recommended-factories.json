@@ -1,0 +1,68 @@
+{
+  "name": "1688/recommended-factories",
+  "display_name": "1688 Recommended Factories by Category",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List recommended 1688 factories by category ID or channel home picks with supplier metrics, verification tags, and sample products.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/recommended-factories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort order: default (used when left out), response_rate_desc, fulfillment_rate_desc or interested_buyer_count_desc."
+      },
+      "filters": {
+        "type": "string",
+        "description": "Up to 12 filter_id values from recommended_factories_filters, comma-separated or as an array, such as province:3478,area:e; only one per group whose is_exclusive is true."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 factories per page; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A leaf category ID (the last of category_ids on other rows, or a category_id from ranked_factories_categories); leave it out for the channel's home picks."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Recommended Factories by Category API\n\nThis endpoint returns 1688 supplier recommendations filtered by category ID or broad channel selections. Each record includes factory metrics such as response rate, fulfillment rate, repurchase rate, facility details, and top products. Users can narrow lists with filter strings and control sorting orders.\n\n## Use cases\n\n- Find verified suppliers specializing in specific product categories on 1688.\n- Screen manufacturing partners using fulfillment, response, and repurchase rates.\n- Discover top-selling sample products and factory certifications for sourcing analysis.\n- Identify high-capacity factories using facility area and employee count data.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/recommended-factories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A leaf category ID (the last of category_ids on other rows, or a category_id from ranked_factories_categories); leave it out for the channel's home picks. |\n| `filters` | string | No | Up to 12 filter_id values from recommended_factories_filters, comma-separated or as an array, such as province:3478,area:e; only one per group whose is_exclusive is true. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 factories per page; each page counts as one call. |\n| `sort` | string | No | Sort order: default (used when left out), response_rate_desc, fulfillment_rate_desc or interested_buyer_count_desc. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recommended_factories\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.4qdvjAfhkDDxjwdrQUVZ9lvY3aQyTgHBf3iSQbxxg9QI04tamfuT4jJtxtlNyvpV6HukGz2pplcZCFlmTPt4IeMquJpsk-w7AVIxIYJunc7A4IzVPVIb67j9kqU1H3tFDx-pcS9mQ9HIRUNaejJBCEJvW...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"category_ids\": [\n        \"122916002\"\n      ],\n      \"collected_at\": \"2026-12-27T14:45:50+00:00\",\n      \"factory_badge_label\": \"无牌工厂\",\n      \"fulfillment_rate\": 100,\n      \"hot_product_count\": 38,\n      \"is_strength_merchant\": false,\n      \"is_super_factory\": false,\n      \"location\": \"镇江市\",\n      \"main_product_names\": [\n        \"车镜\"\n      ],\n      \"member_id\": \"b2b-2217143309740f1f7d\",\n      \"platform\": \"1688\",\n      \"products\": [\n        {\n          \"id\": \"1065913299921\",\n          \"image_url\": \"https://cbu01.alicdn.com/img/ibank/O1CN01FZpBOP2LoypnrJeF9_!!2217143309740-0-cib.jpg\",\n          \"selling_point\": \"网红种草\",\n          \"title\": \"87614/24-F2000适用于ELANTRA 2015-2019 后视镜小灯\",\n          \"url\": \"https://detail.1688.com/offer/1065913299921.html\"\n        }\n      ],\n      \"rank\": 1,\n      \"repurchase_rate\": 73,\n      \"response_rate\": 78,\n      \"review_excerpt\": \"54款加热倒车镜\",\n      \"seller_login_id\": \"麦格斯车镜\",\n      \"shop_name\": \"麦格斯汽车零部件江苏有限公司\",\n      \"tags\": [\n        \"ISO 9001认证\"\n      ],\n      \"trust_pass_years\": 4,\n      \"url\": \"https://winport.m.1688.com/page/index.html?memberId=b2b-2217143309740f1f7d\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].member_id` | The unique identifier for the supplier's account on 1688. |\n| `results[].shop_name` | The official business or operating shop name of the factory. |\n| `results[].location` | The city or geographic location where the factory operates. |\n| `results[].fulfillment_rate` | The supplier's order fulfillment performance percentage ranging from 0 to 100. |\n| `results[].repurchase_rate` | The percentage of buyers who place repeat orders with this supplier. |\n| `results[].response_rate` | The supplier's inquiry response rate expressed as a percentage from 0 to 100. |\n| `results[].trust_pass_years` | The number of years the seller has maintained active TrustPass verification. |\n| `results[].products[].id` | The unique listing identifier for a featured factory product. |\n| `next_page_token` | The pagination token required to retrieve the subsequent page of factories. |\n\n## Notes\n\n- Each response returns up to 20 factories per page.\n- Leave category_id empty to view channel home selections instead of a specific category.\n- Pass next_page_token back into page_token while keeping all other parameters identical to fetch subsequent records.\n- Up to 12 filter IDs can be supplied, but only one filter ID per exclusive group is allowed.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/recommended-factories",
+  "created_at": "2026-12-27T12:44:05.622Z"
+}

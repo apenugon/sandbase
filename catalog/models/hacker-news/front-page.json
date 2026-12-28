@@ -1,0 +1,56 @@
+{
+  "name": "hacker-news/front-page",
+  "display_name": "Hacker News Front Page Stories",
+  "type": "api",
+  "vendor": "Hacker News",
+  "vendor_slug": "hacker-news",
+  "description": "List the stories currently ranked on the Hacker News front page along with their scores, submission URLs, and comment counts. Accepts an optional pagination token to fetch additional pages.",
+  "tags": [
+    "api",
+    "hacker-news",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "hacker-news",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hacker-news/front-page"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008166)",
+    "formula_variables": [],
+    "reference_price": 0.008166,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008166
+      }
+    ]
+  },
+  "readme": "# Hacker News Front Page Stories API\n\nThis endpoint retrieves the active front page submissions from Hacker News in their current ranked order. Each entry includes metadata such as upvote count, author, submission link, and comment total. The query takes an optional pagination token for subsequent pages.\n\n## Use cases\n\n- Monitor top trending technology discussions and articles in real time.\n- Track how stories climb or fall in rank throughout the day.\n- Aggregate popular external links shared across the developer community.\n- Display current top-ranked Hacker News discussions in an internal feed or dashboard.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hacker-news/front-page\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"front_page\",\n  \"count\": 30,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"hackernews\",\n  \"results\": [\n    {\n      \"author_username\": \"ksec\",\n      \"collected_at\": \"2026-12-27T14:52:27+00:00\",\n      \"comment_count\": 437,\n      \"external_url\": \"https://epoch.ai/data-insights/laptop-open-models-eci-gap\",\n      \"id\": \"51062875\",\n      \"platform\": \"hackernews\",\n      \"posted_at\": \"2026-12-26T16:19:19+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"story\"\n      ],\n      \"title\": \"Frontier AI arrives in laptop-sized open models approximately 11 months later\",\n      \"upvote_count\": 1102,\n      \"url\": \"https://news.ycombinator.com/item?id=51062875\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the submission on Hacker News. |\n| `results[].title` | The headline of the submitted post. |\n| `results[].rank` | The current position of the story on the front page, starting from 1. |\n| `results[].url` | The direct web link to the discussion thread on Hacker News. |\n| `results[].external_url` | The destination web address submitted with the post, if not a text-only item. |\n| `results[].upvote_count` | The total number of points or upvotes the item has received. |\n| `results[].comment_count` | The total number of comments associated with the post. |\n| `results[].author_username` | The username of the user who submitted the item. |\n| `results[].tags[]` | Labels classifying the submission, such as story or front_page. |\n| `next_page_token` | The cursor value to retrieve the following page, or null if on the last page. |\n\n## Notes\n\n- Leave page_token out for the initial request, then pass next_page_token to fetch the next set of stories.\n- Each response page returns up to 30 stories ordered sequentially by rank.\n- When pagination reaches the final page, next_page_token returns null and pagination.has_more is false.\n\n## Pricing\n\n$0.008166 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hacker-news/front-page",
+  "created_at": "2026-12-27T13:11:34.411Z"
+}

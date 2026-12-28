@@ -1,6 +1,6 @@
-# LinkedIn API: 38 endpoints with pricing and code examples
+# LinkedIn API: 39 endpoints with pricing and code examples
 
-Call 38 LinkedIn endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 39 LinkedIn endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -15,6 +15,7 @@ Call 38 LinkedIn endpoints through SandBase with one API key: no separate accoun
 | [`linkedin/company-posts`](../models/linkedin/company-posts.md) | List a LinkedIn company page's recent posts by URL: full text, canonical link, publish date, author, engagement counts with a per-reaction… | about $0.0029 per call |
 | [`linkedin/company-posts-thin`](../models/linkedin/company-posts-thin.md) | Post text and link only. No engagement counts, author details, media, or reaction breakdown - for those use linkedin.company_posts. | about $0.0012 per call |
 | [`linkedin/company-thin`](../models/linkedin/company-thin.md) | Basic company: name, description, employee count, industry, logo, website, tagline. No follower count, founded year, office locations, or… | about $0.001 per call |
+| [`linkedin/followers`](../models/linkedin/followers.md) | Look up the total follower count and profile metadata for a LinkedIn personal profile or company page using an account handle or URL. | from $0.001 per run, depending on parameters |
 | [`linkedin/group`](../models/linkedin/group.md) | Fetch one LinkedIn group by URL or id: name, description, rules, member count, logo and cover image, creation date, visibility and join… | about $0.0013 per call |
 | [`linkedin/group-posts`](../models/linkedin/group-posts.md) | List the posts in a LinkedIn group by group URL, newest first: full text, canonical link, publish date, author, engagement counts with a… | about $0.0026 per call |
 | [`linkedin/jobs`](../models/linkedin/jobs.md) | Search LinkedIn job listings by title and location - full records with description, salary, applicant count, seniority, company details,… | about $0.0195 per call |

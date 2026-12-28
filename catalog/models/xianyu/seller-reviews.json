@@ -1,0 +1,67 @@
+{
+  "name": "xianyu/seller-reviews",
+  "display_name": "Xianyu Seller Reviews",
+  "type": "api",
+  "vendor": "Xianyu",
+  "vendor_slug": "xianyu",
+  "description": "List reviews received by a Xianyu seller along with author details, impression tags, and review tab counts using a seller ID or profile URL.",
+  "tags": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xianyu/seller-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "seller_id"
+    ],
+    "properties": {
+      "filter": {
+        "type": "string",
+        "description": "Which review tab: all (the default), positive, with_photos, from_buyers or from_sellers. There are no neutral or negative tabs. Keep it unchanged while paging."
+      },
+      "seller_id": {
+        "type": "string",
+        "example": "https://www.goofish.com/personal?userId=3575855987",
+        "description": "The Xianyu seller: a numeric seller ID (the seller_id returned by item_detail and seller_items) or a seller profile link https://www.goofish.com/personal?userId=<digits>. Other forms return 422; a seller that does not exist returns an empty result."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 reviews per page. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Xianyu Seller Reviews API\n\nRetrieve paginated reviews for a specific Xianyu seller, including review content, author role, timestamps, and seller replies. The endpoint accepts a numeric seller ID or profile URL, with optional filtering by review category. Results include aggregate review metrics and tab counts alongside individual feedback entries.\n\n## Use cases\n\n- Evaluate seller reputation and feedback sentiment before placing an order.\n- Monitor incoming buyer feedback and seller responses on specific storefronts.\n- Extract common impression tags to understand recurring service strengths or flaws.\n- Audit reviewer locations and roles across high-volume sellers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xianyu/seller-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"seller_id\": \"https://www.goofish.com/personal?userId=3575855987\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `seller_id` | string | Yes | The Xianyu seller: a numeric seller ID (the seller_id returned by item_detail and seller_items) or a seller profile link https://www.goofish.com/personal?userId=<digits>. Other forms return 422; a seller that does not exist returns an empty result. |\n| `filter` | string | No | Which review tab: all (the default), positive, with_photos, from_buyers or from_sellers. There are no neutral or negative tabs. Keep it unchanged while paging. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 reviews per page. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"seller_reviews\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.flCyjmXFqtq1Fc4OAeivroSia4b8uxsvsIH8QZ9j7y6CxIEQJ7Vv2kAD-hSChZ5FZ6PYBhismogdR_pxqUhe2mlJL0sZ0ydMJM-orqNCWjurE6zU0U1pcpiwSsxkm68smP0FkxCELX7IESmg0GkU7A9W7...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"xianyu\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://gw.alicdn.com/imgextra/i3/O1CN01TkxGsc1m4hr1OhRO5_!!6000000004901-2-tps-120-120.png\",\n      \"author_name\": \"匿名用户\",\n      \"author_role\": \"buyer\",\n      \"collected_at\": \"2026-12-27T15:01:06+00:00\",\n      \"id\": \"41498752902\",\n      \"impression_tags\": [\n        {\n          \"count\": 17,\n          \"name\": \"描述真实\"\n        }\n      ],\n      \"ip_location\": \"中国黑龙江省\",\n      \"is_positive\": true,\n      \"platform\": \"xianyu\",\n      \"posted_at\": \"2026-12-01T02:07:11+00:00\",\n      \"rank\": 1,\n      \"review_tabs\": [\n        {\n          \"filter\": \"all\",\n          \"name\": \"全部\"\n        }\n      ],\n      \"review_total_count\": 149,\n      \"seller_id\": \"3575855987\",\n      \"text\": \"不错的卖家，服务周到细致！\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique platform identifier for the review. |\n| `results[].seller_id` | Numeric platform identifier of the reviewed seller. |\n| `results[].text` | Text content of the review. |\n| `results[].is_positive` | Flag indicating whether the review is positive. |\n| `results[].author_name` | Display name of the user who posted the review. |\n| `results[].author_role` | Role of the reviewer in relation to the seller, such as buyer. |\n| `results[].ip_location` | Geographic location of the reviewer at the time of posting. |\n| `results[].review_total_count` | Total count of reviews recorded for the seller. |\n| `results[].impression_tags[].name` | Label describing a specific feedback impression trait. |\n| `next_page_token` | Token used to retrieve the next page of results. |\n\n## Notes\n\n- Accepts either a numeric seller ID or a complete profile URL in the format https://www.goofish.com/personal?userId=<digits>; invalid formats return HTTP 422.\n- Non-existent sellers return an empty result list rather than an error.\n- Returns up to 20 reviews per call; pass next_page_token back into page_token to fetch successive pages.\n- Available filter options are all, positive, with_photos, from_buyers, and from_sellers.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xianyu/seller-reviews",
+  "created_at": "2026-12-27T14:32:24.228Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "crypto-market/mindshare-ranking",
+  "display_name": "Crypto Market Token Mindshare Rankings",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List crypto tokens ranked by community discussion volume over a 1-hour or 24-hour window. Filter by time interval and navigate through results using page tokens.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/mindshare-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "interval": {
+        "type": "string",
+        "description": "Time window: 24h (default) or 1h."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Crypto Market Token Mindshare Rankings API\n\nThis endpoint returns crypto tokens ordered by social discussion volume across the selected timeframe. Each response delivers up to 20 tokens along with mindshare scores, sentiment indicators, and basic market metrics. Requests accept an optional interval and a pagination token for subsequent pages.\n\n## Use cases\n\n- Track tokens experiencing rapid spikes in social discussions.\n- Compare community sentiment scores against 24-hour price movements.\n- Spot trending low-cap cryptocurrencies gaining community attention over a 1-hour window.\n- Feed social discussion metrics into automated quantitative trading models.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/mindshare-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `interval` | string | No | Time window: 24h (default) or 1h. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"mindshare_ranking\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.onaLdolE04vl_uhCXqABKD6mMyQ3-osvqUH6ZZih0Wlr3ZiJ5-7qDRo86guvIjr508tofbOXDn1jH1g-7S5LnND1gb-F0_adHditBwQy-qQVdveVakPM2Fqcr8cFTMQhvB33s9f8IwwOJkeaFA5j9xgVv...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"change_24h_pct\": 137.1319137502,\n      \"change_7d_pct\": 158.803476749008,\n      \"collected_at\": \"2026-12-27T18:13:28+00:00\",\n      \"market_cap_rank\": 235,\n      \"market_cap_usd\": 146527658.85137096,\n      \"mindshare_change_pct\": 557.0359,\n      \"mindshare_score\": 2445.3055,\n      \"name\": \"Magma Finance\",\n      \"platform\": \"crypto_market\",\n      \"price_usd\": 0.4774832060329807,\n      \"rank\": 1,\n      \"sentiment_score\": 1.7012,\n      \"slug\": \"magma-finance\",\n      \"symbol\": \"MAGMA\",\n      \"token_id\": \"39121\",\n      \"volume_24h_usd\": 23806958.965624005\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | Current position of the token in the mindshare ranking. |\n| `results[].token_id` | Unique platform identifier for the token. |\n| `results[].name` | Full display name of the cryptocurrency. |\n| `results[].symbol` | Trading ticker symbol of the token. |\n| `results[].mindshare_score` | Quantified measure of community discussion volume for the token. |\n| `results[].mindshare_change_pct` | Percentage change in the mindshare score over the selected interval. |\n| `results[].sentiment_score` | Numerical score measuring the tone of community discussions. |\n| `results[].price_usd` | Current price of the token in US dollars. |\n| `next_page_token` | Opaque string used in the page_token parameter to retrieve the next page. |\n\n## Notes\n\n- The interval parameter accepts '24h' (default) or '1h'.\n- Each page yields 20 entries; supply next_page_token as page_token to fetch subsequent pages.\n- Certain tokens do not include a mindshare_score.\n- The last page of results contains no next_page_token value.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/mindshare-ranking",
+  "created_at": "2026-12-27T17:50:12.98Z"
+}

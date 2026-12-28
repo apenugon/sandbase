@@ -1,0 +1,72 @@
+{
+  "name": "us-regulations/sanctions-vessels",
+  "display_name": "US Regulations Sanctioned Vessels and Aircraft",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "List and search OFAC-sanctioned vessels and aircraft by name, flag country, call sign, or sanctions program.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/sanctions-vessels"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "flag": {
+        "type": "string",
+        "description": "Only vessels under this flag, as an English country name such as Cuba, Iran or Panama."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions."
+      },
+      "program": {
+        "type": "string",
+        "description": "One sanctions program by its code, such as CUBA, IRAN or CYBER2, the program on sanctions_programs rows."
+      },
+      "asset_type": {
+        "type": "string",
+        "description": "Which kind: all (the default), vessel or aircraft."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002501)",
+    "formula_variables": [],
+    "reference_price": 0.002501,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002501
+      }
+    ]
+  },
+  "readme": "# US Regulations Sanctioned Vessels and Aircraft API\n\nThis endpoint provides records of vessels and aircraft listed on OFAC sanctions lists verbatim as released by the agency. Users can filter entries by asset type, flag country, sanctions program code, or keyword. Results return in batches of 20 records per call.\n\n## Use cases\n\n- Screen maritime vessels against OFAC sanctions using IMO numbers or vessel names.\n- Verify aircraft registrations and call signs prior to charter agreements.\n- Filter blocked transport assets associated with specific sanctions programs like CUBA or IRAN.\n- Review vessel flag jurisdictions during maritime transport compliance checks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/sanctions-vessels\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asset_type` | string | No | Which kind: all (the default), vessel or aircraft. |\n| `flag` | string | No | Only vessels under this flag, as an English country name such as Cuba, Iran or Panama. |\n| `keyword` | string | No | English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `program` | string | No | One sanctions program by its code, such as CUBA, IRAN or CYBER2, the program on sanctions_programs rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"sanctions_vessels\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.V8rxJb4LY10F06XS_Q1uupIW-H2V6OjiDGRTu53lQSK8-4XgdVGNaAwz_TzoxUj3XrhG4UcTglFpXUw9cAzDK5uO0t2KPLK-Xwy99R3rC-mfD54h2e77IcFTFIs8hTCZEhXa6zSbSGgnNho3zpUsGJxaN...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"us_regulations\",\n  \"results\": [\n    {\n      \"attribution\": \"Official sanctions list data from U.S. Treasury OFAC (https://sanctionslistservice.ofac.treas.gov). Returned verbatim; this API does not perform identity mat...\",\n      \"call_sign\": \"CL2192\",\n      \"entity_id\": \"4238\",\n      \"entity_type\": \"vessel\",\n      \"license\": \"US-Public-Domain\",\n      \"list_type\": \"sdn\",\n      \"list_updated_at\": \"2026-12-18\",\n      \"name\": \"MAR AZUL\",\n      \"platform\": \"us_regulations\",\n      \"program\": \"CUBA\",\n      \"programs\": [\n        \"CUBA\"\n      ],\n      \"rank\": 1,\n      \"source\": \"ofac\",\n      \"total_count\": 1899,\n      \"vessel_flag\": \"Cuba\",\n      \"vessel_owner\": \"Samir de Navegacion S.A.\",\n      \"vessel_type\": \"Tug\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of records returned in the current page. |\n| `next_page_token` | The pagination token to supply in page_token on the subsequent call to retrieve the next page. |\n| `pagination.has_more` | A boolean indicating whether additional records exist beyond the current page. |\n| `results[].entity_id` | The unique OFAC identification number for the sanctioned asset. |\n| `results[].name` | The primary registered name of the vessel or aircraft. |\n| `results[].call_sign` | The radio call sign assigned to the vessel or aircraft. |\n| `results[].program` | The primary sanctions program code under which the asset is listed. |\n| `results[].vessel_flag` | The country flag under which the vessel is registered. |\n| `results[].vessel_owner` | The registered owner of the vessel. |\n| `results[].remarks` | Supplementary identification details such as IMO numbers and former vessel names. |\n\n## Notes\n\n- Each page returns up to 20 records; pass next_page_token into page_token with unchanged parameters to retrieve the next page.\n- Filter by asset_type using vessel, aircraft, or all.\n- The keyword field accepts English search terms, aliases, or IMO numbers up to 100 characters.\n- The final page of results omits the next_page_token field.\n\n## Pricing\n\n$0.002501 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/sanctions-vessels",
+  "created_at": "2026-12-27T14:28:23.806Z"
+}

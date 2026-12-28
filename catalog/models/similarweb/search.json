@@ -1,0 +1,63 @@
+{
+  "name": "similarweb/search",
+  "display_name": "Similarweb Domain Traffic and Overview",
+  "type": "api",
+  "vendor": "Similarweb",
+  "vendor_slug": "similarweb",
+  "description": "Look up estimated traffic metrics, engagement rates, and category rankings for a target domain.",
+  "tags": [
+    "api",
+    "similarweb",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "similarweb",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/similarweb/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "facebook.com",
+        "description": "Specifies the target domain to analyze (such as example.com) rather than a general search keyword query. Depending on the action selected, this parameter retrieves traffic overviews for search, lists similar sites for competitors, or extracts domain visitor profiles for audience. Returned metrics are third-party estimations and do not reflect internal GA4 analytics measurements."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Similarweb Domain Traffic and Overview API\n\nThis API returns estimated web traffic, ranking positions, and audience breakdowns for a specified website. It requires a domain name in the keyword parameter and accepts an optional limit parameter to cap the number of returned records.\n\n## Use cases\n\n- Compare estimated monthly visits and engagement rates across competitor websites.\n- Inspect traffic acquisition channels including direct, organic search, and social shares.\n- Identify the primary geographic regions contributing traffic to a target domain.\n- Review organic search keywords alongside their estimated cost-per-click metrics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/similarweb/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"facebook.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies the target domain to analyze (such as example.com) rather than a general search keyword query. Depending on the action selected, this parameter retrieves traffic overviews for search, lists similar sites for competitors, or extracts domain visitor profiles for audience. Returned metrics are third-party estimations and do not reflect internal GA4 analytics measurements. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 1,\n  \"platform\": \"similarweb\",\n  \"results\": [\n    {\n      \"avg_visit_duration\": \"00:10:35\",\n      \"bounce_rate\": 0.29615929620941245,\n      \"category\": \"computers_electronics_and_technology/social_networks_and_online_communities\",\n      \"category_rank\": 1,\n      \"company_employees_min\": 10001,\n      \"company_founded\": 2004,\n      \"company_hq_city\": \"Menlo Park\",\n      \"company_hq_country\": \"US\",\n      \"company_name\": \"Facebook\",\n      \"competitors\": [\n        \"instagram.com\"\n      ],\n      \"country_rank\": 4,\n      \"global_rank\": 3,\n      \"id\": \"facebook.com\",\n      \"monthly_visits\": 10973230544,\n      \"name\": \"facebook.com\",\n      \"pages_per_visit\": 12.75,\n      \"platform\": \"similarweb\",\n      \"snapshot_date\": \"2026-11-01T00:00:00+00:00\",\n      \"social_distribution\": [\n        {\n          \"icon\": \"https://site-images.similarcdn.com/image?url=youtube.com&t=2&s=1&h=e117fb09ba0a34dee9830863bf927d29fc864e342583a36a667bf12346e88e20\",\n          \"name\": \"Youtube\",\n          \"visitsShare\": 0.3494934656007094\n        }\n      ],\n      \"text\": \"log into facebook to start sharing and connecting with your friends, family, and people you know.\",\n      \"top_countries\": [\n        {\n          \"countryAlpha2Code\": \"US\",\n          \"countryAlpha2CodeRaw\": \"US\",\n          \"countryUrlCode\": \"united-states\",\n          \"visitsShare\": 0.2432709270561507,\n          \"visitsShareChange\": -0.011064674496784721\n        }\n      ],\n      \"top_keywords\": [\n        {\n          \"cpc\": 1.22,\n          \"estimatedValue\": null,\n          \"name\": \"facebook\",\n          \"volume\": null\n        }\n      ],\n      \"top_referrals\": [\n        {\n          \"domain\": \"\",\n          \"icon\": \"\",\n          \"isAvailable\": true,\n          \"isLocked\": true,\n          \"visitsShare\": 0.2065880278870938\n        }\n      ],\n      \"traffic_sources\": [\n        {\n          \"isHigher\": null,\n          \"percentage\": 0.6717190441295816,\n          \"rank\": 1,\n          \"source\": \"direct\"\n        }\n      ],\n      \"url\": \"https://www.similarweb.com/website/facebook.com\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].global_rank` | Estimated global traffic rank position of the domain. |\n| `results[].monthly_visits` | Estimated total number of visits to the domain in the last measured month. |\n| `results[].avg_visit_duration` | Average time spent on the website per session formatted as hours, minutes, and seconds. |\n| `results[].bounce_rate` | Estimated proportion of visits where the user leaves after viewing only one page. |\n| `results[].pages_per_visit` | Average number of distinct pages viewed per visit. |\n| `results[].top_countries[].visitsShare` | Fraction of overall domain traffic originating from the specified country. |\n| `results[].traffic_sources[].percentage` | Fraction of domain visits delivered by the specific acquisition channel. |\n| `results[].competitors[]` | Domain name identified as a direct market competitor. |\n\n## Notes\n\n- Supply a root domain such as example.com in the keyword parameter rather than general search queries.\n- The limit parameter restricts the maximum number of items returned in the results list.\n- Fields such as company metadata, referral sources, and contact details can be omitted on domains with sparse data.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/similarweb/search",
+  "created_at": "2026-12-27T13:26:15.389Z"
+}

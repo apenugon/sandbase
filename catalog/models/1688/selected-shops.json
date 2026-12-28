@@ -1,0 +1,66 @@
+{
+  "name": "1688/selected-shops",
+  "display_name": "1688 Must-Buy Shop Rankings",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "Retrieve ranked lists of top-performing 1688 shops within a specific leaf category based on sales, repurchases, new arrivals, or quality metrics. Access shop performance statistics, operational ratings, and leading product offerings.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/selected-shops"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "rank_type": {
+        "type": "string",
+        "description": "List type: hot_sales (used when left out), repurchase, new_arrivals, quality, customization or cross_border."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 12 shops per page, at most 5 pages; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A leaf category ID from selected_shops_categories, such as 122398006; any category works with any rank_type, and one without data returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Must-Buy Shop Rankings API\n\nThis endpoint delivers curated rankings of top 1688 merchant stores for any designated leaf category. It requires a category identifier and supports six ranking filters, returning up to 12 stores per page with comprehensive operational metrics. Store entries include 90-day transaction indicators, service performance percentages, and top-selling product details.\n\n## Use cases\n\n- Identify verified high-volume suppliers in specific wholesale product niches.\n- Evaluate merchant reliability through response rates, dispatch speed, and repurchase percentages.\n- Track competing shops and their top-selling catalog items across different ranking criteria.\n- Automate vendor discovery for cross-border and distribution sourcing operations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/selected-shops\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"122398006\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | A leaf category ID from selected_shops_categories, such as 122398006; any category works with any rank_type, and one without data returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 12 shops per page, at most 5 pages; each page counts as one call. |\n| `rank_type` | string | No | List type: hot_sales (used when left out), repurchase, new_arrivals, quality, customization or cross_border. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"selected_shops\",\n  \"count\": 12,\n  \"next_page_token\": \"pt1.1Zl29Xw-vHZPXBJ3SEz038vbBytnS34JSjrwm15mXY-c2Z800ZIlkGiWNm7-GrW4YAjukH1WEAg2Pys_8SE4cPbKxkcFj2a56-M_RwQA2vDdNMWXwAgTtHKN2R_XhX4xJoRU23VArijJ3mglXbWfJD38B...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"category_ids\": [\n        \"130822220\"\n      ],\n      \"category_names\": [\n        \"个护/家清\"\n      ],\n      \"collected_at\": \"2026-12-27T14:44:58+00:00\",\n      \"cross_border_buyer_90d_count\": 800,\n      \"cross_border_buyer_90d_count_estimated\": true,\n      \"cross_border_buyer_90d_count_label\": \"800+\",\n      \"distribution_buyer_90d_count\": 3500,\n      \"distribution_buyer_90d_count_estimated\": true,\n      \"distribution_buyer_90d_count_label\": \"3500+\",\n      \"good_rate\": 95.59,\n      \"good_review_90d_count\": 3300,\n      \"good_review_90d_count_estimated\": true,\n      \"good_review_90d_count_label\": \"3300+\",\n      \"member_id\": \"b2b-22069570836818cda7\",\n      \"monthly_sales_count\": 100000,\n      \"monthly_sales_count_estimated\": true,\n      \"monthly_sales_count_label\": \"10万+\",\n      \"platform\": \"1688\",\n      \"products\": [\n        {\n          \"bookmark_90d_count\": 600,\n          \"bookmark_90d_count_label\": \"600+\",\n          \"cart_add_90d_count\": 4600,\n          \"cart_add_90d_count_label\": \"4600+\",\n          \"currency\": \"CNY\",\n          \"id\": \"820991145867\",\n          \"image_url\": \"https://cbu01.alicdn.com/img/ibank/O1CN01sOuKKe1d3wtaBOmNY_!!2206957083681-0-cib.jpg\",\n          \"price\": 5.1,\n          \"rank\": 1,\n          \"review_excerpt\": \"价格很便宜，推荐入手，客服很耐心，质量很好，发货速度很快\",\n          \"sales_90d_count\": 11000,\n          \"sales_90d_count_label\": \"1.1万+\",\n          \"url\": \"https://detail.1688.com/offer/820991145867.html\"\n        }\n      ],\n      \"rank\": 1,\n      \"rank_type\": \"hot_sales\",\n      \"rank_type_label\": \"热销榜\",\n      \"ranked_at\": \"2026-12-26\",\n      \"repeat_buyer_90d_count\": 16000,\n      \"repeat_buyer_90d_count_estimated\": true,\n      \"repeat_buyer_90d_count_label\": \"1.6万+\",\n      \"repurchase_rate\": 40.97,\n      \"response_rate\": 97.09,\n      \"seller_user_id\": \"2206957083681\",\n      \"shipped_within_48h_rate\": 99.97,\n      \"shop_name\": \"福建植护网络科技有限公司\",\n      \"trust_pass_years\": 8,\n      \"url\": \"https://winport.m.1688.com/page/index.html?memberId=b2b-22069570836818cda7\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].shop_name` | The registered business name of the merchant store. |\n| `results[].rank` | The numerical position of the shop within the chosen ranking category. |\n| `results[].monthly_sales_count` | The estimated total volume of sales completed by the store over the past 30 days. |\n| `results[].repurchase_rate` | The percentage of repeat buyers for the store, expressed on a scale from 0 to 100. |\n| `results[].response_rate` | The store customer service communication response rate percentage. |\n| `results[].shipped_within_48h_rate` | The percentage of orders dispatched by the supplier within 48 hours. |\n| `results[].products[].sales_90d_count` | The total sales unit count recorded for the featured product over the past 90 days. |\n| `results[].products[].price` | The listing price of the featured store product in CNY. |\n| `next_page_token` | The pagination token required to fetch the subsequent page of shop results. |\n\n## Notes\n\n- Rankings yield 12 shops per page for a maximum of 5 pages (up to 60 shops total).\n- Pagination requires passing the exact 'next_page_token' value into 'page_token' on subsequent calls while keeping other parameters identical.\n- The 'rank_type' parameter defaults to 'hot_sales' when omitted, with options for repurchase, new_arrivals, quality, customization, and cross_border.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/selected-shops",
+  "created_at": "2026-12-27T12:44:10.202Z"
+}

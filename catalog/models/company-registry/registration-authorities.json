@@ -1,0 +1,60 @@
+{
+  "name": "company-registry/registration-authorities",
+  "display_name": "Company Registry Business Register Codes",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "List global business registries and their authority codes, or look up details for a specific registration authority.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/registration-authorities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "One code to look up: a 4-character legal form code such as H1UM in legal_forms, or a register code such as RA000598 in registration_authorities. Left out, the whole list is paged."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Company Registry Business Register Codes API\n\nThis API returns international business registries alongside their identification codes, managing organizations, jurisdictions, and official websites. Users can retrieve the complete list fifty records at a time or query a single register code directly. Pagination requires supplying the token returned by the previous call.\n\n## Use cases\n\n- Map registration authority codes to their respective government business registers.\n- Validate business registry codes referenced in corporate identity records.\n- Locate official corporate registry portals across different national jurisdictions.\n- Maintain an internal catalog of international company registration agencies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/registration-authorities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `code` | string | No | One code to look up: a 4-character legal form code such as H1UM in legal_forms, or a register code such as RA000598 in registration_authorities. Left out, the whole list is paged. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"registration_authorities\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.TAnrVkjM72I3NTd4hi1m0JVDUPKfv1haZSdCVnjRg4TKkIHkADCpCIjrb_2McmSsHrZt4v2vjrMrjOh6gs2JHpluVvzjGZWGGPnEWenTCPeWYq4jd7XtWNFmWlbWdN2Ywy4wfXTWQZh6UVDH4HECj67rz...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"code\": \"RA000001\",\n      \"collected_at\": \"2026-12-27T14:48:18+00:00\",\n      \"countries\": [\n        \"AF\"\n      ],\n      \"license\": \"CC0 1.0\",\n      \"name\": \"Afghanistan Central Business Registry (Ministry of Commerce and Industries)\",\n      \"organization_name\": \"Afghanistan Central Business Registry (Ministry of Commerce and Industries)\",\n      \"platform\": \"company_registry\",\n      \"rank\": 1,\n      \"source_registry\": \"GLEIF Global LEI Index\",\n      \"total_count\": 1138,\n      \"url\": \"https://api.gleif.org/api/v1/registration-authorities/RA000001\",\n      \"website\": \"http://www.acbr.gov.af/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].code` | Unique identification code assigned to the registration authority. |\n| `results[].name` | Standard name of the business register. |\n| `results[].organization_name` | Name of the entity or ministry responsible for operating the registry. |\n| `results[].countries[]` | Two-letter country code for the jurisdiction covered by the register. |\n| `results[].website` | Public website address of the business register. |\n| `results[].source_registry` | Name of the source index providing the register details. |\n| `results[].license` | Open-data terms governing the reuse of the record. |\n| `next_page_token` | Token string used in page_token to fetch the following set of results. |\n\n## Notes\n\n- Set code to an individual register identifier such as RA000598 to view a single authority, or leave it blank to browse all entries.\n- Responses contain up to 50 records per page.\n- Omit page_token on the first call, then pass next_page_token as page_token on subsequent calls until next_page_token is absent.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/registration-authorities",
+  "created_at": "2026-12-27T12:50:32.093Z"
+}

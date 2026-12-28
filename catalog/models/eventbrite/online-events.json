@@ -1,0 +1,64 @@
+{
+  "name": "eventbrite/online-events",
+  "display_name": "Eventbrite Online Events",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List public virtual events on Eventbrite with options to filter by category and search keywords.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/online-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Only events that match these words, 1 to 100 characters; leave it out for all."
+      },
+      "category": {
+        "type": "string",
+        "description": "Only one category, such as music or business; event_categories lists them all. Every category by default."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002459)",
+    "formula_variables": [],
+    "reference_price": 0.002459,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002459
+      }
+    ]
+  },
+  "readme": "# Eventbrite Online Events API\n\nThis endpoint returns public online events listed on Eventbrite, including dates, schedules, categories, and direct links. It accepts optional filters for specific categories, search keywords, and pagination tokens. Each query retrieves up to 20 events per page.\n\n## Use cases\n\n- Aggregate upcoming virtual seminars and talks across multiple subject areas.\n- Monitor industry-specific webinars by querying target categories like business or technology.\n- Track scheduled online workshops matching specific keywords.\n- Build a discovery directory for remote training courses and certifications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/online-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Only one category, such as music or business; event_categories lists them all. Every category by default. |\n| `keyword` | string | No | Only events that match these words, 1 to 100 characters; leave it out for all. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"online_events\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.w-dVEPH5ha7T03wydht5RMNA6_me6guRX5pi3-K8-YGPFIsUV_yAxuc3kLTU9-PhAaWWavas1_GCKkDijW3ZO_qxyq_2BjDPTYA6JX8Rhg3sf857pvLcciaQAeE7vdV1ZwZ1S9ateZ9cwE0rWXvhiBZ1v...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:14:12+00:00\",\n      \"end_date\": \"2026-12-31\",\n      \"end_time\": \"12:00\",\n      \"id\": \"1062624200589\",\n      \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F897461463%2F1359178008293%2F1%2Foriginal.20241112-183313?crop=focalpoint&fit=crop&auto=format%2C...\",\n      \"is_cancelled\": false,\n      \"is_online\": true,\n      \"language\": \"en-us\",\n      \"organizer_id\": \"91288979793\",\n      \"platform\": \"eventbrite\",\n      \"published_at\": \"2024-10-28T15:29:59+00:00\",\n      \"rank\": 1,\n      \"start_date\": \"2026-12-31\",\n      \"start_time\": \"00:00\",\n      \"summary\": \"Join Gentell’s comprehensive Wound Certification Course designed for healthcare professionals seeking to enhance their wound care knowledge.\",\n      \"tags\": [\n        \"Medical\"\n      ],\n      \"tickets_url\": \"https://www.eventbrite.com/checkout-external?eid=1062624200589\",\n      \"timezone\": \"America/New_York\",\n      \"title\": \"Gentell Wound Certification Course\",\n      \"url\": \"https://www.eventbrite.com/e/gentell-wound-certification-course-tickets-1062624200589\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier for the event on Eventbrite. |\n| `results[].title` | The name or headline of the event. |\n| `results[].summary` | A brief synopsis describing the event. |\n| `results[].start_date` | The calendar date when the event begins in YYYY-MM-DD format. |\n| `results[].start_time` | The local start time for the event. |\n| `results[].timezone` | The time zone identifier associated with the event schedule. |\n| `results[].tags[]` | Subject category or topic labels assigned to the event. |\n| `results[].tickets_url` | The web address for accessing registration and checkout. |\n| `next_page_token` | The pagination cursor token to retrieve the subsequent page of results. |\n\n## Notes\n\n- Each request returns a maximum of 20 results per page.\n- To retrieve the next page, pass the next_page_token value into page_token while keeping all other parameters unchanged.\n- When the final page of results is reached, next_page_token is omitted from the response.\n- The keyword parameter accepts search strings between 1 and 100 characters in length.\n\n## Pricing\n\n$0.002459 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/online-events",
+  "created_at": "2026-12-27T15:13:24.56Z"
+}

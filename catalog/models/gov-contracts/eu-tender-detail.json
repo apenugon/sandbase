@@ -1,0 +1,58 @@
+{
+  "name": "gov-contracts/eu-tender-detail",
+  "display_name": "Government Contracts EU Tender Details",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Look up details for an EU public procurement notice using its TED notice number or URL. Returns buyer details, tender stages, contract values, and direct document links.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/eu-tender-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "publication_number"
+    ],
+    "properties": {
+      "publication_number": {
+        "type": "string",
+        "description": "TED notice number such as 890500-2026, shown on the notice and in its ted.europa.eu address, or a link to the notice. A notice that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002876)",
+    "formula_variables": [],
+    "reference_price": 0.002876,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002876
+      }
+    ]
+  },
+  "readme": "# Government Contracts EU Tender Details API\n\nThis endpoint retrieves data for an individual European Union procurement notice. It requires a TED notice number or full notice link as input. Output includes contracting authority details, award amounts, CPV codes, and links to official PDF and XML files.\n\n## Use cases\n\n- Retrieve the awarded vendor and contract amount for a specific procurement procedure.\n- Access direct links to official PDF and XML notice files for regulatory compliance archives.\n- Verify the procurement stage and classification codes of specific public sector opportunities.\n- Inspect buyer organization details and geographical locations across member states.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/eu-tender-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"publication_number\": \"890500-2026\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `publication_number` | string | Yes | TED notice number such as 890500-2026, shown on the notice and in its ted.europa.eu address, or a link to the notice. A notice that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"eu_tender_detail\",\n  \"platform\": \"gov_contracts\",\n  \"results\": {\n    \"attribution\": \"Tenders Electronic Daily (TED), Publications Office of the European Union (https://ted.europa.eu), CC BY 4.0 / CC0 metadata.\",\n    \"buyer_city\": \"Valencia\",\n    \"buyer_country\": \"ES\",\n    \"buyer_name\": \"Presidencia de la Autoridad Portuaria de Valencia\",\n    \"contract_natures\": [\n      \"services\"\n    ],\n    \"cpv_codes\": [\n      \"72224000\"\n    ],\n    \"currency\": \"EUR\",\n    \"description\": \"Contratación de un servicio de Asistencia Técnica para la puesta en marcha y coordinación de los nuevos proyectos TIC 2026-27 de la Autoridad Portuaria de Va...\",\n    \"license\": \"CC-BY-4.0 / CC0-1.0\",\n    \"notice_type\": \"can-standard\",\n    \"pdf_url\": \"https://ted.europa.eu/en/notice/890500-2026/pdf\",\n    \"platform\": \"gov_contracts\",\n    \"publication_number\": \"890500-2026\",\n    \"published_at\": \"2026-12-22\",\n    \"source\": \"eu_ted\",\n    \"stage\": \"award\",\n    \"title\": \"Servicio de Asistencia Técnica para la puesta en marcha y coordinación de proyectos TIC 2026-27\",\n    \"url\": \"https://ted.europa.eu/en/notice/-/detail/890500-2026\",\n    \"value_amount\": 396000,\n    \"winner_countries\": [\n      \"ES\"\n    ],\n    \"winner_name\": \"Infoport Valencia S.A.\",\n    \"xml_url\": \"https://ted.europa.eu/en/notice/890500-2026/xml\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.publication_number` | The official TED notice identifier. |\n| `results.title` | The official title of the procurement notice. |\n| `results.stage` | The procurement phase, such as planning, tender, or award. |\n| `results.buyer_name` | The name of the purchasing organization or authority. |\n| `results.value_amount` | The monetary value of the contract in the listed currency. |\n| `results.currency` | The currency code applied to the contract valuation. |\n| `results.cpv_codes[]` | Common Procurement Vocabulary classification codes identifying the goods or services. |\n| `results.winner_name` | The name of the awarded supplier or contractor. |\n| `results.pdf_url` | Direct link to download the official notice as a PDF. |\n| `results.xml_url` | Direct link to download the notice in machine-readable XML format. |\n\n## Notes\n\n- Accepts either a standardized TED notice number (such as 890500-2026) or a full notice web address.\n- Returns an empty result if the requested notice identifier does not exist.\n- Requires maintaining the attribution metadata included in the response row when displaying data.\n\n## Pricing\n\n$0.002876 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/eu-tender-detail",
+  "created_at": "2026-12-27T13:11:48.107Z"
+}

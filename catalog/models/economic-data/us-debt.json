@@ -1,0 +1,64 @@
+{
+  "name": "economic-data/us-debt",
+  "display_name": "Economic Data US Federal Debt",
+  "type": "api",
+  "vendor": "Economic Data",
+  "vendor_slug": "economic-data",
+  "description": "Get daily US federal debt totals and breakdowns by business day since April 1993. Filter records using optional start and end date parameters.",
+  "tags": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/economic-data/us-debt"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "end_date": {
+        "type": "string",
+        "description": "Last day, such as 2026-01-31. Leave it out to go up to the latest."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day, such as 2026-01-31, from 1993-04-01 on."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Economic Data US Federal Debt API\n\nThis endpoint returns historical US federal debt records by business day, sorted from newest to oldest with 20 items per page. Each entry details total public debt, debt held by the public, and intragovernmental holdings in US dollars. Inputs include optional start and end dates formatted as YYYY-MM-DD, plus an optional page token for pagination.\n\n## Use cases\n\n- Track daily shifts in total US public debt over specific fiscal quarters.\n- Compare debt held by the public against intragovernmental holdings across multi-year periods.\n- Feed historical federal debt time-series metrics into macroeconomic forecasting models.\n- Display daily national debt statistics on financial monitoring dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/economic-data/us-debt\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `end_date` | string | No | Last day, such as 2026-01-31. Leave it out to go up to the latest. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `start_date` | string | No | First day, such as 2026-01-31, from 1993-04-01 on. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_debt\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.oKzU_XpeoHxD_fFGQYp2aOqw8bj2V6j6gnTllvMzDcNRM5qP8QC6hCx6wYYJjnV5BSiVlOL6M1V3NvQ5ZtyVVNUj6IgPMOzqbpzioq3DwGNopw-zdrzzNyT3_izra1eBAi1Do1uszvXVHkjQV97ZoCWGA...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"economic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Source: U.S. Department of the Treasury, Fiscal Data (https://fiscaldata.treasury.gov), Public Domain.\",\n      \"collected_at\": \"2026-12-27T14:49:54+00:00\",\n      \"debt_held_public_usd\": 33053726903343.55,\n      \"fiscal_quarter\": \"1\",\n      \"fiscal_year\": \"2027\",\n      \"intragov_holdings_usd\": 7780207632739.32,\n      \"license\": \"US-Public-Domain\",\n      \"platform\": \"economic_data\",\n      \"rank\": 1,\n      \"record_date\": \"2026-12-23\",\n      \"source\": \"us_treasury\",\n      \"total_count\": 8461,\n      \"total_public_debt_usd\": 40833934536082.87\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].record_date` | The business day date for the debt measurement in YYYY-MM-DD format. |\n| `results[].total_public_debt_usd` | Total federal public debt amount in US dollars on the record date. |\n| `results[].debt_held_public_usd` | Total debt held by the public in US dollars on the record date. |\n| `results[].intragov_holdings_usd` | Total intragovernmental holdings in US dollars on the record date. |\n| `results[].fiscal_year` | The federal fiscal year associated with the record date. |\n| `results[].fiscal_quarter` | The fiscal quarter corresponding to the record date. |\n| `next_page_token` | Token passed into page_token to retrieve the subsequent page of records. |\n| `pagination.has_more` | Boolean indicating whether further pages of results remain. |\n\n## Notes\n\n- Dates accept YYYY-MM-DD formatting, with start_date supported from 1993-04-01 onward.\n- Responses contain up to 20 records per page, ordered from newest to oldest.\n- To load subsequent pages, pass next_page_token back into page_token with all other parameters unchanged.\n- The final page of results does not include a next_page_token.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/economic-data/us-debt",
+  "created_at": "2026-12-27T13:01:31.992Z"
+}

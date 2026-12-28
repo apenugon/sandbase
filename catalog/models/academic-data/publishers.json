@@ -1,0 +1,63 @@
+{
+  "name": "academic-data/publishers",
+  "display_name": "Academic Data DOI Registrars",
+  "type": "api",
+  "vendor": "Academic Data",
+  "vendor_slug": "academic-data",
+  "description": "Search scholarly organizations and presses that register DOIs by name. Returns organization names, locations, assigned DOI prefixes, and DOI registration counts.",
+  "tags": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/academic-data/publishers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "springer",
+        "description": "Publisher name, such as Springer."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Academic Data DOI Registrars API\n\nSearch for academic organizations that register DOIs using a name query string. The response returns organization profiles, headquarters locations, assigned DOI prefixes, total DOI counts, and open reference ratios. Use pagination tokens to step through large result lists.\n\n## Use cases\n\n- Identify the DOI prefix assignments associated with a specific academic press.\n- Evaluate the proportion of open references across different scholarly organizations.\n- Track total registered DOI counts for university presses and scientific societies.\n- Locate the geographic headquarters and registry member IDs of journal issuing bodies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/academic-data/publishers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"springer\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Publisher name, such as Springer. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"publishers\",\n  \"count\": 4,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"academic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Metadata provided by Crossref (https://www.crossref.org); abstracts and full text excluded.\",\n      \"collected_at\": \"2026-12-27T14:44:47+00:00\",\n      \"current_dois_count\": 5228,\n      \"license\": \"public_metadata\",\n      \"location\": \"Princeton, NJ, United States\",\n      \"member_id\": \"793\",\n      \"name\": \"Springer Publishing Company\",\n      \"open_references_ratio\": 0.2725707727620505,\n      \"platform\": \"academic_data\",\n      \"prefixes\": [\n        \"10.20467\"\n      ],\n      \"rank\": 1,\n      \"source\": \"crossref\",\n      \"total_count\": 4,\n      \"total_dois_count\": 43168,\n      \"url\": \"https://api.crossref.org/members/793\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Name of the organization that registers DOIs. |\n| `results[].member_id` | Unique registry identifier assigned to the organization. |\n| `results[].location` | Geographic headquarters or operational location of the organization. |\n| `results[].prefixes[]` | DOI prefixes assigned to and managed by the organization. |\n| `results[].total_dois_count` | Total number of DOIs registered by the organization. |\n| `results[].current_dois_count` | Number of recently active DOIs registered by the organization. |\n| `results[].open_references_ratio` | Proportion of registered works that include open citation references, expressed as a decimal. |\n| `next_page_token` | Cursor string used to retrieve the subsequent page of results, or null when at the end of the list. |\n\n## Notes\n\n- Provide keyword as a string containing the organization name to query.\n- Omit page_token on the first call, then pass next_page_token into page_token to fetch subsequent pages.\n- When next_page_token is null or pagination.has_more is false, no further records remain.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/academic-data/publishers",
+  "created_at": "2026-12-27T12:42:54.54Z"
+}

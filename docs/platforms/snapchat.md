@@ -1,18 +1,22 @@
-# Snapchat API: 2 endpoints with pricing and code examples
+# Snapchat API: 6 endpoints with pricing and code examples
 
-Call 2 Snapchat endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 6 Snapchat endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`snapchat/highlights`](../models/snapchat/highlights.md) | Get permanent Story highlights from a Snapchat profile using a username or profile URL. | from $0.002459 per run, depending on parameters |
 | [`snapchat/profile`](../models/snapchat/profile.md) | Fetch a Snapchat user's public profile by username: display name, bio, subscriber count, and recent public content. | about $0.0011 per call |
 | [`snapchat/spotlight`](../models/snapchat/spotlight.md) | Get metadata, engagement statistics, and media links for a public Snapchat Spotlight post using its URL or video identifier. | about $0.0012 per call |
+| [`snapchat/stories`](../models/snapchat/stories.md) | Retrieve currently active public stories for a given Snapchat creator using their username or profile URL. | from $0.002084 per run, depending on parameters |
+| [`snapchat/user-posts`](../models/snapchat/user-posts.md) | List public Spotlight videos and clip metrics from a specified Snapchat creator profile. Provide a handle or profile URL to view video… | from $0.002084 per run, depending on parameters |
+| [`snapchat/video`](../models/snapchat/video.md) | Look up metadata, media links, and engagement metrics for a public Snapchat Spotlight video using its URL. | from $0.002084 per run, depending on parameters |
 
 ## Quick start
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "snapchat/profile", "username": "nasa"}'
+  -d '{"model": "snapchat/highlights", "username": "mrbeast"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -1,0 +1,72 @@
+{
+  "name": "startpage/search",
+  "display_name": "Startpage Web Search Results",
+  "type": "api",
+  "vendor": "Startpage",
+  "vendor_slug": "startpage",
+  "description": "Search Startpage and retrieve organic web results, snippets, source URLs, and pagination details for a text query.",
+  "tags": [
+    "api",
+    "startpage",
+    "search"
+  ],
+  "capabilities": [
+    "api",
+    "startpage",
+    "search"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/startpage/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "Coffee",
+        "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Startpage search (e.g., coffee, or site: and other search operators)."
+      },
+      "date": {
+        "type": "string",
+        "description": "Parameter defines how recent the results must be, like Startpage's \"Any time\" filter. Results of any date are returned when it isn't set. Available options: d - Past day w - Past week m - Past month y - Past year"
+      },
+      "page": {
+        "type": "string",
+        "description": "Parameter defines the page of results to return, from 1 (default) to 29 (e.g., 2 is the 2nd page of results). Startpage returns up to 10 results per page."
+      },
+      "region": {
+        "type": "string",
+        "description": "Parameter defines the region of the results, like Startpage's Region filter setting (e.g., en_US for the United States in English, de_DE for Germany, or en-GB_GB for the United Kingdom). Startpage searches all regions (all) when it isn't set. Head to the [Startpage regions page](https://serpapi.com/startpage-regions) for a full list of supported regions."
+      },
+      "language": {
+        "type": "string",
+        "example": "english",
+        "description": "Parameter defines the language of the results, like Startpage's Search language setting (e.g., english, deutsch, italiano, or nihongo). It defaults to english. Head to the [Startpage languages page](https://serpapi.com/startpage-languages) for a full list of supported languages."
+      },
+      "safe_search": {
+        "type": "string",
+        "description": "Parameter defines the level of filtering for adult content, like Startpage's Safe search setting. It defaults to moderate, like on Startpage. Available options: off - Off moderate - Moderate (default) strict - Strict"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Startpage Web Search Results API\n\nThis endpoint returns organic search results and metadata from Startpage based on a provided query string. Users can customize searches using language codes, regional targeting, safe search filtering, and date constraints. Results include titles, page snippets, ranking positions, and direct links.\n\n## Use cases\n\n- Track keyword ranking positions across different regions and languages.\n- Collect web snippets and reference links for automated research workflows.\n- Monitor brand visibility and mentions across organic search listings.\n- Gather domain URLs and metadata for competitive analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/startpage/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"language\": \"english\", \"q\": \"Coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the query you want to search. You can use anything that you would use in a regular Startpage search (e.g., coffee, or site: and other search operators). |\n| `region` | string | No | Parameter defines the region of the results, like Startpage's Region filter setting (e.g., en_US for the United States in English, de_DE for Germany, or en-GB_GB for the United Kingdom). Startpage searches all regions (all) when it isn't set. Head to the [Startpage regions page](https://serpapi.com/startpage-regions) for a full list of supported regions. |\n| `language` | string | No | Parameter defines the language of the results, like Startpage's Search language setting (e.g., english, deutsch, italiano, or nihongo). It defaults to english. Head to the [Startpage languages page](https://serpapi.com/startpage-languages) for a full list of supported languages. |\n| `safe_search` | string | No | Parameter defines the level of filtering for adult content, like Startpage's Safe search setting. It defaults to moderate, like on Startpage. Available options: off - Off moderate - Moderate (default) strict - Strict |\n| `date` | string | No | Parameter defines how recent the results must be, like Startpage's \"Any time\" filter. Results of any date are returned when it isn't set. Available options: d - Past day w - Past week m - Past month y - Past year |\n| `page` | string | No | Parameter defines the page of results to return, from 1 (default) to 29 (e.g., 2 is the 2nd page of results). Startpage returns up to 10 results per page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"organic_results\": [\n    {\n      \"displayed_link\": \"https://en.wikipedia.org › wiki › Coffee\",\n      \"favicon\": \"https://serpapi.com/images/i/iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAAnklEQVR4AeTNIQiDQABG4b-u17X1aF6PK3YEO9iMJqPVau82y4FgMezS0oVLhqsHtrcqeqzDXv3CEz_6...\",\n      \"link\": \"https://en.wikipedia.org/wiki/Coffee\",\n      \"position\": 1,\n      \"snippet\": \"Coffee is a beverage brewed from roasted, ground coffee beans. Dark-colored and bitter, coffee has a stimulating effect on humans due to its caffeine content...\",\n      \"snippet_highlighted_words\": [\n        \"Coffee\"\n      ],\n      \"source\": \"Wikipedia\",\n      \"title\": \"Coffee - Wikipedia\"\n    }\n  ],\n  \"search_information\": {\n    \"organic_results_state\": \"Results for exact spelling\",\n    \"query_displayed\": \"Coffee\"\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:34 UTC\",\n    \"id\": \"6b315a3a26e019eaee4ca3d9\",\n    \"json_endpoint\": \"https://serpapi.com/searches/hLbM2Syd7pXyqAsQ5iv9tTIGctY74AqtPlsfudhSGjc/6b315a3a26e019eaee4ca3d9.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/hLbM2Syd7pXyqAsQ5iv9tTIGctY74AqtPlsfudhSGjc/6b315a3a26e019eaee4ca3d9.md\",\n    \"processed_at\": \"2026-12-27 18:34:34 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/hLbM2Syd7pXyqAsQ5iv9tTIGctY74AqtPlsfudhSGjc/6b315a3a26e019eaee4ca3d9.html\",\n    \"startpage_url\": \"https://www.startpage.com/sp/search?query=Coffee&cat=web&language=english\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 1.2\n  },\n  \"search_parameters\": {\n    \"engine\": \"startpage\",\n    \"language\": \"english\",\n    \"q\": \"Coffee\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=startpage&language=english&page=2&q=Coffee\",\n    \"other_pages\": {\n      \"2\": \"https://serpapi.com/search.json?engine=startpage&language=english&page=2&q=Coffee\",\n      \"3\": \"https://serpapi.com/search.json?engine=startpage&language=english&page=3&q=Coffee\",\n      \"4\": \"https://serpapi.com/search.json?engine=startpage&language=english&page=4&q=Coffee\",\n      \"5\": \"https://serpapi.com/search.json?engine=startpage&language=english&page=5&q=Coffee\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].position` | The numeric ranking order of the result on the page. |\n| `organic_results[].title` | The title of the web page. |\n| `organic_results[].link` | The target URL of the search result. |\n| `organic_results[].displayed_link` | The formatted URL path shown in the search snippet. |\n| `organic_results[].snippet` | The text excerpt describing the contents of the page. |\n| `organic_results[].source` | The name of the website or publisher. |\n| `search_information.query_displayed` | The search term processed by the search engine. |\n| `serpapi_pagination.current` | The active page number of the search output. |\n\n## Notes\n\n- Pagination is controlled via the `page` parameter, accepting values from 1 to 29 with up to 10 items per page.\n- The `date` parameter filters results by recency using `d` (past day), `w` (past week), `m` (past month), or `y` (past year).\n- Adult content filtering is configured via `safe_search` with options `off`, `moderate`, or `strict`.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/startpage/search",
+  "created_at": "2026-12-27T18:18:25.961Z"
+}

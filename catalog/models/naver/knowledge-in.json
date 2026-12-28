@@ -1,0 +1,63 @@
+{
+  "name": "naver/knowledge-in",
+  "display_name": "Naver Knowledge iN Questions and Answers",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "Search questions, community answers, and related sponsor ads from Naver Knowledge iN by keyword. It returns question snippets, answer excerpts, respondent details, and thread URLs.",
+  "tags": [
+    "api",
+    "naver",
+    "search"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "search"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/knowledge-in"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "string",
+        "description": "Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). Each page has up to 10 results on desktop, and up to 15 results on mobile and tablet. Naver Knowledge iN returns at most 1,000 results for a query, so up to page 100 on desktop, and up to page 67 on mobile and tablet. Most queries have fewer results, and end on an earlier page."
+      },
+      "query": {
+        "type": "string",
+        "example": "Coffee",
+        "description": "Parameter defines the search query. You can use anything that you would use in a regular Naver Knowledge iN search."
+      },
+      "period": {
+        "type": "string",
+        "description": "Parameter defines the time period for search results. This parameter defaults to all. Available options: all: search without time restrictions (default), 1h: 1 hour, 1d: 1 day, 1w: 1 week, 1m: 1 month, 3m: 3 months, 6m: 6 months, 1y: 1 year, Custom date range in the format fromYYYYMMDDtoYYYYMMDD (e.g., from20250801to20250830)."
+      },
+      "answerer": {
+        "type": "string",
+        "description": "Parameter defines who answered the questions. This parameter defaults to 0 (all answerers). Professionals mostly answer questions about their field, so they have the most results for queries in Korean about it (e.g., 3 - Lawyers for 이혼 소송, divorce lawsuit), and can have few results, or none, for other queries. For some options, Naver may return no results for any query. Head to the [Naver Knowledge iN answerers page](https://serpapi.com/naver-knowledge-in-answerers) for a full list of supported answerers."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Naver Knowledge iN Questions and Answers API\n\nThis API retrieves community question-and-answer threads from Naver Knowledge iN based on search keywords. Responses include thread titles, question snippets, detailed answer summaries, author profile links, and associated advertisements. Callers specify a query string along with optional filters for timeframe, respondent expertise, and page number.\n\n## Use cases\n\n- Track Korean consumer sentiment and common questions regarding specific consumer goods.\n- Monitor answers provided by verified professionals such as lawyers or medical specialists.\n- Extract community-generated FAQ datasets for natural language processing and customer support research.\n- Analyze competitor product mentions and contextual ad placements across Korean discussion threads.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/knowledge-in\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"Coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Parameter defines the search query. You can use anything that you would use in a regular Naver Knowledge iN search. |\n| `period` | string | No | Parameter defines the time period for search results. This parameter defaults to all. Available options: all: search without time restrictions (default), 1h: 1 hour, 1d: 1 day, 1w: 1 week, 1m: 1 month, 3m: 3 months, 6m: 6 months, 1y: 1 year, Custom date range in the format fromYYYYMMDDtoYYYYMMDD (e.g., from20250801to20250830). |\n| `answerer` | string | No | Parameter defines who answered the questions. This parameter defaults to 0 (all answerers). Professionals mostly answer questions about their field, so they have the most results for queries in Korean about it (e.g., 3 - Lawyers for 이혼 소송, divorce lawsuit), and can have few results, or none, for other queries. For some options, Naver may return no results for any query. Head to the [Naver Knowledge iN answerers page](https://serpapi.com/naver-knowledge-in-answerers) for a full list of supported answerers. |\n| `page` | string | No | Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). Each page has up to 10 results on desktop, and up to 15 results on mobile and tablet. Naver Knowledge iN returns at most 1,000 results for a query, so up to page 100 on desktop, and up to page 67 on mobile and tablet. Most queries have fewer results, and end on an earlier page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ads_results\": [\n    {\n      \"description\": \"매일 마시는 아메리카노, 네스카페 돌체구스토 네오와 함께 집에서도 간편하게\",\n      \"favicon\": \"https://search.pstatic.net/common/?src=https%3A%2F%2Fimg-shop.pstatic.net%2Ffront%2Fnaver_favicon.ico&type=f30_30_png_expire24\",\n      \"link\": \"https://ader.naver.com/v1/Yc4ZZzwJDi1fZEfsXQiELsT9eEh6eNxB3NrEYtlv-a0kmUHH6GksJa8cdGoinJnQG8Fx_4PcHpQJhCGIQJ5ae7r6IG-7fWNQ9q1Zcy64k4PZeYqzQEt-PxAVfOzDVXOORre...\",\n      \"site\": \"brand.naver.com/nestlestore\",\n      \"source\": \"네슬레공식몰\",\n      \"thumbnail\": \"https://searchad-phinf.pstatic.net/MjAyNjEwMjlfODUg/MDAxNzkzMjYyNzEyOTcz.t9D6s76zT067M7QuOff68osu793dodfH9srR6WkHPVgg.I0c4o3nuH1VJQ6HHBayNSoEBgLNVyYbQQBEpsVm...\",\n      \"title\": \"NEW 돌체구스토 네오 올겨울 우주급 홈카페\"\n    }\n  ],\n  \"organic_results\": [\n    {\n      \"answer\": {\n        \"author\": {\n          \"badge\": \"우주신\",\n          \"link\": \"https://kin.naver.com/search/profileLink?answerNo=2&dirId=8020306&docId=496420021&kinsrch_src=pc_tab_kin\",\n          \"name\": \"블로그 지수 조회\",\n          \"thumbnail\": \"https://search.pstatic.net/common/?src=https%3A%2F%2Fkin-phinf.pstatic.net%2F20251204_117%2F1764838974843POpF6_PNG%2Fflow_2025-12-04_175441929.png&type=f32_32\"\n        },\n        \"date\": \"1주 전\",\n        \"link\": \"https://kin.naver.com/qna/detail.naver?answerNo=2&dirId=8020306&docId=496420021&kinsrch_src=pc_tab_kin&qb=Q29mZmVl#answer2\",\n        \"snippet\": \"커피값도 무시 못하는 요즘 관련 답변드릴게요. 카페 지출을 줄이려면 집에서는 콜드브루 원액을 물에 타거나, 드립백을 활용해 보세요. 드립백은 컵에 걸고 커피 가루가 골고루 젖을 정도로 물을... 회사에서는 블랙커피 분말을 준비해 두거나 드립백을 이용하면 간편합니다. 정수기 온수가 ...\"\n      },\n      \"link\": \"https://kin.naver.com/qna/detail.naver?answerNo=2&dirId=8020306&docId=496420021&kinsrch_src=pc_tab_kin&qb=Q29mZmVl\",\n      \"position\": 1,\n      \"snippet\": \"커피값도 식비에 포함되니까 은근 무시 못 하겠어요. 카페 대신 집이나 회사에서 맛있게 타 먹는 방법 있을까요?\",\n      \"title\": \"커피값도 무시 못하는 요즘\"\n    }\n  ],\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:14 UTC\",\n    \"id\": \"6b315a2657be58f9b3349fa5\",\n    \"json_endpoint\": \"https://serpapi.com/searches/YuyZA4WCOT0bwSOY9JCI7zc5fwi5Q53salXLDvzbyD4/6b315a2657be58f9b3349fa5.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/YuyZA4WCOT0bwSOY9JCI7zc5fwi5Q53salXLDvzbyD4/6b315a2657be58f9b3349fa5.md\",\n    \"naver_knowledge_in_url\": \"https://search.naver.com/search.naver?where=kin&query=Coffee\",\n    \"processed_at\": \"2026-12-27 18:34:14 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/YuyZA4WCOT0bwSOY9JCI7zc5fwi5Q53salXLDvzbyD4/6b315a2657be58f9b3349fa5.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 1.28\n  },\n  \"search_parameters\": {\n    \"device\": \"desktop\",\n    \"engine\": \"naver_knowledge_in\",\n    \"query\": \"Coffee\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?device=desktop&engine=naver_knowledge_in&page=2&query=Coffee\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].title` | Title of the question posted on Naver Knowledge iN. |\n| `organic_results[].snippet` | Text excerpt of the question content. |\n| `organic_results[].link` | Direct URL linking to the question thread on Naver. |\n| `organic_results[].answer.snippet` | Excerpt of the highlighted answer text. |\n| `organic_results[].answer.date` | Date or relative time string indicating when the answer was posted. |\n| `organic_results[].answer.author.name` | Display name or masked username of the user who answered. |\n| `organic_results[].answer.author.badge` | Reputation tier or level badge awarded to the respondent. |\n| `ads_results[].title` | Headline text of an advertisement displayed alongside the search results. |\n\n## Notes\n\n- Desktop searches return up to 10 results per page and cap at 100 pages, limiting total results to a maximum of 1,000 items.\n- The period filter supports preset intervals like 1h, 1d, 1w, 1m, 3m, 6m, and 1y, as well as custom date ranges using the fromYYYYMMDDtoYYYYMMDD format.\n- Filtering by specialized answerer categories can return zero results for queries outside the professional's domain.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/knowledge-in",
+  "created_at": "2026-12-27T18:12:47.098Z"
+}

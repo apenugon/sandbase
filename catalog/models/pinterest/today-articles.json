@@ -1,0 +1,51 @@
+{
+  "name": "pinterest/today-articles",
+  "display_name": "Pinterest Today Tab Stories",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List curated editorial articles and trending stories featured on the Pinterest Today tab without requiring any input parameters.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/today-articles"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinterest Today Tab Stories API\n\nThis endpoint returns daily curated stories and featured collections from the Pinterest Today tab. Each item contains headline text, subtitles, ranking position, associated board identifiers, and cover image URLs. The request does not take any query parameters or body payload.\n\n## Use cases\n\n- Track trending editorial topics highlighted daily on Pinterest.\n- Monitor seasonal campaign themes and featured lifestyle ideas.\n- Aggregate daily inspiration articles into external discovery feeds.\n- Analyze changes in daily content rankings and curated categories over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/today-articles\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"today_articles\",\n  \"count\": 7,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"board_id\": \"710161503681753824\",\n      \"collected_at\": \"2026-12-27T18:16:15+00:00\",\n      \"cover_image_url\": \"https://i.pinimg.com/originals/8b/fc/fb/8bfcfb2ac71adb6a77e8f9ab75fa22be.jpg\",\n      \"date_label\": \"December 27, 2026\",\n      \"edition_subtitle\": \"Stay Inspired\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"subtitle\": \"Holiday treats\",\n      \"title\": \"Build the best brr basket\",\n      \"url\": \"https://www.pinterest.com/Crafts/build-the-best-brr-basket/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of stories returned in the response. |\n| `results[].rank` | Display position of the story in the Today feed. |\n| `results[].title` | Primary headline text of the story. |\n| `results[].subtitle` | Secondary label or category description for the article. |\n| `results[].edition_subtitle` | Theme label for the current daily edition. |\n| `results[].board_id` | Unique identifier of the Pinterest board linked to the story. |\n| `results[].cover_image_url` | Direct URL to the featured banner image. |\n| `results[].url` | Web link to the article page on Pinterest. |\n| `results[].date_label` | Formatted calendar date text associated with the edition. |\n\n## Notes\n\n- Accepts an empty JSON object as no input parameters are supported.\n- Results reflect the editorial content active on the platform at the time of the query.\n- Items in the results array are ordered according to their rank value.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/today-articles",
+  "created_at": "2026-12-27T17:36:33.512Z"
+}

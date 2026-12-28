@@ -1,0 +1,59 @@
+{
+  "name": "gov-contracts/us-grant-detail",
+  "display_name": "Government Contracts US Grant Details",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Get comprehensive details for a specific United States federal funding opportunity using its opportunity identifier or URL.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/us-grant-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "opportunity_id"
+    ],
+    "properties": {
+      "opportunity_id": {
+        "type": "string",
+        "example": "345102",
+        "description": "Opportunity number such as 345102, the opportunity_id on us_grants rows, or a grants.gov link. An opportunity that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001437)",
+    "formula_variables": [],
+    "reference_price": 0.001437,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001437
+      }
+    ]
+  },
+  "readme": "# Government Contracts US Grant Details API\n\nThis endpoint returns detailed information about a single US federal grant opportunity, including applicant eligibility rules, submission deadlines, full descriptions, and agency information. It requires a grant opportunity identifier or valid reference link. Nonexistent identifiers return an empty result.\n\n## Use cases\n\n- Evaluate institutional eligibility criteria for specific federal funding opportunities.\n- Track closing deadlines and key dates to schedule grant application timelines.\n- Extract Catalog of Federal Domestic Assistance (CFDA) classifications for compliance review.\n- Retrieve agency guidelines links and program overviews for application preparation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/us-grant-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"opportunity_id\": \"345102\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `opportunity_id` | string | Yes | Opportunity number such as 345102, the opportunity_id on us_grants rows, or a grants.gov link. An opportunity that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_grant_detail\",\n  \"platform\": \"gov_contracts\",\n  \"results\": {\n    \"agency_code\": \"HHS-NIH11\",\n    \"agency_name\": \"National Institutes of Health\",\n    \"archive_date\": \"2024-12-18\",\n    \"attribution\": \"This product uses the Grants.gov API but is not endorsed or certified by the U.S. Department of Health and Human Services.\",\n    \"category\": \"Discretionary\",\n    \"cfda_programs\": [\n      {\n        \"cfda_number\": \"93.121\",\n        \"program_title\": \"Oral Diseases and Disorders Research\"\n      }\n    ],\n    \"close_date\": \"2024-11-18\",\n    \"description\": \"The NIH Common Fund has established the Gabriella Miller Kids First Pediatric Research Program (Kids First) to develop a pediatric research data resource pop...\",\n    \"eligible_applicants\": [\n      \"Native American tribal governments (Federally recognized)\"\n    ],\n    \"funding_categories\": [\n      \"Education\"\n    ],\n    \"funding_instruments\": [\n      \"Grant\"\n    ],\n    \"guidelines_url\": \"http://grants.nih.gov/grants/guide/pa-files/PAR-23-075.html\",\n    \"is_cost_sharing\": false,\n    \"license\": \"US-Public-Domain\",\n    \"open_date\": \"2022-12-23\",\n    \"opportunity_id\": \"345102\",\n    \"opportunity_number\": \"PAR-23-075\",\n    \"platform\": \"gov_contracts\",\n    \"source\": \"grants_gov\",\n    \"title\": \"Small Research Grants for Analyses of Gabriella Miller Kids First Pediatric Research Data (R03 Clinical Trial Not Allowed)\",\n    \"top_agency_name\": \"Department of Health and Human Services\",\n    \"url\": \"https://www.grants.gov/search-results-detail/345102\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.opportunity_id` | The unique identifier for the funding opportunity. |\n| `results.title` | The official title of the grant opportunity. |\n| `results.agency_name` | The name of the federal agency offering the grant. |\n| `results.close_date` | The final submission deadline for applications. |\n| `results.description` | The full summary detailing the scope and requirements of the funding announcement. |\n| `results.eligible_applicants[]` | Specific entity types and organizations qualified to apply. |\n| `results.cfda_programs[].cfda_number` | The federal Assistance Listings or CFDA identification number. |\n| `results.cfda_programs[].program_title` | The title of the CFDA program linked to the opportunity. |\n| `results.guidelines_url` | The web address linking to external application guidelines and instructions. |\n\n## Notes\n\n- The opportunity_id parameter accepts numeric IDs, opportunity numbers, or full Grants.gov URLs.\n- Requests for nonexistent opportunities return an empty result object.\n- Dates are formatted as YYYY-MM-DD strings.\n\n## Pricing\n\n$0.001437 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/us-grant-detail",
+  "created_at": "2026-12-27T13:12:15.076Z"
+}

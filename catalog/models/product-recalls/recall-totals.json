@@ -1,0 +1,51 @@
+{
+  "name": "product-recalls/recall-totals",
+  "display_name": "Product Recalls Database Totals",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "Get total notice counts, recent recall numbers, and latest record dates across US, UK, and EU safety databases without providing any inputs.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/recall-totals"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Product Recalls Database Totals API\n\nThis endpoint returns summary statistics across the US CPSC, UK OPSS, and EU Safety Gate registers. It reports total archived notices for the UK and EU, the count of US recalls issued over the last 90 days, and the date of the latest entry in each system. No query parameters or request body fields are required.\n\n## Use cases\n\n- Monitor the freshness and newest entry dates across regional product safety registers.\n- Display aggregate recall volumes across the US, UK, and European Union on a compliance dashboard.\n- Check whether local recall datasets match the latest authority totals.\n- Track rolling 90-day recall volume trends from the US Consumer Product Safety Commission.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/recall-totals\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recall_totals\",\n  \"platform\": \"product_recalls\",\n  \"results\": {\n    \"as_of\": \"2026-12-27T14:54:55+00:00\",\n    \"attribution\": \"US CPSC SaferProducts (Public Domain); UK OPSS / GOV.UK (OGL-UK-3.0); European Commission Safety Gate via Opendatasoft (CC0 1.0).\",\n    \"eu_safety_gate\": {\n      \"latest_date\": \"2026-12-25\",\n      \"total_count\": 32494\n    },\n    \"license\": \"Public-Domain / OGL-UK-3.0 / CC0-1.0\",\n    \"platform\": \"product_recalls\",\n    \"source\": \"us_cpsc,uk_opss,eu_safety_gate\",\n    \"uk_opss\": {\n      \"latest_date\": \"2026-12-24\",\n      \"total_count\": 3929\n    },\n    \"us_cpsc\": {\n      \"latest_date\": \"2026-12-17\",\n      \"recent_90d_count\": 117\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.as_of` | ISO 8601 timestamp indicating when the summary metrics were gathered. |\n| `results.attribution` | Required source credit and licensing terms for referencing the data. |\n| `results.eu_safety_gate.latest_date` | Date of the most recent notice recorded in the EU Safety Gate register. |\n| `results.eu_safety_gate.total_count` | Total count of all notices stored in the EU Safety Gate database. |\n| `results.uk_opss.latest_date` | Date of the most recent notice recorded in the UK OPSS database. |\n| `results.uk_opss.total_count` | Total count of all notices stored in the UK OPSS database. |\n| `results.us_cpsc.latest_date` | Date of the most recent recall issued by the US CPSC. |\n| `results.us_cpsc.recent_90d_count` | Number of US CPSC recalls issued within the last 90 days. |\n\n## Notes\n\n- No request parameters or body values are accepted.\n- US CPSC metrics reflect a rolling 90-day count rather than an all-time historical total.\n- Dates follow the ISO 8601 YYYY-MM-DD standard.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/recall-totals",
+  "created_at": "2026-12-27T13:25:27.227Z"
+}

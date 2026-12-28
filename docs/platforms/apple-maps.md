@@ -1,11 +1,12 @@
-# Apple Maps API: 2 endpoints with pricing and code examples
+# Apple Maps API: 3 endpoints with pricing and code examples
 
-Call 2 Apple Maps endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 3 Apple Maps endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`apple-maps/place`](../models/apple-maps/place.md) | Get an Apple Maps place by MUID with name, category, rating, address, phone, website, hours and coordinates. | $0.01 per call |
 | [`apple-maps/search`](../models/apple-maps/search.md) | Search places on Apple Maps by keyword and location, with name, category, rating, address, phone, hours and coordinates. | $0.01 per call |
+| [`apple-maps/search-suggest`](../models/apple-maps/search-suggest.md) | Look up query completions and place recommendations for search terms on Apple Maps. | from $0.0015 per run, depending on parameters |
 
 ## Quick start
 

@@ -1,0 +1,64 @@
+{
+  "name": "crypto-market/defi-hacks",
+  "display_name": "Crypto Market Exploits and Hacks",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List crypto project security exploits and hacks ordered from newest to oldest. Filter records by blockchain network name or text keyword.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/defi-hacks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "chain": {
+        "type": "string",
+        "description": "Name of the blockchain, such as Ethereum or Solana; leave it out for all chains."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Word to look for in the project name or the description, such as bridge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.060063)",
+    "formula_variables": [],
+    "reference_price": 0.060063,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.060063
+      }
+    ]
+  },
+  "readme": "# Crypto Market Exploits and Hacks API\n\nThis endpoint returns security incidents, exploits, and hacks targeting crypto projects and protocols. Callers can inspect details such as financial losses, attack techniques, and affected blockchains. Results return 20 entries per page and support filtering by chain or keyword.\n\n## Use cases\n\n- Track recent vulnerabilities and exploits affecting specific blockchains such as Ethereum.\n- Analyze common attack techniques across decentralized finance protocols and centralized exchanges.\n- Calculate cumulative financial losses linked to cross-chain bridge exploits.\n- Review historical incidents involving specific smart contract languages such as Vyper or Solidity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/defi-hacks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `chain` | string | No | Name of the blockchain, such as Ethereum or Solana; leave it out for all chains. |\n| `keyword` | string | No | Word to look for in the project name or the description, such as bridge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"defi_hacks\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.3boA0mteX0RJajgvTO6FHLtfZgu30tdQZOo2mvCdLm7ho3Q3Mguc6ZhBLzSpw5rwkLv22PQX2-EiYsd_aXOlgg8LvQhXF8lzdhPLo0SjhuH39OfdKcypizlWR4wedLEX67wUCzoJsUzzgI8sOpNt6Z0N_...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"amount_usd\": 55000,\n      \"chains\": [\n        \"Ethereum\"\n      ],\n      \"collected_at\": \"2026-12-27T18:13:33+00:00\",\n      \"contract_language\": \"Vyper\",\n      \"date\": \"2026-12-26\",\n      \"description\": \"A vulnerability affecting legacy Curve Finance cryptopools using pre-2023 code allowed an attacker to drain approximately $55,000 from the FPI/FRAX pool befo...\",\n      \"is_bridge_hack\": false,\n      \"name\": \"Curve DEX\",\n      \"occurred_at\": \"2026-12-26T00:00:00+00:00\",\n      \"platform\": \"crypto_market\",\n      \"rank\": 1,\n      \"target_type\": \"DeFi Protocol\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Name of the targeted crypto project or organization. |\n| `results[].amount_usd` | Estimated total value lost in US dollars during the exploit. |\n| `results[].chains[]` | Blockchain networks affected by the incident. |\n| `results[].technique` | Method or vulnerability exploited during the incident. |\n| `results[].description` | Detailed summary explaining how the exploit occurred. |\n| `results[].target_type` | Category of the targeted entity, such as DeFi Protocol or CEX. |\n| `results[].is_bridge_hack` | Flag indicating whether the exploit targeted a cross-chain bridge. |\n| `next_page_token` | Token used to fetch the subsequent page of records. |\n\n## Notes\n\n- Results return up to 20 items per page sorted from newest to oldest.\n- To access subsequent pages, provide the next_page_token value as the page_token input using the same filter parameters.\n- Leaving the chain and keyword parameters empty returns incidents across all networks and categories.\n\n## Pricing\n\n$0.060063 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/defi-hacks",
+  "created_at": "2026-12-27T17:48:04.772Z"
+}

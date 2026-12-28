@@ -1,0 +1,67 @@
+{
+  "name": "youtube/game-lives",
+  "display_name": "YouTube Game Live Streams",
+  "type": "api",
+  "vendor": "YouTube",
+  "vendor_slug": "youtube",
+  "description": "List active live broadcasts for a specific video game on YouTube using its channel identifier. Filter streams by country and restrict the total number of returned entries.",
+  "tags": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/youtube/game-lives"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "channel_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "country": {
+        "type": "string",
+        "description": "Country to list streams for, as a two-letter code such as US or JP; US when left out. It changes which streams come back and their order. A country YouTube does not serve returns 422."
+      },
+      "channel_id": {
+        "type": "string",
+        "example": "UCVv06WgQHmobWrtnna5nkhw",
+        "description": "The game's YouTube channel: the channel_id of a top_games row (it starts with UC), or that row's url. A value that is not recognized returns 422; a channel that is not a game returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# YouTube Game Live Streams API\n\nThis endpoint retrieves ongoing live streams associated with a game channel on YouTube. It requires the game channel identifier, with optional settings for target country and result count caps. Each record includes video details, channel information, and current viewer counts.\n\n## Use cases\n\n- Track concurrent viewer counts across active streams for a specific video game.\n- Discover popular streamers currently broadcasting a title in specific countries.\n- Display real-time gaming streams inside esports and gaming dashboards.\n- Analyze viewership distribution between verified and non-verified channels for a game.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/youtube/game-lives\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"channel_id\": \"UCVv06WgQHmobWrtnna5nkhw\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `channel_id` | string | Yes | The game's YouTube channel: the channel_id of a top_games row (it starts with UC), or that row's url. A value that is not recognized returns 422; a channel that is not a game returns an empty result. |\n| `country` | string | No | Country to list streams for, as a two-letter code such as US or JP; US when left out. It changes which streams come back and their order. A country YouTube does not serve returns 422. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"game_lives\",\n  \"count\": 50,\n  \"platform\": \"youtube\",\n  \"results\": [\n    {\n      \"author_id\": \"UCwQiBAHceDr0w1hcFFEA9qQ\",\n      \"author_is_verified\": true,\n      \"author_name\": \"MURDASHOW\",\n      \"author_url\": \"https://www.youtube.com/@MURDASHOW\",\n      \"author_username\": \"MURDASHOW\",\n      \"id\": \"iXWB1K8pmnI\",\n      \"is_live\": true,\n      \"platform\": \"youtube\",\n      \"thumbnail_url\": \"https://i.ytimg.com/vi/iXWB1K8pmnI/hqdefault.jpg?v=6b309370&sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCeyt5fkFaV18INvhW-Fgps0Zi5Hg\",\n      \"title\": \"Wrapping up Chapter 3😈 GTA 6  Live\",\n      \"type\": \"video\",\n      \"url\": \"https://www.youtube.com/watch?v=iXWB1K8pmnI\",\n      \"watching_count\": 693\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of live streams returned in the response. |\n| `results[].id` | Unique identifier for the live stream video. |\n| `results[].title` | Title of the active live stream. |\n| `results[].url` | Full web address to watch the live stream on YouTube. |\n| `results[].watching_count` | Current number of viewers watching the stream. |\n| `results[].author_name` | Display name of the channel broadcasting the stream. |\n| `results[].author_id` | Unique channel identifier of the streamer. |\n| `results[].author_is_verified` | Indicates whether the streamer channel has verified status. |\n\n## Notes\n\n- The channel_id parameter expects a game channel ID starting with UC or its URL; unrecognized values trigger a 422 error, while non-game channels return empty results.\n- The country parameter accepts a two-letter country code (defaulting to US), altering which streams are returned and their sorting order.\n- The limit parameter accepts an integer of 1 or greater to restrict the maximum number of items returned.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/youtube/game-lives",
+  "created_at": "2026-12-27T13:46:14.953Z"
+}

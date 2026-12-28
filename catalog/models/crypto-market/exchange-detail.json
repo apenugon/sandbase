@@ -1,0 +1,59 @@
+{
+  "name": "crypto-market/exchange-detail",
+  "display_name": "Crypto Market Exchange Details",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get detailed profile information, fee structures, launch dates, and official URLs for a specific cryptocurrency exchange using its slug.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/exchange-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "slug"
+    ],
+    "properties": {
+      "slug": {
+        "type": "string",
+        "example": "binance",
+        "description": "Short name of the exchange, such as binance or coinbase-exchange."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002063)",
+    "formula_variables": [],
+    "reference_price": 0.002063,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002063
+      }
+    ]
+  },
+  "readme": "# Crypto Market Exchange Details API\n\nThis endpoint provides metadata and operational profiles for individual cryptocurrency exchanges. It returns fee schedules, launch dates, platform status, and official web links. Users must provide the exchange slug in the request body.\n\n## Use cases\n\n- Displaying cryptocurrency exchange fee comparisons across platforms.\n- Auditing official exchange social profiles and website domains.\n- Tracking exchange launch dates and active operating statuses.\n- Populating exchange directory profile pages with descriptions and logos.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/exchange-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"slug\": \"binance\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `slug` | string | Yes | Short name of the exchange, such as binance or coinbase-exchange. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"exchange_detail\",\n  \"platform\": \"crypto_market\",\n  \"results\": {\n    \"blog_urls\": [\n      \"https://www.binance.com/en/blog\"\n    ],\n    \"collected_at\": \"2026-12-27T18:13:38+00:00\",\n    \"description\": \"## What Is Binance?\\n\\nBinance is the world’s largest cryptocurrency exchange by user count and trading volume, with over $217 billion in daily volume across s...\",\n    \"exchange_id\": \"270\",\n    \"fee_urls\": [\n      \"https://www.binance.com/en/fee/schedule\"\n    ],\n    \"is_active\": true,\n    \"launched_at\": \"2017-07-14T00:00:00+00:00\",\n    \"logo_url\": \"https://s2.coinmarketcap.com/static/img/exchanges/64x64/270.png\",\n    \"maker_fee_pct\": 0.02,\n    \"name\": \"Binance\",\n    \"platform\": \"crypto_market\",\n    \"slug\": \"binance\",\n    \"taker_fee_pct\": 0.04,\n    \"twitter_urls\": [\n      \"https://twitter.com/binance\"\n    ],\n    \"updated_at\": \"2026-12-27T18:13:38+00:00\",\n    \"url\": \"https://coinmarketcap.com/exchanges/binance/\",\n    \"website_urls\": [\n      \"https://www.binance.com/\"\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific query action executed by the platform. |\n| `results.description` | Markdown-formatted text summarizing the exchange background and operations. |\n| `results.fee_urls[]` | Direct URLs linking to the official exchange fee schedule. |\n| `results.is_active` | Indicates whether the exchange is currently active and operating. |\n| `results.launched_at` | The timestamp indicating when the exchange officially launched. |\n| `results.maker_fee_pct` | The baseline maker trading fee percentage charged by the exchange. |\n| `results.name` | The standard display name of the cryptocurrency exchange. |\n| `results.slug` | The unique URL-friendly identifier string for the exchange. |\n| `results.taker_fee_pct` | The baseline taker trading fee percentage charged by the exchange. |\n| `results.website_urls[]` | Web addresses for the exchange's official primary website. |\n\n## Notes\n\n- The slug parameter accepts standard lower-case exchange identifiers such as binance or coinbase-exchange.\n- Social and documentation links are returned as lists of string URLs.\n- Timestamps for launch and collection follow the ISO 8601 format.\n\n## Pricing\n\n$0.002063 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/exchange-detail",
+  "created_at": "2026-12-27T17:48:27.987Z"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "1688/custom-made-products",
+  "display_name": "1688 Custom-Made Products",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List made-to-order factory items from 1688 by tab and category. Returns pricing in CNY, minimum order quantities, production lead times, and available customization options.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/custom-made-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "tab": {
+        "type": "string",
+        "description": "Which list of made-to-order goods to read: recommended (the default) or bestsellers."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page, fewer when some are delisted; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A top-level category ID from custom_made_categories; leave it out for all categories."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006708)",
+    "formula_variables": [],
+    "reference_price": 0.006708,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006708
+      }
+    ]
+  },
+  "readme": "# 1688 Custom-Made Products API\n\nThis endpoint provides made-to-order goods manufactured by 1688 suppliers. It accepts a ranking tab, an optional top-level category identifier, and a pagination token. Results include order requirements, production timelines, customization services, and buyer engagement metrics.\n\n## Use cases\n\n- Identify manufacturers that support custom sizing, materials, or packaging.\n- Compare factory production lead times and minimum order quantities across product categories.\n- Track customer demand metrics including annual cart additions and repeat buyer counts.\n- Monitor top-ranking and recommended made-to-order goods across supplier categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/custom-made-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A top-level category ID from custom_made_categories; leave it out for all categories. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page, fewer when some are delisted; each page counts as one call. |\n| `tab` | string | No | Which list of made-to-order goods to read: recommended (the default) or bestsellers. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"custom_made_products\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.d2MUL8BfziLaC7RYxUhImzA46vg7WeSlD8hAgcYaOLvNSw6EzVUpEn6Bg-Z8xidpxqQ_92eyQXXL1FSzrpSqpGDmyswwa9QwW1exthy3mmwvX0OVB9-7T0I83kvZBiMp06Eja1WMi0_14Os666mglAcho...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"bookmark_1y_count\": 68,\n      \"cart_add_1y_count\": 201,\n      \"collected_at\": \"2026-12-27T14:46:24+00:00\",\n      \"currency\": \"CNY\",\n      \"custom_services\": [\n        {\n          \"name\": \"来样仿香\",\n          \"option_count\": 1\n        }\n      ],\n      \"good_rate\": 100,\n      \"id\": \"923404144989\",\n      \"image_urls\": [\n        \"https://cbu01.alicdn.com/img/ibank/O1CN01xPg7tw29YEsD8ZtWj_!!2219801778079-0-cib.jpg\"\n      ],\n      \"is_sponsored\": false,\n      \"min_order_quantity\": 1,\n      \"platform\": \"1688\",\n      \"price\": 5,\n      \"production_lead_days\": 2,\n      \"rank\": 1,\n      \"rating\": 5,\n      \"rating_scale\": 5,\n      \"repeat_buyer_180d_count\": 2,\n      \"review_count\": 9,\n      \"sales_1y_count\": 159,\n      \"sales_90d_count\": 42,\n      \"shop_sales_rank\": 19,\n      \"title\": \"真我香水香精补充原液日用洗护原料源头工厂供应高浓度天然香精\",\n      \"unit\": \"瓶\",\n      \"url\": \"https://detail.1688.com/offer/923404144989.html\",\n      \"want_1y_count\": 269\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numeric identifier for the product listing. |\n| `results[].price` | Item unit price denominated in CNY. |\n| `results[].min_order_quantity` | Minimum unit count required for an order. |\n| `results[].production_lead_days` | Number of days the factory takes to manufacture the order. |\n| `results[].custom_services[].name` | Description of the customization service provided by the supplier. |\n| `results[].custom_services[].option_count` | Count of available variations for the custom service. |\n| `results[].cart_add_1y_count` | Number of times buyers added the product to their cart in the past year. |\n| `results[].sales_1y_count` | Total units sold over the past year. |\n| `results[].good_rate` | Percentage score representing positive buyer ratings. |\n| `next_page_token` | Pagination string to provide in the subsequent request to load more items. |\n\n## Notes\n\n- Each request yields up to 20 listings, with fewer items returned if products have been delisted.\n- Retrieve subsequent pages by passing next_page_token into page_token with all other parameters unchanged.\n- Product positions change frequently between calls, so filter results by id to eliminate duplicates.\n- Prices are listed in Chinese Yuan (CNY).\n\n## Pricing\n\n$0.006708 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/custom-made-products",
+  "created_at": "2026-12-27T12:43:37.767Z"
+}

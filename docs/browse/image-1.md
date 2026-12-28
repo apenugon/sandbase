@@ -1,4 +1,4 @@
-# SandBase image models · `alibaba/qwen-image-2` to `midjourney/midjourney-v8.1/edit`
+# SandBase image models · `alibaba/qwen-image-2` to `midjourney/midjourney-v8.1`
 
 Page 1 of 2 · [All image ranges](../INDEX.md#image) · [Next page](image-2.md)
 
@@ -85,6 +85,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`ideogram/4.5/edit`](../models/ideogram/4.5/edit.md) | 0.008–0.22 | async | Ideogram 4.5 edits an image from a text instruction, with an optional mask and style references, with reliable text… |
 | [`ideogram/4.6`](../models/ideogram/4.6.md) | 0.008–0.1 | async | Ideogram 4.6 generates images with reliable text rendering and polished graphic design, with four quality levels from… |
 | [`ideogram/4.6/edit`](../models/ideogram/4.6/edit.md) | 0.008–0.22 | async | Ideogram 4.6 Edit changes an image from a text instruction, with optional mask and reference images, keeping text… |
+| [`ideogram/4.6/layerize`](../models/ideogram/4.6/layerize.md) | 0.94 | async | Ideogram 4.6 Layerize splits a flat image into a rebuilt background and separate transparent layers that line up with… |
 | [`kwaivgi/kling-image/o3`](../models/kwaivgi/kling-image/o3.md) | 0.028–0.056 | async | Kling Image O3 by Kuaishou generates images from a text prompt at 1K, 2K, or 4K resolution in common aspect ratios. |
 | [`kwaivgi/kling-image/o3/edit`](../models/kwaivgi/kling-image/o3/edit.md) | 0.028–0.056 | async | Kling Image O3 Edit by Kuaishou edits or recomposes images from a text instruction using up to 10 reference images,… |
 | [`kwaivgi/kling-image/v4`](../models/kwaivgi/kling-image/v4.md) | 0.063–1.413 | async | Kling Image V4 by Kuaishou generates photorealistic images with accurate text rendering from a text prompt at native… |
@@ -159,6 +160,5 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`midjourney/midjourney-v7/upscale`](../models/midjourney/midjourney-v7/upscale.md) | 0.133 | async | Midjourney V7 Upscale renders one image from an earlier Midjourney V7 prediction at higher resolution. |
 | [`midjourney/midjourney-v7/variation`](../models/midjourney/midjourney-v7/variation.md) | 0.133 | async | Midjourney V7 Variation creates subtle or strong variations of one image from an earlier Midjourney V7 prediction. |
 | [`midjourney/midjourney-v8.1`](../models/midjourney/midjourney-v8.1.md) | 0.089–0.133 | async | Midjourney V8.1 text-to-image generation. |
-| [`midjourney/midjourney-v8.1/edit`](../models/midjourney/midjourney-v8.1/edit.md) | 0.133 | async | Midjourney V8.1 Canvas Edit places an earlier Midjourney V8.1 image on a canvas and repaints masked or empty areas… |
 
 Page 1 of 2 · [All image ranges](../INDEX.md#image) · [Next page](image-2.md)

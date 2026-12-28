@@ -1,0 +1,80 @@
+{
+  "name": "product-recalls/uk-recalls",
+  "display_name": "Product Recalls UK Safety Notices",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "List UK product recalls, safety reports, and safety alerts from the Office for Product Safety and Standards with optional keyword, category, date, and risk level filters.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/uk-recalls"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "date_to": {
+        "type": "string",
+        "description": "Only up to this date, YYYY-MM-DD."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search term, up to 100 characters, such as charger. On eu_recalls every word must match; on uk_recalls it can also be an ASIN or SKU. Required on search."
+      },
+      "measure": {
+        "type": "string",
+        "description": "Only one kind of measure, such as recall-of-product-from-end-users or removal-of-listing-by-online-marketplace."
+      },
+      "category": {
+        "type": "string",
+        "description": "Only one product category: a GOV.UK code such as toys on uk_recalls, the official English name such as Toys on eu_recalls."
+      },
+      "date_from": {
+        "type": "string",
+        "description": "Only from this date on, YYYY-MM-DD."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Pagination token: omit it for the first page, then pass back the next_page_token you received, unchanged and with the same other parameters. Each page is one call; the last page has no next_page_token."
+      },
+      "risk_level": {
+        "type": "string",
+        "description": "Only one risk level: serious, high, medium or low on uk_recalls; Serious risk, Other risk levels or Other types of alerts on eu_recalls."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004188)",
+    "formula_variables": [],
+    "reference_price": 0.004188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004188
+      }
+    ]
+  },
+  "readme": "# Product Recalls UK Safety Notices API\n\nThis endpoint returns official UK product recalls, safety alerts, and safety reports ordered from newest to oldest. Users can filter records by keyword, risk level, category, measure, or date range. Each result includes the notice title, alert identifier, issue date, summary, and official link.\n\n## Use cases\n\n- Track safety notices for consumer electronics distributed in the UK.\n- Check whether a specific retail ASIN or SKU matches an active UK product alert.\n- Monitor newly flagged child safety hazards and toy recall notices.\n- Audit online marketplace listings against official Office for Product Safety and Standards reports.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/uk-recalls\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Only one product category: a GOV.UK code such as toys on uk_recalls, the official English name such as Toys on eu_recalls. |\n| `date_from` | string | No | Only from this date on, YYYY-MM-DD. |\n| `date_to` | string | No | Only up to this date, YYYY-MM-DD. |\n| `keyword` | string | No | Search term, up to 100 characters, such as charger. On eu_recalls every word must match; on uk_recalls it can also be an ASIN or SKU. Required on search. |\n| `measure` | string | No | Only one kind of measure, such as recall-of-product-from-end-users or removal-of-listing-by-online-marketplace. |\n| `page_token` | string | No | Pagination token: omit it for the first page, then pass back the next_page_token you received, unchanged and with the same other parameters. Each page is one call; the last page has no next_page_token. |\n| `risk_level` | string | No | Only one risk level: serious, high, medium or low on uk_recalls; Serious risk, Other risk levels or Other types of alerts on eu_recalls. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"uk_recalls\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.NA90734X8a2q1vLQMxdOCxaai0mFJu_OM6OXgzAt0LJcA-KIj2K-EbihOPix-clOzgyhsKq96tJH4t05t4DjsnPr89AtTcoYX6IN_PiW-yd8BVmK8G2i83vUZ16-r_DvXbi6cGJnU1zacRoDZu2B8j4Nr...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"product_recalls\",\n  \"results\": [\n    {\n      \"alert_date\": \"2026-12-24\",\n      \"alert_number\": \"2612-0229\",\n      \"attribution\": \"UK Office for Product Safety and Standards via GOV.UK Content/Search API (https://www.gov.uk/product-safety-alerts-reports-recalls). Contains public sector i...\",\n      \"collected_at\": \"2026-12-27T14:54:45+00:00\",\n      \"description\": \"Product Safety Report for JAMES In-Home Locators presenting a risk of fire.\",\n      \"license\": \"OGL-UK-3.0\",\n      \"platform\": \"product_recalls\",\n      \"rank\": 1,\n      \"source\": \"uk_opss\",\n      \"title\": \"Product Safety Report: JAMES In-Home Locators (2612-0229)\",\n      \"total_count\": 3929,\n      \"updated_at\": \"2026-12-24T12:03:22+00:00\",\n      \"url\": \"https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-james-in-home-locators-2612-0229\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].alert_number` | Official reference number assigned to the safety alert or report. |\n| `results[].alert_date` | Calendar date when the alert was officially issued in YYYY-MM-DD format. |\n| `results[].title` | Headline of the safety report or recall notice. |\n| `results[].description` | Summary detailing the affected item and the associated physical hazard. |\n| `results[].url` | Link leading to the complete notice on the GOV.UK website. |\n| `results[].total_count` | Total count of notices matching the specified query criteria. |\n| `next_page_token` | Pagination token required to fetch the subsequent page of notices. |\n| `pagination.has_more` | Boolean indicator showing if additional records remain for the query. |\n\n## Notes\n\n- Responses contain up to 20 notices per page and at most 1,000 total notices per query.\n- To access the next page, pass the value from next_page_token into page_token while keeping other parameters identical.\n- Date filters date_from and date_to require the YYYY-MM-DD format.\n- Reused data requires attribution under the Open Government Licence v3.0.\n\n## Pricing\n\n$0.004188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/uk-recalls",
+  "created_at": "2026-12-27T13:25:42.971Z"
+}

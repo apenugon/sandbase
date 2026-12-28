@@ -1,0 +1,56 @@
+{
+  "name": "natural-hazards/event-categories",
+  "display_name": "Natural Hazards Event Categories",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "List the classification categories for natural hazards, providing identifiers and definitions for filtering event feeds.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/event-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Event Categories API\n\nThis endpoint returns the standardized list of natural hazard event categories along with their identifiers and descriptions. Category identifiers from this list can serve as filter values when querying natural events. The request accepts an optional limit parameter to restrict the count of returned items.\n\n## Use cases\n\n- Retrieve valid category identifiers to filter incident feeds by disaster type.\n- Populate category selection menus in risk assessment dashboards.\n- Map incoming environmental reports to standard natural hazard classifications.\n- Verify category descriptions and metadata for research taxonomy systems.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/event-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"event_categories\",\n  \"count\": 13,\n  \"platform\": \"natural_hazards\",\n  \"results\": [\n    {\n      \"attribution\": \"Natural event index from NASA EONET (https://eonet.gsfc.nasa.gov); original source links provided per event; not an official NASA product.\",\n      \"category_id\": \"drought\",\n      \"collected_at\": \"2026-12-27T14:53:50+00:00\",\n      \"description\": \"Long lasting absence of precipitation affecting agriculture and livestock, and the overall availability of food and water.\",\n      \"license\": \"CC0-1.0\",\n      \"platform\": \"natural_hazards\",\n      \"rank\": 1,\n      \"source\": \"nasa_eonet\",\n      \"title\": \"Drought\",\n      \"total_count\": 13,\n      \"url\": \"https://eonet.gsfc.nasa.gov/api/v3/categories/drought\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of category records included in the current response. |\n| `results[].category_id` | The unique identifier for the event category, used for filtering natural events. |\n| `results[].title` | The human-readable title of the hazard category. |\n| `results[].description` | A detailed explanation of the phenomena and conditions included in this category. |\n| `results[].rank` | The integer ordering rank assigned to the category. |\n| `results[].url` | The external URL link to the official category definition. |\n\n## Notes\n\n- The optional limit parameter restricts the response to at most the specified number of categories.\n- Results do not use pagination and return the complete set of categories when limit is omitted.\n- Category identifiers from category_id match the expected category input on the natural events endpoint.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/event-categories",
+  "created_at": "2026-12-27T13:18:59.564Z"
+}

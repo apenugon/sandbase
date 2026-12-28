@@ -1,0 +1,60 @@
+{
+  "name": "kalshi/incentive-programs",
+  "display_name": "Kalshi Incentive Programs",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "List liquidity and volume reward programs on Kalshi filtered by program status and result limit.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/incentive-programs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "status": {
+        "type": "string",
+        "description": "Which programs: active (default), upcoming, closed, paid_out or all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Kalshi Incentive Programs API\n\nThis endpoint returns Kalshi reward programs alongside their allocated reward amounts, series tickers, and statuses. Callers can filter programs by lifecycle state and restrict the number of returned entries.\n\n## Use cases\n\n- Identify active liquidity reward programs across Kalshi event series.\n- Track historical reward allocations across different market series.\n- Find upcoming volume incentive periods before market activity begins.\n- Export incentive data to evaluate market maker participation opportunities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/incentive-programs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `status` | string | No | Which programs: active (default), upcoming, closed, paid_out or all. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"incentive_programs\",\n  \"count\": 100,\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:14:41+00:00\",\n      \"id\": \"fffee653-4082-486b-a18f-5e3ae878f9bf\",\n      \"incentive_type\": \"liquidity\",\n      \"platform\": \"kalshi\",\n      \"rank\": 1,\n      \"reward_usd\": 90,\n      \"series_ticker\": \"KXANTHVREQ\",\n      \"status\": \"active\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of incentive programs returned in the response. |\n| `results[].id` | The unique identifier for the incentive program. |\n| `results[].incentive_type` | The category of the reward program, such as liquidity. |\n| `results[].rank` | The rank or priority position assigned to the program. |\n| `results[].reward_usd` | The total reward amount allocated for the period in US dollars. |\n| `results[].series_ticker` | The ticker symbol of the event series associated with the program. |\n| `results[].status` | The current lifecycle state of the reward program. |\n| `results[].collected_at` | The ISO timestamp indicating when the program record was recorded. |\n\n## Notes\n\n- The status parameter defaults to active when omitted.\n- Setting limit caps the response length to the specified number of records.\n- A single call returns up to 100 program records.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/incentive-programs",
+  "created_at": "2026-12-27T17:52:45.863Z"
+}

@@ -1,0 +1,136 @@
+# Xiaohongshu Note Location API: pricing, parameters and code examples
+
+`xiaohongshu/note-location` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fnote-location#inspect)
+
+**Price:** from $0.008334 per run, depending on parameters · **Modes:** sync
+
+Look up the geographical location details tagged on a specific Xiaohongshu note using its URL.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.008334 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.008334)`
+
+## Call it
+
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "xiaohongshu/note-location", "url": "https://www.xiaohongshu.com/explore/6a97c1c2000000002b00074e"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('xiaohongshu/note-location', {'url': 'https://www.xiaohongshu.com/explore/6a97c1c2000000002b00074e'})
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
+```
+
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
+
+```js
+import { SandBase } from "./dist/index.js";
+
+const result = await new SandBase().run("xiaohongshu/note-location", {
+  "url": "https://www.xiaohongshu.com/explore/6a97c1c2000000002b00074e"
+});
+console.log(result.output ?? result.outputs ?? result);
+```
+
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "xiaohongshu/note-location", sandbase.Params{
+		"url": "https://www.xiaohongshu.com/explore/6a97c1c2000000002b00074e",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+Same call via the path form: `POST /v1/api/xiaohongshu/note-location` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `url` | string | yes | A note link (/explore/<note ID> or /discovery/item/<note ID>) or a Xiaohongshu share link. Only the note ID is needed, not the xsec_token; if the link carries one, the returned note link keeps it.  |
+
+## Details
+
+This endpoint returns geographical metadata and point-of-interest details associated with a Xiaohongshu note. It requires a single note URL or app share link as input. Callers can use this data to determine where a note was tagged or recorded.
+
+### Use cases
+
+- Identify specific venues and tourist spots tagged in travel-related notes.
+- Map user-tagged retail or restaurant branches mentioned in local lifestyle reviews.
+- Enrich social media monitoring datasets with regional and venue-level coordinates.
+- Track location trends across trending regional content on Xiaohongshu.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/xiaohongshu/note-location" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://www.xiaohongshu.com/explore/6a97c1c2000000002b00074e"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `url` | string | Yes | A note link (/explore/<note ID> or /discovery/item/<note ID>) or a Xiaohongshu share link. Only the note ID is needed, not the xsec_token; if the link carries one, the returned note link keeps it. |
+
+### Notes
+
+- Accepts standard desktop URLs containing note IDs formatted as /explore/<note ID> or /discovery/item/<note ID>.
+- Supports Xiaohongshu mobile share links.
+- The xsec_token parameter is not required to extract location details, but it will be preserved if provided in the input link.
+
+### Pricing
+
+$0.008334 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/xiaohongshu/note-location.json`](../../../catalog/models/xiaohongshu/note-location.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/note-location

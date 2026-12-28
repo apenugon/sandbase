@@ -1,0 +1,59 @@
+{
+  "name": "weibo/article-detail",
+  "display_name": "Weibo Article Details",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "Get the text, media, reader counts, and author information of a single Weibo article using its URL or article ID.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/article-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://weibo.com/ttarticle/p/show?id=2309404786134948643314",
+        "description": "An article link, such as https://weibo.com/ttarticle/p/show?id=2309404786134948643314, or its 22-digit ID, which starts with 2309. The article_url of a user_articles row works as it is. Anything else returns 422."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Weibo Article Details API\n\nThis endpoint returns the title, plain text, HTML body, images, and view counts of a Weibo article alongside author profile metadata. It requires an article URL or its 22-digit numeric identifier. If an article is restricted to followers or requires a fee, text ends where a logged-out reader stops and truncation flags indicate the restriction.\n\n## Use cases\n\n- Archive long-form Weibo articles into internal document repositories.\n- Extract article text and embedded image links for sentiment analysis and topic modeling.\n- Monitor readership metrics and author statistics across syndicated editorial pieces.\n- Obtain the linked post identifier to retrieve comments, likes, and repost counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/article-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://weibo.com/ttarticle/p/show?id=2309404786134948643314\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An article link, such as https://weibo.com/ttarticle/p/show?id=2309404786134948643314, or its 22-digit ID, which starts with 2309. The article_url of a user_articles row works as it is. Anything else returns 422. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"article_detail\",\n  \"platform\": \"weibo\",\n  \"results\": {\n    \"author_avatar_url\": \"https://tvax4.sinaimg.cn/crop.0.0.1023.1023.180/001iSkh5ly8h8v0qh6lxyj60sg0sfq4l02.jpg?KID=imgbed,tva&Expires=1798394392&ssig=1l5ixvTcG9\",\n    \"author_bio\": \"我是博物学科普杂志，买杂志去报刊亭、邮局、天猫“博物文创玩具旗舰店 ”，买博物文创去淘宝“博物小馆自然市集”\",\n    \"author_follower_count\": 13016815,\n    \"author_following_count\": 224,\n    \"author_id\": \"1195054531\",\n    \"author_name\": \"博物杂志\",\n    \"author_username\": \"博物杂志\",\n    \"author_verified\": true,\n    \"author_verified_reason\": \"博物杂志官方微博\",\n    \"author_verified_type\": \"organization\",\n    \"cover_image_url\": \"https://wx1.sinaimg.cn/large/001iSkh5ly1h3qh2z3dvoj60rs0fmjtn02.jpg\",\n    \"id\": \"2309404786134948643314\",\n    \"image_count\": 15,\n    \"image_urls\": [\n      \"https://wx4.sinaimg.cn/large/001iSkh5ly1h3qg65uylsj61hc0u0n3i02.jpg\"\n    ],\n    \"is_truncated\": false,\n    \"links\": [\n      \"https://mall.bilibili.com/detail.html?noTitleBar=1#itemsId=10087447\"\n    ],\n    \"links_detail\": [\n      {\n        \"title\": \"https://mall.bilibili.com/detail.html?noTitleBar=1#itemsId=10087447\",\n        \"url\": \"https://mall.bilibili.com/detail.html?noTitleBar=1#itemsId=10087447\"\n      }\n    ],\n    \"platform\": \"weibo\",\n    \"post_id\": \"4786134950871740\",\n    \"post_url\": \"https://weibo.com/1195054531/LA8Ll3EMk\",\n    \"posted_at\": \"2022-06-30T11:02:36+00:00\",\n    \"text\": \"欢迎收看《巨口鲨“绵绵”档案大公开》第一集——“绵绵”是谁？\\n本栏目将为大家揭秘巨口鲨这一神秘物种的“背后故事”，独家内容，首次公开。\\n故事要从去年讲起。2021年3月13日，人们在福建省连江县发现了一只长相怪异的鱼。经过鉴定，它是目前全世界被人类记录的最小的一只雌性巨口鲨。\\n在解剖过程中，我们发现它全身的皮肤、...\",\n    \"text_html\": \"<p><span style=\\\"background-color:rgb(255,255,255);color:rgb(34,34,34);font-size:16px;letter-spacing:1px;\\\">欢迎收看《巨口鲨“绵绵”档案大公开》第一集——“绵绵”是谁？</span></p>\\n<p><span ...\",\n    \"title\": \"“绵绵” 是谁？\",\n    \"url\": \"https://weibo.com/ttarticle/p/show?id=2309404786134948643314\",\n    \"view_count\": 930000,\n    \"view_count_label\": \"93万+\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The headline of the article. |\n| `results.text` | The body of the article represented as plain text. |\n| `results.text_html` | The body of the article formatted with HTML tags. |\n| `results.is_truncated` | A boolean indicating whether the body text is cut short due to follower or fee restrictions. |\n| `results.post_id` | The identifier of the corresponding Weibo status used to look up likes, comments, and reposts. |\n| `results.view_count` | The total read count, rounded for values exceeding 100,000. |\n| `results.view_count_label` | The raw localized text string displaying view totals. |\n| `results.image_urls[]` | A direct image link for each visual asset contained in the article. |\n| `results.author_name` | The display name of the account that posted the article. |\n\n## Notes\n\n- The url input accepts either a full article URL or a 22-digit identifier starting with 2309; any other format returns an HTTP 422 error.\n- View counts exceeding 100,000 are rounded, while view_count_label contains the original textual representation.\n- Comments, reposts, and likes attach to the status rather than the article itself and require querying the post detail endpoint using post_id.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/article-detail",
+  "created_at": "2026-12-27T14:32:42.274Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "1688/gold-factories-categories",
+  "display_name": "1688 Gold Manufacturer Categories",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List top-level category taxonomies for gold manufacturers on 1688 with an optional row limit.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/gold-factories-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# 1688 Gold Manufacturer Categories API\n\nThis endpoint retrieves the complete list of top-level categories used to classify 1688 gold manufacturers. It outputs category identifiers, names, and rank positions in a single response. Requests accept an optional limit parameter to cap the number of returned records.\n\n## Use cases\n\n- Map internal category identifiers to Chinese industry names for sourcing pipelines.\n- Populate category navigation menus in supplier exploration interfaces.\n- Select valid category IDs before querying manufacturer listings.\n- Audit structural shifts in 1688 primary manufacturer categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/gold-factories-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"gold_factories_categories\",\n  \"count\": 40,\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:45:46+00:00\",\n      \"id\": \"4\",\n      \"level\": 1,\n      \"name\": \"纺织皮革\",\n      \"platform\": \"1688\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific query action returned by the system. |\n| `count` | The total number of category entries in the results list. |\n| `platform` | The marketplace platform associated with the response. |\n| `results[].collected_at` | The timestamp when the category record was recorded. |\n| `results[].id` | The unique identifier of the manufacturer category. |\n| `results[].level` | The numerical tier of the category in the taxonomy hierarchy. |\n| `results[].name` | The display name of the category in Simplified Chinese. |\n| `results[].platform` | The target platform name for the individual category entry. |\n| `results[].rank` | The sorting position of the category on the platform. |\n\n## Notes\n\n- Omit the limit parameter to retrieve every category row in a single response.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of results.\n- Results return sorted by the rank field in ascending order.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/gold-factories-categories",
+  "created_at": "2026-12-27T12:43:58.929Z"
+}

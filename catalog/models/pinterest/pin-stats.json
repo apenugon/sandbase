@@ -1,0 +1,58 @@
+{
+  "name": "pinterest/pin-stats",
+  "display_name": "Pinterest Pin Engagement Metrics",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Look up engagement metrics for a specific Pinterest pin using its thread identifier. Returns save, comment, and tried counts alongside collection timestamps.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/pin-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "thread_id"
+    ],
+    "properties": {
+      "thread_id": {
+        "type": "string",
+        "description": "The Pin's thread_id, carried by every Pin row (search, pin, board_pins and the other Pin lists), including rows with an e1_ ID."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest Pin Engagement Metrics API\n\nThis endpoint retrieves engagement counts for an individual Pinterest pin. It requires a pin thread ID and outputs interaction numbers, including total saves and comments. It also reports the exact timestamp when the engagement data was captured.\n\n## Use cases\n\n- Track the total save volume and popularity of specific pins over time.\n- Benchmark pin engagement levels across different marketing campaigns.\n- Monitor user interactions through comment and tried counts.\n- Feed raw engagement numbers into social media analytics dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/pin-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"thread_id\": \"4044782853829353152\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `thread_id` | string | Yes | The Pin's thread_id, carried by every Pin row (search, pin, board_pins and the other Pin lists), including rows with an e1_ ID. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"pin_stats\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:14:58+00:00\",\n    \"comment_count\": 0,\n    \"platform\": \"pinterest\",\n    \"save_count\": 420,\n    \"thread_id\": \"4044782853829353152\",\n    \"tried_count\": 0\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific operation executed by the endpoint. |\n| `platform` | The social media platform name. |\n| `results.collected_at` | The ISO 8601 UTC timestamp indicating when the statistics were captured. |\n| `results.comment_count` | The total number of comments submitted on the pin. |\n| `results.platform` | The platform name associated with the returned results. |\n| `results.save_count` | The total number of times the pin was saved by users. |\n| `results.thread_id` | The unique thread identifier for the requested pin. |\n| `results.tried_count` | The number of users who marked that they tried the pin. |\n\n## Notes\n\n- Requires a pin thread ID string, which is present across search, pin, and board pin listing endpoints.\n- Accepts standard numeric thread IDs as well as IDs starting with the e1_ prefix.\n- Returns a single metric record per request without pagination.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/pin-stats",
+  "created_at": "2026-12-27T17:36:11.353Z"
+}

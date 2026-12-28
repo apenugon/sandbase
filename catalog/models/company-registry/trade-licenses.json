@@ -1,0 +1,63 @@
+{
+  "name": "company-registry/trade-licenses",
+  "display_name": "Company Registry Czech Trade Licences",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "List active and historical trade licences for a Czech company or sole trader using its official registration number.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/trade-licenses"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_id"
+    ],
+    "properties": {
+      "company_id": {
+        "type": "string",
+        "example": "00177041",
+        "description": "The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Company Registry Czech Trade Licences API\n\nThis endpoint returns current and expired trade licences for Czech commercial entities, detailing licence categories, subject descriptions, approved activity scopes, and validity dates. Calls require an official Czech company identifier (IČO) of up to eight digits or the direct registry URL. Results appear in pages of 20 entries.\n\n## Use cases\n\n- Verify whether a Czech supplier holds active authorizations for freight or machinery manufacturing.\n- Inspect the approved activity scopes of a prospective contractor during vendor onboarding.\n- Audit regulatory compliance and licensing history for Czech sole traders.\n- Review historical trade categories held by Czech corporate partners across their operating history.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/trade-licenses\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_id\": \"00177041\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_id` | string | Yes | The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trade_licenses\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.mDy8dnlEty38LJpbsecLBBqvst_4QkxVA7uj4R2XqVOexkuuF9cTU5CViQZvdTG05fusSFQoUmdlPj7UM5cKwtY45gLtG-WH-LjWk739_2C-ZHflfJfBQw8oC3zCpauAeLanPrSr5azhT8rWEtrv2eYm8...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"activity_scopes\": [\n        \"Velkoobchod a maloobchod\"\n      ],\n      \"collected_at\": \"2026-12-27T14:48:10+00:00\",\n      \"company_id\": \"00177041\",\n      \"issued_on\": \"1992-01-01\",\n      \"license\": \"CZ Open Data\",\n      \"license_type\": \"L\",\n      \"platform\": \"company_registry\",\n      \"rank\": 1,\n      \"source_registry\": \"Czech Republic ARES (Ministry of Finance)\",\n      \"status\": \"active\",\n      \"subject\": \"Výroba, obchod a služby neuvedené v přílohách 1 až 3 živnostenského zákona\",\n      \"total_count\": 74,\n      \"updated_at\": \"2026-08-19\",\n      \"url\": \"https://ares.gov.cz/ekonomicke-subjekty/detail/00177041\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].company_id` | The official Czech business identification number (IČO). |\n| `results[].subject` | The primary title or description of the authorized trade. |\n| `results[].activity_scopes[]` | Specific commercial activities authorized under the trade licence. |\n| `results[].license_type` | A single-letter code classifying the statutory category of the trade licence. |\n| `results[].status` | The current state of the licence, such as active. |\n| `results[].issued_on` | The date when the trade licence became effective. |\n| `results[].source_registry` | The public authority maintaining the official registry record. |\n| `next_page_token` | A pagination cursor used to retrieve the following set of 20 records. |\n\n## Notes\n\n- The company_id parameter accepts a Czech IČO of up to 8 digits or the direct link from the official register.\n- Each call delivers up to 20 trade licences; pass next_page_token back as page_token with identical parameters to view subsequent records.\n- When reaching the final page of records, next_page_token is omitted from the response.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/trade-licenses",
+  "created_at": "2026-12-27T12:50:39.734Z"
+}

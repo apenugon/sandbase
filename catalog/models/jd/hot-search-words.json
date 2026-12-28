@@ -1,0 +1,60 @@
+{
+  "name": "jd/hot-search-words",
+  "display_name": "JD.com Trending Searches",
+  "type": "api",
+  "vendor": "JD.com",
+  "vendor_slug": "jd",
+  "description": "Get real-time trending search keywords on JD.com, either platform-wide or filtered by a specific seed term.",
+  "tags": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jd/hot-search-words"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Optional: leave it out for JD.com's current trending searches, or pass a word (up to 80 characters) for the trending searches related to it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# JD.com Trending Searches API\n\nThis endpoint returns current trending search queries ranked by JD.com. You can call it without parameters to inspect platform-wide hot searches, or provide a keyword to inspect related trending terms. The response supplies the search phrases and their ranking positions without search volume numbers.\n\n## Use cases\n\n- Track top-ranked e-commerce search terms across JD.com in real time.\n- Discover related trending queries for a target product category keyword.\n- Identify seasonal shopping spikes and rising product interests.\n- Generate search suggestion lists based on platform-ranked consumer queries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jd/hot-search-words\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Optional: leave it out for JD.com's current trending searches, or pass a word (up to 80 characters) for the trending searches related to it. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"hot_search_words\",\n  \"count\": 14,\n  \"platform\": \"jd\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:53:22+00:00\",\n      \"keyword\": \"洗碗机\",\n      \"platform\": \"jd\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of query action executed by the endpoint. |\n| `count` | The total number of trending search keywords returned in the response. |\n| `platform` | The platform identifier for the search data. |\n| `results[]` | The list of trending search keyword records. |\n| `results[].collected_at` | The UTC timestamp when the trending search entry was recorded. |\n| `results[].keyword` | The trending search query text. |\n| `results[].platform` | The platform identifier associated with the individual search entry. |\n| `results[].rank` | The numeric ranking position of the trending search term, starting from 1. |\n\n## Notes\n\n- Pass an optional keyword of up to 80 characters to inspect related trending terms, or omit it to retrieve default platform-wide trends.\n- The endpoint does not support pagination and typically returns around 14 keywords.\n- Use the limit parameter to restrict the maximum number of items returned in the results list.\n- Search volume figures are not provided by this endpoint.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jd/hot-search-words",
+  "created_at": "2026-12-27T13:14:17.263Z"
+}

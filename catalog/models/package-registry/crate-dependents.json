@@ -1,0 +1,63 @@
+{
+  "name": "package-registry/crate-dependents",
+  "display_name": "Package Registry Rust Crate Dependents",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "List crates that depend on a specified Rust crate, sorted from most to least downloaded. Provide a crate name or crates.io URL to inspect downstream dependency types and version requirements.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/crate-dependents"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "name"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "serde",
+        "description": "Crate name such as serde or tokio, or a crates.io link. A crate that does not exist returns an empty result."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Package Registry Rust Crate Dependents API\n\nThis API retrieves packages that list a target Rust crate as a dependency, ordered by total download count. Responses provide version requirements, feature settings, and dependency classifications such as normal or dev. Supply a crate name or link to inspect downstream usage across the ecosystem.\n\n## Use cases\n\n- Assess the downstream ecosystem footprint of a Rust library before introducing breaking changes.\n- Identify top community crates that rely on a specific dependency.\n- Audit whether consumers enable default features or configure the crate as optional.\n- Track which version ranges downstream maintainers specify for your package.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/crate-dependents\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"serde\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `name` | string | Yes | Crate name such as serde or tokio, or a crates.io link. A crate that does not exist returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"crate_dependents\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.TPJL4txufdQdWVOoM53cJWTFI27oXl98ClkH7zh0SlrKrWshxpqwZEfvll2gxQn4tzaGgGQ7Cnjly_x6AVNaY0-HEbnlAbsf5GH0inClEcVkeRQyrY0J2hUsDACd1qeVsrtUixAwxWgqh2Dyk5WtaXEc0...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"package_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Rust crate metadata from crates.io API (https://crates.io/api/v1/), accessed within official <=1 req/s crawler policy with persistent local caching.\",\n      \"collected_at\": \"2026-12-27T14:54:23+00:00\",\n      \"default_features\": false,\n      \"dependency_kind\": \"normal\",\n      \"downloads_count\": 3746530525,\n      \"is_optional\": true,\n      \"license\": \"Public-Registry-Metadata\",\n      \"name\": \"hashbrown\",\n      \"platform\": \"package_registry\",\n      \"rank\": 1,\n      \"requirement\": \"^1.0.220\",\n      \"source\": \"crates\",\n      \"total_count\": 159358,\n      \"url\": \"https://crates.io/crates/hashbrown\",\n      \"version\": \"0.17.2\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of dependent crates returned in the current response page. |\n| `next_page_token` | The pagination token used to access the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of dependent crates are available. |\n| `results[].name` | The name of the dependent crate. |\n| `results[].downloads_count` | The total lifetime download count recorded for the dependent crate. |\n| `results[].dependency_kind` | The category of dependency, such as normal, dev, or build. |\n| `results[].requirement` | The semver version requirement string defined for the target crate. |\n| `results[].is_optional` | Indicates whether the dependent crate treats the target crate as an optional dependency. |\n| `results[].default_features` | Indicates whether the dependent crate enables default features on the target crate. |\n| `results[].version` | The latest indexed version of the dependent crate. |\n\n## Notes\n\n- Accepts either a plain crate name or a full crates.io URL as the name parameter.\n- Results return up to 20 items per call; pass next_page_token as page_token to fetch subsequent records.\n- Querying a crate name that does not exist returns an empty results list.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/crate-dependents",
+  "created_at": "2026-12-27T13:21:53.635Z"
+}

@@ -1,0 +1,77 @@
+{
+  "name": "vehicle-data/vehicle-variables",
+  "display_name": "Vehicle Data Attribute Dictionary",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "List vehicle specification attributes defined in the NHTSA dataset with optional filtering by group or keyword.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/vehicle-variables"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "group": {
+        "type": "string",
+        "description": "Attribute group words such as Mechanical, Active Safety or Exterior."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 200,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 200). Billed per block of 200 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 200) * 1.0)) / 200.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.0045
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Attribute Dictionary API\n\nThis endpoint returns the dictionary of vehicle specification attributes and their metadata. Users can query definitions, expected data types, and system categories across all 145 attributes. Filter results by passing an attribute group name or a search keyword.\n\n## Use cases\n\n- Map decoding attributes to internal inventory databases when ingesting vehicle specification feeds.\n- Search for battery and powertrain variables to evaluate electric vehicle technical parameters.\n- Filter attributes by group name to build categorized vehicle specification forms.\n- Identify expected data types for specific fields prior to parsing vehicle decoding outputs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/vehicle-variables\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group` | string | No | Attribute group words such as Mechanical, Active Safety or Exterior. |\n| `keyword` | string | No | Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 200). Billed per block of 200 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"vehicle_variables\",\n  \"count\": 145,\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Public vehicle information from U.S. DOT NHTSA vPIC API (https://vpic.nhtsa.dot.gov/api/). Covers vehicles registered/sold in the U.S.\",\n      \"collected_at\": \"2026-12-27T14:59:00+00:00\",\n      \"data_type\": \"string\",\n      \"description\": \"This field stores any other battery information that does not belong to any of the other battery related fields.\",\n      \"group_name\": \"Mechanical/Battery\",\n      \"license\": \"US-Public-Domain\",\n      \"name\": \"Other Battery Info\",\n      \"platform\": \"vehicle_data\",\n      \"rank\": 1,\n      \"source\": \"nhtsa_vpic\",\n      \"variable_id\": \"1\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of attributes returned in the response. |\n| `results[].variable_id` | Unique numeric identifier assigned to the attribute. |\n| `results[].name` | Official name of the vehicle specification attribute. |\n| `results[].group_name` | Category or vehicle subsystem grouping for the attribute. |\n| `results[].data_type` | Expected data format for the field, such as string or lookup. |\n| `results[].description` | Explanation of what the attribute measures or records. |\n| `results[].rank` | Display order index for the attribute in the dictionary. |\n\n## Notes\n\n- The limit parameter accepts an integer between 1 and 200, defaulting to 200.\n- The keyword parameter supports search terms up to 100 characters in length.\n- All request parameters are optional; an empty body returns the full dictionary.\n\n## Pricing\n\n$0.0045 per block of 200 rows: the default 200 rows cost $0.0045, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/vehicle-variables",
+  "created_at": "2026-12-27T13:37:18.538Z"
+}

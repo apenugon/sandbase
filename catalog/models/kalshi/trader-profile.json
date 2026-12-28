@@ -1,0 +1,59 @@
+{
+  "name": "kalshi/trader-profile",
+  "display_name": "Kalshi Trader Profiles",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Get public profile information, social metrics, and trading activity for a specific Kalshi user by their username or profile link.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/trader-profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "imawhale",
+        "description": "The trader's name on Kalshi, the username on leaderboard rows, or a profile link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Kalshi Trader Profiles API\n\nThis endpoint returns public profile data for an individual trader on Kalshi. It accepts a username, leaderboard handle, or profile URL as the primary input parameter. The returned data includes user identifiers, follower counts, view metrics, and total contract volume.\n\n## Use cases\n\n- Inspect top traders found on Kalshi leaderboards to evaluate their trading activity and audience reach.\n- Display community profiles with bio links, join dates, and follower counts inside prediction market dashboards.\n- Track changes in a trader's contract volume and view count over time.\n- Verify a trader's unique account identifier and account metadata before displaying their public stats.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/trader-profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"imawhale\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The trader's name on Kalshi, the username on leaderboard rows, or a profile link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trader_profile\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"bio\": \"www.imawhale.com\",\n    \"follower_count\": 88702,\n    \"following_count\": 1,\n    \"id\": \"64d2a8bd-d25c-2366-558f-9794e6376a9a\",\n    \"joined_at\": \"2025-09-07T00:00:00+00:00\",\n    \"platform\": \"kalshi\",\n    \"post_count\": 0,\n    \"top_categories\": [],\n    \"username\": \"imawhale\",\n    \"view_count\": 3094517,\n    \"volume\": 3338837673\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier assigned to the trader account. |\n| `results.username` | Public username of the trader on Kalshi. |\n| `results.bio` | Public biography text or link set by the user. |\n| `results.follower_count` | Total number of users following this trader. |\n| `results.following_count` | Total number of accounts this trader follows. |\n| `results.joined_at` | Timestamp indicating when the trader registered their account. |\n| `results.view_count` | Total number of times the trader's profile has been viewed. |\n| `results.volume` | Total number of contracts traded across the account lifetime. |\n\n## Notes\n\n- Accepts a plain username, a leaderboard row handle, or a full profile URL as the input value.\n- The volume field counts the number of contracts rather than total currency value.\n- Optional metrics such as dollar volume, profit, and market count appear only when the trader makes them visible on their profile.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/trader-profile",
+  "created_at": "2026-12-27T17:54:31.193Z"
+}

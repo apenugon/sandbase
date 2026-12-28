@@ -1,0 +1,75 @@
+{
+  "name": "company-registry/companies-by-country",
+  "display_name": "Company Registry Entities by Country",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "List legal entities, funds, and branches registered with a Legal Entity Identifier in a specified country. Accepts a two-letter country code and optional filters for status, entity type, and registration standing.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/companies-by-country"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "country"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "description": "Status filter: all, active or inactive in search (with registry “gleif” or “fr”) and companies_by_country (which defaults to active); all, active or closed in france_search; all, active or resigned in officers, UK only. The default elsewhere is all."
+      },
+      "country": {
+        "type": "string",
+        "example": "DE",
+        "description": "Two-letter country code such as DE, US or GB. Required in companies_by_country; in search it works only with registry “gleif”."
+      },
+      "lei_status": {
+        "type": "string",
+        "description": "State of the LEI registration: all (the default), issued, lapsed or retired."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      },
+      "entity_type": {
+        "type": "string",
+        "description": "Kind of entity: all (the default), general, fund, branch or sole_proprietor."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Company Registry Entities by Country API\n\nThis endpoint returns legal entities with an LEI for a given jurisdiction, delivered in pages of 20 records. It requires a two-letter country code, such as DE or US. Callers can filter records by business status, entity type, or LEI registration state.\n\n## Use cases\n\n- Compile lists of registered funds and corporate branches operating in a specific country.\n- Verify corporate addresses and local registration authority identifiers across German businesses.\n- Filter entities by active or lapsed Legal Entity Identifier registration states for compliance auditing.\n- Enrich internal databases with international legal form codes and LEI records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/companies-by-country\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"country\": \"DE\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | Yes | Two-letter country code such as DE, US or GB. Required in companies_by_country; in search it works only with registry “gleif”. |\n| `entity_type` | string | No | Kind of entity: all (the default), general, fund, branch or sole_proprietor. |\n| `lei_status` | string | No | State of the LEI registration: all (the default), issued, lapsed or retired. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n| `status` | string | No | Status filter: all, active or inactive in search (with registry “gleif” or “fr”) and companies_by_country (which defaults to active); all, active or closed in france_search; all, active or resigned in officers, UK only. The default elsewhere is all. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"companies_by_country\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.6hY_sQ5xVo2etaS5AXGOhOa74Tt4tSLC_RzZS9PypX1l9lNWvWkJnW2JTSXaCA0lHtSvTRgEEO84QyirgVnmG_rBvxSWh7gJUwSf3tCT34x7e1lNvi2QHq32NEOO9-K-Wjfsh_1s4jdHGzHSUw8NNMusL...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"address\": \"Eggersdorfer Straße 29, Berlin, DE-BE, 10315, DE\",\n      \"city\": \"Berlin\",\n      \"collected_at\": \"2026-12-27T14:48:19+00:00\",\n      \"company_id\": \"9845007140CA10DFA711\",\n      \"country\": \"DE\",\n      \"founded_on\": \"2023-07-14T00:00:00+00:00\",\n      \"jurisdiction\": \"DE\",\n      \"legal_form\": \"2HBR\",\n      \"lei\": \"9845007140CA10DFA711\",\n      \"license\": \"CC0 1.0\",\n      \"name\": \"Steph Zebisch VA - Service UG (haftungsbeschränkt)\",\n      \"platform\": \"company_registry\",\n      \"postal_code\": \"10315\",\n      \"rank\": 1,\n      \"registration_authority\": \"RA000217\",\n      \"registration_id\": \"HRB 254642\",\n      \"registry\": \"gleif\",\n      \"source_registry\": \"GLEIF Global LEI Index\",\n      \"status\": \"active\",\n      \"total_count\": 245800,\n      \"updated_at\": \"2026-12-26T13:18:31+00:00\",\n      \"url\": \"https://search.gleif.org/#/record/9845007140CA10DFA711\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of entity records returned in the current response page. |\n| `next_page_token` | Token to pass in the subsequent call to fetch the next page of records. |\n| `pagination.has_more` | Boolean indicating whether additional pages of results are available. |\n| `results[].name` | Registered legal name of the entity. |\n| `results[].lei` | 20-character Legal Entity Identifier code assigned to the entity. |\n| `results[].registration_id` | Local business register identifier or trade register number. |\n| `results[].legal_form` | Code identifying the legal form of the business entity. |\n| `results[].address` | Complete registered physical address of the company. |\n| `results[].status` | Operational status of the entity, such as active or inactive. |\n| `results[].total_count` | Total count of matching entities found across all pages for the query. |\n\n## Notes\n\n- The country parameter requires an ISO two-letter country code such as DE, US, or GB.\n- Results return up to 20 records per page.\n- To access subsequent pages, supply the next_page_token from the previous response as the page_token parameter with all other parameters unchanged.\n- The final page of results contains no next_page_token value.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/companies-by-country",
+  "created_at": "2026-12-27T12:50:08.536Z"
+}

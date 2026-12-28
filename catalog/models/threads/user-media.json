@@ -1,0 +1,63 @@
+{
+  "name": "threads/user-media",
+  "display_name": "Threads User Media Posts",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List media-focused posts including images, carousels, and videos from a targeted Threads account.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/user-media"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "zuck",
+        "description": "Specifies the Threads handle (with or without @) for profile, user_posts, followers, user_replies, user_media, user_reposts, followers_list, following_list and engagement. The profile and user_posts actions do not accept full profile URLs; user_replies, user_media, user_reposts, followers_list, following_list and engagement also accept a profile link such as https://www.threads.com/@mosseri. The followers action returns aggregate follower counts; use followers_list and following_list for the accounts themselves."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads User Media Posts API\n\nThis endpoint returns media posts from a specified Threads profile, including direct media links, image metadata, video durations, and engagement metrics. It requires a profile handle or profile URL and optionally accepts a pagination token. Each response provides up to 10 posts per page.\n\n## Use cases\n\n- Extract direct video and image URLs shared by a specific Threads profile.\n- Track engagement counts such as likes, reposts, and comments on visual content.\n- Archive carousel albums and post captions from target accounts.\n- Audit accessibility data by inspecting media alt text and video audio indicators.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/user-media\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"zuck\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Threads handle (with or without @) for profile, user_posts, followers, user_replies, user_media, user_reposts, followers_list, following_list and engagement. The profile and user_posts actions do not accept full profile URLs; user_replies, user_media, user_reposts, followers_list, following_list and engagement also accept a profile link such as https://www.threads.com/@mosseri. The followers action returns aggregate follower counts; use followers_list and following_list for the accounts themselves. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_media\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.5e-UIn093mSBV2h3rI19cTGVFL9pnbsY5NxfNOEl_6lxLEYB7MD--zA5ELT-SqDPFHGoZfbpFZR38kCF4Wb1TQVXw76RPqX7uvOv31ChbHMqOhFT_0I0vyGRfoUP9iP_ByLUuXB01nQ6YWZa4XJAuHt5C...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://scontent-lax7-1.cdninstagram.com/v/t51.82787-19/825322135_17989325280103224_1252773933700107438_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=ur...\",\n      \"author_follower_count\": 6510279,\n      \"author_id\": \"63055343223\",\n      \"author_is_private\": false,\n      \"author_is_verified\": true,\n      \"author_name\": \"Mark Zuckerberg\",\n      \"author_username\": \"zuck\",\n      \"code\": \"DhD-7YKEjlC\",\n      \"comment_count\": 10639,\n      \"counts_hidden\": false,\n      \"id\": \"4054360848835164482\",\n      \"image_count\": 3,\n      \"image_urls\": [\n        \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/958174126_18664168873058217_4515666456998533438_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=1&ig_cache_key=ND...\"\n      ],\n      \"is_edited\": false,\n      \"is_federated\": false,\n      \"is_paid_partnership\": false,\n      \"is_pinned\": false,\n      \"is_reply\": false,\n      \"is_spoiler\": false,\n      \"language\": \"en\",\n      \"like_count\": 461095,\n      \"media\": [\n        {\n          \"alt_text\": \"Photo by Mark Zuckerberg on December 17, 2026. May be an image of baby and text.\",\n          \"height\": 1440,\n          \"type\": \"image\",\n          \"url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/958174126_18664168873058217_4515666456998533438_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=1&ig_cache_key=ND...\",\n          \"width\": 1440\n        }\n      ],\n      \"media_type\": \"carousel\",\n      \"media_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/958174126_18664168873058217_4515666456998533438_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=1&ig_cache_key=ND...\",\n      \"platform\": \"threads\",\n      \"posted_at\": \"2026-12-17T19:58:18+00:00\",\n      \"quote_count\": 395,\n      \"reply_control\": \"everyone\",\n      \"repost_count\": 2762,\n      \"share_count\": 7861,\n      \"text\": \"Welcome baby Leo! ❤️\",\n      \"thread_id\": \"18138623839680039\",\n      \"thread_length\": 1,\n      \"thread_position\": 1,\n      \"url\": \"https://www.threads.com/@zuck/post/DhD-7YKEjlC\",\n      \"video_count\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the Threads post. |\n| `results[].media_type` | Format of the attached content, such as carousel or video. |\n| `results[].media[].url` | Direct URL pointing to the image or video file. |\n| `results[].media[].alt_text` | Descriptive accessibility text associated with an image item. |\n| `results[].video_duration_seconds` | Length of the attached video in seconds. |\n| `results[].like_count` | Total count of likes received by the post. |\n| `results[].comment_count` | Total number of replies and comments on the post. |\n| `next_page_token` | Token passed into the next request to fetch the following page of posts. |\n\n## Notes\n\n- The username field accepts a Threads handle with or without the @ symbol, or a full profile link.\n- Each page delivers up to 10 posts, and tokens expire after 24 hours.\n- The final page of results omits the next_page_token field.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/user-media",
+  "created_at": "2026-12-27T14:23:02.211Z"
+}

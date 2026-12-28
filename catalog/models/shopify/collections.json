@@ -1,0 +1,63 @@
+{
+  "name": "shopify/collections",
+  "display_name": "Shopify Store Product Collections",
+  "type": "api",
+  "vendor": "Shopify",
+  "vendor_slug": "shopify",
+  "description": "List product collections from any public Shopify store using its domain.",
+  "tags": [
+    "api",
+    "shopify",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopify",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopify/collections"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domain"
+    ],
+    "properties": {
+      "domain": {
+        "type": "string",
+        "example": "allbirds.com",
+        "description": "The store's own domain, such as allbirds.com; a link with https:// or www. also works."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same domain. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.097188)",
+    "formula_variables": [],
+    "reference_price": 0.097188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.097188
+      }
+    ]
+  },
+  "readme": "# Shopify Store Product Collections API\n\nThis endpoint returns product collections belonging to a given Shopify storefront, including product totals, category handles, and direct links. It requires the store domain and supports token-based pagination for large catalogs. Stores that are private or unreachable return empty results.\n\n## Use cases\n\n- Map the category structure and merchandising hierarchy of competitor stores.\n- Monitor changes in collection sizes and catalog breadth over time.\n- Extract direct collection URLs to index merchant navigation pathways.\n- Identify empty or inactive collections that contain zero items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopify/collections\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domain\": \"allbirds.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domain` | string | Yes | The store's own domain, such as allbirds.com; a link with https:// or www. also works. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same domain. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"collections\",\n  \"count\": 250,\n  \"next_page_token\": \"pt1.wWaQAgleu5Mr-f-ectbi0Szzv38eY_PVk5K38IozbsGwgPLlzq4huLQ7Rwu4-hiIvtXP4IfjUUmH0QLDqtZiNxc8jC6aPtnbuM1PEKkyyVTQ4M0jD2b9hHZ1qxIKBZSans7EDa66Fiu8K-rbIhXjAg3wc...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"shopify\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:55:07+00:00\",\n      \"collection_id\": \"263506919504\",\n      \"handle\": \"109-tree-dashers-for-outlet-discount-code\",\n      \"platform\": \"shopify\",\n      \"product_count\": 0,\n      \"published_at\": \"2022-07-11T07:39:16-07:00\",\n      \"rank\": 1,\n      \"title\": \"$109 Tree Dashers for Outlet Discount Code\",\n      \"updated_at\": \"2026-07-08T13:39:47-07:00\",\n      \"url\": \"https://allbirds.com/collections/109-tree-dashers-for-outlet-discount-code\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of collection records returned in the current response. |\n| `next_page_token` | Pagination token to provide in subsequent requests for the next page of collections. |\n| `pagination.has_more` | Flag showing whether more collection pages are available. |\n| `results[].collection_id` | Unique numeric identifier for the collection. |\n| `results[].handle` | URL slug assigned to the collection. |\n| `results[].product_count` | Total number of items belonging to the collection. |\n| `results[].rank` | Position index of the collection within the store results. |\n| `results[].title` | Display name of the collection. |\n| `results[].url` | Full web link to the collection page on the merchant site. |\n\n## Notes\n\n- The domain parameter accepts a bare hostname like allbirds.com or full links including https:// and www prefixes.\n- Each page delivers up to 250 collections; provide next_page_token as page_token to fetch subsequent pages.\n- Stores with private catalogs, non-Shopify platforms, or unreachable addresses return no records with empty_reason set to store_not_open.\n\n## Pricing\n\n$0.097188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopify/collections",
+  "created_at": "2026-12-27T13:27:50.713Z"
+}

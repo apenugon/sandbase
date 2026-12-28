@@ -1,0 +1,63 @@
+{
+  "name": "product-recalls/identifier-search",
+  "display_name": "Product Recalls Identifier Lookup",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "Look up US, UK, and EU product safety recalls using an Amazon ASIN, UPC, EAN barcode, SKU, or model number.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/identifier-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "identifier"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "identifier": {
+        "type": "string",
+        "example": "B0CQXGHK2V",
+        "description": "Product identifier of 3 to 60 characters: Amazon ASIN, SKU, UPC, EAN barcode, batch or model number, such as B0CQXGHK2V."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Product Recalls Identifier Lookup API\n\nThis endpoint returns official product safety recall records matching a specific product identifier from regulatory databases in the US, UK, and EU. It requires a string identifier such as an ASIN, barcode, or model number, with an optional limit parameter to cap the total output count. The results provide recall dates, hazard details, reference numbers, and links to the original notices.\n\n## Use cases\n\n- Screen an inventory of Amazon ASINs against public recall databases before listing items for sale.\n- Flag potentially recalled warehouse inventory by scanning EAN or UPC barcodes at intake.\n- Check customer support product claims against historical safety notices using manufacturer model numbers.\n- Alert compliance teams when a catalog item matches an open safety alert in US, UK, or EU jurisdictions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/identifier-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"identifier\": \"B0CQXGHK2V\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `identifier` | string | Yes | Product identifier of 3 to 60 characters: Amazon ASIN, SKU, UPC, EAN barcode, batch or model number, such as B0CQXGHK2V. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"identifier_search\",\n  \"count\": 1,\n  \"platform\": \"product_recalls\",\n  \"results\": [\n    {\n      \"attribution\": \"UK Office for Product Safety and Standards via GOV.UK Content/Search API (https://www.gov.uk/product-safety-alerts-reports-recalls). Contains public sector i...\",\n      \"collected_at\": \"2026-12-27T14:54:51+00:00\",\n      \"hazard\": \"Product Safety Report for Smart i13 USB Charging Station presenting a risk of electric shock.\",\n      \"license\": \"OGL-UK-3.0\",\n      \"platform\": \"product_recalls\",\n      \"rank\": 1,\n      \"recall_date\": \"2026-12-22\",\n      \"recall_number\": \"2612-0074\",\n      \"region\": \"UK\",\n      \"source\": \"uk_opss\",\n      \"title\": \"Product Safety Report: Smart i13 USB Charging Station sold via Amazon (2612-0074)\",\n      \"url\": \"https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-smart-i13-usb-charging-station-sold-via-amazon-2612-0074\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the operation executed by the API. |\n| `count` | The total number of recall notices returned in the results array. |\n| `results[].attribution` | Legal attribution text acknowledging the regulatory body that released the notice. |\n| `results[].hazard` | A summary of the safety risk or defect identified in the product. |\n| `results[].license` | The open data license applicable to the recall notice. |\n| `results[].recall_date` | The date when the regulator issued the recall notice in YYYY-MM-DD format. |\n| `results[].recall_number` | The official identifier or case number assigned to the notice by the regulatory authority. |\n| `results[].region` | The geographic jurisdiction where the notice was issued, such as UK, US, or EU. |\n| `results[].title` | The official headline or title of the product safety notice. |\n| `results[].url` | The direct web link to the official government recall notice. |\n\n## Notes\n\n- The identifier parameter accepts a string between 3 and 60 characters, including ASINs, SKUs, UPCs, EANs, and model numbers.\n- Matches rely on text search, so codes containing slashes or hyphens may return similar partial matches that require verification against the original notice.\n- An empty result list indicates no text match was found, not that a product is certified safe or free of recalls.\n- The optional limit parameter restricts the response length to at most the specified number of records.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/identifier-search",
+  "created_at": "2026-12-27T13:25:21.904Z"
+}

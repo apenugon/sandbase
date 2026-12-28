@@ -1,0 +1,26 @@
+# MCP Registry API: 10 endpoints with pricing and code examples
+
+Call 10 MCP Registry endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`mcp-registry/mcp-spaces`](../models/mcp-registry/mcp-spaces.md) | List public Hugging Face Spaces related to Model Context Protocol (MCP) filtered by keyword and ordered by popularity, trending status, or… | from $0.026979 per run, depending on parameters |
+| [`mcp-registry/namespace-servers`](../models/mcp-registry/namespace-servers.md) | List Model Context Protocol (MCP) servers sharing a specific reverse-domain namespace prefix. Returns server metadata, remote endpoints,… | from $0.006958 per run, depending on parameters |
+| [`mcp-registry/package-servers`](../models/mcp-registry/package-servers.md) | List installable Model Context Protocol servers distributed across package managers such as npm, PyPI, and OCI. Filter results by… | from $0.006958 per run, depending on parameters |
+| [`mcp-registry/recent-servers`](../models/mcp-registry/recent-servers.md) | List Model Context Protocol servers ordered by their latest modification timestamp. Pass an optional page token to retrieve subsequent… | from $0.006958 per run, depending on parameters |
+| [`mcp-registry/registry-stats`](../models/mcp-registry/registry-stats.md) | Get aggregate statistics on MCP servers, including counts by transport protocol, package registry, and leading namespaces. The endpoint… | from $0.0045 per run, depending on parameters |
+| [`mcp-registry/remote-servers`](../models/mcp-registry/remote-servers.md) | List remote Model Context Protocol servers accessible via network endpoints, filtered by transport protocol or search terms. | from $0.006958 per run, depending on parameters |
+| [`mcp-registry/search`](../models/mcp-registry/search.md) | Search Model Context Protocol servers by matching a keyword against server names, titles, and descriptions. Returns server metadata,… | from $0.006958 per run, depending on parameters |
+| [`mcp-registry/server-detail`](../models/mcp-registry/server-detail.md) | Get metadata, package installation targets, repository links, and endpoint configurations for a specified MCP server. | from $0.001 per run, depending on parameters |
+| [`mcp-registry/server-versions`](../models/mcp-registry/server-versions.md) | List all historical versions of a specified Model Context Protocol server in reverse chronological order using its full server name. | from $0.007188 per run, depending on parameters |
+| [`mcp-registry/space-detail`](../models/mcp-registry/space-detail.md) | Look up metadata and runtime status for a specific Hugging Face Space using its space identifier or URL. | from $0.001 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "mcp-registry/mcp-spaces"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

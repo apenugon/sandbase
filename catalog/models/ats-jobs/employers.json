@@ -1,0 +1,81 @@
+{
+  "name": "ats-jobs/employers",
+  "display_name": "ATS Job Boards Employer Directory",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "List well-known employers alongside their career board URLs, applicant tracking systems, industry categories, and headquarters countries. Filter by hiring platform, industry category, or keyword.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/employers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "ats": {
+        "type": "string",
+        "description": "Hiring system: greenhouse, lever, ashby or workable. Not needed when company is a link or already names the system. The default is greenhouse, or ashby in compensation and departments, which do not take greenhouse; compensation does not take workable either."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 50). Billed per block of 50 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name."
+      },
+      "category": {
+        "type": "string",
+        "description": "Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 50) * 1.0)) / 50.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.0045
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Employer Directory API\n\nThis endpoint returns a directory of companies with public career boards across Greenhouse, Lever, Ashby, and Workable. Results include the employer name, ATS provider, industry classification, headquarters country, and direct board link. Requests can filter by ATS provider, industry category, name keyword, and record limit.\n\n## Use cases\n\n- Identify which applicant tracking system a target tech company uses for recruitment.\n- Build a curated list of career site URLs for companies in specific industries like AI or fintech.\n- Find company slugs needed to query job listings and departmental openings on other endpoints.\n- Monitor industry hiring hubs by gathering public job board links for employers based in specific regions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/employers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ats` | string | No | Hiring system: greenhouse, lever, ashby or workable. Not needed when company is a link or already names the system. The default is greenhouse, or ashby in compensation and departments, which do not take greenhouse; compensation does not take workable either. |\n| `category` | string | No | Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy. |\n| `keyword` | string | No | Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 50). Billed per block of 50 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"employers\",\n  \"count\": 44,\n  \"platform\": \"ats_jobs\",\n  \"results\": [\n    {\n      \"ats\": \"greenhouse\",\n      \"board_url\": \"https://boards.greenhouse.io/anthropic\",\n      \"category\": \"ai\",\n      \"collected_at\": \"2026-12-27T18:12:23+00:00\",\n      \"company\": \"anthropic\",\n      \"company_name\": \"Anthropic\",\n      \"hq_country\": \"US\",\n      \"platform\": \"ats_jobs\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of employer records returned in the response. |\n| `results[].company_name` | The display name of the employer. |\n| `results[].company` | The identifier or slug for the company on its hiring board. |\n| `results[].ats` | The applicant tracking system used by the employer, such as Greenhouse, Lever, Ashby, or Workable. |\n| `results[].board_url` | The direct web address to the employer's public career board. |\n| `results[].category` | The industry classification assigned to the employer. |\n| `results[].hq_country` | The two-letter country code of the employer's headquarters. |\n| `results[].rank` | The numeric position of the employer within the directory results. |\n\n## Notes\n\n- The limit parameter accepts an integer from 1 to 50, defaulting to 50.\n- The category parameter filters by industries such as ai, fintech, cloud_infra, saas_dev, consumer_social, or biotech_autonomy.\n- The keyword parameter performs literal text matching on employer names up to 100 characters.\n\n## Pricing\n\n$0.0045 per block of 50 rows: the default 50 rows cost $0.0045, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/employers",
+  "created_at": "2026-12-27T14:45:46.107Z"
+}

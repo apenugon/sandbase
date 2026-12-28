@@ -1,0 +1,63 @@
+{
+  "name": "vulnerabilities/epss-history",
+  "display_name": "Vulnerabilities EPSS Score History",
+  "type": "api",
+  "vendor": "Vulnerabilities",
+  "vendor_slug": "vulnerabilities",
+  "description": "Get daily Exploit Prediction Scoring System (EPSS) scores and percentiles for a specified CVE across the past 31 days.",
+  "tags": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vulnerabilities/epss-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "cve_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "cve_id": {
+        "type": "string",
+        "example": "CVE-2024-3094",
+        "description": "CVE ID such as CVE-2021-44228, or its nvd.nist.gov link. An ID with no record returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.039042)",
+    "formula_variables": [],
+    "reference_price": 0.039042,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.039042
+      }
+    ]
+  },
+  "readme": "# Vulnerabilities EPSS Score History API\n\nThis endpoint returns daily EPSS scores and percentiles for a single Common Vulnerabilities and Exposures (CVE) identifier over the last 31 days, sorted with the newest date first. It requires a valid CVE ID or its National Vulnerability Database link as input. Callers can optionally restrict the number of returned daily entries.\n\n## Use cases\n\n- Track how the exploitation probability of a newly disclosed vulnerability changes over its first month.\n- Supply historical exploit likelihood percentiles to automated vulnerability prioritization systems.\n- Generate 30-day threat trend charts inside internal security reporting dashboards.\n- Detect sudden rises in EPSS metrics following public proof-of-concept releases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vulnerabilities/epss-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cve_id\": \"CVE-2024-3094\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cve_id` | string | Yes | CVE ID such as CVE-2021-44228, or its nvd.nist.gov link. An ID with no record returns an empty result. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"epss_history\",\n  \"count\": 31,\n  \"platform\": \"vulnerabilities\",\n  \"results\": [\n    {\n      \"attribution\": \"EPSS scores provided by FIRST.org Exploit Prediction Scoring System (https://www.first.org/epss).\",\n      \"collected_at\": \"2026-12-27T14:59:19+00:00\",\n      \"cve_id\": \"CVE-2024-3094\",\n      \"epss_percentile\": 0.99809,\n      \"epss_score\": 0.909,\n      \"license\": \"FIRST-EPSS-Public\",\n      \"platform\": \"vulnerabilities\",\n      \"rank\": 1,\n      \"score_date\": \"2026-12-27\",\n      \"source\": \"epss\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of daily score records returned in the response. |\n| `results[].cve_id` | The standard CVE identifier associated with the score record. |\n| `results[].score_date` | The calendar date for which the EPSS metrics were calculated. |\n| `results[].epss_score` | The estimated probability of active exploitation in the wild, from 0.0 to 1.0. |\n| `results[].epss_percentile` | The proportion of all scored vulnerabilities with equal or lower EPSS scores. |\n| `results[].collected_at` | The UTC timestamp indicating when the score data was gathered. |\n| `results[].attribution` | The required credit statement designating FIRST.org as the score source. |\n\n## Notes\n\n- Input accepts standard identifiers such as CVE-2024-3094 or direct nvd.nist.gov links.\n- Providing a CVE identifier with no existing scoring history yields an empty results array.\n- Setting the limit parameter restricts output to at most that number of days, up to a maximum of 31.\n\n## Pricing\n\n$0.039042 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vulnerabilities/epss-history",
+  "created_at": "2026-12-27T14:37:01.657Z"
+}

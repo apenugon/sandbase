@@ -1,0 +1,56 @@
+{
+  "name": "crypto-market/fundraising-rounds",
+  "display_name": "Crypto Market Recent Fundraising Rounds",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List recent cryptocurrency project fundraising rounds with stage labels, amounts raised, participating investors, and category tags. Accepts an optional limit parameter to restrict the result count.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/fundraising-rounds"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Crypto Market Recent Fundraising Rounds API\n\nThis endpoint returns details on recent fundraising rounds across the cryptocurrency market. Each entry includes project names, round stages, amounts raised in USD, dates, and participating investors. No parameters are required by default, though an optional limit can restrict the number of records returned.\n\n## Use cases\n\n- Track venture capital activity across decentralized finance protocols and blockchain ecosystems.\n- Monitor capital inflows and round valuations for early-stage cryptocurrency startups.\n- Identify active institutional venture firms investing in specific ecosystem categories.\n- Display recent crypto deal announcements in research terminals and market dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/fundraising-rounds\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"fundraising_rounds\",\n  \"count\": 10,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"categories\": [\n        \"Avalanche Ecosystem\"\n      ],\n      \"collected_at\": \"2026-12-27T18:13:45+00:00\",\n      \"date_label\": \"Dec 2026\",\n      \"image_url\": \"https://crypto-fundraising.info/wp-content/uploads/projects/2025/02/ext_JPYCoin.png\",\n      \"investors\": [\n        \"Pegasus Tech Ventures\"\n      ],\n      \"platform\": \"crypto_market\",\n      \"project_id\": \"50318\",\n      \"project_name\": \"JPYC\",\n      \"raised_usd\": 3700000,\n      \"rank\": 1,\n      \"round_label\": \"Series B\",\n      \"symbol\": \"JPYC\",\n      \"url\": \"https://crypto-fundraising.info/projects/jpy-coin\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of fundraising rounds returned in the response. |\n| `results[].project_name` | The official name of the project securing investment. |\n| `results[].project_id` | The internal platform identifier for the project. |\n| `results[].round_label` | The funding stage classification, such as Series B or Unknown. |\n| `results[].raised_usd` | The total capital raised in US dollars where disclosed. |\n| `results[].date_label` | The month and year when the fundraising round occurred. |\n| `results[].investors[]` | An participating investor or venture firm involved in the round. |\n| `results[].categories[]` | A market sector or blockchain ecosystem tied to the project. |\n| `results[].url` | The link to the project page. |\n\n## Notes\n\n- No parameters are required to run the query; calling it with an empty object returns the latest rounds.\n- The limit parameter accepts an integer of 1 or higher to trim the number of items returned.\n- When funding details are undisclosed, raised_usd may be omitted or investors may return as an empty list.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/fundraising-rounds",
+  "created_at": "2026-12-27T17:48:35.581Z"
+}

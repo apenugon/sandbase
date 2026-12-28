@@ -1,0 +1,88 @@
+{
+  "name": "product-recalls/eu-recalls",
+  "display_name": "Product Recalls EU Safety Alerts",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "List safety alerts for non-food consumer products from the European Safety Gate system. Filter records by product category, notifying country, country of origin, risk type, or date range.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/eu-recalls"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "date_to": {
+        "type": "string",
+        "description": "Only up to this date, YYYY-MM-DD."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search term, up to 100 characters, such as charger. On eu_recalls every word must match; on uk_recalls it can also be an ASIN or SKU. Required on search."
+      },
+      "category": {
+        "type": "string",
+        "description": "Only one product category: a GOV.UK code such as toys on uk_recalls, the official English name such as Toys on eu_recalls."
+      },
+      "date_from": {
+        "type": "string",
+        "description": "Only from this date on, YYYY-MM-DD."
+      },
+      "risk_type": {
+        "type": "string",
+        "description": "Only one kind of risk, such as Chemical, Choking, Electric shock or Fire; upper or lower case."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Pagination token: omit it for the first page, then pass back the next_page_token you received, unchanged and with the same other parameters. Each page is one call; the last page has no next_page_token."
+      },
+      "risk_level": {
+        "type": "string",
+        "description": "Only one risk level: serious, high, medium or low on uk_recalls; Serious risk, Other risk levels or Other types of alerts on eu_recalls."
+      },
+      "country_of_origin": {
+        "type": "string",
+        "description": "Only products made in this country, by English name, such as China, Germany or Türkiye; Unknown for those with no known origin. Get the names in use from eu_recall_stats with group_by set to country_of_origin."
+      },
+      "notifying_country": {
+        "type": "string",
+        "description": "Only alerts notified by this country, by English name, such as Germany or France; upper or lower case."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004188)",
+    "formula_variables": [],
+    "reference_price": 0.004188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004188
+      }
+    ]
+  },
+  "readme": "# Product Recalls EU Safety Alerts API\n\nThis endpoint returns safety notifications for dangerous non-food products reported across the European Union. You can filter queries by keyword, classification, risk level, country, or alert dates. Each record provides product identification numbers, risk descriptions, regulatory actions, and image links.\n\n## Use cases\n\n- Monitor incoming safety alerts for designated product categories like toys or cosmetics.\n- Check whether a specific brand, model, or barcode has an active safety notice in Europe.\n- Track hazard patterns by manufacturing origin or notifying country over a custom time interval.\n- Audit store inventory against reported chemical, choking, or electrical safety violations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/eu-recalls\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Only one product category: a GOV.UK code such as toys on uk_recalls, the official English name such as Toys on eu_recalls. |\n| `country_of_origin` | string | No | Only products made in this country, by English name, such as China, Germany or Türkiye; Unknown for those with no known origin. Get the names in use from eu_recall_stats with group_by set to country_of_origin. |\n| `date_from` | string | No | Only from this date on, YYYY-MM-DD. |\n| `date_to` | string | No | Only up to this date, YYYY-MM-DD. |\n| `keyword` | string | No | Search term, up to 100 characters, such as charger. On eu_recalls every word must match; on uk_recalls it can also be an ASIN or SKU. Required on search. |\n| `notifying_country` | string | No | Only alerts notified by this country, by English name, such as Germany or France; upper or lower case. |\n| `page_token` | string | No | Pagination token: omit it for the first page, then pass back the next_page_token you received, unchanged and with the same other parameters. Each page is one call; the last page has no next_page_token. |\n| `risk_level` | string | No | Only one risk level: serious, high, medium or low on uk_recalls; Serious risk, Other risk levels or Other types of alerts on eu_recalls. |\n| `risk_type` | string | No | Only one kind of risk, such as Chemical, Choking, Electric shock or Fire; upper or lower case. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"eu_recalls\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.Iso5fxNigIhXOY652G6BNk3NMYpoU6JWZIoihj9t_6T1SSH7qodEOGuNRdhAf99NU1cT9gni0jn_Chx1njonLkD7HzG9EF7zFRTCuofhObuuD47wZ_pX6ooSKkL8gs34ABQ9vg8BzZXvRi9jQK2fmFBzh...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"product_recalls\",\n  \"results\": [\n    {\n      \"alert_date\": \"2026-12-25\",\n      \"alert_group\": \"Consumer\",\n      \"alert_number\": \"OR/00138/26\",\n      \"attribution\": \"European Commission Safety Gate (RAPEX) alerts via Opendatasoft public dataset healthref-europe-rapex-en (CC0 1.0 Universal).\",\n      \"barcode\": \"2012000003132\",\n      \"batch_number\": \"06072025\",\n      \"category\": \"Toys\",\n      \"collected_at\": \"2026-12-27T14:54:49+00:00\",\n      \"counterfeit\": \"Unknown\",\n      \"country_of_origin\": \"People's Republic of China\",\n      \"description\": \"Black USB and battery operated (AA batteries) toy synthesiser with an attached microphone.\",\n      \"image_url\": \"https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/11250171\",\n      \"legal_provision\": \"The product does not comply with the requirements of the Toy Safety Directive nor with the European standard EN 62115.\",\n      \"license\": \"CC0-1.0\",\n      \"measures\": [\n        \"Measures ordered by economic operators (to: Distributor) Recall of the product from end users\"\n      ],\n      \"model\": \"202307, HL-3738SS\",\n      \"modified_date\": \"2026-12-21\",\n      \"notifying_country\": \"Slovenia\",\n      \"oecd_category\": \"86000000 - Toys / Games\",\n      \"other_countries\": [],\n      \"platform\": \"product_recalls\",\n      \"product_name\": \"Canto HL-3738SS Electronic Keyboard\",\n      \"product_type\": \"Electronic keyboard\",\n      \"rank\": 1,\n      \"risk_description\": \"The toy's battery compartment opens easily without tools, making the batteries inside easily accessible to children. The construction of the battery compartm...\",\n      \"risk_level\": \"Other risk levels\",\n      \"risk_types\": [\n        \"Burns\"\n      ],\n      \"source\": \"eu_safety_gate\",\n      \"total_count\": 32494,\n      \"url\": \"https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10120098\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].alert_number` | Official identification code assigned to the safety notification. |\n| `results[].alert_date` | Calendar date when the alert was logged, formatted as YYYY-MM-DD. |\n| `results[].product_name` | Commercial or brand name of the flagged item. |\n| `results[].category` | Official product classification name, such as Toys or Cosmetics. |\n| `results[].country_of_origin` | Country where the product was manufactured, or Unknown if unverified. |\n| `results[].risk_level` | Severity category of the hazard, such as Serious risk or Other risk levels. |\n| `results[].risk_types[]` | Specific physical or chemical dangers identified, such as Burns, Chemical, or Injuries. |\n| `results[].measures[]` | Corrective actions ordered by distributors or public regulatory authorities. |\n| `results[].image_url` | Direct link to a photograph of the reported product. |\n| `next_page_token` | Pagination string to provide as page_token to fetch the subsequent batch of items. |\n\n## Notes\n\n- Dates must use the YYYY-MM-DD format for date_from and date_to.\n- Queries return up to 20 items per call and allow access to a maximum of 2,000 records per search.\n- Pass next_page_token into page_token with identical search parameters to view subsequent pages; the final page lacks this token.\n\n## Pricing\n\n$0.004188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/eu-recalls",
+  "created_at": "2026-12-27T13:25:18.134Z"
+}

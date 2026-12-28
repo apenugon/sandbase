@@ -1,0 +1,59 @@
+{
+  "name": "ats-jobs/detect-ats",
+  "display_name": "ATS Job Boards Hiring System Lookup",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "Look up which applicant tracking system an employer's career board runs on using a board name or URL. Returns matching board links, verified company names, and active job counts.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/detect-ats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "company": {
+        "type": "string",
+        "example": "linear",
+        "description": "The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001667)",
+    "formula_variables": [],
+    "reference_price": 0.001667,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001667
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Hiring System Lookup API\n\nThis endpoint determines which hiring platform powers a company's public career board across services like Greenhouse, Lever, Ashby, and Workable. It requires an employer board name, a system-prefixed identifier, or a direct board link. Responses include the primary detected system, direct board URLs, and counts of open listings.\n\n## Use cases\n\n- Determine which hiring platform API to query for subsequent job listing data.\n- Resolve direct career board links from raw company names or URLs.\n- Check open job counts to verify if an employer is actively hiring.\n- Disambiguate organizations that share identical board slugs across different systems.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/detect-ats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"linear\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"detect_ats\",\n  \"platform\": \"ats_jobs\",\n  \"results\": {\n    \"checked_ats\": [\n      \"greenhouse\"\n    ],\n    \"collected_at\": \"2026-12-27T18:12:35+00:00\",\n    \"company\": \"linear\",\n    \"detected\": true,\n    \"match_count\": 1,\n    \"matches\": [\n      {\n        \"ats\": \"ashby\",\n        \"board_url\": \"https://jobs.ashbyhq.com/linear\",\n        \"company\": \"linear\",\n        \"company_name\": \"Linear\",\n        \"open_job_count\": 30\n      }\n    ],\n    \"platform\": \"ats_jobs\",\n    \"primary_ats\": \"ashby\",\n    \"primary_board_url\": \"https://jobs.ashbyhq.com/linear\",\n    \"primary_company_name\": \"Linear\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.detected` | Indicates whether a matching career board was found on any checked system. |\n| `results.primary_ats` | The primary applicant tracking system identified for the company. |\n| `results.primary_board_url` | The web address of the company's primary career board. |\n| `results.primary_company_name` | The formal employer name displayed on the primary career board. |\n| `results.match_count` | The number of career board matches found across checked systems. |\n| `results.matches[].ats` | The applicant tracking system name for the specific match. |\n| `results.matches[].board_url` | The web address for the matched career board. |\n| `results.matches[].company_name` | The company name associated with the matched board. |\n| `results.matches[].open_job_count` | The total number of active job openings listed on the board. |\n| `results.checked_ats[]` | A hiring system inspected during the lookup process. |\n\n## Notes\n\n- The company parameter accepts a plain board slug, a system-prefixed value like ashby:linear, or a full board URL.\n- Unmatched queries return an empty result with detected set to false.\n- Different employers can share identical board identifiers across different systems, so verify company_name in the matches array.\n\n## Pricing\n\n$0.001667 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/detect-ats",
+  "created_at": "2026-12-27T14:45:43.598Z"
+}

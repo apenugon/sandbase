@@ -1,0 +1,70 @@
+{
+  "name": "amazon/bulk-search-volume",
+  "display_name": "Amazon Keyword Search Volume",
+  "type": "api",
+  "vendor": "Amazon",
+  "vendor_slug": "amazon",
+  "description": "Look up estimated search volume for up to 20 search terms on the Amazon US store.",
+  "tags": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon/bulk-search-volume"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keywords"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keywords": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "wireless headphones",
+          "yoga mat",
+          "portable blender"
+        ],
+        "description": "The keywords for bulk_search_volume: 1 to 20, as an array or a comma-separated string, each up to 80 characters and 10 words, such as standing desk. Case is ignored and repeats count once. Only Amazon US search volume is covered; more than 20 keywords, or one that is too long, is rejected before the call runs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017271)",
+    "formula_variables": [],
+    "reference_price": 0.017271,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017271
+      }
+    ]
+  },
+  "readme": "# Amazon Keyword Search Volume API\n\nThis endpoint returns search volume estimates for specified product queries on Amazon US. Users provide a list of up to 20 keywords as an array or comma-separated string. Keywords with insufficient search frequency are excluded from the output.\n\n## Use cases\n\n- Assess consumer demand for new product ideas on Amazon US.\n- Compare search volume across competing search terms.\n- Select high-volume keywords for product listing optimization.\n- Filter out low-traffic search queries prior to ad campaign setup.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon/bulk-search-volume\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keywords\": [\"wireless headphones\", \"yoga mat\", \"portable blender\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keywords` | array<string> | Yes | The keywords for bulk_search_volume: 1 to 20, as an array or a comma-separated string, each up to 80 characters and 10 words, such as standing desk. Case is ignored and repeats count once. Only Amazon US search volume is covered; more than 20 keywords, or one that is too long, is rejected before the call runs. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bulk_search_volume\",\n  \"count\": 3,\n  \"platform\": \"amazon\",\n  \"results\": [\n    {\n      \"keyword\": \"wireless headphones\",\n      \"platform\": \"amazon\",\n      \"search_volume\": 57670\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The operation executed by the endpoint. |\n| `count` | The number of keyword records returned in the response. |\n| `platform` | The target e-commerce platform name. |\n| `results[]` | A list containing search volume details for each matched keyword. |\n| `results[].keyword` | The search term evaluated. |\n| `results[].platform` | The platform where the search volume was recorded. |\n| `results[].search_volume` | The estimated search volume count for the keyword. |\n\n## Notes\n\n- Accepts between 1 and 20 keywords per request as a JSON array or comma-separated string.\n- Each keyword must be 80 characters or fewer and contain at most 10 words.\n- Only search volume for the Amazon US marketplace is supported.\n- Keywords lacking sufficient search volume are omitted from the results list.\n\n## Pricing\n\n$0.017271 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon/bulk-search-volume",
+  "created_at": "2026-12-27T12:44:04.409Z"
+}

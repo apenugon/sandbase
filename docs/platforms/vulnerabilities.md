@@ -1,0 +1,27 @@
+# Vulnerabilities API: 11 endpoints with pricing and code examples
+
+Call 11 Vulnerabilities endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`vulnerabilities/advisory-detail`](../models/vulnerabilities/advisory-detail.md) | Get detailed security advisory records from the OSV database using an advisory identifier or link. | from $0.001146 per run, depending on parameters |
+| [`vulnerabilities/cve-detail`](../models/vulnerabilities/cve-detail.md) | Look up detailed records for a specific CVE identifier, including CVSS ratings, EPSS probabilities, CISA KEV status, and affected product… | from $0.001667 per run, depending on parameters |
+| [`vulnerabilities/cve-history`](../models/vulnerabilities/cve-history.md) | List chronological modifications recorded for a specific CVE identifier. Each response provides timestamps, event descriptions, reporters,… | from $0.045 per run, depending on parameters |
+| [`vulnerabilities/cve-triage`](../models/vulnerabilities/cve-triage.md) | Look up remediation priorities for up to 20 CVE IDs using CVSS scores, EPSS probabilities, and CISA KEV listings. | from $0.001791 per run, depending on parameters |
+| [`vulnerabilities/epss-history`](../models/vulnerabilities/epss-history.md) | Get daily Exploit Prediction Scoring System (EPSS) scores and percentiles for a specified CVE across the past 31 days. | from $0.039042 per run, depending on parameters |
+| [`vulnerabilities/epss-scores`](../models/vulnerabilities/epss-scores.md) | Look up Exploit Prediction Scoring System (EPSS) scores and percentiles for an array of up to 50 CVE identifiers. | from $0.001249 per run, depending on parameters |
+| [`vulnerabilities/epss-top`](../models/vulnerabilities/epss-top.md) | List Common Vulnerabilities and Exposures (CVEs) with the highest Exploit Prediction Scoring System (EPSS) scores for a given calendar… | from $0.025188 per run, depending on parameters |
+| [`vulnerabilities/kev-vendors`](../models/vulnerabilities/kev-vendors.md) | List known exploited vulnerability counts grouped by vendor, with options to filter by vendor name and sort by risk metrics. | from $0.045 per run, depending on parameters |
+| [`vulnerabilities/kev-weaknesses`](../models/vulnerabilities/kev-weaknesses.md) | List Common Weakness Enumeration (CWE) categories ranked by the number of known exploited vulnerabilities linked to them. Filter by… | from $0.045 per run, depending on parameters |
+| [`vulnerabilities/packages-batch`](../models/vulnerabilities/packages-batch.md) | Look up known advisory counts and security advisory identifiers for up to 20 software packages by ecosystem, name, and version. | from $0.001 per run, depending on parameters |
+| [`vulnerabilities/product-search`](../models/vulnerabilities/product-search.md) | Search the NVD Common Platform Enumeration dictionary for software and hardware records matching a vendor or product name. Returns… | from $0.038395 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "vulnerabilities/advisory-detail", "advisory_id": "GHSA-jf85-cpcp-j695"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -1,0 +1,69 @@
+{
+  "name": "google-play/bulk-metrics",
+  "display_name": "Google Play Bulk App Metrics",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "Get keyword performance metrics and shared ranking keywords for multiple Google Play apps using package names.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/bulk-metrics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_ids"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "app_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The apps for bulk_metrics (1 to 20) or keyword_intersection (2 to 10), as an array or a comma-separated string of Android package names, the value after ?id= in a Play Store link, such as com.spotify.music. Only the US store is covered. On bulk_metrics each app gets one row and an app without data is left out; on keyword_intersection each row is one keyword they all rank for. Any other count is rejected before the call runs."
+      },
+      "country": {
+        "type": "string",
+        "description": "Storefront for bulk_metrics. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017271)",
+    "formula_variables": [],
+    "reference_price": 0.017271,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017271
+      }
+    ]
+  },
+  "readme": "# Google Play Bulk App Metrics API\n\nThis API returns aggregate keyword metrics or shared keyword rankings across multiple Android applications from the US Google Play store. It accepts a list of package identifiers, an optional country flag, and a result limit. Applications that lack keyword information are omitted from the output.\n\n## Use cases\n\n- Identify overlapping search terms that multiple direct competitors rank for simultaneously.\n- Benchmark keyword presence across a portfolio of up to twenty Android applications.\n- Compare search term visibility between rival apps within the same category.\n- Filter out and inspect active keyword profiles for newly released applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/bulk-metrics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_ids\": [\"com.spotify.music\", \"com.soundcloud.android\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_ids` | array<string> | Yes | The apps for bulk_metrics (1 to 20) or keyword_intersection (2 to 10), as an array or a comma-separated string of Android package names, the value after ?id= in a Play Store link, such as com.spotify.music. Only the US store is covered. On bulk_metrics each app gets one row and an app without data is left out; on keyword_intersection each row is one keyword they all rank for. Any other count is rejected before the call runs. |\n| `country` | string | No | Storefront for bulk_metrics. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Notes\n\n- Pass 1 to 20 package names for bulk metrics, or 2 to 10 package names for keyword intersection queries.\n- Only the US store is supported; leave the country parameter empty or set it to 'us'.\n- Apps with no keyword records are omitted from the returned results.\n- The limit parameter restricts the count of returned rows without altering the data scope.\n\n## Pricing\n\n$0.017271 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/bulk-metrics",
+  "created_at": "2026-12-27T13:09:08.108Z"
+}

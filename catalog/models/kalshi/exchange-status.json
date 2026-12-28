@@ -1,0 +1,51 @@
+{
+  "name": "kalshi/exchange-status",
+  "display_name": "Kalshi Exchange Status",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Get the operational status of the Kalshi platform, including overall trading availability and segment-specific states without passing any parameters.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/exchange-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Kalshi Exchange Status API\n\nThis endpoint returns the current operational and trading availability status for Kalshi and its individual market segments. It details whether the exchange, intra-exchange transfers, and trading operations are active. No query parameters or request body values are required.\n\n## Use cases\n\n- Verify market availability before running automated trading scripts.\n- Monitor uptime and maintenance across specific exchange categories like Crypto & Commodities.\n- Halt execution systems immediately when trading active flags switch to false.\n- Display real-time exchange health metrics on internal monitoring dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/exchange-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"exchange_status\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:14:39+00:00\",\n    \"exchanges\": [\n      {\n        \"description\": \"Default\",\n        \"exchange_active\": true,\n        \"exchange_index\": 0,\n        \"intra_exchange_transfers_active\": true,\n        \"trading_active\": true\n      }\n    ],\n    \"is_exchange_active\": true,\n    \"is_trading_active\": true,\n    \"platform\": \"kalshi\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.collected_at` | The ISO 8601 timestamp indicating when the status snapshot was retrieved. |\n| `results.is_exchange_active` | A boolean indicating whether the overall exchange is currently operational. |\n| `results.is_trading_active` | A boolean indicating whether trading is globally enabled on the platform. |\n| `results.exchanges[].description` | The name or label of the individual exchange segment. |\n| `results.exchanges[].exchange_active` | A boolean indicating whether this specific exchange segment is running. |\n| `results.exchanges[].trading_active` | A boolean indicating whether order execution is active on this specific segment. |\n| `results.exchanges[].intra_exchange_transfers_active` | A boolean indicating whether balance transfers are enabled within this exchange segment. |\n\n## Notes\n\n- The request takes an empty JSON object as no input parameters are accepted.\n- Timestamps are returned in ISO 8601 format with UTC timezone offsets.\n- The response groups metrics at both the global platform level and the sub-exchange level.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/exchange-status",
+  "created_at": "2026-12-27T17:52:40.005Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "hacker-news/ask-stories",
+  "display_name": "Hacker News Ask HN Posts",
+  "type": "api",
+  "vendor": "Hacker News",
+  "vendor_slug": "hacker-news",
+  "description": "List the newest Ask HN submissions from Hacker News with engagement metrics and author details.",
+  "tags": [
+    "api",
+    "hacker-news",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "hacker-news",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hacker-news/ask-stories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00625)",
+    "formula_variables": [],
+    "reference_price": 0.00625,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00625
+      }
+    ]
+  },
+  "readme": "# Hacker News Ask HN Posts API\n\nThis endpoint returns the latest Ask HN submissions from Hacker News, including item titles, post text, author usernames, upvote counts, and comment totals. Requests accept an optional page token to paginate through historical listings. Each page delivers up to 20 ranked posts.\n\n## Use cases\n\n- Monitor community questions and discussions related to software development and technology.\n- Aggregate questions asked by technologists for topic modeling and sentiment analysis.\n- Track engagement metrics such as points and comment totals across community queries.\n- Feed an external dashboard or reader dedicated specifically to Ask HN conversations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hacker-news/ask-stories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ask_stories\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.AH1hHZo0mQ4OM7vg0OUhVH7XPXwSbIl320lV3olOJZXlTHGZtJsdzuguYawSnt8Yx0J3fK8oFqPM9FohjPodG4XI-irJ9zbAoNqkp24yJb2XkQfqeAMNW8Hr2TIHGqUBIrLhDmb2K2Eg4DcveDBXI1jNt...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hackernews\",\n  \"results\": [\n    {\n      \"author_username\": \"stavarotti\",\n      \"collected_at\": \"2026-12-27T14:52:28+00:00\",\n      \"comment_count\": 0,\n      \"id\": \"51073956\",\n      \"platform\": \"hackernews\",\n      \"posted_at\": \"2026-12-27T14:08:42+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"story\"\n      ],\n      \"text\": \"I was catching up with a friend of mine and we both remarked how we use AI quite differently. He almost never uses voice while I use voice the majority of ti...\",\n      \"title\": \"Ask HN: How do you use AI?\",\n      \"upvote_count\": 3,\n      \"url\": \"https://news.ycombinator.com/item?id=51073956\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the submission on Hacker News. |\n| `results[].title` | The title of the Ask HN submission. |\n| `results[].text` | The text content provided in the body of the post. |\n| `results[].author_username` | The username of the account that submitted the post. |\n| `results[].upvote_count` | The number of upvotes or points assigned to the submission. |\n| `results[].comment_count` | The total count of comments on the submission. |\n| `results[].rank` | The sequential numerical rank of the item on the page. |\n| `results[].url` | The URL of the discussion page on Hacker News. |\n| `next_page_token` | The string token used to request the subsequent page of results. |\n\n## Notes\n\n- Leave out page_token on the first call to retrieve the initial page of results.\n- Pass next_page_token as the page_token value in subsequent requests to load the next 20 items.\n- The final page of results will not include a next_page_token.\n\n## Pricing\n\n$0.00625 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hacker-news/ask-stories",
+  "created_at": "2026-12-27T13:11:30.122Z"
+}

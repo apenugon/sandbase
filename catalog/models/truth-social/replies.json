@@ -1,0 +1,86 @@
+{
+  "name": "truth-social/replies",
+  "display_name": "Truth Social User Replies",
+  "type": "api",
+  "vendor": "Truth Social",
+  "vendor_slug": "truth-social",
+  "description": "List replies posted by a specific Truth Social account. Provide a username to inspect their reply history along with engagement statistics and parent post references.",
+  "tags": [
+    "api",
+    "truth-social",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "truth-social",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/truth-social/replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "username": {
+        "type": "string",
+        "example": "dbongino",
+        "description": "The author whose own replies should be listed. It does not identify a post's full comment thread."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.01042
+      }
+    ]
+  },
+  "readme": "# Truth Social User Replies API\n\nThis endpoint returns a list of replies authored by a given Truth Social account rather than comments left on a post. It requires a target username and accepts optional pagination parameters. Each record includes text content, timestamps, engagement metrics, and references to the parent post.\n\n## Use cases\n\n- Track how a public figure interacts with other accounts across Truth Social.\n- Analyze engagement metrics such as likes and reposts on an account's reply messages.\n- Extract links and external references shared within an author's replies.\n- Identify conversations by mapping replies back to their parent post IDs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/truth-social/replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"dbongino\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The author whose own replies should be listed. It does not identify a post's full comment thread. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"replies\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.wapNwLqBysICg1mz2ihLAa0DyUsHGQzLj8k2520YiFXv5ne2EOzk2r4T3VActrgHw4YaHXhaKa8iSQijAPIVKe1Q6L4e8UA7g1Lslxxe6eF8ubFr08XdaV6NZRaqD6AepjvfauxbAFR62cg7pbopwRkls...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"truth_social\",\n  \"results\": [\n    {\n      \"author_follower_count\": 3541000,\n      \"author_id\": \"107804517036100106\",\n      \"author_name\": \"Dan Bongino\",\n      \"author_username\": \"dbongino\",\n      \"author_verified\": true,\n      \"id\": \"117208025084391245\",\n      \"is_reply\": true,\n      \"language\": \"en\",\n      \"like_count\": 303,\n      \"platform\": \"truth_social\",\n      \"posted_at\": \"2026-09-03T16:22:11.193000+00:00\",\n      \"reply_count\": 13,\n      \"reply_to_account_id\": \"107804517036100106\",\n      \"reply_to_id\": \"117208024587510454\",\n      \"repost_count\": 88,\n      \"text\": \"WATCH THE FULL EPISODE: https://rumble.com/v7f0wzy-conmen-lib-fake-maga-or-all-of-the-above-ep.-2588-08032026.html\",\n      \"url\": \"https://truthsocial.com/@dbongino/117208025084391245\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the reply post. |\n| `results[].text` | Plain text content of the reply. |\n| `results[].posted_at` | Timestamp of when the reply appeared on the platform in ISO 8601 format. |\n| `results[].reply_to_id` | Unique identifier of the post that received the reply. |\n| `results[].reply_to_account_id` | Account identifier of the author who received the reply. |\n| `results[].like_count` | Total count of likes on the reply. |\n| `results[].repost_count` | Total count of reposts for the reply. |\n| `results[].author_username` | Platform handle of the reply author. |\n| `next_page_token` | Pagination token used to retrieve the next set of results. |\n\n## Notes\n\n- The username parameter identifies the author of the replies, not a specific post thread.\n- The limit parameter controls row count per call, ranging from 1 to 100 with a default of 20.\n- To retrieve subsequent pages, pass next_page_token into page_token while keeping all other parameters identical.\n- Page tokens remain valid for 24 hours, and the final page contains no next_page_token.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/truth-social/replies",
+  "created_at": "2026-12-27T14:25:10.557Z"
+}

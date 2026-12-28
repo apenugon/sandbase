@@ -1,0 +1,90 @@
+{
+  "name": "github/repository-commits",
+  "display_name": "GitHub Repository Commits",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "List commit history for a GitHub repository URL or owner/repo string, ordered newest first.",
+  "tags": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/repository-commits"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://github.com/pallets/click",
+        "description": "A GitHub repository link such as https://github.com/vercel/next.js, or owner/repo."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 30,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 30). Billed per block of 30 rows."
+      },
+      "branch": {
+        "type": "string",
+        "description": "A branch, tag or commit to start from, such as main; the default branch by default."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.036 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 30) * 1.0)) / 30.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.036,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.036
+      },
+      {
+        "params": {
+          "limit": 30
+        },
+        "usd": 0.036
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.144
+      }
+    ]
+  },
+  "readme": "# GitHub Repository Commits API\n\nThis endpoint returns commit history for a specified GitHub repository, starting with the most recent changes. It requires a repository URL or path, with optional parameters for specifying a branch, tag, or commit starting point. Each result includes commit messages, author metadata, timestamps, and parent commit hashes.\n\n## Use cases\n\n- Track recent code changes and commit frequency on a specific repository branch.\n- Audit commit verification status and signatures for security compliance.\n- Extract commit hashes and messages to automatically assemble release notes.\n- Identify individual contributors and their commit timestamps across a project.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/repository-commits\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://github.com/pallets/click\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A GitHub repository link such as https://github.com/vercel/next.js, or owner/repo. |\n| `branch` | string | No | A branch, tag or commit to start from, such as main; the default branch by default. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 30). Billed per block of 30 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"repository_commits\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.mnumlgFZt-GSAa4UeJ5Fi05Nt3Dwm_O9l8Qw4f8JIdZAFmXZNYZajumeO-Ar0oT07OKHui4rqGbk0yFHkwc1fuOmfUX0IeotVsEQ8iQvW4s3oYWcJ5hkP40-WMwYACzJwN6M0SEG8vORzlf6vDmjSQL-A...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"github\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://avatars.githubusercontent.com/u/67291205?v=4\",\n      \"author_name\": \"Rowlando13\",\n      \"author_username\": \"Rowlando13\",\n      \"authored_at\": \"2026-12-26T08:45:46+00:00\",\n      \"comment_count\": 0,\n      \"committed_at\": \"2026-12-26T08:45:46+00:00\",\n      \"committer_username\": \"web-flow\",\n      \"is_verified\": true,\n      \"parent_shas\": [\n        \"5e7fe86fc6bc30ede57c446953a49ed45e5140aa\"\n      ],\n      \"platform\": \"github\",\n      \"repository\": \"pallets/click\",\n      \"sha\": \"fb0a8e1a6283e5267478120a6cc0a01909fff3b0\",\n      \"text\": \"Organize tests 1 (#3942)\",\n      \"url\": \"https://github.com/pallets/click/commit/fb0a8e1a6283e5267478120a6cc0a01909fff3b0\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].sha` | The unique SHA-1 hash identifying the commit. |\n| `results[].text` | The commit message describing the changes. |\n| `results[].authored_at` | The ISO 8601 timestamp when the commit was authored. |\n| `results[].author_username` | The GitHub username of the person who authored the commit. |\n| `results[].committer_username` | The GitHub username of the entity that applied the commit. |\n| `results[].is_verified` | A boolean indicating whether the commit has a verified signature. |\n| `results[].parent_shas[]` | A list of SHA-1 hashes of the direct parent commits. |\n| `results[].url` | The web URL to view the commit on GitHub. |\n| `next_page_token` | A token to pass into the next request to fetch the subsequent page of results. |\n\n## Notes\n\n- Accepts a full GitHub repository link or an owner/repo string in the url parameter.\n- Defaults to the default branch if the branch parameter is omitted.\n- Pagination is handled via page_token, where the next_page_token from the previous response must be passed back with other parameters unchanged.\n- The limit parameter controls the number of returned rows, ranging from 1 to 100 with a default of 30.\n\n## Pricing\n\n$0.036 per block of 30 rows: the default 30 rows cost $0.036, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/repository-commits",
+  "created_at": "2026-12-27T13:07:56.616Z"
+}

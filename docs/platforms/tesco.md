@@ -1,0 +1,18 @@
+# Tesco API: 2 endpoints with pricing and code examples
+
+Call 2 Tesco endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`tesco/product`](../models/tesco/product.md) | Retrieve product specifications, pricing, nutrition facts, and customer reviews from Tesco stores using a product identifier. | $0.01 per call |
+| [`tesco/search`](../models/tesco/search.md) | Search Tesco grocery stores across multiple regions to retrieve product listings, current prices, promotional offers, and customer ratings. | $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "tesco/product", "product_id": "254656543"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

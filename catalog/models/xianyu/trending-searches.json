@@ -1,0 +1,56 @@
+{
+  "name": "xianyu/trending-searches",
+  "display_name": "Xianyu Trending Searches",
+  "type": "api",
+  "vendor": "Xianyu",
+  "vendor_slug": "xianyu",
+  "description": "List current rotating suggested search keywords from the Xianyu search box alongside their rank order using an optional limit parameter.",
+  "tags": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xianyu/trending-searches"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001209)",
+    "formula_variables": [],
+    "reference_price": 0.001209,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001209
+      }
+    ]
+  },
+  "readme": "# Xianyu Trending Searches API\n\nThis endpoint returns the active search keywords rotating in the Xianyu search box ordered by rank. It accepts an optional limit parameter to restrict the count of returned entries. No query string or search keyword input is required.\n\n## Use cases\n\n- Track shifts in secondhand market consumer demand across different times of day.\n- Identify trending product categories to optimize listing titles for better visibility.\n- Monitor seasonal product demand patterns directly from marketplace query suggestions.\n- Collect real-time search suggestions to guide inventory acquisition strategies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xianyu/trending-searches\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_searches\",\n  \"count\": 10,\n  \"platform\": \"xianyu\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T15:00:28+00:00\",\n      \"keyword\": \"热水袋\",\n      \"platform\": \"xianyu\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Name of the executed API action. |\n| `count` | Total number of search terms returned in the results array. |\n| `platform` | Target marketplace platform name. |\n| `results[]` | Array containing the current trending search keywords. |\n| `results[].collected_at` | Timestamp recorded when the trending keyword was captured. |\n| `results[].keyword` | Text of the suggested search query displayed on the platform. |\n| `results[].platform` | Platform identifier associated with the result item. |\n| `results[].rank` | Current position of the keyword in the suggested search list, starting from 1. |\n\n## Notes\n\n- The limit parameter accepts a positive integer (≥1) to cap the maximum number of items returned.\n- This endpoint does not offer pagination parameters or subsequent page navigation.\n- Search volume metrics are not included in the response.\n\n## Pricing\n\n$0.001209 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xianyu/trending-searches",
+  "created_at": "2026-12-27T14:32:31.427Z"
+}

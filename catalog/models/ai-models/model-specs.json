@@ -1,0 +1,100 @@
+{
+  "name": "ai-models/model-specs",
+  "display_name": "AI Models Model Specifications",
+  "type": "api",
+  "vendor": "AI Models",
+  "vendor_slug": "ai-models",
+  "description": "List technical specifications, supported features, and token rate parameters for artificial intelligence models across hosting providers. Filter listings by provider, modality, context window size, or functional capabilities.",
+  "tags": [
+    "api",
+    "ai-models",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "ai-models",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ai-models/model-specs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort by release_date (default), context_length, input_price, output_price or name."
+      },
+      "order": {
+        "type": "string",
+        "description": "desc or asc. Sorting by price takes only asc, because models without a price would fill the first pages."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search word such as claude or deepseek, up to 100 characters. Optional."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "min_context": {
+        "type": "integer",
+        "description": "Smallest context length in tokens, such as 200000."
+      },
+      "provider_id": {
+        "type": "string",
+        "description": "Host identifier such as openai, the provider_id on each row."
+      },
+      "input_modality": {
+        "type": "string",
+        "description": "Input type the model must accept: text, image, audio, video or pdf."
+      },
+      "is_open_weight": {
+        "type": "string",
+        "description": "true for open-weight models only, false for the others."
+      },
+      "supports_tools": {
+        "type": "string",
+        "description": "true for models with tool calling, false for those without."
+      },
+      "supports_reasoning": {
+        "type": "string",
+        "description": "true for models with reasoning, false for those without."
+      },
+      "max_input_price_per_m": {
+        "type": "string",
+        "description": "Highest input price in US dollars per million tokens, such as 0.5."
+      },
+      "supports_structured_output": {
+        "type": "string",
+        "description": "true for models with structured output, false for those without."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# AI Models Model Specifications API\n\nThis endpoint returns detailed specifications for artificial intelligence models categorized by hosting provider. Users can filter listings by provider identifier, accepted input modalities, minimum context lengths, and support for tools or reasoning. Results deliver up to 20 models per response ordered by release date or user-selected criteria.\n\n## Use cases\n\n- Find models that support tool calling and structured output with context windows above 100,000 tokens.\n- Compare token consumption rates for a single model family across different hosting providers.\n- Identify open-weight models capable of processing multimodal image and video inputs.\n- Filter for recently released models equipped with native reasoning capabilities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ai-models/model-specs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `input_modality` | string | No | Input type the model must accept: text, image, audio, video or pdf. |\n| `is_open_weight` | string | No | true for open-weight models only, false for the others. |\n| `keyword` | string | No | Search word such as claude or deepseek, up to 100 characters. Optional. |\n| `max_input_price_per_m` | string | No | Highest input price in US dollars per million tokens, such as 0.5. |\n| `min_context` | integer | No | Smallest context length in tokens, such as 200000. |\n| `order` | string | No | desc or asc. Sorting by price takes only asc, because models without a price would fill the first pages. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `provider_id` | string | No | Host identifier such as openai, the provider_id on each row. |\n| `sort` | string | No | Sort by release_date (default), context_length, input_price, output_price or name. |\n| `supports_reasoning` | string | No | true for models with reasoning, false for those without. |\n| `supports_structured_output` | string | No | true for models with structured output, false for those without. |\n| `supports_tools` | string | No | true for models with tool calling, false for those without. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"model_specs\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.alMUVGhioaTbmSM18cZZzKLjZB7U9qgzXibvY8FgSSBxpPxCGPV4mGuysqP-meG4rUu9xyJlFZ3p5BV-N5VOS4dTF9DWpQRU0sWW1U5woxUPsQU9FJVmcm1vBxw43uze6UhLbZatLNEAhMjF20CB-h0YT...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ai_models\",\n  \"results\": [\n    {\n      \"attribution\": \"Models.dev Open-Source AI Model Database (https://models.dev), Copyright (c) 2025 models.dev, licensed under the MIT License.\",\n      \"cache_read_price_per_m\": 0.06,\n      \"collected_at\": \"2026-12-27T14:44:41+00:00\",\n      \"context_length\": 262144,\n      \"description\": \"Native multimodal hybrid-linear MoE model with 564B total and 25B active parameters for scientific reasoning, coding, document understanding, and agent workf...\",\n      \"family\": \"ling-flash\",\n      \"input_modalities\": [\n        \"text\"\n      ],\n      \"input_price_per_m\": 0.3,\n      \"is_open_weight\": true,\n      \"license\": \"MIT\",\n      \"max_output_tokens\": 262144,\n      \"model_id\": \"inclusionAI/Ling-3.3-flash\",\n      \"name\": \"Ling 3.3 Flash\",\n      \"output_modalities\": [\n        \"text\"\n      ],\n      \"output_price_per_m\": 0.9,\n      \"platform\": \"ai_models\",\n      \"provider_id\": \"deepinfra\",\n      \"provider_name\": \"Deep Infra\",\n      \"rank\": 1,\n      \"release_date\": \"2026-12-26\",\n      \"source\": \"models_dev\",\n      \"supports_attachments\": true,\n      \"supports_reasoning\": true,\n      \"supports_structured_output\": true,\n      \"supports_tools\": true,\n      \"total_count\": 10871,\n      \"updated_at\": \"2026-12-26\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].model_id` | Identifier of the model as registered with the host provider. |\n| `results[].provider_id` | Slug identifying the hosting provider serving the model. |\n| `results[].context_length` | Total maximum context window size measured in tokens. |\n| `results[].input_modalities[]` | Input data format accepted by the model, such as text, image, or video. |\n| `results[].is_open_weight` | Indicates whether the model weights are publicly available. |\n| `results[].supports_tools` | Indicates whether the model supports tool calling or function execution. |\n| `results[].supports_reasoning` | Indicates whether the model possesses specialized reasoning capabilities. |\n| `next_page_token` | Opaque string passed into subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- Responses deliver 20 records per page, sorted by release date descending by default.\n- Pass next_page_token into page_token on subsequent requests with all other parameters unchanged to advance through pages.\n- Paging halts after 100 pages, requiring targeted filter parameters to access models further in the catalog.\n- Sorting by token rates allows only ascending order to keep models without listed rates from dominating early pages.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ai-models/model-specs",
+  "created_at": "2026-12-27T12:43:05.626Z"
+}

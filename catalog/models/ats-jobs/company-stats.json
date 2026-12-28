@@ -1,0 +1,63 @@
+{
+  "name": "ats-jobs/company-stats",
+  "display_name": "ATS Job Boards Company Hiring Overview",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "Get hiring statistics and aggregate recruitment metrics for a specific employer using their career board identifier or link.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/company-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "ats": {
+        "type": "string",
+        "description": "Hiring system: greenhouse, lever, ashby or workable. Not needed when company is a link or already names the system. The default is greenhouse, or ashby in compensation and departments, which do not take greenhouse; compensation does not take workable either."
+      },
+      "company": {
+        "type": "string",
+        "example": "ashby:openai",
+        "description": "The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Company Hiring Overview API\n\nThis endpoint returns aggregated recruitment metrics for a company, including active listing totals, recent posting volume, remote work distribution, and top departments and locations. It accepts a company board slug, formatted identifier, or direct career page URL, along with an optional applicant tracking system name.\n\n## Use cases\n\n- Benchmark an organization's active recruitment velocity against competitors over 7-day and 30-day windows.\n- Analyze geographic distribution and remote work ratios across an employer's open roles.\n- Assess compensation disclosure compliance rates across public job listings.\n- Track department-level headcount expansion across target companies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/company-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"ashby:openai\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first. |\n| `ats` | string | No | Hiring system: greenhouse, lever, ashby or workable. Not needed when company is a link or already names the system. The default is greenhouse, or ashby in compensation and departments, which do not take greenhouse; compensation does not take workable either. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company_stats\",\n  \"platform\": \"ats_jobs\",\n  \"results\": {\n    \"ats\": \"ashby\",\n    \"board_url\": \"https://jobs.ashbyhq.com/openai\",\n    \"collected_at\": \"2026-12-27T18:12:28+00:00\",\n    \"company\": \"openai\",\n    \"company_name\": \"OpenAI\",\n    \"compensation_disclosed_count\": 656,\n    \"compensation_disclosure_pct\": 74.72,\n    \"department_count\": 32,\n    \"hybrid_job_count\": 0,\n    \"location_count\": 29,\n    \"newest_job_at\": \"2026-12-24T20:51:28.100000+00:00\",\n    \"onsite_job_count\": 237,\n    \"open_job_count\": 878,\n    \"platform\": \"ats_jobs\",\n    \"posted_last_30d\": 229,\n    \"posted_last_7d\": 21,\n    \"remote_job_count\": 641,\n    \"remote_ratio_pct\": 73.01,\n    \"top_departments\": [\n      {\n        \"job_count\": 235,\n        \"name\": \"Go To Market\",\n        \"share_pct\": 26.77\n      }\n    ],\n    \"top_locations\": [\n      {\n        \"job_count\": 532,\n        \"name\": \"San Francisco\",\n        \"share_pct\": 60.59\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.company_name` | The official name of the organization. |\n| `results.open_job_count` | The total count of active job listings currently open. |\n| `results.posted_last_7d` | The number of positions listed within the past seven days. |\n| `results.posted_last_30d` | The number of positions listed within the past 30 days. |\n| `results.remote_ratio_pct` | The percentage of active positions classified as remote. |\n| `results.compensation_disclosure_pct` | The percentage of active listings displaying salary or compensation details. |\n| `results.top_departments[].name` | The name of an active department at the organization. |\n| `results.top_departments[].job_count` | The number of open positions categorized under the department. |\n| `results.top_locations[].name` | The geographic location name for open positions. |\n\n## Notes\n\n- The company parameter accepts a board slug, a system-prefixed string such as ashby:linear, or a full board URL.\n- Greenhouse boards omit department, hybrid, onsite, and compensation totals, while Workable boards omit hybrid, onsite, and compensation totals.\n- When the applicant tracking system is not specified in the company parameter or URL, the ats parameter defaults to greenhouse.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/company-stats",
+  "created_at": "2026-12-27T14:45:30.777Z"
+}

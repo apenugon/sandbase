@@ -1,0 +1,59 @@
+{
+  "name": "weibo/live-room",
+  "display_name": "Weibo Live Stream Details",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "Look up metadata and metrics for a single Weibo live broadcast using its room link or identifier.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/live-room"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://weibo.com/l/wblive/p/show/1022:2321325379672191402030",
+        "description": "A live room link, such as https://weibo.com/l/wblive/p/show/1022:2321325379672191402030, or the live_room_id of a live_rooms row. Anything else returns 422."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Weibo Live Stream Details API\n\nThis endpoint retrieves details about a Weibo live room, including host profile information, scheduled times, broadcast status, and engagement counters. Active broadcasts supply live stream feeds, while completed streams provide recorded playback links if retained by the host. Requests require a full live room URL or a specific live room identifier.\n\n## Use cases\n\n- Track cumulative viewer counts and engagement metrics across influencer live broadcasts.\n- Verify whether a targeted live session is scheduled, currently on air, or finished.\n- Fetch replay stream links for archived broadcasts to support video content review.\n- Collect host verification status and follower numbers for live commerce accounts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/live-room\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://weibo.com/l/wblive/p/show/1022:2321325379672191402030\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A live room link, such as https://weibo.com/l/wblive/p/show/1022:2321325379672191402030, or the live_room_id of a live_rooms row. Anything else returns 422. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"live_room\",\n  \"platform\": \"weibo\",\n  \"results\": {\n    \"author_avatar_url\": \"https://tvax1.sinaimg.cn/crop.0.0.996.996.1024/006wFC30ly8gdjvopi7vbj30ro0ro3z1.jpg?KID=imgbed,tva&Expires=1798394397&ssig=FoYcF8qJPv\",\n    \"author_follower_count\": 84179,\n    \"author_id\": \"5979557450\",\n    \"author_name\": \"135编辑器\",\n    \"author_username\": \"135编辑器\",\n    \"author_verified\": true,\n    \"author_verified_type\": \"organization\",\n    \"comment_count\": 0,\n    \"cover_image_url\": \"https://wx2.sinaimg.cn/large/006wFC30ly8ikc00avpyij30yi0jf40a.jpg\",\n    \"ended_at\": \"2026-12-24T08:31:49+00:00\",\n    \"height\": 720,\n    \"is_live\": false,\n    \"like_count\": 0,\n    \"live_room_id\": \"1022:2321325379672191402030\",\n    \"platform\": \"weibo\",\n    \"post_id\": \"5379672934449506\",\n    \"post_url\": \"https://weibo.com/5979557450/RxqEJiFwe\",\n    \"replay_url\": \"https://live.video.weibocdn.com/5379672187865024_index.m3u8\",\n    \"repost_count\": 0,\n    \"started_at\": \"2026-12-24T07:30:40+00:00\",\n    \"status\": \"ended\",\n    \"title\": \"科技月：AI批量生图进阶指南\",\n    \"total_viewer_count\": 40,\n    \"url\": \"https://weibo.com/l/wblive/p/show/1022:2321325379672191402030\",\n    \"width\": 1280\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.live_room_id` | Unique identifier assigned to the live broadcast room. |\n| `results.title` | Title of the live broadcast session. |\n| `results.status` | Current state of the stream, showing scheduled, live, or ended. |\n| `results.is_live` | Boolean indicator that is true when the broadcast is currently on air. |\n| `results.total_viewer_count` | Cumulative total of unique views recorded since the stream began. |\n| `results.started_at` | Timestamp indicating when the broadcast began. |\n| `results.ended_at` | Timestamp indicating when the broadcast concluded. |\n| `results.replay_url` | Direct URL to the recorded stream file if preserved by the host. |\n| `results.author_name` | Display name of the user or organization hosting the stream. |\n\n## Notes\n\n- Pass either a complete live room URL or a live_room_id string in the request.\n- Any input value that is not a valid room URL or room identifier returns an HTTP 422 error.\n- Total viewer count measures cumulative viewers across the broadcast duration, not concurrent viewers.\n- Replay links are only present for ended broadcasts where the host saved the recording.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/live-room",
+  "created_at": "2026-12-27T14:32:58.239Z"
+}

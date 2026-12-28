@@ -1,17 +1,44 @@
-# SoundCloud API: 1 endpoints with pricing and code examples
+# SoundCloud API: 28 endpoints with pricing and code examples
 
-Call 1 SoundCloud endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 28 SoundCloud endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`soundcloud/artist`](../models/soundcloud/artist.md) | Look up public metadata and account statistics for a SoundCloud artist using their profile URL. | from $0.002084 per run, depending on parameters |
+| [`soundcloud/artist-albums`](../models/soundcloud/artist-albums.md) | List public albums released by a specific SoundCloud artist using their profile URL, numeric user ID, or track link. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/artist-feed`](../models/soundcloud/artist-feed.md) | List chronological profile activity, including uploads and reposts, for a specified SoundCloud artist. Accepts an artist profile link, a… | from $0.00575 per run, depending on parameters |
+| [`soundcloud/artist-likes`](../models/soundcloud/artist-likes.md) | List tracks and playlists liked by a specific SoundCloud user, ordered with the most recent likes first. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/artist-links`](../models/soundcloud/artist-links.md) | List the external website URLs and social media links displayed on a SoundCloud artist profile using their profile URL or numeric ID. | from $0.001249 per run, depending on parameters |
+| [`soundcloud/artist-playlists`](../models/soundcloud/artist-playlists.md) | List public playlists curated by a specific SoundCloud artist using their profile link or numeric ID. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/artist-spotlight`](../models/soundcloud/artist-spotlight.md) | List pinned tracks and playlists from a SoundCloud artist profile using their profile URL or artist ID. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/artist-top-tracks`](../models/soundcloud/artist-top-tracks.md) | Get up to 20 of an artist's most played tracks on SoundCloud using an artist profile URL, track URL, or user ID. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/artist-tracks`](../models/soundcloud/artist-tracks.md) | List the most recent public tracks uploaded by a SoundCloud artist using their profile URL or artist ID. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/chart-selections`](../models/soundcloud/chart-selections.md) | List curated playlist groups featured on the SoundCloud Charts page, including category titles, playlist links, and track counts. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/comments`](../models/soundcloud/comments.md) | List public comments for a specific SoundCloud track ordered from newest to oldest. Requires a numeric track ID and supports cursor-based… | from $0.00575 per run, depending on parameters |
+| [`soundcloud/followers`](../models/soundcloud/followers.md) | List accounts following a specified SoundCloud artist using their profile URL, numeric ID, or track link. Returns profile metadata and… | from $0.00575 per run, depending on parameters |
+| [`soundcloud/following`](../models/soundcloud/following.md) | List the accounts that a specific SoundCloud user follows using a profile link, track link, or numeric user ID. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/likers`](../models/soundcloud/likers.md) | List user accounts that liked a specific SoundCloud track in reverse chronological order. Requires a numeric track ID. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/playlist`](../models/soundcloud/playlist.md) | Get metadata, track counts, and engagement statistics for a SoundCloud playlist using its URL. | from $0.002084 per run, depending on parameters |
+| [`soundcloud/playlist-likers`](../models/soundcloud/playlist-likers.md) | List accounts that liked a specific SoundCloud playlist or album, ordered from most recent to oldest. Requires a numeric playlist ID. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/playlist-reposters`](../models/soundcloud/playlist-reposters.md) | List SoundCloud accounts that reposted a specific playlist or album, ordered from most recent to oldest. Takes a playlist identifier and… | from $0.00575 per run, depending on parameters |
+| [`soundcloud/related-tracks`](../models/soundcloud/related-tracks.md) | List recommended and related tracks for a given SoundCloud track ID. Returns track metadata, artist details, and engagement statistics for… | from $0.00575 per run, depending on parameters |
+| [`soundcloud/reposters`](../models/soundcloud/reposters.md) | List SoundCloud profiles that reposted a specific track, ordered from most recent to oldest. Requires a numeric track ID. | from $0.00575 per run, depending on parameters |
+| [`soundcloud/search`](../models/soundcloud/search.md) | Search tracks on SoundCloud by keyword to retrieve audio metadata, engagement metrics, and artist information. | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`soundcloud/search-albums`](../models/soundcloud/search-albums.md) | Search for SoundCloud albums matching a specified keyword query. Returns album metadata, track totals, artist details, and engagement… | from $0.00575 per run, depending on parameters |
+| [`soundcloud/search-playlists`](../models/soundcloud/search-playlists.md) | Search playlists and audio sets on SoundCloud using keyword queries. Returns playlist metadata including track counts, engagement stats,… | from $0.002084 to $0.006252 per run, depending on parameters |
+| [`soundcloud/search-users`](../models/soundcloud/search-users.md) | Search for SoundCloud user profiles, artists, and creators using a text query. Returns account details including follower numbers,… | from $0.002084 to $0.006252 per run, depending on parameters |
+| [`soundcloud/tag`](../models/soundcloud/tag.md) | List the newest public tracks on SoundCloud associated with a specific tag. Filter by tag name to retrieve track metadata, audio duration,… | from $0.00575 per run, depending on parameters |
 | [`soundcloud/track`](../models/soundcloud/track.md) | Get a SoundCloud track by artist and track slug with title, duration, plays, likes, reposts, comments, genre, artwork and upload date. | $0.00015 per call |
+| [`soundcloud/track-playlists`](../models/soundcloud/track-playlists.md) | List public SoundCloud playlists that include a specific track ID. Returns playlist metadata, track counts, and creator details across… | from $0.00575 per run, depending on parameters |
+| [`soundcloud/user-comments`](../models/soundcloud/user-comments.md) | List public comments posted by a specific SoundCloud account across any track. Provide an artist profile URL, numeric user ID, or track… | from $0.00575 per run, depending on parameters |
+| [`soundcloud/user-reposts`](../models/soundcloud/user-reposts.md) | List tracks and playlists reposted by a specific SoundCloud user using their profile URL or user ID. | from $0.00575 per run, depending on parameters |
 
 ## Quick start
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "soundcloud/track", "artist": "forss", "track": "flickermood"}'
+  -d '{"model": "soundcloud/artist", "url": "https://soundcloud.com/beabadoobee"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

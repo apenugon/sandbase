@@ -1,0 +1,59 @@
+{
+  "name": "ai-models/cloud-pricing-detail",
+  "display_name": "AI Models Cloud Model Pricing Details",
+  "type": "api",
+  "vendor": "AI Models",
+  "vendor_slug": "ai-models",
+  "description": "Look up token rates, context limits, deprecation dates, and supported capabilities for a specific deployment using its model key.",
+  "tags": [
+    "api",
+    "ai-models",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "ai-models",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ai-models/cloud-pricing-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "model_key"
+    ],
+    "properties": {
+      "model_key": {
+        "type": "string",
+        "example": "gpt-4o",
+        "description": "Deployment key such as gpt-4o or azure/gpt-4o, the model_key on cloud_pricing rows. An unknown key returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# AI Models Cloud Model Pricing Details API\n\nThis endpoint returns technical and financial specifications for a single model deployment, including standard, batch, and cache token rates alongside context limits. It also details lifecycle information such as deprecation schedules and feature flags like tool use and vision. Requests require an exact deployment key string.\n\n## Use cases\n\n- Check maximum input and output token limits prior to routing prompts to an endpoint.\n- Determine whether a model supports specific capabilities like structured output, tools, or vision.\n- Retrieve scheduled deprecation dates and designated successor keys for migration planning.\n- Estimate processing expenditure across standard, batch, and cached token tiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ai-models/cloud-pricing-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model_key\": \"gpt-4o\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `model_key` | string | Yes | Deployment key such as gpt-4o or azure/gpt-4o, the model_key on cloud_pricing rows. An unknown key returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cloud_pricing_detail\",\n  \"platform\": \"ai_models\",\n  \"results\": {\n    \"attribution\": \"LiteLLM Model Prices & Context Window Catalog (https://github.com/BerriAI/litellm), licensed under the MIT License.\",\n    \"batch_input_price_per_m\": 1.25,\n    \"batch_output_price_per_m\": 5,\n    \"cache_read_price_per_m\": 1.25,\n    \"deprecation_date\": \"2027-01-14\",\n    \"input_price_per_m\": 2.5,\n    \"license\": \"MIT\",\n    \"max_input_tokens\": 128000,\n    \"max_output_tokens\": 16384,\n    \"mode\": \"chat\",\n    \"model_key\": \"gpt-4o\",\n    \"output_price_per_m\": 10,\n    \"platform\": \"ai_models\",\n    \"provider_id\": \"openai\",\n    \"source\": \"litellm\",\n    \"source_url\": \"https://developers.openai.com/api/docs/pricing\",\n    \"successor_model\": \"gpt-6-luna\",\n    \"supports_prompt_caching\": true,\n    \"supports_reasoning\": false,\n    \"supports_structured_output\": true,\n    \"supports_tools\": true,\n    \"supports_vision\": true\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.model_key` | The unique identifier of the model deployment. |\n| `results.provider_id` | The identifier of the provider or service host. |\n| `results.input_price_per_m` | The standard rate charged per million input tokens. |\n| `results.output_price_per_m` | The standard rate charged per million output tokens. |\n| `results.max_input_tokens` | The maximum input context window size in tokens. |\n| `results.max_output_tokens` | The maximum generation limit in tokens for a single response. |\n| `results.deprecation_date` | The scheduled retirement date for the model deployment. |\n| `results.successor_model` | The key of the recommended replacement model after deprecation. |\n| `results.supports_vision` | Boolean flag indicating whether the deployment accepts image inputs. |\n\n## Notes\n\n- Input keys must match exact deployment identifiers, such as standalone names or provider-prefixed strings.\n- An unknown or invalid model key returns an empty result object.\n- This endpoint returns catalog metadata and does not execute model inference.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ai-models/cloud-pricing-detail",
+  "created_at": "2026-12-27T12:42:50.455Z"
+}

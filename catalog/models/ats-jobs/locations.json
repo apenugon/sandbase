@@ -1,0 +1,67 @@
+{
+  "name": "ats-jobs/locations",
+  "display_name": "ATS Job Boards Openings by Location",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "List an employer's open job counts grouped by location in descending order using their career board identifier or link.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/locations"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "ats": {
+        "type": "string",
+        "description": "Hiring system: greenhouse, lever, ashby or workable. Not needed when company is a link or already names the system. The default is greenhouse, or ashby in compensation and departments, which do not take greenhouse; compensation does not take workable either."
+      },
+      "company": {
+        "type": "string",
+        "example": "lever:palantir",
+        "description": "The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Openings by Location API\n\nThis endpoint returns an employer's active job postings aggregated by location, ordered from the highest job count to lowest, along with up to five sample job titles per area. It requires a company board handle or URL, and accepts an optional applicant tracking system identifier if omitted from the company string. Results provide pagination details to step through all locations.\n\n## Use cases\n\n- Track which regional offices of a target company are expanding their headcount.\n- Identify geographic hiring concentrations across competing employers.\n- Inspect the proportion of on-site roles versus remote roles across different company locations.\n- Examine local hiring priorities by reviewing sample job titles listed for major cities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/locations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"lever:palantir\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first. |\n| `ats` | string | No | Hiring system: greenhouse, lever, ashby or workable. Not needed when company is a link or already names the system. The default is greenhouse, or ashby in compensation and departments, which do not take greenhouse; compensation does not take workable either. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"locations\",\n  \"count\": 24,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"ats_jobs\",\n  \"results\": [\n    {\n      \"ats\": \"lever\",\n      \"collected_at\": \"2026-12-27T18:12:31+00:00\",\n      \"company\": \"palantir\",\n      \"location\": \"New York, NY\",\n      \"open_job_count\": 106,\n      \"platform\": \"ats_jobs\",\n      \"rank\": 1,\n      \"remote_job_count\": 0,\n      \"sample_titles\": [\n        \"Backend Software Engineer - Application Development\"\n      ],\n      \"share_pct\": 33.65,\n      \"total_count\": 24\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of location records returned in the current response. |\n| `next_page_token` | The pagination token to provide for the next page, or null on the final page. |\n| `results[].location` | The location name as labeled directly by the employer. |\n| `results[].rank` | The ranking of this location ordered by open job count, starting at 1 for the highest. |\n| `results[].open_job_count` | The total number of open jobs available at this location. |\n| `results[].remote_job_count` | The total number of remote openings tied to this location. |\n| `results[].sample_titles[]` | An open job title sample from this location. |\n| `results[].share_pct` | The percentage of the employer's total open jobs located here. |\n\n## Notes\n\n- The company parameter accepts a board slug (stripe), a system prefix (lever:palantir), or a direct career site link.\n- Supported systems include Greenhouse, Lever, Ashby, and Workable.\n- Locations reflect the employer's exact text, so one metropolitan area can appear under multiple distinct entries.\n- Each page returns up to 50 location entries; supply next_page_token as page_token to view the next page.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/locations",
+  "created_at": "2026-12-27T14:46:12.666Z"
+}

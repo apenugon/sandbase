@@ -1,0 +1,59 @@
+{
+  "name": "vehicle-data/recall-detail",
+  "display_name": "Vehicle Data Recall Details",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "Look up detailed safety recall records by NHTSA campaign number, including defect descriptions, safety hazards, remedies, and impacted vehicle models.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/recall-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "campaign_number"
+    ],
+    "properties": {
+      "campaign_number": {
+        "type": "string",
+        "example": "24V514000",
+        "description": "NHTSA recall number such as 24V514000; the short form 24V514 also works."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Recall Details API\n\nThis endpoint returns detailed safety recall records for vehicles registered or sold in the United States. Provide an official NHTSA recall campaign number to retrieve defect details, safety consequences, and manufacturer remedy plans. Responses also include estimated affected unit counts and lists of impacted make, model, and year pairings.\n\n## Use cases\n\n- Verify whether a specific fleet vehicle is subject to a known safety recall campaign.\n- Display official defect descriptions and repair instructions inside maintenance portals.\n- Check whether an active recall contains severe warnings like park outside or do not drive instructions.\n- Evaluate total impacted unit volumes across affected makes and model years for safety risk assessments.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/recall-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"campaign_number\": \"24V514000\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `campaign_number` | string | Yes | NHTSA recall number such as 24V514000; the short form 24V514 also works. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recall_detail\",\n  \"platform\": \"vehicle_data\",\n  \"results\": {\n    \"affected_model_count\": 2,\n    \"affected_vehicles\": [\n      {\n        \"make\": \"GILLIG\",\n        \"model\": \"LOW FLOOR\",\n        \"model_year\": 2023\n      }\n    ],\n    \"attribution\": \"Public safety recall, complaint, and defect investigation data from U.S. DOT NHTSA ODI bulk files (https://static.nhtsa.gov/odi/ffdd/).\",\n    \"campaign_number\": \"24V514000\",\n    \"collected_at\": \"2026-12-27T14:59:07+00:00\",\n    \"components\": [\n      \"STEERING:CRITICAL FASTENERS\"\n    ],\n    \"consequence_summary\": \"A loose steering shaft can cause a complete loss of steering control, increasing the risk of a crash.\",\n    \"defect_summary\": \"Gillig, LLC (Gillig) is recalling certain 2023-2024 Low Floor transit buses.  The steering spline shaft fasteners may have been improperly tightened, allowin...\",\n    \"initiated_by\": \"MFR\",\n    \"is_do_not_drive\": false,\n    \"is_park_outside\": false,\n    \"license\": \"US-Public-Domain\",\n    \"manufacturer\": \"Gillig, LLC\",\n    \"owner_notified_at\": \"2024-08-13\",\n    \"platform\": \"vehicle_data\",\n    \"potential_affected_count\": 1189,\n    \"recall_type\": \"V\",\n    \"remedy_summary\": \"Gillig will tighten the fasteners, free of charge.  Owner notification letters were mailed August 13, 2024.  Owners may contact Gillig customer service at 1-...\",\n    \"report_received_at\": \"2024-07-05\",\n    \"source\": \"nhtsa_odi\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.campaign_number` | The official NHTSA identification number assigned to the recall campaign. |\n| `results.manufacturer` | The name of the vehicle or equipment manufacturer responsible for the recall. |\n| `results.components[]` | The specific vehicle systems or components involved in the safety defect. |\n| `results.defect_summary` | A detailed explanation of the defect or noncompliance issue. |\n| `results.consequence_summary` | An explanation of the safety hazards and crash risks caused by the defect. |\n| `results.remedy_summary` | The corrective action the manufacturer provides to fix the safety defect. |\n| `results.potential_affected_count` | The total estimated number of vehicles or components impacted by the recall. |\n| `results.affected_vehicles[].model_year` | The model year of an impacted vehicle combination. |\n| `results.is_do_not_drive` | Indicates whether the manufacturer or NHTSA advises owners not to drive the vehicle until repaired. |\n\n## Notes\n\n- The campaign_number input accepts both standard nine-character NHTSA identifiers and six-character short forms.\n- The affected_vehicles list returns up to 200 make, model, and model year combinations out of the total count in affected_model_count.\n- Data coverage is restricted to vehicles and components registered or sold in the United States.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/recall-detail",
+  "created_at": "2026-12-27T13:36:49.704Z"
+}

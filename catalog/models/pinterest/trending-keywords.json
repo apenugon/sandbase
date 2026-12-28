@@ -1,0 +1,60 @@
+{
+  "name": "pinterest/trending-keywords",
+  "display_name": "Pinterest Trending Search Keywords",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List trending search terms and keyword growth metrics on Pinterest by geographic region and trend timeframe.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/trending-keywords"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "region": {
+        "type": "string",
+        "description": "Region; US when left out. One of US, CA, GB+IE, DE, DE+AT+CH, FR, IT, ES, IT+ES+PT+GR+MT, SE+DK+FI+NO, NL+BE+LU, PL+RO+HU+SK+CZ, CY+CZ+GR+HU+MT+PL+RO+SK, MX, AR, CO, MX+AR+CO+CL, CR+DO+EC+GT+PE, BR, AU+NZ, KR, ID, IN, MY, PH, TH, SA, EG, TR."
+      },
+      "trend_type": {
+        "type": "string",
+        "description": "Which list: growing (fastest-growing, the default), monthly, yearly or seasonal."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.06)",
+    "formula_variables": [],
+    "reference_price": 0.06,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.06
+      }
+    ]
+  },
+  "readme": "# Pinterest Trending Search Keywords API\n\nThis endpoint returns ranked search terms along with weekly, monthly, and yearly search growth metrics on Pinterest. Results can be filtered by specific country or multi-country regional clusters. Users can also select whether to view growing, monthly, yearly, or seasonal keyword trends.\n\n## Use cases\n\n- Identify high-velocity search queries for visual content planning.\n- Track seasonal interest spikes across specific geographic regions.\n- Compare yearly search volume changes to detect long-term consumer shifts.\n- Monitor weekly growth rates to detect newly emerging search topics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/trending-keywords\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `region` | string | No | Region; US when left out. One of US, CA, GB+IE, DE, DE+AT+CH, FR, IT, ES, IT+ES+PT+GR+MT, SE+DK+FI+NO, NL+BE+LU, PL+RO+HU+SK+CZ, CY+CZ+GR+HU+MT+PL+RO+SK, MX, AR, CO, MX+AR+CO+CL, CR+DO+EC+GT+PE, BR, AU+NZ, KR, ID, IN, MY, PH, TH, SA, EG, TR. |\n| `trend_type` | string | No | Which list: growing (fastest-growing, the default), monthly, yearly or seasonal. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_keywords\",\n  \"count\": 50,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:16:19+00:00\",\n      \"date\": \"2026-12-24\",\n      \"keyword\": \"christmas eve blessings\",\n      \"monthly_growth_percent\": 10001,\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"region\": \"US\",\n      \"score\": 13,\n      \"seasonality_score\": 0.8776,\n      \"trend_type\": \"growing\",\n      \"weekly_growth_percent\": 10001,\n      \"yearly_growth_percent\": 50\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of trending keyword records returned. |\n| `results[].keyword` | The trending search phrase. |\n| `results[].rank` | The rank position of the search term in the selected trend list. |\n| `results[].score` | The relative search volume index score for the keyword. |\n| `results[].seasonality_score` | A metric indicating how strongly search volume correlates with recurring seasonal patterns. |\n| `results[].weekly_growth_percent` | The percentage change in search volume compared to the previous week. |\n| `results[].monthly_growth_percent` | The percentage change in search volume compared to the previous month. |\n| `results[].yearly_growth_percent` | The percentage change in search volume compared to the previous year. |\n| `results[].region` | The country or region code for the returned search data. |\n\n## Notes\n\n- Defaults to region US and trend_type growing when no parameters are provided.\n- Supported trend_type values are growing, monthly, yearly, and seasonal.\n- Region inputs accept single countries such as US and MX or combined country groupings like DE+AT+CH and AU+NZ.\n\n## Pricing\n\n$0.06 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/trending-keywords",
+  "created_at": "2026-12-27T17:36:39.922Z"
+}

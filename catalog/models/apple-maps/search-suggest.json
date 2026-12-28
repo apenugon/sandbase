@@ -1,0 +1,71 @@
+{
+  "name": "apple-maps/search-suggest",
+  "display_name": "Apple Maps Search Suggestions",
+  "type": "api",
+  "vendor": "Apple Maps",
+  "vendor_slug": "apple-maps",
+  "description": "Look up query completions and place recommendations for search terms on Apple Maps.",
+  "tags": [
+    "api",
+    "apple-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "apple-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/apple-maps/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "coffee",
+        "description": "What a user has typed into the Apple Maps search box for search_suggest; a partial word such as pizz or starbu works."
+      },
+      "latitude": {
+        "type": "string",
+        "description": "Latitude from -90 to 90 for search_suggest. Given together with longitude, suggestions are for places near that point; without both, the platform uses its own default location."
+      },
+      "longitude": {
+        "type": "string",
+        "description": "Longitude from -180 to 180 for search_suggest, given together with latitude. Passing only one of the two is rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0015)",
+    "formula_variables": [],
+    "reference_price": 0.0015,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0015
+      }
+    ]
+  },
+  "readme": "# Apple Maps Search Suggestions API\n\nThis endpoint returns ranked autocomplete suggestions including search keywords and specific venues based on partial text inputs. It requires a search keyword and optionally accepts geographic coordinates to prioritize nearby places. Results return in a single list of up to 15 items without pagination.\n\n## Use cases\n\n- Power autocomplete input boxes in mapping and navigation interfaces.\n- Retrieve Apple Maps place IDs and addresses from partial venue names.\n- Identify top recommended search terms around a specific geographic coordinate.\n- Resolve ambiguous search inputs to exact location coordinates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/apple-maps/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What a user has typed into the Apple Maps search box for search_suggest; a partial word such as pizz or starbu works. |\n| `latitude` | string | No | Latitude from -90 to 90 for search_suggest. Given together with longitude, suggestions are for places near that point; without both, the platform uses its own default location. |\n| `longitude` | string | No | Longitude from -180 to 180 for search_suggest, given together with latitude. Passing only one of the two is rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 13,\n  \"platform\": \"apple_maps\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:47:28+00:00\",\n      \"keyword\": \"Coffee\",\n      \"platform\": \"apple_maps\",\n      \"rank\": 1,\n      \"type\": \"query\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of suggestion items returned in the response. |\n| `results[].type` | The suggestion category, returned as either query for search terms or place for specific venues. |\n| `results[].rank` | The ordered position of the suggestion starting from 1. |\n| `results[].keyword` | The suggested search query string or the venue name for place results. |\n| `results[].place_id` | The numeric identifier for the place record. |\n| `results[].apple_place_id` | The alphanumeric Apple Maps identifier for the venue. |\n| `results[].address` | The full street address for place suggestions. |\n| `results[].lat` | The geographic latitude coordinate for place suggestions. |\n| `results[].lng` | The geographic longitude coordinate for place suggestions. |\n\n## Notes\n\n- Latitude and longitude must be supplied together; providing only one coordinate causes an error.\n- The endpoint returns one unpaginated set of results, usually 15 or fewer items.\n- Setting the limit parameter trims the returned array to at most that number of items.\n- Identical queries return cached results for approximately 10 minutes.\n\n## Pricing\n\n$0.0015 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/apple-maps/search-suggest",
+  "created_at": "2026-12-27T12:46:07.195Z"
+}

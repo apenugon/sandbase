@@ -1,0 +1,64 @@
+{
+  "name": "crypto-market/stablecoins",
+  "display_name": "Crypto Market Stablecoin Circulation Data",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List stablecoins ranked by circulating supply along with peg mechanisms, current prices, and historical circulation figures. Filter entries using name keywords or peg currency types.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/stablecoins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Part of the stablecoin's name or symbol, such as USDT."
+      },
+      "peg_type": {
+        "type": "string",
+        "description": "Peg of the stablecoin, such as peggedUSD or peggedEUR; leave it out for all."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010854)",
+    "formula_variables": [],
+    "reference_price": 0.010854,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.010854
+      }
+    ]
+  },
+  "readme": "# Crypto Market Stablecoin Circulation Data API\n\nThis endpoint lists stablecoins ranked by total circulation in USD, detailing prices, peg types, and supply metrics from the past day, week, and month. Requests can be filtered by asset name, symbol, or currency peg type. Data is returned in pages of 20 tokens using cursor-based pagination.\n\n## Use cases\n\n- Track daily and weekly supply expansion or contraction across major dollar-pegged assets.\n- Categorize stablecoins by backing structure to analyze fiat-backed versus crypto-backed reserves.\n- Identify which stablecoins have the widest multi-chain footprint by comparing chain counts.\n- Filter for non-dollar assets like euro-pegged tokens to assess alternative stablecoin adoption.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/stablecoins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Part of the stablecoin's name or symbol, such as USDT. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n| `peg_type` | string | No | Peg of the stablecoin, such as peggedUSD or peggedEUR; leave it out for all. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"stablecoins\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.TfC0uwAXKBsbJvkG9AzQK6x-slDWITlrGfRILP8lyqDTC5lndAVpc7wEX0PLrq1sILB_fLpZaLRGxI6XRAE6Ma31K4NhqRaDbNW9Ozo5uiZ2Yu-mgO0WHqto7u6A8Odx2vycu_maZ105D9yl3CY0Yb0V1...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"chain_count\": 131,\n      \"change_24h_pct\": -0.0248,\n      \"change_7d_pct\": -0.3953,\n      \"circulating_usd\": 169335541402.40048,\n      \"coingecko_id\": \"tether\",\n      \"collected_at\": \"2026-12-27T18:13:29+00:00\",\n      \"name\": \"Tether\",\n      \"peg_mechanism\": \"fiat-backed\",\n      \"peg_type\": \"peggedUSD\",\n      \"platform\": \"crypto_market\",\n      \"previous_day_usd\": 169377508122.7444,\n      \"previous_month_usd\": 173636577433.531,\n      \"previous_week_usd\": 170007520959.76834,\n      \"price_usd\": 0.99921,\n      \"rank\": 1,\n      \"symbol\": \"USDT\",\n      \"token_id\": \"1\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Full name of the stablecoin. |\n| `results[].symbol` | Ticker symbol of the stablecoin. |\n| `results[].circulating_usd` | Current amount of the stablecoin in circulation expressed in USD. |\n| `results[].price_usd` | Current unit price of the stablecoin in USD. |\n| `results[].peg_mechanism` | Reserve backing method, such as fiat-backed or crypto-backed. |\n| `results[].peg_type` | Target peg currency classification, such as peggedUSD or peggedEUR. |\n| `results[].chain_count` | Number of blockchain networks on which the stablecoin operates. |\n| `results[].change_24h_pct` | Percentage change in circulating supply over the last 24 hours. |\n| `next_page_token` | Pagination token required to access the subsequent page of results. |\n\n## Notes\n\n- Each request returns up to 20 stablecoins per page.\n- Omit page_token for the first page, then pass back next_page_token with identical filters to retrieve subsequent pages.\n- The final page of results contains no next_page_token field.\n- Filter by specific peg currencies using peg_type values like peggedUSD or peggedEUR, or omit the parameter to list all.\n\n## Pricing\n\n$0.010854 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/stablecoins",
+  "created_at": "2026-12-27T17:50:26.48Z"
+}

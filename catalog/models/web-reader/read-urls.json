@@ -1,0 +1,69 @@
+{
+  "name": "web-reader/read-urls",
+  "display_name": "Web Reader Batch Web Page Content",
+  "type": "api",
+  "vendor": "Web Reader",
+  "vendor_slug": "web-reader",
+  "description": "Get parsed Markdown content and metadata for up to 20 public web addresses in a single call.",
+  "tags": [
+    "api",
+    "web-reader",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "web-reader",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/web-reader/read-urls"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "page_urls"
+    ],
+    "properties": {
+      "max_chars": {
+        "type": "integer",
+        "description": "Most characters of content for the whole batch, 100 to 200000; 30000 when left out. Short pages are kept whole as far as possible and long pages share the rest."
+      },
+      "page_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "https://www.python.org/about/",
+          "https://github.com/python/cpython"
+        ],
+        "description": "Addresses of the pages to read, as an array of 1 to 20; a repeated one is read once. Only public http and https addresses on port 80 or 443, with no user name or password; private and local addresses are refused before any charge. One that does not qualify stops the whole call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# Web Reader Batch Web Page Content API\n\nThis endpoint extracts page text, titles, descriptions, and HTTP status codes from multiple web addresses. It requires an array of 1 to 20 public URLs and accepts an optional character budget across the requested batch.\n\n## Use cases\n\n- Extract clean text from multiple articles or blog posts for language model ingestion.\n- Inspect page titles, meta descriptions, and HTTP status codes across a batch of external links.\n- Convert online technical documentation into structured Markdown for offline indexing.\n- Retrieve website content and descriptions across multiple project repositories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/web-reader/read-urls\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"page_urls\": [\"https://www.python.org/about/\", \"https://github.com/python/cpython\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_urls` | array<string> | Yes | Addresses of the pages to read, as an array of 1 to 20; a repeated one is read once. Only public http and https addresses on port 80 or 443, with no user name or password; private and local addresses are refused before any charge. One that does not qualify stops the whole call. |\n| `max_chars` | integer | No | Most characters of content for the whole batch, 100 to 200000; 30000 when left out. Short pages are kept whole as far as possible and long pages share the rest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"read_urls\",\n  \"count\": 2,\n  \"platform\": \"web_reader\",\n  \"results\": [\n    {\n      \"content\": \"## Getting Started\\n\\nPython can be easy to pick up whether you're a first time programmer or you're experienced with other languages. The following pages are ...\",\n      \"content_chars\": 2964,\n      \"description\": \"The official home of the Python Programming Language\",\n      \"final_url\": \"https://www.python.org/about/\",\n      \"http_status\": 200,\n      \"is_read\": true,\n      \"is_short\": false,\n      \"is_truncated\": false,\n      \"platform\": \"web_reader\",\n      \"title\": \"Welcome to Python.org\",\n      \"url\": \"https://www.python.org/about/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of web pages processed in the response. |\n| `results[].content` | The extracted text of the webpage formatted as Markdown. |\n| `results[].content_chars` | The character count of the returned Markdown content. |\n| `results[].description` | The meta description text found on the webpage. |\n| `results[].final_url` | The resolved web address after following any server redirects. |\n| `results[].http_status` | The HTTP status code returned by the target web server. |\n| `results[].is_read` | A flag indicating whether the webpage was successfully fetched and parsed. |\n| `results[].is_truncated` | A flag indicating whether content was shortened to respect the character budget. |\n| `results[].title` | The title of the webpage. |\n\n## Notes\n\n- Requests accept between 1 and 20 public HTTP or HTTPS web addresses on ports 80 or 443.\n- The max_chars parameter defines the aggregate character limit across all pages, accepting values from 100 to 200,000 with a default of 30,000.\n- Duplicate URLs within the input list are processed only once.\n- Private, local, or credential-protected addresses stop execution for the entire request.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/web-reader/read-urls",
+  "created_at": "2026-12-27T13:40:18.426Z"
+}

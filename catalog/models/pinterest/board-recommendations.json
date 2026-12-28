@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/board-recommendations",
+  "display_name": "Pinterest Board Suggested Pins",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List recommended pins suggested for a specific Pinterest board using its URL. Returns image URLs, engagement metrics, author profiles, and source links.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/board-recommendations"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.pinterest.com/intdesmag/apartment-loft-design/",
+        "description": "A board link, https://www.pinterest.com/<username>/<board>/; a relative path works too."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.026396)",
+    "formula_variables": [],
+    "reference_price": 0.026396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.026396
+      }
+    ]
+  },
+  "readme": "# Pinterest Board Suggested Pins API\n\nThis endpoint returns Pinterest's recommended pins associated with a given board. It accepts a full Pinterest board URL or a relative path and returns relevant pins along with pagination cursors. Each pin includes image dimensions, save counts, author metadata, and linked websites.\n\n## Use cases\n\n- Discover content recommendations matching the theme of a specific board.\n- Monitor related design and product trends across specific curation topics.\n- Gather related image assets and external links for competitive visual research.\n- Identify active creators and boards operating in the same aesthetic category.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/board-recommendations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.pinterest.com/intdesmag/apartment-loft-design/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A board link, https://www.pinterest.com/<username>/<board>/; a relative path works too. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"board_recommendations\",\n  \"count\": 24,\n  \"next_page_token\": \"pt1.PapKC-qg4HikjFNgpw6jJBlDThwqsnjFV9whrzwL4zca3wErrkQCJcOjDROIvh46IESCh-tO1JEf8pCCnNYEvILkIuYNNHGBI5ugUbgNaCun8OaKw2-eXJArmx6xn1ze_yL9_09pFgABabs1vJvMLb2Hu...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"alt_text\": \"an aerial view of a small house with solar panels on it's roof, surrounded by trees\",\n      \"author_avatar_url\": \"https://i.pinimg.com/140x140_RS/9b/77/a7/9b77a76f7a0bb6bccbffb5f39092e040.jpg\",\n      \"author_id\": \"329044453933198135\",\n      \"author_is_verified\": false,\n      \"author_name\": \"yanina c\",\n      \"author_url\": \"https://www.pinterest.com/yaninacarol/\",\n      \"author_username\": \"yaninacarol\",\n      \"board_id\": \"329044385213761632\",\n      \"board_name\": \"Diseño y Decoración de Interiores\",\n      \"board_url\": \"https://www.pinterest.com/yaninacarol/dise%C3%B1o-y-decoraci%C3%B3n-de-interiores/\",\n      \"collected_at\": \"2026-12-27T18:16:06+00:00\",\n      \"dominant_color\": \"#3e4029\",\n      \"has_shop_product\": false,\n      \"height\": 766,\n      \"id\": \"e1_AfqPShwjLSqv69riXSMI-bwZKFNHuSGRerb_SCkHGr-KXvJmptpT\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/c4/48/34/c4483412039b93be697eaeee220707ae.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/c4/48/34/c4483412039b93be697eaeee220707ae.jpg\"\n      ],\n      \"is_ad\": false,\n      \"is_repost\": false,\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2015-12-05T14:53:57+00:00\",\n      \"rank\": 1,\n      \"reaction_count\": 1,\n      \"reactions\": {\n        \"1\": 1\n      },\n      \"repin_count\": 12,\n      \"save_count\": 12,\n      \"source_domain\": \"Uploaded by user\",\n      \"thread_id\": \"4805313622110644968\",\n      \"url\": \"https://www.pinterest.com/pin/e1_AfqPShwjLSqv69riXSMI-bwZKFNHuSGRerb_SCkHGr-KXvJmptpT/\",\n      \"width\": 750\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The recommendation action type returned by the platform. |\n| `next_page_token` | Cursor string passed into subsequent requests to retrieve the next set of recommendations. |\n| `pagination.has_more` | Indicates whether additional pages of recommended pins exist. |\n| `results[].id` | Unique identifier for the suggested pin. |\n| `results[].url` | Direct URL to the suggested pin on Pinterest. |\n| `results[].image_url` | Primary image URL for the pin. |\n| `results[].author_username` | Pinterest username of the account that pinned the content. |\n| `results[].save_count` | Total number of times users saved this pin. |\n| `results[].external_link` | Outbound website link associated with the pin. |\n| `results[].dominant_color` | Hex code representing the primary color extracted from the pin image. |\n\n## Notes\n\n- The url parameter accepts either a full board URL (https://www.pinterest.com/<username>/<board>/) or a relative path.\n- Omit page_token on the initial request, then pass next_page_token with identical parameters to retrieve subsequent pages.\n- Each page retrieved counts as an individual request.\n\n## Pricing\n\n$0.026396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/board-recommendations",
+  "created_at": "2026-12-27T17:35:46.684Z"
+}

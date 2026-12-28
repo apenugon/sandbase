@@ -1,0 +1,58 @@
+{
+  "name": "pinterest/topic-pins",
+  "display_name": "Pinterest Topic Pins",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List pins associated with a specific Pinterest topic using a topic ID or topic URL.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/topic-pins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "topic_id"
+    ],
+    "properties": {
+      "topic_id": {
+        "type": "string",
+        "description": "A numeric topic ID, or a topic page link https://www.pinterest.com/ideas/<name>/<ID>/."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.036)",
+    "formula_variables": [],
+    "reference_price": 0.036,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.036
+      }
+    ]
+  },
+  "readme": "# Pinterest Topic Pins API\n\nThis endpoint returns pins grouped under a chosen Pinterest topic. It requires either a numeric topic identifier or a direct Pinterest topic page link. The response supplies item details, author and board profiles, media dimensions, and engagement metrics.\n\n## Use cases\n\n- Analyze high-engagement imagery and recurring themes within a specific interest category.\n- Monitor top-performing content and saves across niche Pinterest subjects.\n- Extract external referral links and website domains tied to curated category pins.\n- Gather creative assets and board associations for visual trend research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/topic-pins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"topic_id\": \"918530398158\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `topic_id` | string | Yes | A numeric topic ID, or a topic page link https://www.pinterest.com/ideas/<name>/<ID>/. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"topic_pins\",\n  \"count\": 70,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"alt_text\": \"Different kinds of Japanese food images.\",\n      \"author_avatar_url\": \"https://i.pinimg.com/140x140_RS/5f/de/a0/5fdea097573c51274fe6d4cb3ee6d2b2.jpg\",\n      \"author_follower_count\": 445,\n      \"author_id\": \"2814955925537380\",\n      \"author_is_verified\": false,\n      \"author_name\": \"Juno Vareed\",\n      \"author_url\": \"https://www.pinterest.com/junov/\",\n      \"author_username\": \"junov\",\n      \"board_id\": \"2814887206512362\",\n      \"board_name\": \"food world\",\n      \"board_url\": \"https://www.pinterest.com/junov/food-world/\",\n      \"collected_at\": \"2026-12-27T18:15:19+00:00\",\n      \"comment_count\": 0,\n      \"creator_id\": \"659707182824085374\",\n      \"creator_name\": \"Restaurant Clicks | Food and  Recipe Ideas\",\n      \"creator_username\": \"restaurantclicks\",\n      \"dominant_color\": \"#f3eaee\",\n      \"external_link\": \"https://restaurantclicks.com/food/popular-japanese-food/\",\n      \"has_shop_product\": false,\n      \"height\": 1533,\n      \"id\": \"2814818513046132\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/3a/02/ad/3a02ada096cb4b949d2f897d26ab82ae.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/3a/02/ad/3a02ada096cb4b949d2f897d26ab82ae.jpg\"\n      ],\n      \"is_ad\": false,\n      \"is_comments_disabled\": false,\n      \"is_repost\": true,\n      \"link_site_name\": \"Restaurant Clicks\",\n      \"link_title\": \"Dango\",\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2026-04-15T08:01:23+00:00\",\n      \"product_rating\": 1,\n      \"product_review_count\": 1,\n      \"rank\": 1,\n      \"reaction_count\": 975,\n      \"reactions\": {\n        \"1\": 975\n      },\n      \"repin_count\": 1373,\n      \"save_count\": 7994,\n      \"share_count\": 74\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of pin items returned in the response list. |\n| `results[].id` | The unique identifier of the pin. |\n| `results[].title` | The title of the pin. |\n| `results[].text` | The descriptive text or caption accompanying the pin. |\n| `results[].author_username` | The username of the Pinterest account that saved or posted the pin. |\n| `results[].board_name` | The name of the board containing the pin. |\n| `results[].image_url` | The direct URL to the primary image asset. |\n| `results[].save_count` | The total number of times users saved the pin. |\n| `results[].external_link` | The destination URL linked to the pin. |\n\n## Notes\n\n- Accepts either a raw numeric string ID or a complete URL in the format https://www.pinterest.com/ideas/<name>/<ID>/.\n- Returns engagement metrics including counts for saves, repins, reactions, and comments.\n- Pagination tokens or offsets are not defined in the input schema.\n\n## Pricing\n\n$0.036 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/topic-pins",
+  "created_at": "2026-12-27T17:36:37.539Z"
+}

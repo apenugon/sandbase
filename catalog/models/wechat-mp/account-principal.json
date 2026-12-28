@@ -1,0 +1,59 @@
+{
+  "name": "wechat-mp/account-principal",
+  "display_name": "WeChat MP Account Owner Details",
+  "type": "api",
+  "vendor": "WeChat MP",
+  "vendor_slug": "wechat-mp",
+  "description": "Look up official owner and verification details for a WeChat Official Account using its identifier or name.",
+  "tags": [
+    "api",
+    "wechat-mp",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "wechat-mp",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wechat-mp/account-principal"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "account"
+    ],
+    "properties": {
+      "account": {
+        "type": "string",
+        "example": "36氪",
+        "description": "Identifies the target WeChat Official Account using its WeChat ID, raw ID (starting with gh_), or a resolvable account/article URL. It does not accept personal WeChat IDs. Used by account_principal (for publisher profile metadata), account_articles (for historical post lists), and account_today_articles (for posts published today). account_articles and account_today_articles also accept the full account name and match it exactly: the name is used only when exactly one account has that name. If no account or more than one account has that name, the request returns 422. In that case, call account_search to get the account's ghid (the raw ID starting with gh_), then pass it as account."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008334)",
+    "formula_variables": [],
+    "reference_price": 0.008334,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008334
+      }
+    ]
+  },
+  "readme": "# WeChat MP Account Owner Details API\n\nThis endpoint returns ownership metadata, verification status, and raw identifiers for a target WeChat Official Account. It accepts an account identifier such as a WeChat ID, raw gh_ ID, or resolvable URL.\n\n## Use cases\n\n- Verify the registered legal entity behind a brand's WeChat Official Account.\n- Retrieve the unique gh_ raw identifier needed for downstream account queries.\n- Confirm official account verification status during partner due diligence.\n- Audit brand authenticity across public WeChat media channels.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wechat-mp/account-principal\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"account\": \"36氪\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `account` | string | Yes | Identifies the target WeChat Official Account using its WeChat ID, raw ID (starting with gh_), or a resolvable account/article URL. It does not accept personal WeChat IDs. Used by account_principal (for publisher profile metadata), account_articles (for historical post lists), and account_today_articles (for posts published today). account_articles and account_today_articles also accept the full account name and match it exactly: the name is used only when exactly one account has that name. If no account or more than one account has that name, the request returns 422. In that case, call account_search to get the account's ghid (the raw ID starting with gh_), then pass it as account. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"account_principal\",\n  \"platform\": \"wechat_oa\",\n  \"results\": {\n    \"company_name\": \"北京多氪信息科技有限公司\",\n    \"ghid\": \"gh_240fbf8b33e4\",\n    \"name\": \"36氪\",\n    \"platform\": \"wechat_oa\",\n    \"verify_status\": true\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the action executed by the API. |\n| `platform` | The target platform code for the query. |\n| `results.company_name` | The legal name of the organization or company that owns the official account. |\n| `results.ghid` | The raw system identifier of the official account, starting with gh_. |\n| `results.name` | The public display name of the WeChat Official Account. |\n| `results.platform` | The platform identifier associated with the result object. |\n| `results.verify_status` | A boolean flag indicating whether the account has completed official platform verification. |\n\n## Notes\n\n- Accepts a WeChat ID, raw gh_ ID, or resolvable account/article URL.\n- Personal WeChat IDs are not supported.\n- Account names that do not match exactly one account return an HTTP 422 error.\n\n## Pricing\n\n$0.008334 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wechat-mp/account-principal",
+  "created_at": "2026-12-27T14:34:17.035Z"
+}

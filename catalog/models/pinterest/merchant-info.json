@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/merchant-info",
+  "display_name": "Pinterest Merchant Verification Status",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Look up verified merchant details, compliance records, and profile badges for a Pinterest account using its username.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/merchant-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "sephora",
+        "description": "Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Pinterest Merchant Verification Status API\n\nThis endpoint returns merchant review status and program details for a specific Pinterest account. It provides information about verified merchant standing, evaluation criteria, and associated profile badges. Requests require a Pinterest user handle.\n\n## Use cases\n\n- Audit whether an e-commerce brand holds verified merchant status on Pinterest.\n- Inspect sustainability, inclusivity, and sourcing badges displayed on seller profiles.\n- Monitor when an account last satisfied Pinterest merchant compliance guidelines.\n- Verify brand identity and legitimacy before entering affiliate partnerships.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/merchant-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"sephora\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"merchant_info\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:15:41+00:00\",\n    \"is_inspirational\": true,\n    \"is_verified_merchant\": true,\n    \"last_compliant_at\": \"2026-12-27T10:53:44+00:00\",\n    \"platform\": \"pinterest\",\n    \"profile_badges\": [\n      \"inclusive\"\n    ],\n    \"review_criteria\": [\n      \"EDITORIAL_BLOGS\"\n    ],\n    \"status\": \"ACCEPTED\",\n    \"user_id\": \"98938660472228604\",\n    \"username\": \"sephora\",\n    \"verified_at\": \"2020-01-01T00:00:00+00:00\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.is_verified_merchant` | Indicates whether the account is recognized as an approved verified merchant. |\n| `results.status` | Current review status of the merchant account, such as ACCEPTED. |\n| `results.profile_badges[]` | Attribute badge assigned to the merchant profile, such as eco-friendly or inclusive. |\n| `results.review_criteria[]` | Topic or policy area assessed during the merchant evaluation process. |\n| `results.verified_at` | Timestamp indicating when the merchant status was originally approved. |\n| `results.last_compliant_at` | Timestamp of the most recent check where the merchant met compliance rules. |\n| `results.user_id` | Unique numeric identifier for the Pinterest account. |\n\n## Notes\n\n- Usernames may be supplied with or without a leading '@' symbol.\n- Full profile web URLs are not accepted in the username field.\n- Timestamps are returned as ISO 8601 strings in UTC.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/merchant-info",
+  "created_at": "2026-12-27T17:36:08.461Z"
+}

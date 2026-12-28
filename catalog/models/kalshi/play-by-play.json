@@ -1,0 +1,59 @@
+{
+  "name": "kalshi/play-by-play",
+  "display_name": "Kalshi Game Play-by-Play",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Get chronological play-by-play events and period scores for a specific sports game. Requires a milestone ID identifying the game.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/play-by-play"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "milestone_id"
+    ],
+    "properties": {
+      "milestone_id": {
+        "type": "string",
+        "example": "b84cac8b-978e-5bc8-a869-9459dcbc6f5d",
+        "description": "The milestone's ID, the id on milestones rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Kalshi Game Play-by-Play API\n\nThis endpoint returns the complete sequence of plays, clock times, and scores organized by period for a single game. It supports football, basketball, hockey, soccer, and cricket events. Queries require a milestone ID corresponding to the target game.\n\n## Use cases\n\n- Reconstruct the chronological timeline of scoring actions and clock stoppages across match periods.\n- Track specific player events such as shots on goal, hits, or faceoffs during a contest.\n- Verify exact event sequence numbers and final period scores against market resolution criteria.\n- Display real-time or post-game drive and possession summaries in analytical dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/play-by-play\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"milestone_id\": \"b84cac8b-978e-5bc8-a869-9459dcbc6f5d\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `milestone_id` | string | Yes | The milestone's ID, the id on milestones rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"play_by_play\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"milestone_id\": \"b84cac8b-978e-5bc8-a869-9459dcbc6f5d\",\n    \"period_count\": 3,\n    \"periods\": [\n      {\n        \"away_score\": 7,\n        \"away_team_id\": \"999aeed3-b537-4775-a2f1-bfcfb9916303\",\n        \"events\": [\n          {\n            \"away_points\": 7,\n            \"clock\": \"00:00\",\n            \"description\": \"End of Game\",\n            \"home_points\": 5,\n            \"sequence\": 338\n          }\n        ],\n        \"home_score\": 5,\n        \"home_team_id\": \"49b28762-c1b6-4962-a0cb-f1578510cad8\",\n        \"period_name\": \"3rd Period\",\n        \"period_number\": 3,\n        \"period_type\": \"period\"\n      }\n    ],\n    \"platform\": \"kalshi\",\n    \"play_count\": 338\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.milestone_id` | Unique identifier for the sports milestone. |\n| `results.period_count` | Total count of periods recorded for the match. |\n| `results.play_count` | Total count of recorded event sequences across the game. |\n| `results.periods[].period_name` | Display label for the match segment, such as 1st Period or 2nd Period. |\n| `results.periods[].home_score` | Total points accumulated by the home team by the end of the period. |\n| `results.periods[].away_score` | Total points accumulated by the away team by the end of the period. |\n| `results.periods[].events[].sequence` | Chronological order number of the play event. |\n| `results.periods[].events[].clock` | Time remaining on the game clock when the event occurred. |\n| `results.periods[].events[].description` | Text explanation of the play or game action. |\n| `results.periods[].events[].shot_on_goal.shooter_name` | Full name of the athlete who took the shot, when present. |\n\n## Notes\n\n- Requires a valid milestone_id string matching an existing game record.\n- Coverage is restricted to football, basketball, hockey, soccer, and cricket.\n- Games lacking event records or events from other sports return an empty result.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/play-by-play",
+  "created_at": "2026-12-27T17:53:00.216Z"
+}

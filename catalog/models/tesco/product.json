@@ -1,0 +1,59 @@
+{
+  "name": "tesco/product",
+  "display_name": "Tesco Product Details",
+  "type": "api",
+  "vendor": "Tesco",
+  "vendor_slug": "tesco",
+  "description": "Retrieve product specifications, pricing, nutrition facts, and customer reviews from Tesco stores using a product identifier.",
+  "tags": [
+    "api",
+    "tesco",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tesco",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tesco/product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "seller_id": {
+        "type": "string",
+        "description": "Parameter defines the Marketplace seller whose offer to get, for products that several sellers sell (e.g., trn:tesco:seller:uuid:ae3dd045-9b46-4334-a6d5-a6ba117be40f). It's the id of a seller in other_sellers. When the seller doesn't sell the product, the results have the offer of the product's default seller, as on Tesco."
+      },
+      "product_id": {
+        "type": "string",
+        "example": "254656543",
+        "description": "Parameter defines the Tesco product to get results for. It's the number at the end of the product page URL (e.g., 254656543 in https://www.tesco.com/shop/en-GB/products/254656543), or the product_id of a result of our [Tesco Search API](https://serpapi.com/tesco-search-api)."
+      },
+      "tesco_domain": {
+        "type": "string",
+        "description": "Parameter defines the Tesco online shop to get the product from, which sets the country, language, and currency of the results. It defaults to tesco.com. Available options: tesco.com - United Kingdom (default) tesco.ie - Ireland nakup.itesco.cz - Czech Republic bevasarlas.tesco.hu - Hungary potravinydomov.itesco.sk - Slovakia"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Tesco Product Details API\n\nThis API returns detailed product information from Tesco web storefronts, including category paths, nutritional tables, and rating distributions. Requests require a numeric product identifier and accept optional parameters for regional domains and third-party marketplace seller IDs.\n\n## Use cases\n\n- Track grocery shelf prices and unit measurements across different Tesco country domains.\n- Extract structured nutritional tables and dietary tags for health and recipe applications.\n- Analyze customer satisfaction and feedback through review ratings and review text.\n- Check specific third-party marketplace seller pricing and offers on multi-seller listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tesco/product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"254656543\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Parameter defines the Tesco product to get results for. It's the number at the end of the product page URL (e.g., 254656543 in https://www.tesco.com/shop/en-GB/products/254656543), or the product_id of a result of our [Tesco Search API](https://serpapi.com/tesco-search-api). |\n| `tesco_domain` | string | No | Parameter defines the Tesco online shop to get the product from, which sets the country, language, and currency of the results. It defaults to tesco.com. Available options: tesco.com - United Kingdom (default) tesco.ie - Ireland nakup.itesco.cz - Czech Republic bevasarlas.tesco.hu - Hungary potravinydomov.itesco.sk - Slovakia |\n| `seller_id` | string | No | Parameter defines the Marketplace seller whose offer to get, for products that several sellers sell (e.g., trn:tesco:seller:uuid:ae3dd045-9b46-4334-a6d5-a6ba117be40f). It's the id of a seller in other_sellers. When the seller doesn't sell the product, the results have the offer of the product's default seller, as on Tesco. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"product_results\": {\n    \"badges\": [\n      \"Aldi Price Match\"\n    ],\n    \"brand\": \"TESCO\",\n    \"categories\": [\n      \"Groceries & Essentials\"\n    ],\n    \"characteristics\": [\n      \"Suitable for Vegetarians\"\n    ],\n    \"description\": \"Pasteurised homogenised semi skimmed milk.\\nWE PROMISE Farmers in our sustainable dairy group are paid fairly for every pint of milk Every pint is 100% Britis...\",\n    \"extracted_price\": 1.75,\n    \"extracted_price_unit\": 0.77,\n    \"gtin\": \"05000436589457\",\n    \"guideline_daily_amounts\": {\n      \"items\": [\n        {\n          \"name\": \"Energy\",\n          \"percent\": 5.0,\n          \"value\": \"419kJ 100kcal\"\n        }\n      ],\n      \"title\": \"Per 200ml\"\n    },\n    \"images\": [\n      \"https://digitalcontent.api.tesco.com/v2/media/ghs/07531d6d-8bf2-41b5-a5ad-e2ae0a71f2b3/17233543-2c5b-4a06-a0ab-cfdbddcd488e_2028878860.jpeg\"\n    ],\n    \"link\": \"https://www.tesco.com/shop/en-GB/products/254656543\",\n    \"net_contents\": \"2.272L e / 4 pints\",\n    \"number_of_uses\": \"approx. 11 Servings\",\n    \"nutrition\": {\n      \"headers\": [\n        \"Per 100ml\"\n      ],\n      \"rows\": [\n        {\n          \"name\": \"Energy\",\n          \"values\": [\n            \"209kJ / 50kcal\"\n          ]\n        }\n      ]\n    },\n    \"origin\": [\n      {\n        \"title\": \"Produce of\",\n        \"value\": \"Produced in the U.K., using milk from the U.K.\"\n      }\n    ],\n    \"pack_size\": \"2.272L\",\n    \"price\": \"£1.75\",\n    \"price_unit\": \"£0.77/litre\",\n    \"product_id\": \"254656543\",\n    \"rating\": 4.0,\n    \"recycling\": \"Bottle. Recycle\",\n    \"reviews\": 724,\n    \"storage\": \"Keep refrigerated. Once opened, best within 5 days. Keep upright.\",\n    \"thumbnail\": \"https://digitalcontent.api.tesco.com/v2/media/ghs/07531d6d-8bf2-41b5-a5ad-e2ae0a71f2b3/17233543-2c5b-4a06-a0ab-cfdbddcd488e_2028878860.jpeg?h=225&w=225\",\n    \"title\": \"Tesco British Semi Skimmed Milk 2.272L, 4 Pints\"\n  },\n  \"reviews_results\": {\n    \"ratings\": [\n      {\n        \"count\": 84,\n        \"stars\": 1\n      }\n    ],\n    \"reviews\": [\n      {\n        \"date\": \"2026-12-20T18:57:33.426Z\",\n        \"rating\": 5,\n        \"text\": \"It's milk!!!\",\n        \"title\": \"Use Whoosh!\"\n      }\n    ]\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:35:01 UTC\",\n    \"id\": \"6b315a55a6ff7d1d5e8dd52e\",\n    \"json_endpoint\": \"https://serpapi.com/searches/Zcvwm_Dj5TiQxesgKgVIwszTONCEupuqzmN-HtEEfCo/6b315a55a6ff7d1d5e8dd52e.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/Zcvwm_Dj5TiQxesgKgVIwszTONCEupuqzmN-HtEEfCo/6b315a55a6ff7d1d5e8dd52e.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/Zcvwm_Dj5TiQxesgKgVIwszTONCEupuqzmN-HtEEfCo/6b315a55a6ff7d1d5e8dd52e.prettify\",\n    \"processed_at\": \"2026-12-27 18:35:01 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/Zcvwm_Dj5TiQxesgKgVIwszTONCEupuqzmN-HtEEfCo/6b315a55a6ff7d1d5e8dd52e.html\",\n    \"status\": \"Success\",\n    \"tesco_product_url\": \"https://www.tesco.com/shop/en-GB/products/254656543\",\n    \"total_time_taken\": 0.96\n  },\n  \"search_parameters\": {\n    \"engine\": \"tesco_product\",\n    \"product_id\": \"254656543\",\n    \"tesco_domain\": \"tesco.com\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `product_results.title` | The full commercial name of the product. |\n| `product_results.extracted_price` | The numeric sales price of the product. |\n| `product_results.price_unit` | The standard price per unit volume or weight. |\n| `product_results.categories[]` | A category level classifying the product within Tesco catalog navigation. |\n| `product_results.nutrition.rows[].name` | The nutrient name displayed in the product nutrition breakdown table. |\n| `product_results.rating` | The average customer star rating for the product. |\n| `reviews_results.ratings[].count` | The total number of customer reviews submitted for a specific star rating level. |\n| `reviews_results.reviews[].text` | The written content of an individual customer review. |\n\n## Notes\n\n- The product_id corresponds to the numeric string located at the end of a standard Tesco product page URL.\n- Available tesco_domain values cover online stores in the United Kingdom, Ireland, Czech Republic, Hungary, and Slovakia.\n- Specifying a seller_id retrieves an offer from that merchant, or falls back to the default listing seller if unavailable.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tesco/product",
+  "created_at": "2026-12-27T18:19:27.214Z"
+}

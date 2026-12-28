@@ -1,0 +1,57 @@
+{
+  "name": "thumbtack/search",
+  "display_name": "Thumbtack Pro Search",
+  "type": "api",
+  "vendor": "Thumbtack",
+  "vendor_slug": "thumbtack",
+  "description": "Search for local service professionals and businesses on Thumbtack by service keyword and ZIP Code. Returns matching vendor listings with hire metrics, ratings, review snippets, and response times.",
+  "tags": [
+    "api",
+    "thumbtack",
+    "local-business"
+  ],
+  "capabilities": [
+    "api",
+    "thumbtack",
+    "local-business"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/thumbtack/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q",
+      "zip_code"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "house cleaning",
+        "description": "Parameter defines the service or project to find pros for. You can use anything that you would use in a regular Thumbtack search (e.g., house cleaning, plumber, or my kitchen sink is leaking). **Like Thumbtack's Find a pro button, the search is for the first service Thumbtack's search bar suggests for the query (e.g., Sink or Faucet Repair for my kitchen sink is leaking), shown in search_information.query_displayed.**"
+      },
+      "zip_code": {
+        "type": "string",
+        "example": "10001",
+        "description": "Parameter defines the US ZIP Code where the project is (e.g., 10001). Thumbtack shows the pros who serve this area."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Thumbtack Pro Search API\n\nThis endpoint returns vendor listings from Thumbtack based on a project query and a geographic area. Users provide a search phrase and a standard US ZIP Code to retrieve relevant professionals serving that location. Each result includes provider identity details, customer ratings, response speed, and featured feedback.\n\n## Use cases\n\n- Compare response speeds and hire volumes across local service providers.\n- Monitor competitor ratings and customer review highlights within specific postal codes.\n- Aggregate qualified local contractor candidates for home maintenance and repairs.\n- Evaluate market coverage and pricing badges for home service categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/thumbtack/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"house cleaning\", \"zip_code\": \"10001\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the service or project to find pros for. You can use anything that you would use in a regular Thumbtack search (e.g., house cleaning, plumber, or my kitchen sink is leaking). **Like Thumbtack's Find a pro button, the search is for the first service Thumbtack's search bar suggests for the query (e.g., Sink or Faucet Repair for my kitchen sink is leaking), shown in search_information.query_displayed.** |\n| `zip_code` | string | Yes | Parameter defines the US ZIP Code where the project is (e.g., 10001). Thumbtack shows the pros who serve this area. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"organic_results\": [\n    {\n      \"badge\": \"Top Pro\",\n      \"category_id\": \"219264413294461288\",\n      \"highlights\": [\n        \"103 hires on Thumbtack\"\n      ],\n      \"hires\": 103,\n      \"link\": \"https://www.thumbtack.com/ny/new-york/house-cleaning/cleaning-chief/service/539925233317175305\",\n      \"rating\": 4.8,\n      \"rating_text\": \"Great\",\n      \"response_time\": \"Responds in about 1 min\",\n      \"review\": {\n        \"snippet\": \"I was so impressed that he even brought his own house slippers and took off his shoes without me asking!\",\n        \"snippet_highlighted_words\": [\n          \"house\"\n        ],\n        \"text\": \"I was so impressed that he even brought his own house slippers and took off his shoes without me asking! \\n\\nLeo worked magic on my couch, which had stubborn s...\",\n        \"user\": \"Jenelle A.\"\n      },\n      \"reviews\": 170,\n      \"serpapi_link\": \"https://serpapi.com/search.json?category_id=219264413294461288&engine=thumbtack_profile&service_id=539925233317175305&zip_code=10001\",\n      \"service_id\": \"539925233317175305\",\n      \"tags\": [\n        \"Great value\"\n      ],\n      \"thumbnail\": \"https://production-next-images-cdn.thumbtack.com/i/526583348118102018/desktop/standard/400square-legacy\",\n      \"title\": \"Cleaning Chief\"\n    }\n  ],\n  \"search_information\": {\n    \"query_displayed\": \"House Cleaning\"\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:35:06 UTC\",\n    \"id\": \"6b315a5a66900e78231a7c33\",\n    \"json_endpoint\": \"https://serpapi.com/searches/VH19sOXbPiuuVIyBYp5QS3DNGnYWx8Jp2zSc0A1Waw4/6b315a5a66900e78231a7c33.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/VH19sOXbPiuuVIyBYp5QS3DNGnYWx8Jp2zSc0A1Waw4/6b315a5a66900e78231a7c33.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/VH19sOXbPiuuVIyBYp5QS3DNGnYWx8Jp2zSc0A1Waw4/6b315a5a66900e78231a7c33.prettify\",\n    \"processed_at\": \"2026-12-27 18:35:06 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/VH19sOXbPiuuVIyBYp5QS3DNGnYWx8Jp2zSc0A1Waw4/6b315a5a66900e78231a7c33.html\",\n    \"status\": \"Success\",\n    \"thumbtack_url\": \"https://www.thumbtack.com/instant-results/?keyword_pk=102906936611670860&zip_code=10001\",\n    \"total_time_taken\": 0.97\n  },\n  \"search_parameters\": {\n    \"engine\": \"thumbtack\",\n    \"q\": \"house cleaning\",\n    \"zip_code\": \"10001\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].title` | The business or professional name of the service provider. |\n| `organic_results[].service_id` | The unique identifier assigned to the specific service profile on Thumbtack. |\n| `organic_results[].hires` | The total number of confirmed jobs the provider has completed on the platform. |\n| `organic_results[].rating` | The average review score of the provider on a five-point scale. |\n| `organic_results[].response_time` | The average time it takes for the professional to reply to customer inquiries. |\n| `organic_results[].badge` | Platform status badge awarded to the provider, such as Top Pro. |\n| `organic_results[].review.snippet` | A short excerpt from a recent customer review. |\n| `search_information.query_displayed` | The standardized category or search term resolved by Thumbtack from the input query. |\n\n## Notes\n\n- Requires a valid 5-digit US ZIP Code in the zip_code parameter.\n- The search uses the primary service category resolved by Thumbtack from the query string.\n- Results contain an organic_results array with individual service provider profiles and performance metrics.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/thumbtack/search",
+  "created_at": "2026-12-27T18:20:27.331Z"
+}

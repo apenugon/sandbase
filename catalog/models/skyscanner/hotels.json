@@ -1,0 +1,95 @@
+{
+  "name": "skyscanner/hotels",
+  "display_name": "Skyscanner Hotel Search Results",
+  "type": "api",
+  "vendor": "Skyscanner",
+  "vendor_slug": "skyscanner",
+  "description": "Search hotel listings, property details, and partner room rates for specific travel dates using Skyscanner location identifiers.",
+  "tags": [
+    "api",
+    "skyscanner",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "skyscanner",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/skyscanner/hotels"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "entity_id",
+      "check_in_date",
+      "check_out_date"
+    ],
+    "properties": {
+      "gl": {
+        "type": "string",
+        "description": "Parameter defines the Skyscanner market of the search: the country the prices and partners are for (e.g., us (default) for the United States, uk for the United Kingdom, or de for Germany). Skyscanner uses uk, not gb, for the United Kingdom."
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language of the results, as a Skyscanner locale (e.g., en-US for English (United States), de-DE for German, or ja-JP for Japanese). It defaults to the language of the market (en-US in the United States)."
+      },
+      "page": {
+        "type": "string",
+        "description": "Parameter defines the page number of the results, with 35 hotels per page like on Skyscanner (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.)."
+      },
+      "rooms": {
+        "type": "string",
+        "description": "Parameter defines the number of rooms, from 1 (default) to 5. It can't be greater than the number of adults."
+      },
+      "adults": {
+        "type": "string",
+        "description": "Parameter defines the number of adults, from 1 to 10. It defaults to 2."
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the sorting of the results. It defaults to recommended. Available options: recommended - Recommended (default) top_reviews - Top reviews lowest_price - Lowest price highest_price - Highest price most_stars - Most stars fewest_stars - Fewest stars closest - Closest"
+      },
+      "currency": {
+        "type": "string",
+        "description": "Parameter defines the currency of the returned prices (e.g., USD, EUR, or GBP). It defaults to the currency of the market (USD in the United States)."
+      },
+      "entity_id": {
+        "type": "string",
+        "example": "27539733",
+        "description": "Parameter defines the place to search hotels in. It's the ID of a Skyscanner place: a city, a district, an airport, a region, or a country (e.g., 27539733 for Paris, or 27544008 for London). With the ID of a hotel, the hotel comes first, followed by hotels nearby. It's the entity_id of Skyscanner's hotel results URLs. Find place IDs with the [Skyscanner Autocomplete API](https://serpapi.com/skyscanner-autocomplete-api), with type=hotels."
+      },
+      "check_in_date": {
+        "type": "string",
+        "example": "2027-02-10",
+        "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., 2027-01-26)."
+      },
+      "children_ages": {
+        "type": "string",
+        "description": "Parameter defines the age of each child, from 0 to 17. It's a comma-separated list of up to 5 ages (e.g., 5 for one child, or 5,9 for two children)."
+      },
+      "check_out_date": {
+        "type": "string",
+        "example": "2027-02-12",
+        "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., 2027-01-28). It must be later than check_in_date, at most 90 nights after it, and within 2 years from now."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Skyscanner Hotel Search Results API\n\nThis endpoint returns hotel availability, review scores, star classifications, and multi-partner price comparisons for target destinations. Queries require a location entity ID along with check-in and check-out dates. Optional parameters filter by guest counts, room requirements, currency, and result sorting.\n\n## Use cases\n\n- Compare lodging rates across different booking partners for specified dates.\n- Display hotel locations, star classes, and review summaries in travel portals.\n- Track nightly room prices and active discounts across target cities.\n- Locate nearby accommodations surrounding a specific hotel or landmark entity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/skyscanner/hotels\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"entity_id\": \"27539733\", \"check_in_date\": \"2027-02-10\", \"check_out_date\": \"2027-02-12\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `entity_id` | string | Yes | Parameter defines the place to search hotels in. It's the ID of a Skyscanner place: a city, a district, an airport, a region, or a country (e.g., 27539733 for Paris, or 27544008 for London). With the ID of a hotel, the hotel comes first, followed by hotels nearby. It's the entity_id of Skyscanner's hotel results URLs. Find place IDs with the [Skyscanner Autocomplete API](https://serpapi.com/skyscanner-autocomplete-api), with type=hotels. |\n| `gl` | string | No | Parameter defines the Skyscanner market of the search: the country the prices and partners are for (e.g., us (default) for the United States, uk for the United Kingdom, or de for Germany). Skyscanner uses uk, not gb, for the United Kingdom. |\n| `hl` | string | No | Parameter defines the language of the results, as a Skyscanner locale (e.g., en-US for English (United States), de-DE for German, or ja-JP for Japanese). It defaults to the language of the market (en-US in the United States). |\n| `currency` | string | No | Parameter defines the currency of the returned prices (e.g., USD, EUR, or GBP). It defaults to the currency of the market (USD in the United States). |\n| `check_in_date` | string | Yes | Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., 2027-01-26). |\n| `check_out_date` | string | Yes | Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., 2027-01-28). It must be later than check_in_date, at most 90 nights after it, and within 2 years from now. |\n| `adults` | string | No | Parameter defines the number of adults, from 1 to 10. It defaults to 2. |\n| `children_ages` | string | No | Parameter defines the age of each child, from 0 to 17. It's a comma-separated list of up to 5 ages (e.g., 5 for one child, or 5,9 for two children). |\n| `rooms` | string | No | Parameter defines the number of rooms, from 1 (default) to 5. It can't be greater than the number of adults. |\n| `sort_by` | string | No | Parameter defines the sorting of the results. It defaults to recommended. Available options: recommended - Recommended (default) top_reviews - Top reviews lowest_price - Lowest price highest_price - Highest price most_stars - Most stars fewest_stars - Fewest stars closest - Closest |\n| `page` | string | No | Parameter defines the page number of the results, with 35 hotels per page like on Skyscanner (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"properties\": [\n    {\n      \"address\": \"55 Rue Boussingault, 13th Arrondissement , Paris, 75013, France\",\n      \"deal\": \"10% off\",\n      \"discount\": {\n        \"amount\": \"$18\",\n        \"extracted_amount\": 18.0,\n        \"percentage\": 10\n      },\n      \"extracted_hotel_class\": 4,\n      \"extracted_taxes_and_fees\": 51.6,\n      \"gps_coordinates\": {\n        \"latitude\": 48.82590103149414,\n        \"longitude\": 2.3420939445495605\n      },\n      \"highlights\": [\n        \"Near landmarks\"\n      ],\n      \"hotel_class\": \"4 stars\",\n      \"hotel_id\": \"187769991\",\n      \"images\": [\n        {\n          \"original_image\": \"https://content.skyscnr.com/available/2021049673/2021049673_900x756.jpg\",\n          \"thumbnail\": \"https://content.skyscnr.com/available/2021049673/2021049673_300x252.jpg\"\n        }\n      ],\n      \"link\": \"https://www.skyscanner.com/hotels/france/paris-hotels/hotel-b55/ht-187769991?adults=2&checkin=2027-02-10&checkout=2027-02-12&clicked_details_price=77.0&conte...\",\n      \"location\": \"13th Arrondissement , Paris\",\n      \"name\": \"Hôtel B55\",\n      \"offers\": [\n        {\n          \"deal\": \"10% off\",\n          \"discount\": {\n            \"amount\": \"$18\",\n            \"extracted_amount\": 18.0,\n            \"percentage\": 10\n          },\n          \"features\": [\n            \"Non-Refundable\"\n          ],\n          \"link\": \"https://www.skyscanner.com/hotel_deeplink/4.0/US/en-US/USD/h_ct/187769991/2027-02-10/2027-02-12/hotel/hotel/hotels?legacy_provider_id=31&rooms=1&closed_user_...\",\n          \"logo\": \"https://content.skyscnr.com/m/29797997bb9a3517/original/h_ct.png\",\n          \"partner\": \"Trip.com\",\n          \"partner_id\": \"h_ct\",\n          \"rate_per_night\": {\n            \"before_taxes_fees\": \"$77\",\n            \"extracted_before_taxes_fees\": 77.0,\n            \"extracted_lowest\": 77.0,\n            \"extracted_original_lowest\": 86.0,\n            \"extracted_with_taxes_fees\": 102.8,\n            \"lowest\": \"$77\",\n            \"original_lowest\": \"$86\",\n            \"with_taxes_fees\": \"$103\"\n          },\n          \"room\": \"Double room\",\n          \"total_rate\": {\n            \"before_taxes_fees\": \"$154\",\n            \"extracted_before_taxes_fees\": 154.0,\n            \"extracted_lowest\": 154.0,\n            \"extracted_original_lowest\": 172.0,\n            \"extracted_with_taxes_fees\": 205.6,\n            \"lowest\": \"$154\",\n            \"original_lowest\": \"$172\",\n            \"with_taxes_fees\": \"$206\"\n          }\n        }\n      ],\n      \"rate_per_night\": {\n        \"before_taxes_fees\": \"$77\",\n        \"extracted_before_taxes_fees\": 77.0,\n        \"extracted_lowest\": 77.0,\n        \"extracted_original_lowest\": 86.0,\n        \"extracted_with_taxes_fees\": 102.8,\n        \"lowest\": \"$77\",\n        \"original_lowest\": \"$86\",\n        \"with_taxes_fees\": \"$103\"\n      },\n      \"rating\": 4.4,\n      \"rating_description\": \"Very Good\",\n      \"rating_provider\": \"skyscanner\",\n      \"reviews\": 283,\n      \"taxes\": [\n        {\n          \"extracted_price\": 15.4,\n          \"name\": \"Value Added Tax\",\n          \"price\": \"$15\"\n        }\n      ],\n      \"taxes_and_fees\": \"$52\",\n      \"total_rate\": {\n        \"before_taxes_fees\": \"$154\",\n        \"extracted_before_taxes_fees\": 154.0,\n        \"extracted_lowest\": 154.0,\n        \"extracted_original_lowest\": 172.0,\n        \"extracted_with_taxes_fees\": 205.6,\n        \"lowest\": \"$154\",\n        \"original_lowest\": \"$172\",\n        \"with_taxes_fees\": \"$206\"\n      },\n      \"type\": \"hotels\"\n    }\n  ],\n  \"search_information\": {\n    \"destination\": \"Paris\",\n    \"total_results\": 2636\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:38 UTC\",\n    \"id\": \"6b315a3e3eba3d2a351c568f\",\n    \"json_endpoint\": \"https://serpapi.com/searches/XGc_W5izK1BojHkxI2x1QFyY-RJfwt3bzdxKVbmPjPc/6b315a3e3eba3d2a351c568f.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/XGc_W5izK1BojHkxI2x1QFyY-RJfwt3bzdxKVbmPjPc/6b315a3e3eba3d2a351c568f.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/XGc_W5izK1BojHkxI2x1QFyY-RJfwt3bzdxKVbmPjPc/6b315a3e3eba3d2a351c568f.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:38 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/XGc_W5izK1BojHkxI2x1QFyY-RJfwt3bzdxKVbmPjPc/6b315a3e3eba3d2a351c568f.html\",\n    \"skyscanner_hotels_url\": \"https://www.skyscanner.com/hotels/search?entity_id=27539733&checkin=2027-02-10&checkout=2027-02-12&adults=2&rooms=1\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 10.77\n  },\n  \"search_parameters\": {\n    \"adults\": 2,\n    \"check_in_date\": \"2027-02-10\",\n    \"check_out_date\": \"2027-02-12\",\n    \"currency\": \"USD\",\n    \"engine\": \"skyscanner_hotels\",\n    \"entity_id\": \"27539733\",\n    \"gl\": \"us\",\n    \"hl\": \"en-US\",\n    \"rooms\": 1\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?adults=2&check_in_date=2027-02-10&check_out_date=2027-02-12&currency=USD&engine=skyscanner_hotels&entity_id=27539733&gl=us&hl...\",\n    \"other_pages\": {\n      \"2\": \"https://serpapi.com/search.json?adults=2&check_in_date=2027-02-10&check_out_date=2027-02-12&currency=USD&engine=skyscanner_hotels&entity_id=27539733&gl=us&hl...\",\n      \"3\": \"https://serpapi.com/search.json?adults=2&check_in_date=2027-02-10&check_out_date=2027-02-12&currency=USD&engine=skyscanner_hotels&entity_id=27539733&gl=us&hl...\",\n      \"76\": \"https://serpapi.com/search.json?adults=2&check_in_date=2027-02-10&check_out_date=2027-02-12&currency=USD&engine=skyscanner_hotels&entity_id=27539733&gl=us&hl...\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `properties[].hotel_id` | Unique identifier for the property on Skyscanner. |\n| `properties[].name` | Name of the hotel or lodging property. |\n| `properties[].address` | Full physical street address of the property. |\n| `properties[].hotel_class` | Star classification assigned to the hotel. |\n| `properties[].rating` | Average review score given by guests on a five-point scale. |\n| `properties[].gps_coordinates.latitude` | Geographic latitude coordinate for the property. |\n| `properties[].offers[].partner` | Name of the booking provider offering the listed rate. |\n| `properties[].offers[].rate_per_night.lowest` | Lowest available nightly rate from the specified partner. |\n| `properties[].total_rate.with_taxes_fees` | Total estimated stay cost including calculated taxes and fees. |\n\n## Notes\n\n- Dates must use the YYYY-MM-DD format, with the stay duration spanning at most 90 nights within a two-year forward window.\n- Each response page returns up to 35 lodging properties.\n- Destination queries require a valid Skyscanner place or hotel identifier for the entity_id parameter.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/skyscanner/hotels",
+  "created_at": "2026-12-27T18:17:30.42Z"
+}

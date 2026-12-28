@@ -1,0 +1,63 @@
+{
+  "name": "xiaohongshu/followers-list",
+  "display_name": "Xiaohongshu User Follower List",
+  "type": "api",
+  "vendor": "Xiaohongshu",
+  "vendor_slug": "xiaohongshu",
+  "description": "List followers of a specified Xiaohongshu account using a user ID or profile URL. Returns follower profile information, note counts, and audience metrics.",
+  "tags": [
+    "api",
+    "xiaohongshu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "xiaohongshu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xiaohongshu/followers-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "example": "59dcceac20e88f3035edb060",
+        "description": "Whose followers to list: the 24-character user_id that profile or search_users returns, or a profile link https://www.xiaohongshu.com/user/profile/<ID>. Many accounts hide their follower list; the result is then empty with empty_reason followers_list_hidden."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. A page usually holds 19 to 20 people and is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008334)",
+    "formula_variables": [],
+    "reference_price": 0.008334,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008334
+      }
+    ]
+  },
+  "readme": "# Xiaohongshu User Follower List API\n\nThis endpoint retrieves the public followers for a target Xiaohongshu account. It requires a 24-character user ID or a valid profile link, and supports cursor-based pagination. Results contain follower profiles, usernames, note counts, and follower statistics.\n\n## Use cases\n\n- Analyze audience overlap and community composition across competing creator profiles.\n- Identify engaged users and potential micro-influencers within a creator's audience.\n- Evaluate follower authenticity and quality by inspecting individual note counts and follower metrics.\n- Collect follower profiles to study demographic patterns in specific content categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xiaohongshu/followers-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"59dcceac20e88f3035edb060\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | Whose followers to list: the 24-character user_id that profile or search_users returns, or a profile link https://www.xiaohongshu.com/user/profile/<ID>. Many accounts hide their follower list; the result is then empty with empty_reason followers_list_hidden. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. A page usually holds 19 to 20 people and is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"followers_list\",\n  \"count\": 18,\n  \"next_page_token\": \"pt1.aKUpiQKMmjOtHdqCKgebjbhc0Vi1wv5MNltBSMlT36VSq57tiHm3hSYG_Z0VxAsYA3lGGrfXecNZHkdzPlAM4UscodQeLqSDWd6TymZlVLhEXgaYgENYNRwEIwZ2wM1lWq65iN0P2OvsSR1jF6KGTpLNf...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"xiaohongshu\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://sns-avatar-qc-ae.rednotecdn.com/avatar/1040g2jo31in401dkha005pillpe0u6jgkff37k8?imageView2/2/w/80/format/jpg\",\n      \"follower_count\": 42,\n      \"next_page_token\": \"pt1.aKUpiQKMmjOtHdqCKgebjbhc0Vi1wv5MNltBSMlT36VSq57tiHm3hSYG_Z0VxAsYA3lGGrfXecNZHkdzPlAM4UscodQeLqSDWd6TymZlVLhEXgaYgENYNRwEIwZ2wM1lWq65iN0P2OvsSR1jF6KGTpLNf...\",\n      \"nickname\": \"独自.\",\n      \"note_count\": 7,\n      \"of_user\": \"59dcceac20e88f3035edb060\",\n      \"platform\": \"xiaohongshu\",\n      \"url\": \"https://www.xiaohongshu.com/user/profile/6655ae5c0000000003031a70\",\n      \"user_id\": \"6655ae5c0000000003031a70\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of follower records returned in the current page. |\n| `next_page_token` | Cursor token passed into subsequent requests to retrieve the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of followers are available. |\n| `results[].user_id` | Unique 24-character identifier of the follower account. |\n| `results[].nickname` | Display name of the follower account. |\n| `results[].avatar_url` | Direct URL to the follower's profile picture. |\n| `results[].follower_count` | Total count of followers that this user has. |\n| `results[].note_count` | Total number of posts or notes shared by this follower. |\n| `results[].url` | Full URL to the follower's Xiaohongshu web profile. |\n| `results[].of_user` | Target user ID whose follower list is being inspected. |\n\n## Notes\n\n- Accepts either a raw 24-character user ID or a full Xiaohongshu profile link as the user_id parameter.\n- To retrieve subsequent pages, provide the next_page_token value into page_token on the next request without altering user_id.\n- Accounts with private or hidden follower settings return an empty results array with the stop reason followers_list_hidden.\n- Each standard page returns approximately 18 to 20 follower records.\n\n## Pricing\n\n$0.008334 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xiaohongshu/followers-list",
+  "created_at": "2026-12-27T14:31:19.917Z"
+}

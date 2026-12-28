@@ -1,0 +1,67 @@
+{
+  "name": "google-play/app-data-safety",
+  "display_name": "Google Play App Data Safety",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "Get the declared data safety disclosures, privacy policies, and developer contact details for an Android application using its package name.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/app-data-safety"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_id"
+    ],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "example": "com.whatsapp",
+        "description": "The Android package name from the ?id= value of a Play Store URL, such as com.example.app. It is not an Apple App Store numeric ID. Pass the package name, not the full Play URL."
+      },
+      "country": {
+        "type": "string",
+        "description": "Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "language": {
+        "type": "string",
+        "description": "Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# Google Play App Data Safety API\n\nThis endpoint returns the self-declared data collection and sharing disclosures for a Google Play application, including security practices and developer contact information. It requires an Android package name passed as the app identifier. Optional parameters allow selecting the store country and response language.\n\n## Use cases\n\n- Audit competitor apps for third-party data collection and sharing practices.\n- Monitor developer compliance with privacy regulations across different regional storefronts.\n- Verify whether an app discloses in-transit encryption and options for users to request account data erasure.\n- Extract developer legal identities, websites, and official contact information for vendor risk assessments.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/app-data-safety\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_id\": \"com.whatsapp\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_id` | string | Yes | The Android package name from the ?id= value of a Play Store URL, such as com.example.app. It is not an Apple App Store numeric ID. Pass the package name, not the full Play URL. |\n| `country` | string | No | Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted. |\n| `language` | string | No | Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"app_data_safety\",\n  \"platform\": \"google_play\",\n  \"results\": {\n    \"app_id\": \"com.whatsapp\",\n    \"collected_at\": \"2026-12-27T14:51:40+00:00\",\n    \"collected_data\": [\n      {\n        \"category\": \"Contacts\",\n        \"data_type\": \"Contacts\",\n        \"is_optional\": true,\n        \"purposes_label\": \"App functionality, Fraud prevention, security, and compliance\"\n      }\n    ],\n    \"collected_data_label\": \"Data collected\",\n    \"collects_data\": true,\n    \"developer\": \"WhatsApp LLC\",\n    \"developer_address\": \"1 Meta Way\\nMenlo Park, CA 94025-1444\\nUnited States\",\n    \"developer_email\": \"android@support.whatsapp.com\",\n    \"developer_id\": \"5191370068110375942\",\n    \"developer_legal_name\": \"Meta Platforms, Inc.\",\n    \"developer_phone\": \"+1 650-853-1300\",\n    \"developer_website\": \"http://www.whatsapp.com/\",\n    \"icon_url\": \"https://play-lh.googleusercontent.com/Gqxk4T0uZsDwFp07DE-508hkyvcNmgFuRwPiwTEfF7D7OzGv1FdHDzEyMxNsSBZLOJlGpe3ULvVM2RgrRAlBqA\",\n    \"name\": \"WhatsApp\",\n    \"platform\": \"google_play\",\n    \"privacy_policy\": \"https://www.whatsapp.com/legal/privacy-policy\",\n    \"security_practices\": [\n      {\n        \"description\": \"Your data is transferred over a secure connection\",\n        \"title\": \"Data is encrypted in transit\"\n      }\n    ],\n    \"shared_data\": [],\n    \"shared_data_label\": \"No data shared with third parties\",\n    \"shares_data\": false,\n    \"url\": \"https://play.google.com/store/apps/datasafety?id=com.whatsapp\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.app_id` | The Android package identifier for the application. |\n| `results.collects_data` | Indicates whether the developer declared that the application collects user data. |\n| `results.shares_data` | Indicates whether the developer declared that the application shares user data with third parties. |\n| `results.collected_data[].category` | The high-level category of user information gathered by the application. |\n| `results.collected_data[].data_type` | The specific type of data collected within the category. |\n| `results.collected_data[].is_optional` | Indicates whether providing this data type is optional for the user. |\n| `results.collected_data[].purposes_label` | The declared reasons and use cases for gathering this data. |\n| `results.security_practices[].title` | The title of a declared security practice, such as encryption in transit. |\n| `results.privacy_policy` | The direct web link to the developer's official privacy policy. |\n| `results.developer_legal_name` | The registered legal entity name associated with the app developer account. |\n\n## Notes\n\n- Pass only the Android package name (such as com.whatsapp) into app_id, not a full URL or numeric store identifier.\n- The collects_data and shares_data fields are absent when a developer has not filled out a data safety declaration.\n- The country parameter specifies the regional storefront, while the language parameter controls localized labels and text strings.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/app-data-safety",
+  "created_at": "2026-12-27T13:08:50.331Z"
+}

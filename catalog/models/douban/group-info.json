@@ -1,0 +1,59 @@
+{
+  "name": "douban/group-info",
+  "display_name": "Douban Group Details",
+  "type": "api",
+  "vendor": "Douban",
+  "vendor_slug": "douban",
+  "description": "Retrieve public profile information, community metrics, and metadata for a Douban group using its numeric ID or web URL.",
+  "tags": [
+    "api",
+    "douban",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "douban",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douban/group-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "group_id"
+    ],
+    "properties": {
+      "group_id": {
+        "type": "string",
+        "example": "692275",
+        "description": "A Douban group: its numeric ID (692275 in douban.com/group/692275) or the group link https://www.douban.com/group/692275/. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Douban Group Details API\n\nThis endpoint returns detailed profile data for a specific Douban group, including its title, rules, tags, and member statistics. It requires either the numeric group ID or the full group link as input. Callers receive structured details about the community's size, discussion volume, and public configuration.\n\n## Use cases\n\n- Track community growth metrics such as member counts and post totals over time.\n- Inspect group rules and descriptions to classify Douban community topics.\n- Retrieve community branding assets including slogans, avatars, and custom member titles.\n- Map topic networks across Douban using assigned group tags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douban/group-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"group_id\": \"692275\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group_id` | string | Yes | A Douban group: its numeric ID (692275 in douban.com/group/692275) or the group link https://www.douban.com/group/692275/. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"group_info\",\n  \"platform\": \"douban\",\n  \"results\": {\n    \"avatar_url\": \"https://img3.doubanio.com/view/group/medium/public/fba9d0e979eecd2.jpg\",\n    \"collected_at\": \"2026-12-27T18:13:51+00:00\",\n    \"created_at\": \"2020-05-07T02:31:32+00:00\",\n    \"description\": \"简称：村组。\\n\\n我们喜欢村庄\\n\\n村庄是距离大自然最近的定居栖息地\\n\\n咱们村组的气质，就是自然生长，淳朴淡泊\\n\\n……\\n\\n⚠️ 禁止租赁交友征询等各类广告帖。一律删。\\n\\n⚠️ 村组崇尚简约清静，不轻易加诸繁多村规，高度依靠自觉。\\n\\n广大村民请以分享村庄见闻感思为要，切莫私事扰众。\\n\\n⚠️ 活动申请：okfire@qq...\",\n    \"id\": \"692275\",\n    \"member_count\": 92105,\n    \"member_name\": \"村里的\",\n    \"name\": \"村庄爱好者\",\n    \"platform\": \"douban\",\n    \"post_count\": 7515,\n    \"slogan\": \"村庄永不遥远\",\n    \"tags\": [\n      \"村景\"\n    ],\n    \"url\": \"https://www.douban.com/group/692275/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier of the Douban group. |\n| `results.name` | Display title of the group. |\n| `results.description` | Full text of the group's profile description and community rules. |\n| `results.member_count` | Total number of users belonging to the group. |\n| `results.post_count` | Total number of discussion threads recorded in the group. |\n| `results.member_name` | Custom title assigned to group members by the community. |\n| `results.slogan` | Community motto or tagline displayed on the profile. |\n| `results.tags[]` | Classification tag associated with the group. |\n| `results.created_at` | Timestamp marking when the group was initially established. |\n\n## Notes\n\n- The group_id parameter accepts either the numeric ID string or the full URL path.\n- Unrecognized URL variations and malformed identifiers return an error.\n- Timestamps are returned in ISO 8601 UTC format.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douban/group-info",
+  "created_at": "2026-12-27T12:55:33.007Z"
+}

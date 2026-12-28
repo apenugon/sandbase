@@ -1,0 +1,73 @@
+{
+  "name": "kalshi/series",
+  "display_name": "Kalshi Series Directory",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "List Kalshi market series with their recurrence frequencies, tags, and resolution sources. Filter by category and adjust the maximum number of items returned.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/series"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 200,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 200). Billed per block of 200 rows."
+      },
+      "category": {
+        "type": "string",
+        "description": "Keep one category, as Kalshi writes it, such as Economics, Politics or Sports."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 200) * 1.0)) / 200.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.0045
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Kalshi Series Directory API\n\nThis endpoint returns up to 200 Kalshi series, detailing contract titles, category tags, and official resolution sources. Users can specify a single category to narrow down the listing or adjust the row limit. All request parameters are optional.\n\n## Use cases\n\n- Identify the external data sources and URLs used to resolve contract outcomes.\n- Categorize series by recurrence schedules such as annual, custom, or one-off events.\n- Retrieve regulatory certification document links for specific trading lines.\n- Filter available series across specific sectors like Economics, Politics, or Entertainment.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/series\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Keep one category, as Kalshi writes it, such as Economics, Politics or Sports. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 200). Billed per block of 200 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"series\",\n  \"count\": 200,\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"category\": \"Politics\",\n      \"contract_url\": \"https://assets.kalshi.com/regulatory/product-certifications/ZYNBAN.pdf\",\n      \"frequency\": \"custom\",\n      \"platform\": \"kalshi\",\n      \"rank\": 1,\n      \"series_ticker\": \"ZYNBAN\",\n      \"settlement_sources\": [\n        {\n          \"name\": \"Bloomberg\",\n          \"url\": \"https://www.bloomberg.com/\"\n        }\n      ],\n      \"tags\": [\n        \"Culture war\"\n      ],\n      \"title\": \"Zyn ban in the United States\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of series items returned in the current response. |\n| `results[].category` | Topic category assigned to the series, such as Politics or Economics. |\n| `results[].contract_url` | Direct link to the regulatory product certification document. |\n| `results[].frequency` | Interval at which the series repeats, such as annual, custom, or one_off. |\n| `results[].series_ticker` | Unique ticker symbol identifying the series. |\n| `results[].settlement_sources[].name` | Entity or organization providing the resolution data. |\n| `results[].settlement_sources[].url` | Web address for the specific source data used to settle the contracts. |\n| `results[].tags[]` | Subject keyword associated with the series. |\n| `results[].title` | Full title describing the subject matter of the series. |\n\n## Notes\n\n- The limit parameter accepts integer values from 1 to 200, with a default of 200.\n- The category parameter requires exact text matching against Kalshi naming conventions, such as Economics, Politics, or Sports.\n- If a category has no active series, the results array returns empty.\n\n## Pricing\n\n$0.0045 per block of 200 rows: the default 200 rows cost $0.0045, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/series",
+  "created_at": "2026-12-27T17:53:05.468Z"
+}

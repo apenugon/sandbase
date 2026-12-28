@@ -1,0 +1,68 @@
+{
+  "name": "ai-models/cloud-vendors",
+  "display_name": "AI Models Cloud Platform Directory",
+  "type": "api",
+  "vendor": "AI Models",
+  "vendor_slug": "ai-models",
+  "description": "List AI cloud platforms with model counts by capability and input token cost metrics. Filter by provider keyword and sort by model inventory or name.",
+  "tags": [
+    "api",
+    "ai-models",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "ai-models",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ai-models/cloud-vendors"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort by model_count (default), chat_count or name."
+      },
+      "order": {
+        "type": "string",
+        "description": "desc (default) or asc."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Part of a name or identifier, such as deep or cloud. Optional."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# AI Models Cloud Platform Directory API\n\nThis endpoint returns cloud platforms that host artificial intelligence models along with breakdowns of model types such as chat, vision, and reasoning. It provides the minimum and average input rates per million tokens for each platform. Queries accept optional keyword filtering, sorting options, and pagination tokens.\n\n## Use cases\n\n- Compare available model counts across different cloud hosting providers.\n- Find platforms offering vision or reasoning models.\n- Evaluate minimum and average input token rates across infrastructure providers.\n- Look up specific cloud platforms by name or partial identifier.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ai-models/cloud-vendors\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Part of a name or identifier, such as deep or cloud. Optional. |\n| `order` | string | No | desc (default) or asc. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `sort` | string | No | Sort by model_count (default), chat_count or name. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cloud_vendors\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.gEVO_Mmxv-zCMJ7Eqqoq9jEdL1D8wHhCqvxXqlODZv1Ose3IWzFOjHFu2LUAUYXAA_z41FGKo8_MJ6axw4IDD8EkBwxJJ93PwpVM5_P_ZaZSwdVntolrGx42rGMvVVyi6ZfD78Dp90hq69ngzLE-VGHdE...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ai_models\",\n  \"results\": [\n    {\n      \"attribution\": \"LiteLLM Model Prices & Context Window Catalog (https://github.com/BerriAI/litellm), licensed under the MIT License.\",\n      \"avg_input_price_per_m\": 1.316667,\n      \"chat_count\": 1,\n      \"collected_at\": \"2026-12-27T14:44:47+00:00\",\n      \"deprecated_count\": 36,\n      \"embedding_count\": 0,\n      \"license\": \"MIT\",\n      \"min_input_price_per_m\": 0.4,\n      \"model_count\": 1134,\n      \"platform\": \"ai_models\",\n      \"provider_id\": \"fal_ai\",\n      \"rank\": 1,\n      \"reasoning_count\": 1,\n      \"source\": \"litellm\",\n      \"total_count\": 173,\n      \"vision_count\": 490\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].provider_id` | Unique identifier for the cloud platform. |\n| `results[].model_count` | Total number of cataloged models offered by the platform. |\n| `results[].chat_count` | Count of chat-oriented models hosted on the platform. |\n| `results[].vision_count` | Count of vision-capable models hosted on the platform. |\n| `results[].reasoning_count` | Count of reasoning-capable models hosted on the platform. |\n| `results[].min_input_price_per_m` | Lowest input rate in US dollars per million tokens for models on this platform. |\n| `results[].avg_input_price_per_m` | Average input rate in US dollars per million tokens across models on this platform. |\n| `next_page_token` | Cursor token passed to subsequent requests to fetch the next page of results. |\n\n## Notes\n\n- Responses contain up to 20 platforms per page.\n- To access subsequent pages, supply the returned next_page_token value as the page_token parameter with other parameters unchanged.\n- Sort results using model_count, chat_count, or name in asc or desc order.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ai-models/cloud-vendors",
+  "created_at": "2026-12-27T12:42:53.606Z"
+}

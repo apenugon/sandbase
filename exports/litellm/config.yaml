@@ -666,6 +666,14 @@ model_list:
     model_info:
       input_cost_per_token: 2e-06
       output_cost_per_token: 1e-05
+  - model_name: moonshotai/kimi-k3.2-flash
+    litellm_params:
+      model: openai/moonshotai/kimi-k3.2-flash
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 3e-07
+      output_cost_per_token: 1.2e-06
   - model_name: openai/gpt-4.1
     litellm_params:
       model: openai/openai/gpt-4.1

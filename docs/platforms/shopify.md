@@ -1,11 +1,12 @@
-# Shopify API: 8 endpoints with pricing and code examples
+# Shopify API: 9 endpoints with pricing and code examples
 
-Call 8 Shopify endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 9 Shopify endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`shopify/catalog-lookup-catalog`](../models/shopify/catalog-lookup-catalog.md) | Look up 1–50 products using product_ids returned by search, or product URLs. | about $0.01 per call |
 | [`shopify/catalog-search-catalog`](../models/shopify/catalog-search-catalog.md) | Search products across Shopify merchants by query, such as trail running shoes under $150. | about $0.01 per call |
+| [`shopify/collections`](../models/shopify/collections.md) | List product collections from any public Shopify store using its domain. | from $0.097188 per run, depending on parameters |
 | [`shopify/product`](../models/shopify/product.md) | Look up one product on any public Shopify store by its handle or product page URL and get title, vendor, type, tags, description, price… | about $0.00085 per call |
 | [`shopify/products`](../models/shopify/products.md) | List the products of any public Shopify store by its domain, a page at a time, with title, vendor, type, tags, price range, sale price,… | about $0.00085 per call |
 | [`shopify/search`](../models/shopify/search.md) | Search one public Shopify store's products by keyword with the store's own search and get its top matches with title, vendor, type, tags,… | about $0.00085 per call |

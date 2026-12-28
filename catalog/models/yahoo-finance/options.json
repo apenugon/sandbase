@@ -1,0 +1,59 @@
+{
+  "name": "yahoo-finance/options",
+  "display_name": "Yahoo Finance Options Chains",
+  "type": "api",
+  "vendor": "Yahoo Finance",
+  "vendor_slug": "yahoo-finance",
+  "description": "Fetch options chain data, including call and put contracts, strike prices, and expiration dates, for a specified stock ticker.",
+  "tags": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-finance/options"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Specifies a single Yahoo Finance ticker symbol (e.g., AAPL) with required exchange suffixes retained. It does not perform full-text company name searches. The history, financials, news, analyst, and options actions process one ticker per request to retrieve historical market data, financial statements, news items, analyst coverage, or options chains."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Yahoo Finance Options Chains API\n\nThis endpoint returns current options contracts for a given ticker symbol. It provides market quotes, implied volatility, strike prices, and open interest for both calls and puts across available expirations. Requests require a single stock ticker symbol.\n\n## Use cases\n\n- Evaluate implied volatility and contract prices for specific strike targets.\n- Identify open interest and trading volume distributions across call and put contracts.\n- Monitor in-the-money status and bid-ask spreads for risk management models.\n- Retrieve available expiration dates to plan options trading strategies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-finance/options\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"AAPL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies a single Yahoo Finance ticker symbol (e.g., AAPL) with required exchange suffixes retained. It does not perform full-text company name searches. The history, financials, news, analyst, and options actions process one ticker per request to retrieve historical market data, financial statements, news items, analyst coverage, or options chains. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"options\",\n  \"platform\": \"yahoo_finance\",\n  \"results\": {\n    \"calls\": [\n      {\n        \"ask\": 81.9,\n        \"bid\": 78.8,\n        \"contract_symbol\": \"AAPL261228C00265000\",\n        \"expiration\": \"2026-12-28T00:00:00+00:00\",\n        \"implied_volatility\": 2.269535576171875,\n        \"in_the_money\": true,\n        \"last_price\": 80.01,\n        \"open_interest\": 0,\n        \"strike\": 265,\n        \"volume\": 22\n      }\n    ],\n    \"expiration_dates\": [\n      \"2026-12-28T00:00:00+00:00\"\n    ],\n    \"platform\": \"yahoo_finance\",\n    \"puts\": [\n      {\n        \"ask\": 0.01,\n        \"bid\": 0,\n        \"contract_symbol\": \"AAPL261228P00265000\",\n        \"expiration\": \"2026-12-28T00:00:00+00:00\",\n        \"implied_volatility\": 1.125004375,\n        \"in_the_money\": false,\n        \"last_price\": 0.1,\n        \"open_interest\": 6,\n        \"strike\": 265,\n        \"volume\": 3\n      }\n    ],\n    \"strikes\": [\n      265\n    ],\n    \"symbol\": \"AAPL\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.symbol` | The equity ticker symbol associated with the options chain. |\n| `results.expiration_dates[]` | List of available contract expiration timestamps formatted as ISO 8601 strings. |\n| `results.strikes[]` | List of available strike prices across the options chain. |\n| `results.calls[].contract_symbol` | Unique identifier code for the call option contract. |\n| `results.calls[].strike` | Strike price of the call option contract. |\n| `results.calls[].last_price` | The most recent trading price recorded for the call contract. |\n| `results.calls[].implied_volatility` | Calculated implied volatility for the call option contract. |\n| `results.calls[].in_the_money` | Boolean indicator showing whether the call option is currently in the money. |\n| `results.puts[].contract_symbol` | Unique identifier code for the put option contract. |\n| `results.puts[].open_interest` | Total number of outstanding put contracts that remain open. |\n\n## Notes\n\n- Input requires an exact ticker symbol string, including any required exchange suffixes.\n- Full-text company name searches are not supported.\n- Trading volume fields may be omitted for contracts with no recorded activity.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-finance/options",
+  "created_at": "2026-12-27T13:44:24.208Z"
+}

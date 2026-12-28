@@ -1,0 +1,72 @@
+{
+  "name": "gov-contracts/uk-tenders",
+  "display_name": "Government Contracts UK Tender Search",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Search UK public procurement notices from Contracts Finder by keyword, date range, or procurement stage.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/uk-tenders"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "stage": {
+        "type": "string",
+        "description": "Stage of the buy: planning, tender or award, first notices only. Leave it out for all, including later changes."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words such as software or cleaning services; every word must appear. A buyer name or CPV code works too. Up to 100 characters. Optional."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last publication day, such as 2026-12-05. Leave it out to reach the newest notices."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First publication day, such as 2026-12-01, no earlier than 2021-01-01. Optional."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Government Contracts UK Tender Search API\n\nThis endpoint returns UK public sector contract notices and awards listed since 2021, ordered from newest to oldest. Users can filter records using search terms, CPV codes, procurement stages, and date windows. Each record includes buyer information, awarded vendors, monetary values, and submission deadlines.\n\n## Use cases\n\n- Track open local council tender opportunities matching specific CPV codes.\n- Identify awarded suppliers and contract amounts for national public sector projects.\n- Monitor procurement notices issued by specific public buyers such as NHS trusts.\n- Export public sector procurement records across custom date windows for market analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/uk-tenders\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `end_date` | string | No | Last publication day, such as 2026-12-05. Leave it out to reach the newest notices. |\n| `keyword` | string | No | Search words such as software or cleaning services; every word must appear. A buyer name or CPV code works too. Up to 100 characters. Optional. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `stage` | string | No | Stage of the buy: planning, tender or award, first notices only. Leave it out for all, including later changes. |\n| `start_date` | string | No | First publication day, such as 2026-12-01, no earlier than 2021-01-01. Optional. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"uk_tenders\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.4P1cHKVb-16LKtzQDX47v9qdaoSpCzX8WfP_kGkxw1Z23yVSB4oR5SDkCCjZ7chse79ZCT16LMT8CHqJ03wv1khYZiHs8YI5_DeRVY_5HuzYSpgTyZs1BlNbQKSS_01gX6A74NDqnTullA79nFfMdsjbS...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"attribution\": \"Contains public sector information from UK Contracts Finder licensed under the Open Government Licence v3.0.\",\n      \"buyer_id\": \"GB-CFS-337928\",\n      \"buyer_name\": \"Watford Borough Council\",\n      \"collected_at\": \"2026-12-27T14:52:12+00:00\",\n      \"cpv_codes\": [\n        \"64110000\"\n      ],\n      \"currency\": \"GBP\",\n      \"deadline_at\": \"2026-08-03T00:00:00+01:00\",\n      \"description\": \"Provision of HYBRID MAIL OFFSITE SOLUTION\",\n      \"license\": \"OGL-UK-3.0\",\n      \"ocid\": \"ocds-b5fd17-b43f4e0f-146c-4202-8627-806c4242c6e3\",\n      \"platform\": \"gov_contracts\",\n      \"published_at\": \"2026-12-24T17:50:03+00:00\",\n      \"rank\": 1,\n      \"release_id\": \"d0be86cf-989d-4af9-8898-2e3c266e9bf5-925585\",\n      \"source\": \"uk_contracts_finder\",\n      \"status\": \"complete\",\n      \"suppliers\": [\n        \"CFH Docmail Ltd\"\n      ],\n      \"tags\": [\n        \"award\"\n      ],\n      \"title\": \"HYBRID MAIL OFFSITE SOLUTION\",\n      \"url\": \"https://www.contractsfinder.service.gov.uk/Notice/d0be86cf-989d-4af9-8898-2e3c266e9bf5\",\n      \"value_amount\": 362664.48\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Title of the procurement notice or contract opportunity. |\n| `results[].buyer_name` | Name of the public organization issuing the tender. |\n| `results[].value_amount` | Total financial value of the contract in the stated currency. |\n| `results[].currency` | Three-letter currency code for the contract value, typically GBP. |\n| `results[].deadline_at` | Submission deadline timestamp for the tender notice. |\n| `results[].cpv_codes[]` | Common Procurement Vocabulary classification code for the goods or services. |\n| `results[].suppliers[]` | Names of winning vendors awarded the contract. |\n| `next_page_token` | Token to pass into the page_token parameter for fetching the next page. |\n\n## Notes\n\n- Results return up to 20 records per call, sorted in descending order by notice date.\n- To retrieve subsequent pages, supply next_page_token as page_token while keeping all other query parameters identical.\n- The start_date and end_date fields require YYYY-MM-DD format, with start_date accepting values from 2021-01-01 onwards.\n- The stage filter accepts planning, tender, or award.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/uk-tenders",
+  "created_at": "2026-12-27T13:12:06.189Z"
+}

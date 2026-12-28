@@ -1,0 +1,59 @@
+{
+  "name": "natural-hazards/japan-forecast",
+  "display_name": "Natural Hazards Japan Weather Forecast",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "Retrieve three-day weather, wind, and wave forecasts in Japanese for specific regions across Japan using a six-digit regional code.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/japan-forecast"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "area_code"
+    ],
+    "properties": {
+      "area_code": {
+        "type": "string",
+        "example": "130000",
+        "description": "Six-digit area code such as 130000 for Tokyo, from japan_areas. In japan_forecast, use 014100 for 014030 and 460100 for 460040."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Japan Weather Forecast API\n\nThis endpoint provides regional meteorological forecasts across Japan, covering weather conditions, wind patterns, and wave heights over a three-day period. It accepts a six-digit area code representing an administrative region or prefecture. The response groups forecasts by sub-area with timestamped textual details in Japanese.\n\n## Use cases\n\n- Display three-day local weather summaries on travel itinerary dashboards for Japan.\n- Monitor coastal wave height predictions across regional maritime areas.\n- Track expected wind pattern changes for outdoor operations and scheduling.\n- Integrate localized Japanese weather descriptions into regional logistics tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/japan-forecast\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"area_code\": \"130000\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `area_code` | string | Yes | Six-digit area code such as 130000 for Tokyo, from japan_areas. In japan_forecast, use 014100 for 014030 and 460100 for 460040. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"japan_forecast\",\n  \"platform\": \"natural_hazards\",\n  \"results\": {\n    \"area_code\": \"130000\",\n    \"areas\": [\n      {\n        \"area_code\": \"130010\",\n        \"area_name\": \"東京地方\",\n        \"times\": [\n          \"2026-12-27T17:00:00+09:00\"\n        ],\n        \"waves\": [\n          \"０．５メートル\"\n        ],\n        \"weathers\": [\n          \"晴れ\"\n        ],\n        \"winds\": [\n          \"南西の風　後　北西の風\"\n        ]\n      }\n    ],\n    \"attribution\": \"Source: Japan Meteorological Agency website (https://www.jma.go.jp/). Data processed and formatted by this API.\",\n    \"collected_at\": \"2026-12-27T14:54:04+00:00\",\n    \"license\": \"CC-BY-4.0-compatible\",\n    \"office_name\": \"東京都\",\n    \"office_name_en\": \"Tokyo\",\n    \"platform\": \"natural_hazards\",\n    \"publishing_office\": \"気象庁\",\n    \"report_at\": \"2026-12-27T08:00:00+00:00\",\n    \"source\": \"jma\",\n    \"url\": \"https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.area_code` | The requested primary six-digit regional code. |\n| `results.office_name_en` | The English name of the regional prefecture or administrative office. |\n| `results.report_at` | The UTC timestamp when the forecast report was issued. |\n| `results.areas[].area_name` | The Japanese name of the sub-regional forecast area. |\n| `results.areas[].times[]` | The timestamp corresponding to each forecast period. |\n| `results.areas[].weathers[]` | The predicted weather conditions in Japanese for the matching period. |\n| `results.areas[].winds[]` | The expected wind direction and strength in Japanese for the matching period. |\n| `results.areas[].waves[]` | The forecasted sea wave heights in Japanese for the matching period. |\n\n## Notes\n\n- Requires a six-digit area code string, such as 130000 for Tokyo.\n- Use substitute code 014100 instead of 014030, and 460100 instead of 460040.\n- Forecast entries for weather, wind, and waves are supplied as Japanese text.\n- This data is for informational purposes and is not intended for navigation, flight planning, or evacuation decisions.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/japan-forecast",
+  "created_at": "2026-12-27T13:19:13.866Z"
+}

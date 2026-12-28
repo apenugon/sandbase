@@ -1,0 +1,56 @@
+{
+  "name": "kalshi/combo-events",
+  "display_name": "Kalshi Combo Events",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "List combo events from Kalshi with pagination support. Accepts an optional page token to browse sequential pages of results.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/combo-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009584)",
+    "formula_variables": [],
+    "reference_price": 0.009584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009584
+      }
+    ]
+  },
+  "readme": "# Kalshi Combo Events API\n\nThis endpoint returns combo events available on Kalshi, providing 20 entries per page. Combo events represent bundled or cross-category propositions that do not appear in the standard events endpoint. The only input is an optional page token used to navigate across result sets.\n\n## Use cases\n\n- Identify available multi-market combo contracts across political and economic topics.\n- Extract combo event tickers to reference specific bundled market offerings.\n- Index ranked exotic market listings for external analytics dashboards.\n- Monitor new cross-category event additions by scanning the top ranks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/combo-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"combo_events\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.Lv4AXP7IlwHV3368PIszoqE5we-I5OwnvNIlXaSHjSydlBeyT3l2AOSJ-xSXaIu0fm1gPC5fBIdnD4s3YMYnRpWGDQoMFOcRCambb_fTNQ4GVBwrH3dSCZq6D6IGgyFFJeyEzKui3oMiGLnYjR2sPjTUK...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"category\": \"Exotics\",\n      \"event_ticker\": \"KXMVECROSSCATEGORY-S2026ZZZTUDHD3F57BDQW\",\n      \"platform\": \"kalshi\",\n      \"rank\": 1,\n      \"series_ticker\": \"KXMVECROSSCATEGORY\",\n      \"title\": \"Florida Governor winner?\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of combo event records returned in the current response. |\n| `next_page_token` | Opaque cursor string required to retrieve the next page of results. |\n| `pagination.has_more` | True if additional pages are available beyond the current response. |\n| `pagination.page` | Current page number in the active query sequence. |\n| `results[].category` | Category classification for the combo event. |\n| `results[].event_ticker` | Unique ticker identifier for the combo event. |\n| `results[].rank` | Numerical sort rank of the combo event. |\n| `results[].series_ticker` | Identifier of the parent series associated with the combo event. |\n| `results[].title` | Headline question or proposition describing the combo event. |\n\n## Notes\n\n- Each call delivers a maximum of 20 combo events per page.\n- Leave page_token empty for the initial call, then provide the returned next_page_token to fetch subsequent pages.\n- The final page of results contains no next_page_token value.\n\n## Pricing\n\n$0.009584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/combo-events",
+  "created_at": "2026-12-27T17:52:32.267Z"
+}

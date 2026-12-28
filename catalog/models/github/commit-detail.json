@@ -1,0 +1,63 @@
+{
+  "name": "github/commit-detail",
+  "display_name": "GitHub Commit Details",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "Get detailed metadata and file statistics for a specific GitHub commit using a commit URL or a repository identifier and SHA hash.",
+  "tags": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/commit-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "sha": {
+        "type": "string",
+        "description": "The commit's SHA, 7 to 40 characters, when url is a repository."
+      },
+      "url": {
+        "type": "string",
+        "example": "https://github.com/pallets/click/commit/6e1f6d3052b6459fa3e43392d728376c423a7d4c",
+        "description": "A commit link; or a repository link or owner/repo together with sha."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# GitHub Commit Details API\n\nThis endpoint returns commit metadata, author details, parent hashes, and changed file metrics for a specific commit. You can provide either a direct commit URL or supply the repository identifier in the URL field alongside a commit SHA. It lists changed files with line counts and statuses without exposing the underlying source code.\n\n## Use cases\n\n- Tracking repository code churn by inspecting addition and subtraction metrics across specific commits.\n- Auditing author and committer identity details alongside commit timestamps.\n- Identifying which files changed in a commit and whether the file list was truncated.\n- Inspecting parent commit hashes to analyze branch merges and commit ancestry.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/commit-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://github.com/pallets/click/commit/6e1f6d3052b6459fa3e43392d728376c423a7d4c\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A commit link; or a repository link or owner/repo together with sha. |\n| `sha` | string | No | The commit's SHA, 7 to 40 characters, when url is a repository. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"commit_detail\",\n  \"platform\": \"github\",\n  \"results\": {\n    \"additions\": 16,\n    \"author_avatar_url\": \"https://avatars.githubusercontent.com/u/1242887?v=4\",\n    \"author_name\": \"David Lord\",\n    \"author_username\": \"davidism\",\n    \"authored_at\": \"2023-08-17T17:20:12+00:00\",\n    \"branch\": \"main\",\n    \"committed_at\": \"2023-08-17T17:20:12+00:00\",\n    \"committer_username\": \"web-flow\",\n    \"deletions\": 15,\n    \"file_count\": 3,\n    \"files\": [\n      {\n        \"additions\": 1,\n        \"deletions\": 0,\n        \"path\": \"CHANGES.rst\",\n        \"size\": \"0 Bytes\",\n        \"status\": \"MODIFIED\"\n      }\n    ],\n    \"has_more_files\": false,\n    \"parent_shas\": [\n      \"a260ca6fa7675a87dc55c4c79cebad3de2d9ed6d\"\n    ],\n    \"platform\": \"github\",\n    \"repository\": \"pallets/click\",\n    \"sha\": \"6e1f6d3052b6459fa3e43392d728376c423a7d4c\",\n    \"text\": \"completion(fish): add back ; as line endings in fish script (#2570)\",\n    \"url\": \"https://github.com/pallets/click/commit/6e1f6d3052b6459fa3e43392d728376c423a7d4c\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.sha` | The full SHA-1 hash identifier of the commit. |\n| `results.text` | The commit message text. |\n| `results.author_name` | The full name of the commit author. |\n| `results.additions` | Total count of added lines across all changed files. |\n| `results.deletions` | Total count of subtracted lines across all changed files. |\n| `results.files[].path` | The relative file path within the repository. |\n| `results.files[].status` | The change status assigned to the file, such as MODIFIED. |\n| `results.has_more_files` | Indicates whether the commit contains additional changed files omitted from the files array. |\n\n## Notes\n\n- Provide either a full commit URL in url, or supply a repository identifier in url together with a commit hash in sha.\n- The sha parameter accepts partial or full commit hashes ranging from 7 to 40 characters.\n- The response contains file metrics and change statuses, but excludes source code diffs.\n- Large commits set has_more_files to true when only a subset of changed files is returned.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/commit-detail",
+  "created_at": "2026-12-27T13:07:33.67Z"
+}

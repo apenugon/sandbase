@@ -1,0 +1,77 @@
+{
+  "name": "company-registry/finland-search",
+  "display_name": "Company Registry Finnish Company Search",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "Search Finnish companies by name, municipality, or industry classification. Returns company identifiers, operational status, addresses, and registration records.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/finland-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "city": {
+        "type": "string",
+        "description": "A Finnish city such as Helsinki or Espoo."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "Nokia",
+        "description": "Company name or part of it, 1 to 100 characters, such as Siemens. In search, Taiwan, Singapore and the US states need at least 2; record Taiwanese names in Traditional Chinese, as registered. france_search also takes a SIREN or SIRET, and there and in finland_search it can be left out when another condition is given. search_suggest accepts a partial or misspelled name."
+      },
+      "legal_form": {
+        "type": "string",
+        "description": "A Finnish legal form code such as OY (limited company) or OYJ (public limited company). Use it with keyword, city or industry_code."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      },
+      "industry_code": {
+        "type": "string",
+        "description": "Industry code: a French NAF code such as 68.20B, with or without the dot, in france_search and france_nearby; a Finnish TOL code of 2 to 5 digits such as 70100 in finland_search."
+      },
+      "registered_after": {
+        "type": "string",
+        "description": "Only companies registered on or after this date, as YYYY-MM-DD. Use it with keyword, city or industry_code."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.038395)",
+    "formula_variables": [],
+    "reference_price": 0.038395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.038395
+      }
+    ]
+  },
+  "readme": "# Company Registry Finnish Company Search API\n\nSearch Finnish business entities using a company name, city, or TOL industry code. The endpoint returns lists of registered organizations alongside addresses, identification numbers, and official statuses. Optional filters narrow results by legal structure and registration date.\n\n## Use cases\n\n- Verify business identification numbers and corporate status for Finnish vendors.\n- List active enterprises located in a specific Finnish municipality.\n- Filter organizations by their assigned Finnish TOL industry classification code.\n- Check alternative and historical trade names associated with a Finnish company.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/finland-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"Nokia\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | No | A Finnish city such as Helsinki or Espoo. |\n| `industry_code` | string | No | Industry code: a French NAF code such as 68.20B, with or without the dot, in france_search and france_nearby; a Finnish TOL code of 2 to 5 digits such as 70100 in finland_search. |\n| `keyword` | string | No | Company name or part of it, 1 to 100 characters, such as Siemens. In search, Taiwan, Singapore and the US states need at least 2; record Taiwanese names in Traditional Chinese, as registered. france_search also takes a SIREN or SIRET, and there and in finland_search it can be left out when another condition is given. search_suggest accepts a partial or misspelled name. |\n| `legal_form` | string | No | A Finnish legal form code such as OY (limited company) or OYJ (public limited company). Use it with keyword, city or industry_code. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n| `registered_after` | string | No | Only companies registered on or after this date, as YYYY-MM-DD. Use it with keyword, city or industry_code. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"finland_search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.tyMMB1Mi-sra0mI77U_Ty4xH4VGjrxhqcFAP1qYUe3v4yxoB6t8JFg6kXwAuhLkcUXPEVjLYeArDveq8TeDWFkxLWueNr8D0aq6CMYzYg__3ScB9SXWC7mefURMWSaLP5ZsFB8eT2RSsDaUfv4JDwMwTt...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"address\": \"Arkadiankatu 6 00100 HELSINGFORS\",\n      \"city\": \"HELSINGFORS\",\n      \"collected_at\": \"2026-12-27T14:48:14+00:00\",\n      \"company_id\": \"0194099-3\",\n      \"founded_on\": \"1975-01-10\",\n      \"industry\": \"Physiotherapy activities\",\n      \"industry_code\": \"86950\",\n      \"legal_form\": \"Limited company\",\n      \"license\": \"CC BY 4.0\",\n      \"name\": \"Fysios Mehiläinen Oy\",\n      \"other_names\": [\n        \"Fysios Oy\"\n      ],\n      \"platform\": \"company_registry\",\n      \"postal_code\": \"00100\",\n      \"rank\": 1,\n      \"registered_entry_count\": 6,\n      \"source_registry\": \"Finland PRH YTJ Open Data\",\n      \"status\": \"closed\",\n      \"total_count\": 995,\n      \"trade_register_status\": \"4\",\n      \"updated_at\": \"2026-10-22T03:50:01+00:00\",\n      \"url\": \"https://tietopalvelu.ytj.fi/yritys/0194099-3\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Official registered name of the business entity. |\n| `results[].company_id` | Unique Finnish business identity code (Y-tunnus). |\n| `results[].status` | Current operational state, marked as active or closed. |\n| `results[].legal_form` | Corporate structure classification, such as a limited company. |\n| `results[].industry_code` | Standard Finnish TOL industry classification code consisting of 2 to 5 digits. |\n| `results[].city` | Municipality where the business headquarters or main premises reside. |\n| `results[].founded_on` | Date of business establishment in YYYY-MM-DD format. |\n| `next_page_token` | Cursor string passed to page_token to retrieve the subsequent page of results. |\n\n## Notes\n\n- Pass at least one search criterion among keyword, city, or industry_code.\n- Pagination yields up to 20 results per call; pass next_page_token into page_token for subsequent pages.\n- Companies that have ceased operations return with status set to closed.\n- The registered_after parameter requires dates formatted as YYYY-MM-DD.\n\n## Pricing\n\n$0.038395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/finland-search",
+  "created_at": "2026-12-27T12:50:19.329Z"
+}

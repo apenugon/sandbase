@@ -1,0 +1,95 @@
+{
+  "name": "barnes-and-noble/search",
+  "display_name": "Barnes & Noble Product Search",
+  "type": "api",
+  "vendor": "Barnes & Noble",
+  "vendor_slug": "barnes-and-noble",
+  "description": "Search Barnes & Noble for books, eBooks, media, and toys using keywords, titles, authors, or ISBNs. Returns item details including contributors, EANs, formats, and available category filters.",
+  "tags": [
+    "api",
+    "barnes-and-noble",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "barnes-and-noble",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/barnes-and-noble/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "agatha christie",
+        "description": "Parameter defines the search query. You can use anything that you would use in a regular Barnes & Noble search: a title, an author, a keyword, or an ISBN (e.g., agatha christie, The Hobbit, or 9780441013593)."
+      },
+      "age": {
+        "type": "string",
+        "description": "Parameter defines the age range of the products to show (e.g., 0 - 2 Years, 6 - 8 Years, or Teens). The age ranges of a search are in filters of the JSON response. Multiple age ranges can be separated by \\ | \\ | ."
+      },
+      "color": {
+        "type": "string",
+        "description": "Parameter defines the color of the products to show (e.g., Black), for products like journals and accessories. The colors of a search are in filters of the JSON response. Multiple colors can be separated by \\ | \\ | ."
+      },
+      "price": {
+        "type": "string",
+        "description": "Parameter defines the price range of the products to show (e.g., Under $5, $10 - $15, or Over $50). The price ranges of a search are in filters of the JSON response. Multiple price ranges can be separated by \\ | \\ | ."
+      },
+      "rating": {
+        "type": "string",
+        "description": "Parameter defines the minimum average rating of the products to show, from 1 to 5 stars (e.g., 4 for products rated 4 stars and up)."
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the sorting order of the results. It defaults to Top Matches, the most relevant results first. Available options: bestsellers - Bestsellers newest - Newest to Oldest oldest - Oldest to Newest price_low_to_high - Price: Low to High price_high_to_low - Price: High to Low title - Title: A to Z"
+      },
+      "subject": {
+        "type": "string",
+        "description": "Parameter defines the subject of the products to show (e.g., Mystery & Thrillers or Science Fiction & Fantasy). The subjects of a search are in filters of the JSON response. Multiple subjects can be separated by \\ | \\ | ."
+      },
+      "language": {
+        "type": "string",
+        "description": "Parameter defines the language of the products to show (e.g., English or Spanish). The languages of a search are in filters of the JSON response. Multiple languages can be separated by \\ | \\ | ."
+      },
+      "department": {
+        "type": "string",
+        "description": "Parameter defines the department of the products to show (e.g., Books, eBooks & NOOK, Kids' Books, or Toys & Games). The departments of a search are in filters of the JSON response. Multiple departments can be separated by \\ | \\ | ."
+      },
+      "availability": {
+        "type": "string",
+        "description": "Parameter defines the availability of the products to show. Both options can be separated by \\ | \\ | (e.g., in_stock\\ | \\ | pre_order). Available options: in_stock - In stock, ships in 1-2 days pre_order - Pre-Order"
+      },
+      "product_format": {
+        "type": "string",
+        "description": "Parameter defines the format of the products to show (e.g., Hardcover, Paperback, eBook, Audiobook, or Vinyl LP). The formats of a search are in filters of the JSON response. Multiple formats can be separated by \\ | \\ | (e.g., Hardcover\\ | \\ | Paperback)."
+      },
+      "next_page_token": {
+        "type": "string",
+        "description": "Parameter defines the next page token. It is used for retrieving the next page of results. Leave it unset for the first page. Barnes & Noble returns up to 24 results per page. The next page token can be found in the SerpApi JSON response: serpapi_pagination -> next_page_token. It must be used with the same search parameters as the search it comes from. **The token expires 15 minutes after the search it comes from. Expired tokens still work up to page 5, more slowly, as Barnes & Noble's pages are loaded again from the first one. For later pages, redo the search from its first page with no_cache set to true.**"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Barnes & Noble Product Search API\n\nRetrieve catalog listings and search results from Barnes & Noble using a search query, ISBN, author, or title. Results contain item metadata such as titles, contributors, identifiers, series details, and release dates. Optional parameters filter results by format, department, availability, rating, and sort order.\n\n## Use cases\n\n- Looking up book metadata, contributor roles, and EAN identifiers for inventory cataloging.\n- Tracking bestselling titles and sales ranks across specific departments and genres.\n- Monitoring product availability and format variations such as paperback, hardcover, or eBook.\n- Verifying series names and volume numbers for catalog curation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/barnes-and-noble/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"agatha christie\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the search query. You can use anything that you would use in a regular Barnes & Noble search: a title, an author, a keyword, or an ISBN (e.g., agatha christie, The Hobbit, or 9780441013593). |\n| `sort_by` | string | No | Parameter defines the sorting order of the results. It defaults to Top Matches, the most relevant results first. Available options: bestsellers - Bestsellers newest - Newest to Oldest oldest - Oldest to Newest price_low_to_high - Price: Low to High price_high_to_low - Price: High to Low title - Title: A to Z |\n| `availability` | string | No | Parameter defines the availability of the products to show. Both options can be separated by \\ / \\ / (e.g., in_stock\\ / \\ / pre_order). Available options: in_stock - In stock, ships in 1-2 days pre_order - Pre-Order |\n| `department` | string | No | Parameter defines the department of the products to show (e.g., Books, eBooks & NOOK, Kids' Books, or Toys & Games). The departments of a search are in filters of the JSON response. Multiple departments can be separated by \\ / \\ / . |\n| `subject` | string | No | Parameter defines the subject of the products to show (e.g., Mystery & Thrillers or Science Fiction & Fantasy). The subjects of a search are in filters of the JSON response. Multiple subjects can be separated by \\ / \\ / . |\n| `product_format` | string | No | Parameter defines the format of the products to show (e.g., Hardcover, Paperback, eBook, Audiobook, or Vinyl LP). The formats of a search are in filters of the JSON response. Multiple formats can be separated by \\ / \\ / (e.g., Hardcover\\ / \\ / Paperback). |\n| `age` | string | No | Parameter defines the age range of the products to show (e.g., 0 - 2 Years, 6 - 8 Years, or Teens). The age ranges of a search are in filters of the JSON response. Multiple age ranges can be separated by \\ / \\ / . |\n| `price` | string | No | Parameter defines the price range of the products to show (e.g., Under $5, $10 - $15, or Over $50). The price ranges of a search are in filters of the JSON response. Multiple price ranges can be separated by \\ / \\ / . |\n| `rating` | string | No | Parameter defines the minimum average rating of the products to show, from 1 to 5 stars (e.g., 4 for products rated 4 stars and up). |\n| `language` | string | No | Parameter defines the language of the products to show (e.g., English or Spanish). The languages of a search are in filters of the JSON response. Multiple languages can be separated by \\ / \\ / . |\n| `color` | string | No | Parameter defines the color of the products to show (e.g., Black), for products like journals and accessories. The colors of a search are in filters of the JSON response. Multiple colors can be separated by \\ / \\ / . |\n| `next_page_token` | string | No | Parameter defines the next page token. It is used for retrieving the next page of results. Leave it unset for the first page. Barnes & Noble returns up to 24 results per page. The next page token can be found in the SerpApi JSON response: serpapi_pagination -> next_page_token. It must be used with the same search parameters as the search it comes from. **The token expires 15 minutes after the search it comes from. Expired tokens still work up to page 5, more slowly, as Barnes & Noble's pages are loaded again from the first one. For later pages, redo the search from its first page with no_cache set to true.** |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"filters\": [\n    {\n      \"options\": [\n        {\n          \"count\": 5688,\n          \"serpapi_link\": \"https://serpapi.com/search.json?availability=in_stock&engine=barnes_and_noble&q=agatha+christie\",\n          \"text\": \"In stock, ships in 1-2 days\",\n          \"value\": \"in_stock\"\n        }\n      ],\n      \"parameter\": \"availability\",\n      \"title\": \"Availability\"\n    }\n  ],\n  \"organic_results\": [\n    {\n      \"contributors\": [\n        {\n          \"link\": \"https://www.barnesandnoble.com/authors/agatha-christie?contributorId=170686\",\n          \"name\": \"Agatha Christie\",\n          \"role\": \"Author\"\n        }\n      ],\n      \"description\": \"“This is Agatha Christie’s masterpiece, and if she never wrote another word, she’d have still gone down as the Queen.” –LOUISE PENNY, #1 New York Times bests...\",\n      \"ean\": \"9780063221086\",\n      \"format\": \"Paperback\",\n      \"link\": \"https://www.barnesandnoble.com/w/the-murder-of-roger-ackroyd-agatha-christie/1013985735?ean=9780063221086\",\n      \"position\": 1,\n      \"price\": 10.99,\n      \"publication_time_iso8601\": \"2021-12-28T05:00:00Z\",\n      \"sales_rank\": 2711,\n      \"series\": \"Hercule Poirot Series\",\n      \"series_number\": 4,\n      \"thumbnail\": \"https://cdn.shopify.com/s/files/1/0674/5433/7265/files/9780063221086_p0.jpg?v=1766600366\",\n      \"title\": \"The Murder of Roger Ackroyd (Hercule Poirot Series)\",\n      \"work_id\": \"1013985735\"\n    }\n  ],\n  \"search_information\": {\n    \"query_displayed\": \"agatha christie\",\n    \"total_results\": 5800\n  },\n  \"search_metadata\": {\n    \"barnes_and_noble_url\": \"https://www.barnesandnoble.com/search?q=agatha+christie\",\n    \"created_at\": \"2026-12-27 18:33:52 UTC\",\n    \"id\": \"6b315a10136b1a2ea1508717\",\n    \"json_endpoint\": \"https://serpapi.com/searches/QeEgyKP6jbmeZOmtVqGVZL1_8jPfeJwtoTRhVdQcZGU/6b315a10136b1a2ea1508717.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/QeEgyKP6jbmeZOmtVqGVZL1_8jPfeJwtoTRhVdQcZGU/6b315a10136b1a2ea1508717.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/QeEgyKP6jbmeZOmtVqGVZL1_8jPfeJwtoTRhVdQcZGU/6b315a10136b1a2ea1508717.prettify\",\n    \"processed_at\": \"2026-12-27 18:33:52 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/QeEgyKP6jbmeZOmtVqGVZL1_8jPfeJwtoTRhVdQcZGU/6b315a10136b1a2ea1508717.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.51\n  },\n  \"search_parameters\": {\n    \"engine\": \"barnes_and_noble\",\n    \"q\": \"agatha christie\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=barnes_and_noble&next_page_token=1U5hTHicNZDNbpwwFIXVvk6VCMMwClKzKAPMQMamHn6MvYkYQ8D8FAokgNd9lCZd93HapymV2t29R-dcfed--...\",\n    \"next_page_token\": \"1U5hTHicNZDNbpwwFIXVvk6VCMMwClKzKAPMQMamHn6MvYkYQ8D8FAokgNd9lCZd93HapymV2t29R-dcfed--96nRf7-tR-67un3u4_56qks8WRKjGe36pbzwZMsQf93waq4YlZTQoknGNoaWhWFtlg9E6dEF...\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `filters[].parameter` | The query parameter name associated with the filter category. |\n| `organic_results[].title` | The title of the product or book listing. |\n| `organic_results[].ean` | The standard European Article Number or ISBN-13 identifier for the item. |\n| `organic_results[].contributors[].name` | The full name of an author, editor, or other contributor. |\n| `organic_results[].format` | The physical or digital format of the product, such as paperback or hardcover. |\n| `organic_results[].sales_rank` | The numerical sales ranking of the product on the site. |\n| `organic_results[].series` | The name of the series the item belongs to. |\n| `serpapi_pagination.next_page_token` | The pagination token required to fetch the next page of search results. |\n\n## Notes\n\n- Each page returns up to 24 results.\n- Next page tokens expire 15 minutes after the query that generated them.\n- Multiple filter values for parameters such as department, subject, and product format can be joined using two pipe characters (||).\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/barnes-and-noble/search",
+  "created_at": "2026-12-27T18:02:38.493Z"
+}

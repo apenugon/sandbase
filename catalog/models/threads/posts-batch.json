@@ -1,0 +1,70 @@
+{
+  "name": "threads/posts-batch",
+  "display_name": "Threads Posts in Bulk",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Get post details, engagement counts, author metadata, and media links for multiple Threads posts using a list of post URLs.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/posts-batch"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "urls"
+    ],
+    "properties": {
+      "urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "https://www.threads.com/@zuck/post/DfaNgswkQPG"
+        ],
+        "description": "Threads post links for posts_batch, as an array of up to 20 entries; a comma-separated string is not accepted. Record each link as for post_detail. List each post once. A request with an unrecognized entry, a duplicate or more than 20 entries is rejected with a 422. Billed per post; posts not found are listed in missed."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.max(1.0, len(params.urls ?? []) * 1.0))",
+    "formula_variables": [
+      "params.urls"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Posts in Bulk API\n\nThis endpoint retrieves metadata, interaction statistics, author profiles, and attached media for multiple Threads posts in a single request. It requires an array of Threads post URLs and accepts an optional row limit. Responses return text content, timestamps, view counts, and direct links to images or videos.\n\n## Use cases\n\n- Collect interaction statistics such as likes, reposts, and comments across several Threads posts simultaneously.\n- Extract attached image and video links from a list of Threads URLs for content archiving.\n- Monitor author follower counts and verification status across multiple creator posts.\n- Inspect topic categorization and thread structure data for specified Threads posts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/posts-batch\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"urls\": [\"https://www.threads.com/@zuck/post/DfaNgswkQPG\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `urls` | array<string> | Yes | Threads post links for posts_batch, as an array of up to 20 entries; a comma-separated string is not accepted. Record each link as for post_detail. List each post once. A request with an unrecognized entry, a duplicate or more than 20 entries is rejected with a 422. Billed per post; posts not found are listed in missed. |\n| `limit` | integer | No | The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"posts_batch\",\n  \"count\": 1,\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://scontent.cdninstagram.com/v/t51.82787-19/825322135_17989325280103224_1252773933700107438_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&ig_cache_key=GJdq...\",\n      \"author_badge\": {\n        \"type\": \"MEMBER\"\n      },\n      \"author_follower_count\": 6510279,\n      \"author_id\": \"63055343223\",\n      \"author_is_private\": false,\n      \"author_is_verified\": true,\n      \"author_name\": \"Mark Zuckerberg\",\n      \"author_username\": \"zuck\",\n      \"code\": \"DfaNgswkQPG\",\n      \"comment_count\": 585,\n      \"counts_hidden\": false,\n      \"fediverse_like_count\": 0,\n      \"fediverse_reply_count\": 0,\n      \"id\": \"4024588638696309702\",\n      \"image_count\": 2,\n      \"image_urls\": [\n        \"https://scontent.cdninstagram.com/v/t51.82787-15/885671063_17996255874103224_4387771183586852277_n.webp?_nc_cat=100&ig_cache_key=NDAyNDU4ODE5NDc1Nzg2NjY4MQ%3...\"\n      ],\n      \"input\": \"https://www.threads.com/@zuck/post/DfaNgswkQPG\",\n      \"is_edited\": false,\n      \"is_federated\": true,\n      \"is_paid_partnership\": false,\n      \"is_pinned\": false,\n      \"is_reply\": false,\n      \"is_spoiler\": false,\n      \"language\": \"en\",\n      \"like_count\": 2716,\n      \"media\": [\n        {\n          \"alt_text\": \"Photo by Mark Zuckerberg on November 06, 2026. May be an image of grill, pork and text.\",\n          \"height\": 2048,\n          \"type\": \"image\",\n          \"url\": \"https://scontent.cdninstagram.com/v/t51.82787-15/885671063_17996255874103224_4387771183586852277_n.webp?_nc_cat=100&ig_cache_key=NDAyNDU4ODE5NDc1Nzg2NjY4MQ%3...\",\n          \"width\": 1639\n        }\n      ],\n      \"media_type\": \"carousel\",\n      \"media_url\": \"https://scontent.cdninstagram.com/o1/v/t16/f2/m84/AQNSqsRJ_lsT8oJHCaTlZHIaksG19beD-59EBfSVWMK9vHYgnqkikjqiwzuM-MA7rlgdKqq9JjAD2uU0OAY6pu-HmjoSllcdJGT9b70.mp4...\",\n      \"platform\": \"threads\",\n      \"posted_at\": \"2026-11-06T18:06:14+00:00\",\n      \"quote_count\": 33,\n      \"reply_control\": \"everyone\",\n      \"repost_count\": 119,\n      \"share_count\": 139,\n      \"text\": \"Using our new spaces feature on Muse to build a tool for my smoker. Give Muse a prompt and it can help build whatever you want to keep track of.\\n\\nThe Pit Vip...\",\n      \"thread_id\": \"18225323479352064\",\n      \"thread_length\": 1,\n      \"thread_position\": 1,\n      \"topic\": \"techthreads\",\n      \"topic_emoji\": \"🤖\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numeric identifier for the post. |\n| `results[].author_username` | Account username of the post author. |\n| `results[].text` | Full text body of the post. |\n| `results[].like_count` | Total number of likes on the post. |\n| `results[].comment_count` | Total number of comments left on the post. |\n| `results[].media[].url` | Direct URL to an attached image or video asset. |\n| `results[].posted_at` | Timestamp indicating when the post appeared, formatted in ISO 8601. |\n| `results[].view_count` | Total view count recorded for the post. |\n\n## Notes\n\n- The urls parameter requires an array containing up to 20 post links; duplicates or lists exceeding 20 entries trigger a 422 error.\n- Set limit to an integer of 1 or greater to control the maximum number of items returned.\n- Posts that cannot be found appear in the missed list.\n\n## Pricing\n\n$0.001 per item in `urls`. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/posts-batch",
+  "created_at": "2026-12-27T14:22:31.738Z"
+}

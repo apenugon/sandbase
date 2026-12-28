@@ -1,0 +1,63 @@
+{
+  "name": "vulnerabilities/product-search",
+  "display_name": "Vulnerabilities CPE Product Search",
+  "type": "api",
+  "vendor": "Vulnerabilities",
+  "vendor_slug": "vulnerabilities",
+  "description": "Search the NVD Common Platform Enumeration dictionary for software and hardware records matching a vendor or product name. Returns official CPE names, version numbers, and metadata.",
+  "tags": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vulnerabilities/product-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "apache tomcat",
+        "description": "Vendor or product name such as openssl or apache tomcat, up to 100 characters. Add a version number to narrow it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.038395)",
+    "formula_variables": [],
+    "reference_price": 0.038395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.038395
+      }
+    ]
+  },
+  "readme": "# Vulnerabilities CPE Product Search API\n\nThis API retrieves matching product entries from the NVD Common Platform Enumeration dictionary based on a vendor or product name. It requires a keyword string, with an optional version number to narrow down matches. Responses include standardized CPE identifiers, vendor labels, product titles, and version details.\n\n## Use cases\n\n- Map installed software packages to standardized CPE names for inventory tracking.\n- Verify official vendor and product naming conventions prior to vulnerability checks.\n- Find exact version strings associated with a specific application release.\n- Inspect whether a particular CPE identifier is flagged as deprecated.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vulnerabilities/product-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"apache tomcat\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Vendor or product name such as openssl or apache tomcat, up to 100 characters. Add a version number to narrow it. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.IDjELGs7PmSmUoXPzr6qIaV5PlpdLseCrWyJSiMolzwKPkWxvaHY7Nj7EZJe_4B7PazsQzVAatX3Wf7PQSa34gwiS8ZGActvToZ0mmVj7qg1bAm9q920e1fNQ65kzwL3zLPL3tg3DI7ZoKIsH5WBISLSK...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vulnerabilities\",\n  \"results\": [\n    {\n      \"attribution\": \"This product uses the NVD API but is not endorsed or certified by the NVD.\",\n      \"collected_at\": \"2026-12-27T14:59:23+00:00\",\n      \"cpe_name\": \"cpe:2.3:a:apache:tomcat:10.1.60:*:*:*:*:*:*:*\",\n      \"cpe_name_id\": \"E0B89DDB-B3EE-4F0B-940F-CFFED804F50F\",\n      \"created_at\": \"2026-11-10T19:41:46.050000+00:00\",\n      \"is_deprecated\": false,\n      \"license\": \"US-Public-Domain\",\n      \"platform\": \"vulnerabilities\",\n      \"product\": \"tomcat\",\n      \"rank\": 1,\n      \"source\": \"nvd\",\n      \"title\": \"Apache Software Foundation Tomcat 10.1.60\",\n      \"total_count\": 1000,\n      \"updated_at\": \"2026-11-10T19:41:46.050000+00:00\",\n      \"vendor\": \"apache\",\n      \"version\": \"10.1.60\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].cpe_name` | Standardized Common Platform Enumeration 2.3 string representing the specific release. |\n| `results[].cpe_name_id` | Unique UUID assigned to the CPE dictionary record. |\n| `results[].title` | Full human-readable title of the vendor product and version. |\n| `results[].vendor` | Vendor name component parsed from the CPE string. |\n| `results[].product` | Product name component parsed from the CPE string. |\n| `results[].version` | Version identifier parsed from the CPE string. |\n| `results[].is_deprecated` | Boolean indicator showing if this CPE record is obsolete. |\n| `next_page_token` | Token to supply as page_token in the next request to fetch subsequent entries. |\n| `pagination.has_more` | Boolean status indicating whether additional pages exist. |\n\n## Notes\n\n- Supply a vendor or product keyword up to 100 characters, optionally adding a version number to narrow results.\n- Results return up to 20 records per page, with a limit of 400 total records per search.\n- To access subsequent pages, supply the next_page_token value into the page_token parameter.\n\n## Pricing\n\n$0.038395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vulnerabilities/product-search",
+  "created_at": "2026-12-27T14:37:33.351Z"
+}

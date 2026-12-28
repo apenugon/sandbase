@@ -1,0 +1,75 @@
+{
+  "name": "pinterest/product-search",
+  "display_name": "Pinterest Product Search",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Search Pinterest for shoppable product pins matching specific keywords, price boundaries, and retailer domains.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/product-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "sofa",
+        "description": "Words to search Pinterest products for, up to 100 characters."
+      },
+      "retailer": {
+        "type": "string",
+        "description": "Only products from this retailer's site, given as a domain such as etsy.com (search_refinements with scope=products lists retailer domains). Stores on subdomains count too."
+      },
+      "price_max": {
+        "type": "string",
+        "description": "Highest price; leave it out for no limit. It must not be below price_min."
+      },
+      "price_min": {
+        "type": "string",
+        "description": "Lowest price, in the platform's currency (usually USD), with up to two decimals. Prices start at 1, so 0 is the same as leaving it out."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the same keyword, price and retailer filters as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.032396)",
+    "formula_variables": [],
+    "reference_price": 0.032396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.032396
+      }
+    ]
+  },
+  "readme": "# Pinterest Product Search API\n\nThis endpoint returns product pins from Pinterest based on text search queries. Users can filter results by minimum price, maximum price, and specific merchant domains. It provides product metadata including titles, prices, merchant details, pin metrics, and source URLs.\n\n## Use cases\n\n- Track product pricing and catalog availability across major retail domains on Pinterest.\n- Gather image assets and product titles for e-commerce competitive research.\n- Monitor user engagement metrics like repins and saves on specific commercial items.\n- Discover merchant product listings within a set price range.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/product-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"sofa\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to search Pinterest products for, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the same keyword, price and retailer filters as on the first page. Each page counts as one call. |\n| `price_max` | string | No | Highest price; leave it out for no limit. It must not be below price_min. |\n| `price_min` | string | No | Lowest price, in the platform's currency (usually USD), with up to two decimals. Prices start at 1, so 0 is the same as leaving it out. |\n| `retailer` | string | No | Only products from this retailer's site, given as a domain such as etsy.com (search_refinements with scope=products lists retailer domains). Stores on subdomains count too. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_search\",\n  \"count\": 25,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"depth_limit\"\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"alt_text\": \"a living room with a blue couch and coffee table in front of a large window\",\n      \"author_avatar_url\": \"https://s.pinimg.com/images/user/default_140.png\",\n      \"author_follower_count\": 21,\n      \"author_id\": \"448671319035221057\",\n      \"author_is_verified\": false,\n      \"author_name\": \"Maria Matos\",\n      \"author_url\": \"https://www.pinterest.com/cartagena5/\",\n      \"author_username\": \"cartagena5\",\n      \"board_id\": \"448671250316859502\",\n      \"board_name\": \"Baia Kristal\",\n      \"board_url\": \"https://www.pinterest.com/cartagena5/baia-kristal/\",\n      \"collected_at\": \"2026-12-27T18:14:55+00:00\",\n      \"comment_count\": 0,\n      \"creator_id\": \"48062058431775417\",\n      \"creator_name\": \"Wayfair\",\n      \"creator_username\": \"wayfair\",\n      \"dominant_color\": \"#8f7763\",\n      \"external_link\": \"https://www.wayfair.com/Latitude-Run%C2%AE--82-Inches-Boucle-Sherpa-Sofa-with-Deep-Seating-and-Removable-Cushions-for-Ultimate-Comfort-X234238970-L305-K~W123...\",\n      \"has_shop_product\": true,\n      \"height\": 400,\n      \"id\": \"e1_AfqPShySYq9XcuFpqvvyhhI4FBjz-i2i-t5m3M4U2lupihjWvZZB\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/3a/d0/a4/3ad0a4c9dac5c46732832849e89160fd.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/3a/d0/a4/3ad0a4c9dac5c46732832849e89160fd.jpg\"\n      ],\n      \"is_ad\": false,\n      \"is_in_stock\": true,\n      \"is_repost\": true,\n      \"link_site_name\": \"Wayfair\",\n      \"link_title\": \"82 Inches Boucle Sherpa Sofa - Plush, Oversized Seating with Faux Sherpa Texture for Cozy Comfort and Stylish Living 26.5 H x 82.0 W x 32.25 D in Navy Blue B...\",\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2026-12-15T00:31:32+00:00\",\n      \"price\": {\n        \"currency\": \"USD\",\n        \"value\": 929.99\n      },\n      \"product_id\": \"2456862b-d10b-4b4e-9c48-17d305b05602\",\n      \"product_name\": \"82 Inches Boucle Sherpa Sofa - Plush, Oversized Seating with Faux Sherpa Texture for Cozy Comfort and Stylish Living 26.5 H x 82.0 W x 32.25 D in Navy Blue B...\",\n      \"rank\": 1,\n      \"reaction_count\": 0,\n      \"repin_count\": 2,\n      \"save_count\": 2,\n      \"source_domain\": \"wayfair.com\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].product_name` | The name or headline of the listed product item. |\n| `results[].price.value` | The numeric price value of the product. |\n| `results[].price.currency` | The currency code used for the product price, typically USD. |\n| `results[].source_domain` | The web domain of the merchant offering the product. |\n| `results[].external_link` | The outbound URL pointing directly to the merchant product page. |\n| `results[].is_in_stock` | Indicates whether the merchant currently lists the product as available. |\n| `results[].save_count` | The total number of times Pinterest users have saved the pin. |\n| `results[].image_url` | The direct URL to the primary image file representing the product pin. |\n| `pagination.has_more` | Indicates whether additional pages of results remain. |\n\n## Notes\n\n- The keyword parameter accepts up to 100 characters.\n- Pagination uses next_page_token passed as page_token on subsequent calls while retaining the original filters.\n- The price_min and price_max parameters define price thresholds and must have price_max greater than or equal to price_min.\n- Retailer filtering accepts full domain strings such as wayfair.com or target.com.\n\n## Pricing\n\n$0.032396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/product-search",
+  "created_at": "2026-12-27T17:36:15.409Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "arxiv/category-papers",
+  "display_name": "Arxiv New Papers in Category",
+  "type": "api",
+  "vendor": "Arxiv",
+  "vendor_slug": "arxiv",
+  "description": "List newly submitted research papers from a specified arXiv subject category. Returns article titles, abstracts, authors, category classifications, and PDF links.",
+  "tags": [
+    "api",
+    "arxiv",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "arxiv",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/arxiv/category-papers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category"
+    ],
+    "properties": {
+      "category": {
+        "type": "string",
+        "example": "cs.AI",
+        "description": "An arXiv subject category code such as cs.AI, cs.CL, cs.LG, cs.CV or stat.ML."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.027604)",
+    "formula_variables": [],
+    "reference_price": 0.027604,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.027604
+      }
+    ]
+  },
+  "readme": "# Arxiv New Papers in Category API\n\nRetrieve the newest preprints submitted to an arXiv category, returning 20 papers per page ordered by submission time. Each result includes the paper's title, abstract summary, author list, subject tags, versioned identifier, and direct PDF link. The call requires a category code and supports cursor-based pagination for browsing older submissions.\n\n## Use cases\n\n- Track daily preprint submissions in machine learning or computer vision.\n- Build an automated reading feed for specialized academic research topics.\n- Index newly submitted scientific abstracts into a semantic search database.\n- Analyze submission volumes and author activity across arXiv subject categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/arxiv/category-papers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category\": \"cs.AI\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | Yes | An arXiv subject category code such as cs.AI, cs.CL, cs.LG, cs.CV or stat.ML. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_papers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.yT7BvBaNwNkV2oLMftMJLlYS2iYHzRT7u9kyhBy9QFFN5ZW9h7et7_C4iWk1Frxq02cN3c3BeikqpzhlI-CweCGEp3f2VU5cjCydgBLCD5PdjJHvNNNXqp8tZqSpaKowFAsJ0Xw9_xcedfXHEQQVet0X1...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"arxiv\",\n  \"results\": [\n    {\n      \"authors\": [\n        \"Kiymet Akdemir\"\n      ],\n      \"categories\": [\n        \"cs.CV\"\n      ],\n      \"collected_at\": \"2026-12-27T14:47:30+00:00\",\n      \"id\": \"2612.41455v1\",\n      \"pdf_url\": \"https://arxiv.org/pdf/2612.41455v1\",\n      \"platform\": \"arxiv\",\n      \"posted_at\": \"2026-12-24T18:59:54+00:00\",\n      \"primary_category\": \"cs.CV\",\n      \"rank\": 1,\n      \"summary\": \"Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. How...\",\n      \"title\": \"WorldShop: Training-Free Scene Editing for Interactive World Models\",\n      \"total_count\": 221980,\n      \"updated_at\": \"2026-12-24T18:59:54+00:00\",\n      \"url\": \"https://arxiv.org/abs/2612.41455v1\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique arXiv paper identifier including its version number. |\n| `results[].title` | The full title of the paper. |\n| `results[].summary` | The abstract summarizing the research. |\n| `results[].authors[]` | Name of a contributing author. |\n| `results[].categories[]` | All arXiv category codes assigned to the paper. |\n| `results[].primary_category` | The primary subject category code assigned to the paper. |\n| `results[].pdf_url` | Direct URL to the PDF version of the paper. |\n| `results[].posted_at` | Timestamp marking when the paper was initially submitted. |\n| `results[].total_count` | Total number of papers found in the specified category. |\n| `next_page_token` | Token to pass into page_token on the next request to retrieve the following page. |\n\n## Notes\n\n- The category parameter accepts standard arXiv codes such as cs.AI, cs.LG, or stat.ML.\n- Each page returns up to 20 paper records.\n- To fetch subsequent pages, pass next_page_token as the page_token parameter; the final page omits this field.\n\n## Pricing\n\n$0.027604 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/arxiv/category-papers",
+  "created_at": "2026-12-27T12:50:34.563Z"
+}

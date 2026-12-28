@@ -1,0 +1,62 @@
+{
+  "name": "kuaishou/reviews",
+  "display_name": "Kuaishou Product Photo Reviews",
+  "type": "api",
+  "vendor": "Kuaishou",
+  "vendor_slug": "kuaishou",
+  "description": "List customer reviews containing photos or videos for a specific Kuaishou shop item using its product ID or link. The endpoint provides media links, review text, variant details, and like counts.",
+  "tags": [
+    "api",
+    "kuaishou",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "kuaishou",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kuaishou/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Each page has 10 reviews and is one call. Leave it out for the first page, then pass back next_page_token as received, with the same product_id; the last page has no next_page_token."
+      },
+      "product_id": {
+        "type": "string",
+        "description": "The product whose reviews you want: its ID, such as 3853620558032, or its app.kwaixiaodian.com link. Only reviews with photos or a video are returned; a product without any returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Kuaishou Product Photo Reviews API\n\nThis endpoint retrieves customer reviews that include attached images or videos for a Kuaishou shop listing. It requires a product ID or store URL and supports an optional pagination token to navigate results in batches of ten. Text-only submissions are excluded, and customer identities are omitted.\n\n## Use cases\n\n- Assess real-world item quality and packaging condition through buyer-submitted photos.\n- Monitor customer satisfaction and common issues across different product variants.\n- Collect user media to benchmark how competitor items look upon delivery.\n- Analyze sentiment tags and like counts to pinpoint top-performing item options.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kuaishou/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"3853620558032\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | The product whose reviews you want: its ID, such as 3853620558032, or its app.kwaixiaodian.com link. Only reviews with photos or a video are returned; a product without any returns an empty result. |\n| `page_token` | string | No | Page token. Each page has 10 reviews and is one call. Leave it out for the first page, then pass back next_page_token as received, with the same product_id; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.zk_58ueJCfYYTxAZaYXgtktokOFBNpE_8Ed90OyRvh7qXEJp87eNM849lsCcleakP3_ZjoyBG03Z1qB3Aw66ZJZkoIk-wIHUBqVxqwecJhl-BoQWUbxrHMN82KBxTRTSOPGWj46cmLplGDgiMviQkgb0R...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"kuaishou\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:53:29+00:00\",\n      \"cover_url\": \"https://p66-ec.becukwai.com/ufile/adsocial/f789f8bb-d9cb-4635-95b5-8dd50c663834.jpg\",\n      \"image_urls\": [\n        \"https://p66-ec.becukwai.com/ufile/adsocial/f789f8bb-d9cb-4635-95b5-8dd50c663834.jpg\"\n      ],\n      \"like_count\": 7,\n      \"platform\": \"kuaishou\",\n      \"product_id\": \"3853620558032\",\n      \"rank\": 1,\n      \"review_id\": \"19171067694\",\n      \"sku_id\": \"89174907255032\",\n      \"tags\": [\n        \"很满意\"\n      ],\n      \"text\": \"不错，很好吃，已经回购好多次了，真的，炒着吃烤着吃，煎着吃都很好吃，而且这次还有好几个组合，还送了那个干爹比前面都要划算好多，值得大家购买。\",\n      \"variant\": \"【尝新首选】原味+黑椒+藤椒+蒜香各1袋+5根原味+干碟5包\",\n      \"video_urls\": []\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].review_id` | Unique identifier for the customer review. |\n| `results[].text` | Content of the written review provided by the customer. |\n| `results[].image_urls[]` | URL links to photos attached to the review. |\n| `results[].like_count` | Total count of likes or upvotes received by the review. |\n| `results[].tags[]` | Keywords or category tags associated with the review. |\n| `results[].variant` | Name and specification of the product option selected by the customer. |\n| `next_page_token` | Cursor token to supply in page_token to retrieve the next page of ten reviews. |\n\n## Notes\n\n- Accepts either a numeric product ID or a full app.kwaixiaodian.com product URL.\n- Each page contains 10 reviews; pass next_page_token as page_token to retrieve the next batch.\n- Products that do not exist or lack reviews with photos or videos return an empty results array.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kuaishou/reviews",
+  "created_at": "2026-12-27T13:16:00.571Z"
+}

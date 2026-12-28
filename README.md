@@ -5,7 +5,7 @@
 <h3 align="center">One API Key. Build Your Personal Agent.</h3>
 
 <p align="center">
-  <!-- counts:en --><b>4,500+ models &amp; APIs</b> · 850+ AI models · 3,700+ data APIs from 350+ platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
+  <!-- counts:en --><b>5,200+ models &amp; APIs</b> · 850+ AI models · 4,300+ data APIs from 350+ platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
 </p>
 
 <p align="center">
@@ -79,7 +79,7 @@ For HTTP 401, [check which key is active](https://sandbaseai.github.io/cli/api-k
 
 ## Your personal agent in one call
 
-Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->4,500+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
+Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->5,200+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -126,7 +126,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 
 | | | Price |
 |---|---|---|
-| 🧰 **A toolkit** | <!-- n:total -->4,500+<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->350+<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
+| 🧰 **A toolkit** | <!-- n:total -->5,200+<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->350+<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
 | 📦 **A place to work** | An isolated sandbox for code, commands and files, compatible with the E2B SDK | **Free** |
 | 🤖 **A job** | Sessions, HTTP Services and Schedules on the OpenAgentCore runtime, called through the OpenAI Agents API | **Free** |
 
@@ -264,13 +264,13 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 | | Count | Includes |
 |---|---|---|
 | **AI models** | 850+ | 100+ LLMs, 300+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, MiniMax, OpenAI, … |
-| Social & content | 1,300+ | Douyin, TikTok, Instagram, Bilibili, Xiaohongshu, Weibo, YouTube, Zhihu, Kuaishou, LinkedIn, … |
-| Search, SEO & web data | 350+ | DataForSEO, Ahrefs, Google, Firecrawl, Semrush, Naver, Baidu, Brave, Unsplash, Bing, … |
-| E-commerce, apps & reviews | 300+ | Alibaba.com, 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, Etsy, GetApp, Steam, … |
-| Finance, crypto & markets | 200+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, XE, Eastmoney, SECForm4, X-Rates, … |
-| Companies, people & jobs | 100+ | SEC EDGAR, Tendata, Web3.career, Akta, Apollo, Levels.fyi, Glassdoor, Y Combinator, Wellfound, Crunchbase, … |
-| Travel, local & weather | 70+ | AAA, Open-Meteo, Google Maps, Yellow Pages, Google Hotels, Google Flights, IQAir, AccuWeather, Tripadvisor, Yelp, … |
-| More | 1,200+ | Particle, Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, Mastodon, Zhuanzhuan, … |
+| Social & content | 1,500+ | Douyin, TikTok, Instagram, Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou, … |
+| Search, SEO & web data | 350+ | DataForSEO, Google, Ahrefs, Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Bing, … |
+| E-commerce, apps & reviews | 400+ | 1688, Amazon, Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy, H&M, … |
+| Finance, crypto & markets | 250+ | Polymarket, FRED, Kalshi, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, XE, Yahoo Finance, Eastmoney, … |
+| Companies, people & jobs | 100+ | SEC EDGAR, Tendata, Glassdoor, Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, … |
+| Travel, local & weather | 100+ | Eventbrite, AAA, Open-Meteo, Google Maps, Yellow Pages, Airbnb, Google Hotels, Google Flights, IQAir, AccuWeather, … |
+| More | 1,500+ | Particle, Crypto Market, Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, Mastodon, … |
 <!-- /inside:en -->
 
 Every entry has a page with its schema, price and code in four languages. See [all models &amp; APIs](docs/INDEX.md) or [browse by platform](docs/platforms/README.md): [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)

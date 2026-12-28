@@ -1,0 +1,60 @@
+{
+  "name": "walmart/categories",
+  "display_name": "Walmart Category Tree",
+  "type": "api",
+  "vendor": "Walmart",
+  "vendor_slug": "walmart",
+  "description": "List categories from the Walmart US store taxonomy one level at a time using an optional category identifier.",
+  "tags": [
+    "api",
+    "walmart",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "walmart",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/walmart/categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Leave it out for the top level. Pass a row's id (digits, with each lower level joined by an underscore, such as 3944 or 3944_1060825) for the level below it; below the last level the list is empty."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Walmart Category Tree API\n\nThis endpoint returns categories from the Walmart US store taxonomy for a single level per request. Omitting the category identifier returns root-level departments, while supplying a category ID returns its child subcategories. Setting an optional limit truncates the number of returned records.\n\n## Use cases\n\n- Map the full department and aisle hierarchy of the Walmart marketplace.\n- Extract category identifiers to filter subsequent catalog and product queries.\n- Track category name and taxonomy adjustments over time.\n- Build navigation trees for retail analytics and market research platforms.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/walmart/categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | Leave it out for the top level. Pass a row's id (digits, with each lower level joined by an underscore, such as 3944 or 3944_1060825) for the level below it; below the last level the list is empty. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"categories\",\n  \"count\": 21,\n  \"platform\": \"walmart\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:59:26+00:00\",\n      \"id\": \"4044\",\n      \"level\": 1,\n      \"name\": \"Home, Furniture & Appliances\",\n      \"platform\": \"walmart\",\n      \"url\": \"https://www.walmart.com/browse/4044\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The operation performed by the endpoint. |\n| `count` | The total count of category records included in the response. |\n| `platform` | The store platform identifier. |\n| `results[].collected_at` | The timestamp when the category information was captured. |\n| `results[].id` | The unique category identifier used to request lower hierarchy levels. |\n| `results[].level` | The numeric depth of the category within the store taxonomy tree. |\n| `results[].name` | The human-readable title of the category. |\n| `results[].url` | The direct web address to browse this category on Walmart. |\n\n## Notes\n\n- Omit category_id to view top-level categories, or provide an ID with deeper levels joined by underscores (such as 3944_1060825) to view subcategories.\n- Querying past the deepest category level returns an empty results list.\n- Pagination is not supported; requests return the complete level unless capped by the limit parameter.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/walmart/categories",
+  "created_at": "2026-12-27T14:30:48.948Z"
+}

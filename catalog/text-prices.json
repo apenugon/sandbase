@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T12:27:24Z",
+ "generated_at": "2026-12-28T00:45:04Z",
  "models": {
   "alibaba/qwen3-32b": {
    "tiers": [
@@ -857,6 +857,16 @@
      0,
      2,
      10
+    ]
+   ],
+   "context": 1048576
+  },
+  "moonshotai/kimi-k3.2-flash": {
+   "tiers": [
+    [
+     0,
+     0.3,
+     1.2
     ]
    ],
    "context": 1048576

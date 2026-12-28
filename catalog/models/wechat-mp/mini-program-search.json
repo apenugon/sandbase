@@ -1,0 +1,76 @@
+{
+  "name": "wechat-mp/mini-program-search",
+  "display_name": "WeChat MP Mini Program Search",
+  "type": "api",
+  "vendor": "WeChat MP",
+  "vendor_slug": "wechat-mp",
+  "description": "Search for WeChat Mini Programs matching a given keyword query. Returns mini program listings up to a specified limit.",
+  "tags": [
+    "api",
+    "wechat-mp",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "wechat-mp",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wechat-mp/mini-program-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 30,
+        "maximum": 30,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 30 (default 30). Billed per block of 30 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "科技",
+        "description": "Specifies the search term across WeChat Official Account actions, including searching articles (article_search), accounts (account_search), mini programs (mini_program_search), search auto-suggestions (search_suggestions), and trend indices (wechat_index). It does not search personal WeChat chats."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008334 * Math.ceil(Math.min(30.0, Math.max(1.0, (params.limit ?? 30) * 1.0)) / 30.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.008334,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.008334
+      },
+      {
+        "params": {
+          "limit": 30
+        },
+        "usd": 0.008334
+      }
+    ]
+  },
+  "readme": "# WeChat MP Mini Program Search API\n\nThis API searches the WeChat ecosystem for Mini Programs matching a target keyword. It returns public Mini Program listings based on search relevance. Requests require a search keyword and accept an optional row limit.\n\n## Use cases\n\n- Discover competitor Mini Programs active within a target industry.\n- Monitor brand representation and official Mini Program names on WeChat.\n- Aggregate WeChat Mini Program directories for third-party discovery platforms.\n- Perform market research on ecosystem adoption for specific product categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wechat-mp/mini-program-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"科技\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies the search term across WeChat Official Account actions, including searching articles (article_search), accounts (account_search), mini programs (mini_program_search), search auto-suggestions (search_suggestions), and trend indices (wechat_index). It does not search personal WeChat chats. |\n| `limit` | integer | No | Rows to return, 1 to 30 (default 30). Billed per block of 30 rows. |\n\n## Notes\n\n- The keyword parameter defines the search query and does not query private chats.\n- The limit parameter accepts an integer between 1 and 30, defaulting to 30.\n- If no Mini Programs match the search term, an empty result set is returned.\n\n## Pricing\n\n$0.008334 per block of 30 rows: the default 30 rows cost $0.008334, up to 30 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wechat-mp/mini-program-search",
+  "created_at": "2026-12-27T14:34:40.047Z"
+}

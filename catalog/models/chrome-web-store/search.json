@@ -1,0 +1,80 @@
+{
+  "name": "chrome-web-store/search",
+  "display_name": "Chrome Web Store Extension and Theme Search",
+  "type": "api",
+  "vendor": "Chrome Web Store",
+  "vendor_slug": "chrome-web-store",
+  "description": "Search extensions and themes on the Chrome Web Store using keywords and filter parameters. Returns item metadata including ratings, user counts, review numbers, and store links.",
+  "tags": [
+    "api",
+    "chrome-web-store",
+    "apps"
+  ],
+  "capabilities": [
+    "api",
+    "chrome-web-store",
+    "apps"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/chrome-web-store/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "adblock",
+        "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Chrome Web Store search (e.g., adblock, dark mode, or password manager)."
+      },
+      "hl": {
+        "type": "string",
+        "example": "en",
+        "description": "Parameter defines the language to use for the Chrome Web Store search. It's a two-letter language code (e.g., en (default) for English, de for German, or ja for Japanese). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages."
+      },
+      "num": {
+        "type": "string",
+        "description": "Parameter defines the maximum number of results to return, ranging from 1 to 100, with a default of 10 like on the Chrome Web Store. A page can have fewer results, or none, while more pages follow: the last page is the one without serpapi_pagination."
+      },
+      "type": {
+        "type": "string",
+        "description": "Parameter defines the type of items to search for. By default, both extensions and themes are returned. Available options: extension - Extensions theme - Themes"
+      },
+      "featured": {
+        "type": "string",
+        "description": "Parameter defines whether to only return items with the Featured badge of the Chrome Web Store. It can be set to true or false (default)."
+      },
+      "min_rating": {
+        "type": "string",
+        "description": "Parameter defines the minimum rating of the items, like the rating filter of the Chrome Web Store. Available options: 5 - 5 stars 4 - 4 stars and up 3 - 3 stars and up 2 - 2 stars and up"
+      },
+      "next_page_token": {
+        "type": "string",
+        "description": "Parameter defines the next page token. It is used for retrieving the next page of results. The next page token can be found in the SerpApi JSON response: serpapi_pagination -> next_page_token"
+      },
+      "established_publisher": {
+        "type": "string",
+        "description": "Parameter defines whether to only return items from established publishers, publishers whose identity is verified by the Chrome Web Store. It can be set to true or false (default)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Chrome Web Store Extension and Theme Search API\n\nThis API retrieves Chrome Web Store catalog entries matching a text query. It delivers extension and theme metadata such as store identifiers, installation counts, star ratings, and badge statuses. Requests require a search keyword and support optional filters for language, rating thresholds, and item categories.\n\n## Use cases\n\n- Track competitor rank positions and active user metrics across browser extension categories.\n- Monitor user ratings and review volume for specific browser add-ons over time.\n- Discover verified extensions that meet a minimum star rating threshold.\n- Audit extension descriptions and metadata across different language locales.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/chrome-web-store/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"hl\": \"en\", \"q\": \"adblock\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the query you want to search. You can use anything that you would use in a regular Chrome Web Store search (e.g., adblock, dark mode, or password manager). |\n| `hl` | string | No | Parameter defines the language to use for the Chrome Web Store search. It's a two-letter language code (e.g., en (default) for English, de for German, or ja for Japanese). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages. |\n| `type` | string | No | Parameter defines the type of items to search for. By default, both extensions and themes are returned. Available options: extension - Extensions theme - Themes |\n| `min_rating` | string | No | Parameter defines the minimum rating of the items, like the rating filter of the Chrome Web Store. Available options: 5 - 5 stars 4 - 4 stars and up 3 - 3 stars and up 2 - 2 stars and up |\n| `featured` | string | No | Parameter defines whether to only return items with the Featured badge of the Chrome Web Store. It can be set to true or false (default). |\n| `established_publisher` | string | No | Parameter defines whether to only return items from established publishers, publishers whose identity is verified by the Chrome Web Store. It can be set to true or false (default). |\n| `num` | string | No | Parameter defines the maximum number of results to return, ranging from 1 to 100, with a default of 10 like on the Chrome Web Store. A page can have fewer results, or none, while more pages follow: the last page is the one without serpapi_pagination. |\n| `next_page_token` | string | No | Parameter defines the next page token. It is used for retrieving the next page of results. The next page token can be found in the SerpApi JSON response: serpapi_pagination -> next_page_token |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"organic_results\": [\n    {\n      \"category\": \"productivity/workflow\",\n      \"description\": \"Block ads on YouTube and your favorite sites for free\",\n      \"extension_id\": \"gighmmpiobklfepjocnamgkkbiglidom\",\n      \"feature_image\": \"https://lh3.googleusercontent.com/3WssruYpy1oFSsMEQol5IZFGPYI7uYgwfekPl85NqKaUxu2bJsveNdO9oII2fYeBgznWbL-X5AtBidNa9ddFowwd7pM\",\n      \"link\": \"https://chromewebstore.google.com/detail/gighmmpiobklfepjocnamgkkbiglidom\",\n      \"position\": 1,\n      \"rating\": 3.9,\n      \"reviews\": 290320,\n      \"thumbnail\": \"https://lh3.googleusercontent.com/mgNKV-3VMXD556WVUiWSbcukQQN-il4Zlqq03efTjG2B5j9YP7Fxr3idTQ_G0JFD7E6o4TMwvTQTleDn_8UdFLf5VQ\",\n      \"title\": \"AdBlock — block ads across the web\",\n      \"type\": \"extension\",\n      \"users\": 60000000,\n      \"verified\": true,\n      \"website\": \"http://getadblock.com/\"\n    }\n  ],\n  \"search_information\": {\n    \"total_results\": 227\n  },\n  \"search_metadata\": {\n    \"chrome_web_store_url\": \"https://chromewebstore.google.com/search/adblock?hl=en\",\n    \"created_at\": \"2026-12-27 18:33:55 UTC\",\n    \"id\": \"6b315a132f42f214b5c309f5\",\n    \"json_endpoint\": \"https://serpapi.com/searches/tlIEnNAWNvtkeuji9rlEwmkPBZYB-Ng2XcdeKHkc5HU/6b315a132f42f214b5c309f5.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/tlIEnNAWNvtkeuji9rlEwmkPBZYB-Ng2XcdeKHkc5HU/6b315a132f42f214b5c309f5.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/tlIEnNAWNvtkeuji9rlEwmkPBZYB-Ng2XcdeKHkc5HU/6b315a132f42f214b5c309f5.prettify\",\n    \"processed_at\": \"2026-12-27 18:33:55 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/tlIEnNAWNvtkeuji9rlEwmkPBZYB-Ng2XcdeKHkc5HU/6b315a132f42f214b5c309f5.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.55\n  },\n  \"search_parameters\": {\n    \"engine\": \"chrome_web_store\",\n    \"hl\": \"en\",\n    \"q\": \"adblock\"\n  },\n  \"serpapi_pagination\": {\n    \"next\": \"https://serpapi.com/search.json?engine=chrome_web_store&hl=en&next_page_token=QWZtMEVRR29yWS1lTTRWTm12NEVvV0NqOWlEcTFnQU9Hb0hWLTh6NDRkZzctclMwOVltYWx6Y1lEMG5...\",\n    \"next_page_token\": \"QWZtMEVRR29yWS1lTTRWTm12NEVvV0NqOWlEcTFnQU9Hb0hWLTh6NDRkZzctclMwOVltYWx6Y1lEMG5mNnFJblRRPT0=\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].extension_id` | Unique alphanumeric identifier assigned to the item on the Chrome Web Store. |\n| `organic_results[].title` | Display name of the extension or theme. |\n| `organic_results[].rating` | Average user rating score on a scale from 1 to 5. |\n| `organic_results[].reviews` | Total count of ratings and reviews submitted for the item. |\n| `organic_results[].users` | Estimated total number of active installations. |\n| `organic_results[].category` | Store category path assigned to the item. |\n| `organic_results[].verified` | Indicates whether the account identity has completed store verification. |\n| `search_information.total_results` | Total number of store listings matching the query. |\n| `serpapi_pagination.next_page_token` | Token used in subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- Provide search terms through the q parameter, with optional filtering for extension or theme types.\n- Result counts per request default to 10 and accept values from 1 to 100 via the num parameter.\n- Pagination advances by supplying the next_page_token value in subsequent requests.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/chrome-web-store/search",
+  "created_at": "2026-12-27T18:03:35.619Z"
+}

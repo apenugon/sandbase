@@ -1,0 +1,64 @@
+{
+  "name": "google-play/book-categories",
+  "display_name": "Google Play Book Categories",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "List book categories and subcategories on Google Play for a specified country and language.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/book-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "country": {
+        "type": "string",
+        "description": "Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "language": {
+        "type": "string",
+        "description": "Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Google Play Book Categories API\n\nThis endpoint returns book classifications on Google Play across formats such as ebooks, audiobooks, comics, and children's books. It outputs both top-level groups and subcategories alongside their hierarchy and IDs. Optional parameters configure the storefront country, display language, and maximum record count.\n\n## Use cases\n\n- Map Google Play category identifiers for use in downstream book queries.\n- Audit regional taxonomy differences across various national storefronts.\n- Localize book category navigation structures into different target languages.\n- Track category ranking orders and format divisions across the store.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/book-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted. |\n| `language` | string | No | Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"book_categories\",\n  \"count\": 68,\n  \"platform\": \"google_play\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:51:52+00:00\",\n      \"format\": \"ebook\",\n      \"id\": \"ebooks\",\n      \"level\": 1,\n      \"name\": \"Ebooks\",\n      \"platform\": \"google_play\",\n      \"rank\": 1,\n      \"url\": \"https://play.google.com/store/books\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of category records returned in the response. |\n| `results[].id` | The unique identifier for the category. |\n| `results[].name` | The localized display title of the category. |\n| `results[].format` | The media format associated with the category, such as ebook. |\n| `results[].level` | The hierarchical tier of the category, where 1 indicates a top-level group and 2 indicates a subcategory. |\n| `results[].parent_id` | The identifier of the parent category, present for level 2 subcategories. |\n| `results[].parent_name` | The name of the parent category, present for level 2 subcategories. |\n| `results[].rank` | The display order position of the category on the storefront. |\n| `results[].url` | The web link to the category page on the Google Play Store. |\n\n## Notes\n\n- The country parameter accepts two-letter ISO 3166-1 alpha-2 codes and defaults to us.\n- The language parameter determines the text localization for category titles and defaults to en.\n- This endpoint does not use pagination and returns all available categories in one call unless truncated by the limit parameter.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/book-categories",
+  "created_at": "2026-12-27T13:09:02.859Z"
+}

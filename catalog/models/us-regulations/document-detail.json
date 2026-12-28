@@ -1,0 +1,58 @@
+{
+  "name": "us-regulations/document-detail",
+  "display_name": "US Regulations Federal Register Document Details",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "Look up metadata, regulatory citations, and full-text links for a single Federal Register filing using its document number.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/document-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "document_number"
+    ],
+    "properties": {
+      "document_number": {
+        "type": "string",
+        "description": "A Federal Register document number such as 2026-05162, from the rows of search, or its federalregister.gov link. An unknown number returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001667)",
+    "formula_variables": [],
+    "reference_price": 0.001667,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001667
+      }
+    ]
+  },
+  "readme": "# US Regulations Federal Register Document Details API\n\nThis endpoint returns detailed metadata for a Federal Register document, including effective dates, CFR parts, agency names, and document links. It requires a Federal Register document number or federalregister.gov document URL. The output includes direct links to web text and official PDF files.\n\n## Use cases\n\n- Track changes to Code of Federal Regulations sections impacted by specific regulatory rules.\n- Retrieve official GovInfo PDF links for compliance record-keeping.\n- Extract agency names, RIN numbers, and docket IDs to map regulatory agency workflows.\n- Check the effective dates and action summaries of newly announced federal rules.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/document-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"document_number\": \"2026-05162\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `document_number` | string | Yes | A Federal Register document number such as 2026-05162, from the rows of search, or its federalregister.gov link. An unknown number returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"document_detail\",\n  \"platform\": \"us_regulations\",\n  \"results\": {\n    \"action_text\": \"Final rule.\",\n    \"agencies\": [\n      \"Transportation Department\"\n    ],\n    \"attribution\": \"Data from U.S. Federal Register API (https://www.federalregister.gov). Note: It is not an official legal edition; refer to official GovInfo PDF.\",\n    \"body_html_url\": \"https://www.federalregister.gov/documents/full_text/html/2026/03/17/2026-05162.html\",\n    \"cfr_references\": [\n      {\n        \"part\": 402,\n        \"title\": 33\n      }\n    ],\n    \"citation\": \"91 FR 12693\",\n    \"dates_text\": \"This rule is effective March 17, 2026.\",\n    \"doc_type\": \"Rule\",\n    \"docket_ids\": [],\n    \"document_number\": \"2026-05162\",\n    \"effective_date\": \"2026-03-17\",\n    \"is_official_legal_edition\": false,\n    \"license\": \"US-Public-Domain\",\n    \"page_count\": 2,\n    \"pdf_url\": \"https://www.govinfo.gov/content/pkg/FR-2026-03-17/pdf/2026-05162.pdf\",\n    \"platform\": \"us_regulations\",\n    \"published_at\": \"2026-03-17\",\n    \"regulation_ids\": [\n      \"2135-AA60\"\n    ],\n    \"source\": \"federal_register\",\n    \"summary\": \"The Great Lakes St. Lawrence Seaway Development Corporation (GLS) and the St. Lawrence Seaway Management Corporation (SLSMC) of Canada, under international a...\",\n    \"title\": \"Tariff of Tolls\",\n    \"topics\": [\n      \"Vessels\"\n    ],\n    \"url\": \"https://www.federalregister.gov/documents/2026/03/17/2026-05162/tariff-of-tolls\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the Federal Register document. |\n| `results.document_number` | The unique identifier assigned to the document. |\n| `results.effective_date` | The date when the regulatory rule takes legal effect. |\n| `results.action_text` | The regulatory action designation, such as a final rule or notice. |\n| `results.agencies[]` | Federal departments and agencies responsible for the document. |\n| `results.cfr_references[].part` | The specific Code of Federal Regulations part affected by the document. |\n| `results.cfr_references[].title` | The Code of Federal Regulations title number cited in the document. |\n| `results.pdf_url` | The direct link to the official GovInfo PDF version of the document. |\n| `results.regulation_ids[]` | Regulation Identifier Numbers assigned to track the rulemaking process. |\n\n## Notes\n\n- The document_number parameter accepts standard identifiers like '2026-05162' or full federalregister.gov document URLs.\n- Providing an unknown document number returns an empty result object.\n- Returned web data is not an official legal edition; use pdf_url for the official legal text.\n\n## Pricing\n\n$0.001667 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/document-detail",
+  "created_at": "2026-12-27T14:27:58.015Z"
+}

@@ -1,6 +1,6 @@
-# SandBase data APIs · `twitter/web/list-followers` to `wechat-mp/v2/article-detail`
+# SandBase data APIs · `shop-app/merchant-products` to `sunbiz/fictitious-names-by-owner`
 
-Page 22 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-21.md) · [Next page](api-23.md)
+Page 22 of 30 · [All api ranges](../INDEX.md#api) · [Previous page](api-21.md) · [Next page](api-23.md)
 
 [Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call) · [Check free API quota](https://sandbaseai.github.io/cli/api-quota/) · [查询免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)
 
@@ -10,155 +10,155 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
-| [`twitter/web/list-followers`](../models/twitter/web/list-followers.md) | 0.001 / call | sync | Get list followers on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/list-members`](../models/twitter/web/list-members.md) | 0.001 / call | sync | Get list members on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/list-timeline`](../models/twitter/web/list-timeline.md) | 0.001 / call | sync | Get list timeline on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/post-comments`](../models/twitter/web/post-comments.md) | 0.001 / call | sync | Returns comment threads and replies under a specified tweet. Provide a tweet ID and paginate through conversations… |
-| [`twitter/web/retweet-user-list`](../models/twitter/web/retweet-user-list.md) | 0.001 / call (free quota) | sync | Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and… |
-| [`twitter/web/search-communities`](../models/twitter/web/search-communities.md) | 0.001 / call | sync | Search communities on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/search-timeline`](../models/twitter/web/search-timeline.md) | 0.001 / call (free quota) | sync | Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets,… |
-| [`twitter/web/trending`](../models/twitter/web/trending.md) | 0.001 / call (free quota) | sync | Get trending topics on Twitter / X by country: trend names with their category context, for the United States, Japan,… |
-| [`twitter/web/tweet-detail`](../models/twitter/web/tweet-detail.md) | 0.001 / call (free quota) | sync | Get a single tweet (X post) by ID: full text, author, media, and like, retweet, reply, quote, bookmark and view counts. |
-| [`twitter/web/user-about`](../models/twitter/web/user-about.md) | 0.001 / call | sync | Get user about profile on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/user-affiliates`](../models/twitter/web/user-affiliates.md) | 0.001 / call | sync | Get user affiliates on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/user-followers`](../models/twitter/web/user-followers.md) | 0.001 / call | sync | Retrieves follower profiles for a specified Twitter (X) account, including follower counts and verification statuses.… |
-| [`twitter/web/user-followings`](../models/twitter/web/user-followings.md) | 0.001 / call | sync | Returns a list of accounts followed by a specified Twitter (X) user. Results provide follower counts, friend counts,… |
-| [`twitter/web/user-live-status`](../models/twitter/web/user-live-status.md) | 0.001 / call | sync | Check user live status on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/user-media`](../models/twitter/web/user-media.md) | 0.001 / call | sync | Returns media posts and timeline items for a specified user profile, queried by screen name or user ID. Supports… |
-| [`twitter/web/user-post-tweet`](../models/twitter/web/user-post-tweet.md) | 0.001 / call (free quota) | sync | Returns posts and tweets from a specified Twitter (X) user timeline. Users can be identified by either their screen… |
-| [`twitter/web/user-profile`](../models/twitter/web/user-profile.md) | 0.001 / call (free quota) | sync | Get a Twitter / X user profile by screen name or user ID: name, bio, follower and following counts, post and media… |
-| [`twitter/web/user-profiles-by-rest-ids`](../models/twitter/web/user-profiles-by-rest-ids.md) | 0.001 / call | sync | Get profiles by rest ids on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/user-tweet-replies`](../models/twitter/web/user-tweet-replies.md) | 0.001 / call | sync | Returns a timeline of replies posted by a specific Twitter user. Filter by username and paginate through responses… |
-| [`un-comtrade/data-availability`](../models/un-comtrade/data-availability.md) | ~0.01 | sync | Before pulling data: which years/months exist for a reporter, how many records each dataset has, when it was first and… |
-| [`un-comtrade/dataset-metadata`](../models/un-comtrade/dataset-metadata.md) | ~0.01 | sync | How a reporter's figures for a year were compiled (CIF vs FOB, general vs special trade system, source agency note,… |
-| [`un-comtrade/mbs-series`](../models/un-comtrade/mbs-series.md) | ~0.01 | sync | Headline total imports/exports of a country over time (back to 1946) in one call, rather than summing commodity rows;… |
-| [`un-comtrade/recent-releases`](../models/un-comtrade/recent-releases.md) | ~0.01 | sync | What was published or revised in the last days, or whether a given country's new annual or monthly data has landed. |
-| [`un-comtrade/reference-codes`](../models/un-comtrade/reference-codes.md) | ~0.01 | sync | Resolve a country or product name to the numeric/HS code the other functions need (China -> 156, 'static converters'… |
-| [`un-comtrade/tariffline-data`](../models/un-comtrade/tariffline-data.md) | ~0.01 | sync | Which national tariff lines under an HS6 code a reporter traded with a partner in a period, with value, quantity and… |
-| [`un-comtrade/trade-data`](../models/un-comtrade/trade-data.md) | ~0.01 | sync | Annual or monthly import/export value, net weight and quantity of one HS/SITC/BEC/EBOPS code (or TOTAL, AG2/AG4/AG6… |
-| [`un-comtrade/world-share`](../models/un-comtrade/world-share.md) | ~0.01 | sync | How large a reporter is in world goods or services trade in a year or month, and whether its figures for that period… |
-| [`ungm/get-contract-award`](../models/ungm/get-contract-award.md) | ~0.01 | sync | After search_contract_awards, with a row's `contract_award_id`, or when given a… |
-| [`ungm/get-notice`](../models/ungm/get-notice.md) | ~0.01 | sync | After search_notices, with a row's `notice_id`, or when given a `https://www.ungm.org/Public/Notice/<id>` URL. |
-| [`ungm/search-contract-awards`](../models/ungm/search-contract-awards.md) | ~0.01 | sync | To find who won UN contracts, by supplier name, agency, country or award window; pass a row's `contract_award_id` to… |
-| [`ungm/search-notices`](../models/ungm/search-notices.md) | ~0.01 | sync | Start here to find open UN tenders by keyword, agency (e.g. |
-| [`ungm/search-unspsc`](../models/ungm/search-unspsc.md) | ~0.01 | sync | To turn a product or service keyword (`solar`, `vaccines`, `consulting`) into UNSPSC node ids before filtering… |
-| [`unsplash/get-collection`](../models/unsplash/get-collection.md) | ~0.01 | sync | Reading a pasted https://unsplash.com/collections/{id}/{slug} URL. |
-| [`unsplash/get-photo`](../models/unsplash/get-photo.md) | ~0.01 | sync | Reading a pasted https://unsplash.com/photos/{slug} URL, or details for a photo id from search_photos. |
-| [`unsplash/get-topic`](../models/unsplash/get-topic.md) | ~0.01 | sync | Reading a pasted https://unsplash.com/t/{slug} URL. |
-| [`unsplash/get-user`](../models/unsplash/get-user.md) | ~0.01 | sync | Creator details for attribution or to check whether a photographer is for hire. |
-| [`unsplash/list-topics`](../models/unsplash/list-topics.md) | ~0.01 | sync | Discovering topic slugs for get_topic. |
-| [`unsplash/related-photos`](../models/unsplash/related-photos.md) | ~0.01 | sync | More photos like a given one (id, slug or https://unsplash.com/photos/{slug} URL). |
-| [`unsplash/search-photos`](../models/unsplash/search-photos.md) | ~0.0033 | sync | Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the… |
-| [`upspring/ads-breakdown`](../models/upspring/ads-breakdown.md) | ~0.05 | sync | Use for how a market advertises: the share of hooks, personas, offers or formats across a vertical, brand or filter. |
-| [`upspring/ads-browse`](../models/upspring/ads-browse.md) | ~0.05 | sync | Use to list a brand's or a vertical's ads by filter: what an advertiser is running now (advertiser_id +… |
-| [`upspring/ads-detail`](../models/upspring/ads-detail.md) | ~0.1 | sync | Use for everything about one ad: its scored creative dimensions, hook, offer, landing page URL and product data. |
-| [`upspring/ads-landing-page`](../models/upspring/ads-landing-page.md) | ~0.1 | sync | Use for one landing page in full, with comparable pages from other brands. |
-| [`upspring/ads-landing-pages`](../models/upspring/ads-landing-pages.md) | ~0.05 | sync | Use to find the landing pages brands return their Meta ads to, by type, market or language. |
-| [`upspring/ads-search`](../models/upspring/ads-search.md) | ~0.05 | sync | Use to find Meta ads matching a free-text idea, relevance-ranked across Upspring's competitor ad corpus, optionally in… |
-| [`upspring/ads-similar`](../models/upspring/ads-similar.md) | ~0.05 | sync | Use to find ads creatively like one ad, from the same brand and from its competitors. |
-| [`upspring/advertisers-brief`](../models/upspring/advertisers-brief.md) | ~0.1 | sync | Use for a brand's ad strategy at a glance: size grades, Facebook and Instagram followers, Reddit sentiment, its… |
-| [`upspring/advertisers-by-domain`](../models/upspring/advertisers-by-domain.md) | ~0.1 | sync | Use when all you have is a company's website: resolves it to one advertiser and returns the same brief as… |
-| [`upspring/advertisers-request`](../models/upspring/advertisers-request.md) | ~0.001 | sync | Use when advertisers/brief answers not found or status unavailable for an advertiser id you know exists: asks Upspring… |
-| [`upspring/advertisers-search`](../models/upspring/advertisers-search.md) | ~0.05 | sync | Use to find a brand's advertiser id by name, website or Facebook page, or to list and rank the advertisers in a… |
-| [`upspring/advertisers-similar`](../models/upspring/advertisers-similar.md) | ~0.05 | sync | Use for lookalike advertisers in one country: a brand's direct competitors (match_on=competitors), or brands built… |
-| [`upspring/taxonomy-vertical`](../models/upspring/taxonomy-vertical.md) | ~0.001 | sync | Use, free, before filtering ads by persona, hook or another dimension: lists the valid ids in one vertical. |
-| [`upspring/taxonomy-verticals`](../models/upspring/taxonomy-verticals.md) | ~0.001 | sync | Use first, free, to learn the vertical and category ids the ads and advertiser filters accept. |
-| [`upwork/jobs`](../models/upwork/jobs.md) | ~0.007 | sync | Search Upwork job postings by keyword, with up to 25 fresh listings per request. |
-| [`usaspending/agencies-agency`](../models/usaspending/agencies-agency.md) | ~0.01 | sync | Toptier agency overview for a fiscal year by CGAC/FREC code (097 Department of Defense, 075 Health and Human Services,… |
-| [`usaspending/awards-award`](../models/usaspending/awards-award.md) | ~0.01 | sync | One USAspending prime award by generated_unique_award_id (CONT_AWD_…, CONT_IDV_…, ASST_NON_…, ASST_AGG_…) or numeric… |
-| [`usaspending/awards-award-search`](../models/usaspending/awards-award-search.md) | ~0.01 | sync | Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for… |
-| [`usaspending/awards-idv-children`](../models/usaspending/awards-idv-children.md) | ~0.01 | sync | Awards issued under an indefinite delivery vehicle: child awards (orders), child IDVs or grandchild awards, newest… |
-| [`usaspending/awards-subawards`](../models/usaspending/awards-subawards.md) | ~0.01 | sync | Subawards reported under one prime award (FSRS data), newest first: subaward number, sub-recipient name, amount,… |
-| [`usaspending/awards-transactions`](../models/usaspending/awards-transactions.md) | ~0.01 | sync | Transactions (individual actions and modifications) of one award, newest action first: obligation per action (negative… |
-| [`usaspending/recipients-recipient`](../models/usaspending/recipients-recipient.md) | ~0.01 | sync | Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers,… |
-| [`usda-fooddata/get-food`](../models/usda-fooddata/get-food.md) | ~0.01 | sync | After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL. |
-| [`usda-fooddata/list-food-categories`](../models/usda-fooddata/list-food-categories.md) | ~0.01 | sync | To see how FoodData Central groups foods of a data type, or to resolve a category code. |
-| [`usda-fooddata/list-nutrients`](../models/usda-fooddata/list-nutrients.md) | ~0.01 | sync | To find a nutrient id or unit before `search_foods_by_nutrient`, or to see which nutrients the database tracks at all. |
-| [`usda-fooddata/search-foods`](../models/usda-fooddata/search-foods.md) | ~0.01 | sync | Start here to find FDC ids by name, brand, UPC or to enumerate a data type; then call `get_food` for the full record. |
-| [`usda-fooddata/search-foods-by-nutrient`](../models/usda-fooddata/search-foods-by-nutrient.md) | ~0.01 | sync | To find which foods have data for a specific nutrient, or the richest sources of it; `get_food` then gives the full… |
-| [`uspto/assignments`](../models/uspto/assignments.md) | ~0.01 | sync | You need who owns or has a security interest in a patent or trademark, or the reel/frame of a recorded assignment. |
-| [`uspto/patent-document`](../models/uspto/patent-document.md) | ~0.01 | sync | You have a patent number, publication number or ppubs guid and need the record itself. |
-| [`uspto/patent-search`](../models/uspto/patent-search.md) | ~0.01 | sync | Start here to find patents or publications by title, number, assignee, inventor or classification; pass… |
-| [`uspto/trademark-search`](../models/uspto/trademark-search.md) | ~0.01 | sync | Find trademark serial numbers by mark text; for brand screening use `match: phrase` with `status` and `classes` to… |
-| [`uspto/trademark-status`](../models/uspto/trademark-status.md) | ~0.01 | sync | You have a serial or registration number and need the current status and parties of the mark. |
-| [`v2ex/comments`](../models/v2ex/comments.md) | 0.045 | sync | Get all replies from a specific V2EX discussion topic in chronological order using a topic URL or numeric ID. |
-| [`v2ex/node-posts`](../models/v2ex/node-posts.md) | 0.012 | sync | List the newest topics from a specific V2EX node using its short name identifier. |
-| [`v2ex/post-detail`](../models/v2ex/post-detail.md) | 0.001188 | sync | Get detailed metadata and body text for a single V2EX topic using its URL or numeric identifier. |
-| [`v2ex/profile`](../models/v2ex/profile.md) | 0.009 | sync | Look up public profile information for a V2EX member using their username or profile URL. |
-| [`v2ex/search`](../models/v2ex/search.md) | 0.025022 | sync | Search V2EX forum topics by keyword across all nodes or within a specific category. Returns matching threads with text… |
-| [`v2ex/trending`](../models/v2ex/trending.md) | 0.010791 | sync | List current hot discussions on V2EX including titles, post text, node categories, author profiles, and comment… |
-| [`vaquill/count`](../models/vaquill/count.md) | 0.01 / call | async | Count the law sections in a jurisdiction, corpus, code, title, chapter, or part. |
-| [`vaquill/coverage`](../models/vaquill/coverage.md) | 0 | async | List which US law corpora are queryable in each jurisdiction, with live section counts. |
-| [`vaquill/divisions`](../models/vaquill/divisions.md) | 0.01 / call | async | Walk a US legal code level by level: titles, chapters, parts, then sections. |
-| [`vaquill/resolve`](../models/vaquill/resolve.md) | ~0.02 | async | Resolve up to 50 Bluebook citation strings to the exact US law sections they name. |
-| [`velabreakout/breakouts`](../models/velabreakout/breakouts.md) | 0.02 / call | async | Rank the fastest-growing AI apps, models, dev tools, software or companies in one group. |
-| [`velabreakout/company`](../models/velabreakout/company.md) | 0.01 / call | async | Get every measured growth signal for one company by name or web domain. |
-| [`velabreakout/groups`](../models/velabreakout/groups.md) | 0 | async | List the groups growth can be ranked in, with each one's measure, unit and caveat. |
-| [`velabreakout/ideas`](../models/velabreakout/ideas.md) | 0.02 / call | async | List AI research ideas gaining or losing share of new papers, with who publishes on each. |
-| [`velabreakout/rising-companies`](../models/velabreakout/rising-companies.md) | 0.02 / call | async | List companies growing faster than 90% of peers on two or more measures at once. |
-| [`vk/community-info`](../models/vk/community-info.md) | 0.001791 | sync | Look up public profile data for a VK community using its numeric identifier or standard URL. |
-| [`vk/community-posts`](../models/vk/community-posts.md) | 0.018 | sync | List the latest posts from a public VK community wall using its numeric identifier or link. Returns up to 10 recent… |
-| [`vk/user-posts`](../models/vk/user-posts.md) | 0.007645–0.038225 | sync | Retrieve wall posts from a specific VK profile or community by handle, numeric ID, or page URL. Returns post content,… |
-| [`vk/video-search`](../models/vk/video-search.md) | 0.024–0.12 | sync | Search for videos on VK using text queries and retrieve video metadata, metrics, and owner details. |
-| [`vrbo/listing`](../models/vrbo/listing.md) | ~0.00085 | sync | Get one Vrbo vacation rental by its property ID: name, link, address, coordinates, bedrooms, bathrooms, beds and guest… |
-| [`vrbo/search`](../models/vrbo/search.md) | ~0.00085 | sync | Search Vrbo vacation rentals by destination and dates, with guest, bedroom, bed, bathroom and price filters, and get… |
-| [`walmart/product`](../models/walmart/product.md) | ~0.001 | sync | Fetch a Walmart product page by URL and get full product details (title, price, availability, ratings, images, and… |
-| [`walmart/product-reviews`](../models/walmart/product-reviews.md) | 0.015 / call | async | Get Walmart product reviews by product ID: overall rating, ratings histogram, top positive and negative reviews, and… |
-| [`walmart/scrape/product`](../models/walmart/scrape/product.md) | 0.01 / call | async | Extract structured data from a Walmart product page URL: name, current and list price, stock, delivery estimate,… |
-| [`walmart/search`](../models/walmart/search.md) | 0.015 / call | async | Search Walmart products by keyword with price, rating, reviews, seller and fulfillment badges, plus sorting, price… |
-| [`walmart/seller`](../models/walmart/seller.md) | 0.01 / call | sync | Get a Walmart marketplace seller page by seller ID, with seller profile, rating, review count and the seller's product… |
-| [`watsons/scrape/category`](../models/watsons/scrape/category.md) | 0.021 / call | async | Extract product listings from a Watsons category page URL, including names, prices and promotions. |
-| [`waveinflu/creator-search`](../models/waveinflu/creator-search.md) | 0.004977–0.4977 | sync | Finds creators from a natural-language brief instead of a seed account. `platform` and `query` are required; add… |
-| [`waveinflu/email-lookup`](../models/waveinflu/email-lookup.md) | 0.001991 / call | sync | Looks up the contact email for one Instagram, TikTok, or YouTube creator from a profile URL. |
-| [`waveinflu/similar-creators`](../models/waveinflu/similar-creators.md) | 0.004977–0.4977 | sync | Finds creators similar to a seed account on Instagram, TikTok, or YouTube. |
-| [`wayback-machine/content`](../models/wayback-machine/content.md) | ~0.01 | sync | Retrieve readable static text and title from an exact archived HTML capture, or the verbatim text of a plain-text,… |
-| [`wayback-machine/history`](../models/wayback-machine/history.md) | ~0.01 | sync | Oldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier… |
-| [`wayback-machine/oldest`](../models/wayback-machine/oldest.md) | ~0.01 | sync | Find when a website first appeared in the Internet Archive, or get its oldest archived page. |
-| [`wayfair/search`](../models/wayfair/search.md) | 0.00015 / call | async | Search Wayfair products by keyword and get listings with price, rating, review count and product URL, page by page. |
-| [`weather-underground/historical-airport-temperature-series`](../models/weather-underground/historical-airport-temperature-series.md) | 0.01 / call | async | Retrieve a complete year-scale airport observation temperature series for settlement calibration. Returns every… |
-| [`web3-career/company-jobs`](../models/web3-career/company-jobs.md) | 0.01 / call | async | Fetch all job listings for a specific company by its URL slug. Returns paginated job listings posted by the company. |
-| [`web3-career/intelligence-report`](../models/web3-career/intelligence-report.md) | 0.01 / call | async | Fetch the Web3 Career Intelligence Report content and statistics. Returns the report title, full text content, key… |
-| [`web3-career/job-detail`](../models/web3-career/job-detail.md) | 0.01 / call | async | Fetch full details for a single job listing by URL. Returns the job title, company name, full description text, salary… |
-| [`web3-career/job-listings`](../models/web3-career/job-listings.md) | 0.01 / call | async | Fetch general job listings from the homepage with pagination. Returns Web3 job postings including title, company,… |
-| [`web3-career/jobs-by-tag`](../models/web3-career/jobs-by-tag.md) | 0.01 / call | async | Fetch job listings filtered by a skill or category tag. Returns paginated results for the given tag. |
-| [`web3-career/remote-jobs`](../models/web3-career/remote-jobs.md) | 0.01 / call | async | Fetch remote-only job listings with pagination. Filters to positions explicitly tagged as remote work opportunities. |
-| [`web3-career/search-jobs`](../models/web3-career/search-jobs.md) | 0.01 / call | async | Search for jobs using a keyword query. Returns paginated job listings matching the search term. |
-| [`web3-career/web3-companies`](../models/web3-career/web3-companies.md) | 0.01 / call | async | Fetch a paginated list of Web3 companies hiring on the platform. Each company includes its name and profile page URL. |
-| [`web3-career/web3-salaries`](../models/web3-career/web3-salaries.md) | 0.01 / call | async | Fetch average salaries for various Web3 roles. Returns a list of roles with their average salary and a link to the… |
-| [`wechat-channels/account-videos`](../models/wechat-channels/account-videos.md) | 0.071429 / call | sync | Get a paginated WeChat Channels account feed by v2Name with continuation-buffer support. Use it to browse videos and… |
-| [`wechat-channels/convert-export-id`](../models/wechat-channels/convert-export-id.md) | 0.021429 / call | sync | Convert an encrypted WeChat Channels export ID from search results into a usable video object identity. Use it to… |
-| [`wechat-channels/search-account`](../models/wechat-channels/search-account.md) | 0.071429 / call | sync | Looks up a specific WeChat Channels account identity by keyword. Use it to resolve a creator name or account term to… |
-| [`wechat-channels/search-video`](../models/wechat-channels/search-video.md) | 0.114286 / call | sync | Search WeChat Channels videos by keyword with publish-time, sort, page, offset, and continuation-state controls. Use… |
-| [`wechat-channels/v2/channel-id-to-username`](../models/wechat-channels/v2/channel-id-to-username.md) | 0.01 / call | sync | Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the… |
-| [`wechat-channels/v2/channel-info`](../models/wechat-channels/v2/channel-info.md) | 0.01 / call | sync | Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification… |
-| [`wechat-channels/v2/collection-videos`](../models/wechat-channels/v2/collection-videos.md) | 0.01 / call | sync | Returns videos contained within a WeChat Channels collection using a collection ID. Provides video media URLs,… |
-| [`wechat-channels/v2/live-detail`](../models/wechat-channels/v2/live-detail.md) | 0.01 / call | sync | Returns live-room details including anchor info, status, online count, and replay data using a live ID. Allows… |
-| [`wechat-channels/v2/live-history`](../models/wechat-channels/v2/live-history.md) | 0.01 / call | sync | Returns a creator's broadcast replay list, including media download URLs and decryption keys. Supports cursor… |
-| [`wechat-channels/v2/search-channel-videos`](../models/wechat-channels/v2/search-channel-videos.md) | 0.01 / call | sync | Search one WeChat Channels creator's videos by keyword, within that channel only. Returns matching video IDs and titles. |
-| [`wechat-channels/v2/user-collections`](../models/wechat-channels/v2/user-collections.md) | 0.01 / call | sync | Returns the video collections displayed on a creator homepage by username. Includes collection metadata and… |
-| [`wechat-channels/v2/user-profile`](../models/wechat-channels/v2/user-profile.md) | 0.01 / call | sync | Get a WeChat Channels creator's profile and stats: nickname, bio, region, follower, video, like and favorite counts,… |
-| [`wechat-channels/v2/user-videos`](../models/wechat-channels/v2/user-videos.md) | 0.01 / call | sync | Get the videos on a WeChat Channels account's homepage with descriptions, publish time, like, comment, share and… |
-| [`wechat-channels/v2/video-comments`](../models/wechat-channels/v2/video-comments.md) | 0.01 / call | sync | Returns first-level comments or nested replies for a WeChat Channels video, including like counts and IP regions,… |
-| [`wechat-channels/v2/video-detail`](../models/wechat-channels/v2/video-detail.md) | 0.01 / call | sync | Get the full detail of a WeChat Channels video: description, author, engagement counts and the media URL with decode… |
-| [`wechat-channels/v2/video-share-url`](../models/wechat-channels/v2/video-share-url.md) | 0.01 / call | sync | Returns the share URL for a specific WeChat Channels video using its numeric object ID. Supports both raw and… |
-| [`wechat-channels/video-comment`](../models/wechat-channels/video-comment.md) | 0.021429 / call | sync | Get first-level comments for a WeChat Channels video by object ID with continuation-buffer pagination. Use it to… |
-| [`wechat-channels/video-download-url`](../models/wechat-channels/video-download-url.md) | 0.042857 / call | sync | Get a downloadable media URL for a WeChat Channels video by object ID and optional nonce ID. Use it to download or… |
-| [`wechat-channels/video-metrics`](../models/wechat-channels/video-metrics.md) | 0.021429 / call | sync | Get interaction metrics for a WeChat Channels video by object ID with optional continuation-buffer input. Use it to… |
-| [`wechat-channels/video-share-url`](../models/wechat-channels/video-share-url.md) | 0.028571 / call | sync | Generates a share link for a WeChat Channels video identified by objectId. Use it to share a known Channels video or… |
-| [`wechat-channels/video-sub-comment`](../models/wechat-channels/video-sub-comment.md) | 0.021429 / call | sync | Get replies under a first-level WeChat Channels video comment using the video and root-comment IDs. Use it to continue… |
-| [`wechat-channels/video-title`](../models/wechat-channels/video-title.md) | 0.021429 / call | sync | Get lightweight title information for a WeChat Channels video by object ID and optional nonce ID. Use it to identify… |
-| [`wechat-mp/account-basic-info`](../models/wechat-mp/account-basic-info.md) | 0.142857 / call | sync | Get basic profile information for a WeChat Official Account by account name. Use it to identify or enrich a known… |
-| [`wechat-mp/account-history-articles`](../models/wechat-mp/account-history-articles.md) | 0.042857 / call | sync | Get historical posts for a WeChat Official Account by username, with cursor pagination and article, video, audio, or… |
-| [`wechat-mp/article-comment`](../models/wechat-mp/article-comment.md) | 0.028571 / call | sync | Get top-level comments for a WeChat Official Account article by URL, with an optional buffer cursor for pagination.… |
-| [`wechat-mp/article-detail`](../models/wechat-mp/article-detail.md) | 0.021429 / call | sync | Get a WeChat Official Account article by URL with selectable plain-text or rich-text content mode. Use it to collect a… |
-| [`wechat-mp/article-metrics`](../models/wechat-mp/article-metrics.md) | 0.021429 / call | sync | Get basic interaction metrics for a WeChat Official Account article URL that ends with #rd or #wechat_redirect. Use it… |
-| [`wechat-mp/convert-article-link`](../models/wechat-mp/convert-article-link.md) | 0.014286 / call | sync | Expands a WeChat Official Account article link to its resolved long-form destination. Use it to normalize a short or… |
-| [`wechat-mp/search-suggestions`](../models/wechat-mp/search-suggestions.md) | 0.114286 / call | sync | Get WeChat search suggestions for a keyword, optionally scoped by a supported business type. Use it to expand or… |
-| [`wechat-mp/search-wechat-index`](../models/wechat-mp/search-wechat-index.md) | 0.114286 / call | sync | Query WeChat Index for a keyword. Use it to examine trend interest within WeChat before planning content, campaigns,… |
-| [`wechat-mp/v2/account-articles`](../models/wechat-mp/v2/account-articles.md) | 0.01 / call | sync | Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one… |
-| [`wechat-mp/v2/account-profile`](../models/wechat-mp/v2/account-profile.md) | 0.01 / call | sync | Retrieves the profile details of an official WeChat account, including name, avatar, signature, and verification… |
-| [`wechat-mp/v2/article-ad`](../models/wechat-mp/v2/article-ad.md) | 0.01 / call | sync | Returns embedded ad slot information for a specified WeChat MP article URL. Supports choosing between the full raw… |
-| [`wechat-mp/v2/article-comments`](../models/wechat-mp/v2/article-comments.md) | 0.01 / call | sync | Get the comments on a WeChat official account article from its URL: comment text, likes, time and commenter region,… |
-| [`wechat-mp/v2/article-detail`](../models/wechat-mp/v2/article-detail.md) | 0.01 / call | sync | Get a WeChat official account (MP) article from its URL: title, author, account, publish time, cover, full text and… |
+| [`shop-app/merchant-products`](../models/shop-app/merchant-products.md) | 0.03 / call | sync | Retrieves one page of a merchant's in-stock product listing, sorted by the site's most-sales order, in a single… |
+| [`shop-app/product-details`](../models/shop-app/product-details.md) | 0.03 / call | sync | Retrieves full details for a single product including current price, original price (if discounted), images, rating,… |
+| [`shop-app/search-autocomplete`](../models/shop-app/search-autocomplete.md) | 0.03 / call | sync | Fetches search autocomplete suggestions for a query prefix. Returns both query suggestions (text completions) and… |
+| [`shop-app/search-merchants-by-category`](../models/shop-app/search-merchants-by-category.md) | 0.03 / call | sync | Searches for merchants within a shop.app category page. |
+| [`shop-app/search-products`](../models/shop-app/search-products.md) | 0.03 / call | sync | Searches shop.app products globally by a free-text keyword and returns one page of matching products from the site's… |
+| [`shopee/categories`](../models/shopee/categories.md) | 0.001 | sync | List the full category hierarchy for a specific regional Shopee store. |
+| [`shopee/flash-sales`](../models/shopee/flash-sales.md) | 0.025397 | sync | List flash sale products displayed on the home page of a regional Shopee store. Takes an optional country code and an… |
+| [`shopee/home-feed`](../models/shopee/home-feed.md) | 0.045 | sync | List products featured in the Daily Discover home page feed across supported Shopee country stores. Returns platform… |
+| [`shopee/official-shops`](../models/shopee/official-shops.md) | 0.045 | sync | List official brand shops for a specific Shopee regional market using country codes. Returns 100 shops per page with… |
+| [`shopee/search-suggest`](../models/shopee/search-suggest.md) | 0.001 | sync | Get autocomplete search query recommendations and their platform rankings for a keyword on Shopee regional marketplaces. |
+| [`shopee/search/facets`](../models/shopee/search/facets.md) | 0.028571 / call | sync | Get the category facets Shopee shows for a search keyword, to see which categories a query maps to on each site. |
+| [`shopee/trending-searches`](../models/shopee/trending-searches.md) | 0.001 | sync | List current trending search terms across regional Shopee marketplaces by country code. |
+| [`shopify/catalog-lookup-catalog`](../models/shopify/catalog-lookup-catalog.md) | ~0.01 | sync | Look up 1–50 products using product_ids returned by search, or product URLs. |
+| [`shopify/catalog-search-catalog`](../models/shopify/catalog-search-catalog.md) | ~0.01 | sync | Search products across Shopify merchants by query, such as trail running shoes under $150. |
+| [`shopify/collections`](../models/shopify/collections.md) | 0.097188 | sync | List product collections from any public Shopify store using its domain. |
+| [`shopify/product`](../models/shopify/product.md) | ~0.00085 | sync | Look up one product on any public Shopify store by its handle or product page URL and get title, vendor, type, tags,… |
+| [`shopify/products`](../models/shopify/products.md) | ~0.00085 | sync | List the products of any public Shopify store by its domain, a page at a time, with title, vendor, type, tags, price… |
+| [`shopify/search`](../models/shopify/search.md) | ~0.00085 | sync | Search one public Shopify store's products by keyword with the store's own search and get its top matches with title,… |
+| [`shopify/store`](../models/shopify/store.md) | ~0.00085 | sync | Look up any public Shopify store by its domain and get its name, description, currency, country and city, the… |
+| [`shopify/storefront-lookup-catalog`](../models/shopify/storefront-lookup-catalog.md) | ~0.01 | sync | Look up 1–10 product_ids within store_domain. |
+| [`shopify/storefront-search-catalog`](../models/shopify/storefront-search-catalog.md) | ~0.01 | sync | Search products in a Shopify store by store_domain and query, or leave query empty to browse. |
+| [`similarweb/marketing-channel-share`](../models/similarweb/marketing-channel-share.md) | ~0.5 | sync | Get the share of a website's visits from each marketing channel (direct, search, social, referrals, mail, display) for… |
+| [`similarweb/outgoing-referrals`](../models/similarweb/outgoing-referrals.md) | ~0.3 | sync | Get the websites a site's visitors go to next, with visits, share and change for each destination. |
+| [`similarweb/ppc-spend`](../models/similarweb/ppc-spend.md) | ~0.075 | sync | Get a website's estimated monthly paid-search (PPC) ad spend in USD. |
+| [`similarweb/referrals`](../models/similarweb/referrals.md) | ~0.3 | sync | Get the websites a site's referral traffic comes from, with visits, share and change for each referrer. |
+| [`similarweb/search`](../models/similarweb/search.md) | 0.002084 | sync | Look up estimated traffic metrics, engagement rates, and category rankings for a target domain. |
+| [`similarweb/traffic-engagement`](../models/similarweb/traffic-engagement.md) | ~0.075 | sync | Get a website's traffic and engagement metrics month by month: visits, page views, visit duration, bounce rate and more. |
+| [`similarweb/website-top-geographies`](../models/similarweb/website-top-geographies.md) | ~0.225 | sync | Get the countries a website's traffic comes from, with share and visits for each country. |
+| [`sketchfab/get-model`](../models/sketchfab/get-model.md) | ~0.01 | sync | Details and the credit line for a model found with search_models or pasted from sketchfab.com. |
+| [`sketchfab/get-user`](../models/sketchfab/get-user.md) | ~0.01 | sync | Who made a model, or how active a creator or institution (e.g. |
+| [`sketchfab/search-models`](../models/sketchfab/search-models.md) | ~0.01 | sync | Find a usable 3D asset, e.g. |
+| [`skills-sh/get-skill`](../models/skills-sh/get-skill.md) | ~0.002 | sync | Inspecting a specific agent skill's instructions, description, and CLI install command. |
+| [`skills-sh/list-leaderboard`](../models/skills-sh/list-leaderboard.md) | ~0.002 | sync | Discovering the most-installed agent skills on skills.sh. |
+| [`skills-sh/search-skills`](../models/skills-sh/search-skills.md) | ~0.002 | sync | Finding reusable AI agent skills by framework, tool, or capability. |
+| [`skyscanner/autocomplete`](../models/skyscanner/autocomplete.md) | 0.01 / call | sync | Search for Skyscanner location suggestions including airports, cities, countries, and landmarks based on a text query. |
+| [`skyscanner/car-rental`](../models/skyscanner/car-rental.md) | 0.01 / call | sync | Search car rental options across suppliers on Skyscanner using location identifiers and travel dates. Returns vehicle… |
+| [`skyscanner/flights`](../models/skyscanner/flights.md) | 0.01 / call | sync | Search flight itineraries, schedules, and ticket rates across travel agencies and airlines. Requires departure and… |
+| [`skyscanner/hotels`](../models/skyscanner/hotels.md) | 0.01 / call | sync | Search hotel listings, property details, and partner room rates for specific travel dates using Skyscanner location… |
+| [`slickdeals/deal`](../models/slickdeals/deal.md) | ~0.00213 | sync | Fetch one Slickdeals deal by URL and get title, price, list price, store, coupon code, score, views, comments, and… |
+| [`slickdeals/search`](../models/slickdeals/search.md) | ~0.00213 | sync | Search Slickdeals deals by keyword with optional sort, price, discount, and page filters and get title, price, list… |
+| [`smartrecruiters/find-companies`](../models/smartrecruiters/find-companies.md) | ~0.01 | sync | When you know an employer's name but not its SmartRecruiters identifier. |
+| [`smartrecruiters/get-job`](../models/smartrecruiters/get-job.md) | ~0.01 | sync | For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>,… |
+| [`smartrecruiters/list-company-jobs`](../models/smartrecruiters/list-company-jobs.md) | ~0.01 | sync | To enumerate a company's openings, e.g. |
+| [`smartrecruiters/search-jobs`](../models/smartrecruiters/search-jobs.md) | ~0.01 | sync | Start here for a keyword or cross-company search, or for a company's newest openings. |
+| [`snapchat/highlights`](../models/snapchat/highlights.md) | 0.002459 | sync | Get permanent Story highlights from a Snapchat profile using a username or profile URL. |
+| [`snapchat/profile`](../models/snapchat/profile.md) | ~0.0011 | sync | Fetch a Snapchat user's public profile by username: display name, bio, subscriber count, and recent public content. |
+| [`snapchat/spotlight`](../models/snapchat/spotlight.md) | ~0.0012 | sync | Get metadata, engagement statistics, and media links for a public Snapchat Spotlight post using its URL or video… |
+| [`snapchat/stories`](../models/snapchat/stories.md) | 0.002084 | sync | Retrieve currently active public stories for a given Snapchat creator using their username or profile URL. |
+| [`snapchat/user-posts`](../models/snapchat/user-posts.md) | 0.002084 | sync | List public Spotlight videos and clip metrics from a specified Snapchat creator profile. Provide a handle or profile… |
+| [`snapchat/video`](../models/snapchat/video.md) | 0.002084 | sync | Look up metadata, media links, and engagement metrics for a public Snapchat Spotlight video using its URL. |
+| [`soundcloud/artist`](../models/soundcloud/artist.md) | 0.002084 | sync | Look up public metadata and account statistics for a SoundCloud artist using their profile URL. |
+| [`soundcloud/artist-albums`](../models/soundcloud/artist-albums.md) | 0.00575 | sync | List public albums released by a specific SoundCloud artist using their profile URL, numeric user ID, or track link. |
+| [`soundcloud/artist-feed`](../models/soundcloud/artist-feed.md) | 0.00575 | sync | List chronological profile activity, including uploads and reposts, for a specified SoundCloud artist. Accepts an… |
+| [`soundcloud/artist-likes`](../models/soundcloud/artist-likes.md) | 0.00575 | sync | List tracks and playlists liked by a specific SoundCloud user, ordered with the most recent likes first. |
+| [`soundcloud/artist-links`](../models/soundcloud/artist-links.md) | 0.001249 | sync | List the external website URLs and social media links displayed on a SoundCloud artist profile using their profile URL… |
+| [`soundcloud/artist-playlists`](../models/soundcloud/artist-playlists.md) | 0.00575 | sync | List public playlists curated by a specific SoundCloud artist using their profile link or numeric ID. |
+| [`soundcloud/artist-spotlight`](../models/soundcloud/artist-spotlight.md) | 0.00575 | sync | List pinned tracks and playlists from a SoundCloud artist profile using their profile URL or artist ID. |
+| [`soundcloud/artist-top-tracks`](../models/soundcloud/artist-top-tracks.md) | 0.00575 | sync | Get up to 20 of an artist's most played tracks on SoundCloud using an artist profile URL, track URL, or user ID. |
+| [`soundcloud/artist-tracks`](../models/soundcloud/artist-tracks.md) | 0.00575 | sync | List the most recent public tracks uploaded by a SoundCloud artist using their profile URL or artist ID. |
+| [`soundcloud/chart-selections`](../models/soundcloud/chart-selections.md) | 0.00575 | sync | List curated playlist groups featured on the SoundCloud Charts page, including category titles, playlist links, and… |
+| [`soundcloud/comments`](../models/soundcloud/comments.md) | 0.00575 | sync | List public comments for a specific SoundCloud track ordered from newest to oldest. Requires a numeric track ID and… |
+| [`soundcloud/followers`](../models/soundcloud/followers.md) | 0.00575 | sync | List accounts following a specified SoundCloud artist using their profile URL, numeric ID, or track link. Returns… |
+| [`soundcloud/following`](../models/soundcloud/following.md) | 0.00575 | sync | List the accounts that a specific SoundCloud user follows using a profile link, track link, or numeric user ID. |
+| [`soundcloud/likers`](../models/soundcloud/likers.md) | 0.00575 | sync | List user accounts that liked a specific SoundCloud track in reverse chronological order. Requires a numeric track ID. |
+| [`soundcloud/playlist`](../models/soundcloud/playlist.md) | 0.002084 | sync | Get metadata, track counts, and engagement statistics for a SoundCloud playlist using its URL. |
+| [`soundcloud/playlist-likers`](../models/soundcloud/playlist-likers.md) | 0.00575 | sync | List accounts that liked a specific SoundCloud playlist or album, ordered from most recent to oldest. Requires a… |
+| [`soundcloud/playlist-reposters`](../models/soundcloud/playlist-reposters.md) | 0.00575 | sync | List SoundCloud accounts that reposted a specific playlist or album, ordered from most recent to oldest. Takes a… |
+| [`soundcloud/related-tracks`](../models/soundcloud/related-tracks.md) | 0.00575 | sync | List recommended and related tracks for a given SoundCloud track ID. Returns track metadata, artist details, and… |
+| [`soundcloud/reposters`](../models/soundcloud/reposters.md) | 0.00575 | sync | List SoundCloud profiles that reposted a specific track, ordered from most recent to oldest. Requires a numeric track… |
+| [`soundcloud/search`](../models/soundcloud/search.md) | 0.002084–0.01042 | sync | Search tracks on SoundCloud by keyword to retrieve audio metadata, engagement metrics, and artist information. |
+| [`soundcloud/search-albums`](../models/soundcloud/search-albums.md) | 0.00575 | sync | Search for SoundCloud albums matching a specified keyword query. Returns album metadata, track totals, artist details,… |
+| [`soundcloud/search-playlists`](../models/soundcloud/search-playlists.md) | 0.002084–0.006252 | sync | Search playlists and audio sets on SoundCloud using keyword queries. Returns playlist metadata including track counts,… |
+| [`soundcloud/search-users`](../models/soundcloud/search-users.md) | 0.002084–0.006252 | sync | Search for SoundCloud user profiles, artists, and creators using a text query. Returns account details including… |
+| [`soundcloud/tag`](../models/soundcloud/tag.md) | 0.00575 | sync | List the newest public tracks on SoundCloud associated with a specific tag. Filter by tag name to retrieve track… |
+| [`soundcloud/track`](../models/soundcloud/track.md) | 0.00015 / call | async | Get a SoundCloud track by artist and track slug with title, duration, plays, likes, reposts, comments, genre, artwork… |
+| [`soundcloud/track-playlists`](../models/soundcloud/track-playlists.md) | 0.00575 | sync | List public SoundCloud playlists that include a specific track ID. Returns playlist metadata, track counts, and… |
+| [`soundcloud/user-comments`](../models/soundcloud/user-comments.md) | 0.00575 | sync | List public comments posted by a specific SoundCloud account across any track. Provide an artist profile URL, numeric… |
+| [`soundcloud/user-reposts`](../models/soundcloud/user-reposts.md) | 0.00575 | sync | List tracks and playlists reposted by a specific SoundCloud user using their profile URL or user ID. |
+| [`spotify/album`](../models/spotify/album.md) | ~0.0012 | sync | Fetch a Spotify album's tracklist, play counts, label, and release details by album URL or ID. |
+| [`spotify/artist`](../models/spotify/artist.md) | ~0.0012 | sync | Fetch a Spotify artist's discography (albums, singles, top tracks) and metadata by artist URL or ID. |
+| [`spotify/episode`](../models/spotify/episode.md) | 0.002084 | sync | Get metadata and media details for a specific Spotify podcast episode using its URL, URI, or episode ID. |
+| [`spotify/lyrics`](../models/spotify/lyrics.md) | 0.001791 | sync | Get plain text lyrics and synchronized line timestamps for a track using its Spotify URL, URI, or ID. |
+| [`spotify/play-count`](../models/spotify/play-count.md) | ~0.0022 | sync | Fetch stream counts and stats for a Spotify track, album, or artist URL. |
+| [`spotify/playlist`](../models/spotify/playlist.md) | 0.002084 | sync | Retrieve metadata and track listings for a Spotify playlist using its URL, URI, or identifier. |
+| [`spotify/podcast`](../models/spotify/podcast.md) | ~0.0012 | sync | Fetch a Spotify podcast show's name, publisher, description, rating, and topics by show URL or ID. |
+| [`spotify/podcast-episodes`](../models/spotify/podcast-episodes.md) | ~0.0012 | sync | List a Spotify podcast show's episodes with titles, durations, descriptions, and release dates by show URL or ID. |
+| [`spotify/profile`](../models/spotify/profile.md) | 0.002084 | sync | Look up metadata and track listings for Spotify entities using an open.spotify.com URL, Spotify URI, or raw entity ID. |
+| [`spotify/search`](../models/spotify/search.md) | ~0.0012 | sync | Search Spotify for matching tracks, albums, artists, podcasts, and playlists by keyword. |
+| [`spotify/track`](../models/spotify/track.md) | ~0.0012 | sync | Fetch a Spotify track's play count, popularity, duration, and album details by track URL or ID. |
+| [`spotify/user`](../models/spotify/user.md) | 0.002084 | sync | Get public profile information, verification status, and public playlists for a Spotify user account using their… |
+| [`sprouts/product`](../models/sprouts/product.md) | 0.00015 / call | async | Get a Sprouts Farmers Market product by URL with name, price, size, description and store availability. |
+| [`sprouts/search`](../models/sprouts/search.md) | 0.00015 / call | async | Search Sprouts Farmers Market grocery products by keyword with name, price, size and product URL, optionally for a… |
+| [`sspai/feed`](../models/sspai/feed.md) | 0.012 | sync | List recommended articles from the SSPAI front page with metadata including title, author, summary, and engagement… |
+| [`sspai/post-detail`](../models/sspai/post-detail.md) | 0.025001 | sync | Retrieve full article text and metadata from SSPAI using an article link or post ID. |
+| [`sspai/search`](../models/sspai/search.md) | 0.045 | sync | Search SSPAI articles with titles matching a given keyword. Returns up to 20 article summaries per page along with… |
+| [`sspai/tag-posts`](../models/sspai/tag-posts.md) | 0.045 | sync | List SSPAI articles filed under a specific tag in reverse chronological order. Accepts a tag name and returns article… |
+| [`stackoverflow/answers`](../models/stackoverflow/answers.md) | 0.019188 | sync | List answers for a specific Stack Overflow or Stack Exchange question by providing its link or numeric ID. Each entry… |
+| [`stackoverflow/post-detail`](../models/stackoverflow/post-detail.md) | 0.001 | sync | Get full question details from Stack Overflow or Stack Exchange sites using a question URL or ID. Returns the… |
+| [`stackoverflow/profile`](../models/stackoverflow/profile.md) | 0.009 | sync | Get public profile details for a Stack Overflow or Stack Exchange user using their account ID or profile link. |
+| [`stackoverflow/search`](../models/stackoverflow/search.md) | 0.006 | sync | Search questions across Stack Overflow or other Stack Exchange communities using keywords and optional tag filters.… |
+| [`stackoverflow/trending`](../models/stackoverflow/trending.md) | 0.006 | sync | List hot, top-voted, or recently active questions from Stack Overflow and other Stack Exchange sites, with optional… |
+| [`startpage/search`](../models/startpage/search.md) | 0.01 / call | sync | Search Startpage and retrieve organic web results, snippets, source URLs, and pagination details for a text query. |
+| [`statcan/changed-tables`](../models/statcan/changed-tables.md) | ~0.01 | sync | To see what was published on a given day, or to check whether a table was refreshed before re-reading it. |
+| [`statcan/daily-release`](../models/statcan/daily-release.md) | ~0.01 | sync | To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it. |
+| [`statcan/daily-releases`](../models/statcan/daily-releases.md) | ~0.01 | sync | To see what Statistics Canada released most recently. |
+| [`statcan/search-tables`](../models/statcan/search-tables.md) | ~0.01 | sync | Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a… |
+| [`statcan/table-data`](../models/statcan/table-data.md) | ~0.01 | sync | To get numbers from a table: CPI for Edmonton, Alberta population, labour force by province, farm cash receipts. |
+| [`statcan/table-metadata`](../models/statcan/table-metadata.md) | ~0.01 | sync | After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table… |
+| [`statcan/vector-data`](../models/statcan/vector-data.md) | ~0.01 | sync | When a vector id is already known (from table_data, a StatCan page or a citation), e.g. |
+| [`steam/app`](../models/steam/app.md) | 0.00015 / call | async | Get a Steam game or app by app ID with title, price, discount, release date, developer, publisher, genres, review… |
+| [`steam/app-reviews`](../models/steam/app-reviews.md) | 0.03 / call | sync | Get user reviews for a Steam product with filtering and cursor-based pagination. Returns reviews with author info… |
+| [`steam/browse-games`](../models/steam/browse-games.md) | ~0.01 | sync | Free games feed (filter free) or a deal feed (filter discounted, optionally min_discount_percent). |
+| [`steam/current-players`](../models/steam/current-players.md) | ~0.01 | sync | How many people are playing a game right now. |
+| [`steam/featured`](../models/steam/featured.md) | 0.03 / call | sync | Get featured, special, trending, and top-selling products from the Steam store. Returns products grouped by category… |
+| [`steam/game-news`](../models/steam/game-news.md) | ~0.01 | sync | Latest announcements or patch notes for a game. |
+| [`steam/game-prices`](../models/steam/game-prices.md) | ~0.01 | sync | Compare prices or discounts for a batch of known appids in one storefront country. |
+| [`steam/most-played`](../models/steam/most-played.md) | ~0.01 | sync | What is being played right now. |
+| [`steam/search`](../models/steam/search.md) | 0.00015 / call | async | Search the Steam store by keyword and get games and apps with app ID, title, price, discount, release date and review… |
+| [`steam/top-sellers`](../models/steam/top-sellers.md) | ~0.01 | sync | Best-selling games this week in a country, with prices. |
+| [`stepstone/company`](../models/stepstone/company.md) | 0.001 | sync | Fetch company profile details from StepStone using a company page URL, slug, or company identifier. |
+| [`stepstone/company-jobs`](../models/stepstone/company-jobs.md) | 0.0075 | sync | List active job postings for a specific company on StepStone using a company URL, slug, or ID. Returns up to 25 job… |
+| [`stepstone/job-detail`](../models/stepstone/job-detail.md) | 0.001 | sync | Look up full job posting details from StepStone Germany or Austria using a job ID or URL. |
+| [`stepstone/search`](../models/stepstone/search.md) | 0.002084–0.02084 | sync | Search job listings on StepStone by job title or skill keyword and optional location. Returns matching postings with… |
+| [`stockanalysis/market-movers-premarket`](../models/stockanalysis/market-movers-premarket.md) | 0.01 / call | async | Top gainers, losers, and most active stocks in the pre-market session. Each category contains query metadata and a… |
+| [`stockanalysis/search-stocks`](../models/stockanalysis/search-stocks.md) | 0.01 / call | async | Full-text search for stocks and ETFs by company name or ticker symbol. Returns matches across multiple global… |
+| [`stockanalysis/stock-financials-income`](../models/stockanalysis/stock-financials-income.md) | 0.01 / call | async | Detailed income statement for a stock. Returns annual financial data including revenue, gross profit, operating… |
+| [`stockanalysis/stock-list`](../models/stockanalysis/stock-list.md) | 0.01 / call | async | Stocks from a curated stock list by URL slug. Returns the list title, description, stock count, and an array of stock… |
+| [`stockanalysis/stock-overview`](../models/stockanalysis/stock-overview.md) | 0.01 / call | async | Real-time quote overview for a stock symbol. Returns current price, change, volume, exchange, market status, 52-week… |
+| [`stockanalysis/stock-statistics`](../models/stockanalysis/stock-statistics.md) | 0.01 / call | async | Comprehensive statistics for a stock organized into categorized sections. Each section contains a text summary and a… |
+| [`stockx/browse-options`](../models/stockx/browse-options.md) | ~0.01 | sync | Look up valid sort ids and brand aliases before calling search_products or browse_products. |
+| [`stockx/browse-products`](../models/stockx/browse-products.md) | ~0.01 | sync | Walk a catalogue slice by category, brand, size, price range or gender instead of free text. |
+| [`stockx/get-price-levels`](../models/stockx/get-price-levels.md) | ~0.01 | sync | Market depth for a product or one size variant. |
+| [`stockx/get-product`](../models/stockx/get-product.md) | ~0.01 | sync | Price and market check for one known product. |
+| [`stockx/get-sales`](../models/stockx/get-sales.md) | ~0.01 | sync | Recent sale prices for a product or one size. |
+| [`stockx/search-products`](../models/stockx/search-products.md) | ~0.01 | sync | Find products and their url_key by keyword. |
+| [`stubhub/search`](../models/stubhub/search.md) | ~0.01 | sync | Search public StubHub events by keywords such as an artist, team, venue or city. |
+| [`substack/comments`](../models/substack/comments.md) | 0.002084–0.01042 | sync | List comments, replies, like counts, and commenter profiles from a specific Substack post URL. |
+| [`substack/notes`](../models/substack/notes.md) | 0.002084–0.016672 | sync | List short-form notes and restacks for a specific Substack creator using their username or profile URL. |
+| [`substack/post-search`](../models/substack/post-search.md) | 0.002876 | sync | Search public Substack posts across all publications by keyword. Returns matching articles with engagement metrics,… |
+| [`substack/posts`](../models/substack/posts.md) | ~0.0444 | sync | Pull posts from any Substack publication by its URL, or pass a single post URL (…/p/slug) to fetch just that one… |
+| [`substack/profile`](../models/substack/profile.md) | 0.002084 | sync | Look up account metadata, follower counts, and associated newsletters for any Substack author using their handle or… |
+| [`substack/publication`](../models/substack/publication.md) | 0.002084 | sync | Look up profile metadata and author information for a Substack newsletter using its URL. |
+| [`substack/search`](../models/substack/search.md) | 0.002084–0.006252 | sync | Search Substack newsletters and creator profiles using a keyword query. |
+| [`successfactors/get-job`](../models/successfactors/get-job.md) | ~0.01 | sync | With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs… |
+| [`successfactors/search-jobs`](../models/successfactors/search-jobs.md) | ~0.01 | sync | Start here with any career-site URL running on SAP SuccessFactors / jobs2web (rmkcdn.successfactors.com assets,… |
+| [`sunbiz/entity`](../models/sunbiz/entity.md) | ~0.01 | sync | Look up a Florida corporate registration by document number. |
+| [`sunbiz/fictitious-name`](../models/sunbiz/fictitious-name.md) | ~0.01 | sync | Resolve a DBA registration number from fictitious_names or fictitious_names_by_owner to its owning entity or individual. |
+| [`sunbiz/fictitious-name-events`](../models/sunbiz/fictitious-name-events.md) | ~0.01 | sync | Inspect the amendments filed against a DBA registration; the detail function's events_filed says whether any exist. |
+| [`sunbiz/fictitious-names`](../models/sunbiz/fictitious-names.md) | ~0.01 | sync | Find a Florida trade name / DBA and the registration number behind it; then call fictitious_name for the owner entity. |
+| [`sunbiz/fictitious-names-by-owner`](../models/sunbiz/fictitious-names-by-owner.md) | ~0.01 | sync | Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under. |
 
-Page 22 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-21.md) · [Next page](api-23.md)
+Page 22 of 30 · [All api ranges](../INDEX.md#api) · [Previous page](api-21.md) · [Next page](api-23.md)

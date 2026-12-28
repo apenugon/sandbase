@@ -1,0 +1,67 @@
+{
+  "name": "app-store/search-suggestions",
+  "display_name": "App Store Search Suggestions",
+  "type": "api",
+  "vendor": "App Store",
+  "vendor_slug": "app-store",
+  "description": "Get autocomplete search queries suggested by the App Store for a given text fragment and country.",
+  "tags": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/app-store/search-suggestions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "country": {
+        "type": "string",
+        "description": "App Store country, a two-letter code such as us (default), jp or de."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "photo",
+        "description": "What someone has typed so far, 1 to 100 characters, such as photo."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# App Store Search Suggestions API\n\nThis endpoint returns query suggestions that appear as users type into the App Store search bar. It accepts a partial keyword string and an optional two-letter country code. Responses include ranked keywords along with direct search links.\n\n## Use cases\n\n- Analyze common search queries to optimize app store keywords.\n- Track query autocomplete rankings across different regional storefronts.\n- Build keyword recommendation tools for mobile app developers.\n- Discover trending search phrases related to specific categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/app-store/search-suggestions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"photo\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What someone has typed so far, 1 to 100 characters, such as photo. |\n| `country` | string | No | App Store country, a two-letter code such as us (default), jp or de. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggestions\",\n  \"count\": 10,\n  \"platform\": \"app_store\",\n  \"results\": [\n    {\n      \"country_code\": \"US\",\n      \"keyword\": \"photo editor\",\n      \"platform\": \"app_store\",\n      \"rank\": 1,\n      \"url\": \"https://search.itunes.apple.com/WebObjects/MZStore.woa/wa/search?clientApplication=Software&src=hint&submit=edit&term=photo%20editor\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of operation executed for the query. |\n| `count` | The number of suggestion results returned in the response. |\n| `platform` | The store platform queried. |\n| `results[].country_code` | The two-letter country code for the storefront providing the suggestions. |\n| `results[].keyword` | The suggested search phrase. |\n| `results[].rank` | The display order position of the suggested term. |\n| `results[].url` | The direct App Store search URL for the suggested term. |\n\n## Notes\n\n- Keywords must be between 1 and 100 characters long.\n- The country parameter accepts a two-letter country code such as us, jp, or de, defaulting to us.\n- The limit parameter restricts the maximum number of items returned without fetching additional items beyond the default set.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/app-store/search-suggestions",
+  "created_at": "2026-12-27T12:47:42.106Z"
+}

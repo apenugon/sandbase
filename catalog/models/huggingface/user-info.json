@@ -1,0 +1,59 @@
+{
+  "name": "huggingface/user-info",
+  "display_name": "Hugging Face User and Organization Profiles",
+  "type": "api",
+  "vendor": "Hugging Face",
+  "vendor_slug": "huggingface",
+  "description": "Look up profile metadata and asset statistics for a Hugging Face user or organization using an account handle or profile link.",
+  "tags": [
+    "api",
+    "huggingface",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "huggingface",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/huggingface/user-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "deepseek-ai",
+        "description": "A user or organization name such as deepseek-ai, or a profile link such as https://huggingface.co/deepseek-ai. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Hugging Face User and Organization Profiles API\n\nThis API retrieves profile details and community statistics for an individual user or organization on Hugging Face. It requires a username or full profile URL as input. Output includes account verification status, avatar links, and counts for models, datasets, spaces, papers, and followers.\n\n## Use cases\n\n- Verify organization identity and follower metrics before integrating third-party models.\n- Track repository counts across models, datasets, and spaces for machine learning teams.\n- Display developer profiles and research paper counts in AI talent directories.\n- Audit organization membership sizes across open-source research collectives.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/huggingface/user-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"deepseek-ai\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A user or organization name such as deepseek-ai, or a profile link such as https://huggingface.co/deepseek-ai. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_info\",\n  \"platform\": \"huggingface\",\n  \"results\": {\n    \"account_type\": \"organization\",\n    \"avatar_url\": \"https://cdn-avatars.huggingface.co/v1/production/uploads/6538815d1bdb3c40db94fbfa/xMBly9PUMphrFVMxLX4kq.png\",\n    \"collected_at\": \"2026-12-27T14:52:34+00:00\",\n    \"dataset_count\": 2,\n    \"display_name\": \"DeepSeek\",\n    \"follower_count\": 164509,\n    \"is_verified\": true,\n    \"member_count\": 38,\n    \"model_count\": 107,\n    \"paper_count\": 30,\n    \"platform\": \"huggingface\",\n    \"space_count\": 6,\n    \"url\": \"https://huggingface.co/deepseek-ai\",\n    \"user_id\": \"652faff917096ceb6bf53f3f\",\n    \"username\": \"deepseek-ai\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.account_type` | The classification of the account, such as user or organization. |\n| `results.display_name` | The public name associated with the account. |\n| `results.is_verified` | Whether Hugging Face has verified the account. |\n| `results.follower_count` | The total number of users following this profile. |\n| `results.model_count` | The number of models associated with this account. |\n| `results.dataset_count` | The number of datasets associated with this account. |\n| `results.space_count` | The number of Spaces hosted by this account. |\n| `results.paper_count` | The number of research papers linked to this profile. |\n| `results.member_count` | The number of members associated with the account when the account type is an organization. |\n\n## Notes\n\n- The username parameter accepts either a handle like deepseek-ai or a full URL like https://huggingface.co/deepseek-ai.\n- Unrecognized URL formats or invalid identifiers are rejected.\n- Organization-specific metrics like member_count apply primarily to organization account types.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/huggingface/user-info",
+  "created_at": "2026-12-27T13:15:01.126Z"
+}

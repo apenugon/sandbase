@@ -1,0 +1,63 @@
+{
+  "name": "google-maps/traffic",
+  "display_name": "Google Maps Traffic Incidents",
+  "type": "api",
+  "vendor": "Google Maps",
+  "vendor_slug": "google-maps",
+  "description": "List real-time road incidents such as crashes, road closures, and construction zones within a specified geographic bounding box on Google Maps.",
+  "tags": [
+    "api",
+    "google-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "google-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-maps/traffic"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "bbox"
+    ],
+    "properties": {
+      "gl": {
+        "type": "string",
+        "description": "Parameter defines the country to use for the Google Maps search. It's a two-letter country code. (e.g., us (default) for the United States, uk for United Kingdom, or fr for France) Head to the [Google countries page](https://serpapi.com/google-countries) for a full list of supported Google countries."
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language of the traffic incidents. It's a two-letter language code. (e.g., en (default) for English, de for German, or ja for Japanese). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages."
+      },
+      "bbox": {
+        "type": "string",
+        "example": "40.79,-74.03,40.70,-73.93",
+        "description": "Parameter defines the area to get traffic incidents for. The value consists of latitude/longitude pairs: the first pair marks the top left corner and the second pair marks the bottom right corner of the map area box. It has to be constructed in the next sequence: latitude_tl + , + longitude_tl + , + latitude_br + , + longitude_br This will form a string that looks like this: e.g. 47.68,-122.42,47.58,-122.27 (Seattle, WA)."
+      },
+      "zoom": {
+        "type": "string",
+        "description": "Parameter defines the zoom level of the map to get traffic incidents at, from 10 to 21. It defaults to 16. Like on Google Maps, more incidents are shown at higher zoom levels: a long road closure or construction zone is marked several times along the road, and nearby incidents are only shown when zoomed in. **Large areas need a lower zoom: an area can span up to 1024 map tiles of 256 pixels at the chosen zoom.**"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Google Maps Traffic Incidents API\n\nThis endpoint returns active traffic incidents, hazard locations, and closure notices across a defined map area. It requires a bounding box composed of top-left and bottom-right latitude and longitude coordinates. Users can adjust the map zoom level, language, and regional domain to control detail density.\n\n## Use cases\n\n- Alert logistics dispatchers to active crashes and closed streets along scheduled delivery routes.\n- Display real-time road hazards and construction closures on custom mapping dashboards.\n- Feed live street blockage data into municipal transit rerouting tools.\n- Track recurring road construction zones to forecast regional transit delays.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-maps/traffic\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"bbox\": \"40.79,-74.03,40.70,-73.93\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `bbox` | string | Yes | Parameter defines the area to get traffic incidents for. The value consists of latitude/longitude pairs: the first pair marks the top left corner and the second pair marks the bottom right corner of the map area box. It has to be constructed in the next sequence: latitude_tl + , + longitude_tl + , + latitude_br + , + longitude_br This will form a string that looks like this: e.g. 47.68,-122.42,47.58,-122.27 (Seattle, WA). |\n| `gl` | string | No | Parameter defines the country to use for the Google Maps search. It's a two-letter country code. (e.g., us (default) for the United States, uk for United Kingdom, or fr for France) Head to the [Google countries page](https://serpapi.com/google-countries) for a full list of supported Google countries. |\n| `hl` | string | No | Parameter defines the language of the traffic incidents. It's a two-letter language code. (e.g., en (default) for English, de for German, or ja for Japanese). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages. |\n| `zoom` | string | No | Parameter defines the zoom level of the map to get traffic incidents at, from 10 to 21. It defaults to 16. Like on Google Maps, more incidents are shown at higher zoom levels: a long road closure or construction zone is marked several times along the road, and nearby incidents are only shown when zoomed in. **Large areas need a lower zoom: an area can span up to 1024 map tiles of 256 pixels at the chosen zoom.** |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:33:37 UTC\",\n    \"google_maps_traffic_url\": \"https://www.google.com/maps/@40.745,-73.98,16z/data=!5m1!1e1?hl=en&gl=us\",\n    \"id\": \"6b315a0128b111a423019b68\",\n    \"json_endpoint\": \"https://serpapi.com/searches/dLQ5nFnNrhb1gSSeV6xzJ9wCZgYFlnFvPE7OcqQ3ZpQ/6b315a0128b111a423019b68.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/dLQ5nFnNrhb1gSSeV6xzJ9wCZgYFlnFvPE7OcqQ3ZpQ/6b315a0128b111a423019b68.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/dLQ5nFnNrhb1gSSeV6xzJ9wCZgYFlnFvPE7OcqQ3ZpQ/6b315a0128b111a423019b68.prettify\",\n    \"processed_at\": \"2026-12-27 18:33:37 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/dLQ5nFnNrhb1gSSeV6xzJ9wCZgYFlnFvPE7OcqQ3ZpQ/6b315a0128b111a423019b68.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.42\n  },\n  \"search_parameters\": {\n    \"bbox\": \"40.79,-74.03,40.70,-73.93\",\n    \"engine\": \"google_maps_traffic\",\n    \"gl\": \"us\",\n    \"hl\": \"en\",\n    \"zoom\": \"16\"\n  },\n  \"traffic_incidents\": [\n    {\n      \"description\": \"Crash on 9th Ave\",\n      \"gps_coordinates\": {\n        \"latitude\": 40.7651202,\n        \"longitude\": -73.987813\n      },\n      \"incident_id\": \"5246532118065971201\",\n      \"last_updated\": \"2026-12-27T18:32:08Z\",\n      \"position\": 1,\n      \"title\": \"Crash\",\n      \"type\": \"crash\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `traffic_incidents[].incident_id` | Unique identifier assigned by Google Maps to the traffic incident. |\n| `traffic_incidents[].title` | Short summary title of the event, such as Crash or Road closed. |\n| `traffic_incidents[].type` | Categorical code representing the incident classification. |\n| `traffic_incidents[].description` | Text summary detailing the specific roadway or street impacted. |\n| `traffic_incidents[].details[]` | Additional schedule notes or closure timeline strings associated with the disruption. |\n| `traffic_incidents[].gps_coordinates.latitude` | Latitude coordinate of the incident location. |\n| `traffic_incidents[].gps_coordinates.longitude` | Longitude coordinate of the incident location. |\n| `traffic_incidents[].last_updated` | UTC timestamp showing when the incident details were most recently verified. |\n\n## Notes\n\n- The bbox parameter must follow the exact sequence of top-left latitude, top-left longitude, bottom-right latitude, and bottom-right longitude separated by commas.\n- Higher zoom levels reveal localized hazards and repeated markers along long closures, while lower zoom levels accommodate wider areas.\n- A single query area cannot span more than 1024 map tiles of 256 pixels at the chosen zoom level.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-maps/traffic",
+  "created_at": "2026-12-27T18:08:27.695Z"
+}

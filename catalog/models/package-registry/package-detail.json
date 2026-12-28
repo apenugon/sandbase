@@ -1,0 +1,65 @@
+{
+  "name": "package-registry/package-detail",
+  "display_name": "Package Registry Package Details",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "Get metadata, dependencies, license information, and release assets for a specific software package using its registry identifier and name.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/package-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "registry",
+      "name"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "express",
+        "description": "Package name, such as @types/node on npm or ffmpeg on Homebrew; for open_vsx record publisher and extension, such as ms-python.python. Homebrew names with @, such as python@3.13, are not supported. The official page link also works. A package that does not exist returns an empty result."
+      },
+      "registry": {
+        "type": "string",
+        "example": "npm",
+        "description": "Registry the package is in: npm, pypi, crates (Rust), rubygems (Ruby), hex (Elixir and Erlang), pub_dev (Dart and Flutter), open_vsx (VS Code compatible extensions) or homebrew."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Package Registry Package Details API\n\nThis endpoint returns technical metadata, dependency lists, project links, and file details for a package across supported developer registries. Requests require specifying the registry type along with the package name or official page URL. An empty result set is returned if the package does not exist.\n\n## Use cases\n\n- Inspect runtime dependencies and version requirements before introducing an external library.\n- Verify software licenses and repository links during automated compliance audits.\n- Extract latest version numbers and download tarball URLs across different programming ecosystems.\n- Check archive sizes and engine compatibility requirements prior to package adoption.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/package-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"registry\": \"npm\", \"name\": \"express\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `registry` | string | Yes | Registry the package is in: npm, pypi, crates (Rust), rubygems (Ruby), hex (Elixir and Erlang), pub_dev (Dart and Flutter), open_vsx (VS Code compatible extensions) or homebrew. |\n| `name` | string | Yes | Package name, such as @types/node on npm or ffmpeg on Homebrew; for open_vsx record publisher and extension, such as ms-python.python. Homebrew names with @, such as python@3.13, are not supported. The official page link also works. A package that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"package_detail\",\n  \"platform\": \"package_registry\",\n  \"results\": {\n    \"attribution\": \"Package metadata and download counts from the public npm Registry API (https://registry.npmjs.org, https://api.npmjs.org). Security audit data is excluded.\",\n    \"dependencies\": [\n      {\n        \"name\": \"qs\",\n        \"requirement\": \"^6.16.0\"\n      }\n    ],\n    \"dependency_count\": 28,\n    \"description\": \"Fast, unopinionated, minimalist web framework\",\n    \"dev_dependency_count\": 16,\n    \"engines\": [\n      {\n        \"name\": \"node\",\n        \"requirement\": \">= 18\"\n      }\n    ],\n    \"file_count\": 10,\n    \"homepage_url\": \"https://expressjs.com/\",\n    \"issues_url\": \"https://github.com/expressjs/express/issues\",\n    \"keywords\": [\n      \"express\"\n    ],\n    \"license\": \"Public-Registry-Metadata\",\n    \"name\": \"express\",\n    \"package_licenses\": [\n      \"MIT\"\n    ],\n    \"peer_dependencies\": [],\n    \"platform\": \"package_registry\",\n    \"publisher\": \"GitHub Actions\",\n    \"repository_url\": \"https://github.com/expressjs/express\",\n    \"sha1\": \"ab72dace89c50c8417bd3f865dad0b4fd1ca1c73\",\n    \"size_bytes\": 76638,\n    \"source\": \"npm\",\n    \"tarball_url\": \"https://registry.npmjs.org/express/-/express-5.3.0.tgz\",\n    \"url\": \"https://www.npmjs.com/package/express\",\n    \"version\": \"5.3.0\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | The name of the package. |\n| `results.version` | The latest version string of the package. |\n| `results.description` | A short summary describing the package functionality. |\n| `results.package_licenses[]` | The software licenses declared by the package. |\n| `results.dependencies[].name` | The name of a package dependency. |\n| `results.dependencies[].requirement` | The semantic version constraints for a package dependency. |\n| `results.repository_url` | The web URL pointing to the source code repository. |\n| `results.size_bytes` | The unpacked or archive size of the package in bytes. |\n\n## Notes\n\n- Supported registry values are npm, pypi, crates, rubygems, hex, pub_dev, open_vsx, and homebrew.\n- For open_vsx, enter both publisher and extension separated by a dot, such as ms-python.python.\n- Homebrew package names containing the '@' symbol are not supported.\n- Non-existent packages return an empty result.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/package-detail",
+  "created_at": "2026-12-27T13:22:32.74Z"
+}

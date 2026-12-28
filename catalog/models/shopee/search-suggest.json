@@ -1,0 +1,67 @@
+{
+  "name": "shopee/search-suggest",
+  "display_name": "Shopee Search Suggestions",
+  "type": "api",
+  "vendor": "Shopee",
+  "vendor_slug": "shopee",
+  "description": "Get autocomplete search query recommendations and their platform rankings for a keyword on Shopee regional marketplaces.",
+  "tags": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopee/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "country": {
+        "type": "string",
+        "description": "Sets the region code and takes precedence over region and URL inference. For search, profile, shop and shop_info, defaults to id (Indonesia) when unspecified; shop_info reads it from the domain when you pass a shop link. Configured domain detection includes sg, my, th, ph, vn, br, tw, mx, co, and cl, though a recognized domain does not guarantee data for every region. shop_info, product_specs and reviews accept only tw, vn, sg, my, ph, th, id, br and mx, and shop_info and reviews reject any other value. product_detail, product_specs and reviews usually read the region from the product URL, and a product is only found in its own market. categories, search_suggest and home_feed accept tw, vn, sg, my, ph, th, id, br and mx and default to sg; trending_searches accepts the same except br, where Shopee shows no trending searches. For these four, uppercase codes are accepted and other values are rejected."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "phone case",
+        "description": "The search term. For search, it is the product keyword, and country selects the marketplace. For search_suggest, it is the term to get suggestions for, up to 120 characters, written in the language of the store set by country."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Shopee Search Suggestions API\n\nThis endpoint returns ranked search query suggestions based on a seed keyword across nine regional Shopee storefronts. It requires a search phrase up to 120 characters and accepts an optional country code. Results reflect current platform search recommendations ordered by rank without search volumes.\n\n## Use cases\n\n- Identify high-ranking autocomplete phrases to optimize product title keywords for local storefronts.\n- Power autocomplete input dropdowns within external e-commerce research tools.\n- Track variations in recommended queries across distinct regional Shopee markets.\n- Discover related buyer search terms to expand product catalog coverage.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopee/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"phone case\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The search term. For search, it is the product keyword, and country selects the marketplace. For search_suggest, it is the term to get suggestions for, up to 120 characters, written in the language of the store set by country. |\n| `country` | string | No | Sets the region code and takes precedence over region and URL inference. For search, profile, shop and shop_info, defaults to id (Indonesia) when unspecified; shop_info reads it from the domain when you pass a shop link. Configured domain detection includes sg, my, th, ph, vn, br, tw, mx, co, and cl, though a recognized domain does not guarantee data for every region. shop_info, product_specs and reviews accept only tw, vn, sg, my, ph, th, id, br and mx, and shop_info and reviews reject any other value. product_detail, product_specs and reviews usually read the region from the product URL, and a product is only found in its own market. categories, search_suggest and home_feed accept tw, vn, sg, my, ph, th, id, br and mx and default to sg; trending_searches accepts the same except br, where Shopee shows no trending searches. For these four, uppercase codes are accepted and other values are rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 12,\n  \"platform\": \"shopee\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:55:04+00:00\",\n      \"keyword\": \"phone case\",\n      \"platform\": \"shopee\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The operation type executed by the endpoint. |\n| `count` | The total number of suggestions returned in the response. |\n| `platform` | The marketplace platform identifier. |\n| `results[]` | List of recommended search terms and their rank details. |\n| `results[].collected_at` | The timestamp in ISO 8601 format recording when the data was retrieved. |\n| `results[].keyword` | The suggested search phrase. |\n| `results[].platform` | The marketplace platform associated with the individual suggestion record. |\n| `results[].rank` | The display priority order of the suggestion starting from 1. |\n\n## Notes\n\n- Accepted country codes are tw, vn, sg, my, ph, th, id, br, and mx, defaulting to sg when omitted.\n- Keywords support up to 120 characters and must match the primary language of the chosen country storefront.\n- Pagination is not supported; responses typically contain about 10 suggestions.\n- Setting limit truncates the number of returned results and does not fetch more data.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopee/search-suggest",
+  "created_at": "2026-12-27T14:28:04.139Z"
+}

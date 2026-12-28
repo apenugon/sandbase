@@ -1,0 +1,59 @@
+{
+  "name": "vehicle-data/manufacturer-detail",
+  "display_name": "Vehicle Data Manufacturer Details",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "Look up registration records, headquarters location, and supported vehicle categories for an automotive manufacturer using its name or ID.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/manufacturer-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "manufacturer"
+    ],
+    "properties": {
+      "manufacturer": {
+        "type": "string",
+        "example": "955",
+        "description": "Manufacturer name such as tesla, or its ID such as 955 (the manufacturer_id in decoded VINs and manufacturers). A name can match several companies; the ID is exact."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002876)",
+    "formula_variables": [],
+    "reference_price": 0.002876,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002876
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Manufacturer Details API\n\nThis endpoint returns official registration records for vehicle manufacturers registered or sold in the United States. It provides corporate identity details, headquarters address, manufacturer classifications, and produced vehicle types. Requests require either a text company name or a numeric manufacturer identifier.\n\n## Use cases\n\n- Verify the official legal name and registered address of an automotive company.\n- Identify the vehicle types and manufacturing roles associated with a brand.\n- Resolve decoded VIN manufacturer identifiers into complete company profiles.\n- Standardize automotive maker records across internal fleet and catalog databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/manufacturer-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"manufacturer\": \"955\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `manufacturer` | string | Yes | Manufacturer name such as tesla, or its ID such as 955 (the manufacturer_id in decoded VINs and manufacturers). A name can match several companies; the ID is exact. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"manufacturer_detail\",\n  \"platform\": \"vehicle_data\",\n  \"results\": {\n    \"attribution\": \"Public vehicle information from U.S. DOT NHTSA vPIC API (https://vpic.nhtsa.dot.gov/api/). Covers vehicles registered/sold in the U.S.\",\n    \"city\": \"Austin\",\n    \"collected_at\": \"2026-12-27T14:58:58+00:00\",\n    \"common_name\": \"Tesla\",\n    \"country\": \"UNITED STATES (USA)\",\n    \"legal_name\": \"TESLA, INC.\",\n    \"license\": \"US-Public-Domain\",\n    \"manufacturer_id\": \"955\",\n    \"manufacturer_types\": [\n      \"Completed Vehicle Manufacturer\"\n    ],\n    \"platform\": \"vehicle_data\",\n    \"postal_code\": \"78725\",\n    \"source\": \"nhtsa_vpic\",\n    \"state_province\": \"TEXAS\",\n    \"vehicle_types\": [\n      \"Passenger Car\"\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.manufacturer_id` | The unique numeric identifier assigned to the manufacturer. |\n| `results.legal_name` | The official registered legal business name of the manufacturer. |\n| `results.common_name` | The standard trade or consumer brand name of the company. |\n| `results.city` | The city of the registered facility or headquarters. |\n| `results.state_province` | The state or province of the registered facility. |\n| `results.country` | The country of registration. |\n| `results.manufacturer_types[]` | Classifications describing the operational role of the company, such as completed vehicle maker. |\n| `results.vehicle_types[]` | Classes of vehicles registered by this maker, such as passenger cars or trucks. |\n\n## Notes\n\n- Input accepts either a brand name string or an exact numeric manufacturer ID.\n- Names that match multiple entities return only the first matching record; pass the numeric ID for exact matching.\n- Responses do not include individual contact names, telephone numbers, or email addresses.\n\n## Pricing\n\n$0.002876 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/manufacturer-detail",
+  "created_at": "2026-12-27T13:36:35.67Z"
+}

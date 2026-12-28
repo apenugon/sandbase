@@ -1,0 +1,75 @@
+{
+  "name": "ebay/seller-sold",
+  "display_name": "eBay Seller Sold Items",
+  "type": "api",
+  "vendor": "eBay",
+  "vendor_slug": "ebay",
+  "description": "List items sold by an eBay seller based on their received feedback records. Takes a seller username or store link with optional keyword filtering and time range constraints.",
+  "tags": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ebay/seller-sold"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "seller"
+    ],
+    "properties": {
+      "site": {
+        "type": "string",
+        "description": "eBay site: ebay.com (default), ebay.co.uk, ebay.de, ebay.com.au, ebay.ca, ebay.fr, ebay.it or ebay.es."
+      },
+      "period": {
+        "type": "string",
+        "description": "all (default), 1m, 6m or 12m for the last 1, 6 or 12 months."
+      },
+      "seller": {
+        "type": "string",
+        "example": "musicmagpie",
+        "description": "An eBay seller username such as musicmagpie, or a seller or store page link."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Keep sales whose title contains these words. Optional."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003583)",
+    "formula_variables": [],
+    "reference_price": 0.003583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003583
+      }
+    ]
+  },
+  "readme": "# eBay Seller Sold Items API\n\nThis endpoint returns sold listings and transaction details extracted from an eBay seller's feedback profile. It requires a seller username or store URL, with options to filter by title keyword, time frame, and regional eBay site. Each entry includes item details, sale prices, and the corresponding buyer feedback.\n\n## Use cases\n\n- Analyze recent sales volume and pricing trends for a specific competitor store.\n- Track the inventory turnover of specific items by filtering feedback listings by keyword.\n- Inspect buyer feedback text alongside transaction amounts to evaluate customer satisfaction per item.\n- Monitor price ranges and sold amounts across different regional eBay domains.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ebay/seller-sold\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"seller\": \"musicmagpie\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `seller` | string | Yes | An eBay seller username such as musicmagpie, or a seller or store page link. |\n| `keyword` | string | No | Keep sales whose title contains these words. Optional. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `period` | string | No | all (default), 1m, 6m or 12m for the last 1, 6 or 12 months. |\n| `site` | string | No | eBay site: ebay.com (default), ebay.co.uk, ebay.de, ebay.com.au, ebay.ca, ebay.fr, ebay.it or ebay.es. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"seller_sold\",\n  \"count\": 100,\n  \"next_page_token\": \"pt1.A65nTJJfkH9NadeXNS7FcQ1PRNKotPd4CJSn1MDihS851tmTLPKUamsmgpKSvAIK0pfF-IWRwfIH52OF-DMEog-rH2awq3biI3LTaH0fKrSq3GLyL9XJHOyPhhNYRHzrJtbmyYozCAIc6cj0pEYuePgpw...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ebay\",\n  \"results\": [\n    {\n      \"currency\": \"GBP\",\n      \"feedback_type\": \"positive\",\n      \"id\": \"3157367549019\",\n      \"is_automated\": false,\n      \"item_id\": \"900083181737\",\n      \"page_max_price\": 478.39,\n      \"page_median_price\": 3.48,\n      \"page_min_price\": 2.06,\n      \"platform\": \"ebay\",\n      \"price_text\": \"GBP 20.99\",\n      \"rank\": 1,\n      \"seller_username\": \"musicmagpie\",\n      \"site\": \"ebay.com\",\n      \"sold_price\": 20.99,\n      \"text\": \"All perfect, thank you! Highly recommend!!!\",\n      \"time_label\": \"Past month\",\n      \"title\": \"Joseph Haydn: Haydn: Complete String Quartets\",\n      \"url\": \"https://www.ebay.com/itm/900083181737\",\n      \"username\": \"e***d\",\n      \"verified_purchase\": true\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | The listing title of the sold item. |\n| `results[].sold_price` | The final sale price recorded for the item. |\n| `results[].currency` | The currency code associated with the sale price. |\n| `results[].time_label` | The relative time period reported by eBay, such as Past month. |\n| `results[].text` | The feedback comment left by the buyer for this transaction. |\n| `results[].feedback_type` | The rating category of the feedback, such as positive, neutral, or negative. |\n| `results[].item_id` | The unique eBay listing identifier for the sold item. |\n| `next_page_token` | A cursor string passed to the page_token parameter to retrieve the next page of results. |\n\n## Notes\n\n- Only transactions that received buyer feedback appear in the results; sales without feedback are omitted.\n- To paginate through records, provide the next_page_token from the response as the page_token parameter in subsequent requests.\n- The period parameter filters feedback records by all time or across the last 1, 6, or 12 months.\n- Each response returns up to 100 sold items per page.\n\n## Pricing\n\n$0.003583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ebay/seller-sold",
+  "created_at": "2026-12-27T12:54:13.803Z"
+}

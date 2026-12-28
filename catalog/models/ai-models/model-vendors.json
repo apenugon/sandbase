@@ -1,0 +1,68 @@
+{
+  "name": "ai-models/model-vendors",
+  "display_name": "AI Models Model Hosts",
+  "type": "api",
+  "vendor": "AI Models",
+  "vendor_slug": "ai-models",
+  "description": "List AI model providers, their API endpoints, SDK configurations, and hosted model counts using optional search terms and sorting parameters.",
+  "tags": [
+    "api",
+    "ai-models",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "ai-models",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ai-models/model-vendors"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort by model_count (default), open_weight_count, reasoning_count or name."
+      },
+      "order": {
+        "type": "string",
+        "description": "desc (default) or asc."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Part of a name or identifier, such as deep or cloud. Optional."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# AI Models Model Hosts API\n\nThis endpoint returns AI model host listings including API base URLs, documentation links, and required environment variable keys. You can filter providers by name keywords and sort results by model availability metrics. Results return up to 20 providers per page.\n\n## Use cases\n\n- Discover API base URLs and credential environment variable keys for AI hosting providers.\n- Compare platforms by total hosted model count, open-weight availability, and reasoning model counts.\n- Identify supported client SDK package names to configure application connections.\n- Search for specific model hosting platforms by name or identifier substring.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ai-models/model-vendors\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Part of a name or identifier, such as deep or cloud. Optional. |\n| `order` | string | No | desc (default) or asc. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `sort` | string | No | Sort by model_count (default), open_weight_count, reasoning_count or name. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"model_vendors\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.XSxzrH_FrzFJIWFyu5cS9t84LvC8zFmxAkm5aNZBW72o0ylhgbGSyFtcI7o0I8dAb7RxhiZkwFyWUGwoFkf9rvNsXHGcMyuNaAiMGNLupopDLHNqUnBQ_RZCzccCX9W725_VeHG3_88HQcXrGp-mOtHOu...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ai_models\",\n  \"results\": [\n    {\n      \"api_base_url\": \"https://nano-gpt.com/api/v1\",\n      \"attribution\": \"Models.dev Open-Source AI Model Database (https://models.dev), Copyright (c) 2025 models.dev, licensed under the MIT License.\",\n      \"collected_at\": \"2026-12-27T14:44:41+00:00\",\n      \"doc_url\": \"https://docs.nano-gpt.com\",\n      \"env_vars\": [\n        \"NANO_GPT_API_KEY\"\n      ],\n      \"license\": \"MIT\",\n      \"model_count\": 605,\n      \"npm_package\": \"@ai-sdk/openai-compatible\",\n      \"open_weight_count\": 324,\n      \"platform\": \"ai_models\",\n      \"provider_id\": \"nano-gpt\",\n      \"provider_name\": \"NanoGPT\",\n      \"rank\": 1,\n      \"reasoning_count\": 455,\n      \"source\": \"models_dev\",\n      \"total_count\": 330\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].provider_id` | Unique string identifier for the model host. |\n| `results[].provider_name` | Display name of the model hosting provider. |\n| `results[].api_base_url` | Root URL for making requests to the provider's API. |\n| `results[].doc_url` | URL linking to the provider's developer documentation. |\n| `results[].env_vars[]` | Standard environment variable name used for the provider's API key. |\n| `results[].npm_package` | Client SDK package identifier for integrating with the provider. |\n| `results[].model_count` | Total count of models available through the provider. |\n| `results[].open_weight_count` | Count of open-weight models available through the provider. |\n| `results[].reasoning_count` | Count of reasoning models hosted by the provider. |\n| `next_page_token` | Pagination token to pass in page_token on the next request. |\n\n## Notes\n\n- Results return up to 20 provider entries per request.\n- To view the next page, pass the next_page_token string into page_token while keeping other parameters identical.\n- Sort options include model_count, open_weight_count, reasoning_count, and name.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ai-models/model-vendors",
+  "created_at": "2026-12-27T12:43:08.01Z"
+}

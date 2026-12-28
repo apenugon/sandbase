@@ -1,17 +1,20 @@
-# Google Maps API: 8 endpoints with pricing and code examples
+# Google Maps API: 11 endpoints with pricing and code examples
 
-Call 8 Google Maps endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 11 Google Maps endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`google-maps/autocomplete`](../models/google-maps/autocomplete.md) | Get Google Maps search box suggestions for a partial query near a location, with place names, addresses and place IDs. | $0.01 per call |
 | [`google-maps/contributor-reviews`](../models/google-maps/contributor-reviews.md) | Get up to 200 reviews written by one Google Maps contributor. | $0.00015 per call |
 | [`google-maps/directions`](../models/google-maps/directions.md) | Get Google Maps directions between two places by car, transit, walking, cycling or flight, with routes, distance, duration and… | $0.01 per call |
+| [`google-maps/order-providers`](../models/google-maps/order-providers.md) | Get online delivery and pickup ordering options for Google Maps locations using a Knowledge Graph ID. | $0.01 per call |
 | [`google-maps/photo-metadata`](../models/google-maps/photo-metadata.md) | Contributor, place, coordinates, type and date of one Google Maps photo by its data ID. | $0.00015 per call |
 | [`google-maps/photos`](../models/google-maps/photos.md) | Get photos of a Google Maps place by data ID, with image URLs, categories and paging. | $0.01 per call |
 | [`google-maps/posts`](../models/google-maps/posts.md) | Get the owner posts and updates published on a Google Maps place by data ID, with text, images, date and links. | $0.01 per call |
 | [`google-maps/reviews`](../models/google-maps/reviews.md) | Get Google Maps reviews for one place with sorting, filtering, and paging. | $0.00015 per call |
+| [`google-maps/reviews-profile`](../models/google-maps/reviews-profile.md) | Retrieve comprehensive business details, ratings, review summaries, and preview reviews from a Google Maps place URL. | from $0.002084 per run, depending on parameters |
 | [`google-maps/search`](../models/google-maps/search.md) | Search places on Google Maps by keyword around a location, with name, rating, reviews, address, hours, phone, website, GPS coordinates and… | $0.01 per call |
+| [`google-maps/traffic`](../models/google-maps/traffic.md) | List real-time road incidents such as crashes, road closures, and construction zones within a specified geographic bounding box on Google… | $0.01 per call |
 
 ## Quick start
 

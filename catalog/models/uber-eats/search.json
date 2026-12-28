@@ -1,0 +1,116 @@
+{
+  "name": "uber-eats/search",
+  "display_name": "Uber Eats Store and Restaurant Search",
+  "type": "api",
+  "vendor": "Uber Eats",
+  "vendor_slug": "uber-eats",
+  "description": "Search for restaurants and retail stores on Uber Eats using query terms and geographic locations. Returns store information including ratings, review counts, delivery times, and GPS coordinates.",
+  "tags": [
+    "api",
+    "uber-eats",
+    "food-delivery"
+  ],
+  "capabilities": [
+    "api",
+    "uber-eats",
+    "food-delivery"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/uber-eats/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Parameter defines the search query. You can use anything that you would use in a regular Uber Eats search (e.g., coffee, pizza, or milk). Uber Eats accepts queries of up to 200 bytes: 200 characters in English, fewer in other scripts."
+      },
+      "lat": {
+        "type": "string",
+        "description": "Parameter defines the GPS latitude of the place to search stores around (e.g., 40.8667291). It's required with lon, and can't be used with location."
+      },
+      "lon": {
+        "type": "string",
+        "description": "Parameter defines the GPS longitude of the place to search stores around (e.g., -73.9210574). It's required with lat, and can't be used with location."
+      },
+      "page": {
+        "type": "string",
+        "description": "Parameter defines the page number of the results (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). Each page covers 80 stores. **With pickup, there's a single page, as Uber Eats doesn't load more stores for pickup.**"
+      },
+      "snap": {
+        "type": "string",
+        "description": "Parameter defines whether to only show the stores accepting SNAP EBT, like the SNAP filter of Uber Eats in the United States. It can be set to true or false (default). It can't be used with pickup."
+      },
+      "deals": {
+        "type": "string",
+        "description": "Parameter defines whether to only show the stores with offers (e.g., Buy 1, get 1), like the Offers filter of Uber Eats. It can be set to true or false (default)."
+      },
+      "locale": {
+        "type": "string",
+        "description": "Parameter defines the country and language of the Uber Eats site to search on, like in its URLs (e.g., pl-en for Poland in English, as in ubereats.com/pl-en). The text of the results and the links of the stores are in this locale. Without it, the search is on the United States site in English. Head to the [Uber Eats locales](https://serpapi.com/uber-eats-locales) page for the supported locales."
+      },
+      "pickup": {
+        "type": "string",
+        "description": "Parameter defines whether to only show the stores offering pickup, with their pickup time and distance instead of their delivery time and fee, like switching Uber Eats from Delivery to Pickup. It can be set to true or false (default)."
+      },
+      "fastest": {
+        "type": "string",
+        "description": "Parameter defines whether to only show the stores delivering in under 30 minutes, like the Under 30 min filter of Uber Eats. It can be set to true or false (default)."
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the order of the stores, like the Sort filter of Uber Eats. Uber Eats sorts the stores of each page separately, and puts the stores that take orders first. delivery_time can't be used with pickup, and distance can only be used with it. With pickup, Uber Eats returns the same order for rating as for distance. rating can't be used with store_type grocery or alcohol, as Uber Eats doesn't sort these stores by rating. Defaults to recommended. Available options: recommended - Recommended (default) rating - Rating delivery_time - Earliest arrival distance - Distance"
+      },
+      "location": {
+        "type": "string",
+        "example": "New York, New York, United States",
+        "description": "Parameter defines the place to search stores around, like the delivery address set on Uber Eats (e.g., Austin, Texas, United States or Warsaw, Masovian Voivodeship, Poland). The search uses the GPS coordinates of the location, so a city or a neighborhood works best. Defaults to New York, New York, United States. Head to the [/locations.json API](https://serpapi.com/locations-api) for the supported locations. **It can't be used with lat and lon.**"
+      },
+      "min_rating": {
+        "type": "string",
+        "description": "Parameter defines the minimum rating of the stores, like the Rating filter of Uber Eats. Available options: 3 - 3+ 3.5 - 3.5+ 4 - 4+ 4.5 - 4.5+ 5 - 5"
+      },
+      "store_type": {
+        "type": "string",
+        "description": "Parameter defines the type of stores to search. By default, Uber Eats searches all types of stores, and for some product searches (e.g., dog food), it returns the stores of grocery. grocery covers grocery, convenience, pet, and flower stores, retail covers stores like Ace Hardware or Staples, and alcohol covers the stores selling alcohol. It can't be used with pickup, as Uber Eats shows all types of stores for pickup. Available options: all - All (default) restaurant - Restaurant grocery - Grocery retail - Retail alcohol - Alcohol"
+      },
+      "price_range": {
+        "type": "string",
+        "description": "Parameter defines the price ranges of the stores, like the Price filter of Uber Eats. Several price ranges are separated by commas (e.g., 1,2). It can't be used with store_type grocery or alcohol, as Uber Eats has no Price filter for these stores. Available options: 1 - $ 2 - $$ 3 - $$$ 4 - $$$$"
+      },
+      "best_overall": {
+        "type": "string",
+        "description": "Parameter defines whether to only show the stores Uber Eats rates the best, like the Best overall filter of Uber Eats. It can be set to true or false (default). It can't be used with store_type grocery or alcohol, as Uber Eats has no Best overall filter for these stores."
+      },
+      "max_delivery_fee": {
+        "type": "string",
+        "description": "Parameter defines the maximum delivery fee of the stores, as one of the 4 steps of the Delivery fee filter of Uber Eats. The amounts of the steps depend on the country (e.g., $2, $3, $4, and $4+ in the United States), and are in the filters of the results. It can't be used with pickup. Available options: 1 - 1st step (lowest fee) 2 - 2nd step 3 - 3rd step 4 - 4th step (highest fee)"
+      },
+      "benefits_eligible": {
+        "type": "string",
+        "description": "Parameter defines whether to only show the stores accepting benefits cards, like the Benefits eligible filter of Uber Eats in the United States. It can be set to true or false (default). It can't be used with pickup."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Uber Eats Store and Restaurant Search API\n\nThis API retrieves store and restaurant listings from Uber Eats based on search queries and target locations. Responses include operational details such as delivery time estimates, customer ratings, store identifiers, and geographic coordinates. Callers can refine queries with parameters for store categories, minimum ratings, sorting preferences, and delivery fee thresholds.\n\n## Use cases\n\n- Compare estimated delivery arrival times across local restaurants for specific food items.\n- Monitor merchant ratings and review counts across different neighborhoods in a city.\n- Extract available search filters and promotional tags for market analysis in delivery zones.\n- Aggregate geographic coordinates and links for stores offering specific retail or grocery goods.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/uber-eats/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"location\": \"New York, New York, United States\", \"q\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the search query. You can use anything that you would use in a regular Uber Eats search (e.g., coffee, pizza, or milk). Uber Eats accepts queries of up to 200 bytes: 200 characters in English, fewer in other scripts. |\n| `location` | string | No | Parameter defines the place to search stores around, like the delivery address set on Uber Eats (e.g., Austin, Texas, United States or Warsaw, Masovian Voivodeship, Poland). The search uses the GPS coordinates of the location, so a city or a neighborhood works best. Defaults to New York, New York, United States. Head to the [/locations.json API](https://serpapi.com/locations-api) for the supported locations. **It can't be used with lat and lon.** |\n| `lat` | string | No | Parameter defines the GPS latitude of the place to search stores around (e.g., 40.8667291). It's required with lon, and can't be used with location. |\n| `lon` | string | No | Parameter defines the GPS longitude of the place to search stores around (e.g., -73.9210574). It's required with lat, and can't be used with location. |\n| `locale` | string | No | Parameter defines the country and language of the Uber Eats site to search on, like in its URLs (e.g., pl-en for Poland in English, as in ubereats.com/pl-en). The text of the results and the links of the stores are in this locale. Without it, the search is on the United States site in English. Head to the [Uber Eats locales](https://serpapi.com/uber-eats-locales) page for the supported locales. |\n| `store_type` | string | No | Parameter defines the type of stores to search. By default, Uber Eats searches all types of stores, and for some product searches (e.g., dog food), it returns the stores of grocery. grocery covers grocery, convenience, pet, and flower stores, retail covers stores like Ace Hardware or Staples, and alcohol covers the stores selling alcohol. It can't be used with pickup, as Uber Eats shows all types of stores for pickup. Available options: all - All (default) restaurant - Restaurant grocery - Grocery retail - Retail alcohol - Alcohol |\n| `sort_by` | string | No | Parameter defines the order of the stores, like the Sort filter of Uber Eats. Uber Eats sorts the stores of each page separately, and puts the stores that take orders first. delivery_time can't be used with pickup, and distance can only be used with it. With pickup, Uber Eats returns the same order for rating as for distance. rating can't be used with store_type grocery or alcohol, as Uber Eats doesn't sort these stores by rating. Defaults to recommended. Available options: recommended - Recommended (default) rating - Rating delivery_time - Earliest arrival distance - Distance |\n| `min_rating` | string | No | Parameter defines the minimum rating of the stores, like the Rating filter of Uber Eats. Available options: 3 - 3+ 3.5 - 3.5+ 4 - 4+ 4.5 - 4.5+ 5 - 5 |\n| `max_delivery_fee` | string | No | Parameter defines the maximum delivery fee of the stores, as one of the 4 steps of the Delivery fee filter of Uber Eats. The amounts of the steps depend on the country (e.g., $2, $3, $4, and $4+ in the United States), and are in the filters of the results. It can't be used with pickup. Available options: 1 - 1st step (lowest fee) 2 - 2nd step 3 - 3rd step 4 - 4th step (highest fee) |\n| `price_range` | string | No | Parameter defines the price ranges of the stores, like the Price filter of Uber Eats. Several price ranges are separated by commas (e.g., 1,2). It can't be used with store_type grocery or alcohol, as Uber Eats has no Price filter for these stores. Available options: 1 - $ 2 - $$ 3 - $$$ 4 - $$$$ |\n| `deals` | string | No | Parameter defines whether to only show the stores with offers (e.g., Buy 1, get 1), like the Offers filter of Uber Eats. It can be set to true or false (default). |\n| `fastest` | string | No | Parameter defines whether to only show the stores delivering in under 30 minutes, like the Under 30 min filter of Uber Eats. It can be set to true or false (default). |\n| `pickup` | string | No | Parameter defines whether to only show the stores offering pickup, with their pickup time and distance instead of their delivery time and fee, like switching Uber Eats from Delivery to Pickup. It can be set to true or false (default). |\n| `best_overall` | string | No | Parameter defines whether to only show the stores Uber Eats rates the best, like the Best overall filter of Uber Eats. It can be set to true or false (default). It can't be used with store_type grocery or alcohol, as Uber Eats has no Best overall filter for these stores. |\n| `benefits_eligible` | string | No | Parameter defines whether to only show the stores accepting benefits cards, like the Benefits eligible filter of Uber Eats in the United States. It can be set to true or false (default). It can't be used with pickup. |\n| `snap` | string | No | Parameter defines whether to only show the stores accepting SNAP EBT, like the SNAP filter of Uber Eats in the United States. It can be set to true or false (default). It can't be used with pickup. |\n| `page` | string | No | Parameter defines the page number of the results (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). Each page covers 80 stores. **With pickup, there's a single page, as Uber Eats doesn't load more stores for pickup.** |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"filters\": [\n    {\n      \"name\": \"Offers\",\n      \"options\": [\n        {\n          \"deals\": true,\n          \"name\": \"Offers\",\n          \"serpapi_link\": \"https://serpapi.com/search.json?deals=true&engine=uber_eats&location=New+York%2C+New+York%2C+United+States&q=coffee\"\n        }\n      ]\n    }\n  ],\n  \"organic_results\": [\n    {\n      \"delivery_time\": \"49 min\",\n      \"delivery_time_minutes\": {\n        \"max\": 78,\n        \"min\": 49\n      },\n      \"gps_coordinates\": {\n        \"latitude\": 40.6509,\n        \"longitude\": -74.0049\n      },\n      \"link\": \"https://www.ubereats.com/store/juice-salad-476-40th-street/87KmhTBDUWy0YJhWT30jng\",\n      \"rating\": 4.9,\n      \"reviews\": 12,\n      \"reviews_original\": \"12\",\n      \"store_id\": \"f3b2a685-3043-516c-b460-98564f7d239e\",\n      \"thumbnail\": \"https://tb-static.uber.com/prod/image-proc/processed_images/a9438280369bc3a942237399cdf9e8e0/63d18745892c100be9e4ef3c560c9204.jpeg\",\n      \"title\": \"Juice Salad (476 40th Street)\"\n    }\n  ],\n  \"search_information\": {\n    \"currency\": \"USD\",\n    \"query_displayed\": \"coffee\",\n    \"total_results\": 805\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:35:21 UTC\",\n    \"id\": \"6b315a6957be58fd3d969984\",\n    \"json_endpoint\": \"https://serpapi.com/searches/K1o4kxqUtMKIQwZoxKDmdr13Z2IW3kH2irl7jDgOtUA/6b315a6957be58fd3d969984.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/K1o4kxqUtMKIQwZoxKDmdr13Z2IW3kH2irl7jDgOtUA/6b315a6957be58fd3d969984.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/K1o4kxqUtMKIQwZoxKDmdr13Z2IW3kH2irl7jDgOtUA/6b315a6957be58fd3d969984.prettify\",\n    \"processed_at\": \"2026-12-27 18:35:21 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/K1o4kxqUtMKIQwZoxKDmdr13Z2IW3kH2irl7jDgOtUA/6b315a6957be58fd3d969984.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 1.04,\n    \"uber_eats_url\": \"https://www.ubereats.com/search?pl=JTdCJTIyYWRkcmVzcyUyMiUzQSUyMk5ldyUyMFlvcmslMjIlMkMlMjJsYXRpdHVkZSUyMiUzQTQwLjcxMjc4MzclMkMlMjJsb25naXR1ZGUlMjIlM0EtNzQuMD...\"\n  },\n  \"search_parameters\": {\n    \"engine\": \"uber_eats\",\n    \"location_requested\": \"New York, New York, United States\",\n    \"location_used\": \"New York,New York,United States\",\n    \"q\": \"coffee\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=uber_eats&location=New+York%2C+New+York%2C+United+States&page=2&q=coffee\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `filters[].name` | Name of the filter category available for refining search results. |\n| `organic_results[].store_id` | Unique identifier assigned to the store on Uber Eats. |\n| `organic_results[].title` | Display name of the restaurant or store. |\n| `organic_results[].delivery_time` | Estimated delivery duration formatted as a readable string. |\n| `organic_results[].delivery_time_minutes.min` | Minimum estimated delivery time in minutes. |\n| `organic_results[].rating` | Average customer rating score for the store. |\n| `organic_results[].reviews` | Total count of customer reviews received by the store. |\n| `organic_results[].gps_coordinates.latitude` | GPS latitude coordinate of the store. |\n| `search_information.total_results` | Total count of matching stores found for the query. |\n\n## Notes\n\n- Specify either a location text string or both lat and lon coordinates; using location together with lat and lon is not supported.\n- Search queries accept up to 200 bytes, which allows up to 200 characters in English and fewer in non-Latin scripts.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/uber-eats/search",
+  "created_at": "2026-12-27T18:22:15.425Z"
+}

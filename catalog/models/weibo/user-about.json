@@ -1,0 +1,58 @@
+{
+  "name": "weibo/user-about",
+  "display_name": "Weibo Account Background and Verification",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "Get biographical, background, and verification details for a Weibo user using their unique ID or profile link.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/user-about"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "description": "Numeric Weibo UID, or a profile link containing /u/<UID>. Nicknames are not accepted; find the UID with user_search first. Use profile for the display name and follower count."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Weibo Account Background and Verification API\n\nThis endpoint returns background information for a specified Weibo account, including registration date, education, workplace, credit rating, and verification status. It requires a numeric user ID or a profile link containing the UID path.\n\n## Use cases\n\n- Verify official credentials and employment claims of influential accounts.\n- Extract educational background and corporate affiliations for executive research.\n- Check account age and credit standing to assess profile credibility.\n- Collect verification reasons and activity tags for creator vetting databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/user-about\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"1749127163\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | Numeric Weibo UID, or a profile link containing /u/<UID>. Nicknames are not accepted; find the UID with user_search first. Use profile for the display name and follower count. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_about\",\n  \"platform\": \"weibo\",\n  \"results\": {\n    \"bio\": \"小米董事长，金山软件董事长。业余爱好是天使投资。\",\n    \"company\": \"金山软件\",\n    \"credit_level\": \"阳光信用极好\",\n    \"gender\": \"male\",\n    \"joined_at\": \"2010-05-31T15:07:59+00:00\",\n    \"labels\": [\n      \"V指数 财经 79.72分\"\n    ],\n    \"platform\": \"weibo\",\n    \"school\": \"武汉大学\",\n    \"url\": \"https://weibo.com/u/1749127163\",\n    \"user_id\": \"1749127163\",\n    \"verified_reason\": \"小米创办人，董事长兼CEO；金山软件董事长；天使投资人。\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.user_id` | Unique numeric identifier of the account. |\n| `results.bio` | Self-description text listed on the profile. |\n| `results.company` | Employer or corporate affiliation associated with the account. |\n| `results.school` | Educational institution associated with the account. |\n| `results.credit_level` | Credit and trust standing rating on the platform. |\n| `results.gender` | Gender specified for the user profile. |\n| `results.joined_at` | Account registration timestamp in ISO 8601 format. |\n| `results.labels[]` | Performance tags, engagement summaries, and category badges assigned to the account. |\n| `results.verified_reason` | Official reason provided for the verified status of the user. |\n\n## Notes\n\n- Input requires a numeric UID or a profile URL with the /u/<UID> structure; nicknames are not supported.\n- Display names and follower counts are omitted from this response and must be queried separately.\n- Optional profile attributes like school or company may be absent if the user has not provided them.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/user-about",
+  "created_at": "2026-12-27T14:33:21.607Z"
+}

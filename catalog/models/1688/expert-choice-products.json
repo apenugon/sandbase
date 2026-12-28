@@ -1,0 +1,68 @@
+{
+  "name": "1688/expert-choice-products",
+  "display_name": "1688 Expert Choice Products",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List curated expert choice products from 1688 by category or overall channel selection. Supports filtering by brand, shipping conditions, and factory status, alongside multiple sort orders.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/expert-choice-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort order: default (used when left out), sales_desc, price_asc or price_desc. Without category_id only default works; anything else is rejected."
+      },
+      "filters": {
+        "type": "string",
+        "description": "Any of brand, free_shipping, fast_delivery_48h and super_factory, comma-separated or as an array; all given must hold."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 10 products per page; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A category ID from expert_choice_categories: level 1 gives that category's picks, level 2 a subcategory; leave it out for the channel's picks."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Expert Choice Products API\n\nThis endpoint returns 1688 expert choice products with pricing in Chinese Yuan, sales metrics, and shipping attributes. It accepts an optional category identifier to focus on specific product groups or subcategories. Results paginate at 10 items per page using continuation tokens.\n\n## Use cases\n\n- Track top-ranked expert selection merchandise across 1688 wholesale categories.\n- Identify competitive supplier pricing and sales volumes for manufacturing products.\n- Filter wholesale inventory by fast shipping and super factory criteria for sourcing pipelines.\n- Monitor active wholesale promotions, tags, and service guarantees for selected goods.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/expert-choice-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A category ID from expert_choice_categories: level 1 gives that category's picks, level 2 a subcategory; leave it out for the channel's picks. |\n| `filters` | string | No | Any of brand, free_shipping, fast_delivery_48h and super_factory, comma-separated or as an array; all given must hold. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 10 products per page; each page counts as one call. |\n| `sort` | string | No | Sort order: default (used when left out), sales_desc, price_asc or price_desc. Without category_id only default works; anything else is rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"expert_choice_products\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.4BkqvGXZFK2OXghJwyiZnXm8IJuB1B1C5Nf0B3BDOUQvsz5vqcqKqdnXYW2_e1Nvh1rlXKzfGr1j-6wCSCzePEXw7av4gTdmkA9vES_unqq5e9BsHsvyeOvGg5ehyFlHr_LB3wTCnD5FonVBcxWRWTwQd...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:46:08+00:00\",\n      \"currency\": \"CNY\",\n      \"free_shipping\": true,\n      \"id\": \"741679516383\",\n      \"image_urls\": [\n        \"https://cbu01.alicdn.com/img/ibank/O1CN01MxZeCN1SZaO7HiCip_!!2216544852261-0-cib.jpg\"\n      ],\n      \"is_fast_delivery\": true,\n      \"is_super_factory\": false,\n      \"platform\": \"1688\",\n      \"price\": 0.24,\n      \"price_type_label\": \"新人价\",\n      \"promotion_tags\": [\n        \"首单减1元且免运费\"\n      ],\n      \"rank\": 1,\n      \"sales_count\": 70096,\n      \"sales_count_label\": \"售7万+条\",\n      \"selling_points\": [\n        \"100+同行正在看\"\n      ],\n      \"service_tags\": [\n        \"24小时发货\"\n      ],\n      \"shop_name\": \"义乌市良知工艺品有限公司\",\n      \"title\": \"8cm拉圈流苏细线穗子中国结汽车挂件手把绳吊穗钥匙扣汽车书签穗\",\n      \"url\": \"https://detail.1688.com/offer/741679516383.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Opaque continuation string passed into subsequent requests to retrieve the next page. |\n| `results[].id` | Unique product offer identifier on 1688. |\n| `results[].title` | Full listing title of the product item. |\n| `results[].price` | Unit price of the item listed in Chinese Yuan (CNY). |\n| `results[].sales_count` | Recorded number of sales units for the listing. |\n| `results[].free_shipping` | Flag indicating whether free shipping applies to the product. |\n| `results[].is_super_factory` | Flag indicating if the listing comes from a verified super factory seller. |\n| `results[].shop_name` | Name of the merchant or manufacturer operating the shop. |\n| `results[].service_tags[]` | List of service fulfillment guarantees provided by the seller. |\n\n## Notes\n\n- Sorting parameters other than default require category_id; supplying a sort order without a category causes an error.\n- Pass next_page_token back as the page_token parameter to obtain the next batch of 10 items while keeping other parameters identical.\n- The filters parameter accepts brand, free_shipping, fast_delivery_48h, and super_factory as an array or comma-separated string, and all conditions must match.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/expert-choice-products",
+  "created_at": "2026-12-27T12:43:48.462Z"
+}

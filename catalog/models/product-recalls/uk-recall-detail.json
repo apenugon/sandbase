@@ -1,0 +1,59 @@
+{
+  "name": "product-recalls/uk-recall-detail",
+  "display_name": "Product Recalls UK Notice Details",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "Look up detailed safety recall records for a specific UK product notice using its official report link.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/uk-recall-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-smart-i13-usb-charging-station-sold-via-amazon-2612-0074",
+        "description": "Link of the UK notice, such as https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-vevor-mig-welder-2109-0358; take it from url on uk_recalls."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001917)",
+    "formula_variables": [],
+    "reference_price": 0.001917,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001917
+      }
+    ]
+  },
+  "readme": "# Product Recalls UK Notice Details API\n\nThis endpoint retrieves product safety notice records from the UK Office for Product Safety and Standards. It requires the URL of a specific UK product recall notice. Results include hazard classifications, product identifiers such as ASIN or SKU, corrective actions, and attached report files.\n\n## Use cases\n\n- Extract product identifiers like ASIN and SKU to cross-reference inventory against safety alerts.\n- Retrieve hazard descriptions and risk levels to audit imported goods for regulatory compliance.\n- Access official notice PDF attachments for compliance recordkeeping.\n- Review government enforcement actions taken against non-compliant consumer items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/uk-recall-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-smart-i13-usb-charging-station-sold-via-amazon-2612-0074\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Link of the UK notice, such as https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-vevor-mig-welder-2109-0358; take it from url on uk_recalls. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"uk_recall_detail\",\n  \"platform\": \"product_recalls\",\n  \"results\": {\n    \"alert_date\": \"2026-12-22\",\n    \"alert_number\": \"2612-0074\",\n    \"amazon_identifiers\": \"FBA15MCVX02ZU000003, X001XIEWVT\",\n    \"asin\": \"B0CQXGHK2V\",\n    \"attachments\": [\n      {\n        \"content_type\": \"application/pdf\",\n        \"title\": \"Link to product image and PDF\",\n        \"url\": \"https://assets.publishing.service.gov.uk/media/6b2a5df8cca583e1904cd365/2612-0074-product-safety-report-smart-USB-charging-station.pdf\"\n      }\n    ],\n    \"attribution\": \"UK Office for Product Safety and Standards via GOV.UK Content/Search API (https://www.gov.uk/product-safety-alerts-reports-recalls). Contains public sector i...\",\n    \"category\": \"electrical-appliances-equipment\",\n    \"corrective_action\": \"The import has been rejected at the border. The listing has been removed by the online marketplace (Amazon).\",\n    \"country_of_origin\": \"China\",\n    \"description\": \"Product Safety Report for Smart i13 USB Charging Station presenting a risk of electric shock.\",\n    \"hazard\": \"The product presents a high risk of electric shock because the insulation between the mains input and USB output circuits was found to be inadequate.\",\n    \"license\": \"OGL-UK-3.0\",\n    \"manufacturer\": \"Shenzhen Ruifeng Microelectronics Co. Ltd\",\n    \"measures\": [\n      \"import-rejected-at-border\"\n    ],\n    \"model\": \"i13\",\n    \"platform\": \"product_recalls\",\n    \"product_details\": [\n      {\n        \"name\": \"Type\",\n        \"value\": \"Electrical appliances and equipment - Chargers\"\n      }\n    ],\n    \"product_name\": \"Smart i13 USB Charging Station sold via Amazon\",\n    \"product_type\": \"Electrical appliances and equipment - Chargers\",\n    \"risk_level\": \"high\",\n    \"sku\": \"1W-UJ5R-URM8\",\n    \"source\": \"uk_opss\",\n    \"title\": \"Product Safety Report: Smart i13 USB Charging Station sold via Amazon (2612-0074)\",\n    \"updated_at\": \"2026-12-22T11:26:42+00:00\",\n    \"url\": \"https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-smart-i13-usb-charging-station-sold-via-amazon-2612-0074\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.alert_number` | The official identifier assigned to the product safety alert. |\n| `results.asin` | The Amazon Standard Identification Number associated with the product. |\n| `results.hazard` | A description of the defect or danger identified in the product. |\n| `results.risk_level` | The assessed severity rating of the hazard, such as high. |\n| `results.corrective_action` | The regulatory or vendor measures enforced regarding the product. |\n| `results.country_of_origin` | The manufacturing country of the flagged product. |\n| `results.attachments[].url` | The direct web address to an attached report document or image. |\n| `results.product_details[].name` | The category or attribute label listed in the product specifications. |\n\n## Notes\n\n- The url parameter requires a full GOV.UK product safety alert web address.\n- An invalid or non-existent URL returns an empty result object.\n- The response only contains product identifiers that are explicitly stated in the source notice.\n\n## Pricing\n\n$0.001917 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/uk-recall-detail",
+  "created_at": "2026-12-27T13:25:37.637Z"
+}

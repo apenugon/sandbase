@@ -1,0 +1,63 @@
+{
+  "name": "threads/engagement",
+  "display_name": "Threads Engagement Statistics",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Get aggregate interaction metrics, posting frequency, and top-performing posts for a Threads profile using their handle or profile URL.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/engagement"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "posts": {
+        "type": "integer",
+        "description": "How many of the account's latest posts engagement uses: an integer from 3 to 50, default 20."
+      },
+      "username": {
+        "type": "string",
+        "example": "zuck",
+        "description": "Specifies the Threads handle (with or without @) for profile, user_posts, followers, user_replies, user_media, user_reposts, followers_list, following_list and engagement. The profile and user_posts actions do not accept full profile URLs; user_replies, user_media, user_reposts, followers_list, following_list and engagement also accept a profile link such as https://www.threads.com/@mosseri. The followers action returns aggregate follower counts; use followers_list and following_list for the accounts themselves."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Engagement Statistics API\n\nThis endpoint returns engagement metrics for a specified Threads user based on their recent posts. It calculates averages for comments, likes, reposts, and quotes alongside posting frequency and media distribution. Requests require a profile handle or profile URL and optionally accept a post sample count between 3 and 50.\n\n## Use cases\n\n- Assess an influencer's audience interaction rate before launching a sponsorship campaign.\n- Benchmark competitor performance across like counts, comment volumes, and sharing habits.\n- Analyze which media formats yield higher interaction numbers for a given profile.\n- Track posting frequency and optimal active hours for content strategy planning.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/engagement\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"zuck\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Threads handle (with or without @) for profile, user_posts, followers, user_replies, user_media, user_reposts, followers_list, following_list and engagement. The profile and user_posts actions do not accept full profile URLs; user_replies, user_media, user_reposts, followers_list, following_list and engagement also accept a profile link such as https://www.threads.com/@mosseri. The followers action returns aggregate follower counts; use followers_list and following_list for the accounts themselves. |\n| `posts` | integer | No | How many of the account's latest posts engagement uses: an integer from 3 to 50, default 20. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"engagement\",\n  \"platform\": \"threads\",\n  \"results\": {\n    \"avg_comment_count\": 1090.8,\n    \"avg_interactions\": 30672,\n    \"avg_like_count\": 28716.7,\n    \"avg_quote_count\": 60,\n    \"avg_repost_count\": 298.9,\n    \"avg_share_count\": 505.6,\n    \"display_name\": \"Mark Zuckerberg\",\n    \"engagement_rate\": 0.4711,\n    \"follower_count\": 6510279,\n    \"is_verified\": true,\n    \"media_mix\": {\n      \"carousel\": 5,\n      \"image\": 3,\n      \"text\": 8,\n      \"video\": 4\n    },\n    \"median_interactions\": 3685,\n    \"median_like_count\": 2755,\n    \"period_end\": \"2026-12-17T19:58:18+00:00\",\n    \"period_start\": \"2026-09-15T23:01:39+00:00\",\n    \"platform\": \"threads\",\n    \"posts_by_hour_utc\": [\n      1\n    ],\n    \"posts_by_weekday_utc\": [\n      1\n    ],\n    \"posts_per_week\": 1.5,\n    \"sample_size\": 20,\n    \"top_hours_utc\": [\n      16\n    ],\n    \"top_posts\": [\n      {\n        \"comment_count\": 10639,\n        \"interactions\": 482752,\n        \"like_count\": 461095,\n        \"posted_at\": \"2026-12-17T19:58:18+00:00\",\n        \"quote_count\": 395,\n        \"repost_count\": 2762,\n        \"share_count\": 7861,\n        \"text\": \"Welcome baby Leo! ❤️\",\n        \"url\": \"https://www.threads.com/@zuck/post/DhD-7YKEjlC\"\n      }\n    ],\n    \"url\": \"https://www.threads.com/@zuck\",\n    \"username\": \"zuck\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.engagement_rate` | The calculated ratio of user interactions relative to the follower count over the sampled posts. |\n| `results.avg_interactions` | The average number of total interactions across all sampled posts. |\n| `results.avg_like_count` | The average number of likes received per post across the sample. |\n| `results.follower_count` | The total number of followers following this Threads account. |\n| `results.media_mix` | The breakdown of sampled posts categorized by format, such as image, video, carousel, and text. |\n| `results.posts_per_week` | The calculated average number of posts the user shares per week. |\n| `results.sample_size` | The total number of recent posts analyzed to generate the metrics. |\n| `results.top_posts[]` | A list of the highest-performing posts identified within the sample. |\n| `results.top_posts[].interactions` | The total combined count of likes, replies, quotes, reposts, and shares for the specific post. |\n\n## Notes\n\n- The username parameter accepts a raw handle, a handle with a leading @ symbol, or a full profile URL.\n- The posts parameter controls the sample size and only accepts integer values ranging from 3 to 50, defaulting to 20.\n- Time stamps and hourly posting frequencies are reported in UTC.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/engagement",
+  "created_at": "2026-12-27T14:22:10.933Z"
+}

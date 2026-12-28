@@ -1,0 +1,63 @@
+{
+  "name": "company-registry/filings",
+  "display_name": "Company Registry UK Filing History",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "List historical filings for a United Kingdom company using its official company number. Results include submission dates, form categories, descriptions, and direct links to official document files.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/filings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_id"
+    ],
+    "properties": {
+      "company_id": {
+        "type": "string",
+        "example": "00445790",
+        "description": "The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.03)",
+    "formula_variables": [],
+    "reference_price": 0.03,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.03
+      }
+    ]
+  },
+  "readme": "# Company Registry UK Filing History API\n\nThis endpoint returns historical corporate filings for a specified UK company, ordered newest first. Requests require an official UK company number such as an eight-digit sequence or Scottish company code. Responses deliver 25 records per page alongside tokens for navigating subsequent pages.\n\n## Use cases\n\n- Track recent share capital changes and corporate restructuring submissions.\n- Retrieve direct links to official filing documents for legal and compliance reviews.\n- Inspect historical confirmation statements and balance sheets for counterparty due diligence.\n- Monitor corporate registry submissions to detect ownership or director transitions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/filings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_id\": \"00445790\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_id` | string | Yes | The company's official number in the chosen register: a 20-character LEI for gleif, a company number such as 00445790 or SC001111 for uk, a 9-digit SIREN for fr, an IČO of up to 8 digits for cz, an 8-digit unified number for tw, a UEN such as 197201770G for sg, or a KRS number of up to 10 digits for pl and pl_associations. The register's own page link works too. charges and filings take a UK number; commercial_register and trade_licenses take a Czech one. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"filings\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.VKEHJQeaBX4a1VjnImEzk2AcUKB_yC3OxIkYysGSHbbkxTHLZbARes8dnysiX9h_Pd8AGj1nBTvuTxZ5juKe9Il13TFs79oVDBfgVS1KMM2jC5YfdZOBe3yC8IVAeZ5TExUAK9CeQPCtlvgYDFIS2m8u1...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:48:09+00:00\",\n      \"company_id\": \"00445790\",\n      \"description\": \"Cancellation of shares. Statement of capital on 8 December 2026 GBP 393,997,300.63\",\n      \"document_url\": \"https://find-and-update.company-information.service.gov.uk/company/00445790/filing-history/MzU1OTg2Nzk1NGFkaXF6a2N4/document?format=pdf&download=0\",\n      \"filed_on\": \"2026-12-16\",\n      \"filing_type\": \"SH06\",\n      \"license\": \"UK Statutory / OGL v3.0\",\n      \"page_count\": 4,\n      \"platform\": \"company_registry\",\n      \"rank\": 1,\n      \"source_registry\": \"UK Companies House Public Register\",\n      \"url\": \"https://find-and-update.company-information.service.gov.uk/company/00445790/filing-history\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | The pagination cursor used to retrieve the next set of records. |\n| `results[].company_id` | The official registration number of the company. |\n| `results[].filed_on` | The calendar date the document was registered. |\n| `results[].filing_type` | The official form code or statutory filing designation. |\n| `results[].description` | A summary detailing the subject of the filing. |\n| `results[].document_url` | The direct web address to download the official PDF document. |\n| `results[].page_count` | The number of pages contained in the filed document. |\n| `results[].source_registry` | The official register that maintains the filing record. |\n\n## Notes\n\n- The company_id parameter requires a valid UK company identifier, such as 00445790 or SC001111.\n- Results display up to 25 filing entries per page, ordered from newest to oldest.\n- To access the next page, pass next_page_token as the page_token parameter while keeping company_id unchanged.\n- The next_page_token field is omitted on the final page of records.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/filings",
+  "created_at": "2026-12-27T12:50:16.534Z"
+}

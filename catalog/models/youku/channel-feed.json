@@ -1,0 +1,73 @@
+{
+  "name": "youku/channel-feed",
+  "display_name": "Youku Channel Page Titles",
+  "type": "api",
+  "vendor": "Youku",
+  "vendor_slug": "youku",
+  "description": "List titles from a selected Youku channel category along with ranking positions, summaries, and artwork links.",
+  "tags": [
+    "api",
+    "youku",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "youku",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/youku/channel-feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 80,
+        "maximum": 80,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 80 (default 80). Billed per block of 80 rows."
+      },
+      "category": {
+        "type": "string",
+        "description": "tv_series (default), movie, animation, variety_shows or documentary."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.096 * Math.ceil(Math.min(80.0, Math.max(1.0, (params.limit ?? 80) * 1.0)) / 80.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.096,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.096
+      },
+      {
+        "params": {
+          "limit": 80
+        },
+        "usd": 0.096
+      }
+    ]
+  },
+  "readme": "# Youku Channel Page Titles API\n\nThis endpoint returns up to 80 titles displayed on a specific Youku channel feed. Callers can select categories such as TV series, movies, animations, variety shows, or documentaries, and control the number of rows returned.\n\n## Use cases\n\n- Tracking top-ranked TV series and movies featured on Youku channel feeds.\n- Collecting metadata, synopses, and promotional badges for media catalogs.\n- Extracting thumbnail and banner image URLs for entertainment dashboards.\n- Monitoring changes in featured genre listings across animation and documentary categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/youku/channel-feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | tv_series (default), movie, animation, variety_shows or documentary. |\n| `limit` | integer | No | Rows to return, 1 to 80 (default 80). Billed per block of 80 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"channel_feed\",\n  \"count\": 80,\n  \"platform\": \"youku\",\n  \"results\": [\n    {\n      \"category\": \"tv_series\",\n      \"corner_tag\": \"限免中\",\n      \"description\": \"女总裁辛丽花与身负秘密的年下男邱越陷入情利纠缠，共赴一场始于阴谋的深情。\",\n      \"platform\": \"youku\",\n      \"rank\": 1,\n      \"show_id\": \"ffdfa0529bcb4e87ab57\",\n      \"subtitle\": \"先骗后爱年下追妻\",\n      \"thumbnail_url\": \"https://liangcang-material.alicdn.com/prod/upload/a0917e68568e45f2a331bd60e1a9521f.webp.jpg\",\n      \"title\": \"紫色大丽花\",\n      \"url\": \"https://www.youku.com/ku/webtv?showid=ffdfa0529bcb4e87ab57\",\n      \"wide_image_url\": \"https://liangcang-material.alicdn.com/prod/upload/400ca73e62c14663b9fc002a549c03c1.webp.jpg\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of items returned in the response. |\n| `results[].rank` | Ranking position of the title on the channel page. |\n| `results[].title` | Title of the video or series. |\n| `results[].show_id` | Unique identifier assigned to the show on Youku. |\n| `results[].category` | Genre or channel category of the content. |\n| `results[].corner_tag` | Promotional or access status badge shown on the cover. |\n| `results[].description` | Brief synopsis or summary of the show. |\n| `results[].url` | Direct link to watch or view the show on Youku. |\n| `results[].thumbnail_url` | Web address for the primary vertical poster image. |\n| `results[].wide_image_url` | Web address for the horizontal banner image. |\n\n## Notes\n\n- Supported category values include tv_series, movie, animation, variety_shows, and documentary.\n- The category defaults to tv_series if omitted.\n- The limit parameter accepts values from 1 to 80, with a default of 80.\n\n## Pricing\n\n$0.096 per block of 80 rows: the default 80 rows cost $0.096, up to 80 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/youku/channel-feed",
+  "created_at": "2026-12-27T14:29:17.482Z"
+}

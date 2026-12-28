@@ -1,0 +1,59 @@
+{
+  "name": "owler/company",
+  "display_name": "Owler Company Profile",
+  "type": "api",
+  "vendor": "Owler",
+  "vendor_slug": "owler",
+  "description": "Retrieve firmographic data, executive leadership, financial metrics, and competitor information using an Owler company profile URL.",
+  "tags": [
+    "api",
+    "owler",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "owler",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/owler/company"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.owler.com/company/stripe",
+        "description": "Owler company page link, such as https://www.owler.com/company/stripe. Links without https or www also work."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# Owler Company Profile API\n\nThis endpoint returns business profiles from Owler, including annual revenue estimates, employee counts, leadership details, and rival organizations. It requires an Owler company profile URL as the primary input. Responses deliver structured data covering corporate locations, social links, and total funding history.\n\n## Use cases\n\n- Enrich internal CRM records with estimated revenue and employee headcounts.\n- Map competitive landscapes by retrieving direct rivals for a target organization.\n- Identify key leadership contacts including CEO names and LinkedIn profiles.\n- Assess company scale through historical funding totals and acquisition counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/owler/company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.owler.com/company/stripe\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Owler company page link, such as https://www.owler.com/company/stripe. Links without https or www also work. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company\",\n  \"platform\": \"owler\",\n  \"results\": {\n    \"acquisition_count\": 24,\n    \"ceo\": {\n      \"linkedin_url\": \"https://www.linkedin.com/in/johnbcollison/\",\n      \"name\": \"John Collison\",\n      \"title\": \"President\"\n    },\n    \"competitor_count\": 23,\n    \"competitors\": [\n      {\n        \"employee_count\": 850,\n        \"founded_year\": 2016,\n        \"id\": \"12641255\",\n        \"name\": \"Rapyd\",\n        \"ownership\": \"Private\",\n        \"revenue_usd\": 105000000,\n        \"url\": \"https://www.owler.com/company/rapydlimited\",\n        \"website\": \"https://www.rapyd.net/\"\n      }\n    ],\n    \"description\": \"Stripe is a California-based financial infrastructure platform that offers solutions such as payment processing, VAT automation and invoice management for bu...\",\n    \"domain\": \"stripe.com\",\n    \"employee_count\": 8200,\n    \"employee_count_range\": \"5,000 - 10,000\",\n    \"follower_count\": 319764,\n    \"founded_year\": 2009,\n    \"headquarters\": {\n      \"city\": \"San Francisco\",\n      \"country_code\": \"US\",\n      \"postal_code\": \"94107\",\n      \"state\": \"California\",\n      \"street\": \"185 Berry Street\"\n    },\n    \"id\": \"100441\",\n    \"industries\": [\n      \"Banking, Financial Services and Insurance\"\n    ],\n    \"name\": \"Stripe, Inc.\",\n    \"ownership\": \"Private\",\n    \"phone\": \"1-415-298-5539\",\n    \"platform\": \"owler\",\n    \"revenue_range\": \"$5B - 10B\",\n    \"revenue_usd\": 5100000000,\n    \"sectors\": [\n      \"Fintech Software\"\n    ],\n    \"short_name\": \"Stripe\",\n    \"social_links\": [\n      \"https://twitter.com/stripe\"\n    ],\n    \"total_funding_rounds\": 24,\n    \"total_funding_usd\": 9787455541,\n    \"url\": \"https://www.owler.com/company/stripe\",\n    \"website\": \"https://stripe.com/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | Full legal name of the organization. |\n| `results.ceo.name` | Full name of the chief executive officer or top executive. |\n| `results.employee_count` | Total estimated number of current employees. |\n| `results.revenue_usd` | Estimated annual revenue denominated in US dollars. |\n| `results.total_funding_usd` | Cumulative funding raised across all investment rounds in US dollars. |\n| `results.headquarters.city` | City where the corporate headquarters is based. |\n| `results.competitors[].name` | Name of an identified competitor organization. |\n| `results.competitors[].revenue_usd` | Estimated annual revenue of the competitor in US dollars. |\n\n## Notes\n\n- The url parameter accepts full Owler URLs with or without https or www prefixes.\n- Revenue and funding totals are provided as integer values standardized in US dollars.\n- Competitor lists provide embedded profiles containing company IDs, ownership structures, and external website links.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/owler/company",
+  "created_at": "2026-12-27T13:22:46.176Z"
+}

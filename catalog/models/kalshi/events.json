@@ -1,0 +1,64 @@
+{
+  "name": "kalshi/events",
+  "display_name": "Kalshi Event List",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "List prediction market events from Kalshi with contract previews and metadata. Filter events by status or series ticker, and traverse results using pagination tokens.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "status": {
+        "type": "string",
+        "description": "open (default), closed or settled."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "series_ticker": {
+        "type": "string",
+        "description": "Keep one series: its ticker, such as KXFEDDECISION, from series or search rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010209)",
+    "formula_variables": [],
+    "reference_price": 0.010209,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.010209
+      }
+    ]
+  },
+  "readme": "# Kalshi Event List API\n\nThis endpoint returns Kalshi prediction market events along with short market previews and category classifications. Requests return 50 events per page and default to open status. Optional filters include filtering by series ticker or event status such as closed or settled.\n\n## Use cases\n\n- Track active prediction events across topical categories such as elections, economics, and technology.\n- Filter events belonging to a specific series ticker symbol like macroeconomic decisions.\n- Review closed or settled events to evaluate historical contract outcomes.\n- Display event summaries alongside recent contract trade prices.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `series_ticker` | string | No | Keep one series: its ticker, such as KXFEDDECISION, from series or search rows. |\n| `status` | string | No | open (default), closed or settled. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"events\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.vwwqDvuhtUglD_oZrxJYyp5hTwBR5f08XF4gJXzz2rHeefffNcwPszemci7brpsYuH8-3wDjlpzxG78zdo9vpM1UqDj53UWXRp0wJXCoYSK22v2jhkfdLzYj3p04Bbu4TdNBKR2M6kfmZMKRBu7GL5T_i...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"category\": \"Science and Technology\",\n      \"event_ticker\": \"KXELONMARS-99\",\n      \"is_mutually_exclusive\": false,\n      \"market_count\": 1,\n      \"markets\": [\n        {\n          \"last_price\": 0.11,\n          \"ticker\": \"KXELONMARS-99\",\n          \"title\": \"Will Elon Musk visit Mars before Aug 1, 2099?\"\n        }\n      ],\n      \"platform\": \"kalshi\",\n      \"rank\": 1,\n      \"series_ticker\": \"KXELONMARS\",\n      \"subtitle\": \"Before 2099\",\n      \"title\": \"Will Elon Musk visit Mars in his lifetime?\",\n      \"updated_at\": \"2026-11-30T23:22:10+00:00\",\n      \"url\": \"https://kalshi.com/markets/kxelonmars-99\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of events returned in the current page. |\n| `next_page_token` | The pagination token to supply in subsequent calls to fetch the next page. |\n| `pagination.has_more` | A boolean indicating whether additional pages of events exist. |\n| `results[].event_ticker` | The unique ticker symbol identifying the event. |\n| `results[].title` | The title or question framing the event. |\n| `results[].category` | The classification category assigned to the event. |\n| `results[].is_mutually_exclusive` | A boolean indicating whether only one market outcome can resolve true within the event. |\n| `results[].market_count` | The total number of individual markets associated with the event. |\n| `results[].markets[].last_price` | The most recent trading price recorded for the specific market. |\n| `results[].markets[].ticker` | The unique ticker symbol identifying the individual market contract. |\n\n## Notes\n\n- Responses return up to 50 events per page.\n- To retrieve subsequent pages, supply next_page_token as the page_token parameter while keeping other parameters identical.\n- The status parameter accepts open, closed, or settled, and defaults to open when omitted.\n- The markets array contains a preview of contracts; complete market lists require checking the event detail endpoint.\n\n## Pricing\n\n$0.010209 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/events",
+  "created_at": "2026-12-27T17:52:36.217Z"
+}

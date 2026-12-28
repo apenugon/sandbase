@@ -1,0 +1,60 @@
+{
+  "name": "1688/top-suppliers",
+  "display_name": "1688 Seller Rankings by Category",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List top-ranked 1688 sellers sitewide or filtered by category ID along with their seven-day sales volume, order counts, and key products. Filter by second-level category for targeted rankings or top-level category for segment leaders.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/top-suppliers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 10 sellers per page with a category, 50 on the site-wide list; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A category ID from top_suppliers_categories: a second-level one gives that list, a top-level one the leaders of each list under it; leave it out for the site-wide list."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Seller Rankings by Category API\n\nThis endpoint returns ranked supplier lists from 1688 based on sales performance. It accepts an optional category identifier to retrieve niche or broad category leaders, or omits it to provide sitewide rankings. Results include supplier verification statuses, seven-day transaction metrics, response and fulfillment rates, and top-selling product details.\n\n## Use cases\n\n- Identify leading wholesale manufacturers within specific merchandise categories.\n- Benchmark supplier fulfillment speeds, response times, and customer repurchase rates.\n- Discover high-volume trending products by inspecting top sellers' inventories.\n- Screen for verified Super Factory and Strength Merchant suppliers on the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/top-suppliers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A category ID from top_suppliers_categories: a second-level one gives that list, a top-level one the leaders of each list under it; leave it out for the site-wide list. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 10 sellers per page with a category, 50 on the site-wide list; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"top_suppliers\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.p1iTdWfWRqm3a7_MjL7xyG3iCaHxWsgzn2Br2pL20Iv82GCH0qhUDLcyC6DMZDyGHAaJc_TxxF4AsAM8WFKc3z8baE8Jb_BihAoBlxabeJAZ3gmM8mcS77Y_l_3WUe6C70T5kGkQmU7EYUJAGPHc1fUnU...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"buyer_7d_count\": 16404,\n      \"category_ids\": [\n        \"311\"\n      ],\n      \"category_names\": [\n        \"童装\"\n      ],\n      \"category_rank\": 1,\n      \"collected_at\": \"2026-12-27T14:45:57+00:00\",\n      \"is_strength_merchant\": true,\n      \"is_super_factory\": true,\n      \"member_id\": \"b2b-2204524020\",\n      \"membership_labels\": [\n        \"超级工厂\"\n      ],\n      \"order_7d_count\": 75513,\n      \"pickup_within_48h_rate\": 77,\n      \"platform\": \"1688\",\n      \"products\": [\n        {\n          \"currency\": \"CNY\",\n          \"id\": \"1091147306123\",\n          \"image_url\": \"https://img.alicdn.com/bao/upload/img/ibank/O1CN01Tt4UQTcYUAG1chua_!!2204524020-0-cib.jpg\",\n          \"price\": 109.8,\n          \"sales_90d_count\": 11000,\n          \"sales_90d_count_estimated\": true,\n          \"sales_90d_count_label\": \"已售1.1万+件\",\n          \"selling_point\": \"韩系排骨轻薄羽绒，不压身不跑绒\",\n          \"title\": \"韩系简约排骨款~冬男女儿童轻暖无压轻薄羽绒服保暖连帽外套\",\n          \"url\": \"https://detail.1688.com/offer/1091147306123.html\"\n        }\n      ],\n      \"rank\": 1,\n      \"ranking_id\": \"ZHUFENG_1037004\",\n      \"ranking_name\": \"童裤榜\",\n      \"repurchase_rate\": 87,\n      \"response_within_30s_rate\": 39,\n      \"sales_amount_7d\": 28857106.68,\n      \"shop_name\": \"湖州酷君品牌管理有限公司\",\n      \"supplier_star\": 5,\n      \"trust_pass_years\": 13,\n      \"url\": \"https://winport.m.1688.com/page/index.html?memberId=b2b-2204524020\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].shop_name` | The official business or company name of the supplier. |\n| `results[].rank` | The numeric position of the supplier in the current ranking list. |\n| `results[].sales_amount_7d` | Total gross sales revenue generated by the supplier over the prior seven days in CNY. |\n| `results[].order_7d_count` | Total number of completed orders handled by the supplier in the prior seven days. |\n| `results[].buyer_7d_count` | Number of unique buyers who transacted with the supplier over the prior seven days. |\n| `results[].repurchase_rate` | Percentage of buyers who placed repeat orders with the supplier, from 0 to 100. |\n| `results[].pickup_within_48h_rate` | Percentage of shipments dispatched and collected within 48 hours, from 0 to 100. |\n| `results[].products[].title` | Title of a representative product offered by the supplier. |\n| `results[].products[].price` | Unit price of the listed product in CNY. |\n| `next_page_token` | Cursor token to supply in the next query to retrieve subsequent results. |\n\n## Notes\n\n- Supplying a second-level category_id returns 10 sellers per page, while omitting category_id returns a sitewide list of 50 sellers per page.\n- A top-level category_id returns the leading suppliers across each subcategory under that branch.\n- Pagination requires copying next_page_token into page_token while keeping all other parameters identical.\n- Metric rates including repurchase_rate and pickup_within_48h_rate are expressed as whole percentage numbers between 0 and 100.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/top-suppliers",
+  "created_at": "2026-12-27T12:44:17.72Z"
+}

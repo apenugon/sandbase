@@ -1,0 +1,68 @@
+{
+  "name": "bilibili/dynamic-comment-replies",
+  "display_name": "Bilibili Post Comment Replies",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List replies to a specific top-level comment on a Bilibili dynamic post using the post identifier and comment ID.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/dynamic-comment-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url",
+      "comment_id"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://t.bilibili.com/1277450782865621011",
+        "description": "The dynamic the comment is on: its numeric ID or a dynamic link, in the same forms as dynamic_detail."
+      },
+      "comment_id": {
+        "type": "string",
+        "description": "The top-level comment's numeric ID, the id of a dynamic_comments row. A comment or dynamic that does not exist returns an empty result."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 20 replies per page, up to about 5,000 in all; each page is one call. Tokens last 24 hours."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Bilibili Post Comment Replies API\n\nThis endpoint returns replies made under a top-level comment on a Bilibili dynamic post. It requires the post URL or numeric ID and the target comment ID. Results provide reply text, author profiles, timestamps, and engagement counts.\n\n## Use cases\n\n- Track conversation threads responding to specific feedback on a dynamic post.\n- Analyze sentiment and discussion depth across nested comment threads.\n- Monitor interactions from verified accounts or the original uploader within comment replies.\n- Archive sub-thread discussion data for community oversight and research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/dynamic-comment-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://t.bilibili.com/1277450782865621011\", \"comment_id\": \"322086901329\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The dynamic the comment is on: its numeric ID or a dynamic link, in the same forms as dynamic_detail. |\n| `comment_id` | string | Yes | The top-level comment's numeric ID, the id of a dynamic_comments row. A comment or dynamic that does not exist returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 20 replies per page, up to about 5,000 in all; each page is one call. Tokens last 24 hours. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"dynamic_comment_replies\",\n  \"count\": 2,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i0.hdslb.com/bfs/face/b050d8680cb9e58dbe57f44ba67746f8020f7624.jpg\",\n      \"author_id\": \"3546918032509752\",\n      \"author_is_verified\": false,\n      \"author_level\": 4,\n      \"author_name\": \"共鸣解放\",\n      \"author_url\": \"https://space.bilibili.com/3546918032509752\",\n      \"id\": \"322087107905\",\n      \"ip_location\": \"江西\",\n      \"is_by_uploader\": false,\n      \"is_liked_by_uploader\": false,\n      \"is_pinned\": false,\n      \"like_count\": 3,\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-12-03T13:19:37+00:00\",\n      \"reply_count\": 0,\n      \"root_comment_id\": \"322086901329\",\n      \"root_reply_count\": 2,\n      \"text\": \"3. 时代身份+史实佐证，推导人物经历与转变\\n角色的身份指向维多利亚时代宴会厅里的当红舞女。结合维多利亚时代的真实历史背景，我们可以推想她的所见所闻，解释她如今疯狂、享受于杀戮起舞的状态。\\n维多利亚时代的剧院、音乐厅舞女，处在非常尴尬的夹缝位置：\\n- 社会偏见根深蒂固：当时主流观念认为，女性在舞台公开展示身姿是不...\",\n      \"url\": \"https://t.bilibili.com/1277450782865621011#reply322087107905\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of replies returned in the current response page. |\n| `next_page_token` | Token used to retrieve the subsequent page of replies, or null if no further pages exist. |\n| `results[].id` | Numeric identifier of the specific reply. |\n| `results[].root_comment_id` | Numeric identifier of the parent top-level comment. |\n| `results[].author_name` | Display name of the user who posted the reply. |\n| `results[].author_id` | Numeric user ID of the reply author. |\n| `results[].text` | Plain text content of the reply. |\n| `results[].like_count` | Number of likes the reply has accumulated. |\n| `results[].posted_at` | ISO 8601 timestamp indicating when the reply was posted. |\n| `results[].ip_location` | Geographic location of the user based on their IP address. |\n\n## Notes\n\n- Accepts the dynamic post as either a full URL or a numeric post ID along with the numeric top-level comment ID.\n- Returns up to 20 replies per page and up to roughly 5,000 replies in total per comment thread.\n- Pagination relies on passing back the next_page_token from the prior response, with tokens valid for 24 hours.\n- Requests targeting an invalid or nonexistent post ID or comment ID yield an empty results array.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/dynamic-comment-replies",
+  "created_at": "2026-12-27T17:44:46.498Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "shopee/official-shops",
+  "display_name": "Shopee Official Shop Directory",
+  "type": "api",
+  "vendor": "Shopee",
+  "vendor_slug": "shopee",
+  "description": "List official brand shops for a specific Shopee regional market using country codes. Returns 100 shops per page with brand names, store IDs, and profile URLs.",
+  "tags": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopee/official-shops"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Shopee store: tw, vn, sg (default), my, ph, th, id, br or mx, upper or lower case."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Each page has 100 shops and is one call. Leave it out for the first page, then pass back next_page_token as received, with the same country; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Shopee Official Shop Directory API\n\nThis endpoint returns official brand stores active on Shopee for a selected regional market. It accepts an optional country code and pagination token, returning up to 100 shops per call. Each record provides shop identifiers, associated brand names, usernames, and direct URLs.\n\n## Use cases\n\n- Discover verified brand stores operating within a specific regional Shopee market.\n- Collect shop identifiers to retrieve store follower and rating metrics from shop detail endpoints.\n- Audit official brand presence across Southeast Asian and Latin American e-commerce markets.\n- Match external product catalogs to verified Shopee storefront URLs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopee/official-shops\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Shopee store: tw, vn, sg (default), my, ph, th, id, br or mx, upper or lower case. |\n| `page_token` | string | No | Page token. Each page has 100 shops and is one call. Leave it out for the first page, then pass back next_page_token as received, with the same country; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"official_shops\",\n  \"count\": 100,\n  \"next_page_token\": \"pt1.2y8QjyHYvOlS3IapgCDMr59wZ5vNFTQQoi9FQl9JpQ8pp_KEU6uY1Jixm3AMCfc7e_imeWyMM1arNE0M_msuBInB6rwCmDm8FfG142Pn5NubM3vlvZkqPfyADiFITbhVHqvJ3SZ7-xmGNHnAKCfx0P0-l...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"shopee\",\n  \"results\": [\n    {\n      \"brand_names\": [\n        \"Abbott\"\n      ],\n      \"collected_at\": \"2026-12-27T14:55:03+00:00\",\n      \"country\": \"sg\",\n      \"platform\": \"shopee\",\n      \"shop_id\": 142401765,\n      \"total_count\": 1427,\n      \"url\": \"https://shopee.sg/shop/142401765\",\n      \"username\": \"abbott_official\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of shop entries returned in the current response page. |\n| `next_page_token` | Token to pass in subsequent requests to retrieve the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of shops remain to fetch. |\n| `results[].shop_id` | Unique numeric identifier for the Shopee shop. |\n| `results[].username` | Shopee username associated with the shop. |\n| `results[].brand_names[]` | Names of brands carried or represented by the shop. |\n| `results[].url` | Direct URL to the shop profile on Shopee. |\n| `results[].country` | Two-letter country code of the Shopee marketplace. |\n\n## Notes\n\n- Supported country values include tw, vn, sg, my, ph, th, id, br, and mx, defaulting to sg when omitted.\n- Results return 100 shops per call ordered by brand initial; pass next_page_token into page_token to fetch subsequent pages.\n- A shop carrying multiple brands appears as a single result row containing all associated names in brand_names.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopee/official-shops",
+  "created_at": "2026-12-27T14:28:00.488Z"
+}

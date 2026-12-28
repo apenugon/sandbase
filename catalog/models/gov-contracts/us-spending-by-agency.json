@@ -1,0 +1,72 @@
+{
+  "name": "gov-contracts/us-spending-by-agency",
+  "display_name": "Government Contracts Spending by Agency",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "List federal award totals aggregated by awarding agency across optional date ranges, categories, and keyword filters.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/us-spending-by-agency"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Search words such as software or cybersecurity, 3 to 100 characters. Optional."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last day, such as 2026-09-30. On its own it counts from 2007-10-01."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day, such as 2025-10-01, no earlier than 2007-10-01. Without either date you get the current federal fiscal year."
+      },
+      "award_category": {
+        "type": "string",
+        "description": "Kind of award: contracts (default), idvs for framework agreements, grants, loans or other for direct payments and the rest."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Government Contracts Spending by Agency API\n\nThis endpoint returns total federal award amounts ranked by awarding agency, displaying 20 agencies per page. Users can filter results by award category, keyword, and date intervals. If dates are omitted, the totals cover the current federal fiscal year.\n\n## Use cases\n\n- Track which federal agencies award the most funding for cybersecurity initiatives.\n- Analyze annual contract distribution patterns across major defense and civil departments.\n- Compare federal grant allocations between different departments over custom date ranges.\n- Identify primary government departments issuing loan and framework agreements in specific sectors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/us-spending-by-agency\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `award_category` | string | No | Kind of award: contracts (default), idvs for framework agreements, grants, loans or other for direct payments and the rest. |\n| `end_date` | string | No | Last day, such as 2026-09-30. On its own it counts from 2007-10-01. |\n| `keyword` | string | No | Search words such as software or cybersecurity, 3 to 100 characters. Optional. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `start_date` | string | No | First day, such as 2025-10-01, no earlier than 2007-10-01. Without either date you get the current federal fiscal year. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_spending_by_agency\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.UwdCP63Jt-kIqcAGvQRWS19nB_v8mZJpkGxHoOr69mYaFQ_1ezeX7alA6Pben-Uw4DzDitRf1EJDmsG35jof6meANf9Vy6AADETBSubUX08VGdhGw3Aetr46jFzRRVzQRfveWHp4ZIaQTVTAQbk3LAZg_...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"agency_code\": \"DOD\",\n      \"agency_id\": \"1173\",\n      \"agency_name\": \"Department of Defense\",\n      \"agency_slug\": \"department-of-defense\",\n      \"attribution\": \"Public domain U.S. federal award data from USAspending.gov (https://api.usaspending.gov).\",\n      \"award_amount\": 531825062246.24,\n      \"collected_at\": \"2026-12-27T14:52:00+00:00\",\n      \"currency\": \"USD\",\n      \"license\": \"US-Public-Domain\",\n      \"period_end\": \"2026-12-31\",\n      \"period_start\": \"2025-10-01\",\n      \"platform\": \"gov_contracts\",\n      \"rank\": 1,\n      \"source\": \"usaspending\",\n      \"url\": \"https://www.usaspending.gov/agency/department-of-defense\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].agency_name` | Official name of the federal department or agency. |\n| `results[].agency_code` | Short code or abbreviation identifying the agency. |\n| `results[].rank` | Ranking position of the agency based on total award amounts. |\n| `results[].award_amount` | Summed dollar value of awards issued by the agency during the period. |\n| `results[].currency` | Three-letter currency code for the aggregated amount. |\n| `results[].period_start` | First day of the time interval included in the calculation. |\n| `results[].period_end` | Last day of the time interval included in the calculation. |\n| `next_page_token` | Pagination token used to fetch the subsequent page of agency totals. |\n\n## Notes\n\n- Each response returns up to 20 records; supply next_page_token as page_token to view the next page.\n- Dates require YYYY-MM-DD format and cannot precede 2007-10-01.\n- Omitting both start_date and end_date defaults the query to the active federal fiscal year.\n- The keyword parameter accepts search strings from 3 to 100 characters.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/us-spending-by-agency",
+  "created_at": "2026-12-27T13:12:23.744Z"
+}

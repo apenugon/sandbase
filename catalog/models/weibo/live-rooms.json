@@ -1,0 +1,51 @@
+{
+  "name": "weibo/live-rooms",
+  "display_name": "Weibo Recommended Live Rooms",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "List active live broadcast rooms currently recommended by Weibo without providing any request parameters.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/live-rooms"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Weibo Recommended Live Rooms API\n\nThis endpoint returns a curated list of active live broadcast rooms recommended by Weibo, ordered with newest streams first. Each record includes broadcaster identifiers, room IDs, and cover image URLs. No request parameters are required.\n\n## Use cases\n\n- Track featured live broadcasters on Weibo in real time.\n- Collect live room identifiers to query stream links and view metrics from related endpoints.\n- Display active Weibo video streams on external media dashboards.\n- Monitor live broadcasting trends among recommended creators.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/live-rooms\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"live_rooms\",\n  \"count\": 51,\n  \"platform\": \"weibo\",\n  \"results\": [\n    {\n      \"author_id\": \"8378155345\",\n      \"author_name\": \"下雨好无聊-\",\n      \"author_username\": \"下雨好无聊-\",\n      \"cover_image_url\": \"https://wx4.sinaimg.cn/large/0098ZSVPly8ik9sikm24tj30sg0sg0wv.jpg\",\n      \"is_live\": true,\n      \"live_room_id\": \"1022:2321325380870642208276\",\n      \"platform\": \"weibo\",\n      \"status\": \"live\",\n      \"url\": \"https://weibo.com/l/wblive/p/show/1022:2321325380870642208276\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of live rooms returned in the response. |\n| `results[].live_room_id` | Unique identifier for the broadcast room. |\n| `results[].author_id` | Unique account identifier of the host. |\n| `results[].author_name` | Display name of the host. |\n| `results[].cover_image_url` | Direct URL to the live stream cover thumbnail. |\n| `results[].is_live` | Boolean flag indicating if the room is currently broadcasting. |\n| `results[].status` | Broadcast status text of the room. |\n| `results[].url` | Direct web link to open the live room on Weibo. |\n\n## Notes\n\n- No query or body parameters are needed for this request.\n- Returns approximately 50 curated live streams rather than a complete directory of all concurrent broadcasts.\n- Returned live_room_id values can be used to query room details such as view counts and playback URLs.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/live-rooms",
+  "created_at": "2026-12-27T14:33:01.551Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "shopee/home-feed",
+  "display_name": "Shopee Home Feed Products",
+  "type": "api",
+  "vendor": "Shopee",
+  "vendor_slug": "shopee",
+  "description": "List products featured in the Daily Discover home page feed across supported Shopee country stores. Returns platform metrics including price, discount percentage, sales numbers, and ratings.",
+  "tags": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopee/home-feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Sets the region code and takes precedence over region and URL inference. For search, profile, shop and shop_info, defaults to id (Indonesia) when unspecified; shop_info reads it from the domain when you pass a shop link. Configured domain detection includes sg, my, th, ph, vn, br, tw, mx, co, and cl, though a recognized domain does not guarantee data for every region. shop_info, product_specs and reviews accept only tw, vn, sg, my, ph, th, id, br and mx, and shop_info and reviews reject any other value. product_detail, product_specs and reviews usually read the region from the product URL, and a product is only found in its own market. categories, search_suggest and home_feed accept tw, vn, sg, my, ph, th, id, br and mx and default to sg; trending_searches accepts the same except br, where Shopee shows no trending searches. For these four, uppercase codes are accepted and other values are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "For reviews and home_feed: to get the next page, pass the next_page_token from the previous response unchanged, with the other parameters the same. The first page needs no page_token. In the id store, a product has at most 5 pages of reviews (about 100 of the newest), and page 5 has no next_page_token. If a page of reviews could not be read, the call returns 503; retry with the same parameters, including the same page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Shopee Home Feed Products API\n\nRetrieves the rotating catalog of products presented on the Shopee home page Daily Discover section for signed-out visitors. Accepts a regional country code and returns platform product metadata, shop information, and pagination tokens. Because the underlying feed is a fixed regional pool rather than a search query, results cannot be filtered by keyword or category.\n\n## Use cases\n\n- Track which products appear on regional Shopee front pages over time.\n- Monitor discount percentages and prices for featured marketplace items.\n- Gather shop names and product ratings from high-exposure homepage placements.\n- Analyze common categories displayed to signed-out shoppers in different countries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopee/home-feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Sets the region code and takes precedence over region and URL inference. For search, profile, shop and shop_info, defaults to id (Indonesia) when unspecified; shop_info reads it from the domain when you pass a shop link. Configured domain detection includes sg, my, th, ph, vn, br, tw, mx, co, and cl, though a recognized domain does not guarantee data for every region. shop_info, product_specs and reviews accept only tw, vn, sg, my, ph, th, id, br and mx, and shop_info and reviews reject any other value. product_detail, product_specs and reviews usually read the region from the product URL, and a product is only found in its own market. categories, search_suggest and home_feed accept tw, vn, sg, my, ph, th, id, br and mx and default to sg; trending_searches accepts the same except br, where Shopee shows no trending searches. For these four, uppercase codes are accepted and other values are rejected. |\n| `page_token` | string | No | For reviews and home_feed: to get the next page, pass the next_page_token from the previous response unchanged, with the other parameters the same. The first page needs no page_token. In the id store, a product has at most 5 pages of reviews (about 100 of the newest), and page 5 has no next_page_token. If a page of reviews could not be read, the call returns 503; retry with the same parameters, including the same page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"home_feed\",\n  \"count\": 57,\n  \"next_page_token\": \"pt1.-BDtVVYfdhqxrHLWdsLQubKK5Mbqffq2NMv_t0df0D-pukyyVbXUbQLiroBz4hPhrW9iIjUjqBRi6h6eBNVd6zUn5y7Yh5t3FaIwMSuLTyEz-4nxDK1N_DPr60ARxgUaJAacZG_pMEReVGgc1w-oFi3S4...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"shopee\",\n  \"results\": [\n    {\n      \"category_id\": \"100535\",\n      \"collected_at\": \"2026-12-27T14:55:10+00:00\",\n      \"country\": \"sg\",\n      \"currency\": \"SGD\",\n      \"discount_pct\": 99,\n      \"image_url\": \"https://down-sg.img.susercontent.com/file/sg-11134201-825a1-mg2g0iihasjt72\",\n      \"image_urls\": [\n        \"https://down-sg.img.susercontent.com/file/sg-11134201-825a1-mg2g0iihasjt72\"\n      ],\n      \"in_stock\": true,\n      \"is_official_shop\": false,\n      \"item_id\": 42775201182,\n      \"liked_count\": 51,\n      \"name\": \"Q10 High-Quality Bluetooth Earphones Ultra-Long Battery Life Noise Cancelling Gaming Sports 2-in-1 Dual Earphones TWS\",\n      \"original_price\": 53.51,\n      \"platform\": \"shopee\",\n      \"price\": 0.01,\n      \"rating\": 4.69,\n      \"rating_count\": 160,\n      \"rating_scale\": 5,\n      \"recent_sold_count\": 436,\n      \"shop_id\": 1003080872,\n      \"shop_location\": \"Mainland China\",\n      \"shop_name\": \"jueyao.sg\",\n      \"sold_count\": 436,\n      \"url\": \"https://shopee.sg/product/1003080872/42775201182\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of product items returned in the current page. |\n| `next_page_token` | Token to pass into the subsequent request to retrieve the next page of products. |\n| `pagination.has_more` | Boolean flag indicating whether more items are available in the feed. |\n| `results[].item_id` | Unique platform identifier for the product. |\n| `results[].name` | Title or display name of the product. |\n| `results[].price` | Current listing price in the local currency. |\n| `results[].original_price` | Listing price before discounts, omitted if no discount is present. |\n| `results[].discount_pct` | Percentage discount applied to the original price. |\n| `results[].sold_count` | Total historical count of items sold. |\n| `results[].shop_name` | Display name of the merchant selling the item. |\n\n## Notes\n\n- Supported country codes are tw, vn, sg, my, ph, th, id, br, and mx, defaulting to sg when omitted.\n- Returns around 60 items per page; provide next_page_token as page_token in the next request until next_page_token is null.\n- The feed draws from a rotating pool of items that shifts slowly, meaning the same product may appear across multiple pages.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopee/home-feed",
+  "created_at": "2026-12-27T14:27:56.95Z"
+}

@@ -1,0 +1,76 @@
+{
+  "name": "jd/skus",
+  "display_name": "JD.com Product SKUs and Stock Details",
+  "type": "api",
+  "vendor": "JD.com",
+  "vendor_slug": "jd",
+  "description": "List all SKU variants, inventory levels, and prices for a JD.com product using an item ID or product link.",
+  "tags": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jd/skus"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "item_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 1 rows."
+      },
+      "item_id": {
+        "type": "string",
+        "example": "https://item.m.jd.com/product/10232789210191.html",
+        "description": "Identifies one JD.com product for skus through any one of its SKUs. Pass the digit string, a JD product link (https://item.jd.com/<digits>.html, https://item.m.jd.com/product/<digits>.html, or a wqitem.jd.com page opened inside WeChat), or share text that contains exactly one such link; tracking parameters in the link do not matter. Short links such as 3.cn or u.jd.com are not accepted: open them in a browser first and copy the product page link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003666 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 1.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.3666,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.003666
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.3666
+      }
+    ]
+  },
+  "readme": "# JD.com Product SKUs and Stock Details API\n\nThis endpoint returns a list of all SKU variations associated with a JD.com product, including specific attributes, pricing, and stock status. It requires an item ID or a standard JD.com product URL. An optional limit parameter controls the maximum number of variants returned.\n\n## Use cases\n\n- Track pricing and stock availability across different colors and storage configurations.\n- Collect UPC barcodes and detailed variant specifications for inventory mapping.\n- Monitor government subsidy eligibility and promotion flags across product models.\n- Identify out-of-stock variations within a merchant listing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jd/skus\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"item_id\": \"https://item.m.jd.com/product/10232789210191.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `item_id` | string | Yes | Identifies one JD.com product for skus through any one of its SKUs. Pass the digit string, a JD product link (https://item.jd.com/<digits>.html, https://item.m.jd.com/product/<digits>.html, or a wqitem.jd.com page opened inside WeChat), or share text that contains exactly one such link; tracking parameters in the link do not matter. Short links such as 3.cn or u.jd.com are not accepted: open them in a browser first and copy the product page link. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 1 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"skus\",\n  \"count\": 12,\n  \"platform\": \"jd\",\n  \"results\": [\n    {\n      \"brand\": \"华为\",\n      \"color\": \"亚麻灰\",\n      \"currency\": \"CNY\",\n      \"image_url\": \"https://img14.360buyimg.com/n0/jfs/t1/608937/8/3446/77643/6b2dd5c3Ff592e71b/00835a05a0f899f6.jpg\",\n      \"in_stock\": false,\n      \"is_government_subsidy\": false,\n      \"is_jd_self\": false,\n      \"is_presale\": false,\n      \"is_requested\": true,\n      \"item_id\": \"10232789210191\",\n      \"on_sale\": true,\n      \"platform\": \"jd\",\n      \"price\": 6999,\n      \"product_id\": \"10035827040758\",\n      \"properties\": {\n        \"外观\": \"亚麻灰\",\n        \"存储容量\": \"12GB+512GB\"\n      },\n      \"purchase_limit\": 2,\n      \"shop_id\": \"16374386\",\n      \"shop_name\": \"华为官方旗舰店\",\n      \"size\": \"12GB+512GB\",\n      \"stock\": 0,\n      \"stock_state\": \"out_of_stock\",\n      \"title\": \"HUAWEI Pura X View 华为阔直屏手机 沉浸阔直板 超轻薄长续航 阔直板手机 亚麻灰 12GB+512GB\",\n      \"upc\": \"6942711320913\",\n      \"url\": \"https://item.jd.com/10232789210191.html\",\n      \"variant_count\": 12\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of variant records returned in the response. |\n| `results[].item_id` | Unique numeric identifier for the specific variant. |\n| `results[].price` | Current listing price of the variant in the stated currency. |\n| `results[].in_stock` | Indicates whether the SKU variant is currently available. |\n| `results[].stock_state` | Current availability state code, such as out_of_stock. |\n| `results[].properties` | Key-value pairs defining variant specifications such as color and storage capacity. |\n| `results[].is_requested` | Indicates if this variant matches the specific item ID passed in the request. |\n| `results[].upc` | Universal Product Code barcode number for the item. |\n| `results[].is_government_subsidy` | Indicates whether government subsidy programs apply to this variant. |\n\n## Notes\n\n- The item_id parameter accepts numeric IDs, standard JD product links, or share text containing one URL, but does not accept shortened URLs such as 3.cn or u.jd.com.\n- The limit parameter restricts the result set to between 1 and 100 items, defaulting to 100.\n- Delisted products return an empty result list with an empty_reason value of item_not_found.\n- Fields related to subsidies, promotions, and delivery promises can return empty depending on product status.\n\n## Pricing\n\n$0.003666 per block of 1 rows: the default 100 rows cost $0.3666, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jd/skus",
+  "created_at": "2026-12-27T13:14:56.066Z"
+}

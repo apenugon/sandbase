@@ -1,0 +1,63 @@
+{
+  "name": "naver/news-by-section",
+  "display_name": "Naver News Section Headlines",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "List headline and recent news stories from a chosen Naver News section. Takes a topic section identifier and an optional limit.",
+  "tags": [
+    "api",
+    "naver",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/news-by-section"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "section"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "section": {
+        "type": "string",
+        "example": "economy",
+        "description": "politics, economy, society, life, world or it (technology and science)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.016188)",
+    "formula_variables": [],
+    "reference_price": 0.016188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.016188
+      }
+    ]
+  },
+  "readme": "# Naver News Section Headlines API\n\nThis endpoint returns up to 30 top stories and recent articles from a specified Naver News section. It requires a valid section name such as politics, economy, or technology. An optional limit parameter allows capping the number of returned article records.\n\n## Use cases\n\n- Track breaking economic and market headlines from major Korean press outlets.\n- Feed sector-specific news streams into internal corporate intelligence dashboards.\n- Monitor top political stories and their media sources over the course of the day.\n- Collect recent technology and science articles for topic modeling and sentiment analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/news-by-section\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"section\": \"economy\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `section` | string | Yes | politics, economy, society, life, world or it (technology and science). |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"news_by_section\",\n  \"count\": 30,\n  \"platform\": \"naver\",\n  \"results\": [\n    {\n      \"aid\": \"0016521480\",\n      \"category\": \"경제\",\n      \"excerpt\": \"한국CXO연구소 조사…사장급 이상 고위직, 전체의 78% 차지 1970년 이후 출생한 젊은 오너가(家) 임원 중 회장·부회장 직함을 단 인원이 올해 처음으로 100명을 넘어선 것으로 나타났다. 27일 기업분석전문 한\",\n      \"id\": \"001_0016521480\",\n      \"media_name\": \"연합뉴스\",\n      \"oid\": \"001\",\n      \"platform\": \"naver\",\n      \"rank\": 1,\n      \"thumbnail_url\": \"https://mimgnews.pstatic.net/image/origin/001/2026/12/27/16521480.jpg?type=nf220_150\",\n      \"title\": \"1970년생 이후 '젊은 오너가' 임원 중 회장·부회장 100명 넘어\",\n      \"url\": \"https://n.news.naver.com/mnews/article/001/0016521480\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific operation performed by the endpoint. |\n| `count` | The total number of news items returned in the response. |\n| `results[].id` | The unique identifier of the news story combining the publisher and article codes. |\n| `results[].rank` | The display order ranking of the article within the section. |\n| `results[].title` | The headline text of the news article. |\n| `results[].excerpt` | A brief summary or lead snippet of the article content. |\n| `results[].media_name` | The name of the news organization that released the article. |\n| `results[].url` | The direct web address to read the full story on Naver News. |\n| `results[].thumbnail_url` | The image link for the preview thumbnail associated with the story. |\n\n## Notes\n\n- Accepted values for section are politics, economy, society, life, world, or it.\n- The limit parameter must be an integer greater than or equal to 1, which only caps the output size and does not fetch additional historical pages.\n- Some article entries may lack publication timestamps, and estimated dates are marked accordingly when calculated from relative labels.\n\n## Pricing\n\n$0.016188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/news-by-section",
+  "created_at": "2026-12-27T13:19:28.974Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "1688/factory-products",
+  "display_name": "1688 Factory Products",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List product catalog items for a specific 1688 factory or seller using their member ID. Returns prices in CNY, wholesale tiers, order minimums, lead times, and annual sales metrics.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/factory-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "member_id"
+    ],
+    "properties": {
+      "member_id": {
+        "type": "string",
+        "example": "b2b-2049233943",
+        "description": "The seller's member ID, mostly starting with b2b- (such as b2b-2049233943): the member_id on factory and shop rows or seller_member_id on product rows; a shop link carrying memberId= also works. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page; each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007603)",
+    "formula_variables": [],
+    "reference_price": 0.007603,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007603
+      }
+    ]
+  },
+  "readme": "# 1688 Factory Products API\n\nThis endpoint retrieves products belonging to a 1688 factory or seller account. It requires the seller's member ID, typically prefixed with b2b-, and supports cursor-based pagination. Results include volume pricing tiers, sales statistics, stock fulfillment days, and engagement indicators.\n\n## Use cases\n\n- Analyze a manufacturer's full catalog to identify their top-selling items.\n- Track volume-based price tier structures and minimum order quantities across a supplier's inventory.\n- Monitor factory stock lead times and product availability for supply chain planning.\n- Evaluate buyer demand by reviewing annual cart additions, bookmarks, and historical order volumes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/factory-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"member_id\": \"b2b-2049233943\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `member_id` | string | Yes | The seller's member ID, mostly starting with b2b- (such as b2b-2049233943): the member_id on factory and shop rows or seller_member_id on product rows; a shop link carrying memberId= also works. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"factory_products\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.DxkhssxzE9AO_6y8EbzjdMahpRu854M3oLlE9EWtUSPQmHbAB5Tz5hQV26jec06ulxXuqGg0Lm_UxrWTwv4bGMLBT19HJxM7nmPZX9gwH5-53fShj9zoBMlsaez4yUTyFEgryG8en0TesRP-mvwBo6-7U...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"attribute_tags\": [\n        \"304不锈钢\"\n      ],\n      \"bookmark_1y_count\": 2973,\n      \"cart_add_1y_count\": 16618,\n      \"category_ids\": [\n        \"201547801\"\n      ],\n      \"collected_at\": \"2026-12-27T14:45:29+00:00\",\n      \"currency\": \"CNY\",\n      \"free_shipping\": false,\n      \"hot_sale_tags\": [\n        \"保温杯\"\n      ],\n      \"id\": \"594208233163\",\n      \"image_urls\": [\n        \"https://cbu01.alicdn.com/img/ibank/O1CN01aDqDnM1ezwnKBMKoj_!!2049233943-0-cib.jpg\"\n      ],\n      \"listed_at\": \"2019-05-13T09:10:56+00:00\",\n      \"min_order_quantity\": 1,\n      \"platform\": \"1688\",\n      \"price\": 7.3,\n      \"price_tiers\": [\n        {\n          \"min_quantity\": 1,\n          \"price\": 8.11\n        }\n      ],\n      \"rank\": 1,\n      \"sales_1y_count\": 598124,\n      \"sales_count\": 598124,\n      \"seller_member_id\": \"b2b-2049233943\",\n      \"shop_sales_rank_label\": \"本店热销排行第1名\",\n      \"short_title\": \"女士定制智能316保温杯\",\n      \"stock_lead_days\": 3,\n      \"title\": \"不锈钢保温杯316智能水杯男女士茶水分离高颜值礼品定制杯子批发\",\n      \"unit\": \"个\",\n      \"url\": \"https://detail.1688.com/offer/594208233163.html\",\n      \"want_1y_count\": 19591\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique numeric identifier for the product listing. |\n| `results[].title` | The full title of the product listing. |\n| `results[].price` | The baseline price of the item in Chinese Yuan (CNY). |\n| `results[].price_tiers[].min_quantity` | The minimum order volume required to qualify for the specified tiered price. |\n| `results[].min_order_quantity` | The minimum order quantity required by the seller to place an order. |\n| `results[].stock_lead_days` | The estimated number of days needed to prepare and dispatch stock. |\n| `results[].sales_1y_count` | The total units sold for this item over the trailing one-year period. |\n| `results[].cart_add_1y_count` | The total number of times buyers added the item to their cart over the past year. |\n| `next_page_token` | The pagination token required to fetch the subsequent set of products. |\n\n## Notes\n\n- The member_id parameter must be the seller's member ID (typically beginning with b2b-) or extracted from a shop URL query parameter memberId=.\n- Responses return up to 20 products per page.\n- For subsequent pages, pass the next_page_token value into page_token while keeping the member_id parameter identical.\n\n## Pricing\n\n$0.007603 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/factory-products",
+  "created_at": "2026-12-27T12:43:49.948Z"
+}

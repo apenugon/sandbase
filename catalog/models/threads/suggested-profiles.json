@@ -1,0 +1,56 @@
+{
+  "name": "threads/suggested-profiles",
+  "display_name": "Threads Suggested Profiles",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List suggested user profiles on Threads alongside their account metrics. Accepts an optional pagination token to fetch additional recommendations.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/suggested-profiles"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 rows and is one call. Tokens last 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Suggested Profiles API\n\nThis endpoint returns a list of suggested user profiles on Threads, including verification status, follower counts, and profile links. An initial call needs no parameters, while subsequent calls accept a page token to access more entries.\n\n## Use cases\n\n- Discover emerging creators and accounts recommended by Threads.\n- Feed account recommendation carousels in third-party dashboards.\n- Audit verification status and audience size across promoted profiles.\n- Track changes in platform-recommended accounts over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/suggested-profiles\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 rows and is one call. Tokens last 24 hours; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"suggested_profiles\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.KDACb_ZJMAyhodTS0WbXhV-yjjAHaiMGQbiT6MBBssTB8-WLcQF9InMpLsnCBnggDNc0FjMBnU05eh5b8-OqKBaKxtFEBYMaHAx2EJ8lhmSG6xqDXrujhTK589OWzFH6pXf0mbkPldFwZ2RSG1xP1wMuK...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://scontent-lax3-2.cdninstagram.com/v/t51.75761-19/502952421_18383253328137221_6128475903277853153_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=ur...\",\n      \"display_name\": \"shiva.\",\n      \"follower_count\": 10187,\n      \"is_private\": false,\n      \"is_verified\": false,\n      \"platform\": \"threads\",\n      \"rank\": 1,\n      \"url\": \"https://www.threads.com/@shivammmm219\",\n      \"user_id\": \"74979651494\",\n      \"username\": \"shivammmm219\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].user_id` | Unique identifier for the suggested Threads user. |\n| `results[].username` | Account handle for the profile. |\n| `results[].display_name` | Public display name shown on the user's profile. |\n| `results[].follower_count` | Total number of accounts following this user. |\n| `results[].is_verified` | Indicates whether the account has a verified badge. |\n| `results[].rank` | Numerical position of the profile within the suggestions list. |\n| `results[].avatar_url` | Direct link to the profile picture. |\n| `next_page_token` | Token passed into subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- Omit page_token on the first request to fetch the initial page.\n- Each response page returns up to 10 profile results.\n- Page tokens remain valid for 24 hours.\n- The next_page_token field is omitted on the final page of results.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/suggested-profiles",
+  "created_at": "2026-12-27T14:22:44.545Z"
+}

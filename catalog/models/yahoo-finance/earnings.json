@@ -1,0 +1,59 @@
+{
+  "name": "yahoo-finance/earnings",
+  "display_name": "Yahoo Finance Earnings and EPS Estimates",
+  "type": "api",
+  "vendor": "Yahoo Finance",
+  "vendor_slug": "yahoo-finance",
+  "description": "Get upcoming earnings announcement dates, analyst coverage counts, and historical quarterly EPS data for a US-listed ticker.",
+  "tags": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-finance/earnings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "One US-listed ticker, such as AAPL or BRK.B; a leading $ is removed. Pass one symbol, not a company name or a list. Only US-listed tickers are covered."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Yahoo Finance Earnings and EPS Estimates API\n\nThis endpoint returns quarterly earnings performance, consensus estimates, and scheduled reporting dates for US-listed equities. Queries require a single ticker symbol passed through the keyword parameter. Data points like the next report date and analyst count become available once the company formally schedules its earnings release.\n\n## Use cases\n\n- Track scheduled earnings release dates across a portfolio of US equities.\n- Compare consensus EPS estimates against actual reported figures across previous quarters.\n- Calculate historical earnings surprise amounts for quantitative financial models.\n- Monitor changes in analyst coverage counts ahead of upcoming quarterly reports.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-finance/earnings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"AAPL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | One US-listed ticker, such as AAPL or BRK.B; a leading $ is removed. Pass one symbol, not a company name or a list. Only US-listed tickers are covered. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"earnings\",\n  \"platform\": \"yahoo_finance\",\n  \"results\": {\n    \"analyst_count\": 10,\n    \"next_earnings_date\": \"2027-02-04\",\n    \"platform\": \"yahoo_finance\",\n    \"quarters\": [\n      {\n        \"eps_actual\": 2.84,\n        \"eps_estimate\": 2.65,\n        \"eps_surprise\": 0.19,\n        \"period\": \"Dec 2025\",\n        \"status\": \"reported\"\n      }\n    ],\n    \"symbol\": \"AAPL\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.symbol` | The US-listed equity ticker symbol evaluated in the query. |\n| `results.next_earnings_date` | The scheduled date for the next quarterly earnings announcement. |\n| `results.analyst_count` | The number of analysts contributing to the upcoming consensus estimate. |\n| `results.quarters[]` | A list of past and future quarters containing earnings metrics. |\n| `results.quarters[].period` | The month and year designating the quarterly reporting period. |\n| `results.quarters[].status` | The reporting state of the quarter, such as reported. |\n| `results.quarters[].eps_estimate` | The consensus earnings per share forecast for the specified quarter. |\n| `results.quarters[].eps_actual` | The reported earnings per share, which reflects GAAP figures for some issuers and adjusted figures for others. |\n| `results.quarters[].eps_surprise` | The difference between the actual reported earnings per share and the consensus estimate. |\n\n## Notes\n\n- Only individual US-listed tickers are supported; pass a single symbol without company names or comma-separated lists.\n- A leading dollar sign on the ticker is automatically stripped.\n- Fields for next report date, timing, and analyst count appear only after an official announcement, usually within seven weeks of the event.\n- Some tickers return only the next two future quarters instead of historical reporting periods.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-finance/earnings",
+  "created_at": "2026-12-27T13:44:09.145Z"
+}

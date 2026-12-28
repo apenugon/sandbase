@@ -1,0 +1,67 @@
+{
+  "name": "google-play/keywords-for-app",
+  "display_name": "Google Play App Keyword Rankings",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "Get search keyword rankings for an Android application in the Google Play US store using its package name or store URL.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/keywords-for-app"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum."
+      },
+      "app_id": {
+        "type": "string",
+        "example": "com.whatsapp",
+        "description": "The Android package name, such as com.spotify.music, or the app's play.google.com link with ?id=. It is not an Apple numeric ID; anything that is not a package name is rejected before the call runs."
+      },
+      "country": {
+        "type": "string",
+        "description": "Storefront for keywords_for_app. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017271)",
+    "formula_variables": [],
+    "reference_price": 0.017271,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017271
+      }
+    ]
+  },
+  "readme": "# Google Play App Keyword Rankings API\n\nThis endpoint returns keyword rankings for a designated Android app in the Google Play US storefront. Queries require the app package name or its store URL. You can also set an optional limit to restrict the number of ranking rows returned.\n\n## Use cases\n\n- Track search ranking positions for search terms linked to an Android application.\n- Audit app store optimization performance for competitor package names in the US market.\n- Discover which organic search queries position an application within search results.\n- Monitor ranking shifts across top keyword positions over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/keywords-for-app\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_id\": \"com.whatsapp\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_id` | string | Yes | The Android package name, such as com.spotify.music, or the app's play.google.com link with ?id=. It is not an Apple numeric ID; anything that is not a package name is rejected before the call runs. |\n| `country` | string | No | Storefront for keywords_for_app. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs. |\n| `limit` | integer | No | The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum. |\n\n## Notes\n\n- The app_id parameter requires an Android package name (such as com.whatsapp) or a play.google.com link with ?id=.\n- Only the US storefront is supported; set country to us or leave it blank.\n- The limit parameter accepts integers between 1 and 100; values higher than 100 are capped at 100.\n- Search result counts are not available for Google Play data.\n\n## Pricing\n\n$0.017271 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/keywords-for-app",
+  "created_at": "2026-12-27T13:09:22.671Z"
+}

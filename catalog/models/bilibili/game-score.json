@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/game-score",
+  "display_name": "Bilibili Game Score Summary",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get review metrics, rating distributions, and aggregate scores for titles on Bilibili Game Center using a game ID or page URL.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/game-score"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "game_id"
+    ],
+    "properties": {
+      "game_id": {
+        "type": "string",
+        "example": "111392",
+        "description": "The numeric ID of a game in Bilibili's game center, or the link to its detail page, https://www.biligame.com/detail/?id=<game ID>. A value without a recognizable game ID returns 422; a game that does not exist or has no review section returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Bilibili Game Score Summary API\n\nRetrieve rating statistics and community feedback metrics for games listed on Bilibili. Provide either a numeric game ID or the direct game detail URL to fetch score data. The output includes total review counts, valid review counts, score scales, and a 1-to-5 star breakdown.\n\n## Use cases\n\n- Track aggregate user sentiment and average scores for games on Bilibili.\n- Analyze rating distributions across 1-star to 5-star user reviews.\n- Monitor total review volume and valid review counts over time.\n- Display current game ratings and detail links in external gaming dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/game-score\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"game_id\": \"111392\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `game_id` | string | Yes | The numeric ID of a game in Bilibili's game center, or the link to its detail page, https://www.biligame.com/detail/?id=<game ID>. A value without a recognizable game ID returns 422; a game that does not exist or has no review section returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"game_score\",\n  \"platform\": \"bilibili\",\n  \"results\": {\n    \"game_id\": \"111392\",\n    \"game_name\": \"蓝色星原：旅谣\",\n    \"id\": \"111392\",\n    \"platform\": \"bilibili\",\n    \"rating\": 8.6,\n    \"rating_scale\": 10,\n    \"rating_star_counts\": {\n      \"1\": 3322,\n      \"2\": 1784,\n      \"3\": 1592,\n      \"4\": 1931,\n      \"5\": 25476\n    },\n    \"review_count\": 38162,\n    \"url\": \"https://www.biligame.com/detail/?id=111392\",\n    \"valid_review_count\": 37158\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.game_id` | Numeric identifier of the game in Bilibili Game Center. |\n| `results.game_name` | Title of the game. |\n| `results.rating` | Overall user rating score. |\n| `results.rating_scale` | Maximum scale value for the rating score. |\n| `results.rating_star_counts.1` | Number of one-star ratings submitted for the game. |\n| `results.rating_star_counts.5` | Number of five-star ratings submitted for the game. |\n| `results.review_count` | Total count of submitted reviews. |\n| `results.valid_review_count` | Count of valid reviews included in the score calculation. |\n| `results.url` | Web address of the game's detail page. |\n\n## Notes\n\n- Accepts either a raw numeric game ID or a full Bilibili game detail page URL.\n- Values without a recognizable game ID result in a 422 error.\n- Titles that do not exist or lack an active review section return an empty result object.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/game-score",
+  "created_at": "2026-12-27T17:45:02.977Z"
+}

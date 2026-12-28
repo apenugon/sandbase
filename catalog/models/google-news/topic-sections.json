@@ -1,0 +1,73 @@
+{
+  "name": "google-news/topic-sections",
+  "display_name": "Google News Topic Sections",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "List the sections available under a specific Google News topic. Provide either a standard topic name or a unique topic identifier along with optional country and language settings.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/topic-sections"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "topic": {
+        "type": "string",
+        "example": "business",
+        "description": "One of world, nation, business, technology, entertainment, sports, science, health; give topic or topic_id."
+      },
+      "country": {
+        "type": "string",
+        "description": "Google News edition, a two-letter country code such as us (default), gb or jp; editions lists them."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of the edition, such as en or pt-BR; by default the first one editions lists for the country."
+      },
+      "topic_id": {
+        "type": "string",
+        "description": "Google News topic ID (CAAq...) or its link, instead of topic."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Google News Topic Sections API\n\nThis endpoint returns the subsections associated with a designated Google News topic, including their names, section IDs, and web URLs. Requests require either a predefined topic name or a Google News topic ID. Users can also specify the target country edition and language to localize the returned sections.\n\n## Use cases\n\n- Discover section identifiers to query granular news feeds such as Economy or Markets within Business.\n- Map out the navigational category hierarchy of Google News for specific countries and languages.\n- Detect whether a section serves as the latest news feed for a given topic.\n- Extract direct Google News section URLs for external navigation links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/topic-sections\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"topic\": \"business\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Google News edition, a two-letter country code such as us (default), gb or jp; editions lists them. |\n| `language` | string | No | Language of the edition, such as en or pt-BR; by default the first one editions lists for the country. |\n| `topic` | string | No | One of world, nation, business, technology, entertainment, sports, science, health; give topic or topic_id. |\n| `topic_id` | string | No | Google News topic ID (CAAq...) or its link, instead of topic. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"topic_sections\",\n  \"count\": 6,\n  \"platform\": \"google_news\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:51:24+00:00\",\n      \"country_code\": \"US\",\n      \"id\": \"CAQqKggAKiYICiIgQ0JBU0Vnb0lMMjB2TURsek1XWVNBbVZ1R2dKVlV5Z0FQAQ\",\n      \"is_latest\": true,\n      \"language\": \"en-US\",\n      \"platform\": \"google_news\",\n      \"rank\": 1,\n      \"title\": \"Latest\",\n      \"topic_id\": \"CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB\",\n      \"url\": \"https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB/sections/CAQqKggAKiYICiIgQ0JBU0Vnb0lMMjB2TURsek1XWVNBbVZ1R2dKVlV5Z0FQ...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of section items returned in the response. |\n| `results[].id` | Unique identifier of the section, usable in downstream section news queries. |\n| `results[].title` | Display title of the section, such as Latest, Economy, or Markets. |\n| `results[].rank` | Display order rank of the section within the parent topic. |\n| `results[].is_latest` | Boolean indicator showing if this entry represents the real-time latest section. |\n| `results[].topic_id` | Identifier of the parent topic containing this section. |\n| `results[].url` | Web link pointing to the section on Google News. |\n| `results[].collected_at` | Timestamp indicating when the section information was retrieved. |\n\n## Notes\n\n- Provide either topic (such as world, business, or sports) or topic_id; topic_id accepts raw IDs or full URLs.\n- Country codes default to us and accept two-letter ISO codes; language defaults to the primary language of the specified edition.\n- The limit parameter accepts positive integers (≥1) and truncates the response list without fetching additional records.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/topic-sections",
+  "created_at": "2026-12-27T13:09:45.511Z"
+}

@@ -1,0 +1,76 @@
+{
+  "name": "vehicle-data/safety-ratings",
+  "display_name": "Vehicle Data Crash Safety Ratings",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "List NHTSA 5-Star Safety Ratings, driver-assistance evaluations, and curb weights for vehicles sold in the United States. Filter results by make, model, model year, body style, and minimum overall star score.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/safety-ratings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "make": {
+        "type": "string",
+        "description": "Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model name such as F-150 or CAMRY; part of the name works."
+      },
+      "body_style": {
+        "type": "string",
+        "description": "Body style words such as SUV, 4 DR or 2 DR."
+      },
+      "model_year": {
+        "type": "integer",
+        "description": "Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "min_overall_stars": {
+        "type": "integer",
+        "description": "Lowest overall rating to keep, a whole number from 1 to 5."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.02302)",
+    "formula_variables": [],
+    "reference_price": 0.02302,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.02302
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Crash Safety Ratings API\n\nThis API provides official NHTSA crash safety scores, including frontal, side, rollover, and overall star ratings along with rollover probability percentages. It also returns driver-assistance test outcomes, curb weight in pounds, and drive train configuration. Users can query by model year, manufacturer, model name, body style, or minimum star threshold.\n\n## Use cases\n\n- Compare safety metrics and star ratings across competing SUV models for car shopping tools.\n- Filter vehicle inventories to display only models that meet or exceed a specific overall crash rating.\n- Evaluate rollover risk fractions and curb weights for automotive insurance risk assessments.\n- Verify whether specific car trims include driver-assistance systems that meet official performance criteria.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/safety-ratings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `body_style` | string | No | Body style words such as SUV, 4 DR or 2 DR. |\n| `make` | string | No | Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes. |\n| `min_overall_stars` | integer | No | Lowest overall rating to keep, a whole number from 1 to 5. |\n| `model` | string | No | Model name such as F-150 or CAMRY; part of the name works. |\n| `model_year` | integer | No | Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"safety_ratings\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.NA_S3t0r_jjU6mI3ZITJyiejlqnAE8pXuePBtivZdBIOaFGI9q2brUT0CIEC3iTreobtV-KtHC8qO6e2c_7876poVWCKvzFV9S1pnSngswfqAFTG2Xo59PQWmfVDxNbJzLap0WTkSyf2RVuy3C1W1IELw...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Public 5-Star Safety Ratings (NCAP) data from U.S. DOT NHTSA SaferCar dataset (https://static.nhtsa.gov/nhtsa/downloads/Safercar/).\",\n      \"body_style\": \"SUV\",\n      \"collected_at\": \"2026-12-27T14:59:15+00:00\",\n      \"curb_weight_lb\": 3509,\n      \"data_updated_at\": \"2026-08-07\",\n      \"drive_train\": \"AWD\",\n      \"fcw_evaluation\": \"Meets Performance Criteria\",\n      \"frontal_crash_stars\": 5,\n      \"ldw_evaluation\": \"Meets Performance Criteria\",\n      \"license\": \"US-Public-Domain\",\n      \"make\": \"ACURA\",\n      \"model\": \"ADX\",\n      \"model_year\": 2026,\n      \"overall_stars\": 5,\n      \"platform\": \"vehicle_data\",\n      \"rank\": 1,\n      \"rollover_possibility\": 0.155,\n      \"rollover_stars\": 4,\n      \"side_crash_stars\": 5,\n      \"source\": \"nhtsa_ncap\",\n      \"total_count\": 17313,\n      \"vehicle_type\": \"MPV\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].make` | The vehicle manufacturer name. |\n| `results[].model` | The vehicle model name. |\n| `results[].model_year` | The four-digit model year of the tested vehicle. |\n| `results[].overall_stars` | The overall vehicle safety rating from one to five stars. |\n| `results[].frontal_crash_stars` | The frontal barrier crash test rating from one to five stars. |\n| `results[].side_crash_stars` | The side crash test rating from one to five stars. |\n| `results[].rollover_stars` | The rollover resistance rating from one to five stars. |\n| `results[].rollover_possibility` | The estimated risk of rollover expressed as a decimal fraction. |\n| `results[].curb_weight_lb` | The weight of the vehicle in pounds without passengers or cargo. |\n| `results[].fcw_evaluation` | The performance evaluation result for forward collision warning equipment. |\n\n## Notes\n\n- Pagination delivers up to 20 results per call; provide next_page_token into page_token to retrieve subsequent pages.\n- Model year queries for safety ratings begin at 2010 and extend up to 2035.\n- Unperformed or unrated test categories have no values assigned in the result item.\n\n## Pricing\n\n$0.02302 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/safety-ratings",
+  "created_at": "2026-12-27T13:37:11.266Z"
+}

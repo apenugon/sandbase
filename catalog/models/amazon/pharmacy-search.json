@@ -1,0 +1,75 @@
+{
+  "name": "amazon/pharmacy-search",
+  "display_name": "Amazon Pharmacy Medication Search",
+  "type": "api",
+  "vendor": "Amazon",
+  "vendor_slug": "amazon",
+  "description": "Search Amazon Pharmacy for medications using keywords, category filters, and delivery zip codes. Retrieve product listings with drug strengths, forms, retail prices, and estimated copays.",
+  "tags": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon/pharmacy-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "k"
+    ],
+    "properties": {
+      "k": {
+        "type": "string",
+        "example": "Levothyroxine",
+        "description": "Parameter defines the medication you want to search. For example, Levothyroxine or cream."
+      },
+      "s": {
+        "type": "string",
+        "description": "Parameter is used for sorting results. Available options: relevancerank - Featured (default) price-asc-rank - Price: Low to High price-desc-rank - Price: High to Low review-rank - Avg. Customer Review date-desc-rank - Newest Arrivals exact-aware-popularity-rank - Best Sellers **Amazon Pharmacy returns a different set of results when they're sorted, often a smaller one, and its price order is approximate.**"
+      },
+      "dc": {
+        "type": "string",
+        "description": "Parameter defines the exclusion of results from an auto-corrected query when the original query is spelled wrong. It can be set to true to exclude these results, or false to include them (default)."
+      },
+      "rh": {
+        "type": "string",
+        "description": "Parameter defines how to filter results based on their attributes. The structure is a list of key:value pairs separated by ,. For example, p_n_feature_fourteen_browse-bin:19763604011 filters for **Generic** medications. Head to [Amazon Pharmacy Filters](https://serpapi.com/amazon-pharmacy-filters#common-filter-values) for common filter values. Available filters depend on the query, language, and device and are returned in filters. Follow a filter's serpapi_link to apply it. Department filters (n or n:...) are not supported, because searches are scoped to Amazon Pharmacy."
+      },
+      "page": {
+        "type": "string",
+        "description": "Parameter defines the page number. It defaults to 1 and must be an integer greater than or equal to 1. Follow serpapi_pagination.next for the next page of results."
+      },
+      "language": {
+        "type": "string",
+        "description": "Parameter defines the language to use for the search. It can be set to en_US (English, default) or es_US (Spanish – Translated)."
+      },
+      "delivery_zip": {
+        "type": "string",
+        "description": "Parameter defines the five-digit US ZIP code to deliver to (e.g., 02108). Pass it as a string to preserve leading zeroes. Without it, results are for a delivery location in the US. The delivery information is for the ZIP code. For some locations, like Alaska, Hawaii, and Puerto Rico, Amazon Pharmacy doesn't show details, prices, or delivery information."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Amazon Pharmacy Medication Search API\n\nThis API returns medication listings from Amazon Pharmacy based on keyword queries, sorting options, and location filters. Each result provides item details such as dosage form, strength, supply duration, and estimated insurance costs. Input requires a search term, with optional parameters to control pagination, language, and delivery destination.\n\n## Use cases\n\n- Compare retail pricing and insurance estimates between generic and brand-name medications.\n- Verify available strengths, forms, and supply intervals for specific prescription drugs.\n- Identify which pharmacy items require a prescription or qualify for FSA and HSA reimbursement.\n- Check product availability and delivery options for specific US postal codes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon/pharmacy-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"k\": \"Levothyroxine\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `k` | string | Yes | Parameter defines the medication you want to search. For example, Levothyroxine or cream. |\n| `language` | string | No | Parameter defines the language to use for the search. It can be set to en_US (English, default) or es_US (Spanish – Translated). |\n| `delivery_zip` | string | No | Parameter defines the five-digit US ZIP code to deliver to (e.g., 02108). Pass it as a string to preserve leading zeroes. Without it, results are for a delivery location in the US. The delivery information is for the ZIP code. For some locations, like Alaska, Hawaii, and Puerto Rico, Amazon Pharmacy doesn't show details, prices, or delivery information. |\n| `s` | string | No | Parameter is used for sorting results. Available options: relevancerank - Featured (default) price-asc-rank - Price: Low to High price-desc-rank - Price: High to Low review-rank - Avg. Customer Review date-desc-rank - Newest Arrivals exact-aware-popularity-rank - Best Sellers **Amazon Pharmacy returns a different set of results when they're sorted, often a smaller one, and its price order is approximate.** |\n| `rh` | string | No | Parameter defines how to filter results based on their attributes. The structure is a list of key:value pairs separated by ,. For example, p_n_feature_fourteen_browse-bin:19763604011 filters for **Generic** medications. Head to [Amazon Pharmacy Filters](https://serpapi.com/amazon-pharmacy-filters#common-filter-values) for common filter values. Available filters depend on the query, language, and device and are returned in filters. Follow a filter's serpapi_link to apply it. Department filters (n or n:...) are not supported, because searches are scoped to Amazon Pharmacy. |\n| `dc` | string | No | Parameter defines the exclusion of results from an auto-corrected query when the original query is spelled wrong. It can be set to true to exclude these results, or false to include them (default). |\n| `page` | string | No | Parameter defines the page number. It defaults to 1 and must be an integer greater than or equal to 1. Follow serpapi_pagination.next for the next page of results. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"filters\": {\n    \"brand_preference\": [\n      {\n        \"link\": \"https://www.amazon.com/s?k=Levothyroxine&i=amazon-pharmacy&rh=n%3A19763358011%2Cp_n_feature_fourteen_browse-bin%3A19763603011&dc&language=en_US&qid=179839642...\",\n        \"name\": \"Brand\",\n        \"position\": 1,\n        \"rh\": \"p_n_feature_fourteen_browse-bin:19763603011\",\n        \"serpapi_link\": \"https://serpapi.com/search.json?device=desktop&engine=amazon_pharmacy&k=Levothyroxine&language=en_US&rh=p_n_feature_fourteen_browse-bin%3A19763603011\"\n      }\n    ],\n    \"deals_discounts\": [\n      {\n        \"link\": \"https://www.amazon.com/s?k=Levothyroxine&i=amazon-pharmacy&rh=n%3A19763358011%2Cp_n_deal_type%3A23566065011&dc&language=en_US&qid=1798396426&rnid=23566063011...\",\n        \"name\": \"All Discounts\",\n        \"position\": 1,\n        \"rh\": \"p_n_deal_type:23566065011\",\n        \"serpapi_link\": \"https://serpapi.com/search.json?device=desktop&engine=amazon_pharmacy&k=Levothyroxine&language=en_US&rh=p_n_deal_type%3A23566065011\"\n      }\n    ],\n    \"fsa_or_hsa_eligible\": [\n      {\n        \"link\": \"https://www.amazon.com/s?k=Levothyroxine&i=amazon-pharmacy&rh=n%3A19763358011%2Cp_n_hba_program%3A17904039011&dc&language=en_US&qid=1798396426&rnid=179040380...\",\n        \"name\": \"FSA or HSA Eligible\",\n        \"position\": 1,\n        \"rh\": \"p_n_hba_program:17904039011\",\n        \"serpapi_link\": \"https://serpapi.com/search.json?device=desktop&engine=amazon_pharmacy&k=Levothyroxine&language=en_US&rh=p_n_hba_program%3A17904039011\"\n      }\n    ]\n  },\n  \"organic_results\": [\n    {\n      \"asin\": \"B08429CF3B\",\n      \"badges\": [\n        \"Prescription Required\"\n      ],\n      \"currency\": \"USD\",\n      \"delivery\": [\n        \"FREE delivery\"\n      ],\n      \"details\": [\n        \"Tablet\"\n      ],\n      \"extracted_insurance_estimate\": 2.0,\n      \"extracted_prime_price\": 3.98,\n      \"extracted_retail_price\": 13.5,\n      \"form\": \"Tablet\",\n      \"insurance_estimate\": \"$2.00\",\n      \"link\": \"https://pharmacy.amazon.com/LEVOTHYROXINE-50-MCG-TAB/dp/B08429CF3B?ref_=sr_1_1&s=amazon-pharmacy&keywords=Levothyroxine&dib_tag=se&dib=eyJ2IjoiMSJ9.kR5e_3Cwm...\",\n      \"link_clean\": \"https://pharmacy.amazon.com/LEVOTHYROXINE-50-MCG-TAB/dp/B08429CF3B/\",\n      \"position\": 1,\n      \"prime_price\": \"$3.98\",\n      \"retail_price\": \"$13.50\",\n      \"serpapi_link\": \"https://serpapi.com/search.json?device=desktop&engine=amazon_pharmacy_product&language=en_US&asin=B08429CF3B\",\n      \"strength\": \"50mcg\",\n      \"supply\": \"30 days supply\",\n      \"thumbnail\": \"https://m.media-amazon.com/images/I/21jAbapttrL._UY218_.jpg\",\n      \"title\": \"Levothyroxine (Generic for Levoxyl, Synthroid, Unithroid)\"\n    }\n  ],\n  \"search_information\": {\n    \"page\": 1,\n    \"query_displayed\": \"Levothyroxine\",\n    \"store\": \"amazon-pharmacy\",\n    \"total_results\": 24\n  },\n  \"search_metadata\": {\n    \"amazon_pharmacy_url\": \"https://www.amazon.com/s?k=Levothyroxine&i=amazon-pharmacy&language=en_US\",\n    \"created_at\": \"2026-12-27 18:33:45 UTC\",\n    \"id\": \"6b315a09bb4143ced270ab8a\",\n    \"json_endpoint\": \"https://serpapi.com/searches/A0sfT1WX0o5r6Pc92FZ6qGjrMBAZELjrFtc2XjuLT6E/6b315a09bb4143ced270ab8a.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/A0sfT1WX0o5r6Pc92FZ6qGjrMBAZELjrFtc2XjuLT6E/6b315a09bb4143ced270ab8a.md\",\n    \"processed_at\": \"2026-12-27 18:33:45 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/A0sfT1WX0o5r6Pc92FZ6qGjrMBAZELjrFtc2XjuLT6E/6b315a09bb4143ced270ab8a.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 1.98\n  },\n  \"search_parameters\": {\n    \"device\": \"desktop\",\n    \"engine\": \"amazon_pharmacy\",\n    \"k\": \"Levothyroxine\",\n    \"language\": \"en_US\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?device=desktop&engine=amazon_pharmacy&k=Levothyroxine&language=en_US&page=2\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].asin` | Unique Amazon Standard Identification Number assigned to the medication product. |\n| `organic_results[].title` | Full title of the medication, including generic or brand equivalence. |\n| `organic_results[].form` | Physical dosage form of the medication, such as tablet or capsule. |\n| `organic_results[].strength` | Dosage potency of the active ingredient per unit. |\n| `organic_results[].supply` | Standard duration covered by the dispensed package, such as a 30-day supply. |\n| `organic_results[].retail_price` | Listed cash retail price before insurance or membership discounts. |\n| `organic_results[].insurance_estimate` | Estimated copay cost when applying standard insurance coverage. |\n| `organic_results[].badges[]` | Regulatory and fulfillment labels attached to the medication, such as prescription requirements. |\n| `search_information.total_results` | Total count of matching products found for the search query. |\n\n## Notes\n\n- Pass the delivery_zip parameter as a string to maintain leading zeroes for US postal codes.\n- Applying sort parameters returns an altered, typically smaller set of results compared to the default relevance order.\n- Department filters are unsupported because searches are fixed exclusively to the Amazon Pharmacy department.\n- Pagination begins at page 1 and navigates sequentially using the page parameter.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon/pharmacy-search",
+  "created_at": "2026-12-27T18:00:34.303Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "snapchat/user-posts",
+  "display_name": "Snapchat User Spotlight Posts",
+  "type": "api",
+  "vendor": "Snapchat",
+  "vendor_slug": "snapchat",
+  "description": "List public Spotlight videos and clip metrics from a specified Snapchat creator profile. Provide a handle or profile URL to view video links, timestamps, and view counts.",
+  "tags": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/snapchat/user-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "username": {
+        "type": "string",
+        "example": "fcbarcelona",
+        "description": "Specifies a public creator handle, accepted as a plain username (with optional @ prefix) or a full snapchat.com profile URL. This parameter retrieves public profile data for profile, current public stories for stories, or Spotlight short videos for user_posts. Private chats and friends-only stories are not accessible."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Snapchat User Spotlight Posts API\n\nThis endpoint returns public Spotlight short video posts from a designated creator account. Requests require a public username or profile link, with an optional limit parameter to cap the total returned items. Responses contain media URLs, thumbnail links, captions, and view counts.\n\n## Use cases\n\n- Analyze engagement metrics and view counts across a creator's Spotlight clips.\n- Archive video media URLs and preview thumbnails from brand accounts.\n- Monitor post frequency and text descriptions for competitive research.\n- Ingest public Snapchat video data into social media analytics dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/snapchat/user-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"fcbarcelona\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies a public creator handle, accepted as a plain username (with optional @ prefix) or a full snapchat.com profile URL. This parameter retrieves public profile data for profile, current public stories for stories, or Spotlight short videos for user_posts. Private chats and friends-only stories are not accessible. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_posts\",\n  \"count\": 32,\n  \"platform\": \"snapchat\",\n  \"results\": [\n    {\n      \"media_url\": \"https://bolt-gcdn.sc-cdn.net/bp/cbsY1zyMnZSdLMjVe30o4.27.IRZXSOY?mo=GmYaCzIBUUgCUC5gAWgNUKIBWhBTcG90bGlnaHRTaGFyaW5nogE8CBsSJwolCPv_xQEgATCcBDjAB0ABSg4KCVZFW...\",\n      \"platform\": \"snapchat\",\n      \"posted_at\": \"2026-12-23T09:23:13.393000+00:00\",\n      \"text\": \"A group of FC Barcelona supporters gather in a hallway, sharing holiday cheer. They wear team-themed sweaters and festive accessories like tinsel necklaces a...\",\n      \"thumbnail_url\": \"https://bolt-gcdn.sc-cdn.net/bp/cbsY1zyMnZSdLMjVe30o4.1400.IRZXSOY?mo=GkYaCTIBUUgCUC5gAVClAloQRGZMYXJnZVRodW1ibmFpbKIBEAj4CiILEgAqB0lSWlhTT1miARAIlgsiCxIAKgd...\",\n      \"username\": \"fcbarcelona\",\n      \"view_count\": 44714\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier of the executed endpoint action. |\n| `count` | Total number of items present in the results array. |\n| `platform` | Name of the source platform. |\n| `results[].media_url` | Direct URL pointing to the video media stream. |\n| `results[].posted_at` | Timestamp indicating when the post appeared in ISO 8601 format. |\n| `results[].text` | Text description or caption associated with the video. |\n| `results[].thumbnail_url` | Direct URL pointing to the video preview image. |\n| `results[].username` | Public handle of the post author. |\n| `results[].view_count` | Number of views recorded for the video. |\n\n## Notes\n\n- Accepts a plain handle, an @-prefixed username, or a complete snapchat.com profile URL.\n- Private accounts, private messages, and friends-only stories are not accessible.\n- Setting the limit parameter restricts the output array to the requested number of items.\n- Certain metadata keys such as duration, dimensions, and engagement counts may be omitted on some items.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/snapchat/user-posts",
+  "created_at": "2026-12-27T14:29:58.745Z"
+}

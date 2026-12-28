@@ -1,0 +1,63 @@
+{
+  "name": "bing/maps-place-detail",
+  "display_name": "Bing Maps Business Details",
+  "type": "api",
+  "vendor": "Bing",
+  "vendor_slug": "bing",
+  "description": "Get location profiles, contact details, operating hours, and third-party ratings from Bing Maps using a business place ID or URL.",
+  "tags": [
+    "api",
+    "bing",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "bing",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bing/maps-place-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "place_id"
+    ],
+    "properties": {
+      "language": {
+        "type": "string",
+        "description": "A two-letter language code such as en or de for the returned listings."
+      },
+      "place_id": {
+        "type": "string",
+        "example": "YN2446CBD7116FED4E",
+        "description": "Bing Maps business ID that starts with YN, the place_id of a search row, such as YN2446CBD7116FED4E; a Bing Maps link that contains ypid works too. A link without the ID returns 422, and an ID that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Bing Maps Business Details API\n\nThis endpoint returns comprehensive profile data for a venue listed on Bing Maps, including geographic coordinates, category tags, weekly hours, and ratings aggregated from external providers. It requires a Bing Maps place identifier starting with YN or a map link containing a ypid parameter, alongside an optional language code. Review body text is not included, and fields absent on Bing Maps are omitted from the output.\n\n## Use cases\n\n- Display operating hours and contact numbers for local storefronts inside a directory app.\n- Retrieve latitude and longitude coordinates to plot point-of-interest locations on a map.\n- Track aggregated rating counts and star distributions across third-party platforms like Yelp and Tripadvisor.\n- Verify official website URLs and physical addresses for business data validation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bing/maps-place-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"place_id\": \"YN2446CBD7116FED4E\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `place_id` | string | Yes | Bing Maps business ID that starts with YN, the place_id of a search row, such as YN2446CBD7116FED4E; a Bing Maps link that contains ypid works too. A link without the ID returns 422, and an ID that does not exist returns an empty result. |\n| `language` | string | No | A two-letter language code such as en or de for the returned listings. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"place_detail\",\n  \"platform\": \"bing_maps\",\n  \"results\": {\n    \"address\": \"1930 2nd Ave, Seattle, WA 98101\",\n    \"attributes\": [\n      \"Walk-in\"\n    ],\n    \"category\": \"Cafe\",\n    \"description\": \"We are a small family owned coffee shop in the heart of down town Seattle in Belltown.\",\n    \"hours_text\": \"Open until 3 PM\",\n    \"image_url\": \"https://www.bing.com/th?id=OLC.Misc9oYieB8VCg480x360&pid=Local\",\n    \"image_urls\": [\n      \"https://www.bing.com/th?id=OLC.Misc9oYieB8VCg480x360&pid=Local\"\n    ],\n    \"lat\": 47.61164474487305,\n    \"lng\": -122.34119415283203,\n    \"name\": \"Moore Coffee Shop\",\n    \"open_state\": \"Open\",\n    \"opening_hours\": {\n      \"friday\": \"8 AM - 3:30 PM\",\n      \"monday\": \"Closed\",\n      \"saturday\": \"8 AM - 3:30 PM\",\n      \"sunday\": \"8 AM - 3 PM\",\n      \"thursday\": \"8 AM - 3:30 PM\",\n      \"tuesday\": \"Closed\",\n      \"wednesday\": \"Closed\"\n    },\n    \"phone\": \"(206) 724-5638\",\n    \"photo_count\": 7,\n    \"place_id\": \"YN2446CBD7116FED4E\",\n    \"platform\": \"bing_maps\",\n    \"provider_ratings\": [\n      {\n        \"provider\": \"Yelp\",\n        \"rating\": 4.5,\n        \"rating_count\": 1385,\n        \"rating_max\": 5,\n        \"url\": \"https://www.yelp.com/biz/moore-coffee-shop-seattle?adjust_creative=microsoft&utm_campaign=yelp_feed&utm_medium=feed_v2&utm_source=microsoft\"\n      }\n    ],\n    \"provider_urls\": [\n      \"https://www.yelp.com/biz/moore-coffee-shop-seattle?adjust_creative=microsoft&utm_campaign=yelp_feed&utm_medium=feed_v2&utm_source=microsoft\"\n    ],\n    \"rating\": 4.5,\n    \"rating_distribution\": {\n      \"1\": 3,\n      \"2\": 1,\n      \"3\": 4,\n      \"4\": 17,\n      \"5\": 75\n    },\n    \"rating_scale\": 5,\n    \"rating_source\": \"Yelp\",\n    \"rating_star_counts\": {\n      \"1\": 7,\n      \"2\": 1,\n      \"3\": 8,\n      \"4\": 34,\n      \"5\": 150\n    },\n    \"rating_url\": \"https://www.yelp.com/biz/moore-coffee-shop-seattle?adjust_creative=microsoft&utm_campaign=yelp_feed&utm_medium=feed_v2&utm_source=microsoft\",\n    \"review_count\": 1385,\n    \"url\": \"https://www.bing.com/maps?q=Moore+Coffee+Shop&ypid=ypid%3AYN2446CBD7116FED4E\",\n    \"website\": \"http://www.moorecoffeeshop.com/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | The registered name of the business or place. |\n| `results.address` | The complete street address of the location. |\n| `results.lat` | The latitude coordinate of the venue. |\n| `results.lng` | The longitude coordinate of the venue. |\n| `results.opening_hours` | The daily operating hours structured by day of the week. |\n| `results.attributes[]` | Service features and amenities available at the location, such as delivery or pickup. |\n| `results.provider_ratings[].provider` | The name of the third-party review provider, such as Yelp or Tripadvisor. |\n| `results.provider_ratings[].rating` | The average rating score assigned by the external provider. |\n\n## Notes\n\n- Accepts either a place ID string beginning with YN or a Bing Maps URL containing a ypid parameter.\n- Submitting an ID that does not exist returns an empty result, while a URL without a valid ID returns a 422 status code.\n- Fields not shown on Bing Maps for the specified venue are omitted from the response.\n- Review text content is not provided in the response.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bing/maps-place-detail",
+  "created_at": "2026-12-27T12:51:06.908Z"
+}

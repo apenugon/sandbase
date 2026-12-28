@@ -1,0 +1,88 @@
+{
+  "name": "vehicle-data/recalls",
+  "display_name": "Vehicle Data Recalls Search",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "Search NHTSA safety recall campaigns for vehicles sold in the United States by make, model, model year, component, or campaign number.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/recalls"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "make": {
+        "type": "string",
+        "description": "Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model name such as F-150 or CAMRY; part of the name works."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component."
+      },
+      "component": {
+        "type": "string",
+        "description": "Component words matched against the official component names, such as AIR BAGS, BRAKES, STEERING or ELECTRICAL."
+      },
+      "model_year": {
+        "type": "integer",
+        "description": "Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "campaign_number": {
+        "type": "string",
+        "description": "NHTSA recall number such as 24V514000; the short form 24V514 also works."
+      },
+      "do_not_drive_only": {
+        "type": "string",
+        "description": "true keeps only recalls with a Do Not Drive warning."
+      },
+      "park_outside_only": {
+        "type": "string",
+        "description": "true keeps only recalls with a warning to park outside because of fire risk."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Recalls Search API\n\nThis endpoint provides access to official vehicle safety recalls filed since 2010, ordered newest first with 20 results per page. Queries accept filters for vehicle attributes like make, model, and year, as well as defect components and risk flags. Each result row represents a distinct combination of make, model, and model year affected by a recall campaign.\n\n## Use cases\n\n- Check a specific vehicle model and year for active safety recalls before resale or inspection.\n- Identify urgent safety issues by filtering for recalls with Do Not Drive or Park Outside warnings.\n- Retrieve official defect descriptions and manufacturer remedies using an NHTSA campaign number.\n- Track recall volume and affected vehicle counts across automotive manufacturers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/recalls\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `campaign_number` | string | No | NHTSA recall number such as 24V514000; the short form 24V514 also works. |\n| `component` | string | No | Component words matched against the official component names, such as AIR BAGS, BRAKES, STEERING or ELECTRICAL. |\n| `do_not_drive_only` | string | No | true keeps only recalls with a Do Not Drive warning. |\n| `keyword` | string | No | Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component. |\n| `make` | string | No | Make name such as toyota, FORD or Harley-Davidson, in upper or lower case. Names come from makes. |\n| `model` | string | No | Model name such as F-150 or CAMRY; part of the name works. |\n| `model_year` | integer | No | Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `park_outside_only` | string | No | true keeps only recalls with a warning to park outside because of fire risk. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recalls\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.dOMmCsLS8G8Zm_MuEW5O8UbEgxGs4dcASJf2yEP629frrnAdlrZf6waFu-EM34psUms84QNaNRdB-GS_QGp-7DjgyWYA3bDu0I5AiCQnf6D3W2ivcm0JnD9mluzfEf5cML_6GDfzK6pBWsUbqiS01nG7C...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Public safety recall, complaint, and defect investigation data from U.S. DOT NHTSA ODI bulk files (https://static.nhtsa.gov/odi/ffdd/).\",\n      \"campaign_number\": \"26V836000\",\n      \"collected_at\": \"2026-12-27T14:59:04+00:00\",\n      \"component\": \"EQUIPMENT\",\n      \"consequence_summary\": \"A nylon hose protection sleeve that crosses the insulating section can conduct electricity, increasing the risk of electrical shock and injury.\",\n      \"data_updated_at\": \"2026-12-26\",\n      \"defect_summary\": \"Altec Industries, Inc. (Altec) is recalling certain 2018-2026 AN Series Aerial Device and 2020-2022 AA Series Aerial Device vehicles. The nylon hose protecti...\",\n      \"id\": \"327623\",\n      \"is_do_not_drive\": false,\n      \"is_park_outside\": false,\n      \"license\": \"US-Public-Domain\",\n      \"make\": \"ALTEC\",\n      \"manufacturer\": \"Altec Industries, Inc.\",\n      \"manufacturer_campaign_number\": \"CSN-3397\",\n      \"model\": \"AA SERIES AERIAL DEVICE\",\n      \"model_year\": 2020,\n      \"platform\": \"vehicle_data\",\n      \"potential_affected_count\": 176,\n      \"rank\": 1,\n      \"recall_type\": \"V\",\n      \"remedy_summary\": \"Altec will inspect the hose routing and remove any covering that crosses the insulated section, free of charge. Owner notification letters are expected to be...\",\n      \"report_received_at\": \"2026-12-18\",\n      \"source\": \"nhtsa_odi\",\n      \"total_count\": 250320\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of recall records returned in the current response page. |\n| `next_page_token` | The token to supply in the subsequent request to fetch the next page of results. |\n| `pagination.has_more` | A boolean indicating whether additional pages of recall records exist. |\n| `results[].campaign_number` | The official NHTSA recall identification number. |\n| `results[].component` | The vehicle system or equipment part associated with the safety defect. |\n| `results[].defect_summary` | A detailed text description of the safety defect and affected vehicle scope. |\n| `results[].remedy_summary` | The corrective action the manufacturer plans to provide to resolve the defect. |\n| `results[].is_do_not_drive` | Flag indicating whether NHTSA or the manufacturer issued a Do Not Drive warning. |\n| `results[].is_park_outside` | Flag indicating whether the recall includes an urgent warning to park outside due to fire risk. |\n| `results[].potential_affected_count` | The total estimated number of vehicle units affected across the entire recall campaign. |\n\n## Notes\n\n- Each page returns 20 results; pass next_page_token into page_token with identical search parameters to fetch the next set.\n- Model years can be specified as a four-digit integer up to 2035, with recall records extending back to 1960.\n- The do_not_drive_only and park_outside_only parameters accept the string 'true' to restrict results to high-severity warnings.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/recalls",
+  "created_at": "2026-12-27T13:37:03.823Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "1688/strict-selection-products",
+  "display_name": "1688 Strict Selection Products",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List curated strict selection products on 1688 for a designated top-level category.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/strict-selection-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 50 products per page; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "10165",
+        "description": "A top-level category ID from strict_selection_categories, such as 10165."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Strict Selection Products API\n\nThis endpoint returns 1688 strict selection goods for a specified category ID, returning 50 listings per response. Each listing includes title, price in CNY, sales numbers, seller location, and service tags. Querying subsequent pages requires passing the previous response token back into the request.\n\n## Use cases\n\n- Track top-ranked wholesale items within a specific category on 1688.\n- Monitor listing prices and sales volume across vetted supplier inventory.\n- Evaluate seller fulfillment commitments such as dispatch windows and return terms.\n- Collect product titles and primary image URLs for catalog analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/strict-selection-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"10165\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | A top-level category ID from strict_selection_categories, such as 10165. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 50 products per page; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"strict_selection_products\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.f4wJZPQobIPQRL_YG7NaBR2t_B-5lWy-NuYc2lEFhfCMiLfSXz2fBkceiRjxXr2-M25iRNmfqo87H_8n3ncaLFbzmHVBooZ3-3z8ryZ1W_le98_XOGan0o4t4pE_CcRVk9Vt6U_AYdcXL4U4hQoWgE2WJ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:46:20+00:00\",\n      \"currency\": \"CNY\",\n      \"id\": \"624466891352\",\n      \"image_urls\": [\n        \"https://cbu01.alicdn.com/img/ibank/18829498812_990794761.jpg\"\n      ],\n      \"is_hot\": false,\n      \"location\": \"浙江义乌\",\n      \"platform\": \"1688\",\n      \"price\": 22,\n      \"rank\": 1,\n      \"sales_count\": 11057,\n      \"service_tags\": [\n        \"退货包运费\"\n      ],\n      \"short_title\": \"修身免烫商务弹力衬衣\",\n      \"title\": \"弹力衬衫 男长袖商务修身正装职业衬衣抗皱免烫纯色工装寸衣\",\n      \"unit\": \"件\",\n      \"url\": \"https://detail.1688.com/offer/624466891352.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique numerical identifier for the product listing. |\n| `results[].title` | The full title of the product listing. |\n| `results[].price` | The item price denominated in Chinese Yuan (CNY). |\n| `results[].sales_count` | The total count of units sold. |\n| `results[].rank` | The placement rank of the item within the selection category. |\n| `results[].location` | The geographical location of the supplier. |\n| `results[].service_tags[]` | Seller service guarantees, such as return policies and shipping timelines. |\n| `next_page_token` | The cursor token to query the next set of results. |\n\n## Notes\n\n- Input category_id must be a valid top-level category identifier from strict selection categories.\n- Omit page_token on the initial request, then submit next_page_token unchanged to fetch the next page.\n- Each page contains up to 50 product records.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/strict-selection-products",
+  "created_at": "2026-12-27T12:44:16.266Z"
+}

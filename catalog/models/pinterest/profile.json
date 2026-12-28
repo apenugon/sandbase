@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/profile",
+  "display_name": "Pinterest Profile Details",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get public profile metrics, account metadata, and content totals for a Pinterest user by their handle.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "pinterest",
+        "description": "Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Pinterest Profile Details API\n\nThis endpoint returns comprehensive public profile information for a specified Pinterest account. It accepts a user handle and provides engagement statistics, board counts, verification flags, and profile media links.\n\n## Use cases\n\n- Monitor follower growth and monthly viewer metrics for brand accounts over time.\n- Verify account authenticity and partnership status prior to influencer collaborations.\n- Extract profile links, avatars, and website URLs to enrich social CRM profiles.\n- Audit public content volume including total pins, boards, and story pins.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"pinterest\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"avatar_url\": \"https://i.pinimg.com/280x280_RS/1c/b5/61/1cb561c8e7b9c709f78d110a4b5f0863.jpg\",\n    \"banner_url\": \"https://i.pinimg.com/originals/68/e2/7f/68e27f34a51fda06520a4eca1c31a982.jpg\",\n    \"bio\": \"Find your reason to go offline. 📌\",\n    \"board_count\": 178,\n    \"collected_at\": \"2026-12-27T18:14:47+00:00\",\n    \"created_at\": \"2012-08-16T06:25:03+00:00\",\n    \"follower_count\": 6278067,\n    \"following_count\": 395,\n    \"following_user_count\": 316,\n    \"group_board_count\": 110,\n    \"has_shop\": false,\n    \"is_domain_verified\": true,\n    \"is_partner\": true,\n    \"is_private\": false,\n    \"is_verified\": true,\n    \"is_verified_merchant\": false,\n    \"last_saved_at\": \"2026-12-17T21:35:53+00:00\",\n    \"monthly_view_count\": 10000001,\n    \"name\": \"Pinterest\",\n    \"pin_count\": 99357,\n    \"platform\": \"pinterest\",\n    \"story_pin_count\": 497,\n    \"url\": \"https://www.pinterest.com/pinterest/\",\n    \"user_id\": \"424605208526455283\",\n    \"username\": \"pinterest\",\n    \"video_count\": 0,\n    \"website\": \"http://www.pinterest.com\",\n    \"website_domain\": \"www.pinterest.com\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.user_id` | The unique numerical identifier for the Pinterest user account. |\n| `results.username` | The account handle on Pinterest. |\n| `results.name` | The public display name of the user. |\n| `results.bio` | The biography or description text displayed on the profile. |\n| `results.follower_count` | The total number of accounts following this profile. |\n| `results.monthly_view_count` | The estimated number of views the profile receives in a month. |\n| `results.pin_count` | The total number of pins associated with the account. |\n| `results.board_count` | The total number of boards organized by the user. |\n| `results.is_verified` | Indicates whether the account holds an official verification badge. |\n\n## Notes\n\n- Accepts the username handle with or without a leading @ symbol.\n- Full web profile URLs are not accepted in the username parameter.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/profile",
+  "created_at": "2026-12-27T17:36:17.524Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "kalshi/category-tags",
+  "display_name": "Kalshi Tags by Category",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "List all Kalshi market tags organized by category without requiring any request parameters.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/category-tags"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Kalshi Tags by Category API\n\nThis endpoint returns the complete taxonomy of Kalshi market tags grouped under their parent categories, such as Politics, Sports, and Crypto. It requires no inputs or request parameters. Clients can use this data to inspect available topic filters across the platform.\n\n## Use cases\n\n- Populate category navigation menus and filter dropdowns in market dashboards.\n- Verify supported tag names before querying specific market segments.\n- Map topic taxonomies across prediction platforms for comparative analysis.\n- Track newly introduced tags and category expansions over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/category-tags\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_tags\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:14:44+00:00\",\n    \"platform\": \"kalshi\",\n    \"tags_by_category\": {\n      \"Business\": [],\n      \"Climate and Weather\": [\n        \"Snow and rain\"\n      ],\n      \"Commodities\": [\n        \"Oil & Gas\"\n      ],\n      \"Companies\": [\n        \"Earnings & KPIs\"\n      ],\n      \"Crypto\": [\n        \"BTC\"\n      ],\n      \"Economics\": [\n        \"Inflation & Prices\"\n      ],\n      \"Elections\": [\n        \"International elections\"\n      ],\n      \"Entertainment\": [\n        \"Music\"\n      ],\n      \"Financials\": [\n        \"Company metrics\"\n      ],\n      \"Health\": [\n        \"Other diseases\"\n      ],\n      \"Mentions\": [\n        \"Earnings\"\n      ],\n      \"Politics\": [\n        \"Trump\"\n      ],\n      \"Science and Technology\": [\n        \"AI\"\n      ],\n      \"Social\": [],\n      \"Sports\": [\n        \"Basketball\"\n      ]\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action name executed for the request. |\n| `platform` | The target platform name. |\n| `results` | The primary data payload containing tag details. |\n| `results.collected_at` | The UTC timestamp indicating when the tag list was recorded. |\n| `results.platform` | The platform identifier associated with the result set. |\n| `results.tags_by_category` | An object containing category names mapped to lists of corresponding tag strings. |\n| `results.tags_by_category.Crypto[]` | Specific tags associated with cryptocurrency prediction markets. |\n| `results.tags_by_category.Politics[]` | Specific tags associated with political and policy prediction markets. |\n\n## Notes\n\n- No query parameters or request body values are accepted.\n- Certain categories may return an empty list if no active tags are presently assigned.\n- Tag names are returned as plain text strings.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/category-tags",
+  "created_at": "2026-12-27T17:52:27.978Z"
+}

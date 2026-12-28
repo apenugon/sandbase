@@ -1,0 +1,59 @@
+{
+  "name": "wikipedia/summary",
+  "display_name": "Wikipedia Article Summary",
+  "type": "api",
+  "vendor": "Wikipedia",
+  "vendor_slug": "wikipedia",
+  "description": "Get the opening summary, descriptive metadata, coordinates, and preview images for a Wikipedia article using its URL.",
+  "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wikipedia/summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://en.wikipedia.org/wiki/Singapore",
+        "description": "A Wikipedia article link in any language, such as https://en.wikipedia.org/wiki/Singapore; mobile links work too."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Wikipedia Article Summary API\n\nThis endpoint returns a summary card for a given Wikipedia page, including its introductory paragraph, images, and identifiers. It requires a standard or mobile Wikipedia article link in any language. Articles lacking certain attributes, such as geographic coordinates, omit those fields.\n\n## Use cases\n\n- Displaying preview tooltips or summary cards when users hover over entity links.\n- Extracting geographic coordinates and short overviews for location-based databases.\n- Enriching knowledge graphs with Wikidata identifiers and primary article images.\n- Pulling localized lead text and descriptions for multi-language knowledge bases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wikipedia/summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://en.wikipedia.org/wiki/Singapore\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Wikipedia article link in any language, such as https://en.wikipedia.org/wiki/Singapore; mobile links work too. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"summary\",\n  \"platform\": \"wikipedia\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T15:00:13+00:00\",\n    \"description\": \"Island country in Southeast Asia\",\n    \"id\": \"27318\",\n    \"language\": \"en\",\n    \"latitude\": 1.28333333,\n    \"longitude\": 103.83333333,\n    \"original_image_url\": \"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Singapore.svg/960px-Flag_of_Singapore.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&u...\",\n    \"platform\": \"wikipedia\",\n    \"revision_id\": \"1392779965\",\n    \"summary\": \"Singapore, officially the Republic of Singapore, is an island country and city-state in Southeast Asia. Its territory comprises a main island, over 60 satell...\",\n    \"thumbnail_url\": \"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Singapore.svg/330px-Flag_of_Singapore.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&u...\",\n    \"title\": \"Singapore\",\n    \"updated_at\": \"2026-12-22T02:56:10+00:00\",\n    \"url\": \"https://en.wikipedia.org/wiki/Singapore\",\n    \"wikidata_id\": \"Q334\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the Wikipedia article. |\n| `results.description` | A brief one-line description of the topic. |\n| `results.summary` | The opening paragraph or lead summary text of the article. |\n| `results.thumbnail_url` | The URL of the downsized article preview image. |\n| `results.original_image_url` | The URL of the full-resolution lead image. |\n| `results.latitude` | The geographic latitude coordinate for articles representing physical places. |\n| `results.longitude` | The geographic longitude coordinate for articles representing physical places. |\n| `results.wikidata_id` | The unique entity identifier corresponding to the topic on Wikidata. |\n| `results.revision_id` | The identifier for the specific article revision returned. |\n\n## Notes\n\n- Accepts full desktop or mobile Wikipedia URLs across any supported language edition.\n- Optional attributes such as latitude and longitude are absent if the topic does not represent a geographic location.\n- For the complete page content rather than the lead paragraph, use the full article endpoint.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wikipedia/summary",
+  "created_at": "2026-12-27T13:42:27.888Z"
+}

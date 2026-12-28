@@ -1,0 +1,51 @@
+{
+  "name": "mcp-registry/registry-stats",
+  "display_name": "MCP Registry Server Statistics",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "Get aggregate statistics on MCP servers, including counts by transport protocol, package registry, and leading namespaces. The endpoint requires no input parameters.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/registry-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# MCP Registry Server Statistics API\n\nThis endpoint returns high-level metrics for the Model Context Protocol registry, such as total server counts, package installation totals, and remote endpoint counts. It breaks down server distributions across transport protocols, package managers, and top organizational namespaces. The request body is an empty JSON object.\n\n## Use cases\n\n- Monitor the overall growth and scale of public Model Context Protocol servers.\n- Analyze the adoption share between transport protocols such as streamable HTTP and SSE.\n- Track server distribution across package repositories such as npm and PyPI.\n- Identify the largest developer namespaces contributing servers to the registry.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/registry-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"registry_stats\",\n  \"platform\": \"mcp_registry\",\n  \"results\": {\n    \"as_of\": \"2026-12-27T14:53:39+00:00\",\n    \"attribution\": \"Official Model Context Protocol Registry API (https://registry.modelcontextprotocol.io/v0.1/). Individual third-party MCP servers carry their own repository ...\",\n    \"license\": \"Apache-2.0 / MIT\",\n    \"package_server_count\": 35449,\n    \"platform\": \"mcp_registry\",\n    \"registry_types\": [\n      {\n        \"count\": 24315,\n        \"name\": \"npm\"\n      }\n    ],\n    \"remote_server_count\": 78479,\n    \"server_count\": 108008,\n    \"source\": \"mcp_official\",\n    \"top_namespaces\": [\n      {\n        \"count\": 4409,\n        \"namespace\": \"io.github.mrfentmen\"\n      }\n    ],\n    \"transports\": [\n      {\n        \"count\": 79700,\n        \"name\": \"streamable-http\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.server_count` | Total number of servers recorded in the registry. |\n| `results.package_server_count` | Total number of servers distributed as installable packages. |\n| `results.remote_server_count` | Total number of servers accessible through remote endpoints. |\n| `results.registry_types[].name` | Name of the package repository, such as npm or pypi. |\n| `results.registry_types[].count` | Number of servers distributed through the specified package repository. |\n| `results.top_namespaces[].namespace` | Domain identifier for the developer or organization namespace. |\n| `results.top_namespaces[].count` | Number of servers associated with the specified namespace. |\n| `results.transports[].name` | Name of the supported communication transport protocol. |\n| `results.transports[].count` | Number of servers utilizing the specified transport protocol. |\n| `results.as_of` | ISO 8601 timestamp showing when the registry metrics were calculated. |\n\n## Notes\n\n- Takes an empty JSON object as the request body.\n- The top namespaces array is capped at the 15 largest namespaces by server count.\n- Responses include license and attribution strings that must be retained during downstream use.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/registry-stats",
+  "created_at": "2026-12-27T13:52:22.846Z"
+}

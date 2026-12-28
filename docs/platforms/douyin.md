@@ -1,6 +1,6 @@
-# Douyin API: 322 endpoints with pricing and code examples
+# Douyin API: 327 endpoints with pricing and code examples
 
-Call 322 Douyin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 327 Douyin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 37 endpoints with a shared daily allowance](../browse/free-quota.md#quota-douyin) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
@@ -151,6 +151,8 @@ Call 322 Douyin endpoints through SandBase with one API key: no separate account
 | [`douyin/index/topic-query`](../models/douyin/index/topic-query.md) | Returns Douyin topic performance metrics matching a search term over a specific date range, including item counts, like counts, and view… | $0.001 per call |
 | [`douyin/index/topic-suggest`](../models/douyin/index/topic-suggest.md) | Returns autocomplete topic suggestions based on a search query. Supports filtering by target platform such as Douyin or Toutiao. | $0.001 per call |
 | [`douyin/index/valid-date-for-relation`](../models/douyin/index/valid-date-for-relation.md) | Returns the valid date range available for relation analysis on Douyin. Use this endpoint to discover supported timeframes before… | $0.001 per call |
+| [`douyin/live-product-search`](../models/douyin/live-product-search.md) | Search for products featured in active Douyin live broadcast rooms by keyword. | from $0.001 per run, depending on parameters |
+| [`douyin/resolve-links`](../models/douyin/resolve-links.md) | Extract and identify Douyin resource IDs, URLs, and entity types from raw text strings. | from $0.001188 per run, depending on parameters |
 | [`douyin/search-image`](../models/douyin/search-image.md) | Search Douyin (TikTok China) image posts by keyword with search-session pagination. Omit searchId for the first page, then use the search… | $0.028571 per call |
 | [`douyin/search-user`](../models/douyin/search-user.md) | Search Douyin (TikTok China) users by keyword with page-based pagination and optional account-type filtering. Use it to discover creators,… | $0.014286 per call |
 | [`douyin/search-video`](../models/douyin/search-video.md) | Search Douyin (TikTok China) videos by keyword with sort, publish-time, duration, and page filters; later pages require the previous… | $0.014286 per call |
@@ -176,7 +178,10 @@ Call 322 Douyin endpoints through SandBase with one API key: no separate account
 | [`douyin/search/video-search-v2`](../models/douyin/search/video-search-v2.md) | Search Douyin videos by keyword and get descriptions, authors and play, like, comment and share counts. Filter by sort order, publish… | $0.015 per call |
 | [`douyin/search/video-search-v3`](../models/douyin/search/video-search-v3.md) | Fetch video search V3 on Douyin. Returns the platform data as structured JSON. | $0.01 per call |
 | [`douyin/search/video-search-v4`](../models/douyin/search/video-search-v4.md) | Fetch video search V4 on Douyin. Returns the platform data as structured JSON. | $0.01 per call |
+| [`douyin/transcript`](../models/douyin/transcript.md) | Get spoken audio transcripts, timestamped segments, and engagement metrics for a Douyin video using its URL. | from $0.001 per run, depending on parameters |
+| [`douyin/trending-history`](../models/douyin/trending-history.md) | Retrieve historical trending topics, rankings, and popularity metrics from Douyin leaderboards over a specified lookback window. | from $0.001188 per run, depending on parameters |
 | [`douyin/user-detail`](../models/douyin/user-detail.md) | Get a Douyin (TikTok China) user profile by secUid. Use it to review a known creator or account before monitoring related content or… | $0.014286 per call |
+| [`douyin/user-mixes`](../models/douyin/user-mixes.md) | List video collections and mix series curated by a Douyin user using their account secUid or profile URL. | from $0.001188 per run, depending on parameters |
 | [`douyin/user-video-list`](../models/douyin/user-video-list.md) | Get videos published by a Douyin (TikTok China) user, with cursor pagination and newest or most-popular sorting. Use it to browse or… | $0.014286 per call |
 | [`douyin/video-comment`](../models/douyin/video-comment.md) | Get top-level comments for a Douyin (TikTok China) video by aweme ID with page-based pagination. Use it to review audience feedback or… | $0.014286 per call |
 | [`douyin/video-detail`](../models/douyin/video-detail.md) | Get details for a Douyin (TikTok China) video by video ID. Use it to look up a known video before content review, archiving, or related… | $0.014286 per call |

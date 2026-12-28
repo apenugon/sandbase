@@ -1,0 +1,59 @@
+{
+  "name": "weibo/keyword-stats",
+  "display_name": "Weibo Keyword Volume and Metrics",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "Get mention volume, interaction counts, view totals, and video plays for a specific keyword on Weibo across 24-hour and 30-day windows.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/keyword-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "瑞幸咖啡",
+        "description": "One word: a brand, product, person or industry term. For a #topic# use topic_info. A word Weibo keeps no numbers for returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Weibo Keyword Volume and Metrics API\n\nThis endpoint retrieves engagement data and trending activity for tracked keywords such as brands, public figures, products, and industry terms. It returns 24-hour and 30-day counts for reads, discussions, interactions, original posts, and video views. The only required input is a single keyword string.\n\n## Use cases\n\n- Track daily discussion volume for competitor brands during major events.\n- Measure total read counts and interaction levels for product launches over 30 days.\n- Monitor video view counts associated with featured celebrities and influencers.\n- Assess social media interest for general industry terms over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/keyword-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"瑞幸咖啡\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | One word: a brand, product, person or industry term. For a #topic# use topic_info. A word Weibo keeps no numbers for returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"keyword_stats\",\n  \"platform\": \"weibo\",\n  \"results\": {\n    \"current_ranks\": [],\n    \"discuss_24h_count\": 17721,\n    \"discuss_30d_count\": 812000,\n    \"discuss_30d_count_label\": \"81.2万\",\n    \"heat_scores\": [],\n    \"hot_search_records\": [],\n    \"interaction_24h_count\": 55000,\n    \"interaction_24h_count_label\": \"5.5万\",\n    \"interaction_30d_count\": 1949000,\n    \"interaction_30d_count_label\": \"194.9万\",\n    \"keyword\": \"瑞幸咖啡\",\n    \"media_count\": 77,\n    \"original_post_24h_count\": 2083,\n    \"original_post_30d_count\": 67000,\n    \"original_post_30d_count_label\": \"6.7万\",\n    \"platform\": \"weibo\",\n    \"read_24h_count\": 75413909,\n    \"read_30d_count\": 620000000,\n    \"read_30d_count_label\": \"6.2亿\",\n    \"url\": \"https://s.weibo.com/weibo?q=%E7%91%9E%E5%B9%B8%E5%92%96%E5%95%A1\",\n    \"video_view_24h_count\": 507576,\n    \"video_view_30d_count\": 13403222\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.keyword` | The queried keyword, brand, or product term. |\n| `results.read_24h_count` | Total post views recorded for the keyword in the last 24 hours. |\n| `results.read_30d_count` | Total post views recorded for the keyword over the last 30 days. |\n| `results.read_30d_count_label` | Formatted display string for the 30-day read count. |\n| `results.discuss_24h_count` | Number of discussions mentioning the keyword in the last 24 hours. |\n| `results.interaction_30d_count` | Sum of likes, reposts, and comments on posts mentioning the keyword over the last 30 days. |\n| `results.original_post_24h_count` | Count of non-repost posts mentioning the keyword in the last 24 hours. |\n| `results.video_view_30d_count` | Total video plays on posts mentioning the keyword over the last 30 days. |\n\n## Notes\n\n- Weibo only indexes metrics for recognized brands, people, products, and common industry terms; unrecognized terms return empty results.\n- Topic tags enclosed in hashtags must query the dedicated topic endpoint instead of this keyword endpoint.\n- Large count fields are rounded by Weibo, while keys ending with _label contain the original display text.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/keyword-stats",
+  "created_at": "2026-12-27T14:32:50.137Z"
+}

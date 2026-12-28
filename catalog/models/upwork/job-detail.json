@@ -1,0 +1,59 @@
+{
+  "name": "upwork/job-detail",
+  "display_name": "Upwork Job Details",
+  "type": "api",
+  "vendor": "Upwork",
+  "vendor_slug": "upwork",
+  "description": "Get detailed information about a single public Upwork job posting using its URL or job ID.",
+  "tags": [
+    "api",
+    "upwork",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "upwork",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/upwork/job-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.upwork.com/freelance-jobs/apply/~022133104508240591145/",
+        "description": "An Upwork job link for job_detail, such as https://www.upwork.com/freelance-jobs/apply/~022133104508240591145/ (any upwork.com link whose path carries the job ID starting with ~), or the job ID alone, with or without the ~; the id or url of a search row works as it is."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Upwork Job Details API\n\nThis endpoint returns comprehensive data for a specific public Upwork job posting, including project scope, budget or hourly ranges, proposal metrics, and hiring activity. It also delivers client profile information such as location, total spend, rating, and historical hire counts. You provide a full Upwork job link or a standalone job ID.\n\n## Use cases\n\n- Evaluate client hiring patterns and total spending history prior to bidding.\n- Track proposal volume, active interviews, and invitation metrics for market research.\n- Extract skill tags and experience level requirements to monitor freelance job demand.\n- Benchmark minimum and maximum hourly rates across specialized technical occupations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/upwork/job-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.upwork.com/freelance-jobs/apply/~022133104508240591145/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An Upwork job link for job_detail, such as https://www.upwork.com/freelance-jobs/apply/~022133104508240591145/ (any upwork.com link whose path carries the job ID starting with ~), or the job ID alone, with or without the ~; the id or url of a search row works as it is. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"job_detail\",\n  \"platform\": \"upwork\",\n  \"results\": {\n    \"budget_currency\": \"USD\",\n    \"category\": \"AI & Machine Learning\",\n    \"category_group\": \"Data Science & Analytics\",\n    \"client_active_hire_count\": 0,\n    \"client_city\": null,\n    \"client_country_code\": \"IN\",\n    \"client_hire_count\": 0,\n    \"client_industry\": null,\n    \"client_is_enterprise\": false,\n    \"client_jobs_with_hires_count\": 0,\n    \"client_joined_at\": \"2026-12-16\",\n    \"client_last_active_at\": \"2026-12-16T18:49:44+00:00\",\n    \"client_location\": \"India\",\n    \"client_rating\": null,\n    \"client_review_count\": 0,\n    \"client_timezone_label\": \"Asia/Calcutta (UTC+05:30)\",\n    \"client_total_hours\": 0,\n    \"client_total_spent\": 0,\n    \"collected_at\": \"2026-12-27T14:57:53+00:00\",\n    \"duration\": \"More than 6 months\",\n    \"engagement_type\": \"PART_TIME\",\n    \"experience_level\": \"IntermediateLevel\",\n    \"hired_count\": 0,\n    \"hourly_rate_max\": 30,\n    \"hourly_rate_min\": 7,\n    \"id\": \"~022133104508240591145\",\n    \"interviewing_count\": 0,\n    \"invites_sent_count\": 0,\n    \"is_contract_to_hire\": false,\n    \"job_type\": \"HOURLY\",\n    \"occupation\": \"Machine Learning\",\n    \"payment_verified\": false,\n    \"persons_to_hire\": 1,\n    \"platform\": \"upwork\",\n    \"posted_at\": \"2026-12-16T07:39:44+00:00\",\n    \"preferred_countries\": [],\n    \"project_type_label\": \"Complex project\",\n    \"proposals\": 27,\n    \"tags\": [\n      \"Python\"\n    ],\n    \"text\": \"I’m looking for a freelancer to help me build and improve AI-related projects using Python. The work will include developing scripts, supporting automation w...\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique identifier of the job posting on Upwork, starting with a tilde. |\n| `results.title` | The title of the job listing. |\n| `results.text` | The full description of the project and work requirements. |\n| `results.job_type` | The billing classification of the contract, such as HOURLY or fixed. |\n| `results.hourly_rate_min` | The minimum hourly rate offered for the role. |\n| `results.hourly_rate_max` | The maximum hourly rate offered for the role. |\n| `results.proposals` | The number of proposals submitted by freelancers for this listing. |\n| `results.client_total_spent` | The cumulative currency amount spent by the client across all contracts. |\n| `results.tags[]` | Skills and technical tags assigned to the job listing. |\n\n## Notes\n\n- Accepts a full Upwork job URL or a raw job ID, formatted with or without the leading tilde.\n- Returns an empty result if the requested job is set to private or has been closed.\n- Fields not shown on the source job post return as null.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/upwork/job-detail",
+  "created_at": "2026-12-27T14:38:35.974Z"
+}

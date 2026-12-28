@@ -1,0 +1,73 @@
+{
+  "name": "pinterest/user-pin-search",
+  "display_name": "Pinterest Account Pin Search",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Search for pins saved by a specific Pinterest user matching a keyword query.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/user-pin-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username",
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "lipstick",
+        "description": "Words to search the account's Pins for, up to 100 characters."
+      },
+      "board_id": {
+        "type": "string",
+        "description": "Optional, to search one board only: the board's numeric ID (the board_id of a Pin or board row)."
+      },
+      "username": {
+        "type": "string",
+        "example": "sephora",
+        "description": "Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinterest Account Pin Search API\n\nThis endpoint returns pins matching a keyword query from a specified Pinterest profile. It requires an account username and search terms, with an optional board identifier to restrict search scope to a single board.\n\n## Use cases\n\n- Find specific product pins within a brand's profile.\n- Monitor topical content saved by competitor accounts.\n- Audit an account's catalog for target keywords.\n- Retrieve pins from a designated board matching specific search terms.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/user-pin-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"sephora\", \"keyword\": \"lipstick\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted. |\n| `keyword` | string | Yes | Words to search the account's Pins for, up to 100 characters. |\n| `board_id` | string | No | Optional, to search one board only: the board's numeric ID (the board_id of a Pin or board row). |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_pin_search\",\n  \"count\": 24,\n  \"next_page_token\": \"pt1._UdAatvWbI8czcmqRwVaA6zx7ad1fX9_1I5MACCSid1z_ChJffLntd4PwE3aJJfrsU9gAY8eslzh8_yh044UDC1Pf9rWn37NHQz7X0ZvE_P5AL06QWycKtCjnQ52nl8K5_HDDN5JW1OHL3vV3k5n3vahf...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:16:05+00:00\",\n      \"comment_count\": 0,\n      \"external_link\": \"https://www.sephora.com/product/mattetrance-lipstick-P421813?skuId=2111490&om_mmc=paid_social_Pinterest_DPA\",\n      \"height\": 1200,\n      \"id\": \"4608730649917084480\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/c0/a5/55/c0a555f72a52894e62a63882020a1c6a.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/c0/a5/55/c0a555f72a52894e62a63882020a1c6a.jpg\"\n      ],\n      \"is_repost\": false,\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2026-11-26T07:07:45+00:00\",\n      \"rank\": 1,\n      \"repin_count\": 0,\n      \"source_domain\": \"sephora.com\",\n      \"text\": \"Description : Un rouge à lèvres hautement pigmenté qui orne vos lèvres d’un léger voile de couleur pour un fini mat et moderne. Type de formule : Rouge à lèv...\",\n      \"title\": \"PAT McGRATH LABS Rouge à lèvres MatteTrance 0.14 oz/ 4 g\",\n      \"url\": \"https://www.pinterest.com/pin/4608730649917084480/\",\n      \"width\": 1200\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the pin. |\n| `results[].title` | Title or headline of the pin. |\n| `results[].text` | Description text displayed with the pin. |\n| `results[].url` | Web URL to the pin on Pinterest. |\n| `results[].external_link` | Outbound destination URL attached to the pin. |\n| `results[].image_url` | Direct link to the main pin image. |\n| `results[].repin_count` | Number of times users have saved or repinned this item. |\n| `results[].posted_at` | Timestamp indicating when the pin was added. |\n| `next_page_token` | Token to pass in subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- The username parameter accepts handles with or without a leading @ symbol, but full profile URLs are not supported.\n- The keyword query accepts strings up to 100 characters.\n- Pass the next_page_token value into the page_token parameter to navigate through paginated results.\n- Provide a numeric board_id to scope the search to a single board.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/user-pin-search",
+  "created_at": "2026-12-27T17:36:47.686Z"
+}

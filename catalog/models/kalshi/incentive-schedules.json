@@ -1,0 +1,51 @@
+{
+  "name": "kalshi/incentive-schedules",
+  "display_name": "Kalshi Recurring Trading Incentives",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "List active recurring trading reward schedules on Kalshi, including eligible market series, reward amounts, and evaluation window durations.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/incentive-schedules"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Kalshi Recurring Trading Incentives API\n\nThis endpoint returns current recurring liquidity and trading incentive schedules across Kalshi prediction markets. It provides details on eligible event and series tickers, reward values in USD, schedule rankings, and duration windows. No input parameters are required to run the query.\n\n## Use cases\n\n- Identify prediction markets with active liquidity incentives for automated trading systems.\n- Track reward amounts and qualifying window lengths across different Kalshi market series.\n- Compare scheduled incentives to determine priority markets for liquidity provision.\n- Monitor upcoming program end dates to anticipate changes in market activity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/incentive-schedules\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"incentive_schedules\",\n  \"count\": 200,\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:14:40+00:00\",\n      \"end_at\": \"2027-01-01T05:00:00+00:00\",\n      \"event_ticker\": \"CONTROLH-2028\",\n      \"event_title\": \"2028 U.S. House winner?\",\n      \"incentive_type\": \"liquidity\",\n      \"platform\": \"kalshi\",\n      \"rank\": 1,\n      \"reward_usd\": 100,\n      \"series_ticker\": \"CONTROLH\",\n      \"window_days\": 7\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of incentive schedule records returned. |\n| `results[].series_ticker` | Ticker symbol of the market series tied to the incentive. |\n| `results[].event_ticker` | Ticker symbol of the specific event qualifying for the incentive. |\n| `results[].event_title` | Headline title of the qualifying market event. |\n| `results[].incentive_type` | Category of the trading incentive program, such as liquidity. |\n| `results[].reward_usd` | Value of the reward allocated for the evaluation window in US dollars. |\n| `results[].window_days` | Length of each evaluation window measured in days. |\n| `results[].rank` | Relative priority or display rank of the incentive schedule. |\n| `results[].end_at` | Timestamp marking when the incentive schedule terminates. |\n\n## Notes\n\n- Requests require an empty JSON body and accept no parameters.\n- Responses contain up to 200 incentive records per call.\n- Event fields such as event_ticker and event_title are absent when the schedule applies to an entire series.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/incentive-schedules",
+  "created_at": "2026-12-27T17:52:47.855Z"
+}

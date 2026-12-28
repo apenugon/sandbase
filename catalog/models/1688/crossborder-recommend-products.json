@@ -1,0 +1,68 @@
+{
+  "name": "1688/crossborder-recommend-products",
+  "display_name": "1688 Cross-Border Product Recommendations",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "Retrieve cross-border product recommendation feeds from 1688 with pricing, minimum order quantities, and store metrics using optional category or destination site filters.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/crossborder-recommend-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "site": {
+        "type": "string",
+        "description": "Destination code: keep products the cross-border channel recommends for one country or region. 230143675 Vietnam, 230143681 South Korea, 230143685 Japan, 230143688 Thailand, 230143696 Indonesia, 230143682 Kazakhstan, 230143694 Brazil, 230143690 Mexico, 230143679 Taiwan, 230143689 Hong Kong. Leave it out for recommendations across all destinations. Some destinations have few recommendations or none."
+      },
+      "filters": {
+        "type": "string",
+        "description": "Up to 8 recommendation filter IDs, comma-separated or as an array."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Usually 30 products on the first page and 20 after that; each page counts as one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A top-level category ID."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# 1688 Cross-Border Product Recommendations API\n\nThis endpoint provides cross-border product recommendations from 1688, returning product details, shop attributes, buyer metrics, and repurchase rates. Inputs accept a category ID, destination region code, recommendation filters, and a pagination token. Each response yields up to 30 items per page.\n\n## Use cases\n\n- Track high-volume cross-border trade items across specific destination markets.\n- Identify wholesale suppliers offering competitive minimum order quantities.\n- Monitor repurchase rates and cart additions for product demand analysis.\n- Filter recommended catalog offerings by regional destination codes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/crossborder-recommend-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A top-level category ID. |\n| `filters` | string | No | Up to 8 recommendation filter IDs, comma-separated or as an array. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Usually 30 products on the first page and 20 after that; each page counts as one call. |\n| `site` | string | No | Destination code: keep products the cross-border channel recommends for one country or region. 230143675 Vietnam, 230143681 South Korea, 230143685 Japan, 230143688 Thailand, 230143696 Indonesia, 230143682 Kazakhstan, 230143694 Brazil, 230143690 Mexico, 230143679 Taiwan, 230143689 Hong Kong. Leave it out for recommendations across all destinations. Some destinations have few recommendations or none. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"crossborder_recommend_products\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.TMKtGwml4P7C2j7r7Jb2cs5MR3u5L0Gp9rjeuhRJWPo9B30Qh9C0XLV47OHzYmh0zz7jcOu468NjMi5c5evRMFxJA4u5yzvslqci4EsboIgUPE8MYu_SUykEEAI-zfMX_KcRr1ux9YvKfwLMgUd3wuFRh...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"buyer_count\": 0,\n      \"cart_add_count\": 7,\n      \"collected_at\": \"2026-12-27T14:46:03+00:00\",\n      \"currency\": \"CNY\",\n      \"free_shipping\": false,\n      \"id\": \"533037655348\",\n      \"image_urls\": [\n        \"https://cbu01.alicdn.com/img/ibank/3115954239_1115032297.jpg\"\n      ],\n      \"min_order_quantity\": 2,\n      \"platform\": \"1688\",\n      \"price\": 2,\n      \"rank\": 1,\n      \"sales_count\": 1270,\n      \"seller_login_id\": \"yklehuo\",\n      \"shop_name\": \"永康市悦活家居用品有限公司\",\n      \"shop_url\": \"https://yklehuo.1688.com\",\n      \"title\": \"乐活时光多功能s型多层裤架子铁艺衣柜收纳挂衣架加粗家用衣架\",\n      \"url\": \"https://detail.1688.com/offer/533037655348.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Opaque token string to provide as page_token in the subsequent request. |\n| `pagination.has_more` | Boolean indicator showing whether additional result pages exist. |\n| `results[].id` | Unique product identifier on the platform. |\n| `results[].title` | Product title as displayed on the marketplace listing. |\n| `results[].price` | Wholesale unit price denominated in CNY. |\n| `results[].min_order_quantity` | Minimum unit count required to place an order. |\n| `results[].repurchase_rate` | Percentage of buyers who order again, expressed on a scale from 0 to 100. |\n| `results[].shop_name` | Registered business name of the seller. |\n| `results[].cart_add_count` | Total count of times buyers added this listing to their cart. |\n\n## Notes\n\n- Omit page_token on the initial call, then pass the returned next_page_token directly with identical parameters to retrieve subsequent pages.\n- The initial page contains up to 30 items, while subsequent pages return up to 20 items.\n- Destination codes limit results to specific geographic export channels, though some destinations may return zero items.\n- The filters parameter accepts up to 8 comma-separated or array-formatted filter IDs.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/crossborder-recommend-products",
+  "created_at": "2026-12-27T12:43:34.465Z"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "google/ads-transparency-search-suggest",
+  "display_name": "Google Ads Transparency Search Suggestions",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Search for advertiser and domain suggestions from the Google Ads Transparency Center using a keyword query.",
+  "tags": [
+    "api",
+    "google",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/ads-transparency-search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Optional: keep only names that have run ads in this region, a two-letter country code; all regions when left out. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "nike",
+        "description": "Words in the advertiser's name or domain, such as nike, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      },
+      "advertiser_country": {
+        "type": "string",
+        "description": "Optional: keep only advertisers based in this country, a two-letter code such as US, GB or DE; all countries when left out. Any two-letter ISO 3166-1 country code is accepted."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Google Ads Transparency Search Suggestions API\n\nThis endpoint returns matching advertiser profiles and domains for a specified keyword. It accepts a search query along with optional geographic filters for advertiser headquarters and ad targeting regions. Results provide advertiser identifiers, verification states, estimated ad volumes, and profile links.\n\n## Use cases\n\n- Locate advertiser IDs for brands running campaigns across Google networks.\n- Filter advertiser suggestions by organization location or target advertising region.\n- Identify verified advertiser accounts matching specific business names.\n- Retrieve matching domains to use as input identifiers for detailed ad queries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/ads-transparency-search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"nike\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words in the advertiser's name or domain, such as nike, up to 100 characters. |\n| `advertiser_country` | string | No | Optional: keep only advertisers based in this country, a two-letter code such as US, GB or DE; all countries when left out. Any two-letter ISO 3166-1 country code is accepted. |\n| `country` | string | No | Optional: keep only names that have run ads in this region, a two-letter country code; all regions when left out. Any two-letter ISO 3166-1 country code is accepted. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 200,\n  \"next_page_token\": \"pt1.kpBNtl74tqcUSw0TMESLxrQYcJsp2ew4nQ-1_37ww93p4shv02lTS0vR45yJddXZI84rBUhLwlvc53YxmZE4Ce_OJ4vskqpH4j71-54s20kCRFAKXIR1YC6mGCn6ypvNAEFUHKlx-F2UuJnJHaK_lkfnj...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_ads_transparency\",\n  \"results\": [\n    {\n      \"ad_count_max\": 1,\n      \"ad_count_min\": 1,\n      \"advertiser_id\": \"AR06641858037806006273\",\n      \"advertiser_name\": \"Nike\",\n      \"collected_at\": \"2026-12-27T14:50:52+00:00\",\n      \"country_code\": \"KE\",\n      \"is_verified\": false,\n      \"keyword\": \"Nike\",\n      \"platform\": \"google_ads_transparency\",\n      \"rank\": 1,\n      \"type\": \"advertiser\",\n      \"url\": \"https://adstransparency.google.com/advertiser/AR06641858037806006273\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token string passed into page_token to retrieve the subsequent page of results. |\n| `pagination.has_more` | Boolean flag indicating whether additional result pages remain. |\n| `results[].advertiser_id` | Unique identifier assigned to the advertiser on the Google Ads Transparency Center. |\n| `results[].advertiser_name` | Registered display name of the advertiser. |\n| `results[].country_code` | Two-letter ISO 3166-1 country code where the advertiser is registered. |\n| `results[].is_verified` | Indicates whether Google has verified the identity of the advertiser. |\n| `results[].ad_count_min` | Lower estimate of active ads associated with the advertiser. |\n| `results[].ad_count_max` | Upper estimate of active ads associated with the advertiser. |\n| `results[].type` | Result classification indicating an advertiser or a domain. |\n| `results[].url` | Web address for the advertiser's page on the Google Ads Transparency Center. |\n\n## Notes\n\n- Pass next_page_token into page_token while keeping other parameters identical to advance through pages.\n- The keyword parameter accepts query strings up to 100 characters.\n- Country filters accept standard two-letter ISO 3166-1 country codes.\n- The final page of results omits the next_page_token property.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/ads-transparency-search-suggest",
+  "created_at": "2026-12-27T13:06:38.862Z"
+}

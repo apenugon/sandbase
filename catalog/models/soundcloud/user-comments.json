@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/user-comments",
+  "display_name": "SoundCloud User Comments",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List public comments posted by a specific SoundCloud account across any track. Provide an artist profile URL, numeric user ID, or track link.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/user-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/flume",
+        "description": "An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud User Comments API\n\nThis endpoint retrieves comments posted by a specified SoundCloud account across various tracks. It accepts an artist profile link, a numeric artist ID, or a track link belonging to the target account. Responses include the comment body, the ID of the target track, and playback timestamps.\n\n## Use cases\n\n- Audit historical feedback and remarks posted by a specific artist profile.\n- Analyze an account's community engagement across different songs.\n- Track collaborator feedback left at specific track timestamps.\n- Collect public user contributions for cross-platform activity monitoring.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/user-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/flume\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_comments\",\n  \"count\": 13,\n  \"next_page_token\": \"pt1.XrHlO-tFfckcsHdSAjq-Zrmm3MDS11JUtCVm7zrP9aDNiaCozY_cL4l0UhjYKfu7CvBrh17sZOfVG7TdNbqNaP5GC65U2mpWAH_vNPoS7iiUPUg2yGo7Of9lZO1gM8EtFodzU-21rBgBpIpj7_EW-GAcV...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i1.sndcdn.com/avatars-sAZPcKyZpXJ0J0u5-JHfNSg-large.jpg\",\n      \"author_id\": \"2976616\",\n      \"author_name\": \"Flume\",\n      \"id\": \"2370635154\",\n      \"platform\": \"soundcloud\",\n      \"posted_at\": \"2025-06-30T11:06:02+00:00\",\n      \"text\": \"Nut\",\n      \"timestamp_ms\": 62866,\n      \"track_id\": \"2119239558\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of comment entries returned in the current response. |\n| `next_page_token` | Token used to fetch the subsequent page of results. |\n| `pagination.has_more` | Indicates whether additional pages of comments are available. |\n| `results[].id` | Unique identifier of the comment. |\n| `results[].author_id` | Numeric identifier of the account that posted the comment. |\n| `results[].posted_at` | Date and time when the comment was submitted, in ISO 8601 format. |\n| `results[].text` | The plain text content of the comment. |\n| `results[].timestamp_ms` | Track playback position where the comment was placed, measured in milliseconds. |\n| `results[].track_id` | Unique identifier of the track receiving the comment. |\n\n## Notes\n\n- Accepts a profile URL, numeric user ID, or a track link that resolves to the track's uploader.\n- Responses contain up to 20 comments per page.\n- Pass next_page_token into page_token on subsequent calls to advance through pagination.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/user-comments",
+  "created_at": "2026-12-27T17:57:56.155Z"
+}

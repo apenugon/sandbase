@@ -1,0 +1,55 @@
+{
+  "name": "instagram/popular",
+  "display_name": "Instagram Popular Posts Search",
+  "type": "api",
+  "vendor": "Instagram",
+  "vendor_slug": "instagram",
+  "description": "Search popular Instagram posts and reels for a specific keyword. Returns captions, media links, play counts, creator profile details, and related search terms.",
+  "tags": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/instagram/popular"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "austin magasiva",
+        "description": "Parameter defines the keyword used to find popular posts on Instagram."
+      },
+      "next_page_token": {
+        "type": "string",
+        "description": "Parameter defines the next page token. It is used for retrieving the next page results. The next page token can be found in the SerpApi JSON response: serpapi_pagination -> next_page_token. **When using this token, you must use the same keyword you used to obtain the token.**"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Instagram Popular Posts Search API\n\nThis API retrieves trending and popular Instagram posts matching a search keyword. It requires a search query string and accepts an optional token to paginate through additional results. Responses include video and image URLs, post captions, play counts, author profile data, and related keywords.\n\n## Use cases\n\n- Monitor trending reels and captions linked to specific public figures, brands, or topics.\n- Evaluate creator reach and performance by inspecting play counts across top search results.\n- Discover related search terms to expand topical research across Instagram.\n- Collect media URLs and shortcodes for content cataloging and archival.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/instagram/popular\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"austin magasiva\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Parameter defines the keyword used to find popular posts on Instagram. |\n| `next_page_token` | string | No | Parameter defines the next page token. It is used for retrieving the next page results. The next page token can be found in the SerpApi JSON response: serpapi_pagination -> next_page_token. **When using this token, you must use the same keyword you used to obtain the token.** |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"description\": \"austin magasiva is a new zealand actor born in 1996 and part of the well-known Magasiva performing family. He is the son of robbie magasiva and has worked in...\",\n  \"popular_results\": [\n    {\n      \"caption\": \"Happy birthday to the one and only my beautiful son Austin Magasiva he won’t see this because he’s no longer on social media. Thank you for coming into my wo...\",\n      \"display_url\": \"https://scontent-atl3-2.cdninstagram.com/v/t51.75761-15/469911922_18472847398011539_1172141137127016005_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&_nc_ma...\",\n      \"id\": \"POLARIS_3520224065229772184\",\n      \"link\": \"https://www.instagram.com/reel/DDaWSLpzVWY\",\n      \"play_count\": 41227,\n      \"position\": 1,\n      \"serpapi_display_url\": \"https://serpapi.com/images/url/dskwznichVHtjqIwFE32XdZ_aEuBlkmaid-rw3wwKg7-abCtgEJhbVGHR92nWaIPMDf3JCc5Jzc55_771c-MqfXTYKB5pYxUxkpMgSy7z4XKlTZJek7KPq_KwWVgXN...\",\n      \"shortcode\": \"DDaWSLpzVWY\",\n      \"user\": {\n        \"id\": \"17841400346145577\",\n        \"is_verified\": true,\n        \"link\": \"https://www.instagram.com/robbiemagasiva\",\n        \"profile_pic_url\": \"https://scontent-atl3-2.cdninstagram.com/v/t51.82787-19/914365822_18646168855011539_5355979887413928925_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&_nc_map=ur...\",\n        \"serpapi_instagram_profile_link\": \"https://serpapi.com/search.json?engine=instagram_profile&profile_id=robbiemagasiva\",\n        \"serpapi_profile_pic_url\": \"https://serpapi.com/images/url/L2npHnichVHbjqJAEE32X9Y3lO6mG5iks-HiOI7oBAWG4aUjDQMqNCjtBT91v2YZ_YCtVOWcpCqnUnX-_tqVUrbdy2TS8UbIXEhlKyukwDHPxE50cluctvWYN_XkMp...\",\n        \"username\": \"robbiemagasiva\"\n      },\n      \"video_versions\": [\n        \"https://scontent-atl3-2.cdninstagram.com/o1/v/t2/f2/m367/AQORNojLGNioehUEpdR4SE6WjghnWXM4xbqohzQyzymwA7O2DpHDHgyYFJL73mhuB69h1oBqCTa--PIqQr2ZI4aM3XiiQTnn5jod...\"\n      ]\n    }\n  ],\n  \"related_keywords\": [\n    {\n      \"keyword\": \"austin\",\n      \"link\": \"https://www.instagram.com/popular/austin\",\n      \"serpapi_instagram_popular_link\": \"https://serpapi.com/search.json?engine=instagram_popular&keyword=austin\"\n    }\n  ],\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:06 UTC\",\n    \"id\": \"6b315a1e57be58ea98582100\",\n    \"instagram_popular_url\": \"https://www.instagram.com/popular/austin+magasiva\",\n    \"json_endpoint\": \"https://serpapi.com/searches/3Sp7hgFcROfNPEmxW6Gj1aXzrMTqv4RhiYTgLkLmN7Y/6b315a1e57be58ea98582100.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/3Sp7hgFcROfNPEmxW6Gj1aXzrMTqv4RhiYTgLkLmN7Y/6b315a1e57be58ea98582100.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/3Sp7hgFcROfNPEmxW6Gj1aXzrMTqv4RhiYTgLkLmN7Y/6b315a1e57be58ea98582100.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:06 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/3Sp7hgFcROfNPEmxW6Gj1aXzrMTqv4RhiYTgLkLmN7Y/6b315a1e57be58ea98582100.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.84\n  },\n  \"search_parameters\": {\n    \"engine\": \"instagram_popular\",\n    \"keyword\": \"austin magasiva\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `description` | Text summary describing the topic or person associated with the search keyword. |\n| `popular_results[].id` | Unique platform identifier for the post. |\n| `popular_results[].caption` | Text caption associated with the post or reel. |\n| `popular_results[].link` | Direct URL to the post on Instagram. |\n| `popular_results[].play_count` | Total view count recorded for the reel or video. |\n| `popular_results[].user.username` | Handle of the account that posted the content. |\n| `popular_results[].user.is_verified` | Boolean indicating whether the creator account holds verification status. |\n| `popular_results[].video_versions[]` | Direct video stream URLs available for the post. |\n| `related_keywords[].keyword` | Suggested related search term provided by the platform. |\n\n## Notes\n\n- The keyword parameter is required for every search request.\n- To retrieve subsequent pages, provide next_page_token while retaining the identical keyword used in the original request.\n- The play_count field is specific to video content and may be absent on standard image posts.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/instagram/popular",
+  "created_at": "2026-12-27T18:10:06.4Z"
+}

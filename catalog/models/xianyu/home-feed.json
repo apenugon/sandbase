@@ -1,0 +1,56 @@
+{
+  "name": "xianyu/home-feed",
+  "display_name": "Xianyu Home Feed Listings",
+  "type": "api",
+  "vendor": "Xianyu",
+  "vendor_slug": "xianyu",
+  "description": "List current recommended items from the Xianyu home feed, with an optional count limit.",
+  "tags": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xianyu/home-feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002979)",
+    "formula_variables": [],
+    "reference_price": 0.002979,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002979
+      }
+    ]
+  },
+  "readme": "# Xianyu Home Feed Listings API\n\nThis endpoint returns listings from the first page of the Xianyu home recommendation feed in platform order. Feed items change between successive requests, and no pagination parameters exist. You can supply an optional limit parameter to cap the number of items returned in the response.\n\n## Use cases\n\n- Monitor real-time product recommendations appearing on the Xianyu homepage.\n- Track category distribution and pricing patterns across the default marketplace feed.\n- Sample user engagement signals by evaluating want counts on featured second-hand goods.\n- Observe regional listing trends based on seller city tags displayed in the feed.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xianyu/home-feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"home_feed\",\n  \"count\": 20,\n  \"platform\": \"xianyu\",\n  \"results\": [\n    {\n      \"category_id\": \"50025387\",\n      \"city\": \"广州\",\n      \"collected_at\": \"2026-12-27T15:00:33+00:00\",\n      \"currency\": \"CNY\",\n      \"free_shipping\": true,\n      \"has_video\": false,\n      \"image_url\": \"https://img.alicdn.com/bao/uploaded/i1/O1CN01Eq3QwpcDq3G2b8G8_!!4611686018427379728-0-fleamarket.jpg\",\n      \"images\": [\n        \"https://img.alicdn.com/bao/uploaded/i1/O1CN01Eq3QwpcDq3G2b8G8_!!4611686018427379728-0-fleamarket.jpg\"\n      ],\n      \"is_auction\": false,\n      \"item_id\": \"1080830100327\",\n      \"listed_at\": \"2026-08-31T09:51:25+00:00\",\n      \"platform\": \"xianyu\",\n      \"price\": 52,\n      \"rank\": 1,\n      \"seller_avatar_url\": \"https://img.alicdn.com/bao/uploaded/i4/O1CN01JuNruokeHdH21stD_!!4611686018427379728-0-mtopupload.jpg\",\n      \"seller_name\": \"学***物\",\n      \"title\": \"Hello Kitty摩天轮八音盒，粉色木质，KT猫+库洛米 Hello Kitty摩天轮八音盒，粉色木质款，KT猫+库\",\n      \"url\": \"https://www.goofish.com/item?id=1080830100327\",\n      \"want_count\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of listings returned in the response. |\n| `results[].item_id` | Unique identifier for the item. |\n| `results[].title` | Title of the listing. |\n| `results[].price` | Item price in the specified currency. |\n| `results[].rank` | Display position of the item in the feed, starting from 1. |\n| `results[].city` | City location associated with the listing by the platform. |\n| `results[].seller_name` | Seller username masked by the platform. |\n| `results[].want_count` | Number of users who added the listing to their want list. |\n| `results[].free_shipping` | Indicates whether the seller includes shipping at no extra cost, when provided by the platform. |\n\n## Notes\n\n- Pagination is not available because the platform only provides the first page of the feed.\n- Feed contents change dynamically between requests.\n- The limit parameter only truncates the results returned from the current call and does not retrieve extra items.\n- Optional fields like listed_at and free_shipping appear only when supplied by the platform.\n\n## Pricing\n\n$0.002979 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xianyu/home-feed",
+  "created_at": "2026-12-27T14:32:06.671Z"
+}

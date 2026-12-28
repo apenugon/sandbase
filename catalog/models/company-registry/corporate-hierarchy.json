@@ -1,0 +1,67 @@
+{
+  "name": "company-registry/corporate-hierarchy",
+  "display_name": "Company Registry Parents and Subsidiaries",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "List direct or ultimate parent companies or subsidiaries for an organization using its 20-character Legal Entity Identifier (LEI).",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/corporate-hierarchy"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "lei"
+    ],
+    "properties": {
+      "lei": {
+        "type": "string",
+        "example": "HWUPKR0MPOU8FGXBT394",
+        "description": "A 20-character LEI such as HWUPKR0MPOU8FGXBT394, from search or lei_lookup rows. In securities, pass either lei or isin."
+      },
+      "relation": {
+        "type": "string",
+        "description": "Which relatives to list: direct_children (the default), ultimate_children, direct_parent or ultimate_parent."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.048)",
+    "formula_variables": [],
+    "reference_price": 0.048,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.048
+      }
+    ]
+  },
+  "readme": "# Company Registry Parents and Subsidiaries API\n\nThis endpoint returns corporate hierarchy records for a specified business entity. Callers supply a 20-character LEI and specify whether to retrieve direct or ultimate parents or children. Entities that have not reported parent or subsidiary links return an empty list.\n\n## Use cases\n\n- Map all direct operating subsidiaries under a corporate holding company.\n- Identify the ultimate parent entity of a counterparty during vendor risk assessments.\n- Group subsidiary entities by jurisdiction to evaluate regional legal exposure.\n- Trace cross-border ownership structures using consolidated accounting links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/corporate-hierarchy\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"lei\": \"HWUPKR0MPOU8FGXBT394\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `lei` | string | Yes | A 20-character LEI such as HWUPKR0MPOU8FGXBT394, from search or lei_lookup rows. In securities, pass either lei or isin. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n| `relation` | string | No | Which relatives to list: direct_children (the default), ultimate_children, direct_parent or ultimate_parent. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"corporate_hierarchy\",\n  \"count\": 8,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"address\": \"Ground Floor of Tower B, PrimeCo Union City, Plot Nos. 18, 19A And 19B, Sy No. 76 & 87, Sadarmangala Industrial Area, Krishnarajapuram Hobli, Kadugodi, Banga...\",\n      \"collected_at\": \"2026-12-27T14:48:13+00:00\",\n      \"country\": \"IN\",\n      \"jurisdiction\": \"IN\",\n      \"legal_form\": \"YSP9\",\n      \"lei\": \"2549008YU9EOMHFUA249\",\n      \"license\": \"CC0 1.0\",\n      \"name\": \"APPLE OPERATIONS INDIA PRIVATE LIMITED\",\n      \"platform\": \"company_registry\",\n      \"rank\": 1,\n      \"registration_id\": \"U72100KA2023PTC173466\",\n      \"relation\": \"direct_children\",\n      \"source_lei\": \"HWUPKR0MPOU8FGXBT394\",\n      \"source_registry\": \"GLEIF Global LEI Index\",\n      \"status\": \"active\",\n      \"total_count\": 8,\n      \"url\": \"https://search.gleif.org/#/record/2549008YU9EOMHFUA249\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Legal business name of the related entity. |\n| `results[].lei` | 20-character Legal Entity Identifier of the related entity. |\n| `results[].relation` | Type of relationship relative to the queried LEI, such as direct children. |\n| `results[].jurisdiction` | Jurisdiction or regional code where the related entity is legally incorporated. |\n| `results[].registration_id` | Local business registration identifier assigned to the entity. |\n| `results[].status` | Operating status of the related entity, such as active. |\n| `results[].source_registry` | Official index or registry providing the entity record. |\n| `next_page_token` | Cursor token for retrieving the subsequent page of results, or null when finished. |\n\n## Notes\n\n- Requires a valid 20-character LEI string.\n- The relation parameter accepts direct_children, ultimate_children, direct_parent, or ultimate_parent.\n- Results return up to 20 entities per page; pass next_page_token as page_token to fetch subsequent pages.\n- If an entity has not reported hierarchical relationships, the results array is empty.\n\n## Pricing\n\n$0.048 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/corporate-hierarchy",
+  "created_at": "2026-12-27T12:50:11.336Z"
+}

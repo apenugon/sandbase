@@ -1,0 +1,59 @@
+{
+  "name": "instagram/resolve-links",
+  "display_name": "Instagram Post Link Resolver",
+  "type": "api",
+  "vendor": "Instagram",
+  "vendor_slug": "instagram",
+  "description": "Resolve an Instagram post URL, shortcode, or numeric media ID into standard platform identifiers. Returns the canonical URL, shortcode, and numeric media ID.",
+  "tags": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/instagram/resolve-links"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "example": "https://www.instagram.com/p/DbYmqpplO_N/",
+        "description": "One post link, shortcode or numeric post ID, such as https://www.instagram.com/p/<shortcode>/."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Instagram Post Link Resolver API\n\nThis endpoint converts an Instagram post reference into standard post identifiers. It returns the canonical URL, alphanumeric shortcode, and numeric media ID. You provide a single post URL, shortcode, or numeric post ID in the request body.\n\n## Use cases\n\n- Extracting numeric media IDs from user-submitted Instagram links.\n- Normalizing various post URL variations into canonical web links.\n- Converting post shortcodes into internal database IDs for tracking.\n- Validating and parsing Instagram post inputs across ingested datasets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/instagram/resolve-links\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"text\": \"https://www.instagram.com/p/DbYmqpplO_N/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `text` | string | Yes | One post link, shortcode or numeric post ID, such as https://www.instagram.com/p/<shortcode>/. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"resolve_links\",\n  \"platform\": \"instagram\",\n  \"results\": {\n    \"media_id\": \"3952078729724096461\",\n    \"platform\": \"instagram\",\n    \"shortcode\": \"DbYmqpplO_N\",\n    \"url\": \"https://www.instagram.com/p/DbYmqpplO_N/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The resolution action performed by the service. |\n| `platform` | The platform identified for the request. |\n| `results` | An object containing the resolved post identifiers. |\n| `results.media_id` | The unique numeric identifier of the post. |\n| `results.platform` | The platform associated with the resolved post. |\n| `results.shortcode` | The alphanumeric shortcode found in the post URL. |\n| `results.url` | The canonical web URL of the post. |\n\n## Notes\n\n- Accepts a full post link, an alphanumeric shortcode, or a numeric media ID.\n- Only one link or identifier can be processed per request.\n- This endpoint does not use pagination.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/instagram/resolve-links",
+  "created_at": "2026-12-27T13:14:05.53Z"
+}

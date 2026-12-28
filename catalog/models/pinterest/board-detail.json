@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/board-detail",
+  "display_name": "Pinterest Board Details",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get metadata and statistics for a Pinterest board using its URL.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/board-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.pinterest.com/pinterest/official-news/",
+        "description": "Specifies the target URL for Pinterest requests. The pin action accepts a pin URL containing /pin/NUMERIC_ID/, an e1_ id from search or board pin results, or the /pin/e1_.../ URL built from it. If no Pin matches an e1_ id, pin returns an empty result. board_detail requires a board link in the format /username/boardname/ (or its relative path). Board URLs cannot be used in place of pin URLs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Pinterest Board Details API\n\nRetrieve profile information and activity metrics for a specific Pinterest board. Provide a board URL to access details including total pins, follower counts, board name, description, and owner information.\n\n## Use cases\n\n- Track follower counts and total pin volume across competitor boards.\n- Verify board ownership and public visibility status.\n- Collect board cover images and descriptions for curation displays.\n- Check whether a board allows collaborative contributions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/board-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.pinterest.com/pinterest/official-news/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the target URL for Pinterest requests. The pin action accepts a pin URL containing /pin/NUMERIC_ID/, an e1_ id from search or board pin results, or the /pin/e1_.../ URL built from it. If no Pin matches an e1_ id, pin returns an empty result. board_detail requires a board link in the format /username/boardname/ (or its relative path). Board URLs cannot be used in place of pin URLs. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"board_detail\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"cover_image_url\": \"https://i.pinimg.com/474x/15/e3/b1/15e3b17f9d7fc968276788a0c7fccb70.jpg\",\n    \"description\": \"Get the inside scoop on Pinterest news. Be the first to know about new products, program updates and behind-the-scenes.\",\n    \"follower_count\": 4263785,\n    \"id\": \"424605139806979476\",\n    \"is_collaborative\": false,\n    \"name\": \"Official news\",\n    \"owner_name\": \"Pinterest\",\n    \"owner_username\": \"pinterest\",\n    \"pin_count\": 50,\n    \"platform\": \"pinterest\",\n    \"privacy\": \"public\",\n    \"section_count\": 0,\n    \"url\": \"https://www.pinterest.com/pinterest/official-news/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numeric identifier of the board. |\n| `results.name` | The display name of the board. |\n| `results.description` | The descriptive text associated with the board. |\n| `results.follower_count` | The number of Pinterest users following the board. |\n| `results.pin_count` | The total number of pins saved to the board. |\n| `results.owner_username` | The handle of the Pinterest user who owns the board. |\n| `results.is_collaborative` | Indicates whether multiple users can contribute pins to the board. |\n| `results.privacy` | The visibility level of the board, such as public. |\n\n## Notes\n\n- The url parameter requires a board URL formatted as /username/boardname/ or its full web address.\n- Pin URLs cannot be submitted to this endpoint.\n- Returns an action value of board_detail alongside the parsed board object.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/board-detail",
+  "created_at": "2026-12-27T17:35:43.491Z"
+}

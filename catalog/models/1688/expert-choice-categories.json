@@ -1,0 +1,56 @@
+{
+  "name": "1688/expert-choice-categories",
+  "display_name": "1688 Expert Choice Categories",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List the full category tree for 1688 expert choice items, including category levels and parent associations. Accepts an optional limit parameter to cap the number of returned rows.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/expert-choice-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# 1688 Expert Choice Categories API\n\nThis endpoint returns the complete category hierarchy used in 1688 expert choice selections in a single call. Each entry provides the category name, hierarchy level, display rank, and parent relationships. Requests require no mandatory parameters, though an optional limit can restrict the result size.\n\n## Use cases\n\n- Map 1688 expert choice taxonomy into internal product catalog trees.\n- Build multi-level dropdown filters for product sourcing interfaces.\n- Identify category identifiers needed for targeted expert choice product queries.\n- Analyze the structural depth and organization of curated wholesale categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/expert-choice-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"expert_choice_categories\",\n  \"count\": 1288,\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:46:08+00:00\",\n      \"id\": \"4312376\",\n      \"level\": 1,\n      \"name\": \"劳保防护\",\n      \"platform\": \"1688\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of category rows returned in the response. |\n| `results[].id` | Unique identifier for the category. |\n| `results[].name` | Name of the category. |\n| `results[].level` | Depth level of the category within the hierarchy tree, starting at 1 for top-level categories. |\n| `results[].rank` | Display order rank of the category. |\n| `results[].parent_id` | Identifier of the parent category, omitted for level 1 categories. |\n| `results[].parent_name` | Name of the parent category, omitted for level 1 categories. |\n| `results[].collected_at` | ISO 8601 timestamp indicating when the category record was captured. |\n\n## Notes\n\n- Passing an empty request body returns the entire category tree in a single response.\n- Set limit to a positive integer to truncate the number of rows returned.\n- Root categories have level set to 1 and do not contain parent_id or parent_name fields.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/expert-choice-categories",
+  "created_at": "2026-12-27T12:43:47.033Z"
+}

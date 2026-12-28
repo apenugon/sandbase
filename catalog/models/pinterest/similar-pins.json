@@ -1,0 +1,75 @@
+{
+  "name": "pinterest/similar-pins",
+  "display_name": "Pinterest Similar Pins",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get visually and contextually similar Pinterest pins based on an existing pin URL or identifier.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/similar-pins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.pinterest.com/pin/1151162354796154673/",
+        "description": "The Pin to match: a Pin link with a numeric ID (/pin/<number>/), the numeric ID, or an e1_ ID from a list row. With an e1_ ID, also pass that row's image_url and username."
+      },
+      "username": {
+        "type": "string",
+        "description": "Required when url is an e1_ ID: that row's author_username."
+      },
+      "board_url": {
+        "type": "string",
+        "description": "Optional when url is an e1_ ID: that row's board_url, so the Pin is looked for on that board first, which is faster."
+      },
+      "image_url": {
+        "type": "string",
+        "description": "Required when url is an e1_ ID: the first entry of that row's image_urls (for a video Pin, its thumbnail_url)."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.048)",
+    "formula_variables": [],
+    "reference_price": 0.048,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.048
+      }
+    ]
+  },
+  "readme": "# Pinterest Similar Pins API\n\nThis endpoint returns a list of related pins that match the visual and thematic content of a target pin. It accepts a standard pin URL, a numeric pin ID, or an internal e1_ ID along with its associated metadata. Responses include pin metrics, media URLs, author profiles, and optional product details.\n\n## Use cases\n\n- Find visually related products and decor concepts inspired by a reference pin.\n- Track engagement metrics across clusters of contextually similar pins.\n- Discover alternative board placements and creators posting related imagery.\n- Extract e-commerce links and product availability for matching items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/similar-pins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.pinterest.com/pin/1151162354796154673/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The Pin to match: a Pin link with a numeric ID (/pin/<number>/), the numeric ID, or an e1_ ID from a list row. With an e1_ ID, also pass that row's image_url and username. |\n| `board_url` | string | No | Optional when url is an e1_ ID: that row's board_url, so the Pin is looked for on that board first, which is faster. |\n| `image_url` | string | No | Required when url is an e1_ ID: the first entry of that row's image_urls (for a video Pin, its thumbnail_url). |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n| `username` | string | No | Required when url is an e1_ ID: that row's author_username. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"similar_pins\",\n  \"count\": 23,\n  \"next_page_token\": \"pt1.8jSi9q0A75PQOZohbMbETpYqJcbXKjg5eh3e00xQkHNwVfiXGRTs-tSCg3Lpmv_VH3s0iIo3YtSF8mNuvUzhgKesHfyP1EspqtG7JSyu6fNPDb-5D0h5D10MK7aFXD8fZjlKTF91Co1H8knbkGTc19aeT...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"alt_text\": \"a living room filled with lots of shelves covered in pictures and plants on top of them\",\n      \"author_avatar_url\": \"https://i.pinimg.com/140x140_RS/3b/f0/7c/3bf07c282aadd25179d565510a5fcb74.jpg\",\n      \"author_follower_count\": 233,\n      \"author_id\": \"91198098612684937\",\n      \"author_is_verified\": false,\n      \"author_name\": \"Dakota Myers\",\n      \"author_url\": \"https://www.pinterest.com/dk0ta/\",\n      \"author_username\": \"dk0ta\",\n      \"board_id\": \"91198029893660846\",\n      \"board_name\": \"Master bedroom\",\n      \"board_url\": \"https://www.pinterest.com/dk0ta/master-bedroom/\",\n      \"collected_at\": \"2026-12-27T18:15:00+00:00\",\n      \"comment_count\": 0,\n      \"dominant_color\": \"#d2d0cd\",\n      \"external_link\": \"https://www.everydayinspo.com/bedroom-wall-collage-tips/\",\n      \"has_shop_product\": false,\n      \"height\": 1344,\n      \"id\": \"e1_AfqPShwGiXxxLND-0p9WqR2MC0wyWujf6_iWHUum0mX5b6H0dmU\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/9d/8a/f6/9d8af61d52465124a6651bda6533600b.png\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/9d/8a/f6/9d8af61d52465124a6651bda6533600b.png\"\n      ],\n      \"is_ad\": false,\n      \"is_comments_disabled\": false,\n      \"is_repost\": false,\n      \"link_site_name\": \"everydayinspo.com\",\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2025-07-02T18:29:29+00:00\",\n      \"rank\": 1,\n      \"reaction_count\": 1,\n      \"reactions\": {\n        \"1\": 1\n      },\n      \"repin_count\": 9,\n      \"save_count\": 10,\n      \"share_count\": 1,\n      \"source_domain\": \"everydayinspo.com\",\n      \"text\": \"A Guide for a Stunning Bedroom Wall Collage – Everyday Inspo\",\n      \"thread_id\": \"5438975925926539689\",\n      \"title\": \"A Guide for a Stunning Bedroom Wall Collage\",\n      \"url\": \"https://www.pinterest.com/pin/e1_AfqPShwGiXxxLND-0p9WqR2MC0wyWujf6_iWHUum0mX5b6H0dmU/\",\n      \"width\": 896\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of similar pin results returned in the current response batch. |\n| `next_page_token` | The pagination token required to retrieve the subsequent page of similar pins. |\n| `results[].id` | The unique identifier of the matching pin. |\n| `results[].title` | The title text assigned to the matching pin. |\n| `results[].image_url` | The direct URL to the primary image for the pin. |\n| `results[].author_username` | The Pinterest username of the account that posted the pin. |\n| `results[].save_count` | The total number of times the pin has been saved by users. |\n| `results[].board_name` | The name of the Pinterest board where the pin is saved. |\n| `results[].external_link` | The external outbound website link associated with the pin. |\n| `results[].has_shop_product` | Indicates whether the pin is linked to a shoppable product catalog item. |\n\n## Notes\n\n- When passing an e1_ ID instead of a standard URL, the request also requires image_url and username.\n- Supplying board_url alongside an e1_ ID speeds up retrieval by scanning that specific board first.\n- To retrieve subsequent pages, supply the next_page_token value into the page_token parameter while keeping all original query inputs identical.\n\n## Pricing\n\n$0.048 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/similar-pins",
+  "created_at": "2026-12-27T17:36:31.385Z"
+}

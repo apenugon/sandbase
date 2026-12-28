@@ -1,0 +1,72 @@
+{
+  "name": "threads/trend-posts",
+  "display_name": "Threads Posts in a Trend",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List public Threads posts associated with a specific trending topic using its trend identifier and keyword.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/trend-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword",
+      "trend_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order for topic_posts, location_posts and trend_posts: top for most popular (default) or recent for newest."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Specifies the search query to find public posts using search or creator profiles using discover_profiles. In trend_posts it is the trend's search term, the keyword of a trending row. In search_suggest it is the text typed in the search box, up to 50 characters. The discover_profiles action operates asynchronously, so the initial task status response must not be parsed as the final creator list."
+      },
+      "trend_id": {
+        "type": "string",
+        "description": "Trend ID for trend_posts: the id of a trending row, or trend.id on a post. Once a trend leaves the trending list, its posts may no longer be found."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Posts in a Trend API\n\nThis endpoint returns public posts categorized under a specific Threads trend. Requests take a trend keyword and trend ID, with optional sorting by top or recent items. The response provides text content, engagement counts, media links, and author details.\n\n## Use cases\n\n- Track public conversations and sentiment around viral trending events.\n- Analyze media types and hashtags associated with a specific news topic.\n- Discover active accounts participating in high-volume trending discussions.\n- Benchmark engagement metrics across top posts within a given trend.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/trend-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"coffee\", \"trend_id\": \"1635213951738679\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies the search query to find public posts using search or creator profiles using discover_profiles. In trend_posts it is the trend's search term, the keyword of a trending row. In search_suggest it is the text typed in the search box, up to 50 characters. The discover_profiles action operates asynchronously, so the initial task status response must not be parsed as the final creator list. |\n| `trend_id` | string | Yes | Trend ID for trend_posts: the id of a trending row, or trend.id on a post. Once a trend leaves the trending list, its posts may no longer be found. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token. |\n| `sort` | string | No | Order for topic_posts, location_posts and trend_posts: top for most popular (default) or recent for newest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trend_posts\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.V4r0JUPVfq026OxZODzj7wLhL6xrNLAAem8zJHuQ6O7c-OmOvfDyc5cVN4uob7VevPIw6f24s4-dVDJpovbvuuYjltqZiB5XFne1rMTEY-NS0vpAV_Rdh5yQdJuMWwlAUiAzXikFYYwYGFg6l6qK2EQbH...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"ai_label\": \"C2PA_METADATA\",\n      \"author_avatar_url\": \"https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/565556479_17844832908591763_5833727852092234233_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=ur...\",\n      \"author_id\": \"77614135762\",\n      \"author_is_private\": false,\n      \"author_is_verified\": false,\n      \"author_name\": \"AngelGuardian\",\n      \"author_username\": \"morehedvincent\",\n      \"code\": \"DhdEj5UFgfY\",\n      \"comment_count\": 0,\n      \"counts_hidden\": false,\n      \"id\": \"4061422497866057688\",\n      \"image_count\": 1,\n      \"image_urls\": [\n        \"https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/970806668_17920705593575295_1387079422189689178_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_...\"\n      ],\n      \"is_edited\": false,\n      \"is_federated\": false,\n      \"is_paid_partnership\": false,\n      \"is_pinned\": false,\n      \"is_reply\": false,\n      \"is_spoiler\": false,\n      \"like_count\": 0,\n      \"media\": [\n        {\n          \"alt_text\": \"Photo by AngelGuardian on December 27, 2026. May be an image of text.\",\n          \"height\": 1440,\n          \"type\": \"image\",\n          \"url\": \"https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/970806668_17920705593575295_1387079422189689178_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_...\",\n          \"width\": 1440\n        }\n      ],\n      \"media_type\": \"image\",\n      \"media_url\": \"https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/970806668_17920705593575295_1387079422189689178_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_...\",\n      \"platform\": \"threads\",\n      \"posted_at\": \"2026-12-27T13:48:32+00:00\",\n      \"quote_count\": 0,\n      \"reply_control\": \"everyone\",\n      \"repost_count\": 0,\n      \"text\": \"God jul\",\n      \"thread_id\": \"17882385603650495\",\n      \"thread_length\": 1,\n      \"thread_position\": 1,\n      \"trend_info\": {\n        \"id\": \"1635213951738679\",\n        \"keyword\": \"coffee\",\n        \"on_trending_list\": false,\n        \"url\": \"https://www.threads.com/search?q=coffee&serp_type=timely_topics&trend_fbid=1635213951738679\"\n      },\n      \"url\": \"https://www.threads.com/@morehedvincent/post/DhdEj5UFgfY\",\n      \"video_count\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the post. |\n| `results[].text` | Text content of the post. |\n| `results[].author_username` | Account handle of the post's author. |\n| `results[].like_count` | Total number of likes on the post. |\n| `results[].media[].url` | Direct URL to the image or video file attached to the post. |\n| `results[].trend_info.id` | Identifier of the trend associated with the post. |\n| `results[].trend_info.on_trending_list` | Flag indicating whether the topic is currently on the active trending list. |\n| `next_page_token` | Pagination token required to access the subsequent page of results. |\n\n## Notes\n\n- Requests require both keyword and trend_id, and trends that leave the active list may stop returning posts.\n- Author follower counts are not included; look up an author's username via profile endpoints to find their follower totals.\n- Each page contains up to 10 posts, and returned page tokens remain valid for 24 hours.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/trend-posts",
+  "created_at": "2026-12-27T14:22:56.177Z"
+}

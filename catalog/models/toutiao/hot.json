@@ -1,0 +1,56 @@
+{
+  "name": "toutiao/hot",
+  "display_name": "Toutiao Hot List",
+  "type": "api",
+  "vendor": "Toutiao",
+  "vendor_slug": "toutiao",
+  "description": "List current trending topics and articles from Toutiao, including ranks, hot values, and category labels. Accepts an optional limit parameter to truncate the returned list.",
+  "tags": [
+    "api",
+    "toutiao",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "toutiao",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/toutiao/hot"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009959)",
+    "formula_variables": [],
+    "reference_price": 0.009959,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009959
+      }
+    ]
+  },
+  "readme": "# Toutiao Hot List API\n\nThis endpoint retrieves the active Toutiao hot list containing top trending stories and pinned items. It delivers entry ranks, engagement heat values, topic labels, and destination links. Requests require no mandatory parameters, but an optional limit can restrict the output size.\n\n## Use cases\n\n- Track breaking news and trending public discussions in mainland China.\n- Monitor popularity scores and ranking shifts across categories like finance and military.\n- Detect trending topics flagged with special platform labels like rumor rebuttals.\n- Aggregate headline links and preview thumbnails for media intelligence dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/toutiao/hot\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"hot\",\n  \"count\": 51,\n  \"platform\": \"toutiao\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:57:33+00:00\",\n      \"id\": \"7723927138860073515\",\n      \"is_pinned\": true,\n      \"platform\": \"toutiao\",\n      \"title\": \"与中国同行，就是与未来同行\",\n      \"url\": \"https://www.toutiao.com/article/7723927138860073515/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of items returned in the response. |\n| `results[].id` | Unique identifier for the trending story or article. |\n| `results[].is_pinned` | Indicates whether the entry is pinned to the top of the trending list. |\n| `results[].rank` | Numerical position on the trending list, omitted for pinned items. |\n| `results[].title` | Headline text of the trending topic. |\n| `results[].url` | Web address for the trending article or topic page. |\n| `results[].hot_value` | Numerical score measuring the volume and velocity of user engagement. |\n| `results[].label` | Platform tag describing the entry status, such as hot, new, or refuteRumors. |\n| `results[].category_names[]` | Editorial or topic category assigned to the article. |\n| `results[].thumbnail_url` | Image URL for the article preview thumbnail. |\n\n## Notes\n\n- Pinned entries appear at the beginning of the list with is_pinned set to true and lack rank and hot_value fields.\n- This endpoint does not support pagination and returns the complete current list in a single call.\n- The optional limit parameter restricts the response length to the specified number of items.\n\n## Pricing\n\n$0.009959 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/toutiao/hot",
+  "created_at": "2026-12-27T14:36:38.356Z"
+}

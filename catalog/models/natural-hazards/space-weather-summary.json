@@ -1,0 +1,51 @@
+{
+  "name": "natural-hazards/space-weather-summary",
+  "display_name": "Natural Hazards Space Weather Summary",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "Get current space weather conditions including solar storm scales, solar wind speed, the planetary Kp index, and recent alert summaries without passing input parameters.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/space-weather-summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Space Weather Summary API\n\nThis API returns real-time space weather measurements, including geomagnetic storm, solar radiation, and radio blackout scale ratings. It also provides solar wind speeds, recent planetary Kp indices, and brief summaries of recent alerts. The request requires no input parameters or request body fields.\n\n## Use cases\n\n- Display current space weather scales and solar wind metrics on an environmental monitoring dashboard.\n- Track geomagnetic storm activity to anticipate potential high-frequency radio communication disruptions.\n- Monitor real-time planetary Kp index values for aurora visibility forecasts.\n- Inspect the newest space weather alert notifications issued for solar energetic particle events.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/space-weather-summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"space_weather_summary\",\n  \"platform\": \"natural_hazards\",\n  \"results\": {\n    \"attribution\": \"Space weather data from NOAA Space Weather Prediction Center (https://www.swpc.noaa.gov); not an official NOAA endorsement.\",\n    \"collected_at\": \"2026-12-27T14:53:57+00:00\",\n    \"geomagnetic_storm_scale\": 0,\n    \"latest_kp_index\": 1.33,\n    \"latest_kp_recorded_at\": \"2026-12-27T09:00:00+00:00\",\n    \"license\": \"US-Public-Domain\",\n    \"platform\": \"natural_hazards\",\n    \"radio_blackout_scale\": 0,\n    \"recent_alert_count\": 68,\n    \"recent_alerts\": [\n      {\n        \"issue_datetime\": \"2026-12-27T07:23:42+00:00\",\n        \"product_id\": \"EF3A\",\n        \"summary\": \"Space Weather Message Code: ALTEF3\\r\\nSerial Number: 3794\\r\\nIssue Time: 2026 Dec 27 0723 UTC\\r\\n\\r\\nCONTINUED ALERT: Electron 2MeV Integral Flux exceeded 1,000pfu\\nC...\"\n      }\n    ],\n    \"scale_date\": \"2026-12-27\",\n    \"solar_radiation_scale\": 0,\n    \"solar_wind_recorded_at\": \"2026-12-27T14:48:00+00:00\",\n    \"solar_wind_speed_kms\": 393,\n    \"source\": \"noaa_swpc\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.geomagnetic_storm_scale` | Current geomagnetic storm scale level on the NOAA G-scale. |\n| `results.solar_radiation_scale` | Current solar radiation storm scale level on the NOAA S-scale. |\n| `results.radio_blackout_scale` | Current radio blackout scale level on the NOAA R-scale. |\n| `results.latest_kp_index` | Most recently recorded planetary Kp index value. |\n| `results.solar_wind_speed_kms` | Observed solar wind speed expressed in kilometers per second. |\n| `results.recent_alerts[].product_id` | Identifier code for the issued space weather product alert. |\n| `results.recent_alerts[].summary` | Excerpts from the notification message describing the alert condition. |\n| `results.collected_at` | Timestamp indicating when the summary metrics were gathered in UTC. |\n\n## Notes\n\n- The endpoint expects an empty JSON object with no required request parameters.\n- Recent alert summaries contain truncated alert messages rather than the full alert body.\n- Space weather scales report integer ratings corresponding to NOAA standard disturbance levels.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/space-weather-summary",
+  "created_at": "2026-12-27T13:20:14.486Z"
+}

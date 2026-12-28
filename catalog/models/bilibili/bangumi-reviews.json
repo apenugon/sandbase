@@ -1,0 +1,63 @@
+{
+  "name": "bilibili/bangumi-reviews",
+  "display_name": "Bilibili Anime and Film Reviews",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get featured short and long reviews for a Bilibili anime or film title using its media ID.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/bangumi-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "media_id"
+    ],
+    "properties": {
+      "media_id": {
+        "type": "string",
+        "example": "28229233",
+        "description": "The media_id from bangumi_detail, the md form such as md28229233, or a link such as https://www.bilibili.com/bangumi/media/md28229233. It is not the season ID. A title that does not exist returns an empty result."
+      },
+      "review_type": {
+        "type": "string",
+        "description": "all (default) for short and long reviews, short or long for one kind; up to 3 of each."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003605)",
+    "formula_variables": [],
+    "reference_price": 0.003605,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003605
+      }
+    ]
+  },
+  "readme": "# Bilibili Anime and Film Reviews API\n\nThis endpoint returns the featured user reviews shown on a Bilibili bangumi or film page. It requires a media identifier or media page URL, with an optional filter for short or long review formats. The response includes review text, author details, individual ratings, watch progress markers, and aggregate title scores.\n\n## Use cases\n\n- Extract current audience sentiment and ratings for a specific anime series.\n- Display sample user critiques alongside overall scores in a media tracking catalog.\n- Inspect viewer progress milestones associated with individual user impressions.\n- Compare featured short reviews against long-form evaluations for a film.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/bangumi-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"media_id\": \"28229233\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `media_id` | string | Yes | The media_id from bangumi_detail, the md form such as md28229233, or a link such as https://www.bilibili.com/bangumi/media/md28229233. It is not the season ID. A title that does not exist returns an empty result. |\n| `review_type` | string | No | all (default) for short and long reviews, short or long for one kind; up to 3 of each. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bangumi_reviews\",\n  \"count\": 6,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i2.hdslb.com/bfs/face/2a5838ea3d57693c72c8f5ce7b919f6fcc4b1ed2.jpg\",\n      \"author_id\": \"3493083786251057\",\n      \"author_level\": 5,\n      \"author_name\": \"飘巢\",\n      \"bangumi_rating\": 9.7,\n      \"bangumi_rating_count\": 126122,\n      \"bangumi_title\": \"Re：从零开始的异世界生活 第二季 前半\",\n      \"id\": \"50953427\",\n      \"like_count\": 0,\n      \"long_review_count\": 266,\n      \"media_id\": \"28229233\",\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-12-26T21:53:20+00:00\",\n      \"progress_label\": \"看到第2话\",\n      \"rating\": 10,\n      \"rating_scale\": 10,\n      \"reply_count\": 0,\n      \"review_type\": \"short\",\n      \"season_id\": \"33802\",\n      \"short_review_count\": 38786,\n      \"text\": \"马上2027年了还有人看吗\",\n      \"url\": \"https://www.bilibili.com/bangumi/media/md28229233/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of review entries returned in the response. |\n| `results[].author_name` | Display name of the review author. |\n| `results[].bangumi_rating` | Overall community rating of the anime or film. |\n| `results[].bangumi_title` | Title of the anime or film series. |\n| `results[].review_type` | Format of the entry, indicating whether it is a short or long review. |\n| `results[].rating` | Numerical score assigned by the reviewer out of ten. |\n| `results[].progress_label` | Viewing progress milestone reached by the reviewer at the time of review. |\n| `results[].text` | Main body text of the review. |\n| `results[].short_review_count` | Total count of short reviews recorded on Bilibili for this title. |\n| `results[].long_review_count` | Total count of long reviews recorded on Bilibili for this title. |\n\n## Notes\n\n- Accepts numeric media IDs, md-prefixed identifiers like md28229233, or full Bilibili media URLs.\n- Returns at most 3 short and 3 long reviews rather than a complete paginated list.\n- Queries with non-existent media IDs return an empty results list.\n- Media IDs are distinct from season IDs and cannot be used interchangeably.\n\n## Pricing\n\n$0.003605 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/bangumi-reviews",
+  "created_at": "2026-12-27T17:44:38.579Z"
+}

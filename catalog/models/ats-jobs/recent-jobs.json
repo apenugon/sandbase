@@ -1,0 +1,76 @@
+{
+  "name": "ats-jobs/recent-jobs",
+  "display_name": "ATS Job Boards Recently Posted Jobs",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "List recently added or modified job listings across public career boards for specified companies or industry categories. Accepts company handles, industry categories, search keywords, and lookback timeframes.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/recent-jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name."
+      },
+      "category": {
+        "type": "string",
+        "description": "Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy."
+      },
+      "companies": {
+        "type": "string",
+        "description": "Employers to read, as an array or a comma-separated string of up to 6, or 8 in compare_companies, such as greenhouse:stripe,ashby:linear; board links work too. A name without a system is read as Greenhouse. Leave out category when you use it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "since_days": {
+        "type": "integer",
+        "description": "How many days back to look, 1 to 90. The default is 14."
+      },
+      "workplace_type": {
+        "type": "string",
+        "description": "Way of working: remote, hybrid or onsite. Leave it out for all. Greenhouse and Workable jobs can only be told apart as remote. onsite also returns jobs that do not state one."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.016791)",
+    "formula_variables": [],
+    "reference_price": 0.016791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.016791
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Recently Posted Jobs API\n\nRetrieve job openings posted or refreshed within a selected number of days across multiple ATS platforms like Greenhouse, Lever, Ashby, and Workable. Query listings by passing up to six specific company identifiers or select a pre-indexed industry category. Results are ordered newest first and returned in batches of twenty.\n\n## Use cases\n\n- Track fresh employment opportunities at target technology companies within the last two weeks.\n- Monitor competitor hiring activity across specific engineering or legal departments.\n- Feed an external job discovery aggregator with recently modified listings across the AI industry.\n- Identify newly listed remote positions from selected target employers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/recent-jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy. |\n| `companies` | string | No | Employers to read, as an array or a comma-separated string of up to 6, or 8 in compare_companies, such as greenhouse:stripe,ashby:linear; board links work too. A name without a system is read as Greenhouse. Leave out category when you use it. |\n| `keyword` | string | No | Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `since_days` | integer | No | How many days back to look, 1 to 90. The default is 14. |\n| `workplace_type` | string | No | Way of working: remote, hybrid or onsite. Leave it out for all. Greenhouse and Workable jobs can only be told apart as remote. onsite also returns jobs that do not state one. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recent_jobs\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.YKezZ53FGECQEISoIdikSsL4Flztr9ghZozDwdtUj9p6cHBQ9usOMfq2hZ7cI9xFenn8hZOkj6WKn6TjNGrdUXSR1zDszglPV0oZ-q7NT8VcN7vL0vIa6aTaaVIjA8J2cv9-XRGs4ewBEABiJSIxtaPOm...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ats_jobs\",\n  \"results\": [\n    {\n      \"apply_url\": \"https://jobs.ashbyhq.com/Perplexity/e0a58c4c-aabe-47c5-b5da-d5ce9ee657c2/application\",\n      \"ats\": \"ashby\",\n      \"collected_at\": \"2026-12-27T18:12:24+00:00\",\n      \"company\": \"perplexity\",\n      \"company_name\": \"Perplexity AI\",\n      \"compensation_summary\": \"$250K – $350K • Offers Equity\",\n      \"department\": \"Finance\",\n      \"employment_type\": \"FullTime\",\n      \"is_remote\": true,\n      \"job_id\": \"e0a58c4c-aabe-47c5-b5da-d5ce9ee657c2\",\n      \"location\": \"San Francisco\",\n      \"platform\": \"ats_jobs\",\n      \"published_at\": \"2026-12-26T23:09:57.263000+00:00\",\n      \"rank\": 1,\n      \"salary_currency\": \"USD\",\n      \"salary_max\": 350000,\n      \"salary_min\": 250000,\n      \"team\": \"Finance\",\n      \"title\": \"AI Insights Lead\",\n      \"total_count\": 411,\n      \"updated_at\": \"2026-12-26T23:09:57.263000+00:00\",\n      \"url\": \"https://jobs.ashbyhq.com/Perplexity/e0a58c4c-aabe-47c5-b5da-d5ce9ee657c2\",\n      \"workplace_type\": \"hybrid\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of job records returned in the current response page. |\n| `next_page_token` | Token to pass into the subsequent request to retrieve the next page of results. |\n| `pagination.has_more` | Boolean indicator showing whether additional pages of job listings are available. |\n| `results[].ats` | The applicant tracking system hosting the job posting. |\n| `results[].company_name` | The display name of the hiring employer. |\n| `results[].title` | The title of the open job role. |\n| `results[].published_at` | Timestamp indicating when the job was originally posted. |\n| `results[].updated_at` | Timestamp indicating when the listing was most recently edited or refreshed. |\n| `results[].workplace_type` | The workplace arrangement format, such as hybrid, remote, or onsite. |\n| `results[].apply_url` | The direct link to the candidate application page. |\n\n## Notes\n\n- Specify companies using the format ats:name (such as greenhouse:stripe or ashby:linear) up to a maximum of six employers.\n- Lookback period ranges from 1 to 90 days via since_days, defaulting to 14 days.\n- Pagination advances by passing the next_page_token value into page_token on subsequent calls.\n- Greenhouse and Workable entries do not include compensation data and distinguish workplace types only if marked remote.\n\n## Pricing\n\n$0.016791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/recent-jobs",
+  "created_at": "2026-12-27T14:46:16.254Z"
+}

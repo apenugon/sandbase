@@ -1,0 +1,63 @@
+{
+  "name": "crypto-market/dex-search",
+  "display_name": "Crypto Market DEX Trading Pair Search",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Search decentralized exchange trading pairs across blockchains by token name, symbol, or contract address. Returns pricing, liquidity, volume, and trade counts for up to 20 matching pairs.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/dex-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "chain": {
+        "type": "string",
+        "description": "Name of the blockchain, such as Ethereum or Solana; leave it out for all chains."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "PEPE",
+        "description": "Token name, symbol or contract address, such as PEPE."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007209)",
+    "formula_variables": [],
+    "reference_price": 0.007209,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007209
+      }
+    ]
+  },
+  "readme": "# Crypto Market DEX Trading Pair Search API\n\nThis endpoint returns decentralized exchange trading pairs matching a given keyword, with optional filtering by blockchain. Each result includes token contract details, decentralized exchange identifiers, liquidity, and 24-hour transaction metrics. Queries require a keyword such as a token name, ticker symbol, or contract address.\n\n## Use cases\n\n- Locate decentralized exchange pools for a specific token contract address across networks.\n- Compare pool liquidity and 24-hour trading volume across different exchanges.\n- Track real-time USD and native asset valuations for specific token pairs.\n- Inspect 24-hour buy and sell trade counts to gauge pool activity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/dex-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"PEPE\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Token name, symbol or contract address, such as PEPE. |\n| `chain` | string | No | Name of the blockchain, such as Ethereum or Solana; leave it out for all chains. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"dex_search\",\n  \"count\": 20,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"base_address\": \"B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B\",\n      \"base_name\": \"Pepe\",\n      \"base_symbol\": \"Pepe\",\n      \"buy_count_24h\": 12,\n      \"chain_id\": \"solana\",\n      \"change_1h_pct\": 0.61,\n      \"change_24h_pct\": 1.76,\n      \"collected_at\": \"2026-12-27T18:13:34+00:00\",\n      \"dex_id\": \"raydium\",\n      \"fdv_usd\": 206649,\n      \"liquidity_usd\": 110443.17,\n      \"market_cap_usd\": 206756,\n      \"pair_address\": \"FCEnSxyJfRSKsz6tASUENCsfGwKgkH6YuRn1AMmyHhZn\",\n      \"pair_created_at\": \"2024-05-25T17:38:29+00:00\",\n      \"platform\": \"crypto_market\",\n      \"price_native\": 3.392e-06,\n      \"price_usd\": 0.0002067,\n      \"quote_address\": \"So11111111111111111111111111111111111111112\",\n      \"quote_symbol\": \"SOL\",\n      \"rank\": 1,\n      \"sell_count_24h\": 4348,\n      \"url\": \"https://dexscreener.com/solana/fcensxyjfrsksz6tasuencsfgwkgkh6yurn1ammyhhzn\",\n      \"volume_1h_usd\": 1.05,\n      \"volume_24h_usd\": 763.83\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of results returned in the response. |\n| `results[].base_address` | The contract address of the base token in the trading pair. |\n| `results[].chain_id` | The identifier of the blockchain network hosting the pair. |\n| `results[].dex_id` | The identifier of the decentralized exchange protocol. |\n| `results[].price_usd` | The current price of the base token denominated in US dollars. |\n| `results[].liquidity_usd` | The total liquidity held in the trading pair pool in US dollars. |\n| `results[].volume_24h_usd` | The total trading volume in US dollars over the trailing 24 hours. |\n| `results[].buy_count_24h` | The number of buy trades executed over the trailing 24 hours. |\n| `results[].sell_count_24h` | The number of sell trades executed over the trailing 24 hours. |\n\n## Notes\n\n- Each query returns up to 20 matching trading pairs.\n- The chain parameter is optional; omitting it searches across all supported blockchains.\n- The keyword parameter accepts token names, ticker symbols, or token contract addresses.\n\n## Pricing\n\n$0.007209 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/dex-search",
+  "created_at": "2026-12-27T17:48:13.141Z"
+}

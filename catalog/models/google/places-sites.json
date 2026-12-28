@@ -1,0 +1,100 @@
+{
+  "name": "google/places-sites",
+  "display_name": "Google Places Sites Search",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Retrieve directories, guides, and place comparison results from the Google Places sites tab for a target search query.",
+  "tags": [
+    "api",
+    "google",
+    "search"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "search"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/places-sites"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "restaurants",
+        "description": "Parameter defines the query you want to search on Google's Places sites tab (e.g., restaurants in Lyon)."
+      },
+      "gl": {
+        "type": "string",
+        "example": "fr",
+        "description": "Parameter defines the country to use for the Google Places Sites search. It's a two-letter country code. (e.g., fr for France, de for Germany, or ie for Ireland). It defaults to fr. Google shows the Places sites tab only in the European Economic Area, Turkey, and some overseas territories. Head to the [Google Places Sites countries page](https://serpapi.com/google-places-sites-countries) for a full list of supported countries. **When location is set, it defaults to the country of the location, if Google shows the Places sites tab in that country.** **The country is chosen by this parameter alone, not by google_domain or uule.**"
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language to use for the Google Places Sites search. It's a two or three-letter language code. (e.g., en for English, es for Spanish, or fr for French), optionally followed by a two-letter or three-digit region code (e.g., en-gb for British English, or es-419 for Latin American Spanish). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages. When it is omitted, Google chooses the language, usually the main language of the country set by gl."
+      },
+      "lr": {
+        "type": "string",
+        "description": "Parameter defines one or multiple languages to limit the search to. It uses lang_{two-letter language code} to specify languages and \\ | as a delimiter. (e.g., lang_fr\\ | lang_de will only search French and German pages). Head to the [Google lr languages page](https://serpapi.com/google-lr-languages) for a full list of supported languages."
+      },
+      "tbs": {
+        "type": "string",
+        "description": "(to be searched) parameter defines advanced search parameters that aren't possible in the regular query field. (e.g., qdr:m for the results of the past month)."
+      },
+      "uds": {
+        "type": "string",
+        "description": "Parameter enables to filter search. It's a string provided by Google as a filter. uds values are provided under the section: filters with uds, q and serpapi_link values provided for each filter."
+      },
+      "nfpr": {
+        "type": "string",
+        "description": "Parameter defines the exclusion of results from an auto-corrected query when the original query is spelled wrong. It can be set to 1 to exclude these results, or 0 to include them (default). Note that this parameter may not prevent Google from returning results for an auto-corrected query if no other results are available."
+      },
+      "safe": {
+        "type": "string",
+        "description": "Parameter defines the level of filtering for adult content. It can be set to active or off, by default Google will blur explicit content."
+      },
+      "uule": {
+        "type": "string",
+        "description": "Parameter is the Google encoded location you want to use for the search. **uule and location parameters can't be used together.** **For consistent results with coordinates-based uule parameter, a matching gl parameter is required.** **Head to [UULE Generator](https://serpapi.com/tools/uule-generator) if you need to convert a location or GPS coordinates to uule parameter, and vice versa.**"
+      },
+      "start": {
+        "type": "string",
+        "description": "Parameter defines the result offset. It skips the given number of results. It's used for pagination. (e.g., 0 (default) is the first page of results, 10 is the 2nd page of results, 20 is the 3rd page of results, etc.)."
+      },
+      "filter": {
+        "type": "string",
+        "description": "Parameter defines if the filters for 'Similar Results' and 'Omitted Results' are on or off. It can be set to 1 (default) to enable these filters, or 0 to disable these filters."
+      },
+      "location": {
+        "type": "string",
+        "description": "Parameter defines from where you want the search to originate. If several locations match the location requested, we'll pick the most popular one. Head to the [/locations.json API](https://serpapi.com/locations-api) if you need more precise control. The location and uule parameters can't be used together. It is recommended to specify location at the city level in order to simulate a real user’s search. If location is omitted, the search may take on the location of the proxy. The location must be in a country where Google shows the Places sites tab (see gl)."
+      },
+      "google_domain": {
+        "type": "string",
+        "description": "Parameter defines the Google domain to use. It defaults to google.com. Head to the [Google domains page](https://serpapi.com/google-domains) for a full list of supported Google domains."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Google Places Sites Search API\n\nThis endpoint extracts search results from the Google Places sites tab, displaying local directories, booking platforms, and guide sites. It requires a search query and accepts regional parameters such as country code, language, and geographic coordinates. The response includes organic result links, snippets, category filters, and related search queries.\n\n## Use cases\n\n- Extract directory and review site rankings for local business categories.\n- Identify prominent booking and aggregator platforms across specific European regions.\n- Monitor domain visibility across regional guide and place comparison listings.\n- Collect query suggestions and category filters for regional market analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/places-sites\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"gl\": \"fr\", \"q\": \"restaurants\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the query you want to search on Google's Places sites tab (e.g., restaurants in Lyon). |\n| `location` | string | No | Parameter defines from where you want the search to originate. If several locations match the location requested, we'll pick the most popular one. Head to the [/locations.json API](https://serpapi.com/locations-api) if you need more precise control. The location and uule parameters can't be used together. It is recommended to specify location at the city level in order to simulate a real user’s search. If location is omitted, the search may take on the location of the proxy. The location must be in a country where Google shows the Places sites tab (see gl). |\n| `uule` | string | No | Parameter is the Google encoded location you want to use for the search. **uule and location parameters can't be used together.** **For consistent results with coordinates-based uule parameter, a matching gl parameter is required.** **Head to [UULE Generator](https://serpapi.com/tools/uule-generator) if you need to convert a location or GPS coordinates to uule parameter, and vice versa.** |\n| `google_domain` | string | No | Parameter defines the Google domain to use. It defaults to google.com. Head to the [Google domains page](https://serpapi.com/google-domains) for a full list of supported Google domains. |\n| `gl` | string | No | Parameter defines the country to use for the Google Places Sites search. It's a two-letter country code. (e.g., fr for France, de for Germany, or ie for Ireland). It defaults to fr. Google shows the Places sites tab only in the European Economic Area, Turkey, and some overseas territories. Head to the [Google Places Sites countries page](https://serpapi.com/google-places-sites-countries) for a full list of supported countries. **When location is set, it defaults to the country of the location, if Google shows the Places sites tab in that country.** **The country is chosen by this parameter alone, not by google_domain or uule.** |\n| `hl` | string | No | Parameter defines the language to use for the Google Places Sites search. It's a two or three-letter language code. (e.g., en for English, es for Spanish, or fr for French), optionally followed by a two-letter or three-digit region code (e.g., en-gb for British English, or es-419 for Latin American Spanish). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages. When it is omitted, Google chooses the language, usually the main language of the country set by gl. |\n| `lr` | string | No | Parameter defines one or multiple languages to limit the search to. It uses lang_{two-letter language code} to specify languages and \\ / as a delimiter. (e.g., lang_fr\\ / lang_de will only search French and German pages). Head to the [Google lr languages page](https://serpapi.com/google-lr-languages) for a full list of supported languages. |\n| `tbs` | string | No | (to be searched) parameter defines advanced search parameters that aren't possible in the regular query field. (e.g., qdr:m for the results of the past month). |\n| `safe` | string | No | Parameter defines the level of filtering for adult content. It can be set to active or off, by default Google will blur explicit content. |\n| `nfpr` | string | No | Parameter defines the exclusion of results from an auto-corrected query when the original query is spelled wrong. It can be set to 1 to exclude these results, or 0 to include them (default). Note that this parameter may not prevent Google from returning results for an auto-corrected query if no other results are available. |\n| `filter` | string | No | Parameter defines if the filters for 'Similar Results' and 'Omitted Results' are on or off. It can be set to 1 (default) to enable these filters, or 0 to disable these filters. |\n| `uds` | string | No | Parameter enables to filter search. It's a string provided by Google as a filter. uds values are provided under the section: filters with uds, q and serpapi_link values provided for each filter. |\n| `start` | string | No | Parameter defines the result offset. It skips the given number of results. It's used for pagination. (e.g., 0 (default) is the first page of results, 10 is the 2nd page of results, 20 is the 3rd page of results, etc.). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"filters\": [\n    {\n      \"link\": \"https://www.google.com/search?sca_esv=45582cf7a81fb0ed&gl=fr&sxsrf=AKL5yDgr9u4_cX2QsPx64epktPSF69-3mQ:1798396418305&q=Restaurants+%C3%A0+proximit%C3%A9+de+mo...\",\n      \"name\": \"À proximité de moi\",\n      \"parameters\": {\n        \"q\": \"Restaurants à proximité de moi\",\n        \"uds\": \"AE2AFgbf06ZzDvczg9XBG5Z3qflX_cqxV9uxgXw1c6x1T0USKRhzVuwAZaA9s89o2_TvlV4Ht7bf0AGXNEr22bF20AhqNQm3f6HvApx6vwqehmTKmZwgJJS8EVN_wnyAPGX7ljR1vPcxw_oVQ-grnqh49m8hm...\"\n      },\n      \"serpapi_link\": \"https://serpapi.com/search.json?device=desktop&engine=google_places_sites&gl=fr&google_domain=google.com&q=Restaurants+%C3%A0+proximit%C3%A9+de+moi&uds=AE2AF...\"\n    }\n  ],\n  \"organic_results\": [\n    {\n      \"about_page_link\": \"https://www.google.com/search/about-this-result?origin=www.google.com&req=ChdodHRwczovL3d3dy50aGVmb3JrLmZyLxIEGgIIABqgAxICCAEaAggBIgAqADIGCAESAmZyOgBCBAgBEAR...\",\n      \"about_page_serpapi_link\": \"https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&req_token=ChdodHRwczovL3d3dy50aGVmb3JrLmZyLxIEGgIIABqgAxICCAEaAggBIg...\",\n      \"about_this_result\": {\n        \"languages\": [\n          \"fr\"\n        ],\n        \"regions\": [\n          \"FR\"\n        ],\n        \"source\": {\n          \"description\": \"Avec TheFork : choisissez et réservez gratuitement dans les meilleurs restaurants de votre ville. Profitez aussi des promotions sur une sélection de ...\",\n          \"icon\": \"https://serpapi.com/images/i/iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y-mAAAAeFBMVEWC_26D_26F_2-G_2-H_2-A_W5dymY_oGElgF0MbVsfelw3lmBWwGV79W2E_25FqGIAVlkAWlkA...\",\n          \"source_info_link\": \"https://www.thefork.fr/\"\n        }\n      },\n      \"displayed_link\": \"https://www.thefork.fr\",\n      \"favicon\": \"https://serpapi.com/images/i/iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y-mAAAAeFBMVEWC_26D_26F_2-G_2-H_2-A_W5dymY_oGElgF0MbVsfelw3lmBWwGV79W2E_25FqGIAVlkAWlkA...\",\n      \"link\": \"https://www.thefork.fr/\",\n      \"position\": 1,\n      \"redirect_link\": \"https://www.google.com/url?opi=89978449&q=https://www.thefork.fr/&sa=U&ved=2ahUKEwilp7bdnPSYAxXgMjQIHQEhJ2EQFnoECCIQAQ&usg=AOvVaw1jOeXn5yh93hOlqCh1cAkd\",\n      \"snippet\": \"Avec TheFork : choisissez et réservez gratuitement dans les meilleurs restaurants de votre ville. Profitez aussi des promotions sur une sélection de ...\",\n      \"snippet_highlighted_words\": [\n        \"choisissez et réservez gratuitement dans les meilleurs restaurants de votre ville\"\n      ],\n      \"source\": \"thefork.fr\",\n      \"thumbnail\": \"https://serpapi.com/searches/6b315a013107b8e5c28847b3/images/uEel2CJ5ineRheDPEEyGsp8Wb5dUSSfkQyT5ia6yJ7Q.jpg\",\n      \"title\": \"TheFork - Réservez dans les meilleurs restaurants de ...\"\n    }\n  ],\n  \"pagination\": {\n    \"current\": 1,\n    \"next\": \"https://www.google.com/search?q=restaurants&sca_esv=45582cf7a81fb0ed&udm=local_cs&gl=fr&sxsrf=AKL5yDgr9u4_cX2QsPx64epktPSF69-3mQ:1798396418305&ei=Aloxa6WeEuD...\"\n  },\n  \"related_searches\": [\n    {\n      \"block_position\": 1,\n      \"link\": \"https://www.google.com/search?sca_esv=45582cf7a81fb0ed&udm=local_cs&gl=fr&sxsrf=AKL5yDgr9u4_cX2QsPx64epktPSF69-3mQ:1798396418305&q=Restaurants+%C3%A0+proximi...\",\n      \"query\": \"Restaurants à proximité de moi\",\n      \"serpapi_link\": \"https://serpapi.com/search.json?device=desktop&engine=google_places_sites&gl=fr&google_domain=google.com&q=Restaurants+%C3%A0+proximit%C3%A9+de+moi\"\n    }\n  ],\n  \"search_information\": {\n    \"organic_results_state\": \"Results for exact spelling\",\n    \"query_displayed\": \"restaurants\",\n    \"time_taken_displayed\": 0.28,\n    \"total_results\": 244000000\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:33:37 UTC\",\n    \"google_places_sites_url\": \"https://www.google.com/search?q=restaurants&gl=fr&udm=local_cs\",\n    \"id\": \"6b315a013107b8e5c28847b3\",\n    \"json_endpoint\": \"https://serpapi.com/searches/P5y2YngpDEUnIbxGChYq7AbxE1YvvdI1-uI1TUhK4KE/6b315a013107b8e5c28847b3.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/P5y2YngpDEUnIbxGChYq7AbxE1YvvdI1-uI1TUhK4KE/6b315a013107b8e5c28847b3.md\",\n    \"processed_at\": \"2026-12-27 18:33:37 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/P5y2YngpDEUnIbxGChYq7AbxE1YvvdI1-uI1TUhK4KE/6b315a013107b8e5c28847b3.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.8\n  },\n  \"search_parameters\": {\n    \"device\": \"desktop\",\n    \"engine\": \"google_places_sites\",\n    \"gl\": \"fr\",\n    \"google_domain\": \"google.com\",\n    \"q\": \"restaurants\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?device=desktop&engine=google_places_sites&gl=fr&google_domain=google.com&q=restaurants&start=10\",\n    \"next_link\": \"https://serpapi.com/search.json?device=desktop&engine=google_places_sites&gl=fr&google_domain=google.com&q=restaurants&start=10\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].title` | The title of the search result listing. |\n| `organic_results[].link` | The destination URL of the directory or guide page. |\n| `organic_results[].snippet` | A summary snippet describing the content of the target website. |\n| `organic_results[].position` | The display order rank of the result on the page. |\n| `organic_results[].source` | The name of the publishing domain or organization. |\n| `filters[].name` | The label text of an available category or location filter. |\n| `pagination.next` | The link to fetch the subsequent page of search results. |\n| `related_searches[].query` | The search term for an associated query recommendation. |\n\n## Notes\n\n- The Places sites tab is restricted to supported regions, primarily within the European Economic Area, Turkey, and select territories.\n- The location and uule parameters are mutually exclusive and cannot be supplied together.\n- Pagination is handled via the link provided in the pagination.next field when additional pages exist.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/places-sites",
+  "created_at": "2026-12-27T18:07:13.355Z"
+}

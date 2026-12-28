@@ -1,0 +1,60 @@
+{
+  "name": "crypto-market/governance-proposals",
+  "display_name": "Crypto Market DAO Governance Proposals",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List the latest 20 governance proposals from Snapshot, with filtering options for voting state and DAO space identifiers.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/governance-proposals"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "space": {
+        "type": "string",
+        "description": "One DAO's space on Snapshot, such as lido-snapshot.eth; leave it out for all."
+      },
+      "state": {
+        "type": "string",
+        "description": "State of the vote: active (default), closed, pending or all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.048)",
+    "formula_variables": [],
+    "reference_price": 0.048,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.048
+      }
+    ]
+  },
+  "readme": "# Crypto Market DAO Governance Proposals API\n\nThis endpoint returns recent governance proposals across Snapshot communities, including choices, vote tallies, and timelines. Requests can target a specific DAO space identifier or filter by voting phase. Omitting parameters returns the latest active proposals across all tracked spaces.\n\n## Use cases\n\n- Track active voting rounds across decentralized autonomous organizations.\n- Monitor voter participation and score totals for a specific DAO space identifier.\n- Aggregate proposal timelines and options for governance intelligence dashboards.\n- Review choices and final tallies on closed proposals.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/governance-proposals\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `space` | string | No | One DAO's space on Snapshot, such as lido-snapshot.eth; leave it out for all. |\n| `state` | string | No | State of the vote: active (default), closed, pending or all. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"governance_proposals\",\n  \"count\": 20,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"author_address\": \"0xF558f944153e3472d4b7Fc9d56e5a15175dB86Aa\",\n      \"choices\": [\n        \"Yes, use treasury to purchase a node\"\n      ],\n      \"collected_at\": \"2026-12-27T18:13:46+00:00\",\n      \"end_at\": \"2026-12-30T11:59:59+00:00\",\n      \"platform\": \"crypto_market\",\n      \"proposal_id\": \"0x76eb434d5c3128a9d7566b3379cb4b6dba34525edeb3a123af73eeb8cef8fb97\",\n      \"rank\": 1,\n      \"scores_total\": 21,\n      \"space_id\": \"psqnft.eth\",\n      \"space_name\": \"Pancake Squad Nft\",\n      \"start_at\": \"2026-12-27T12:31:53+00:00\",\n      \"state\": \"active\",\n      \"title\": \"ZeroFI Node\",\n      \"url\": \"https://snapshot.box/#/s:psqnft.eth/proposal/0x76eb434d5c3128a9d7566b3379cb4b6dba34525edeb3a123af73eeb8cef8fb97\",\n      \"vote_count\": 5\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of proposals returned in the response. |\n| `results[].proposal_id` | The unique hexadecimal identifier of the proposal. |\n| `results[].space_id` | The domain or ENS identifier for the DAO space on Snapshot. |\n| `results[].space_name` | The display name of the DAO space. |\n| `results[].title` | The title of the governance proposal. |\n| `results[].choices[]` | The available voting options offered for the proposal. |\n| `results[].state` | The current voting phase of the proposal, such as active, closed, or pending. |\n| `results[].scores_total` | The aggregated score or voting weight cast across all choices. |\n| `results[].vote_count` | The number of individual votes submitted on the proposal. |\n| `results[].end_at` | The ISO 8601 timestamp marking the conclusion of the voting period. |\n\n## Notes\n\n- The state parameter accepts active, closed, pending, or all, with active as the default value.\n- Provide an ENS domain or space identifier in the space parameter to limit results to a single organization.\n- Each query returns up to 20 proposals.\n\n## Pricing\n\n$0.048 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/governance-proposals",
+  "created_at": "2026-12-27T17:48:41.254Z"
+}

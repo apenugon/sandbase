@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/topic-search",
+  "display_name": "Bilibili Topic Search",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Search for Bilibili community topics using a keyword. Returns up to 20 matching topic records with their IDs, descriptions, view counts, and discussion counts.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/topic-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "原神",
+        "description": "Search term, up to 100 characters, usually in Chinese. One call returns up to 20 topics."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.035979)",
+    "formula_variables": [],
+    "reference_price": 0.035979,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.035979
+      }
+    ]
+  },
+  "readme": "# Bilibili Topic Search API\n\nThis endpoint retrieves topic records matching a submitted search query on Bilibili. It requires a keyword string of up to 100 characters, typically in Chinese. Each result provides topic identifiers, metadata, engagement metrics, and web URLs.\n\n## Use cases\n\n- Find topic IDs to query topic details or activity streams in downstream endpoints.\n- Monitor discussion activity and view counts for specific community tags.\n- Identify related topics surrounding a specific video game, anime, or brand name.\n- Compare audience engagement metrics across competing community subjects.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/topic-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"原神\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search term, up to 100 characters, usually in Chinese. One call returns up to 20 topics. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"topic_search\",\n  \"count\": 14,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"description\": \"重要的事情说三遍！原神原神原神！原神启动！\",\n      \"discussion_count\": 790175,\n      \"id\": \"61457\",\n      \"name\": \"原神原神原神\",\n      \"platform\": \"bilibili\",\n      \"url\": \"https://www.bilibili.com/v/topic/detail/?topic_id=61457\",\n      \"view_count\": 321268564\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of topic records returned in the response. |\n| `results[].id` | Unique numeric identifier for the topic. |\n| `results[].name` | Display title of the topic. |\n| `results[].description` | Summary or explanatory text displayed on the topic page. |\n| `results[].discussion_count` | Total count of discussions associated with the topic. |\n| `results[].view_count` | Total count of views accumulated by the topic. |\n| `results[].url` | Direct web link to the topic detail page on Bilibili. |\n\n## Notes\n\n- The keyword parameter supports up to 100 characters, usually in Chinese.\n- Each request returns at most 20 topic entries.\n- Search matching is loose, so verify the topic name in the results for exact relevance.\n- The returned topic id values can be used in topic info and dynamic feed requests.\n\n## Pricing\n\n$0.035979 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/topic-search",
+  "created_at": "2026-12-27T17:46:36.772Z"
+}

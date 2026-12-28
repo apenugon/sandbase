@@ -1,0 +1,19 @@
+# Booking API: 3 endpoints with pricing and code examples
+
+Call 3 Booking endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`booking/prices`](../models/booking/prices.md) | Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates. | from $0.002084 per run, depending on parameters |
+| [`booking/profile`](../models/booking/profile.md) | Look up profile information, facilities, guest ratings, and location data for a single accommodation using its property URL. | from $0.002084 per run, depending on parameters |
+| [`booking/reviews`](../models/booking/reviews.md) | List guest reviews, scores, and stay details for a specific Booking.com property using its hotel page URL. | from $0.002084 to $0.01042 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "booking/prices", "url": "https://www.booking.com/hotel/jp/park-hyatt-tokyo.html"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

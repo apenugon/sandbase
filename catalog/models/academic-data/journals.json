@@ -1,0 +1,63 @@
+{
+  "name": "academic-data/journals",
+  "display_name": "Academic Data Journal Directory",
+  "type": "api",
+  "vendor": "Academic Data",
+  "vendor_slug": "academic-data",
+  "description": "Search academic journals by title keywords to retrieve ISSN numbers, issuing organizations, and DOI counts.",
+  "tags": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/academic-data/journals"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "nature",
+        "description": "Words from the journal title, such as Nature."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Academic Data Journal Directory API\n\nThis endpoint searches a directory of academic journals matching title keywords. It returns up to 20 journal records per page, including journal titles, ISSN lists, and registered document counts. Users provide a search keyword and an optional pagination token to advance through results.\n\n## Use cases\n\n- Find standard ISSN codes for an academic journal by searching its title.\n- Retrieve journal output volumes and counts of assigned DOIs.\n- Look up the organization or imprint associated with a given academic journal.\n- Gather ISSN identifiers to feed into downstream paper search endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/academic-data/journals\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"nature\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words from the journal title, such as Nature. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"journals\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.mZF1eXx1w9aKxaJ2V2m8IhqjBrQHIbxRdTKCvyY7hrGt1nVta14vsF99my9i6OFE2wno3Y9pWt8UGp968NPEQQy_Bbd1cy8iYo_04Xh64N-zOky1vfCRj1DC2TdlgzHaNmZZo2NR8kfqZUfbqAVI7RCTV...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"academic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Metadata provided by Crossref (https://www.crossref.org); abstracts and full text excluded.\",\n      \"backfile_dois_count\": 0,\n      \"collected_at\": \"2026-12-27T14:44:34+00:00\",\n      \"current_dois_count\": 0,\n      \"issn_list\": [],\n      \"license\": \"public_metadata\",\n      \"open_references_ratio\": 0,\n      \"platform\": \"academic_data\",\n      \"publisher\": \"Springer Science and Business Media LLC\",\n      \"rank\": 1,\n      \"source\": \"crossref\",\n      \"subjects\": [],\n      \"title\": \"NatureJobs\",\n      \"total_count\": 291,\n      \"total_dois_count\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of journal records returned in the current response. |\n| `next_page_token` | Token passed into the next request to fetch the subsequent page of results. |\n| `pagination.has_more` | Indicates whether additional result pages are available. |\n| `results[].title` | Title of the academic journal. |\n| `results[].publisher` | Organization that distributes or issues the journal. |\n| `results[].issn_list[]` | International Standard Serial Number assigned to the journal. |\n| `results[].total_dois_count` | Total count of Digital Object Identifiers cataloged for this journal. |\n| `results[].current_dois_count` | Count of DOIs registered for recently issued content. |\n| `results[].open_references_ratio` | Fraction of reference entries in the journal that are open to the public. |\n\n## Notes\n\n- Omit page_token on the initial request, then pass the next_page_token value from the response into page_token to access the following page.\n- Each successful request returns up to 20 journals.\n- When reaching the final page of results, next_page_token is absent and pagination.has_more is false.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/academic-data/journals",
+  "created_at": "2026-12-27T12:42:52.111Z"
+}

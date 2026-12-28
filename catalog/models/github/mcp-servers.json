@@ -1,0 +1,56 @@
+{
+  "name": "github/mcp-servers",
+  "display_name": "GitHub MCP Server Directory",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "List Model Context Protocol (MCP) servers cataloged in the GitHub registry using cursor-based page tokens.",
+  "tags": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/mcp-servers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# GitHub MCP Server Directory API\n\nThis endpoint returns entries from the GitHub registry of Model Context Protocol (MCP) servers, including repository details, star counts, programming languages, and version tags. Callers can provide an optional page token to navigate through the directory. Each call outputs a batch of server records along with pagination metadata.\n\n## Use cases\n\n- Identify popular MCP servers ranked by star count for AI agent integrations.\n- Track primary programming languages and topic tags across available MCP implementations.\n- Inspect open-source licenses and version numbers across cataloged server tools.\n- Compile a searchable directory of external MCP server repositories and documentation URLs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/mcp-servers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"mcp_servers\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.8uhGmYkq9hoFwY36aEk7dgt7OMroBhCI0fMlRO4MMYLBqLqAvaB3VNv3IJ56-ueOn-vhAw-jVeBd1AI7fOLqGkU6mgNQt_AuTeh6EA-8A4dEeZ2daZ2eYmASeldd5UIFrwAsoGwYwCBpaAUfa_JVmL5cY...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"github\",\n  \"results\": [\n    {\n      \"description\": \"Convert various file formats (PDF, Word, Excel, images, audio) to Markdown.\",\n      \"display_name\": \"Markitdown\",\n      \"full_name\": \"microsoft/markitdown\",\n      \"id\": \"888092115\",\n      \"language\": \"Python\",\n      \"license\": \"MIT License\",\n      \"owner_avatar_url\": \"https://avatars.githubusercontent.com/u/6154722?v=4\",\n      \"platform\": \"github\",\n      \"rank\": 1,\n      \"star_count\": 204755,\n      \"topics\": [\n        \"langchain\"\n      ],\n      \"updated_at\": \"2026-12-14T08:12:46+00:00\",\n      \"url\": \"https://github.com/microsoft/markitdown\",\n      \"version\": \"1.0.0\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].display_name` | The human-readable name of the MCP server. |\n| `results[].full_name` | The owner and repository name on GitHub. |\n| `results[].description` | A summary of the server's functionality. |\n| `results[].star_count` | The total number of stars awarded to the repository. |\n| `results[].language` | The primary programming language used in the repository. |\n| `results[].license` | The software license applied to the project. |\n| `results[].topics[]` | A topic tag categorized under the repository. |\n| `results[].version` | The release version identifier of the MCP server. |\n| `next_page_token` | The pagination token to supply in the subsequent request to retrieve the next page. |\n\n## Notes\n\n- Omit page_token to retrieve the first page of results.\n- Pass next_page_token directly as page_token in the next call to step through records.\n- The last page of results contains no next_page_token value and sets pagination.has_more to false.\n- Each response page returns up to 30 server records.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/mcp-servers",
+  "created_at": "2026-12-27T13:07:41.803Z"
+}

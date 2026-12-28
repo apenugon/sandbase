@@ -1,0 +1,64 @@
+{
+  "name": "douyin/trending-history",
+  "display_name": "Douyin Trending List History",
+  "type": "api",
+  "vendor": "Douyin",
+  "vendor_slug": "douyin",
+  "description": "Retrieve historical trending topics, rankings, and popularity metrics from Douyin leaderboards over a specified lookback window.",
+  "tags": [
+    "api",
+    "douyin",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "douyin",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douyin/trending-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "board": {
+        "type": "string",
+        "description": "Board to read: hotspot (default), entertainment, social or challenge."
+      },
+      "hours": {
+        "type": "integer",
+        "description": "For trending_history: how many hours to look back, from 1 to 168 (default 24)."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Douyin Trending List History API\n\nThis endpoint returns historical trending topics from Douyin along with their peak rankings and active timeframes. Callers can filter by specific board categories such as hotspot, entertainment, social, or challenge, and set a historical lookback window between 1 and 168 hours.\n\n## Use cases\n\n- Track the lifespan and peak ranking of viral topics on Douyin.\n- Analyze topic popularity scores across entertainment and challenge boards.\n- Monitor when news keywords enter and exit the trending lists.\n- Review trending leaderboard shifts over historical windows of up to seven days.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douyin/trending-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board` | string | No | Board to read: hotspot (default), entertainment, social or challenge. |\n| `hours` | integer | No | For trending_history: how many hours to look back, from 1 to 168 (default 24). |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_history\",\n  \"count\": 160,\n  \"platform\": \"douyin\",\n  \"results\": [\n    {\n      \"best_rank\": 1,\n      \"board\": \"hotspot\",\n      \"first_seen_at\": \"2026-12-26T15:01:35+00:00\",\n      \"is_on_board\": false,\n      \"keyword\": \"王楚钦2:1击败向鹏\",\n      \"last_seen_at\": \"2026-12-27T04:09:28+00:00\",\n      \"peak_hot_value\": 12098406,\n      \"platform\": \"douyin\",\n      \"snapshot_count\": 104\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action type executed for the query. |\n| `count` | The total number of trending topic records returned. |\n| `results[].keyword` | The text or title of the trending topic. |\n| `results[].board` | The board category where the topic was recorded. |\n| `results[].best_rank` | The highest leaderboard position attained by the topic during the selected period. |\n| `results[].first_seen_at` | The ISO 8601 timestamp when the topic was first observed on the board. |\n| `results[].last_seen_at` | The ISO 8601 timestamp when the topic was last observed on the board. |\n| `results[].is_on_board` | Indicates whether the topic is actively present on the board at the time of the query. |\n| `results[].peak_hot_value` | The maximum hotness score reached by the topic. |\n| `results[].snapshot_count` | The number of individual leaderboard snapshots where this topic appeared. |\n\n## Notes\n\n- The hours parameter accepts an integer between 1 and 168, defaulting to 24 hours.\n- Allowed board values are hotspot, entertainment, social, and challenge.\n- The limit parameter restricts the total number of items returned in the response array.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douyin/trending-history",
+  "created_at": "2026-12-27T12:55:06.911Z"
+}

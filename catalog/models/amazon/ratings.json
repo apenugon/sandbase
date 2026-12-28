@@ -1,0 +1,63 @@
+{
+  "name": "amazon/ratings",
+  "display_name": "Amazon Product Rating Summary",
+  "type": "api",
+  "vendor": "Amazon",
+  "vendor_slug": "amazon",
+  "description": "Look up product ratings, star distributions, and review feedback summaries for an Amazon product using its URL or ASIN.",
+  "tags": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon/ratings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.amazon.com/dp/B0CGCMS31N",
+        "description": "An Amazon product link on any of the 21 stores product_stock takes, such as https://www.amazon.com/dp/B0CGCMS31N, or a 10-character ASIN with the store in domain."
+      },
+      "domain": {
+        "type": "string",
+        "description": "The store for a bare ASIN, written as in product_stock; amazon.com when left out. Supported sites: amazon.com, amazon.ca, amazon.com.mx, amazon.com.br, amazon.in, amazon.co.jp, amazon.com.au, amazon.de, amazon.es, amazon.co.uk, amazon.fr, amazon.it, amazon.nl, amazon.ae, amazon.sg, amazon.se, amazon.pl, amazon.com.be, amazon.com.tr, amazon.sa, amazon.ie."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Amazon Product Rating Summary API\n\nThis endpoint retrieves average scores, total rating counts, and percentage breakdowns across star ratings for Amazon items. It also extracts AI review summaries and topic sentiments when available on the product page. Requests require an Amazon product URL or a 10-character ASIN with an optional store domain.\n\n## Use cases\n\n- Track star distribution trends across competing items in a product catalog.\n- Extract customer feedback themes and topic sentiment scores for market research.\n- Identify product quality issues by monitoring low-star rating percentages.\n- Display review counts and average rating scores inside external inventory dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon/ratings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.amazon.com/dp/B0CGCMS31N\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An Amazon product link on any of the 21 stores product_stock takes, such as https://www.amazon.com/dp/B0CGCMS31N, or a 10-character ASIN with the store in domain. |\n| `domain` | string | No | The store for a bare ASIN, written as in product_stock; amazon.com when left out. Supported sites: amazon.com, amazon.ca, amazon.com.mx, amazon.com.br, amazon.in, amazon.co.jp, amazon.com.au, amazon.de, amazon.es, amazon.co.uk, amazon.fr, amazon.it, amazon.nl, amazon.ae, amazon.sg, amazon.se, amazon.pl, amazon.com.be, amazon.com.tr, amazon.sa, amazon.ie. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ratings\",\n  \"platform\": \"amazon\",\n  \"results\": {\n    \"ai_summary\": \"Customers consider this phone case a great quality product that provides good protection, works well, and is reliable, and they love the color. Some find it ...\",\n    \"asin\": \"B0CGCMS31N\",\n    \"collected_at\": \"2026-12-27T14:47:00+00:00\",\n    \"platform\": \"amazon\",\n    \"rating\": 4.5,\n    \"rating_count\": 10830,\n    \"rating_distribution\": {\n      \"1\": 6,\n      \"2\": 2,\n      \"3\": 5,\n      \"4\": 9,\n      \"5\": 78\n    },\n    \"rating_scale\": 5,\n    \"review_topics\": [\n      \"quality\"\n    ],\n    \"review_topics_detail\": [\n      {\n        \"keyword\": \"quality\",\n        \"mention_count\": 1051,\n        \"positive_count\": 883,\n        \"sentiment\": \"positive\",\n        \"summary\": \"Customers consider this a great phone case and love its quality.\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.rating` | Average product rating score on a scale from 0 to 5. |\n| `results.rating_count` | Total count of customer ratings submitted for the product. |\n| `results.rating_distribution` | Whole-percentage share of ratings assigned to each star level from 1 to 5. |\n| `results.ai_summary` | Platform-generated text summary of customer reviews. |\n| `results.review_topics[]` | Keyword or theme frequently cited across customer reviews. |\n| `results.review_topics_detail[].keyword` | Specific topic name referenced in the review breakdown. |\n| `results.review_topics_detail[].mention_count` | Number of times customers referenced the topic in reviews. |\n| `results.review_topics_detail[].sentiment` | Overall sentiment classification assigned to the topic. |\n| `results.review_topics_detail[].summary` | Text explanation describing customer consensus on the topic. |\n\n## Notes\n\n- Accepts either a full Amazon product URL or a 10-character ASIN.\n- Defaults to amazon.com when using a bare ASIN and the domain field is omitted.\n- AI summary and topic breakdown fields appear only when available on the source listing.\n- Queries for nonexistent products return an empty result.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon/ratings",
+  "created_at": "2026-12-27T12:44:22.122Z"
+}

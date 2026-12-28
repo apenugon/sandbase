@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/user-saved-pins",
+  "display_name": "Pinterest User Saved Pins",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Retrieve pins saved by a specific Pinterest user profile. Provide a username to fetch pin details, board associations, media links, and engagement counts.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/user-saved-pins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "bhg",
+        "description": "The username from the profile link pinterest.com/<username>/, with or without a leading @."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest User Saved Pins API\n\nThis endpoint returns a paginated list of pins saved by a given Pinterest account. You provide the profile username and an optional pagination token. The response delivers full pin metadata, including associated boards, source URLs, titles, descriptions, and media assets.\n\n## Use cases\n\n- Monitor visual curation patterns and topic interests for specific creator accounts.\n- Collect external links and domains referenced across an account's saved items.\n- Track engagement metrics like repins and reaction counts on curated pins over time.\n- Archive high-resolution image URLs and descriptions saved by a target profile.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/user-saved-pins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"bhg\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The username from the profile link pinterest.com/<username>/, with or without a leading @. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_saved_pins\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.gfX2Rq5jK0jZt_mwLNGXzGhP2usq30t0HcIHTO8g5EYas-5KG7ZcqgLpJimVLXOKBwGyG1pAbsRf_RXlNbiTZaSkWpgu9rQvTbYPJObJ5fikhMrmwDU9AeLSVHYxQLM828WMuGHcsh5-rYU6F2mEtpIHu...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"alt_text\": \"Do Pine Needles Really Make Your Soil More Acidic? Here’s What Actually Happens\",\n      \"author_avatar_url\": \"https://i.pinimg.com/140x140_RS/dc/db/ab/dcdbabbba3cbf862112575b69ae233e7.jpg\",\n      \"author_id\": \"56787782709805180\",\n      \"author_is_verified\": true,\n      \"author_name\": \"Better Homes and Gardens\",\n      \"author_url\": \"https://www.pinterest.com/bhg/\",\n      \"author_username\": \"bhg\",\n      \"board_id\": \"56787713990347343\",\n      \"board_name\": \"Gardening Tips & Trends\",\n      \"board_url\": \"https://www.pinterest.com/bhg/gardening-tips-trends/\",\n      \"collected_at\": \"2026-12-27T18:15:06+00:00\",\n      \"dominant_color\": \"#746d3f\",\n      \"external_link\": \"https://www.bhg.com/mulching-with-pine-needles-12262830?utm_campaign=bhg_6b3152284a6bd90001fc1625&utm_content=verticalimage&utm_medium=social&utm_source=pint...\",\n      \"has_shop_product\": false,\n      \"height\": 1501,\n      \"id\": \"56787645306219928\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/41/7f/9d/417f9d5ad45c13b3974834bbcbdef245.jpg\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/41/7f/9d/417f9d5ad45c13b3974834bbcbdef245.jpg\"\n      ],\n      \"is_ad\": false,\n      \"is_repost\": false,\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2026-12-27T18:00:09+00:00\",\n      \"rank\": 1,\n      \"reaction_count\": 0,\n      \"repin_count\": 1,\n      \"save_count\": 1,\n      \"source_domain\": \"bhg.com\",\n      \"text\": \"Find out whether pine needle mulch increases soil acidity and the benefits of using pine needles for mulch in your garden.\",\n      \"thread_id\": \"4159488250794375168\",\n      \"title\": \"Do Pine Needles Really Make Your Soil More Acidic? Here’s What Actually Happens\",\n      \"url\": \"https://www.pinterest.com/pin/56787645306219928/\",\n      \"width\": 1000\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of pins returned in the current response page. |\n| `next_page_token` | Token used to retrieve the next page of saved pins. |\n| `pagination.has_more` | Boolean flag indicating whether more pages of pins are available. |\n| `results[].id` | Unique numeric identifier of the pin. |\n| `results[].title` | Headline title of the saved pin. |\n| `results[].text` | Descriptive text or caption accompanying the pin. |\n| `results[].board_name` | Name of the board where the pin is organized. |\n| `results[].image_url` | Direct URL to the primary image file for the pin. |\n| `results[].external_link` | Outbound link attached to the pin pointing to the original web page. |\n| `results[].repin_count` | Total count of times other accounts have saved or repinned the pin. |\n\n## Notes\n\n- The username parameter accepts handle strings with or without a leading '@' symbol.\n- Pagination uses the next_page_token from the prior result set passed into page_token on subsequent requests.\n- The results array returns empty when the account has no saved pins or when the profile is inaccessible.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/user-saved-pins",
+  "created_at": "2026-12-27T17:36:50.155Z"
+}

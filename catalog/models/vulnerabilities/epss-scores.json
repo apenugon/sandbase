@@ -1,0 +1,75 @@
+{
+  "name": "vulnerabilities/epss-scores",
+  "display_name": "Vulnerabilities EPSS Scores",
+  "type": "api",
+  "vendor": "Vulnerabilities",
+  "vendor_slug": "vulnerabilities",
+  "description": "Look up Exploit Prediction Scoring System (EPSS) scores and percentiles for an array of up to 50 CVE identifiers.",
+  "tags": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "vulnerabilities",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vulnerabilities/epss-scores"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "targets"
+    ],
+    "properties": {
+      "date": {
+        "type": "string",
+        "description": "Which day's scores to read, YYYY-MM-DD, not before 2021-04-14. Leave it out for the latest day."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows."
+      },
+      "targets": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "CVE-2021-44228",
+          "CVE-2024-3094"
+        ],
+        "description": "Up to 50 different CVE IDs, as an array. Each CVE is charged; those without a score are listed in missed and not charged."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001249 * Math.max(1.0, len(params.targets ?? []) * 1.0))",
+    "formula_variables": [
+      "params.targets"
+    ],
+    "reference_price": 0.001249,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001249
+      }
+    ]
+  },
+  "readme": "# Vulnerabilities EPSS Scores API\n\nThis endpoint returns Exploit Prediction Scoring System (EPSS) probability scores and percentiles for specified vulnerability IDs. Pass an array of up to 50 CVE identifiers along with an optional historical date. When omitted, the endpoint delivers scores for the most recent day on record.\n\n## Use cases\n\n- Prioritize vulnerability remediation queues based on exploit likelihood scores.\n- Track historical exploit probability changes for specific CVEs across distinct dates.\n- Filter software dependencies by percentile rank to highlight critical exposures.\n- Incorporate exploit probability indicators into internal security triage workflows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vulnerabilities/epss-scores\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"targets\": [\"CVE-2021-44228\", \"CVE-2024-3094\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `targets` | array<string> | Yes | Up to 50 different CVE IDs, as an array. Each CVE is charged; those without a score are listed in missed and not charged. |\n| `date` | string | No | Which day's scores to read, YYYY-MM-DD, not before 2021-04-14. Leave it out for the latest day. |\n| `limit` | integer | No | The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"epss_scores\",\n  \"count\": 2,\n  \"platform\": \"vulnerabilities\",\n  \"results\": [\n    {\n      \"attribution\": \"EPSS scores provided by FIRST.org Exploit Prediction Scoring System (https://www.first.org/epss).\",\n      \"collected_at\": \"2026-12-27T14:59:19+00:00\",\n      \"cve_id\": \"CVE-2021-44228\",\n      \"epss_percentile\": 1,\n      \"epss_score\": 0.99999,\n      \"license\": \"FIRST-EPSS-Public\",\n      \"platform\": \"vulnerabilities\",\n      \"rank\": 1,\n      \"score_date\": \"2026-12-27\",\n      \"source\": \"epss\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of vulnerability score records returned in the response. |\n| `results[].cve_id` | The standard Common Vulnerabilities and Exposures identifier. |\n| `results[].epss_score` | The probability score estimating the likelihood of exploitation activity. |\n| `results[].epss_percentile` | The relative percentile rank of the score compared to all other scored vulnerabilities. |\n| `results[].score_date` | The date associated with the generated EPSS score in YYYY-MM-DD format. |\n| `results[].rank` | The position of the record within the output list. |\n| `results[].collected_at` | The ISO 8601 timestamp indicating when the score data was gathered. |\n| `results[].attribution` | The required attribution text credit for the score provider. |\n\n## Notes\n\n- The targets array accepts up to 50 distinct CVE identifiers per request.\n- The date parameter must follow the YYYY-MM-DD format and cannot precede 2021-04-14.\n- Queried identifiers that do not possess an active score are excluded from the results array.\n\n## Pricing\n\n$0.001249 per item in `targets`. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vulnerabilities/epss-scores",
+  "created_at": "2026-12-27T14:37:05.505Z"
+}

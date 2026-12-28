@@ -1,0 +1,59 @@
+{
+  "name": "package-registry/docker-image",
+  "display_name": "Package Registry Docker Image Details",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "Look up metadata, popularity metrics, and lifecycle timestamps for a specific public Docker Hub repository using its image name or URL.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/docker-image"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "repository"
+    ],
+    "properties": {
+      "repository": {
+        "type": "string",
+        "example": "grafana/grafana",
+        "description": "Docker Hub image such as grafana/grafana; official images can be written as just nginx. A hub.docker.com link also works. An image that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Package Registry Docker Image Details API\n\nThis endpoint retrieves metadata for a single public Docker Hub repository, including pull counts, star counts, descriptions, and modification timestamps. Provide a repository slug such as 'grafana/grafana', an official name like 'nginx', or a direct Docker Hub URL. Nonexistent repositories yield an empty result.\n\n## Use cases\n\n- Audit public container adoption by tracking pull counts and star ratings.\n- Verify repository availability and active status prior to running containers.\n- Display container summaries and links within developer portals or internal software catalogs.\n- Inspect modification timestamps to identify unmaintained or outdated third-party images.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/docker-image\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"repository\": \"grafana/grafana\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `repository` | string | Yes | Docker Hub image such as grafana/grafana; official images can be written as just nginx. A hub.docker.com link also works. An image that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"docker_image\",\n  \"platform\": \"package_registry\",\n  \"results\": {\n    \"attribution\": \"Public repository metadata from Docker Hub v2 API (https://hub.docker.com/v2/).\",\n    \"content_types\": [\n      \"image\"\n    ],\n    \"created_at\": \"2015-02-06T09:29:43+00:00\",\n    \"description\": \"The official Grafana docker container\",\n    \"is_automated\": false,\n    \"is_private\": false,\n    \"license\": \"Public-Registry-Metadata\",\n    \"name\": \"grafana\",\n    \"namespace\": \"grafana\",\n    \"platform\": \"package_registry\",\n    \"pull_count\": 5441042445,\n    \"repository\": \"grafana/grafana\",\n    \"repository_type\": \"image\",\n    \"source\": \"docker_hub\",\n    \"star_count\": 3602,\n    \"status\": \"active\",\n    \"updated_at\": \"2026-12-25T02:07:22+00:00\",\n    \"url\": \"https://hub.docker.com/r/grafana/grafana\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.repository` | The full repository identifier on Docker Hub. |\n| `results.description` | A summary text describing the container image. |\n| `results.pull_count` | The total count of image downloads. |\n| `results.star_count` | The total count of stars awarded by Docker Hub users. |\n| `results.status` | The operational state of the repository, such as active. |\n| `results.created_at` | The ISO 8601 timestamp indicating when the repository was first registered. |\n| `results.updated_at` | The ISO 8601 timestamp of the most recent modification. |\n| `results.url` | The direct web link to the repository on Docker Hub. |\n\n## Notes\n\n- Accepts official image names such as 'nginx', namespaced paths like 'grafana/grafana', or full hub.docker.com URLs.\n- Returns an empty result object when the specified image is not found.\n- Output includes license and attribution metadata that must accompany redistributed data.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/docker-image",
+  "created_at": "2026-12-27T13:22:06.659Z"
+}

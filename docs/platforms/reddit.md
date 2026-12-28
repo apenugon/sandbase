@@ -1,6 +1,6 @@
-# Reddit API: 37 endpoints with pricing and code examples
+# Reddit API: 38 endpoints with pricing and code examples
 
-Call 37 Reddit endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 38 Reddit endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 2 endpoints with a shared daily allowance](../browse/free-quota.md#quota-reddit) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
@@ -30,6 +30,7 @@ Call 37 Reddit endpoints through SandBase with one API key: no separate account,
 | [`reddit/app/user-posts`](../models/reddit/app/user-posts.md) | Returns a list of posts submitted by a specified Reddit user. Results can be sorted by new, top, hot, or controversial order with optional… | $0.001 per call |
 | [`reddit/app/user-profile`](../models/reddit/app/user-profile.md) | Returns detailed profile information for a specified Reddit app user by username. Supports an optional flag to clean and format the output… | $0.001 per call |
 | [`reddit/app/user-trophies`](../models/reddit/app/user-trophies.md) | Returns a list of public trophies and achievements for a specified Reddit account. Users can supply a username and optionally request… | $0.001 per call |
+| [`reddit/painpoint`](../models/reddit/painpoint.md) | Get pain point keywords, sentiment counts, and source discussions for any topic or product keyword on Reddit. | from $0.108 to $0.324 per run, depending on parameters |
 | [`reddit/post`](../models/reddit/post.md) | Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON. | about $0.0005 per call |
 | [`reddit/post-comments`](../models/reddit/post-comments.md) | List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment). Replies carry the parentId of the comment they… | about $0.0006 per call |
 | [`reddit/post-transcript`](../models/reddit/post-transcript.md) | Extract the spoken transcript from a Reddit video post by URL. | about $0.0012 per call |

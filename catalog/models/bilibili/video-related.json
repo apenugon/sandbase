@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/video-related",
+  "display_name": "Bilibili Related Videos",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve recommended and related videos for a given Bilibili video URL or BV ID.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/video-related"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.bilibili.com/video/BV1uv411q7Mv",
+        "description": "A Bilibili video link such as https://www.bilibili.com/video/<BV ID>, or the BV ID itself. All related videos come back in one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Bilibili Related Videos API\n\nThis endpoint extracts related video recommendations linked to a specific Bilibili video. Users provide a complete video URL or a standalone BV identifier. It returns video metadata, author profiles, and engagement statistics such as views, coins, and likes.\n\n## Use cases\n\n- Discover content clusters and topic trends related to a specific video.\n- Build recommendation trees by traversing related video networks.\n- Analyze competitor audience engagement across similar video topics.\n- Track similar video metrics and interaction rates for market research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/video-related\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.bilibili.com/video/BV1uv411q7Mv\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Bilibili video link such as https://www.bilibili.com/video/<BV ID>, or the BV ID itself. All related videos come back in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video_related\",\n  \"count\": 40,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"aid\": \"116936507661670\",\n      \"author_avatar_url\": \"https://i1.hdslb.com/bfs/face/564c0c3df85b10c75dca6c1bb9270f5425eada44.jpg\",\n      \"author_id\": \"3546666407824093\",\n      \"author_name\": \"小小的阿依\",\n      \"author_url\": \"https://space.bilibili.com/3546666407824093\",\n      \"category\": \"沙盒类\",\n      \"category_id\": \"2078\",\n      \"cid\": \"40051803394\",\n      \"coin_count\": 26,\n      \"comment_count\": 54,\n      \"danmaku_count\": 7,\n      \"duration_sec\": 44,\n      \"duration_seconds\": 44,\n      \"duration_text\": \"0:44\",\n      \"favorite_count\": 1016,\n      \"id\": \"BV1mnNo6XEyU\",\n      \"ip_location\": \"山东\",\n      \"is_original\": false,\n      \"like_count\": 1013,\n      \"part_count\": 1,\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-07-17T17:34:04+00:00\",\n      \"share_count\": 14,\n      \"thumbnail_url\": \"https://i1.hdslb.com/bfs/archive/083a3018bbae1b194e22d551cf0f97bbf0d941ce.jpg\",\n      \"title\": \"梦想小镇|便利店\",\n      \"url\": \"https://www.bilibili.com/video/BV1mnNo6XEyU\",\n      \"view_count\": 26557\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of related videos returned in the response. |\n| `results[].id` | The unique BV string identifier of the related video. |\n| `results[].title` | The title of the related video. |\n| `results[].url` | The direct web link to the related video. |\n| `results[].author_name` | The display name of the creator. |\n| `results[].view_count` | The total count of video views. |\n| `results[].danmaku_count` | The number of timed on-screen comments attached to the video. |\n| `results[].coin_count` | The total number of platform coins awarded to the video. |\n| `results[].posted_at` | The ISO timestamp indicating when the video became available. |\n\n## Notes\n\n- Accepts either a full Bilibili video URL or a standalone BV identifier.\n- Returns all related videos in a single call without separate pagination parameters.\n- Provides interaction metrics including likes, favorites, shares, and danmaku counts.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/video-related",
+  "created_at": "2026-12-27T17:46:42.061Z"
+}

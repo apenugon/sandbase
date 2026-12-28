@@ -1,0 +1,18 @@
+# Company Data API: 2 endpoints with pricing and code examples
+
+Call 2 Company Data endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`company-data/brand-search`](../models/company-data/brand-search.md) | Search for company brands and websites using a brand name, domain, or partial text prefix. | from $0.001 per run, depending on parameters |
+| [`company-data/peers`](../models/company-data/peers.md) | List peer companies and market competitors for a target company domain. | from $0.03 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "company-data/brand-search", "keyword": "Stripe"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

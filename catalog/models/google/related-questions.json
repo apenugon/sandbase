@@ -1,0 +1,50 @@
+{
+  "name": "google/related-questions",
+  "display_name": "Google Related Questions",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Retrieve additional People Also Ask questions from Google search results using a continuation token.",
+  "tags": [
+    "api",
+    "google",
+    "search"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "search"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/related-questions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "next_page_token"
+    ],
+    "properties": {
+      "next_page_token": {
+        "type": "string",
+        "description": "Parameter defines the token needed to show the additional related questions that Google generates when a specific question gets clicked. This token can be found in the [Related Questions](https://serpapi.com/related-questions) block returned in a regular [Google Search API response](https://serpapi.com/search-api)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Google Related Questions API\n\nThis API retrieves expanded People Also Ask query results from Google. It requires a next_page_token obtained from a previous Google Search response. The response contains related question strings, follow-up pagination tokens, and detailed links.\n\n## Use cases\n\n- Map user search intent by collecting secondary queries on a target topic.\n- Discover common customer queries to build structured website FAQ sections.\n- Generate content outlines informed by questions surrounding specific subjects.\n- Track branching query recommendations across sequential question expansions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/related-questions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"next_page_token\": \"eyJvbnMiOiIxMDA0MSIsImZjIjoiRXFFQkNtSkJSRVJpVjJWaFozRndjREJuWm1zNU4yNU1WbkZUWVZka1RUaDZjM2swZFhkR05YUlVWVFl3TWtodVV6Z3RkVlpaYkUxbVgxTjRhSFpNTFdWYWVGWm5kVWh5ZUcxRWN6QXROVEp0ZUZWRFRWSnBNRnB6ZFhSblZGcGxSVmw2WDJSd1FSSVhNVlp2ZUdFNFptVkNkR1V5Y1hSelVISTBaamd5UVRnYUlrRklUakJGTjBWM1pGcG5hM0ZZV0d4MlJUQTBOV2t6UWxwSmRGWmxURlJaWkhjIiwiZmN2IjoiMyIsImVpIjpudWxsLCJxYyI6IkNoeG9iM2NnWkc5bGN5QmpiMlptWldVZ1lXWm1aV04wSUhOc1pXVndFQUFZQVgzdTVrMF8iLCJxdWVzdGlvbiI6IldoYXQgaXMgdGhlIDIgaG91ciBjb2ZmZWUgcnVsZT8iLCJsayI6IkdoNTNhR0YwSUdseklIUm9aU0F5SUdodmRYSWdZMjltWm1WbElISjFiR1UiLCJicyI6ImM0M1BNUXZDTUJBRllGd3pPV2ZRRzJ4RjNmSUhNamc1aVRnVXg5cGN6ZEdqcVdsSzhkOGJyVUpGRU5mamUtOXhZaXZtbWMwRFVBdkJJaWl3cnZOUXVMSkVCTjh4YWdWeTF2OGtZaS1TakpoaEJ5MGpObkRHRU5BRGxmRnk3U2k4c0ZhcFhQUVBTRi1ReGxBY1JIcU1LMnhpZ2ZGVVYtLTVaeVhuUlRVVWFMV1VTVHRJLXBJMGt1SWsxcG05Z1hIZzJNVE5CbDNELUptSlQ5WjBzVUdyalZ6MV8tcnA1QTQiLCJpZCI6ImZjXzFWb3hhOGZlQnRlMnF0c1ByNGY4MkE4XzEifQ==\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `next_page_token` | string | Yes | Parameter defines the token needed to show the additional related questions that Google generates when a specific question gets clicked. This token can be found in the [Related Questions](https://serpapi.com/related-questions) block returned in a regular [Google Search API response](https://serpapi.com/search-api). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"related_questions\": [\n    {\n      \"next_page_token\": \"eyJvbnMiOiIxMDA0MSIsImZjIjoiRXFFQkNtSkJSRVJpVjJWaFozRndjREJuWm1zNU4yNU1WbkZUWVZka1RUaDZjM2swZFhkR05YUlVWVFl3TWtodVV6Z3RkVlpaYkUxbVgxTjRhSFpNTFdWYWVGWm5kVWh5Z...\",\n      \"page_token\": \"YMIGBXicHVTJsqNGEIywf-RdPJcZeQCBEO_FC0ezIwkklgapL0SzCATNIoRYdPTZn-Cjwx81X2PGh6y8VB6qKrP-_Ifc6vLHr3_nfd8-3r9_H8fx96xpMpL-HjfVd_yY6_j7tSG36x8p6eJP6f6QTU1hIs8Zj...\",\n      \"question\": \"Why no coffee after 4pm?\",\n      \"serpapi_ai_overview_link\": \"https://serpapi.com/search.json?engine=google_ai_overview&page_token=YMIGBXicHVTJsqNGEIywf-RdPJcZeQCBEO_FC0ezIwkklgapL0SzCATNIoRYdPTZn-Cjwx81X2PGh6y8VB6qKrP-...\",\n      \"serpapi_link\": \"https://serpapi.com/search.json?device=desktop&engine=google_related_questions&google_domain=google.com&next_page_token=eyJvbnMiOiIxMDA0MSIsImZjIjoiRXFFQkNtS...\",\n      \"type\": \"ai_overview\"\n    }\n  ],\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:37:46 UTC\",\n    \"google_related_questions_url\": \"https://www.google.com/async/callback:10041?yv=3&async=qc:Chxob3cgZG9lcyBjb2ZmZWUgYWZmZWN0IHNsZWVwEAAYAX3u5k0_,q:What+is+the+2+hour+coffee+rule%3F,lk:Gh53aGF...\",\n    \"id\": \"6b315afab779dcfe37c1855d\",\n    \"json_endpoint\": \"https://serpapi.com/searches/l61ZI0fcvPSBtskK24EzVKi1xbfL3IvHmz3Gr6Wz6W4/6b315afab779dcfe37c1855d.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/l61ZI0fcvPSBtskK24EzVKi1xbfL3IvHmz3Gr6Wz6W4/6b315afab779dcfe37c1855d.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/l61ZI0fcvPSBtskK24EzVKi1xbfL3IvHmz3Gr6Wz6W4/6b315afab779dcfe37c1855d.prettify\",\n    \"processed_at\": \"2026-12-27 18:37:46 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/l61ZI0fcvPSBtskK24EzVKi1xbfL3IvHmz3Gr6Wz6W4/6b315afab779dcfe37c1855d.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.37\n  },\n  \"search_parameters\": {\n    \"device\": \"desktop\",\n    \"engine\": \"google_related_questions\",\n    \"google_domain\": \"google.com\",\n    \"next_page_token\": \"eyJvbnMiOiIxMDA0MSIsImZjIjoiRXFFQkNtSkJSRVJpVjJWaFozRndjREJuWm1zNU4yNU1WbkZUWVZka1RUaDZjM2swZFhkR05YUlVWVFl3TWtodVV6Z3RkVlpaYkUxbVgxTjRhSFpNTFdWYWVGWm5kVWh5Z...\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `related_questions[].question` | The text of the expanded related question. |\n| `related_questions[].next_page_token` | The token required to retrieve further questions branching from this item. |\n| `related_questions[].page_token` | The token identifying the specific answer or overview page. |\n| `related_questions[].type` | The format type of the answer block associated with the question. |\n| `related_questions[].serpapi_link` | The API endpoint URL configured to query deeper questions for this item. |\n| `search_metadata.status` | The processing status of the request. |\n| `search_metadata.total_time_taken` | The total duration in seconds to process the request. |\n| `search_parameters.next_page_token` | The input token provided in the request. |\n\n## Notes\n\n- The next_page_token parameter accepts an encoded string found within the related questions section of a standard search response.\n- Every item in the related_questions array includes its own next_page_token for recursive query traversal.\n- Responses return an empty related_questions array if Google yields no further branching questions for the supplied token.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/related-questions",
+  "created_at": "2026-12-27T18:07:16.349Z"
+}

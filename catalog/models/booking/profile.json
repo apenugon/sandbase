@@ -1,0 +1,75 @@
+{
+  "name": "booking/profile",
+  "display_name": "Booking Property Details",
+  "type": "api",
+  "vendor": "Booking",
+  "vendor_slug": "booking",
+  "description": "Look up profile information, facilities, guest ratings, and location data for a single accommodation using its property URL.",
+  "tags": [
+    "api",
+    "booking",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "booking",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/booking/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.booking.com/hotel/jp/park-hyatt-tokyo.html",
+        "description": "Specifies the full URL to a single property page, preferably using the /hotel/ path format. Used by profile to fetch details, reviews to retrieve property reviews, and prices to check room rates. Destination search URLs are not supported."
+      },
+      "lang": {
+        "type": "string",
+        "description": "Specifies the property page display language, defaulting to British English. Accepts engb or enus for British or US English, and zhcn or zhtw for Simplified or Traditional Chinese (do not pass generic en or zh). This parameter does not translate review text."
+      },
+      "check_in": {
+        "type": "string",
+        "description": "Specifies the check-in date in YYYY-MM-DD format. Search and profile actions require both check_in and check_out to pass stay dates. For prices, this acts as the start date when start_date is omitted. Does not make bookings."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Specifies the currency for property price displays, defaulting to USD. Accepts listed lowercase codes for search and profile actions, and uppercase three-letter codes for prices. This parameter does not change EveryInfra API billing."
+      },
+      "check_out": {
+        "type": "string",
+        "description": "Specifies the check-out date in YYYY-MM-DD format, which must be after check_in and provided together with it. Setting check_out alone will not pass stay ranges to search or profile actions."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Booking Property Details API\n\nThis endpoint returns property details from Booking.com, including star ratings, category review scores, amenities, coordinates, and photo links. It requires a direct property page URL, with optional fields to set stay dates, display currency, and language. Room rates appear only when valid check-in and check-out dates are provided.\n\n## Use cases\n\n- Extract hotel descriptions, check-in windows, and facility lists for travel planning tools.\n- Retrieve category review scores and overall guest ratings to evaluate accommodation quality.\n- Capture geographic coordinates and address details to display properties on interactive maps.\n- Catalog high-resolution property image URLs and room feature metadata across hotel chains.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/booking/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.booking.com/hotel/jp/park-hyatt-tokyo.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the full URL to a single property page, preferably using the /hotel/ path format. Used by profile to fetch details, reviews to retrieve property reviews, and prices to check room rates. Destination search URLs are not supported. |\n| `check_in` | string | No | Specifies the check-in date in YYYY-MM-DD format. Search and profile actions require both check_in and check_out to pass stay dates. For prices, this acts as the start date when start_date is omitted. Does not make bookings. |\n| `check_out` | string | No | Specifies the check-out date in YYYY-MM-DD format, which must be after check_in and provided together with it. Setting check_out alone will not pass stay ranges to search or profile actions. |\n| `currency` | string | No | Specifies the currency for property price displays, defaulting to USD. Accepts listed lowercase codes for search and profile actions, and uppercase three-letter codes for prices. This parameter does not change EveryInfra API billing. |\n| `lang` | string | No | Specifies the property page display language, defaulting to British English. Accepts engb or enus for British or US English, and zhcn or zhtw for Simplified or Traditional Chinese (do not pass generic en or zh). This parameter does not translate review text. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"booking\",\n  \"results\": {\n    \"address\": \"163-1055 Tokyo-to, Shinjuku-ku, Nishishinjuku 3-7-1-2, Japan\",\n    \"breakfast\": \"Buffet\",\n    \"category_ratings\": [\n      {\n        \"name\": \"Staff\",\n        \"score\": 9.5\n      }\n    ],\n    \"check_in_from\": \"15:00\",\n    \"check_out_until\": \"12:00\",\n    \"city\": \"Tokyo\",\n    \"collected_at\": \"2026-12-27T14:47:49+00:00\",\n    \"country\": \"jp\",\n    \"country_name\": \"Japan\",\n    \"facilities\": [\n      \"Indoor swimming pool\"\n    ],\n    \"hotel_chain\": \"Park Hyatt\",\n    \"hotel_currency\": \"JPY\",\n    \"id\": 179810,\n    \"image_url\": \"https://cf.bstatic.com/xdata/images/hotel/max1024x768/926388753.jpg?k=f282ae9975c363dd2f99809ec7b3455d030ecb2ce43170d58714e6f574bd7039&o=\",\n    \"image_urls\": [\n      \"https://cf.bstatic.com/xdata/images/hotel/max1024x768/926388753.jpg?k=f282ae9975c363dd2f99809ec7b3455d030ecb2ce43170d58714e6f574bd7039&o=\"\n    ],\n    \"latitude\": \"35.684871080031755\",\n    \"longitude\": \"139.69104677438736\",\n    \"name\": \"Park Hyatt Tokyo\",\n    \"platform\": \"booking\",\n    \"popular_facilities\": [\n      \"Indoor swimming pool\"\n    ],\n    \"postal_code\": \"163-1055\",\n    \"rating\": 9.4,\n    \"rating_label\": \"Superb\",\n    \"rating_scale\": 10,\n    \"review_count\": 128,\n    \"stars\": 5,\n    \"stars_type\": \"stars\",\n    \"text\": \"Park Hyatt Tokyo welcomes you home, thoughtfully crafting each moment with intuitive care to ensure every stay feels personally tailored. Located in Shinjuku...\",\n    \"type\": \"hotel\",\n    \"url\": \"https://www.booking.com/hotel/jp/park-hyatt-tokyo.en-gb.html\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | Name of the accommodation. |\n| `results.address` | Full physical address of the property. |\n| `results.category_ratings[].name` | Evaluation category name, such as Cleanliness or Staff. |\n| `results.category_ratings[].score` | Numerical score awarded to the individual review category. |\n| `results.facilities[]` | Service or amenity available at the property. |\n| `results.latitude` | Geographic latitude coordinate of the property location. |\n| `results.longitude` | Geographic longitude coordinate of the property location. |\n| `results.rating` | Overall guest review score on the property's rating scale. |\n| `results.review_count` | Total number of guest reviews submitted for the listing. |\n| `results.stars` | Official star rating assigned to the accommodation. |\n\n## Notes\n\n- Both check_in and check_out must be provided in YYYY-MM-DD format to view room pricing; providing only one date does not return rates.\n- The url parameter requires a direct property link, preferably using the /hotel/ path format, and does not accept city or destination search links.\n- Language selection expects region-specific codes such as engb, enus, zhcn, or zhtw rather than generic two-letter language identifiers.\n- Attributes such as country_name, postal_code, check_in_from, check_out_until, and meal_plan may be missing on select listings.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/booking/profile",
+  "created_at": "2026-12-27T12:52:25.908Z"
+}

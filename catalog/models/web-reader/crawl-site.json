@@ -1,0 +1,75 @@
+{
+  "name": "web-reader/crawl-site",
+  "display_name": "Web Reader Site Pages as Markdown",
+  "type": "api",
+  "vendor": "Web Reader",
+  "vendor_slug": "web-reader",
+  "description": "Get Markdown content from multiple linked pages on a single domain starting from a base URL.",
+  "tags": [
+    "api",
+    "web-reader",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "web-reader",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/web-reader/crawl-site"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.python.org/about/",
+        "description": "Address of the first page; only links on the same domain are followed. Only public http and https addresses on port 80 or 443, with no user name or password; private and local addresses are refused before any charge."
+      },
+      "depth": {
+        "type": "integer",
+        "description": "How many links to follow from the first page: 1 (default) or 2."
+      },
+      "max_pages": {
+        "type": "integer",
+        "description": "Most pages to read, the first one included, 1 to 25; 10 when left out."
+      },
+      "path_prefix": {
+        "type": "string",
+        "description": "Follow only links whose path starts with this, such as /docs. The first page is read either way."
+      },
+      "max_chars_per_page": {
+        "type": "integer",
+        "description": "Most characters of content for each page, 100 to 50000; 3000 when left out."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002937)",
+    "formula_variables": [],
+    "reference_price": 0.002937,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002937
+      }
+    ]
+  },
+  "readme": "# Web Reader Site Pages as Markdown API\n\nThis endpoint extracts structured Markdown text from an initial web page and follows internal links on the same domain. It accepts a starting web address alongside optional settings for crawl depth, character limits, and path restrictions. The response includes an array of page records with extracted text, titles, and HTTP statuses.\n\n## Use cases\n\n- Extract entire documentation sections into Markdown for local search indexing.\n- Ingest knowledge bases from company websites into machine learning retrieval pipelines.\n- Collect articles from a blog by restricting link traversal to a specific path prefix.\n- Audit page titles and HTTP status codes across connected pages of a single domain.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/web-reader/crawl-site\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.python.org/about/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Address of the first page; only links on the same domain are followed. Only public http and https addresses on port 80 or 443, with no user name or password; private and local addresses are refused before any charge. |\n| `depth` | integer | No | How many links to follow from the first page: 1 (default) or 2. |\n| `max_chars_per_page` | integer | No | Most characters of content for each page, 100 to 50000; 3000 when left out. |\n| `max_pages` | integer | No | Most pages to read, the first one included, 1 to 25; 10 when left out. |\n| `path_prefix` | string | No | Follow only links whose path starts with this, such as /docs. The first page is read either way. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"crawl_site\",\n  \"count\": 10,\n  \"platform\": \"web_reader\",\n  \"results\": [\n    {\n      \"content\": \"## Getting Started\\n\\nPython can be easy to pick up whether you're a first time programmer or you're experienced with other languages. The following pages are ...\",\n      \"content_chars\": 2964,\n      \"depth\": 0,\n      \"description\": \"The official home of the Python Programming Language\",\n      \"final_url\": \"https://www.python.org/about/\",\n      \"http_status\": 200,\n      \"is_read\": true,\n      \"is_short\": false,\n      \"is_truncated\": false,\n      \"platform\": \"web_reader\",\n      \"title\": \"Welcome to Python.org\",\n      \"url\": \"https://www.python.org/about/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of pages read and returned in the response. |\n| `results[].url` | The address discovered and requested for the page. |\n| `results[].final_url` | The final destination address after following HTTP redirects. |\n| `results[].title` | The HTML title element of the page. |\n| `results[].content` | The extracted page text formatted as Markdown. |\n| `results[].content_chars` | Total character count of the extracted Markdown content. |\n| `results[].depth` | Number of link hops from the initial seed page, where 0 is the seed page itself. |\n| `results[].http_status` | The HTTP response status code received from the web server. |\n\n## Notes\n\n- The url parameter requires a public HTTP or HTTPS address on port 80 or 443 without embedded credentials.\n- max_pages accepts an integer from 1 to 25 and defaults to 10.\n- depth supports either 1 or 2 link hops from the initial address.\n- path_prefix restricts link following to paths starting with the specified string, though the initial page is always read regardless of the prefix.\n\n## Pricing\n\n$0.002937 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/web-reader/crawl-site",
+  "created_at": "2026-12-27T13:40:10.319Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "1688/top-suppliers-categories",
+  "display_name": "1688 Top Supplier Ranking Categories",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List the category hierarchy for 1688 top supplier rankings, including category levels, identifiers, and parent relationships.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/top-suppliers-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# 1688 Top Supplier Ranking Categories API\n\nThis endpoint returns the full category taxonomy used on 1688 top supplier leaderboards. It provides category names, ranking positions, depth levels, and parent category mappings in one response. The request body is optional, with an optional limit parameter to restrict the row count.\n\n## Use cases\n\n- Map 1688 supplier ranking categories to an internal product taxonomy.\n- Identify parent-child category structures across 1688 supplier leaderboards.\n- Populate category filters and dropdown menus for wholesale supplier dashboards.\n- Locate category identifiers needed to query specific supplier ranking lists.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/top-suppliers-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"top_suppliers_categories\",\n  \"count\": 340,\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:45:58+00:00\",\n      \"id\": \"2\",\n      \"level\": 1,\n      \"name\": \"食品酒水\",\n      \"platform\": \"1688\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the completed query action. |\n| `count` | The total number of category records returned in the response. |\n| `platform` | The source platform identifier. |\n| `results[].id` | The unique identifier of the category. |\n| `results[].name` | The localized name of the category. |\n| `results[].level` | The hierarchical depth of the category, where 1 represents a top-level category. |\n| `results[].rank` | The display rank position assigned to the category. |\n| `results[].parent_id` | The identifier of the direct parent category, omitted for top-level categories. |\n| `results[].parent_name` | The name of the direct parent category, omitted for top-level categories. |\n| `results[].collected_at` | The ISO 8601 timestamp indicating when the category record was retrieved. |\n\n## Notes\n\n- Leaving the request body empty returns the entire category hierarchy in a single call.\n- The limit parameter accepts an integer of 1 or greater to truncate the number of items in the results list.\n- Top-level categories have level 1 and do not include parent_id or parent_name fields.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/top-suppliers-categories",
+  "created_at": "2026-12-27T12:44:19.592Z"
+}

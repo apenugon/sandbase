@@ -1,0 +1,83 @@
+{
+  "name": "crypto-market/token-ranking",
+  "display_name": "Crypto Market Token Rankings",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List ranked cryptocurrency tokens sorted by market capitalization, trading volume, or price change. Filter results by specific sectors such as DeFi, Layer 1, AI, or Meme coins.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/token-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order of token_ranking: market_cap (default), change_24h (ranked within the top 250 by market cap) or volume_24h."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "category": {
+        "type": "string",
+        "description": "Limit token_ranking to one category: MEME, AI, AI_AGENTS, L1, L2, DEFI, GAMING, STABLECOIN, RWA, DEPIN, SOL_ECO, BASE_ECO or LST."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.014395
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.014395
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.071975
+      }
+    ]
+  },
+  "readme": "# Crypto Market Token Rankings API\n\nThis endpoint returns ranked cryptocurrency market data including price, 24-hour volume, and market capitalization. Callers can customize results by selecting an asset category, sorting criteria, and result limit. If no parameters are provided, it outputs the top tokens ordered by market capitalization.\n\n## Use cases\n\n- Display top-performing tokens within specific sectors like Layer 1 blockchains or Meme coins.\n- Track 24-hour trading volume leaders across the broader cryptocurrency market.\n- Identify top price movers among the top 250 assets by market cap.\n- Populate market overview dashboards with current asset valuations and ranks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/token-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Limit token_ranking to one category: MEME, AI, AI_AGENTS, L1, L2, DEFI, GAMING, STABLECOIN, RWA, DEPIN, SOL_ECO, BASE_ECO or LST. |\n| `sort` | string | No | Order of token_ranking: market_cap (default), change_24h (ranked within the top 250 by market cap) or volume_24h. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"token_ranking\",\n  \"count\": 20,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"ath_at\": \"2025-10-06T18:58:00+00:00\",\n      \"ath_usd\": 126077.50026839285,\n      \"change_24h_pct\": 1.21,\n      \"market_cap_usd\": 1009576664603,\n      \"name\": \"Bitcoin\",\n      \"platform\": \"crypto_market\",\n      \"price_usd\": 50177.95367540315,\n      \"rank\": 1,\n      \"symbol\": \"BTC\",\n      \"volume_24h_usd\": 9504947663\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of token records returned in the response. |\n| `results[].rank` | Numerical position of the token based on the active sort order. |\n| `results[].name` | Common name of the cryptocurrency token. |\n| `results[].symbol` | Trading ticker symbol representing the token. |\n| `results[].price_usd` | Current trading price of the token in US dollars. |\n| `results[].market_cap_usd` | Total market capitalization of the token in US dollars. |\n| `results[].volume_24h_usd` | Total trading volume recorded over the trailing 24 hours in US dollars. |\n| `results[].change_24h_pct` | Percentage price movement observed over the last 24 hours. |\n| `results[].ath_usd` | Highest recorded price for the token in US dollars. |\n| `results[].ath_at` | ISO 8601 timestamp representing when the all-time high price occurred. |\n\n## Notes\n\n- The limit parameter accepts an integer between 1 and 100, with a default value of 20.\n- Sorting by change_24h only evaluates tokens ranked within the top 250 by market capitalization.\n- Attributes such as ath_usd and ath_at may be omitted if historical records are unavailable for an asset.\n- Category filtering is restricted to predefined options including MEME, AI, L1, L2, DEFI, GAMING, STABLECOIN, and RWA.\n\n## Pricing\n\n$0.014395 per block of 20 rows: the default 20 rows cost $0.014395, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/token-ranking",
+  "created_at": "2026-12-27T17:50:41.59Z"
+}

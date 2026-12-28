@@ -1,11 +1,12 @@
-# Weibo API: 65 endpoints with pricing and code examples
+# Weibo API: 79 endpoints with pricing and code examples
 
-Call 65 Weibo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 79 Weibo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 15 endpoints with a shared daily allowance](../browse/free-quota.md#quota-weibo) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`weibo/ai-search-index`](../models/weibo/ai-search-index.md) | Look up the Weibo AI search index for a public figure using their Chinese name. | from $0.009 per run, depending on parameters |
 | [`weibo/app/ai-smart-search`](../models/weibo/app/ai-smart-search.md) | Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination. | $0.001 per call |
 | [`weibo/app/home-recommend-feed`](../models/weibo/app/home-recommend-feed.md) | Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request. | $0.001 per call |
 | [`weibo/app/hot-search`](../models/weibo/app/hot-search.md) | Returns current Weibo hot search rankings across various categories. Supports filtering by category such as realtime trends or by city… | $0.001 per call (free daily quota) |
@@ -27,15 +28,28 @@ Call 65 Weibo endpoints through SandBase with one API key: no separate account, 
 | [`weibo/app/user-videos`](../models/weibo/app/user-videos.md) | Returns the video feed for a specified Weibo user in a waterfall layout. Accepts a user identifier and an optional cursor for paginated… | $0.001 per call |
 | [`weibo/app/video-detail`](../models/weibo/app/video-detail.md) | Retrieves detailed information for a single Weibo video, including playback URLs and metadata, based on a specified post identifier. | $0.001 per call (free daily quota) |
 | [`weibo/app/video-featured-feed`](../models/weibo/app/video-featured-feed.md) | Returns featured video feed cards from the Weibo video section. Supports pagination using page numbers to browse recommended multimedia… | $0.001 per call |
+| [`weibo/article-detail`](../models/weibo/article-detail.md) | Get the text, media, reader counts, and author information of a single Weibo article using its URL or article ID. | from $0.025001 per run, depending on parameters |
+| [`weibo/channel-videos`](../models/weibo/channel-videos.md) | List videos from a specified Weibo video channel or sub-channel ordered by popularity or recency. Requires a numeric channel identifier… | from $0.001188 per run, depending on parameters |
 | [`weibo/fans`](../models/weibo/fans.md) | Get a page of fan accounts that follow a Weibo user identified by UID. Use it to browse the account's follower audience or continue… | $0.014286 per call |
 | [`weibo/followers`](../models/weibo/followers.md) | Get a page of accounts followed by a Weibo user identified by UID. Use it to examine the account's outgoing follow network or continue… | $0.014286 per call |
 | [`weibo/hot-search`](../models/weibo/hot-search.md) | Get the current Weibo hot-search ranking. Use it to identify trending topics for newsroom monitoring, content planning, or timely topic… | $0.014286 per call |
+| [`weibo/keyword-stats`](../models/weibo/keyword-stats.md) | Get mention volume, interaction counts, view totals, and video plays for a specific keyword on Weibo across 24-hour and 30-day windows. | from $0.025001 per run, depending on parameters |
+| [`weibo/keyword-trend`](../models/weibo/keyword-trend.md) | Get metric trends for a specific keyword on Weibo across custom time intervals. Requires a keyword and accepts an optional time window. | from $0.045 per run, depending on parameters |
+| [`weibo/live-room`](../models/weibo/live-room.md) | Look up metadata and metrics for a single Weibo live broadcast using its room link or identifier. | from $0.025001 per run, depending on parameters |
+| [`weibo/live-rooms`](../models/weibo/live-rooms.md) | List active live broadcast rooms currently recommended by Weibo without providing any request parameters. | from $0.045 per run, depending on parameters |
 | [`weibo/post-comments`](../models/weibo/post-comments.md) | Get comments for a Weibo post identified by MID, with optional maxId cursor pagination and time or hot sorting. | $0.014286 per call |
 | [`weibo/search-all`](../models/weibo/search-all.md) | Search Weibo posts by keyword within a required day-and-hour time range, with page-based pagination, hot or time sorting, and filters for… | $0.014286 per call |
+| [`weibo/topic-info`](../models/weibo/topic-info.md) | Get overall engagement metrics, author counts, and 30-day trending records for a specific Weibo topic. | from $0.025001 per run, depending on parameters |
+| [`weibo/topic-trend`](../models/weibo/topic-trend.md) | Get time-series engagement metrics for a Weibo topic, including reads, discussions, interactions, and original posts broken down into… | from $0.045 per run, depending on parameters |
+| [`weibo/trending-detail`](../models/weibo/trending-detail.md) | Look up lifecycle metrics, ranking records, and duration for a specific Weibo trending topic using its exact search keyword. | from $0.025001 per run, depending on parameters |
+| [`weibo/trending-today`](../models/weibo/trending-today.md) | List the top 50 search queries recorded on Weibo's daily trending page without requiring any input parameters. | from $0.001188 per run, depending on parameters |
 | [`weibo/tv-component`](../models/weibo/tv-component.md) | Get Weibo TV video details for a colon-delimited object ID (OID). Use it to look up a known TV video for content review, cataloging, or… | $0.014286 per call |
+| [`weibo/user-about`](../models/weibo/user-about.md) | Get biographical, background, and verification details for a Weibo user using their unique ID or profile link. | from $0.001188 per run, depending on parameters |
 | [`weibo/user-detail`](../models/weibo/user-detail.md) | Get a Weibo user profile identified by UID. Use it to look up a known account for creator research, profile review, or subsequent… | $0.014286 per call |
 | [`weibo/user-post`](../models/weibo/user-post.md) | Get posts published by a Weibo user identified by UID, using page numbers and a required sinceId cursor after the first page. Use it to… | $0.014286 per call |
+| [`weibo/user-super-topics`](../models/weibo/user-super-topics.md) | Get the dedicated super topic fan community for a Weibo account using its user ID. | from $0.001188 per run, depending on parameters |
 | [`weibo/user-video-list`](../models/weibo/user-video-list.md) | Get a Weibo user's video waterfall feed by UID, with an optional cursor from a prior response. Use it to browse videos published by a… | $0.014286 per call |
+| [`weibo/video-channels`](../models/weibo/video-channels.md) | List all video categories and sub-channels on Weibo along with their unique identifiers. | from $0.0045 per run, depending on parameters |
 | [`weibo/web-v2/advanced-search`](../models/weibo/web-v2/advanced-search.md) | Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video,… | $0.001 per call (free daily quota) |
 | [`weibo/web-v2/ai-related-search`](../models/weibo/web-v2/ai-related-search.md) | Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts. | $0.001 per call |
 | [`weibo/web-v2/ai-search`](../models/weibo/web-v2/ai-search.md) | Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query. | $0.001 per call |
@@ -77,7 +91,7 @@ Call 65 Weibo endpoints through SandBase with one API key: no separate account, 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "weibo/app/ai-smart-search", "page": 1, "query": "OpenAI"}'
+  -d '{"model": "weibo/ai-search-index", "keyword": "肖战"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

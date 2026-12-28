@@ -1,0 +1,63 @@
+{
+  "name": "vehicle-data/vin-safety-summary",
+  "display_name": "Vehicle Data Recalls and Safety Summary by VIN",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "Look up recall counts, owner complaints, defect investigations, and crash test ratings for a vehicle make, model, and year using a VIN.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/vin-safety-summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "vin"
+    ],
+    "properties": {
+      "vin": {
+        "type": "string",
+        "example": "1FTEW1EP5KF",
+        "description": "A Vehicle Identification Number: all 17 characters, or at least the first 11 such as 1FTEW1EP5KF. Letters and digits without I, O or Q, upper or lower case; * may stand for a hidden character. A shorter VIN still gives the model and equipment."
+      },
+      "model_year": {
+        "type": "integer",
+        "description": "Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Recalls and Safety Summary by VIN API\n\nThis endpoint retrieves safety records including recall summaries, consumer complaints, defect investigations, and 5-Star crash ratings for the make, model, and year decoded from a VIN. It accepts a full 17-character VIN or an 11-character partial VIN, along with an optional model year. Returned safety metrics describe the decoded model line rather than verifying individual repair completion on a specific car.\n\n## Use cases\n\n- Evaluating historical recall totals and crash test ratings during used car assessments.\n- Displaying defect complaints and safety scores on automotive catalog portals.\n- Checking known model-year safety defects before selecting fleet transport assets.\n- Screening vehicle records for urgent 'do not drive' or 'park outside' recall alerts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/vin-safety-summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"vin\": \"1FTEW1EP5KF\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `vin` | string | Yes | A Vehicle Identification Number: all 17 characters, or at least the first 11 such as 1FTEW1EP5KF. Letters and digits without I, O or Q, upper or lower case; * may stand for a hidden character. A shorter VIN still gives the model and equipment. |\n| `model_year` | integer | No | Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"vin_safety_summary\",\n  \"platform\": \"vehicle_data\",\n  \"results\": {\n    \"attribution\": \"Public safety recall, complaint, and defect investigation data from U.S. DOT NHTSA ODI bulk files (https://static.nhtsa.gov/odi/ffdd/).\",\n    \"body_class\": \"Pickup\",\n    \"collected_at\": \"2026-12-27T14:58:57+00:00\",\n    \"complaint_count\": 855,\n    \"complaint_crash_count\": 6,\n    \"complaint_death_total\": 0,\n    \"complaint_fire_count\": 6,\n    \"complaint_injured_total\": 12,\n    \"do_not_drive_recall_count\": 0,\n    \"fuel_type_primary\": \"Gasoline\",\n    \"investigation_count\": 1,\n    \"license\": \"US-Public-Domain\",\n    \"make\": \"FORD\",\n    \"model\": \"F-150\",\n    \"model_year\": 2019,\n    \"ncap_frontal_stars\": 5,\n    \"ncap_overall_stars\": 5,\n    \"ncap_rollover_stars\": 4,\n    \"ncap_side_stars\": 5,\n    \"open_investigation_count\": 0,\n    \"park_outside_recall_count\": 0,\n    \"platform\": \"vehicle_data\",\n    \"recall_count\": 18,\n    \"recent_recalls\": [\n      {\n        \"campaign_number\": \"26V373000\",\n        \"component\": \"EXTERIOR LIGHTING:HEADLIGHTS\",\n        \"is_do_not_drive\": false,\n        \"is_park_outside\": false,\n        \"report_received_at\": \"2026-06-09\"\n      }\n    ],\n    \"source\": \"nhtsa_odi\",\n    \"vin\": \"1FTEW1EP5KF\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.recall_count` | Total count of safety recalls associated with this make, model, and model year. |\n| `results.complaint_count` | Total number of unverified owner complaints on record for this vehicle line. |\n| `results.investigation_count` | Total number of defect investigations recorded for this vehicle model year. |\n| `results.ncap_overall_stars` | Overall safety star rating achieved in government crash evaluation tests. |\n| `results.recent_recalls[].campaign_number` | Official identification code assigned to the safety recall campaign. |\n| `results.recent_recalls[].component` | Vehicle part or subsystem identified in the recall notice. |\n| `results.recent_recalls[].is_do_not_drive` | Indicates whether the recall contains an urgent advisory to cease driving the vehicle. |\n| `results.recent_recalls[].is_park_outside` | Indicates whether the recall directs owners to park outdoors due to a fire hazard. |\n\n## Notes\n\n- The VIN parameter accepts a full 17-character string or a partial prefix of at least 11 characters without letters I, O, or Q.\n- The optional model year accepts four-digit integers up to 2035.\n- The recent recalls list includes up to five of the latest safety recall campaigns.\n- Records reflect make, model, and year safety statistics for vehicles sold in the U.S. and do not indicate whether a specific vehicle has unrepaired recalls.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/vin-safety-summary",
+  "created_at": "2026-12-27T13:37:29.094Z"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "academic-data/retractions",
+  "display_name": "Academic Data Retracted Papers",
+  "type": "api",
+  "vendor": "Academic Data",
+  "vendor_slug": "academic-data",
+  "description": "List retracted academic papers and retraction notices filtered by keyword or retraction recording dates.",
+  "tags": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/academic-data/retractions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Search word, up to 200 characters; every retraction when left out."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last day the retraction was recorded, YYYY-MM-DD, included."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day the retraction was recorded, YYYY-MM-DD; not the publication date."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Academic Data Retracted Papers API\n\nThis endpoint returns bibliographic metadata for retracted papers and retraction notices, delivering 20 records per call. Filtering is available through retraction record dates and keyword search terms, while omitting parameters returns all records. The payload provides titles, DOIs, journal names, and author lists, excluding full text and abstracts.\n\n## Use cases\n\n- Screen citations across reference libraries to identify flagged or retracted research.\n- Track the volume of journal retractions recorded within specific calendar windows.\n- Look up retraction notices linked to specific research subjects or author names.\n- Audit institutional bibliographies for papers marked with active retraction statuses.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/academic-data/retractions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `end_date` | string | No | Last day the retraction was recorded, YYYY-MM-DD, included. |\n| `keyword` | string | No | Search word, up to 200 characters; every retraction when left out. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `start_date` | string | No | First day the retraction was recorded, YYYY-MM-DD; not the publication date. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"retractions\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.7-wnDp4rvwQBxOW2eWCh90NvOat6u1Y_bhipeMFmnjrzjQKtORazxvd49A-sjVDqx7AOMhsRFze6BRCofeWtiVRvpxyn_oFmf0WIG85ofUD41PhRIyoIC43Qzi33OQ3yeYwyJWHVCIPDGD1UI1JOKHRgN...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"academic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Metadata provided by Crossref (https://www.crossref.org); abstracts and full text excluded.\",\n      \"author_count\": 1,\n      \"authors\": [\n        \"Comité Editorial y Científico de YUYAY\"\n      ],\n      \"collected_at\": \"2026-12-27T14:44:28+00:00\",\n      \"container_title\": \"YUYAY: Estrategias, Metodologías &amp; Didácticas Educativas\",\n      \"crossref_citation_count\": 0,\n      \"doi\": \"10.59343/yuyay.retraction.126\",\n      \"is_retracted\": true,\n      \"issn_list\": [\n        \"2953-6677\"\n      ],\n      \"license\": \"public_metadata\",\n      \"license_urls\": [\n        \"https://creativecommons.org/licenses/by-nc-nd/4.0\"\n      ],\n      \"platform\": \"academic_data\",\n      \"published_at\": \"2026-09-29\",\n      \"published_year\": 2026,\n      \"publisher\": \"JLA Ediciones\",\n      \"rank\": 1,\n      \"reference_count\": 4,\n      \"source\": \"crossref\",\n      \"title\": \"Retraction: “The role of cyber expertise and other types of examinations in solving cybercrime cases”\",\n      \"total_count\": 82968,\n      \"url\": \"https://doi.org/10.59343/yuyay.retraction.126\",\n      \"work_type\": \"journal-article\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Cursor string to pass as page_token in the next request to fetch subsequent entries. |\n| `pagination.has_more` | Boolean indicator that specifies if additional pages of records are available. |\n| `results[].doi` | Digital Object Identifier assigned to the paper or retraction notice. |\n| `results[].title` | Title of the retracted work or formal notice. |\n| `results[].authors` | Array of author names listed on the paper. |\n| `results[].container_title` | Name of the journal, book, or proceeding hosting the work. |\n| `results[].publisher` | Organization that issued the academic document. |\n| `results[].is_retracted` | Boolean flag indicating whether the item is marked as retracted. |\n\n## Notes\n\n- Each page contains up to 20 records; pagination requires passing the next_page_token string into page_token on the next call.\n- The start_date and end_date parameters accept YYYY-MM-DD format and filter by the date the retraction was logged, not the original print date.\n- The keyword parameter accepts query terms up to 200 characters in length.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/academic-data/retractions",
+  "created_at": "2026-12-27T12:42:59.527Z"
+}

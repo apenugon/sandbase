@@ -1,0 +1,72 @@
+{
+  "name": "app-store/top-chart",
+  "display_name": "App Store Top Charts",
+  "type": "api",
+  "vendor": "App Store",
+  "vendor_slug": "app-store",
+  "description": "List top-ranking applications from the App Store by chart type, device, and category.",
+  "tags": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/app-store/top-chart"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "chart": {
+        "type": "string",
+        "description": "Which chart: top_free (default), top_paid or top_grossing."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "device": {
+        "type": "string",
+        "description": "Device the chart is for: iphone (default), ipad or mac."
+      },
+      "country": {
+        "type": "string",
+        "description": "Selects the App Store storefront for search, profile, and reviews using a lowercase two-letter country code such as us, cn, or jp. The default is us. It changes the storefront being queried, not the account region or EveryInfra billing. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "App Store category number, such as 6014 for games, 6005 for social networking or 6015 for finance; omit it for the overall chart."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# App Store Top Charts API\n\nThis endpoint returns ranked App Store chart entries for iPhone, iPad, or Mac. Callers can filter by country storefront, category identifier, and chart style such as free, paid, or grossing lists. The response provides up to 100 entries with rank numbers, ratings, pricing, and version metadata.\n\n## Use cases\n\n- Track competitor positions across regional App Store leaderboards.\n- Identify rising applications within specific categories like utilities or social networking.\n- Compare top grossing apps across iPhone, iPad, and Mac platforms.\n- Collect user rating scores and review counts for prominent store titles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/app-store/top-chart\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | App Store category number, such as 6014 for games, 6005 for social networking or 6015 for finance; omit it for the overall chart. |\n| `chart` | string | No | Which chart: top_free (default), top_paid or top_grossing. |\n| `country` | string | No | Selects the App Store storefront for search, profile, and reviews using a lowercase two-letter country code such as us, cn, or jp. The default is us. It changes the storefront being queried, not the account region or EveryInfra billing. Any two-letter ISO 3166-1 country code is accepted. |\n| `device` | string | No | Device the chart is for: iphone (default), ipad or mac. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"top_chart\",\n  \"count\": 100,\n  \"platform\": \"app_store\",\n  \"results\": [\n    {\n      \"app_id\": \"6753807741\",\n      \"bundle_id\": \"com.fireapps.marquis.YapExperience\",\n      \"category\": \"Utilities\",\n      \"content_rating\": \"4+\",\n      \"currency\": \"USD\",\n      \"description\": \"Frenzy is the free social app ONLY for your BFFs.\\n\\nShare pics, create your digital scrapbook, raise virtual pets, play daily games and much more.\\n\\nNo followe...\",\n      \"developer\": \"Fire Apps Ltd\",\n      \"developer_id\": \"1844600114\",\n      \"formatted_price\": \"Free\",\n      \"genres\": [\n        \"Utilities\"\n      ],\n      \"icon_url\": \"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/23/10/8c2310d3-525e-eb9e-078d-133eb2ba93cc/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.jpg\",\n      \"min_os\": \"18.0\",\n      \"name\": \"frenzy - friends only\",\n      \"platform\": \"app_store\",\n      \"price\": 0,\n      \"rank\": 1,\n      \"rating\": 4.8,\n      \"rating_count\": 39879,\n      \"rating_scale\": 5,\n      \"released_at\": \"2025-12-12T08:00:00+00:00\",\n      \"seller_name\": \"Fire Apps Ltd\",\n      \"updated_at\": \"2026-12-24T06:24:59+00:00\",\n      \"url\": \"https://apps.apple.com/us/app/frenzy-friends-only/id6753807741?uo=4\",\n      \"version\": \"1.117.0\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of records returned in the response list. |\n| `results[].rank` | Position of the application within the specified leaderboard. |\n| `results[].app_id` | Unique numeric identifier assigned by the App Store. |\n| `results[].name` | Display title of the application. |\n| `results[].rating` | Average user rating score on a five-point scale. |\n| `results[].rating_count` | Total number of user ratings submitted for the app. |\n| `results[].price` | Numeric cost of the app in the local storefront currency. |\n| `results[].updated_at` | ISO 8601 timestamp of the most recent modification to the app. |\n\n## Notes\n\n- The chart parameter supports top_free, top_paid, and top_grossing, defaulting to top_free.\n- The device parameter accepts iphone, ipad, or mac, with iphone as the default.\n- The country parameter accepts two-letter ISO 3166-1 storefront codes such as us, cn, or jp.\n- The limit parameter caps the returned items up to a maximum of 100 entries per request.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/app-store/top-chart",
+  "created_at": "2026-12-27T12:47:44.464Z"
+}

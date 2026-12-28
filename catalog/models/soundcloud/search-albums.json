@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/search-albums",
+  "display_name": "SoundCloud Album Search",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "Search for SoundCloud albums matching a specified keyword query. Returns album metadata, track totals, artist details, and engagement counts.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/search-albums"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "jazz",
+        "description": "Words to look for in albums, such as jazz, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Album Search API\n\nThis API retrieves SoundCloud albums that match a designated keyword search. It provides album titles, durations, track counts, artist information, and cover artwork URLs. Results return 20 albums per page along with pagination tokens for loading more items.\n\n## Use cases\n\n- Discover full-length music releases and compilations within specific genres.\n- Collect album IDs to query corresponding user engagement lists such as likers.\n- Track engagement numbers such as like counts and repost counts across albums.\n- Index artist discographies and album artwork for cataloging applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/search-albums\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"jazz\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to look for in albums, such as jazz, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_albums\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.TrKrWbJnkJEOxJOevWUX7Cv1n_s8A0kFbxg7kMX45sFMangv1qwcR8djgcm-8UwPLUGRjJ8bhs5hVbt9MHI-VmviHQbDJ8D6AFypXCnzAVbYbkvZvLVUFLxSXOQt6Ck4OQxBIQYGVZdAFQ66AS8DktWXZ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artist_id\": \"764783815\",\n      \"artist_name\": \"Lofi Fruits\",\n      \"artist_url\": \"https://soundcloud.com/lofifruitsmusic\",\n      \"artist_verified\": false,\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-2f1c86b1-e4e6-4c29-b2c6-7ea964511a92-0-large.jpg\",\n      \"duration_sec\": 7299,\n      \"duration_seconds\": 7299,\n      \"genre\": \"Easy Listening\",\n      \"id\": \"1295993371\",\n      \"is_album\": true,\n      \"like_count\": 1863,\n      \"platform\": \"soundcloud\",\n      \"posted_at\": \"2021-08-06T00:00:00+00:00\",\n      \"repost_count\": 42,\n      \"text\": \"Thank you for listening to Lofi Fruits Music – Relaxing Jazz Music album!\\n\\nListen to the album here: https://lnk.to/RelaxingJazzMusic\\n\\n🍉 𝐅𝐨𝐥𝐥𝐨𝐰 Lofi Fruits ❱...\",\n      \"title\": \"Relaxing Jazz Music\",\n      \"track_count\": 190,\n      \"url\": \"https://soundcloud.com/lofifruitsmusic/sets/relaxing-jazz-music-4\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the album. |\n| `results[].title` | The title of the album. |\n| `results[].artist_name` | The name of the artist who uploaded the album. |\n| `results[].track_count` | The total number of tracks included in the album. |\n| `results[].duration_seconds` | The total playback length of the album in seconds. |\n| `results[].like_count` | The number of times users have liked the album. |\n| `results[].repost_count` | The number of times users have reposted the album. |\n| `results[].artwork_url` | The direct image URL for the album cover art. |\n| `next_page_token` | A token passed to subsequent requests to fetch the next page of results. |\n\n## Notes\n\n- The keyword parameter accepts query strings up to 100 characters in length.\n- Each page returns up to 20 album records.\n- To retrieve subsequent pages, pass the received next_page_token value into the page_token parameter without modifying other inputs.\n- The final page of results does not return a next_page_token.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/search-albums",
+  "created_at": "2026-12-27T17:57:45.876Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "jd/products-category",
+  "display_name": "JD.com Product Category Tree",
+  "type": "api",
+  "vendor": "JD.com",
+  "vendor_slug": "jd",
+  "description": "List the public three-level product category hierarchy from JD.com. Accepts an optional parameter to restrict the count of top-level categories returned.",
+  "tags": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jd/products-category"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# JD.com Product Category Tree API\n\nThis endpoint returns the full product category structure from JD.com, including top-level categories, second-level child categories, and third-level category labels. Requests require no parameters by default, though an optional limit can restrict the top-level results. The output provides category names, broken-down name elements, category icons, and display rankings without category IDs.\n\n## Use cases\n\n- Map internal product taxonomies to JD.com marketplace product classifications.\n- Construct localized navigation menus for retail catalog applications.\n- Monitor structural adjustments in consumer retail departments over time.\n- Group competitor product research by standardized departmental segments.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jd/products-category\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"products_category\",\n  \"count\": 20,\n  \"platform\": \"jd\",\n  \"results\": [\n    {\n      \"children\": [\n        {\n          \"name\": \"冰箱\",\n          \"sub_names\": [\n            \"自动制冰\"\n          ]\n        }\n      ],\n      \"collected_at\": \"2026-12-27T14:53:19+00:00\",\n      \"name\": \"冰洗 / 空调 / 电视 / 厨卫大电\",\n      \"names\": [\n        \"冰洗\"\n      ],\n      \"platform\": \"jd\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of top-level category records returned in the response. |\n| `results[].rank` | Display order ranking of the top-level category. |\n| `results[].name` | Full composite display title of the top-level category. |\n| `results[].names[]` | Individual label segment within the top-level category title. |\n| `results[].icon_url` | Web address of the visual icon representing the category. |\n| `results[].children[].name` | Label of the second-level category. |\n| `results[].children[].sub_names[]` | Third-level category label grouped under the second-level category. |\n| `results[].collected_at` | Timestamp indicating when the category record was captured in UTC. |\n\n## Notes\n\n- Pagination is not supported; omitting the limit returns the complete list of top-level categories.\n- The limit parameter must be an integer greater than or equal to 1 and only truncates the returned array.\n- The data includes text category names only and does not provide numerical or alphanumeric category IDs.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jd/products-category",
+  "created_at": "2026-12-27T13:14:28.816Z"
+}

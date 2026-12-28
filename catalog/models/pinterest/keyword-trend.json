@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/keyword-trend",
+  "display_name": "Pinterest Keyword Trends",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get historical weekly search trend metrics and predictions for specific Pinterest keywords across target regions.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/keyword-trend"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "region": {
+        "type": "string",
+        "description": "Region; US when left out. One of US, CA, GB+IE, DE, DE+AT+CH, FR, IT, ES, IT+ES+PT+GR+MT, SE+DK+FI+NO, NL+BE+LU, PL+RO+HU+SK+CZ, CY+CZ+GR+HU+MT+PL+RO+SK, MX, AR, CO, MX+AR+CO+CL, CR+DO+EC+GT+PE, BR, AU+NZ, KR, ID, IN, MY, PH, TH, SA, EG, TR."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "elf on the shelf",
+        "description": "The keyword, case-insensitive, up to 100 characters; outside the US you can use the local wording. Pinterest only tracks some keywords: very broad or very rare ones return an empty result, so try related_keyword_trends to find tracked ones."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Pinterest Keyword Trends API\n\nRetrieve historical search interest metrics and predictive trend volume for a given keyword on Pinterest. Requests require a search keyword string and can accept an optional region code. Results include a chronological list of weekly search popularity scores.\n\n## Use cases\n\n- Analyze seasonal interest spikes for specific holiday products across global regions.\n- Compare historical search volumes to plan content schedules around high-demand timeframes.\n- Identify declining or emerging search terms to adjust inventory planning.\n- Assess regional variations in consumer interest for specific search phrases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/keyword-trend\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"elf on the shelf\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The keyword, case-insensitive, up to 100 characters; outside the US you can use the local wording. Pinterest only tracks some keywords: very broad or very rare ones return an empty result, so try related_keyword_trends to find tracked ones. |\n| `region` | string | No | Region; US when left out. One of US, CA, GB+IE, DE, DE+AT+CH, FR, IT, ES, IT+ES+PT+GR+MT, SE+DK+FI+NO, NL+BE+LU, PL+RO+HU+SK+CZ, CY+CZ+GR+HU+MT+PL+RO+SK, MX, AR, CO, MX+AR+CO+CL, CR+DO+EC+GT+PE, BR, AU+NZ, KR, ID, IN, MY, PH, TH, SA, EG, TR. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"keyword_trend\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:16:25+00:00\",\n    \"date\": \"2026-12-24\",\n    \"has_prediction\": false,\n    \"keyword\": \"elf on the shelf\",\n    \"platform\": \"pinterest\",\n    \"region\": \"US\",\n    \"weekly_values\": [\n      {\n        \"date\": \"2025-12-25\",\n        \"is_predicted\": false,\n        \"value\": 38\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.keyword` | The queried search term. |\n| `results.region` | The geographical region code applied to the trend data. |\n| `results.collected_at` | The timestamp marking when the data snapshot was generated. |\n| `results.has_prediction` | Indicates whether the dataset contains projected future search interest values. |\n| `results.weekly_values[]` | List of weekly search popularity records for the queried keyword. |\n| `results.weekly_values[].date` | The start date of the weekly trend interval. |\n| `results.weekly_values[].is_predicted` | Indicates whether the specific week value is a forecast rather than observed history. |\n| `results.weekly_values[].value` | The relative search popularity metric for that week. |\n\n## Notes\n\n- Keywords must be 100 characters or fewer and are case-insensitive.\n- Very broad or rare search terms return empty results because Pinterest tracks only a subset of keywords.\n- The region parameter defaults to US when omitted.\n- Regional parameters support specific single countries and predefined country groupings.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/keyword-trend",
+  "created_at": "2026-12-27T17:36:07.235Z"
+}

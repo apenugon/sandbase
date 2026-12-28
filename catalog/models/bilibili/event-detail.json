@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/event-detail",
+  "display_name": "Bilibili Event Sessions and Tickets",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve session details, venue information, and ticket tiers for a specific Bilibili event using its identifier or URL.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/event-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "event_id"
+    ],
+    "properties": {
+      "event_id": {
+        "type": "string",
+        "example": "1007453",
+        "description": "Event ID, the id of an events row, or a link such as https://show.bilibili.com/platform/detail.html?id=1007453. An event that does not exist or was taken down returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Bilibili Event Sessions and Tickets API\n\nThis endpoint returns detailed event data from Bilibili, including location coordinates, session schedules, and ticket tier statuses. It accepts a numeric event identifier or a full event detail link. Events that do not exist or have been taken down return an empty result.\n\n## Use cases\n\n- Track ticket availability and sales status across different sessions of an exhibition.\n- Collect venue geographic coordinates and street addresses to map event locations.\n- Monitor attendee interest trends using event wish list counters.\n- Verify event dates alongside ticket sale window timelines.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/event-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_id\": \"1007453\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `event_id` | string | Yes | Event ID, the id of an events row, or a link such as https://show.bilibili.com/platform/detail.html?id=1007453. An event that does not exist or was taken down returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"event_detail\",\n  \"platform\": \"bilibili\",\n  \"results\": {\n    \"address\": \"金山南路影视城\",\n    \"banner_url\": \"https://i0.hdslb.com/bfs/openplatform/202611/j5GUNSow1793695474_1793695474908.jpg\",\n    \"category\": \"漫展\",\n    \"city\": \"苏州\",\n    \"cover_url\": \"https://i1.hdslb.com/bfs/openplatform/202611/TKwaO5Jy1793695450_1793695450648.jpg\",\n    \"currency\": \"CNY\",\n    \"date_label\": \"2027.01.02-01.03（以现场为准）\",\n    \"duration_label\": \"以现场时间为准\",\n    \"ended_at\": \"2027-01-03T09:00:00+00:00\",\n    \"id\": \"1007453\",\n    \"latitude\": 31.276684,\n    \"longitude\": 120.516779,\n    \"platform\": \"bilibili\",\n    \"price_max\": 158,\n    \"price_min\": 68,\n    \"province\": \"江苏\",\n    \"sale_ended_at\": \"2027-01-03T07:59:59+00:00\",\n    \"sale_started_at\": \"2026-11-02T16:00:00+00:00\",\n    \"sale_status\": \"预售中\",\n    \"sales_dates\": [\n      \"2027-01-02\"\n    ],\n    \"started_at\": \"2027-01-02T02:00:00+00:00\",\n    \"tickets\": [\n      {\n        \"currency\": \"CNY\",\n        \"is_on_sale\": true,\n        \"name\": \"早鸟票\",\n        \"price\": 60,\n        \"sale_ended_at\": \"2027-01-01T15:59:59+00:00\",\n        \"sale_started_at\": \"2026-11-02T16:00:00+00:00\",\n        \"sale_status\": \"已售罄\",\n        \"screen_id\": \"1037689\",\n        \"screen_name\": \"1月2日\",\n        \"ticket_id\": \"967895\"\n      }\n    ],\n    \"title\": \"苏州·ICOMEACG二次元跨年盛典\",\n    \"url\": \"https://show.bilibili.com/platform/detail.html?id=1007453\",\n    \"venue_id\": \"3838\",\n    \"venue_name\": \"木渎影视城会展中心\",\n    \"wish_count\": 11421\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | Full name of the event. |\n| `results.venue_name` | Name of the venue hosting the event. |\n| `results.address` | Street address where the event takes place. |\n| `results.latitude` | Geographic latitude coordinate of the venue. |\n| `results.longitude` | Geographic longitude coordinate of the venue. |\n| `results.started_at` | Timestamp indicating when the event begins. |\n| `results.wish_count` | Total count of users who marked the event on their wish list. |\n| `results.tickets[].name` | Title or tier classification of the ticket. |\n| `results.tickets[].price` | Face value amount of the ticket tier. |\n| `results.tickets[].sale_status` | Current sales status string for the ticket tier. |\n\n## Notes\n\n- Accepts either a standalone numeric event ID or a complete Bilibili show detail URL.\n- Returns an empty result object when the specified event does not exist or was taken down.\n- The tickets array is empty when Bilibili lists no tickets, such as for cancelled events.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/event-detail",
+  "created_at": "2026-12-27T17:44:50.83Z"
+}

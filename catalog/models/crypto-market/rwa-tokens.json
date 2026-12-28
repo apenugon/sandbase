@@ -1,0 +1,56 @@
+{
+  "name": "crypto-market/rwa-tokens",
+  "display_name": "Crypto Market Real-World Asset Tokens",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List tokens representing real-world assets ordered by market capitalization, including price, valuation metrics, and classification tags.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/rwa-tokens"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012063)",
+    "formula_variables": [],
+    "reference_price": 0.012063,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012063
+      }
+    ]
+  },
+  "readme": "# Crypto Market Real-World Asset Tokens API\n\nRetrieve market performance metrics for real-world asset tokens such as tokenized commodities and securities. The endpoint returns 20 records per page sorted by market capitalization, displaying volume, price changes, and circulating supply. A page token from a previous response is required to advance through paginated results.\n\n## Use cases\n\n- Track price performance and 24-hour trading volume for tokenized gold and commodities.\n- Monitor circulating supply and fully diluted valuations for tokenized equities.\n- Categorize asset-backed tokens across various blockchain ecosystems using assigned tags.\n- Feed market capitalization rankings for real-world assets into financial dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/rwa-tokens\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"rwa_tokens\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.7TqUVYHHxoXN2_yrF38Qo1p7tgHe_31G7V0LAEZHnmSsUXtKjhy2nnDOJXrsqEnol2tnv0F4Y1YQwT5AOD8DRqWjcAMuRzowxgmfPRhCnXplOw5n2rQ9a_JvirCHyunB6Ra19100H9sDJErk0wddWABh4...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"change_24h_pct\": 0.107835823853,\n      \"change_7d_pct\": -0.297101628473,\n      \"circulating_supply\": 749423.564532,\n      \"collected_at\": \"2026-12-27T18:13:29+00:00\",\n      \"fdv_usd\": 3001279304.66,\n      \"market_cap_rank\": 25,\n      \"market_cap_usd\": 2718372624.7797394,\n      \"name\": \"Tether Gold\",\n      \"pair_count\": 514,\n      \"platform\": \"crypto_market\",\n      \"price_usd\": 3627.2846937730183,\n      \"rank\": 1,\n      \"slug\": \"tether-gold\",\n      \"symbol\": \"XAUt\",\n      \"tags\": [\n        \"ethereum-ecosystem\"\n      ],\n      \"token_id\": \"5176\",\n      \"tvl_usd\": 3032831489,\n      \"volume_24h_usd\": 42173864.2422755\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Full display name of the token. |\n| `results[].symbol` | Trading ticker symbol for the token. |\n| `results[].price_usd` | Current market price in US dollars. |\n| `results[].market_cap_usd` | Total market capitalization in US dollars. |\n| `results[].fdv_usd` | Fully diluted valuation in US dollars. |\n| `results[].volume_24h_usd` | Total trading volume recorded over the trailing 24 hours in US dollars. |\n| `results[].tags[]` | Classification tag identifying the token type or associated blockchain ecosystem. |\n| `next_page_token` | Pagination token required to retrieve the subsequent set of records. |\n\n## Notes\n\n- Omit page_token on the initial request to start from the top of the rankings.\n- Provide the exact next_page_token string from the previous response to request the subsequent page.\n- Each page contains up to 20 token entries.\n- The final page of results will not contain a next_page_token value.\n\n## Pricing\n\n$0.012063 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/rwa-tokens",
+  "created_at": "2026-12-27T17:50:23.662Z"
+}

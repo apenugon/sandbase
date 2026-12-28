@@ -1,0 +1,59 @@
+{
+  "name": "weibo/trending-detail",
+  "display_name": "Weibo Trending Search Details",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "Look up lifecycle metrics, ranking records, and duration for a specific Weibo trending topic using its exact search keyword.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/trending-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "圣诞节",
+        "description": "The trending search exactly as it reads on the list, with or without #. The title of a trending row works as it is. A search that has not been on the main list in the last 30 days, or was only on a category board, returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Weibo Trending Search Details API\n\nThis endpoint returns lifecycle data and ranking metrics for a specific trending search topic on Weibo. It requires an exact matching keyword that appeared on the main trending board within the last 30 days. Returned details include peak rank, listing and delisting timestamps, active status, and historical data points.\n\n## Use cases\n\n- Track how long a promotional keyword stayed on the Weibo trending board.\n- Monitor the peak ranking position achieved by a public relations topic.\n- Analyze the lifecycle and drop-off timestamps of breaking news topics.\n- Verify whether a brand hashtag actively appears on the main trending list.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/trending-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"圣诞节\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The trending search exactly as it reads on the list, with or without #. The title of a trending row works as it is. A search that has not been on the main list in the last 30 days, or was only on a category board, returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_detail\",\n  \"platform\": \"weibo\",\n  \"results\": {\n    \"best_rank\": 13,\n    \"delisted_at\": \"2026-12-25T02:50:00+00:00\",\n    \"duration_minutes\": 65,\n    \"history\": [],\n    \"is_listed\": false,\n    \"listed_at\": \"2026-12-25T01:46:00+00:00\",\n    \"platform\": \"weibo\",\n    \"query\": \"圣诞节\",\n    \"title\": \"圣诞节\",\n    \"url\": \"https://s.weibo.com/weibo?q=%E5%9C%A3%E8%AF%9E%E8%8A%82\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The operation performed by the endpoint. |\n| `platform` | The platform source for the trending data. |\n| `results.best_rank` | The highest ranking position the search term achieved on the main list. |\n| `results.delisted_at` | The timestamp when the search term left the trending list. |\n| `results.duration_minutes` | The total number of minutes the topic remained on the trending board. |\n| `results.is_listed` | Whether the search term is currently present on the trending list. |\n| `results.listed_at` | The timestamp when the topic first entered the trending list. |\n| `results.url` | The search URL corresponding to the trending term on Weibo. |\n\n## Notes\n\n- The keyword must match the trending entry title exactly, with or without leading and trailing hash symbols.\n- Requests return empty results if the search term appeared only on category boards or has not been on the main list in the last 30 days.\n- The history array provides up to 24 chronological points near the entry time and is empty for older records.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/trending-detail",
+  "created_at": "2026-12-27T14:33:14.817Z"
+}

@@ -1,11 +1,28 @@
-# Threads API: 15 endpoints with pricing and code examples
+# Threads API: 32 endpoints with pricing and code examples
 
-Call 15 Threads endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 32 Threads endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 4 endpoints with a shared daily allowance](../browse/free-quota.md#quota-threads) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`threads/communities`](../models/threads/communities.md) | List ranked topic communities on Threads along with member counts, icons, and rankings using page-based navigation tokens. | from $0.001 per run, depending on parameters |
+| [`threads/engagement`](../models/threads/engagement.md) | Get aggregate interaction metrics, posting frequency, and top-performing posts for a Threads profile using their handle or profile URL. | from $0.001 per run, depending on parameters |
+| [`threads/feed`](../models/threads/feed.md) | Retrieve recommended posts from the Threads feed with engagement metrics, author details, and attached media assets. | from $0.001 per run, depending on parameters |
+| [`threads/followers`](../models/threads/followers.md) | Retrieve aggregate follower counts, following numbers, and profile status metrics for a specified Threads handle. | from $0.001 per run, depending on parameters |
+| [`threads/followers-list`](../models/threads/followers-list.md) | List recent followers for a specified Threads profile using a username or profile URL. | from $0.001188 per run, depending on parameters |
+| [`threads/following-list`](../models/threads/following-list.md) | List accounts followed by a specific Threads profile using their username or profile URL. | from $0.001188 per run, depending on parameters |
+| [`threads/location-posts`](../models/threads/location-posts.md) | List posts tagged with a specific location ID on Threads, with options to sort by popularity or recency. | from $0.001 per run, depending on parameters |
+| [`threads/post-activity`](../models/threads/post-activity.md) | List user interactions such as likes, reposts, and quotes for a given Threads post URL. | from $0.001896 per run, depending on parameters |
+| [`threads/posts-batch`](../models/threads/posts-batch.md) | Get post details, engagement counts, author metadata, and media links for multiple Threads posts using a list of post URLs. | from $0.001 per run, depending on parameters |
+| [`threads/profiles-batch`](../models/threads/profiles-batch.md) | Get profile metadata, follower metrics, and topic tags for multiple Threads accounts at once using an array of usernames or profile URLs. | from $0.001 per run, depending on parameters |
+| [`threads/search-suggest`](../models/threads/search-suggest.md) | Look up keyword suggestions, related topics, and matching user profiles for a search query on Threads. | from $0.001 per run, depending on parameters |
+| [`threads/suggested-profiles`](../models/threads/suggested-profiles.md) | List suggested user profiles on Threads alongside their account metrics. Accepts an optional pagination token to fetch additional… | from $0.001 per run, depending on parameters |
+| [`threads/thread`](../models/threads/thread.md) | Retrieve all connected posts in a conversation thread on Threads from a post URL. | from $0.001 per run, depending on parameters |
+| [`threads/topic-posts`](../models/threads/topic-posts.md) | List posts tagged with a specific topic or community on Threads. Filter results by topic name and sort by popularity or recency. | from $0.001 per run, depending on parameters |
+| [`threads/trend-posts`](../models/threads/trend-posts.md) | List public Threads posts associated with a specific trending topic using its trend identifier and keyword. | from $0.001 per run, depending on parameters |
+| [`threads/trending`](../models/threads/trending.md) | List active trending topics, keywords, and discussion summaries on Threads without requiring input parameters. | from $0.001 per run, depending on parameters |
+| [`threads/user-media`](../models/threads/user-media.md) | List media-focused posts including images, carousels, and videos from a targeted Threads account. | from $0.001 per run, depending on parameters |
 | [`threads/web/post-detail`](../models/threads/web/post-detail.md) | Returns detailed information for a specific Threads post using its numeric ID. Call this endpoint to inspect post content and metadata… | $0.002 per call |
 | [`threads/web/post-detail-v2`](../models/threads/web/post-detail-v2.md) | Returns detailed information for a specific Threads post. Queries can be performed using either a full post link or a post short code as… | $0.002 per call |
 | [`threads/web/post-detail-v3`](../models/threads/web/post-detail-v3.md) | Get core text content and engagement metrics for a Threads post using its full URL. Returns flat fields including like, reply, repost, and… | $0.002 per call |
@@ -27,7 +44,7 @@ Call 15 Threads endpoints through SandBase with one API key: no separate account
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "threads/web/post-detail", "post_id": "3349029093483693129"}'
+  -d '{"model": "threads/communities"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

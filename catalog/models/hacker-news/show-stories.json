@@ -1,0 +1,56 @@
+{
+  "name": "hacker-news/show-stories",
+  "display_name": "Hacker News Show HN Posts",
+  "type": "api",
+  "vendor": "Hacker News",
+  "vendor_slug": "hacker-news",
+  "description": "List the newest Show HN posts on Hacker News with ranks, vote counts, links, and submission details using cursor-based pagination.",
+  "tags": [
+    "api",
+    "hacker-news",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "hacker-news",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hacker-news/show-stories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00625)",
+    "formula_variables": [],
+    "reference_price": 0.00625,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00625
+      }
+    ]
+  },
+  "readme": "# Hacker News Show HN Posts API\n\nRetrieve the newest Show HN submissions from Hacker News along with engagement metrics, discussion links, and author details. The endpoint returns 20 items per page starting from rank 1. Omit the page token for the initial query and supply the returned token to retrieve successive pages.\n\n## Use cases\n\n- Track newly launched community projects and developer tools as they appear on Hacker News.\n- Aggregate links and submission text for product discovery feeds.\n- Monitor initial upvote counts and comment counts on new Show HN submissions.\n- Identify active founders and developers sharing work within the Hacker News community.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hacker-news/show-stories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"show_stories\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.1mxV0uPCrBm8hw3RlAc0AD5LmTlrkYrtEmXB6qcx3sqRW-WZQhH3TEi5b8NfbGGhk9pXiq5-49gHeAELyHwvciC6xzRmW7vNW1DdgTLfil5iSWsZ2R7akEJ3L-TqHKDfsooFnK0Gr0WSRdHbnTYGlyZOt...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hackernews\",\n  \"results\": [\n    {\n      \"author_username\": \"c_st\",\n      \"collected_at\": \"2026-12-27T14:52:26+00:00\",\n      \"comment_count\": 0,\n      \"external_url\": \"https://christian-stangier.com/tng/walk/\",\n      \"id\": \"51074292\",\n      \"platform\": \"hackernews\",\n      \"posted_at\": \"2026-12-27T14:41:10+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"story\"\n      ],\n      \"title\": \"Show HN: Enterprise-D · An independent 3D walkthrough\",\n      \"upvote_count\": 2,\n      \"url\": \"https://news.ycombinator.com/item?id=51074292\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Pagination token to provide in the subsequent request for the next batch of posts. |\n| `results[].id` | Unique identifier for the Hacker News submission item. |\n| `results[].rank` | Current display position of the post in the Show HN feed starting from 1. |\n| `results[].title` | Title of the submitted Show HN post. |\n| `results[].url` | Web address of the discussion thread on Hacker News. |\n| `results[].external_url` | Target link of the project or external website, which is absent on pure text submissions. |\n| `results[].text` | Body text included with the submission, present when the author adds an accompanying description. |\n| `results[].upvote_count` | Total points accumulated by the post. |\n| `results[].comment_count` | Total number of comments on the submission. |\n| `results[].author_username` | Hacker News username of the account that submitted the post. |\n\n## Notes\n\n- Each page returns up to 20 posts ordered by recent ranking.\n- Provide next_page_token from the previous response as page_token to fetch the next page.\n- The external_url and text attributes are optional and may be absent depending on the submission structure.\n- The final page of results contains no next_page_token.\n\n## Pricing\n\n$0.00625 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hacker-news/show-stories",
+  "created_at": "2026-12-27T13:11:38.377Z"
+}

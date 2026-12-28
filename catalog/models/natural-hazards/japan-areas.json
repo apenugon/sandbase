@@ -1,0 +1,60 @@
+{
+  "name": "natural-hazards/japan-areas",
+  "display_name": "Natural Hazards Japan Forecast Areas",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "List meteorological forecast areas across Japan along with their standard regional area codes. Filter entries by Japanese or English names or retrieve every area code in a single request.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/japan-areas"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Area code or name in Japanese or English, such as tokyo; every area when left out."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Japan Forecast Areas API\n\nThis endpoint returns forecast region records for Japan, including Japanese and English names, overseeing meteorological offices, and related parent and child codes. It accepts an optional keyword to filter by name or code and an optional limit parameter to cap the result count. Omission of input parameters retrieves all available forecast areas.\n\n## Use cases\n\n- Look up regional area codes needed as inputs for Japan weather forecast and warning endpoints.\n- Map English and Japanese region names to official meteorological area identifiers.\n- Inspect hierarchical relationships between parent districts and subordinate child forecast regions.\n- Populate location selection menus in regional disaster monitoring interfaces.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/japan-areas\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Area code or name in Japanese or English, such as tokyo; every area when left out. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"japan_areas\",\n  \"count\": 58,\n  \"platform\": \"natural_hazards\",\n  \"results\": [\n    {\n      \"area_code\": \"011000\",\n      \"attribution\": \"Source: Japan Meteorological Agency website (https://www.jma.go.jp/). Data processed and formatted by this API.\",\n      \"children_codes\": [\n        \"011000\"\n      ],\n      \"collected_at\": \"2026-12-27T14:54:04+00:00\",\n      \"license\": \"CC-BY-4.0-compatible\",\n      \"name\": \"宗谷地方\",\n      \"name_en\": \"Soya\",\n      \"office_name\": \"稚内地方気象台\",\n      \"parent_code\": \"010100\",\n      \"platform\": \"natural_hazards\",\n      \"rank\": 1,\n      \"source\": \"jma\",\n      \"total_count\": 58\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of area records returned in the response. |\n| `results[].area_code` | Unique identification code for the forecast area. |\n| `results[].name` | Name of the forecast area in Japanese. |\n| `results[].name_en` | Name of the forecast area in English. |\n| `results[].office_name` | Local meteorological observatory responsible for the area. |\n| `results[].parent_code` | Identification code of the parent administrative weather region. |\n| `results[].children_codes[]` | Identification codes of subordinate sub-areas within the region. |\n| `results[].total_count` | Total number of available area entries matching the query. |\n\n## Notes\n\n- Omit the keyword parameter to return all forecast areas.\n- The limit parameter accepts an integer greater than or equal to 1 to cap the returned list size.\n- Results do not use page-based navigation.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/japan-areas",
+  "created_at": "2026-12-27T13:19:06.198Z"
+}

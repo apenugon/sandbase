@@ -1,0 +1,18 @@
+# Thomasnet API: 2 endpoints with pricing and code examples
+
+Call 2 Thomasnet endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`thomasnet/company`](../models/thomasnet/company.md) | Search for industrial suppliers and manufacturers by company name on Thomasnet. Returns supplier profiles containing location details,… | from $0.002084 to $0.04168 per run, depending on parameters |
+| [`thomasnet/search`](../models/thomasnet/search.md) | Search North American industrial manufacturers, distributors, and service providers by keyword. Filter company profiles by geographic… | from $0.002084 to $0.02084 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "thomasnet/company", "company": "Parker Hannifin"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

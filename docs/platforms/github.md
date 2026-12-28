@@ -1,20 +1,27 @@
-# GitHub API: 27 endpoints with pricing and code examples
+# GitHub API: 35 endpoints with pricing and code examples
 
-Call 27 GitHub endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 35 GitHub endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`github/advisory`](../models/github/advisory.md) | One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or malware), severity,… | about $0.01 per call |
+| [`github/commit-detail`](../models/github/commit-detail.md) | Get detailed metadata and file statistics for a specific GitHub commit using a commit URL or a repository identifier and SHA hash. | from $0.001188 per run, depending on parameters |
+| [`github/discussion-detail`](../models/github/discussion-detail.md) | Get detailed information, body text, and initial replies for a GitHub discussion using its URL or repository and discussion number. | from $0.001 per run, depending on parameters |
 | [`github/file`](../models/github/file.md) | The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob… | about $0.002 per call |
 | [`github/issue-comments`](../models/github/issue-comments.md) | List the comments on a GitHub issue or pull request by its URL, oldest first, with each commenter's login, their relationship to the… | about $0.0012 per call |
 | [`github/issue-counts`](../models/github/issue-counts.md) | Exact issue counts for a repository (pull requests excluded, unlike the repository's open_issues_count): the total for the given state… | about $0.01 per call |
 | [`github/labels`](../models/github/labels.md) | The labels defined in a repository (name, color, description, whether GitHub-default), one page of up to 100. | about $0.01 per call |
 | [`github/latest-release`](../models/github/latest-release.md) | The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, post date, author and… | about $0.01 per call |
 | [`github/malware-advisories`](../models/github/malware-advisories.md) | Malicious-package advisories from the GitHub Advisory Database (type malware), newest first by default: the package and ecosystem, the… | about $0.01 per call |
+| [`github/mcp-servers`](../models/github/mcp-servers.md) | List Model Context Protocol (MCP) servers cataloged in the GitHub registry using cursor-based page tokens. | from $0.045 per run, depending on parameters |
+| [`github/org-members`](../models/github/org-members.md) | List public members of a GitHub organization using an organization name or profile URL. | from $0.016791 per run, depending on parameters |
+| [`github/pull-detail`](../models/github/pull-detail.md) | Get detailed metadata for a GitHub pull request using its URL or repository path and number. | from $0.001188 per run, depending on parameters |
 | [`github/releases`](../models/github/releases.md) | One page of a repository's releases, newest first, including pre-releases and drafts visible to the public, each with tag, name, notes… | about $0.01 per call |
 | [`github/repo-advisories`](../models/github/repo-advisories.md) | Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or… | about $0.01 per call |
 | [`github/repository`](../models/github/repository.md) | Fetch a GitHub repository's metadata by URL (stars, forks, language, topics, license, and timestamps). | about $0.0012 per call |
+| [`github/repository-commits`](../models/github/repository-commits.md) | List commit history for a GitHub repository URL or owner/repo string, ordered newest first. | from $0.036 to $0.144 per run, depending on parameters |
 | [`github/repository-contributors`](../models/github/repository-contributors.md) | List the people who have committed to a GitHub repository by repository URL, ordered by number of commits, with each contributor's login,… | about $0.0012 per call |
+| [`github/repository-discussions`](../models/github/repository-discussions.md) | List discussions from a GitHub repository, with optional category filtering and pagination support. | from $0.06 per run, depending on parameters |
 | [`github/repository-forks`](../models/github/repository-forks.md) | List the forks of a GitHub repository by repository URL, with each fork's owner, description, stars, language and last push. Sort by… | about $0.0012 per call |
 | [`github/repository-issues`](../models/github/repository-issues.md) | List a GitHub repository's issues and pull requests by repository URL (GitHub lists pull requests as issues), with each one's author,… | about $0.0012 per call |
 | [`github/repository-readme`](../models/github/repository-readme.md) | Get a GitHub repository's README by repository URL, as the Markdown text the maintainers wrote, with its file name, path and size. Use it… | about $0.0012 per call |
@@ -31,6 +38,7 @@ Call 27 GitHub endpoints through SandBase with one API key: no separate account,
 | [`github/user-following`](../models/github/user-following.md) | List the GitHub users a given user follows by handle (each account's login, type, avatar, and profile URL) with pagination. | about $0.0012 per call |
 | [`github/user-pull-requests`](../models/github/user-pull-requests.md) | List a GitHub user's public pull requests by handle (title, repository, state, creation date, and URL) with optional date filtering and… | about $0.0012 per call |
 | [`github/user-repositories`](../models/github/user-repositories.md) | List a GitHub user's public repositories (name, description, language, stars, and forks) with sorting and cursor pagination. | about $0.0012 per call |
+| [`github/workflow-runs`](../models/github/workflow-runs.md) | List GitHub Actions workflow runs for a repository, ordered with newest runs first. Requires a public repository URL or identifier. | from $0.045 per run, depending on parameters |
 
 ## Quick start
 

@@ -93,6 +93,7 @@ Snapshot prices in USD. Token prices show input / output per million tokens. [Ch
 | [`moonshotai/kimi-k2.6`](../models/moonshotai/kimi-k2.6.md) | 0.95 / 4 per 1M tok | sync | Kimi K2.6 is Moonshot AI's general-purpose multimodal model, taking text, image and video input with both thinking and… |
 | [`moonshotai/kimi-k3`](../models/moonshotai/kimi-k3.md) | 3 / 15 per 1M tok | sync | Kimi K3 is Moonshot AI's flagship model, a 2.8-trillion-parameter open-weight mixture-of-experts model with native… |
 | [`moonshotai/kimi-k3.1-pro`](../models/moonshotai/kimi-k3.1-pro.md) | 2 / 10 per 1M tok | sync | Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model, a post-trained successor to Kimi K3… |
+| [`moonshotai/kimi-k3.2-flash`](../models/moonshotai/kimi-k3.2-flash.md) | 0.3 / 1.2 per 1M tok | sync | Kimi K3.2 Flash is Moonshot AI's first Flash-tier model, a fast and low-cost multimodal reasoning model with a… |
 | [`openai/gpt-4.1`](../models/openai/gpt-4.1.md) | 2 / 8 per 1M tok | sync | GPT-4.1 is OpenAI's flagship non-reasoning model in the GPT-4.1 series, released in April 2025 alongside GPT-4.1 mini… |
 | [`openai/gpt-4.1-mini`](../models/openai/gpt-4.1-mini.md) | 0.4 / 1.6 per 1M tok | sync | GPT-4.1 mini is the smaller, faster tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning model… |
 | [`openai/gpt-4o`](../models/openai/gpt-4o.md) | 2.5 / 10 per 1M tok | sync | GPT-4o ("o" for "omni") is OpenAI's versatile, high-intelligence GPT model released in May 2024, accepting text and… |

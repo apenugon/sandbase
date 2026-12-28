@@ -1,0 +1,69 @@
+{
+  "name": "academic-data/research-trends",
+  "display_name": "Academic Data Research Trends",
+  "type": "api",
+  "vendor": "Academic Data",
+  "vendor_slug": "academic-data",
+  "description": "Get aggregated research volume counts grouped by year, document type, issuing organization, journal, and funder based on query filters.",
+  "tags": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/academic-data/research-trends"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "graphene",
+        "description": "Search word, up to 200 characters, matched against title, author, journal and other bibliographic data."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last publication day, YYYY-MM-DD, included."
+      },
+      "paper_type": {
+        "type": "string",
+        "description": "Type of work: journal-article, proceedings-article, posted-content for preprints, book, book-chapter, monograph, edited-book, reference-entry, dissertation, report, dataset, peer-review, standard or grant."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First publication day, YYYY-MM-DD."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Academic Data Research Trends API\n\nThis endpoint returns bibliographic metrics broken down by year, work type, journal venue, issuing entity, and funding organization. Requests require at least one filter parameter such as a keyword, document category, or date range. Output lists up to 50 aggregated entries per category without abstracts or full-text content.\n\n## Use cases\n\n- Track annual research output volume for a specific topic or material over time.\n- Identify the primary funding agencies supporting work in a given scientific domain.\n- Determine the top academic journals covering a target subject area.\n- Analyze the distribution of document types released within a specific date interval.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/academic-data/research-trends\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"graphene\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `end_date` | string | No | Last publication day, YYYY-MM-DD, included. |\n| `keyword` | string | No | Search word, up to 200 characters, matched against title, author, journal and other bibliographic data. |\n| `paper_type` | string | No | Type of work: journal-article, proceedings-article, posted-content for preprints, book, book-chapter, monograph, edited-book, reference-entry, dissertation, report, dataset, peer-review, standard or grant. |\n| `start_date` | string | No | First publication day, YYYY-MM-DD. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"research_trends\",\n  \"platform\": \"academic_data\",\n  \"results\": {\n    \"attribution\": \"Metadata provided by Crossref (https://www.crossref.org); abstracts and full text excluded.\",\n    \"collected_at\": \"2026-12-27T14:44:29+00:00\",\n    \"funders\": [\n      {\n        \"count\": 38667,\n        \"name\": \"National Natural Science Foundation of China\"\n      }\n    ],\n    \"journals\": [\n      {\n        \"count\": 5805,\n        \"name\": \"Physical Review B\"\n      }\n    ],\n    \"keyword\": \"graphene\",\n    \"license\": \"public_metadata\",\n    \"platform\": \"academic_data\",\n    \"published_years\": [\n      {\n        \"count\": 17919,\n        \"name\": \"2025\"\n      }\n    ],\n    \"publishers\": [\n      {\n        \"count\": 73455,\n        \"name\": \"Elsevier BV\"\n      }\n    ],\n    \"source\": \"crossref\",\n    \"total_results\": 259588,\n    \"work_types\": [\n      {\n        \"count\": 212948,\n        \"name\": \"Journal Article\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.total_results` | Total number of matching records found across all categories. |\n| `results.published_years[].name` | Calendar year associated with the records. |\n| `results.published_years[].count` | Number of works indexed for the specified year. |\n| `results.work_types[].name` | Classification category of the academic work, such as journal article or conference paper. |\n| `results.work_types[].count` | Number of matching works under the specified category. |\n| `results.publishers[].name` | Name of the issuing organization. |\n| `results.publishers[].count` | Number of matching records issued by the organization. |\n| `results.journals[].name` | Title of the journal venue. |\n| `results.funders[].name` | Name of the funding or grant organization. |\n\n## Notes\n\n- At least one filter parameter (keyword, paper_type, start_date, or end_date) is required.\n- Dates must follow the YYYY-MM-DD format.\n- Category breakdowns return up to 50 entries each.\n- Abstracts and full-text content are excluded from all results.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/academic-data/research-trends",
+  "created_at": "2026-12-27T12:42:57.002Z"
+}

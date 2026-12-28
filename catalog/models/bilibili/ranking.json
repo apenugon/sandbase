@@ -1,0 +1,60 @@
+{
+  "name": "bilibili/ranking",
+  "display_name": "Bilibili Video Rankings",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve ranked lists of top-performing videos across Bilibili by category and board type.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "rank_type": {
+        "type": "string",
+        "description": "Which board: all (default), origin (original works) or rookie (new uploaders)."
+      },
+      "category_id": {
+        "type": "integer",
+        "description": "Section ID; 0 (the whole site) when left out. Common ones: 0 all, 1 animation, 3 music, 4 games, 5 entertainment, 36 knowledge, 119 kichiku, 129 dance, 155 fashion, 160 life, 181 film and TV, 188 tech, 211 food, 217 animals, 223 cars, 234 sports. A section Bilibili does not rank returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009959)",
+    "formula_variables": [],
+    "reference_price": 0.009959,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009959
+      }
+    ]
+  },
+  "readme": "# Bilibili Video Rankings API\n\nThis endpoint returns current video leaderboards on Bilibili, covering engagement metrics, author metadata, and video details. Users can filter rankings by content section or choose specific boards such as all videos, original works, or new uploaders. Omitting parameters returns top rankings across the entire platform.\n\n## Use cases\n\n- Track top-performing videos and trends across specific content categories such as gaming or animation.\n- Monitor breakout videos from emerging creators using the rookie board filter.\n- Analyze engagement metrics such as view, like, coin, and danmaku counts among leading videos.\n- Feed content discovery dashboards with daily top videos from Bilibili.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | integer | No | Section ID; 0 (the whole site) when left out. Common ones: 0 all, 1 animation, 3 music, 4 games, 5 entertainment, 36 knowledge, 119 kichiku, 129 dance, 155 fashion, 160 life, 181 film and TV, 188 tech, 211 food, 217 animals, 223 cars, 234 sports. A section Bilibili does not rank returns an empty result. |\n| `rank_type` | string | No | Which board: all (default), origin (original works) or rookie (new uploaders). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ranking\",\n  \"count\": 100,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"aid\": \"117839121875959\",\n      \"author_avatar_url\": \"https://i1.hdslb.com/bfs/face/66dc9c2873a7bc4bae5bc9a05f3dfa373c470b19.jpg\",\n      \"author_id\": \"399489136\",\n      \"author_name\": \"正橘级\",\n      \"author_url\": \"https://space.bilibili.com/399489136\",\n      \"category\": \"鬼畜综合\",\n      \"category_id\": \"2063\",\n      \"cid\": \"44722291897\",\n      \"coin_count\": 340056,\n      \"comment_count\": 12028,\n      \"danmaku_count\": 9886,\n      \"duration_sec\": 300,\n      \"duration_seconds\": 300,\n      \"duration_text\": \"5:00\",\n      \"favorite_count\": 220589,\n      \"id\": \"BV1ZfSszkEgj\",\n      \"ip_location\": \"北京\",\n      \"is_original\": false,\n      \"like_count\": 640977,\n      \"part_count\": 1,\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-12-24T03:22:57+00:00\",\n      \"rank\": 1,\n      \"ranking_note\": \"根据稿件内容质量、近期的数据综合展示，动态更新\",\n      \"share_count\": 80206,\n      \"text\": \"内容仅供娱乐，提前预祝新年快乐\",\n      \"thumbnail_url\": \"https://i1.hdslb.com/bfs/archive/47325f1c7f0b92c7075af362bd09a4e63fdf0f6f.jpg\",\n      \"title\": \"2027春晚小品《心病》- 烂梗篇\",\n      \"url\": \"https://www.bilibili.com/video/BV1ZfSszkEgj\",\n      \"view_count\": 3457477\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of video items returned in the ranking list. |\n| `results[].rank` | Numerical position of the video on the leaderboard. |\n| `results[].id` | Unique Bilibili video identifier (BV ID). |\n| `results[].title` | Title of the video. |\n| `results[].author_name` | Name of the content creator. |\n| `results[].view_count` | Total number of views recorded for the video. |\n| `results[].like_count` | Total number of likes given to the video. |\n| `results[].coin_count` | Total number of user coins awarded to the video. |\n| `results[].danmaku_count` | Total count of timed on-screen comments. |\n| `results[].posted_at` | Timestamp showing when the video was uploaded in ISO 8601 format. |\n\n## Notes\n\n- Setting category_id to 0 or leaving it empty returns site-wide rankings.\n- Sections that Bilibili does not evaluate for rankings return an empty results array.\n- The rank_type field accepts 'all' for general rankings, 'origin' for original content, and 'rookie' for new creators.\n\n## Pricing\n\n$0.009959 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/ranking",
+  "created_at": "2026-12-27T17:45:11.324Z"
+}

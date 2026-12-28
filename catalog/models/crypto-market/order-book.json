@@ -1,0 +1,63 @@
+{
+  "name": "crypto-market/order-book",
+  "display_name": "Crypto Market Live Order Book",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get live crypto order book depth, top bid and ask quotes, and spread metrics for a chosen market across supported exchanges.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/order-book"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "symbol"
+    ],
+    "properties": {
+      "symbol": {
+        "type": "string",
+        "example": "BTC",
+        "description": "Market to read: a coin such as BTC on Hyperliquid, a pair such as BTC-USD on Coinbase and Kraken."
+      },
+      "exchange": {
+        "type": "string",
+        "description": "Exchange: hyperliquid (default), coinbase or kraken."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Crypto Market Live Order Book API\n\nThis endpoint returns current market depth, best bid and ask levels, and spread metrics for a specified trading pair. It supports Hyperliquid, Coinbase, and Kraken exchanges. Queries require a market symbol and accept an optional exchange parameter.\n\n## Use cases\n\n- Analyze market liquidity and depth across up to 50 bid and ask tiers.\n- Monitor real-time bid-ask spreads and basis point variations for trade timing.\n- Track aggregate order counts at critical price thresholds.\n- Compare current order book pricing across different exchanges for the same asset.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/order-book\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"symbol\": \"BTC\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `symbol` | string | Yes | Market to read: a coin such as BTC on Hyperliquid, a pair such as BTC-USD on Coinbase and Kraken. |\n| `exchange` | string | No | Exchange: hyperliquid (default), coinbase or kraken. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"order_book\",\n  \"platform\": \"crypto_market\",\n  \"results\": {\n    \"asks\": [\n      {\n        \"orders_count\": 2,\n        \"price\": 50200,\n        \"size\": 1.65481\n      }\n    ],\n    \"best_ask\": 50200,\n    \"best_bid\": 50199,\n    \"bids\": [\n      {\n        \"orders_count\": 124,\n        \"price\": 50199,\n        \"size\": 40.25375\n      }\n    ],\n    \"collected_at\": \"2026-12-27T18:13:40+00:00\",\n    \"exchange\": \"hyperliquid\",\n    \"platform\": \"crypto_market\",\n    \"spread\": 1,\n    \"spread_bps\": 0.1992,\n    \"symbol\": \"BTC\",\n    \"updated_at\": \"2026-12-27T18:13:40+00:00\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.symbol` | The market symbol queried. |\n| `results.exchange` | The exchange providing the market data. |\n| `results.best_bid` | The highest active buy price available in the book. |\n| `results.best_ask` | The lowest active sell price available in the book. |\n| `results.spread` | The numerical difference between the best ask and the best bid. |\n| `results.spread_bps` | The bid-ask spread expressed in basis points. |\n| `results.bids[].price` | The price tier for the bid order level. |\n| `results.bids[].size` | The total asset volume available at this bid level. |\n| `results.bids[].orders_count` | The total number of individual buy orders at this price tier. |\n| `results.asks[].price` | The price tier for the ask order level. |\n\n## Notes\n\n- Symbol format depends on the selected exchange, accepting single asset symbols like BTC on Hyperliquid and pairs like BTC-USD on Coinbase or Kraken.\n- The exchange parameter defaults to hyperliquid when left unspecified.\n- The order book lists up to 50 price levels on both the bid and ask sides.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/order-book",
+  "created_at": "2026-12-27T17:50:18.034Z"
+}

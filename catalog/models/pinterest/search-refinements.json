@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/search-refinements",
+  "display_name": "Pinterest Search Refinements",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get suggested search guide filters, attribute categories, and related search phrases for a specified keyword on Pinterest.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/search-refinements"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "scope": {
+        "type": "string",
+        "description": "pins (default) for refinements of a Pin search, or products for refinements of a product search, which also return brands, retailers and a price range."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "sofa",
+        "description": "A search phrase, up to 100 characters. Returns the refinements Pinterest shows for it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Pinterest Search Refinements API\n\nThis API returns search refinement suggestions, categorized guide options, and related queries displayed by Pinterest for a search phrase. It requires a query keyword up to 100 characters and accepts an optional scope parameter for standard pin searches or product searches. The returned data outlines how Pinterest organizes and expands queries across styles, materials, and related topics.\n\n## Use cases\n\n- Discover niche subtopics and descriptive attributes connected to a root search term.\n- Collect related keyword variations to expand search query coverage.\n- Identify how Pinterest groups query refinements into categories such as style and material.\n- Compare search refinement differences between general pin searches and product searches.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/search-refinements\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"sofa\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | A search phrase, up to 100 characters. Returns the refinements Pinterest shows for it. |\n| `scope` | string | No | pins (default) for refinements of a Pin search, or products for refinements of a product search, which also return brands, retailers and a price range. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_refinements\",\n  \"platform\": \"pinterest\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T18:14:54+00:00\",\n    \"guides\": [\n      {\n        \"name\": \"Style\",\n        \"options\": [\n          {\n            \"keyword\": \"simple sofa\",\n            \"label\": \"Simple\"\n          }\n        ]\n      }\n    ],\n    \"keyword\": \"sofa\",\n    \"platform\": \"pinterest\",\n    \"related_searches\": [\n      {\n        \"image_url\": \"https://i.pinimg.com/60x60/50/e2/49/50e2497afda16a3d33e8171cb1830cbb.jpg\",\n        \"keyword\": \"sofa design living rooms\",\n        \"label\": \"Design living rooms\"\n      }\n    ],\n    \"scope\": \"pins\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.collected_at` | Timestamp indicating when the search refinement data was retrieved. |\n| `results.keyword` | The search term used to fetch refinements. |\n| `results.scope` | The search category scope applied to the query, such as pins or products. |\n| `results.guides[].name` | The category title for a group of search refinement filters. |\n| `results.guides[].options[].label` | The display label for a specific refinement button. |\n| `results.guides[].options[].keyword` | The full search phrase generated when combining the base query with the refinement option. |\n| `results.related_searches[].label` | The display text for an alternative related search suggestion. |\n| `results.related_searches[].keyword` | The search query string for the related search suggestion. |\n| `results.related_searches[].image_url` | URL for the thumbnail image displayed alongside the related search suggestion. |\n\n## Notes\n\n- The keyword parameter accepts search phrases up to 100 characters.\n- The scope parameter defaults to pins, while setting it to products returns shopping filters like retailers and brands.\n- Results include both categorized guide filters and standalone related searches with thumbnail image links.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/search-refinements",
+  "created_at": "2026-12-27T17:36:23.215Z"
+}

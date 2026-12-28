@@ -1,6 +1,6 @@
-# Toutiao API: 8 endpoints with pricing and code examples
+# Toutiao API: 12 endpoints with pricing and code examples
 
-Call 8 Toutiao endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 12 Toutiao endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 2 endpoints with a shared daily allowance](../browse/free-quota.md#quota-toutiao) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
@@ -11,7 +11,11 @@ Call 8 Toutiao endpoints through SandBase with one API key: no separate account,
 | [`toutiao/app/user-id`](../models/toutiao/app/user-id.md) | Resolves a Toutiao user profile URL into numeric and secure user identifiers. Returns the user ID and sec_user_id associated with the… | $0.001 per call |
 | [`toutiao/app/user-info`](../models/toutiao/app/user-info.md) | Get a Toutiao (Jinri Toutiao) user profile by user ID: name, bio, avatar, follower, following and like counts, and content tabs. | $0.001 per call (free daily quota) |
 | [`toutiao/app/video-info`](../models/toutiao/app/video-info.md) | Returns detailed information for a specified Toutiao video using its post identifier. Useful for retrieving metadata and content status… | $0.001 per call (free daily quota) |
+| [`toutiao/comment-replies`](../models/toutiao/comment-replies.md) | List nested replies under a specific top-level Toutiao comment using its comment ID. | from $0.025001 per run, depending on parameters |
+| [`toutiao/hot`](../models/toutiao/hot.md) | List current trending topics and articles from Toutiao, including ranks, hot values, and category labels. Accepts an optional limit… | from $0.009959 per run, depending on parameters |
+| [`toutiao/profile-search`](../models/toutiao/profile-search.md) | Search and list posts from a specific Toutiao user profile using keywords and a profile identifier. | from $0.001 to $0.005 per run, depending on parameters |
 | [`toutiao/search`](../models/toutiao/search.md) | Search Toutiao web articles by keyword. Use it to discover relevant articles for topic research, media monitoring, or source collection. | $0.071429 per call |
+| [`toutiao/user-posts`](../models/toutiao/user-posts.md) | Retrieve posts, articles, and videos from a specific Toutiao user profile using their secUid token or profile URL. Filter content by feed… | from $0.001 to $0.005 per run, depending on parameters |
 | [`toutiao/web/article-info`](../models/toutiao/web/article-info.md) | Returns detailed post information and interface action settings for a specified Toutiao article based on its unique post identifier. | $0.001 per call |
 | [`toutiao/web/video-info`](../models/toutiao/web/video-info.md) | Returns detailed information for a specified Toutiao video post. Retrieve post metadata and related video attributes using a valid post… | $0.001 per call |
 

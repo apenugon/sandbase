@@ -1,0 +1,68 @@
+{
+  "name": "tiktok/discover",
+  "display_name": "TikTok Discover Trend Videos",
+  "type": "api",
+  "vendor": "TikTok",
+  "vendor_slug": "tiktok",
+  "description": "Search and retrieve video listings from TikTok Discover topic pages using keyword queries. Returns engagement metrics, creator profiles, sound details, and associated hashtags.",
+  "tags": [
+    "api",
+    "tiktok",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tiktok",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tiktok/discover"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "tiktok trends",
+        "description": "Parameter defines the keyword of the TikTok Discover page. It's the last part of the page URL, with spaces or hyphens between words. For example, tiktok trends (or tiktok-trends) for https://www.tiktok.com/discover/tiktok-trends. Only letters, numbers, spaces and hyphens are supported, as in the page URL: use whats trending, not what's trending?."
+      },
+      "gl": {
+        "type": "string",
+        "example": "us",
+        "description": "Parameter defines the country to use for the TikTok Discover search. It's a two-letter country code. (e.g., us for the United States (default), uk for United Kingdom, or fr for France). Head to the [Google countries page](https://serpapi.com/google-countries) for a full list of supported countries."
+      },
+      "num": {
+        "type": "string",
+        "description": "Parameter defines the maximum number of results to return. (e.g., 16 (default) returns 16 results, 50 returns 50 results). It ranges from 1 to 100. A TikTok Discover page holds about 100 videos in total."
+      },
+      "start": {
+        "type": "string",
+        "description": "Parameter defines the result offset. It skips the given number of results. It's used for pagination. (e.g., 0 (default) is the first page of results, 16 is the 2nd page of results, 32 is the 3rd page of results, etc.)."
+      },
+      "session_token": {
+        "type": "string",
+        "description": "Parameter defines the token that keeps the same TikTok session between searches. TikTok orders the videos differently for each session, so without it, the next pages can repeat videos of the previous ones. It's returned in serpapi_pagination.session_token, and the links of serpapi_pagination already include it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# TikTok Discover Trend Videos API\n\nThis endpoint extracts video results and engagement metrics directly from TikTok Discover pages. Queries require a topic keyword representing the Discover page slug, with optional parameters for country selection and result count. Responses contain video statistics, creator details, audio metadata, and pagination tokens.\n\n## Use cases\n\n- Track trending challenges and video concepts across specific geographic regions.\n- Analyze hashtag performance and frequency across top-ranked category videos.\n- Identify popular audio tracks featured in high-engagement posts.\n- Evaluate creator audience size and engagement metrics for influencer research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tiktok/discover\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"gl\": \"us\", \"q\": \"tiktok trends\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the keyword of the TikTok Discover page. It's the last part of the page URL, with spaces or hyphens between words. For example, tiktok trends (or tiktok-trends) for https://www.tiktok.com/discover/tiktok-trends. Only letters, numbers, spaces and hyphens are supported, as in the page URL: use whats trending, not what's trending?. |\n| `gl` | string | No | Parameter defines the country to use for the TikTok Discover search. It's a two-letter country code. (e.g., us for the United States (default), uk for United Kingdom, or fr for France). Head to the [Google countries page](https://serpapi.com/google-countries) for a full list of supported countries. |\n| `start` | string | No | Parameter defines the result offset. It skips the given number of results. It's used for pagination. (e.g., 0 (default) is the first page of results, 16 is the 2nd page of results, 32 is the 3rd page of results, etc.). |\n| `num` | string | No | Parameter defines the maximum number of results to return. (e.g., 16 (default) returns 16 results, 50 returns 50 results). It ranges from 1 to 100. A TikTok Discover page holds about 100 videos in total. |\n| `session_token` | string | No | Parameter defines the token that keeps the same TikTok session between searches. TikTok orders the videos differently for each session, so without it, the next pages can repeat videos of the previous ones. It's returned in serpapi_pagination.session_token, and the links of serpapi_pagination already include it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:35:13 UTC\",\n    \"id\": \"6b315a61a20802e8618ef22e\",\n    \"json_endpoint\": \"https://serpapi.com/searches/h0DaolLrBG0fnzC8o8uwHZF0UiHBLVXiotRTbsVhwS4/6b315a61a20802e8618ef22e.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/h0DaolLrBG0fnzC8o8uwHZF0UiHBLVXiotRTbsVhwS4/6b315a61a20802e8618ef22e.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/h0DaolLrBG0fnzC8o8uwHZF0UiHBLVXiotRTbsVhwS4/6b315a61a20802e8618ef22e.prettify\",\n    \"processed_at\": \"2026-12-27 18:35:13 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/h0DaolLrBG0fnzC8o8uwHZF0UiHBLVXiotRTbsVhwS4/6b315a61a20802e8618ef22e.html\",\n    \"status\": \"Success\",\n    \"tiktok_discover_url\": \"https://www.tiktok.com/discover/tiktok-trends\",\n    \"total_time_taken\": 1.68\n  },\n  \"search_parameters\": {\n    \"engine\": \"tiktok_discover\",\n    \"gl\": \"us\",\n    \"q\": \"tiktok trends\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=tiktok_discover&gl=us&q=tiktok+trends&session_token=20261227183514BF7B56E6159828A568F5&start=16\",\n    \"session_token\": \"20261227183514BF7B56E6159828A568F5\"\n  },\n  \"video_results\": [\n    {\n      \"author\": {\n        \"followers\": 291900,\n        \"following\": 69,\n        \"id\": \"7494278529786840069\",\n        \"likes\": 16200000,\n        \"link\": \"https://www.tiktok.com/@angelaandchelsea\",\n        \"name\": \"angela and chelsea\",\n        \"thumbnail\": \"https://p16-common-sign.tiktokcdn-us.com/tos-alisg-avt-0068/9adbb25ef938d36213ef7d201600b4eb~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=9640&refresh_token=280...\",\n        \"username\": \"angelaandchelsea\",\n        \"videos\": 208\n      },\n      \"bookmarks\": 1579,\n      \"categories\": [\n        \"Finger Dance & Basic Dance\"\n      ],\n      \"comments\": 58,\n      \"description\": \"Aw yeah yeah yeahh 🔥🔥 | @Bareline Apparel #dance #tiktokdance #dancestolearn #dancetrend2026 #awyeahdancetrend\",\n      \"duration\": 15,\n      \"hashtags\": [\n        {\n          \"id\": \"5054\",\n          \"link\": \"https://www.tiktok.com/tag/dance\",\n          \"name\": \"dance\"\n        }\n      ],\n      \"id\": \"7723375939161410817\",\n      \"likes\": 6455,\n      \"link\": \"https://www.tiktok.com/@angelaandchelsea/video/7723375939161410817\",\n      \"mentions\": [\n        {\n          \"id\": \"7617954259002213390\",\n          \"link\": \"https://www.tiktok.com/@barelineofficial\",\n          \"username\": \"barelineofficial\"\n        }\n      ],\n      \"music\": {\n        \"author\": \"Guapgodkraft\",\n        \"duration\": 47,\n        \"id\": \"7681693967439661837\",\n        \"link\": \"https://www.tiktok.com/music/guapgodkraft-aw-yea-philly-drill-7681693967439661837\",\n        \"thumbnail\": \"https://p19-common-sign.tiktokcdn-us.com/tos-useast5-avt-0068-tx/04b37005934083201f174113376845f0~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=9640&refresh_toke...\",\n        \"title\": \"Guapgodkraft Aw Yea Philly Drill\"\n      },\n      \"plays\": 222000,\n      \"position\": 1,\n      \"published_date\": \"2026-12-25T22:44:22Z\",\n      \"shares\": 390,\n      \"thumbnail\": \"https://p19-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/ooORaA8DwugIE4GBRBAMg9XQR7eezsd4MeGeFP~tplv-tiktokx-origin.image?dr=9636&x-expires=1798567200&x-sig...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `video_results[].id` | Unique numeric identifier for the video. |\n| `video_results[].description` | Caption text and user-tagged hashtags accompanying the video. |\n| `video_results[].plays` | Total number of times the video has been viewed. |\n| `video_results[].likes` | Total count of likes registered on the video. |\n| `video_results[].author.username` | Account handle of the creator who posted the video. |\n| `video_results[].author.followers` | Total number of followers belonging to the video creator. |\n| `video_results[].music.title` | Name of the audio track attached to the video. |\n| `video_results[].hashtags[].name` | Label of a hashtag linked to the video. |\n| `serpapi_pagination.session_token` | Identifier required in subsequent requests to maintain consistent result ordering. |\n\n## Notes\n\n- The query parameter accepts only letters, numbers, spaces, and hyphens matching the TikTok Discover URL path.\n- Pagination requires passing the returned session_token alongside the start offset to prevent duplicate items across pages.\n- The num parameter accepts values between 1 and 100, with Discover pages generally containing around 100 total videos.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tiktok/discover",
+  "created_at": "2026-12-27T18:21:24.982Z"
+}

@@ -1,0 +1,95 @@
+{
+  "name": "skyscanner/flights",
+  "display_name": "Skyscanner Flight Search",
+  "type": "api",
+  "vendor": "Skyscanner",
+  "vendor_slug": "skyscanner",
+  "description": "Search flight itineraries, schedules, and ticket rates across travel agencies and airlines. Requires departure and arrival place identifiers along with an outbound travel date.",
+  "tags": [
+    "api",
+    "skyscanner",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "skyscanner",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/skyscanner/flights"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "departure_id",
+      "arrival_id",
+      "outbound_date"
+    ],
+    "properties": {
+      "gl": {
+        "type": "string",
+        "description": "Parameter defines the Skyscanner market (country) to use for the search (e.g., us (default) for the United States, uk for the United Kingdom, or de for Germany). Prices and booking options can differ by market."
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language of the results (e.g., en-US for English (United States), de-DE for German, or ja-JP for Japanese). It defaults to the language of the market (en-US in the United States)."
+      },
+      "adults": {
+        "type": "string",
+        "description": "Parameter defines the number of adults, from 1 (default) to 8."
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the sorting of the itineraries, like the tabs of Skyscanner's results. It defaults to best, Skyscanner's own ranking of price, duration, and stops. Available options: best - Best (default) cheapest - Cheapest fastest - Fastest"
+      },
+      "currency": {
+        "type": "string",
+        "description": "Parameter defines the currency of the returned prices (e.g., USD, EUR, or JPY). It defaults to the currency of the market (USD in the United States)."
+      },
+      "arrival_id": {
+        "type": "string",
+        "example": "95565041",
+        "description": "Parameter defines the arrival airport, city, or country, with its Skyscanner place ID (e.g., 95565041 for Paris Charles de Gaulle Airport, 27539733 for all Paris airports, or 29475369 for Spain). Find place IDs with the [Skyscanner Autocomplete API](https://serpapi.com/skyscanner-autocomplete-api)."
+      },
+      "return_date": {
+        "type": "string",
+        "description": "Parameter defines the return date of a round trip, up to 1 year ahead. The format is **YYYY-MM-DD** (e.g., 2027-02-02). Without it, the search is for one-way flights."
+      },
+      "departure_id": {
+        "type": "string",
+        "example": "95673577",
+        "description": "Parameter defines the departure airport, city, or country, with its Skyscanner place ID (e.g., 95673577 for San Francisco International Airport, 27544008 for all London airports, or 29475260 for Poland). Find place IDs with the [Skyscanner Autocomplete API](https://serpapi.com/skyscanner-autocomplete-api)."
+      },
+      "travel_class": {
+        "type": "string",
+        "description": "Parameter defines the travel class. Available options: 1 - Economy (default) 2 - Premium economy 3 - Business 4 - First"
+      },
+      "children_ages": {
+        "type": "string",
+        "description": "Parameter defines the age of each child at the time of travel, from 0 to 17. It's a comma-separated list of up to 8 ages (e.g., 8 for one child, or 8,1 for a child and an infant), with at most 1 infant (under 2) per adult."
+      },
+      "outbound_date": {
+        "type": "string",
+        "example": "2027-02-10",
+        "description": "Parameter defines the outbound date, up to 1 year ahead. The format is **YYYY-MM-DD** (e.g., 2027-01-26)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Skyscanner Flight Search API\n\nThis endpoint retrieves flight search results from Skyscanner, including pricing comparisons, airline carriers, layovers, and travel durations. Queries require departure and arrival location IDs alongside travel dates, passenger counts, and travel classes. Responses also include booking redirect links and route-specific carbon emission statistics.\n\n## Use cases\n\n- Compare ticket rates across airlines and third-party travel agencies for a specific route.\n- Monitor carbon emissions across different flight legs and itineraries.\n- Retrieve detailed flight connection times and airport layovers for travel planning tools.\n- Integrate multi-passenger fare lookups with custom cabin classes into flight aggregators.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/skyscanner/flights\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"departure_id\": \"95673577\", \"arrival_id\": \"95565041\", \"outbound_date\": \"2027-02-10\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `departure_id` | string | Yes | Parameter defines the departure airport, city, or country, with its Skyscanner place ID (e.g., 95673577 for San Francisco International Airport, 27544008 for all London airports, or 29475260 for Poland). Find place IDs with the [Skyscanner Autocomplete API](https://serpapi.com/skyscanner-autocomplete-api). |\n| `arrival_id` | string | Yes | Parameter defines the arrival airport, city, or country, with its Skyscanner place ID (e.g., 95565041 for Paris Charles de Gaulle Airport, 27539733 for all Paris airports, or 29475369 for Spain). Find place IDs with the [Skyscanner Autocomplete API](https://serpapi.com/skyscanner-autocomplete-api). |\n| `gl` | string | No | Parameter defines the Skyscanner market (country) to use for the search (e.g., us (default) for the United States, uk for the United Kingdom, or de for Germany). Prices and booking options can differ by market. |\n| `hl` | string | No | Parameter defines the language of the results (e.g., en-US for English (United States), de-DE for German, or ja-JP for Japanese). It defaults to the language of the market (en-US in the United States). |\n| `currency` | string | No | Parameter defines the currency of the returned prices (e.g., USD, EUR, or JPY). It defaults to the currency of the market (USD in the United States). |\n| `outbound_date` | string | Yes | Parameter defines the outbound date, up to 1 year ahead. The format is **YYYY-MM-DD** (e.g., 2027-01-26). |\n| `return_date` | string | No | Parameter defines the return date of a round trip, up to 1 year ahead. The format is **YYYY-MM-DD** (e.g., 2027-02-02). Without it, the search is for one-way flights. |\n| `adults` | string | No | Parameter defines the number of adults, from 1 (default) to 8. |\n| `children_ages` | string | No | Parameter defines the age of each child at the time of travel, from 0 to 17. It's a comma-separated list of up to 8 ages (e.g., 8 for one child, or 8,1 for a child and an infant), with at most 1 infant (under 2) per adult. |\n| `travel_class` | string | No | Parameter defines the travel class. Available options: 1 - Economy (default) 2 - Premium economy 3 - Business 4 - First |\n| `sort_by` | string | No | Parameter defines the sorting of the itineraries, like the tabs of Skyscanner's results. It defaults to best, Skyscanner's own ranking of price, duration, and stops. Available options: best - Best (default) cheapest - Cheapest fastest - Fastest |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"itineraries\": [\n    {\n      \"booking_options\": [\n        {\n          \"agent\": \"Cheap Flights Fares\",\n          \"agent_id\": \"cfus\",\n          \"link\": \"https://www.skyscanner.com/transport_deeplink/4.0/US/en-US/USD/cfus/1/16216.10413.2027-02-10/air/trava/flights?itinerary=flight|-32677|83|16216|2027-02-10T18...\",\n          \"price\": 570.26,\n          \"rating\": 4.56,\n          \"reviews\": 1851\n        }\n      ],\n      \"carbon_emissions\": {\n        \"difference_percent\": -8,\n        \"this_flight\": 599589,\n        \"typical_for_this_route\": 657343\n      },\n      \"formatted_price\": \"$571\",\n      \"legs\": [\n        {\n          \"airlines\": [\n            {\n              \"code\": \"AF\",\n              \"logo\": \"https://logos.skyscnr.com/images/airlines/favicon/AF.png\",\n              \"name\": \"Air France\"\n            }\n          ],\n          \"arrival_airport\": {\n            \"id\": \"CDG\",\n            \"name\": \"Paris Charles de Gaulle\",\n            \"time\": \"2027-02-11 13:50\"\n          },\n          \"days_offset\": 1,\n          \"departure_airport\": {\n            \"id\": \"SFO\",\n            \"name\": \"San Francisco International\",\n            \"time\": \"2027-02-10 18:05\"\n          },\n          \"duration\": 645,\n          \"flights\": [\n            {\n              \"airline\": \"Air France\",\n              \"airline_logo\": \"https://logos.skyscnr.com/images/airlines/favicon/AF.png\",\n              \"arrival_airport\": {\n                \"id\": \"CDG\",\n                \"name\": \"Paris Charles de Gaulle\",\n                \"time\": \"2027-02-11 13:50\"\n              },\n              \"departure_airport\": {\n                \"id\": \"SFO\",\n                \"name\": \"San Francisco International\",\n                \"time\": \"2027-02-10 18:05\"\n              },\n              \"duration\": 645,\n              \"flight_number\": \"AF 83\"\n            }\n          ],\n          \"stops\": 0\n        }\n      ],\n      \"price\": 570.26,\n      \"score\": 0.999,\n      \"tags\": [\n        \"shortest\"\n      ],\n      \"total_duration\": 645\n    }\n  ],\n  \"search_information\": {\n    \"total_results\": 299\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:39 UTC\",\n    \"id\": \"6b315a3fb917c7d019d7d59f\",\n    \"json_endpoint\": \"https://serpapi.com/searches/CpVyjQ2AWT0t6sNz7RYvfeSkyPRV0qqBQH06JMDzgS8/6b315a3fb917c7d019d7d59f.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/CpVyjQ2AWT0t6sNz7RYvfeSkyPRV0qqBQH06JMDzgS8/6b315a3fb917c7d019d7d59f.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/CpVyjQ2AWT0t6sNz7RYvfeSkyPRV0qqBQH06JMDzgS8/6b315a3fb917c7d019d7d59f.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:39 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/CpVyjQ2AWT0t6sNz7RYvfeSkyPRV0qqBQH06JMDzgS8/6b315a3fb917c7d019d7d59f.html\",\n    \"skyscanner_flights_url\": \"https://www.skyscanner.com/transport/flights/sfo/cdg/270210/?adultsv2=1&cabinclass=economy&rtn=0\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 16.19\n  },\n  \"search_parameters\": {\n    \"adults\": 1,\n    \"arrival_id\": \"95565041\",\n    \"currency\": \"USD\",\n    \"departure_id\": \"95673577\",\n    \"engine\": \"skyscanner_flights\",\n    \"gl\": \"us\",\n    \"hl\": \"en-US\",\n    \"outbound_date\": \"2027-02-10\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `itineraries[].price` | Base numerical fare amount for the itinerary. |\n| `itineraries[].booking_options[].agent` | Name of the airline or online travel agency providing the fare offer. |\n| `itineraries[].booking_options[].link` | Direct destination URL to book the selected itinerary option. |\n| `itineraries[].carbon_emissions.difference_percent` | Percentage difference in carbon emissions relative to the typical route footprint. |\n| `itineraries[].legs[].duration` | Total transit duration for this leg in minutes. |\n| `itineraries[].legs[].flights[].flight_number` | Carrier flight identifier, combining airline code and flight number. |\n| `itineraries[].legs[].layovers[].name` | Name of the airport where a connection occurs. |\n| `search_information.total_results` | Total count of matching flight itineraries found for the search query. |\n\n## Notes\n\n- Dates must follow the YYYY-MM-DD format up to one year in advance.\n- Location parameters require Skyscanner place IDs rather than standard IATA airport codes.\n- Round-trip queries require the return_date parameter; omitting it executes a one-way search.\n- Passenger inputs accommodate between 1 and 8 adults, with children listed as comma-separated ages.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/skyscanner/flights",
+  "created_at": "2026-12-27T18:17:28.269Z"
+}

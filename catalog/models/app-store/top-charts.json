@@ -1,0 +1,64 @@
+{
+  "name": "app-store/top-charts",
+  "display_name": "App Store Top Chart Rankings",
+  "type": "api",
+  "vendor": "App Store",
+  "vendor_slug": "app-store",
+  "description": "List top free and premium app rankings from the Apple App Store based on country, platform, and category. Filter results by specific device types, category codes, or age brackets.",
+  "tags": [
+    "api",
+    "app-store",
+    "apps"
+  ],
+  "capabilities": [
+    "api",
+    "app-store",
+    "apps"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/app-store/top-charts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "age": {
+        "type": "string",
+        "description": "Parameter defines the age band of the Kids chart. Available options: 0 - All kids 10000 - Ages 5 & under 10001 - Ages 6-8 10002 - Ages 9-11 **Parameter can only be used when category_id is 36.**"
+      },
+      "chart": {
+        "type": "string",
+        "description": "Parameter defines the chart to get. It defaults to top-free. Available options: top-free - Top free (default) top-paid - Top paid"
+      },
+      "country": {
+        "type": "string",
+        "description": "Parameter defines the country of the App Store to get the chart from. It's a two-letter country code (e.g., us (default) for the United States, gb for the United Kingdom, or fr for France). Head to the [Apple Regions](https://serpapi.com/apple-regions) page for a full list of supported Apple regions."
+      },
+      "platform": {
+        "type": "string",
+        "description": "Parameter defines the device platform of the chart. It defaults to iphone. Available options: iphone - iPhone (default) ipad - iPad mac - Mac vision - Apple Vision Pro watch - Apple Watch tv - Apple TV"
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Parameter defines the category of the chart. It defaults to 36 for all apps (e.g., 6016 for Entertainment, 6014 for Games, or 7001 for Action games). Head to the [Apple Categories](https://serpapi.com/apple-categories) page for a full list of supported Apple categories."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# App Store Top Chart Rankings API\n\nThis endpoint returns ranked lists of applications from the Apple App Store, including developer names, ratings, review counts, and bundle identifiers. Queries accept options for chart types, hardware platforms, regional store codes, and category IDs. An age parameter filters charts dedicated to children when querying all categories.\n\n## Use cases\n\n- Monitor App Store rank fluctuations for competitor titles across various international regions.\n- Identify trending applications on hardware devices such as Apple Watch or Apple TV.\n- Track leading titles in specific app genres such as games or entertainment.\n- Assess rankings for children's software across designated age brackets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/app-store/top-charts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `chart` | string | No | Parameter defines the chart to get. It defaults to top-free. Available options: top-free - Top free (default) top-paid - Top paid |\n| `country` | string | No | Parameter defines the country of the App Store to get the chart from. It's a two-letter country code (e.g., us (default) for the United States, gb for the United Kingdom, or fr for France). Head to the [Apple Regions](https://serpapi.com/apple-regions) page for a full list of supported Apple regions. |\n| `platform` | string | No | Parameter defines the device platform of the chart. It defaults to iphone. Available options: iphone - iPhone (default) ipad - iPad mac - Mac vision - Apple Vision Pro watch - Apple Watch tv - Apple TV |\n| `category_id` | string | No | Parameter defines the category of the chart. It defaults to 36 for all apps (e.g., 6016 for Entertainment, 6014 for Games, or 7001 for Action games). Head to the [Apple Categories](https://serpapi.com/apple-categories) page for a full list of supported Apple categories. |\n| `age` | string | No | Parameter defines the age band of the Kids chart. Available options: 0 - All kids 10000 - Ages 5 & under 10001 - Ages 6-8 10002 - Ages 9-11 **Parameter can only be used when category_id is 36.** |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"search_metadata\": {\n    \"apple_top_charts_url\": \"https://apps.apple.com/us/iphone/charts/36?chart=top-free\",\n    \"created_at\": \"2026-12-27 18:30:12 UTC\",\n    \"id\": \"6b315934f89c97fa1a1d8b9b\",\n    \"json_endpoint\": \"https://serpapi.com/searches/rPizPaYkL9j3ihTbNJWiDp896XJQsnp87xUK9MRQzRs/6b315934f89c97fa1a1d8b9b.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/rPizPaYkL9j3ihTbNJWiDp896XJQsnp87xUK9MRQzRs/6b315934f89c97fa1a1d8b9b.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/rPizPaYkL9j3ihTbNJWiDp896XJQsnp87xUK9MRQzRs/6b315934f89c97fa1a1d8b9b.prettify\",\n    \"processed_at\": \"2026-12-27 18:30:12 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/rPizPaYkL9j3ihTbNJWiDp896XJQsnp87xUK9MRQzRs/6b315934f89c97fa1a1d8b9b.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.05\n  },\n  \"search_parameters\": {\n    \"category_id\": \"36\",\n    \"chart\": \"top-free\",\n    \"country\": \"us\",\n    \"engine\": \"apple_top_charts\",\n    \"platform\": \"iphone\"\n  },\n  \"top_charts\": [\n    {\n      \"age_rating\": \"13+\",\n      \"bundle_id\": \"com.fireapps.marquis.YapExperience\",\n      \"developer\": {\n        \"name\": \"Fire Apps Ltd\"\n      },\n      \"id\": 6753807741,\n      \"link\": \"https://apps.apple.com/us/app/frenzy-friends-only/id6753807741\",\n      \"logo\": \"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/23/10/8c2310d3-525e-eb9e-078d-133eb2ba93cc/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/1024x1024Ico...\",\n      \"rating\": 4.8,\n      \"rating_count\": \"40K\",\n      \"reviews\": 40000,\n      \"serpapi_product_link\": \"https://serpapi.com/search.json?country=us&engine=apple_product&product_id=6753807741\",\n      \"serpapi_reviews_link\": \"https://serpapi.com/search.json?country=us&engine=apple_reviews&product_id=6753807741\",\n      \"snippet\": \"pics, scrapbook, pets for bffs\",\n      \"title\": \"frenzy - friends only\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `top_charts[]` | List of ranked applications matching the query filters. |\n| `top_charts[].title` | Name of the application. |\n| `top_charts[].id` | Unique numeric identifier assigned to the application by Apple. |\n| `top_charts[].bundle_id` | Bundle identifier string of the app. |\n| `top_charts[].developer.name` | Name of the developer or organization. |\n| `top_charts[].rating` | Average user rating score out of five stars. |\n| `top_charts[].reviews` | Total count of user ratings submitted for the app. |\n| `top_charts[].age_rating` | Content age rating assigned to the app. |\n| `top_charts[].snippet` | Short promotional tagline or summary describing the app. |\n\n## Notes\n\n- The country parameter requires a standard two-letter regional code such as us or gb.\n- The age parameter functions only when category_id is set to 36.\n- Supported platform values include iphone, ipad, mac, vision, watch, and tv.\n- The chart parameter defaults to top-free when omitted.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/app-store/top-charts",
+  "created_at": "2026-12-27T18:01:40.392Z"
+}

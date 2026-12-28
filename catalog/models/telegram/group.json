@@ -1,0 +1,59 @@
+{
+  "name": "telegram/group",
+  "display_name": "Telegram Group Metadata",
+  "type": "api",
+  "vendor": "Telegram",
+  "vendor_slug": "telegram",
+  "description": "Look up public group metadata, member counts, and configured administrator bots for a specified Telegram group.",
+  "tags": [
+    "api",
+    "telegram",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "telegram",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/telegram/group"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "DatascienceChats",
+        "description": "Specifies the target public channel or group using formats such as name, @name, t.me/name, or t.me/s/name. Used by channel_posts and profile for public channels, group for public entity metadata, and members to retrieve visible group members; private invite links are not supported, and complete member lists are not guaranteed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Telegram Group Metadata API\n\nThis endpoint returns profile information and community statistics for public Telegram groups. It reports attributes such as member totals, online counts, forum mode status, and administrative bot handles. The request requires a target public group handle or link.\n\n## Use cases\n\n- Monitor community size and online member activity over time.\n- Inspect automated management bots operating within a public group.\n- Check whether a community utilizes forum topics.\n- Extract group descriptions and profile information for directory listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/telegram/group\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"DatascienceChats\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the target public channel or group using formats such as name, @name, t.me/name, or t.me/s/name. Used by channel_posts and profile for public channels, group for public entity metadata, and members to retrieve visible group members; private invite links are not supported, and complete member lists are not guaranteed. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"group\",\n  \"platform\": \"telegram\",\n  \"results\": {\n    \"admin_bots\": [\n      {\n        \"name\": \"Rose\",\n        \"username\": \"MissRose_bot\"\n      }\n    ],\n    \"created_at\": \"2018-07-17T09:08:12+00:00\",\n    \"description\": \"Discussion community for DS, ML, IOT, AI, DEEP LEARNING and much more from Main Channel @kdnuggets and discuss @DatascienceChats\",\n    \"id\": \"1296260008\",\n    \"is_forum\": true,\n    \"member_count\": 12938,\n    \"online_count\": 307,\n    \"platform\": \"telegram\",\n    \"title\": \"Data Science,ML & AI Nugget Chats\",\n    \"type\": \"supergroup\",\n    \"url\": \"https://t.me/DatascienceChats\",\n    \"username\": \"DatascienceChats\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numerical identifier for the group. |\n| `results.title` | Public display name of the group. |\n| `results.username` | Public handle of the group. |\n| `results.description` | Text summary or bio displayed on the group profile. |\n| `results.member_count` | Total count of registered group members. |\n| `results.online_count` | Count of group members currently active online. |\n| `results.is_forum` | Boolean flag showing whether the group has forum topics enabled. |\n| `results.admin_bots[].username` | Handle of an automated bot with administrative privileges in the group. |\n| `results.type` | Structural classification of the group, such as supergroup. |\n\n## Notes\n\n- Accepts inputs formatted as plain names, @name, t.me/name, or t.me/s/name.\n- Private invite links are unsupported.\n- Attributes such as created_at, is_forum, is_restricted, and admin_bots may be absent from certain responses.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/telegram/group",
+  "created_at": "2026-12-27T13:30:09.386Z"
+}

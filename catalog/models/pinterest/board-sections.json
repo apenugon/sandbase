@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/board-sections",
+  "display_name": "Pinterest Board Sections",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List the sections organized within a specific Pinterest board using its URL or path.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/board-sections"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.pinterest.com/pinterest/easy-and-chic-holiday-nail-ideas/",
+        "description": "A board link, https://www.pinterest.com/<username>/<board>/; a relative path works too."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.06)",
+    "formula_variables": [],
+    "reference_price": 0.06,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.06
+      }
+    ]
+  },
+  "readme": "# Pinterest Board Sections API\n\nThis endpoint retrieves the individual sections organized inside a given Pinterest board. It requires a Pinterest board URL or relative path, with optional pagination tokens for navigating multi-page results. The response includes section titles, pin counts, identifiers, and preview image links.\n\n## Use cases\n\n- Extract category breakdowns and sub-topics from organized brand boards.\n- Monitor pin volume distribution across different sections within a board.\n- Collect preview images and direct section URLs for content curation feeds.\n- Map the folder structure of curated boards for cataloging and analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/board-sections\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.pinterest.com/pinterest/easy-and-chic-holiday-nail-ideas/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A board link, https://www.pinterest.com/<username>/<board>/; a relative path works too. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"board_sections\",\n  \"count\": 1,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"board_id\": \"424605139808130646\",\n      \"collected_at\": \"2026-12-27T18:15:10+00:00\",\n      \"id\": \"4029117239085725504\",\n      \"name\": \"Brought to you by GLAMNETIC\",\n      \"pin_count\": 2,\n      \"platform\": \"pinterest\",\n      \"preview_image_urls\": [\n        \"https://i.pinimg.com/originals/1f/6d/1f/1f6d1fdbcf85c86ad11d474c62d0004a.jpg\"\n      ],\n      \"rank\": 1,\n      \"slug\": \"brought-to-you-by-glamnetic\",\n      \"url\": \"https://www.pinterest.com/pinterest/easy-and-chic-holiday-nail-ideas/brought-to-you-by-glamnetic/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of board sections returned in the current response. |\n| `next_page_token` | Pagination token to pass in subsequent requests for the next page of results, or null when finished. |\n| `results[].id` | Unique identifier of the board section. |\n| `results[].board_id` | Identifier of the parent Pinterest board. |\n| `results[].name` | Display title of the board section. |\n| `results[].pin_count` | Number of pins saved within the section. |\n| `results[].preview_image_urls[]` | Image URL representing content saved inside the section. |\n| `results[].url` | Full web link to the board section on Pinterest. |\n\n## Notes\n\n- Accepts full Pinterest board URLs or relative path strings in the url parameter.\n- Omit page_token for the initial request, then pass the previous next_page_token value to fetch the next set of sections.\n- A next_page_token value of null or a has_more value of false indicates that all sections have been retrieved.\n\n## Pricing\n\n$0.06 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/board-sections",
+  "created_at": "2026-12-27T17:35:49.373Z"
+}

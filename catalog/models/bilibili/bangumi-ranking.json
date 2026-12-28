@@ -1,0 +1,60 @@
+{
+  "name": "bilibili/bangumi-ranking",
+  "display_name": "Bilibili Anime and Film Rankings",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List top-ranking anime, movies, documentaries, and TV series on Bilibili based on popularity over the past 3 or 7 days.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/bangumi-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "days": {
+        "type": "integer",
+        "description": "Period of the chart in days: 3 (default) or 7."
+      },
+      "season_type": {
+        "type": "string",
+        "description": "Which chart: anime (default), chinese_anime, movie, documentary or tv."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0675)",
+    "formula_variables": [],
+    "reference_price": 0.0675,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0675
+      }
+    ]
+  },
+  "readme": "# Bilibili Anime and Film Rankings API\n\nRetrieve ranked popularity charts for productions on Bilibili, including Japanese anime, Chinese animation, movies, documentaries, and television series. Requests accept a category selector and a calculation period of 3 or 7 days. Each item provides ranking positions, viewer metrics, release labels, and season identifiers.\n\n## Use cases\n\n- Track trending Japanese and Chinese animated series on Bilibili across recent days.\n- Monitor viewer engagement metrics such as total views and danmaku counts for ranked films.\n- Identify popular TV series and documentaries to evaluate audience entertainment trends.\n- Extract season identifiers from top charts to look up full episode lists and show details.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/bangumi-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `days` | integer | No | Period of the chart in days: 3 (default) or 7. |\n| `season_type` | string | No | Which chart: anime (default), chinese_anime, movie, documentary or tv. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bangumi_ranking\",\n  \"count\": 99,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"badge\": \"大会员\",\n      \"copyright\": \"bilibili\",\n      \"cover_url\": \"https://i0.hdslb.com/bfs/bangumi/image/38e2a273f528fd01c34f1fc4df0f69c64487efad.png\",\n      \"danmaku_count\": 23430580,\n      \"follower_count\": 3022315,\n      \"horizontal_cover_url\": \"https://i0.hdslb.com/bfs/bangumi/image/6c108526eade13d04882b803f1d1e0dfe2a1886e.png\",\n      \"is_vip_only\": true,\n      \"latest_episode_label\": \"更新至第1285话\",\n      \"platform\": \"bilibili\",\n      \"rank\": 1,\n      \"rating\": 8.8,\n      \"rating_scale\": 5,\n      \"season_id\": \"33415\",\n      \"series_follower_count\": 9444837,\n      \"title\": \"名侦探柯南（中配）\",\n      \"url\": \"https://www.bilibili.com/bangumi/play/ss33415\",\n      \"view_count\": 2260740492\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of titles returned in the ranking list. |\n| `results[].rank` | Numerical position of the title on the popularity chart. |\n| `results[].title` | Name of the animated series, film, or show. |\n| `results[].season_id` | Unique identifier for the season used to query detailed episode records. |\n| `results[].view_count` | Total recorded views for the title. |\n| `results[].danmaku_count` | Total number of timed comments submitted for the production. |\n| `results[].follower_count` | Number of user accounts tracking or bookmarking this title. |\n| `results[].rating` | Average user score, which is omitted if an inadequate number of reviews have been submitted. |\n| `results[].latest_episode_label` | Text indicating the current release status or total episode count. |\n\n## Notes\n\n- The season_type parameter accepts anime (default), chinese_anime, movie, documentary, or tv.\n- The days parameter only accepts 3 (default) or 7 as the calculation timeframe.\n- Returns roughly 100 entries for anime and between 45 and 50 titles for other categories.\n- The rating attribute is absent until a threshold of user evaluations is reached.\n\n## Pricing\n\n$0.0675 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/bangumi-ranking",
+  "created_at": "2026-12-27T17:44:33.001Z"
+}

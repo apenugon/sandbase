@@ -1,0 +1,67 @@
+{
+  "name": "ats-jobs/greenhouse-offices",
+  "display_name": "ATS Job Boards Greenhouse Offices",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "List office locations and active hiring departments for an employer using Greenhouse, ordered by open job count.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/greenhouse-offices"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "company": {
+        "type": "string",
+        "example": "mongodb",
+        "description": "The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first."
+      },
+      "only_open": {
+        "type": "string",
+        "description": "true keeps only departments or offices with open jobs."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Greenhouse Offices API\n\nRetrieve office records for any company using Greenhouse, sorted from highest to lowest open job volume. Each record provides location names, direct open job counts, parent region identifiers, and up to 15 hiring departments. The query requires a company board identifier, with optional filtering to exclude offices without open roles.\n\n## Use cases\n\n- Analyze geographic hiring concentration across an employer's office network.\n- Identify which functional departments are actively hiring in specific cities.\n- Map company location structures using office identifiers and parent region IDs.\n- Filter for active branch locations by hiding offices without current job postings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/greenhouse-offices\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"mongodb\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | The employer's board name such as stripe, a system and name such as ashby:linear, or a board link such as https://jobs.ashbyhq.com/linear. Not sure which system? Call detect_ats first. |\n| `only_open` | string | No | true keeps only departments or offices with open jobs. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"greenhouse_offices\",\n  \"count\": 100,\n  \"next_page_token\": \"pt1.7npQhF1PrjPijgHAMo3141-68QS0gT2Hi0256hwK4MSIyEz-irdiBf85Lum4CvJnD41AE0WnOddVjVhYcIP9DWLm_q031SaRYpCjDFFCDJbhJGsjTW4hpOMRa6A09kOlYSrC3pqu88LOe1-4XIN8uaun7...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ats_jobs\",\n  \"results\": [\n    {\n      \"active_departments\": [\n        \"Assurance, Risk & Compliance\"\n      ],\n      \"collected_at\": \"2026-12-27T18:12:37+00:00\",\n      \"company\": \"mongodb\",\n      \"location\": \"Dublin, Ireland\",\n      \"name\": \"Dublin\",\n      \"office_id\": \"3962\",\n      \"open_job_count\": 65,\n      \"parent_id\": \"23658\",\n      \"platform\": \"ats_jobs\",\n      \"rank\": 1,\n      \"total_count\": 213\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].office_id` | Unique identifier for the office location on Greenhouse. |\n| `results[].name` | Name of the office or region. |\n| `results[].location` | Geographic location string for the office. |\n| `results[].parent_id` | Identifier of the parent office or region. |\n| `results[].open_job_count` | Number of active jobs listed directly under this office or region. |\n| `results[].active_departments[]` | Name of a department with active job openings at this location. |\n| `results[].rank` | Position of the office sorted by open job volume. |\n| `next_page_token` | Token to pass into page_token to fetch the next page of results. |\n\n## Notes\n\n- The company parameter accepts a Greenhouse board token, prefixed system name, or full board URL.\n- Results yield up to 100 locations per call, sorted with the highest open job counts first.\n- Regions appear as individual entries and only tally jobs assigned directly to the region, excluding child offices.\n- Set only_open to true to omit offices and regions that have zero open jobs.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/greenhouse-offices",
+  "created_at": "2026-12-27T14:45:52.006Z"
+}

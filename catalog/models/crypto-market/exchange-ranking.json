@@ -1,0 +1,60 @@
+{
+  "name": "crypto-market/exchange-ranking",
+  "display_name": "Crypto Market Exchange Rankings",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List cryptocurrency exchanges ranked by score, 24-hour trading volume, or web traffic. Accepts an optional sort parameter and a page token for pagination.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/exchange-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: score (default), volume_24h or traffic (website visits)."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018479)",
+    "formula_variables": [],
+    "reference_price": 0.018479,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018479
+      }
+    ]
+  },
+  "readme": "# Crypto Market Exchange Rankings API\n\nThis endpoint returns ranked cryptocurrency exchanges with trading volume metrics, coin counts, pair counts, fees, and accepted fiat currencies. Requests can sort by score, 24-hour volume, or traffic metrics. Results return in pages of 20 exchanges using token-based pagination.\n\n## Use cases\n\n- Compare 24-hour trading volumes across global cryptocurrency exchanges.\n- Identify trading platforms that support specific fiat currencies.\n- Monitor weekly web visit counts and traffic scores across exchanges.\n- Inspect maker and taker fee percentages across competing platforms.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/exchange-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: score (default), volume_24h or traffic (website visits). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"exchange_ranking\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.E9YArMAX3pQbHi7hu3ir0PIHW8fg9W3qkXntZZeeJKfNadGC_jLWUNNPquMwdYKbe8l5GTUnQ2R_zFwo5cLpo28fz9v_PKQIbqRgK810Rj5obMfIrN3aPryzVqasrfzyd3u7CQ2w5aiwQYfL6o9KVhz0d...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"coin_count\": 406,\n      \"collected_at\": \"2026-12-27T18:13:48+00:00\",\n      \"exchange_id\": \"89\",\n      \"exchange_score\": 9.75,\n      \"fiat_currencies\": [\n        \"USD\"\n      ],\n      \"liquidity_score\": 823,\n      \"maker_fee_pct\": 0,\n      \"market_pair_count\": 500,\n      \"name\": \"Coinbase Exchange\",\n      \"platform\": \"crypto_market\",\n      \"rank\": 1,\n      \"slug\": \"coinbase-exchange\",\n      \"spot_volume_24h_usd\": 642660609.3413312,\n      \"taker_fee_pct\": 0,\n      \"traffic_score\": 885.1117,\n      \"url\": \"https://coinmarketcap.com/exchanges/coinbase-exchange/\",\n      \"volume_24h_usd\": 642660609.3413312,\n      \"volume_30d_usd\": 89976595980.53107,\n      \"volume_7d_usd\": 9548183926.166496,\n      \"volume_change_24h_pct\": -3.77891522,\n      \"weekly_visit_count\": 4036876\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | Numerical position of the exchange in the active ranking. |\n| `results[].name` | Display name of the cryptocurrency exchange. |\n| `results[].exchange_score` | Overall platform rating score assigned to the exchange. |\n| `results[].volume_24h_usd` | Total trading volume in USD recorded over the last 24 hours. |\n| `results[].coin_count` | Number of distinct cryptocurrencies listed on the exchange. |\n| `results[].market_pair_count` | Total number of active trading pairs available on the exchange. |\n| `results[].fiat_currencies[]` | Currency code for a fiat currency supported by the platform. |\n| `results[].maker_fee_pct` | Standard maker fee percentage charged for trades. |\n| `next_page_token` | Token to pass as page_token in the subsequent request to fetch the next batch of results. |\n\n## Notes\n\n- The sort parameter accepts score, volume_24h, or traffic, defaulting to score.\n- Each request returns 20 records, covering approximately 980 exchanges in total.\n- Pass next_page_token into page_token to request the next page; the final page contains no next_page_token.\n\n## Pricing\n\n$0.018479 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/exchange-ranking",
+  "created_at": "2026-12-27T17:48:33.039Z"
+}

@@ -1,6 +1,6 @@
-# FDA API: 27 endpoints with pricing and code examples
+# FDA API: 28 endpoints with pricing and code examples
 
-Call 27 FDA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 28 FDA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -13,6 +13,7 @@ Call 27 FDA endpoints through SandBase with one API key: no separate account, on
 | [`fda/devices-device-udi`](../models/fda/devices-device-udi.md) | Identify a device from a UDI barcode or DI, list a brand's or company's GUDID versions and models, or link a marketed device to its 510(k)… | about $0.01 per call |
 | [`fda/devices-pma-approvals`](../models/fda/devices-pma-approvals.md) | Class III device approvals: a PMA's supplement history (pma_number P160048), PMA approvals for a device, applicant or product code in a… | about $0.01 per call |
 | [`fda/patent-challenges-paragraph-iv-certifications`](../models/fda/patent-challenges-paragraph-iv-certifications.md) | Small-molecule loss of exclusivity: whether generic makers have challenged a brand's patents and when, whether 180-day exclusivity is… | about $0.01 per call |
+| [`fda/recall-stats`](../models/fda/recall-stats.md) | Retrieve aggregated recall totals for drugs and food products grouped by risk classification, firm name, or release year. | from $0.027583 per run, depending on parameters |
 | [`fda/records-complete-response-letter`](../models/fda/records-complete-response-letter.md) | Read the deficiencies FDA cited and the steps it asked for in a CRL, after complete_response_letters or straight from an NDA or BLA number. | about $0.01 per call |
 | [`fda/records-complete-response-letters`](../models/fda/records-complete-response-letters.md) | Find CRLs issued in a time window, to a company, for an application or citing a deficiency such as "Form 483" or immunogenicity. | about $0.01 per call |
 | [`fda/records-device-clearances`](../models/fda/records-device-clearances.md) | Search device 510(k) submission decision records and resolve a k_number. | about $0.01 per call |

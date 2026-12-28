@@ -1,0 +1,59 @@
+{
+  "name": "spotify/playlist",
+  "display_name": "Spotify Playlist Tracks and Details",
+  "type": "api",
+  "vendor": "Spotify",
+  "vendor_slug": "spotify",
+  "description": "Retrieve metadata and track listings for a Spotify playlist using its URL, URI, or identifier.",
+  "tags": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "spotify",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/spotify/playlist"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",
+        "description": "Specifies the target open.spotify.com link, spotify:type:ID URI, or raw entity ID corresponding to the chosen action (artist, track, album, or playlist). Input types must match the endpoint action and cannot be interchanged. Legacy profile endpoints accept full Spotify links to return album and single streaming metadata rather than user profile account details."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Spotify Playlist Tracks and Details API\n\nThis endpoint returns playlist details including follower count, title, cover image, and owner information along with its list of tracks. Each track record includes stream counts, artist credits, duration, and album information. A single playlist link, URI, or ID is required as input.\n\n## Use cases\n\n- Monitor track placements and changes within curated streaming compilations.\n- Track playlist follower growth and audience engagement over time.\n- Extract stream counts and metadata for songs appearing on popular charts.\n- Synchronize external music catalog databases with public playlist tracklists.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/spotify/playlist\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the target open.spotify.com link, spotify:type:ID URI, or raw entity ID corresponding to the chosen action (artist, track, album, or playlist). Input types must match the endpoint action and cannot be interchanged. Legacy profile endpoints accept full Spotify links to return album and single streaming metadata rather than user profile account details. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"playlist\",\n  \"platform\": \"spotify\",\n  \"results\": {\n    \"follower_count\": 33369142,\n    \"id\": \"37i9dQZF1DXcBWIGoYBM5M\",\n    \"image_url\": \"https://i.scdn.co/image/ab67706f000000029b225159885d147e0f77859c\",\n    \"name\": \"Today’s Top Hits\",\n    \"owner_name\": \"Spotify\",\n    \"platform\": \"spotify\",\n    \"text\": \"The hottest 50. Cover: Karol G\",\n    \"track_count\": 50,\n    \"tracks\": [\n      {\n        \"added_at\": \"2026-11-06T05:02:41+00:00\",\n        \"album_name\": \"NO ME ARREPIENTO DE SENTIR TANTO\",\n        \"artists\": [\n          \"KAROL G\"\n        ],\n        \"disc_number\": 1,\n        \"duration_ms\": 226000,\n        \"id\": \"3h5T5JypYU7huFiVYhv1dr\",\n        \"image_url\": \"https://i.scdn.co/image/ab67616d0000b27321deb742375f88edfb2e7368\",\n        \"is_explicit\": false,\n        \"name\": \"BbY WOW\",\n        \"platform\": \"spotify\",\n        \"play_count\": 656678137,\n        \"release_date\": \"2026-08-07\",\n        \"track_number\": 11,\n        \"url\": \"https://open.spotify.com/track/3h5T5JypYU7huFiVYhv1dr\"\n      }\n    ],\n    \"url\": \"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | Title of the playlist. |\n| `results.follower_count` | Total number of users following the playlist. |\n| `results.owner_name` | Display name of the entity that manages the playlist. |\n| `results.track_count` | Total number of tracks included in the playlist. |\n| `results.tracks[].name` | Title of the individual track. |\n| `results.tracks[].artists` | List of artist names credited on the track. |\n| `results.tracks[].play_count` | Total stream count recorded for the track. |\n| `results.tracks[].duration_ms` | Length of the track in milliseconds, which may be rounded to whole seconds. |\n| `results.tracks[].added_at` | ISO 8601 timestamp indicating when the track was added to the playlist. |\n\n## Notes\n\n- Accepts open.spotify.com playlist links, spotify:playlist:ID URIs, or raw entity IDs.\n- Track duration_ms values may be rounded to whole seconds.\n- Optional metrics such as save_count may be omitted from the output.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/spotify/playlist",
+  "created_at": "2026-12-27T13:28:00.298Z"
+}

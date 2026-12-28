@@ -1,0 +1,90 @@
+{
+  "name": "toutiao/user-posts",
+  "display_name": "Toutiao Posts by User",
+  "type": "api",
+  "vendor": "Toutiao",
+  "vendor_slug": "toutiao",
+  "description": "Retrieve posts, articles, and videos from a specific Toutiao user profile using their secUid token or profile URL. Filter content by feed tab and page through historical posts with cursor tokens.",
+  "tags": [
+    "api",
+    "toutiao",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "toutiao",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/toutiao/user-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "tab": {
+        "type": "string",
+        "description": "Selects the profile feed tab in user_posts. Allowed values are all (default), article, video, ugc, and short_video. It does not alter item detail types."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "user_id": {
+        "type": "string",
+        "example": "MS4wLjABAAAA3KU9ifwN12G41E6PJRpZgIfzVrXWQ4WPF66ns54c0uw",
+        "description": "Target user profile token or secUid, typically starting with MS4w. A full Toutiao profile URL can also be passed in this field. It does not accept display nicknames or short numeric UIDs."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.005
+      }
+    ]
+  },
+  "readme": "# Toutiao Posts by User API\n\nThis endpoint returns a list of publications from a specified Toutiao creator. It accepts a user security token or profile link, an optional content tab filter, and page tokens for pagination. Each item includes text content, media links, timestamps, and engagement metrics.\n\n## Use cases\n\n- Track new articles and video uploads from specific news outlets or creators.\n- Monitor engagement metrics such as reads, plays, and likes on a creator's public feed.\n- Extract historical post archives from public profiles for media research.\n- Collect video durations and thumbnail assets for multimedia content analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/toutiao/user-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"MS4wLjABAAAA3KU9ifwN12G41E6PJRpZgIfzVrXWQ4WPF66ns54c0uw\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | Target user profile token or secUid, typically starting with MS4w. A full Toutiao profile URL can also be passed in this field. It does not accept display nicknames or short numeric UIDs. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `tab` | string | No | Selects the profile feed tab in user_posts. Allowed values are all (default), article, video, ugc, and short_video. It does not alter item detail types. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_posts\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.TXvnr1rlObPEWLQPqv-xa3AQUIM1y8M9B2dN7pIozZx2WXQemGMjjtS03dPfmT7hDJmh3Mce8xmTqKhcnFEa1BdzOMhI-skexZLWCKbio5Ky3wFxX2cqSACQ3xgpexiqYDQc7ntUfxayKi100qMLJGGYq...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"toutiao\",\n  \"results\": [\n    {\n      \"author_name\": \"闪电新闻\",\n      \"comment_count\": 0,\n      \"cover\": \"https://p3-sign.toutiaoimg.com/tos-cn-i-tjoges91tu/b221922c604dcc7e9d4a85c5a628ae44~300x196_cs.jpeg?_iz=31826&bid=11&from=article.profile_all&gid=77239954224...\",\n      \"id\": \"7723995422443733523\",\n      \"image_urls\": [\n        \"https://p3-sign.toutiaoimg.com/tos-cn-i-tjoges91tu/b221922c604dcc7e9d4a85c5a628ae44~400x400_cs.webp?_iz=31826&bid=11&from=article.profile_all&gid=77239954224...\"\n      ],\n      \"like_count\": 0,\n      \"platform\": \"toutiao\",\n      \"posted_at\": \"2026-12-27 22:47:22\",\n      \"read_count\": 2,\n      \"share_count\": 0,\n      \"text\": \"齐鲁网·闪电新闻12月27日讯 闪电新闻专访13岁“炒面小孩哥” ，他坦言已回校上课，炒面摊从日售百份跌到不足十份！接受采访时他透露，过去一天收入一两千元，现在出摊两个小时，只卖出6单，“不知道怎么回事，生意很差很差。\",\n      \"title\": \"13岁“炒面小孩哥”已回校上课 炒面摊从日售百份跌到不足十份：过去一天收入一两千元 现在出摊两个小时 只卖出6单\",\n      \"type\": \"article\",\n      \"url\": \"https://www.toutiao.com/article/7723995422443733523/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action name executed by the API endpoint. |\n| `count` | The number of post records returned in the current response. |\n| `next_page_token` | Cursor string used in the next request to retrieve the subsequent page of results. |\n| `pagination.has_more` | Boolean indicating whether additional posts are available for retrieval. |\n| `results[].id` | Unique numeric identifier string for the post or video. |\n| `results[].author_name` | Display name of the user who published the post. |\n| `results[].title` | Headline or title of the post or video. |\n| `results[].type` | Content format type, such as article or short_video. |\n| `results[].posted_at` | Timestamp showing when the item appeared on the platform. |\n| `results[].read_count` | Total recorded view count for article content. |\n\n## Notes\n\n- The user_id field requires a secUid token typically starting with MS4w or a full profile link; display nicknames and short numeric UIDs are not supported.\n- The tab parameter allows filtering results to all, article, video, ugc, or short_video feeds.\n- Pass the next_page_token into page_token on subsequent calls to retrieve further results until has_more returns false.\n- The limit parameter controls the number of items per request from 1 to 100, with a default value of 20.\n\n## Pricing\n\n$0.001 per block of 20 rows: the default 20 rows cost $0.001, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/toutiao/user-posts",
+  "created_at": "2026-12-27T14:36:45.944Z"
+}

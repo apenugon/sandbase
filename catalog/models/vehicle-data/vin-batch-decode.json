@@ -1,0 +1,73 @@
+{
+  "name": "vehicle-data/vin-batch-decode",
+  "display_name": "Vehicle Data Batch VIN Decoder",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "Decode up to 25 vehicle identification numbers simultaneously to retrieve technical specifications, safety equipment, and manufacturing details. Accepts an array or comma-separated list of VINs with an optional model year filter.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/vin-batch-decode"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "vins"
+    ],
+    "properties": {
+      "vins": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "1FTEW1EP5KF",
+          "5YJ3E1EA7KF"
+        ],
+        "description": "1 to 25 VINs to decode together, as an array or a comma-separated string, each written as in vin. One badly written VIN rejects the whole call before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "model_year": {
+        "type": "integer",
+        "description": "Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018584)",
+    "formula_variables": [],
+    "reference_price": 0.018584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018584
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Batch VIN Decoder API\n\nThis endpoint decodes 1 to 25 vehicle identification numbers in a single request. It returns structured vehicle records including make, model, body style, powertrain, and safety systems for vehicles registered or sold in the United States. Queries accept an array or comma-separated string of VINs alongside optional model year and result limit parameters.\n\n## Use cases\n\n- Populate fleet inventory tables with standardized vehicle specifications.\n- Verify vehicle make, model, and plant location during automotive intake processing.\n- Inspect factory safety equipment and driver assistance options across multiple trade-in vehicles.\n- Categorize vehicle lists by body class, gross vehicle weight rating, and primary fuel type.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/vin-batch-decode\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"vins\": [\"1FTEW1EP5KF\", \"5YJ3E1EA7KF\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `vins` | array<string> | Yes | 1 to 25 VINs to decode together, as an array or a comma-separated string, each written as in vin. One badly written VIN rejects the whole call before any charge. |\n| `model_year` | integer | No | Four-digit model year such as 2019, up to 2035. The earliest is 1960 for recalls, complaints and investigations, 1971 for dimensions, 1980 for decoding and models, and 2010 for safety_ratings. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"vin_batch_decode\",\n  \"count\": 2,\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"abs\": \"Standard\",\n      \"airbag_front\": \"1st Row (Driver and Passenger)\",\n      \"airbag_side\": \"1st and 2nd Rows\",\n      \"attribution\": \"Public vehicle information from U.S. DOT NHTSA vPIC API (https://vpic.nhtsa.dot.gov/api/). Covers vehicles registered/sold in the U.S.\",\n      \"body_class\": \"Pickup\",\n      \"collected_at\": \"2026-12-27T14:58:43+00:00\",\n      \"displacement_l\": 2.7,\n      \"drive_type\": \"4WD/4-Wheel Drive/4x4\",\n      \"engine_cylinders\": 6,\n      \"engine_hp\": 325,\n      \"error_code\": \"6\",\n      \"error_label\": \"6 - Incomplete VIN\",\n      \"esc\": \"Standard\",\n      \"forward_collision_warning\": \"Standard\",\n      \"fuel_type_primary\": \"Gasoline\",\n      \"gvwr\": \"Class 2E: 6,001 - 7,000 lb (2,722 - 3,175 kg)\",\n      \"lane_departure_warning\": \"Optional\",\n      \"lane_keep_system\": \"Optional\",\n      \"license\": \"US-Public-Domain\",\n      \"make\": \"FORD\",\n      \"make_id\": \"460\",\n      \"manufacturer\": \"FORD MOTOR COMPANY\",\n      \"manufacturer_id\": \"976\",\n      \"model\": \"F-150\",\n      \"model_id\": \"1801\",\n      \"model_year\": 2019,\n      \"pedestrian_aeb\": \"Standard\",\n      \"plant_city\": \"DEARBORN\",\n      \"plant_country\": \"UNITED STATES (USA)\",\n      \"plant_state\": \"MICHIGAN\",\n      \"platform\": \"vehicle_data\",\n      \"rank\": 1,\n      \"seats\": 6,\n      \"source\": \"nhtsa_vpic\",\n      \"transmission_style\": \"Automatic\",\n      \"vehicle_descriptor\": \"1FTEW1EP*KF\",\n      \"vehicle_type\": \"TRUCK\",\n      \"vin\": \"1FTEW1EP5KF\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of decoded VIN records included in the response. |\n| `results[].vin` | The vehicle identification number submitted for decoding. |\n| `results[].make` | The commercial brand or marque name of the vehicle. |\n| `results[].model` | The specific vehicle model designation. |\n| `results[].model_year` | The four-digit production model year assigned to the vehicle. |\n| `results[].body_class` | The structural classification of the vehicle body, such as pickup or sedan. |\n| `results[].vehicle_type` | The general vehicular category, such as passenger car or truck. |\n| `results[].fuel_type_primary` | The primary propulsion fuel utilized by the vehicle engine or motor. |\n| `results[].error_label` | A descriptive message detailing decoding issues, such as an incomplete or invalid VIN. |\n\n## Notes\n\n- Input up to 25 VINs as an array of strings or as a single comma-separated text string.\n- Any malformed VIN in the input causes the entire query to fail prior to processing.\n- Unresolvable VINs return a record containing an error_label and error_code without make or model details.\n- The limit parameter accepts an integer greater than or equal to 1 to restrict the maximum number of returned records.\n\n## Pricing\n\n$0.018584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/vin-batch-decode",
+  "created_at": "2026-12-27T13:37:21.05Z"
+}

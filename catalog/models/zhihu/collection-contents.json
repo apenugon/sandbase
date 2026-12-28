@@ -1,0 +1,63 @@
+{
+  "name": "zhihu/collection-contents",
+  "display_name": "Zhihu Collection Contents",
+  "type": "api",
+  "vendor": "Zhihu",
+  "vendor_slug": "zhihu",
+  "description": "List items saved within a public Zhihu collection using its web URL or numeric ID. The endpoint returns answers, articles, pins, and videos with engagement metrics and excerpts.",
+  "tags": [
+    "api",
+    "zhihu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "zhihu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhihu/collection-contents"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.zhihu.com/collection/19705567",
+        "description": "A public Zhihu collection: its link (https://www.zhihu.com/collection/<digits>) or the numeric ID, the id of a user_collections row. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 rows per page (the last page may hold fewer); two neighbouring pages occasionally repeat a row, so deduplicate by id. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhihu Collection Contents API\n\nRetrieve items stored in any public Zhihu collection using its web link or numeric collection identifier. The endpoint provides paginated answers, articles, pins, and videos along with author profiles, interaction counts, and text excerpts. Results arrive 20 entries per page in Zhihu's display order.\n\n## Use cases\n\n- Back up curated reading lists and educational resources compiled by Zhihu users.\n- Monitor newly added answers and articles within specific subject-matter collections.\n- Analyze engagement metrics such as likes and comments across popular curated content.\n- Extract author profile details and reference links across targeted collections.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhihu/collection-contents\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.zhihu.com/collection/19705567\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A public Zhihu collection: its link (https://www.zhihu.com/collection/<digits>) or the numeric ID, the id of a user_collections row. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 rows per page (the last page may hold fewer); two neighbouring pages occasionally repeat a row, so deduplicate by id. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"collection_contents\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.RSGRgNqhr7hLlgUDSwIRBm2XLvAwjj80TS9K_A_5Yb4ayIikHzAVU9C3TxtYGp59_fKDWY8idhhoc3lijO12WcMEHuVfgMUNDWT75aFMAW-6VNioe9cECa_PqUkbkG0lZb93Qzc_AHgMvhItOs0PGRpoS...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"zhihu\",\n  \"results\": [\n    {\n      \"added_at\": \"2026-12-17T10:48:27+00:00\",\n      \"author_avatar_url\": \"https://picx.zhimg.com/v2-4b739c6b64f130c102da946c5f5efba8_l.jpg?source=0df5f383\",\n      \"author_bio\": \"get the heck out\\n没有简介\",\n      \"author_gender\": \"male\",\n      \"author_id\": \"58a23d1e2436c3922d1ac22a2a240a23\",\n      \"author_name\": \"张飞龙\",\n      \"author_url\": \"https://www.zhihu.com/people/feilongzhang\",\n      \"author_url_token\": \"feilongzhang\",\n      \"author_verified\": false,\n      \"comment_count\": 71,\n      \"content_html\": \"<p data-pid=\\\"Qmz6hBud\\\">四种不同的墨西哥人</p><p data-pid=\\\"29IPyQGp\\\">1:美国影视剧里的墨西哥人</p><p data-pid=\\\"eEDRw4d3\\\">2:现实中的墨西哥人</p><p data-pid=\\\"AqW9A8qP\\\">3:墨西哥影视剧里的墨西哥人</p><fi...\",\n      \"excerpt\": \"四种不同的墨西哥人 1:美国影视剧里的墨西哥人 2:现实中的墨西哥人 3:墨西哥影视剧里的墨西哥人 [图片] 4:政治竞选里的墨西哥人。政客在拉票时为了标榜自己贴近底层人民、“代表弱势群体”，广告里刻意只找皮肤较深、看起来像传统农民或劳工的群众出镜，而平时电视上的那些金发白人所谓的俊男美女精英在选举广告里瞬间消失...\",\n      \"id\": \"2116968022032266639\",\n      \"like_count\": 374,\n      \"platform\": \"zhihu\",\n      \"posted_at\": \"2026-12-17T10:48:27+00:00\",\n      \"question_id\": \"275511192\",\n      \"text\": \"四种不同的墨西哥人\\n1:美国影视剧里的墨西哥人\\n2:现实中的墨西哥人\\n3:墨西哥影视剧里的墨西哥人\\n\\n4:政治竞选里的墨西哥人。政客在拉票时为了标榜自己贴近底层人民、“代表弱势群体”，广告里刻意只找皮肤较深、看起来像传统农民或劳工的群众出镜，而平时电视上的那些金发白人所谓的俊男美女精英在选举广告里瞬间消失了。\\n你...\",\n      \"thanks_count\": 11,\n      \"title\": \"为何拉丁美洲很少听说有种族问题？\",\n      \"type\": \"answer\",\n      \"updated_at\": \"2026-12-18T11:26:14+00:00\",\n      \"url\": \"https://www.zhihu.com/question/275511192/answer/2116968022032266639\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of items returned in the current response page. |\n| `next_page_token` | Opaque cursor string passed into subsequent calls to retrieve the next page. |\n| `results[].id` | Unique identifier of the collected item. |\n| `results[].type` | Format of the entry, such as an answer, article, pin, or video. |\n| `results[].title` | Title of the article or the parent question title for answers. |\n| `results[].author_name` | Display name of the user who authored the item. |\n| `results[].like_count` | Total number of likes received by the item. |\n| `results[].comment_count` | Total number of comments left on the item. |\n| `results[].added_at` | Timestamp showing when the entry was placed into the collection. |\n| `results[].url` | Direct URL to the original content item on Zhihu. |\n\n## Notes\n\n- Accepts a standard public collection link (e.g., https://www.zhihu.com/collection/<digits>) or its numeric identifier directly.\n- Pagination returns 20 items per call; pass next_page_token as page_token to advance until no token is returned.\n- Neighboring pages occasionally repeat a record, so deduplicate entries by results[].id.\n- Content fields often contain only text excerpts rather than complete text bodies.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhihu/collection-contents",
+  "created_at": "2026-12-27T14:27:34.893Z"
+}

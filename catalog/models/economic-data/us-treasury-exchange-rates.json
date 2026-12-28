@@ -1,0 +1,68 @@
+{
+  "name": "economic-data/us-treasury-exchange-rates",
+  "display_name": "Economic Data US Treasury Exchange Rates",
+  "type": "api",
+  "vendor": "Economic Data",
+  "vendor_slug": "economic-data",
+  "description": "Look up quarterly exchange rates reported by the US Treasury by country, currency name, or start date.",
+  "tags": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/economic-data/us-treasury-exchange-rates"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day, such as 2026-01-31."
+      },
+      "country_name": {
+        "type": "string",
+        "description": "Country name in English as the Treasury writes it, such as Japan or Euro Zone. Another spelling returns an empty result."
+      },
+      "currency_name": {
+        "type": "string",
+        "description": "Currency name in English without the country, such as Yen, Euro or Peso. Another spelling returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.016791)",
+    "formula_variables": [],
+    "reference_price": 0.016791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.016791
+      }
+    ]
+  },
+  "readme": "# Economic Data US Treasury Exchange Rates API\n\nThis endpoint returns quarterly foreign exchange rates against the US dollar used by US government agencies for reporting. Users can filter records by country name, currency name, and start date, or pass an empty request to inspect the newest records. Results arrive in sets of 20 items ordered from newest to oldest.\n\n## Use cases\n\n- Convert foreign currency values to US dollars using official government quarterly benchmarks.\n- Track historical foreign exchange rate trends for a specific country over time.\n- Audit financial reports submitted to US federal agencies against official quarterly rates.\n- Populate accounting systems with standardized exchange rates for international operations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/economic-data/us-treasury-exchange-rates\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country_name` | string | No | Country name in English as the Treasury writes it, such as Japan or Euro Zone. Another spelling returns an empty result. |\n| `currency_name` | string | No | Currency name in English without the country, such as Yen, Euro or Peso. Another spelling returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `start_date` | string | No | First day, such as 2026-01-31. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"us_treasury_exchange_rates\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.gV0ntBhOzPrRbN2fmNb4bz1iXCzmG-2TLLTgZHuGRNh1QnAcrbZ_5RuLeIXOM_qtDH0HkscNlV9FHsi1zQwollt4p4IPtAReKB_PppGteNGOmMy3yW6QN8zpOtaGPQCIL9jCDMhvB18_EWHXJsV_1-64n...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"economic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Source: U.S. Department of the Treasury, Fiscal Data (https://fiscaldata.treasury.gov), Public Domain.\",\n      \"collected_at\": \"2026-12-27T14:50:02+00:00\",\n      \"country_name\": \"Afghanistan\",\n      \"currency_name\": \"Afghani\",\n      \"effective_date\": \"2026-09-30\",\n      \"license\": \"US-Public-Domain\",\n      \"platform\": \"economic_data\",\n      \"rank\": 1,\n      \"rate_per_usd\": 65.15,\n      \"record_date\": \"2026-09-30\",\n      \"source\": \"us_treasury\",\n      \"total_count\": 19154\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of exchange rate records returned in the current response. |\n| `next_page_token` | Pagination token to provide in the subsequent request to fetch the next page of results. |\n| `pagination.has_more` | Boolean flag indicating whether more pages of results remain. |\n| `results[].country_name` | Name of the country associated with the currency. |\n| `results[].currency_name` | Name of the foreign currency. |\n| `results[].effective_date` | Date when the exchange rate takes effect, formatted as YYYY-MM-DD. |\n| `results[].rate_per_usd` | Exchange rate expressed as units of foreign currency per one US dollar. |\n| `results[].record_date` | Reporting date for the exchange rate record, formatted as YYYY-MM-DD. |\n\n## Notes\n\n- Country and currency names require exact English spellings as recorded by the Treasury, or the query returns an empty result set.\n- Each page delivers up to 20 records; pass next_page_token into page_token to fetch subsequent pages until next_page_token is null.\n- Filter records chronologically by formatting start_date as YYYY-MM-DD.\n\n## Pricing\n\n$0.016791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/economic-data/us-treasury-exchange-rates",
+  "created_at": "2026-12-27T13:01:47.734Z"
+}

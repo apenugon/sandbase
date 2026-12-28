@@ -1,0 +1,67 @@
+{
+  "name": "eventbrite/city-featured-events",
+  "display_name": "Eventbrite Featured Events in a City",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List featured events from specific city page sections on Eventbrite, including top, nearby, free, or nightlife listings.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/city-featured-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "example": "ma--boston",
+        "description": "Eventbrite city slug such as ny--new-york or united-kingdom--london; popular_cities and nearby_cities return it as location_slug."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "section": {
+        "type": "string",
+        "description": "Which block: top (default), nearby, free or nightlife."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002459)",
+    "formula_variables": [],
+    "reference_price": 0.002459,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002459
+      }
+    ]
+  },
+  "readme": "# Eventbrite Featured Events in a City API\n\nRetrieve curated event blocks showcased on Eventbrite city pages. Provide a city slug and an optional section name to access localized event selections. The response delivers detailed event records including dates, coordinates, tags, and ticket links.\n\n## Use cases\n\n- Display curated local activities on a regional community guide.\n- Aggregate free upcoming activities for city-specific event feeds.\n- Track top-ranked nightlife venues and gatherings across target markets.\n- Incorporate local event recommendations into travel and hospitality apps.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/city-featured-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city\": \"ma--boston\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | Yes | Eventbrite city slug such as ny--new-york or united-kingdom--london; popular_cities and nearby_cities return it as location_slug. |\n| `section` | string | No | Which block: top (default), nearby, free or nightlife. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"city_featured_events\",\n  \"count\": 8,\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"address\": \"TBD, Medford, MA 02155\",\n      \"city\": \"Medford\",\n      \"collected_at\": \"2026-12-27T18:14:22+00:00\",\n      \"country\": \"US\",\n      \"end_date\": \"2027-01-03\",\n      \"end_time\": \"15:00\",\n      \"id\": \"2004781177469\",\n      \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197860272%2F871700969353%2F1%2Foriginal.20261112-172440?crop=focalpoint&fit=crop&w=512&auto=for...\",\n      \"is_cancelled\": false,\n      \"is_online\": false,\n      \"language\": \"en-us\",\n      \"latitude\": 42.4274971,\n      \"longitude\": -71.10920120000002,\n      \"organizer_id\": \"58309911053\",\n      \"platform\": \"eventbrite\",\n      \"published_at\": \"2026-11-12T18:59:11+00:00\",\n      \"rank\": 1,\n      \"region\": \"MA\",\n      \"start_date\": \"2027-01-03\",\n      \"start_time\": \"13:00\",\n      \"summary\": \"Join us for this FREE hike to meet new friends in the LGBTQIA+ community in the outdoors and start the new year off on a good boot, or foot!\",\n      \"tags\": [\n        \"Hiking\"\n      ],\n      \"tickets_url\": \"https://www.eventbrite.com/checkout-external?eid=2004781177469\",\n      \"timezone\": \"America/New_York\",\n      \"title\": \"Queer and Trans Hiking Fell-ows\",\n      \"url\": \"https://www.eventbrite.com/e/queer-and-trans-hiking-fell-ows-tickets-2004781177469\",\n      \"venue_name\": \"Please read the bottom of the confirmation email for the location.\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of event items returned in the response. |\n| `results[].id` | Unique numeric identifier for the event. |\n| `results[].title` | Title of the featured event. |\n| `results[].start_date` | Starting date of the event in YYYY-MM-DD format. |\n| `results[].start_time` | Local starting time of the event. |\n| `results[].venue_name` | Name of the venue hosting the event. |\n| `results[].address` | Street address where the event takes place. |\n| `results[].is_online` | Indicates whether the event takes place virtually instead of at a physical location. |\n| `results[].tickets_url` | Direct URL leading to external ticket acquisition. |\n| `results[].tags` | Array of category and interest labels assigned to the event. |\n\n## Notes\n\n- The city parameter requires an Eventbrite location slug, such as ma--boston or united-kingdom--london.\n- The section parameter filters listings by top, nearby, free, or nightlife blocks, defaulting to top.\n- Setting the limit parameter truncates the returned array to the specified count without requesting additional items.\n\n## Pricing\n\n$0.002459 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/city-featured-events",
+  "created_at": "2026-12-27T12:55:33.77Z"
+}

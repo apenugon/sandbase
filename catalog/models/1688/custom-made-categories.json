@@ -1,0 +1,56 @@
+{
+  "name": "1688/custom-made-categories",
+  "display_name": "1688 Custom-Made Product Categories",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List top-level product categories for custom-made goods on 1688. Takes an optional limit parameter to restrict the total number of returned category records.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/custom-made-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# 1688 Custom-Made Product Categories API\n\nThis endpoint returns the complete top-level category taxonomy for 1688 custom manufacturing and customizable items. Requests can include an optional limit parameter to cap the number of returned entries. Supplying an empty body returns the entire category hierarchy in a single response.\n\n## Use cases\n\n- Map 1688 custom manufacturing categories to internal catalog taxonomies.\n- Populate category selector menus in custom sourcing and procurement tools.\n- Monitor rank ordering and catalog classification changes across custom manufacturing sectors.\n- Filter supplier discovery pipelines by high-level custom production categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/custom-made-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"custom_made_categories\",\n  \"count\": 48,\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:46:23+00:00\",\n      \"id\": \"71\",\n      \"level\": 1,\n      \"name\": \"汽摩配件\",\n      \"platform\": \"1688\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action name identifying the endpoint request. |\n| `count` | Total count of category items returned in the response. |\n| `platform` | Source platform identifier for the data. |\n| `results[]` | List of category objects matching the query. |\n| `results[].id` | Unique numerical identifier for the custom category. |\n| `results[].name` | Display name of the category in Chinese. |\n| `results[].level` | Taxonomy depth level of the category. |\n| `results[].rank` | Display sorting rank of the category. |\n| `results[].collected_at` | Timestamp indicating when the category record was captured. |\n\n## Notes\n\n- The limit parameter accepts positive integers of 1 or higher to restrict the returned row count.\n- Leaving out the limit parameter returns every available category row in one response.\n- All records returned by this endpoint belong to level 1 of the category hierarchy.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/custom-made-categories",
+  "created_at": "2026-12-27T12:43:35.953Z"
+}

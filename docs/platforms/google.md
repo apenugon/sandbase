@@ -1,13 +1,20 @@
-# Google models API: 101 endpoints with pricing and code examples
+# Google models API: 112 endpoints with pricing and code examples
 
-Call 101 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 112 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`google/ads`](../models/google/ads.md) | Get the paid ads Google shows for a query in a location, with advertiser, headline, description, displayed link, sitelinks and position. | $0.01 per call |
 | [`google/ads-transparency`](../models/google/ads-transparency.md) | Ads an advertiser is running on Google, from the Ads Transparency Center: creatives, formats, first and last shown dates. | $0.015 per call |
+| [`google/ads-transparency-ad-detail`](../models/google/ads-transparency-ad-detail.md) | Get detailed metadata, geographic reach, targeting criteria, and creative assets for a specific advertisement from the Google Ads… | from $0.002396 per run, depending on parameters |
 | [`google/ads-transparency-ad-details`](../models/google/ads-transparency-ad-details.md) | Look up details for a single ad from the Google Ads Transparency Center using its URL. Returns ad formats, run dates, impression ranges,… | about $0.0012 per call |
+| [`google/ads-transparency-advertiser-detail`](../models/google/ads-transparency-advertiser-detail.md) | Look up full profile details, verification status, and annual ad volume estimates for an advertiser on Google's Ads Transparency Center… | from $0.002396 per run, depending on parameters |
 | [`google/ads-transparency-advertiser-search`](../models/google/ads-transparency-advertiser-search.md) | Search the Google Ads Transparency Center by company name or keyword. Returns matching advertiser identifiers, entity names, regions, and… | about $0.0012 per call |
+| [`google/ads-transparency-political-ads`](../models/google/ads-transparency-political-ads.md) | List election and political ads from the Google Ads Transparency Center for specified regions, advertisers, or keywords. Returns ad… | from $0.011 per run, depending on parameters |
+| [`google/ads-transparency-political-stats`](../models/google/ads-transparency-political-stats.md) | Get aggregate political and election ad metrics across specified regions, including total spend, format breakdowns, and top advertisers.… | from $0.009 per run, depending on parameters |
+| [`google/ads-transparency-removed-ad-detail`](../models/google/ads-transparency-removed-ad-detail.md) | Look up enforcement and targeting details for an ad taken down from Google Ads using its ad identifier or URL. | from $0.025001 per run, depending on parameters |
+| [`google/ads-transparency-removed-ads`](../models/google/ads-transparency-removed-ads.md) | List ads taken down by Google for violating advertising policies, ordered from newest to oldest. Provide an optional page token to… | from $0.118791 per run, depending on parameters |
+| [`google/ads-transparency-search-suggest`](../models/google/ads-transparency-search-suggest.md) | Search for advertiser and domain suggestions from the Google Ads Transparency Center using a keyword query. | from $0.0045 per run, depending on parameters |
 | [`google/ai-mode`](../models/google/ai-mode.md) | Ask Google AI Mode a prompt and receive the cited answer it generates. AI Mode composes the answer at search time, so repeat calls on one… | about $0.002 per call |
 | [`google/ai-overview`](../models/google/ai-overview.md) | Ask Google Search a prompt and receive the AI Overview it generated for that scrape, with every source Google listed. Google regenerates… | about $0.0015 per call |
 | [`google/autocomplete`](../models/google/autocomplete.md) | Get Google search box suggestions for a partial query, localized by country and language. | $0.01 per call |
@@ -82,10 +89,14 @@ Call 101 Google models through SandBase with one API key: no separate account, o
 | [`google/news`](../models/google/news.md) | Search Google News by keyword, topic or publication and get headlines with source, date, thumbnail and story clusters, localized by… | $0.01 per call |
 | [`google/patent-details`](../models/google/patent-details.md) | Get a Google Patents record by patent ID with title, abstract, claims, inventors, assignees, dates, classifications, citations and family… | $0.01 per call |
 | [`google/patents`](../models/google/patents.md) | Search Google Patents with title, patent number, inventor, assignee, key dates, and PDF link. | about $0.00085 per call |
+| [`google/places-sites`](../models/google/places-sites.md) | Retrieve directories, guides, and place comparison results from the Google Places sites tab for a target search query. | $0.01 per call |
+| [`google/related-questions`](../models/google/related-questions.md) | Retrieve additional People Also Ask questions from Google search results using a continuation token. | $0.01 per call |
 | [`google/scholar`](../models/google/scholar.md) | Search Google Scholar for academic papers with title, authors, citation count, and PDF link. | about $0.00085 per call |
 | [`google/scholar-author`](../models/google/scholar-author.md) | Get a Google Scholar author profile by author ID with affiliation, interests, citation counts, h-index, co-authors and article list. | $0.01 per call |
+| [`google/scholar-case-law`](../models/google/scholar-case-law.md) | Retrieve legal case details from Google Scholar using a case identifier. The response contains court data, citations, dates, and query… | $0.01 per call |
 | [`google/search`](../models/google/search.md) | Get Google web results for a query with organic results, knowledge graph, local pack, top stories, related questions and pagination,… | $0.01 per call |
 | [`google/short-videos`](../models/google/short-videos.md) | Get Google's Short Videos results for a query: short-form clips from YouTube Shorts, TikTok, Instagram and others with title, source,… | $0.01 per call |
+| [`google/sports`](../models/google/sports.md) | Retrieve sports data including schedules, standings, player rosters, and tournament brackets using Google Knowledge Graph IDs. | $0.01 per call |
 | [`google/translate`](../models/google/translate.md) | Translate text with Google Translate between a source and target language code and get the translation with detected language. | $0.01 per call |
 | [`google/travel-explore`](../models/google/travel-explore.md) | Explore destinations from a departure airport on Google Travel, with cheapest flight and hotel prices, dates and travel time for each… | $0.01 per call |
 | [`google/trends`](../models/google/trends.md) | Get Google Trends data for up to five keywords: interest over time, interest by region, related topics and related queries, by country,… | $0.01 per call |

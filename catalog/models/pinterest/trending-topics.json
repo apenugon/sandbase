@@ -1,0 +1,56 @@
+{
+  "name": "pinterest/trending-topics",
+  "display_name": "Pinterest Trending Topics",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List current trending topics on Pinterest by geographic region, including monthly growth metrics, related keywords, and sample image links.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/trending-topics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "region": {
+        "type": "string",
+        "description": "Region; US when left out. One of US, CA, GB+IE."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest Trending Topics API\n\nThis endpoint returns ranked trending topics from Pinterest along with monthly growth percentages, related search terms, and historical activity metrics. Queries can specify regional locations such as the United States, Canada, or Great Britain and Ireland. When no region is specified, the endpoint defaults to United States data.\n\n## Use cases\n\n- Track emerging fashion and home decor styles to plan seasonal product inventory.\n- Discover related keywords to optimize search metadata for marketing campaigns.\n- Analyze weekly time-series counts to measure interest cycles for DIY and craft ideas.\n- Compare monthly growth percentages to identify fast-rising search themes across regions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/trending-topics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `region` | string | No | Region; US when left out. One of US, CA, GB+IE. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_topics\",\n  \"count\": 10,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:15:22+00:00\",\n      \"description\": \"Blazer outfit styling is trending with cropped and oversized cuts, soft pastels and neutral tailoring and polished looks pairing with skirts, jeans and layer...\",\n      \"id\": \"526757752525225607\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/b0/64/26/b064266f79a4f1c87ff893e48f248d1f.jpg\"\n      ],\n      \"interest_ids\": [\n        \"948967005229\"\n      ],\n      \"monthly_growth_percent\": 30,\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"related_keywords\": [\n        \"oversized blazer outfit\"\n      ],\n      \"time_series\": [\n        {\n          \"count\": 3,\n          \"date\": \"2026-10-01\"\n        }\n      ],\n      \"title\": \"Blazer Outfit Styling\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | The headline name of the trending topic. |\n| `results[].rank` | The numeric ranking position of the trending topic. |\n| `results[].monthly_growth_percent` | The percentage change in topic popularity over the prior month. |\n| `results[].description` | A summary describing the visual aesthetic or theme of the trend. |\n| `results[].related_keywords[]` | Associated search phrases connected to the topic. |\n| `results[].image_urls[]` | URLs pointing to example images that represent the trend. |\n| `results[].time_series[].date` | The recording date for the historical volume measurement. |\n| `results[].time_series[].count` | The relative activity metric recorded on the given date. |\n\n## Notes\n\n- The region parameter accepts one of US, CA, or GB+IE.\n- Leaving the region parameter empty defaults the results to US.\n- The count field shows the total number of topic records returned in the results array.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/trending-topics",
+  "created_at": "2026-12-27T17:36:43.992Z"
+}

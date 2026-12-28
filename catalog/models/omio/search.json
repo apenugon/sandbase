@@ -1,0 +1,99 @@
+{
+  "name": "omio/search",
+  "display_name": "Omio Trip Search",
+  "type": "api",
+  "vendor": "Omio",
+  "vendor_slug": "omio",
+  "description": "Search multi-modal transit options across trains, buses, and flights using departure and arrival place identifiers and travel dates.",
+  "tags": [
+    "api",
+    "omio",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "omio",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/omio/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "departure_id",
+      "arrival_id",
+      "outbound_date"
+    ],
+    "properties": {
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language of the results, like the language selected on Omio (e.g., en for English (US), en-gb for English (UK), or de for German). It defaults to en. Head to the [Omio languages page](https://serpapi.com/omio-languages) for a full list of supported languages."
+      },
+      "adults": {
+        "type": "string",
+        "description": "Parameter defines the number of adults (ages 26 to 57). It defaults to 1 when youth_ages and senior_ages aren't set, and to 0 otherwise. **There can be up to 9 passengers in total.**"
+      },
+      "currency": {
+        "type": "string",
+        "description": "Parameter defines the currency of the returned prices. It defaults to the currency Omio uses for the language (e.g., USD for en, GBP for en-gb, or EUR for de). Head to the [Omio currencies page](https://serpapi.com/omio-currencies) for a full list of supported currency codes."
+      },
+      "arrival_id": {
+        "type": "string",
+        "example": "376946",
+        "description": "Parameter defines the arrival place. It's an Omio place ID of a city, a station, an airport, or a port (e.g., 376946 for Munich, or 329668 for Munich Hbf). It must be different from departure_id."
+      },
+      "youth_ages": {
+        "type": "string",
+        "description": "Parameter defines the ages of youths (ages 0 to 25). It's a comma-separated list with one age per youth (e.g., 8,17 for two youths aged 8 and 17)."
+      },
+      "return_date": {
+        "type": "string",
+        "description": "Parameter defines the return date, for a round trip. The format is **YYYY-MM-DD** (e.g., 2027-01-05). It can't be earlier than outbound_date. **Round trip results are the outbound journeys, with the outbound price. Use the departure_token of a journey to get its return journeys.**"
+      },
+      "return_time": {
+        "type": "string",
+        "description": "Parameter defines the time Omio searches return trains from, like \"Depart at\" on Omio. The format is **HH:MM** (e.g., 16:00). On routes where Omio searches trains in a time window, the window starts at this time (usually 12:00 without it). The results have every train Omio returns, including trains that depart outside the window. Other routes have all the trains of the day, whatever this time. It can only be used with return_date."
+      },
+      "senior_ages": {
+        "type": "string",
+        "description": "Parameter defines the ages of seniors (ages 58 and above). It's a comma-separated list with one age per senior (e.g., 65)."
+      },
+      "departure_id": {
+        "type": "string",
+        "example": "376217",
+        "description": "Parameter defines the departure place. It's an Omio place ID of a city, a station, an airport, or a port (e.g., 376217 for Berlin, or 334196 for Berlin Hbf). A city includes all its stations, airports, and ports. The id of every station in the results is a place ID. Omio's route pages also have them in the departure_fk and arrival_fk fields of their search form (e.g., [Berlin to Munich](https://www.omio.com/trains/berlin/munich))."
+      },
+      "outbound_date": {
+        "type": "string",
+        "example": "2027-02-10",
+        "description": "Parameter defines the outbound date. The format is **YYYY-MM-DD** (e.g., 2027-01-02)."
+      },
+      "outbound_time": {
+        "type": "string",
+        "description": "Parameter defines the time Omio searches outbound trains from, like \"Depart at\" on Omio. The format is **HH:MM** (e.g., 14:00). On routes where Omio searches trains in a time window, the window starts at this time (usually 08:00 without it). The results have every train Omio returns, including trains that depart outside the window. Other routes have all the trains of the day, whatever this time. It doesn't apply to buses, flights, or ferries."
+      },
+      "departure_token": {
+        "type": "string",
+        "description": "Parameter is used to select an outbound journey and get its return journeys. Find this token in the round trip results. It must be used with the same parameters as the search the token comes from, including return_date. Head to the [Omio Round Trips API](https://serpapi.com/omio-round-trips) page for more details."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Omio Trip Search API\n\nRetrieve journey schedules, carriers, durations, and booking links across various transportation modes. Requests require Omio place identifiers for departure and arrival locations alongside an outbound travel date. Optional settings support round trips, specific passenger age groups, and preferred departure time windows.\n\n## Use cases\n\n- Compare transit times and itineraries between bus and flight options for specific city pairs.\n- Retrieve transfer details and layover durations for ground transport routes across Europe.\n- Display multi-carrier travel schedules and direct reservation links inside travel planning dashboards.\n- Monitor itinerary durations and scheduled transfer stops for regional intercity travel.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/omio/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"departure_id\": \"376217\", \"arrival_id\": \"376946\", \"outbound_date\": \"2027-02-10\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `departure_id` | string | Yes | Parameter defines the departure place. It's an Omio place ID of a city, a station, an airport, or a port (e.g., 376217 for Berlin, or 334196 for Berlin Hbf). A city includes all its stations, airports, and ports. The id of every station in the results is a place ID. Omio's route pages also have them in the departure_fk and arrival_fk fields of their search form (e.g., [Berlin to Munich](https://www.omio.com/trains/berlin/munich)). |\n| `arrival_id` | string | Yes | Parameter defines the arrival place. It's an Omio place ID of a city, a station, an airport, or a port (e.g., 376946 for Munich, or 329668 for Munich Hbf). It must be different from departure_id. |\n| `hl` | string | No | Parameter defines the language of the results, like the language selected on Omio (e.g., en for English (US), en-gb for English (UK), or de for German). It defaults to en. Head to the [Omio languages page](https://serpapi.com/omio-languages) for a full list of supported languages. |\n| `currency` | string | No | Parameter defines the currency of the returned prices. It defaults to the currency Omio uses for the language (e.g., USD for en, GBP for en-gb, or EUR for de). Head to the [Omio currencies page](https://serpapi.com/omio-currencies) for a full list of supported currency codes. |\n| `outbound_date` | string | Yes | Parameter defines the outbound date. The format is **YYYY-MM-DD** (e.g., 2027-01-02). |\n| `return_date` | string | No | Parameter defines the return date, for a round trip. The format is **YYYY-MM-DD** (e.g., 2027-01-05). It can't be earlier than outbound_date. **Round trip results are the outbound journeys, with the outbound price. Use the departure_token of a journey to get its return journeys.** |\n| `outbound_time` | string | No | Parameter defines the time Omio searches outbound trains from, like \"Depart at\" on Omio. The format is **HH:MM** (e.g., 14:00). On routes where Omio searches trains in a time window, the window starts at this time (usually 08:00 without it). The results have every train Omio returns, including trains that depart outside the window. Other routes have all the trains of the day, whatever this time. It doesn't apply to buses, flights, or ferries. |\n| `return_time` | string | No | Parameter defines the time Omio searches return trains from, like \"Depart at\" on Omio. The format is **HH:MM** (e.g., 16:00). On routes where Omio searches trains in a time window, the window starts at this time (usually 12:00 without it). The results have every train Omio returns, including trains that depart outside the window. Other routes have all the trains of the day, whatever this time. It can only be used with return_date. |\n| `adults` | string | No | Parameter defines the number of adults (ages 26 to 57). It defaults to 1 when youth_ages and senior_ages aren't set, and to 0 otherwise. **There can be up to 9 passengers in total.** |\n| `youth_ages` | string | No | Parameter defines the ages of youths (ages 0 to 25). It's a comma-separated list with one age per youth (e.g., 8,17 for two youths aged 8 and 17). |\n| `senior_ages` | string | No | Parameter defines the ages of seniors (ages 58 and above). It's a comma-separated list with one age per senior (e.g., 65). |\n| `departure_token` | string | No | Parameter is used to select an outbound journey and get its return journeys. Find this token in the round trip results. It must be used with the same parameters as the search the token comes from, including return_date. Head to the [Omio Round Trips API](https://serpapi.com/omio-round-trips) page for more details. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"buses\": [\n    {\n      \"arrival_station\": {\n        \"id\": \"16811044\",\n        \"name\": \"München, Fröttmaning P+R Parkplatz\",\n        \"time\": \"2027-02-10 17:35\"\n      },\n      \"booking_link\": \"https://www.omio.com/app/search-frontend/journey/bus/-1630753394/ED9BDC94CB16B4826908B85765B7A8544/2936341726823962863?locale=en&origin_domain=com\",\n      \"company\": \"FlixBus\",\n      \"company_logo\": \"https://static.omio.design/web/logos/63/meinfernbus_flixbus.png\",\n      \"departure_station\": {\n        \"id\": \"16906345\",\n        \"name\": \"Berlin, Zentraler Omnibusbahnhof (ZOB)\",\n        \"time\": \"2027-02-10 07:00\"\n      },\n      \"layovers\": [\n        {\n          \"duration\": 70,\n          \"id\": \"3346249\",\n          \"name\": \"Praha, ÚAN Florenc\"\n        }\n      ],\n      \"price\": 47.38,\n      \"segments\": [\n        {\n          \"arrival_station\": {\n            \"id\": \"3346249\",\n            \"name\": \"Praha, ÚAN Florenc\",\n            \"time\": \"2027-02-10 11:40\"\n          },\n          \"company\": \"FlixBus\",\n          \"company_logo\": \"https://static.omio.design/web/logos/63/meinfernbus_flixbus.png\",\n          \"departure_station\": {\n            \"id\": \"16906345\",\n            \"name\": \"Berlin, Zentraler Omnibusbahnhof (ZOB)\",\n            \"time\": \"2027-02-10 07:00\"\n          },\n          \"duration\": 280,\n          \"transport_id\": \"FlixBus\",\n          \"travel_mode\": \"bus\"\n        }\n      ],\n      \"total_duration\": 635\n    }\n  ],\n  \"flights\": [\n    {\n      \"arrival_station\": {\n        \"iata_code\": \"MUC\",\n        \"id\": \"313870\",\n        \"name\": \"Munich Airport\",\n        \"time\": \"2027-02-10 11:05\"\n      },\n      \"booking_link\": \"https://www.omio.com/app/search-frontend/journey/flight/-1755217715/ED9BDC94CB16B4826908B85765B7A8544/5682424172165866949?locale=en&origin_domain=com\",\n      \"company\": \"Lufthansa\",\n      \"company_logo\": \"https://static.omio.design/web/logos/63/lufthansa.png\",\n      \"departure_station\": {\n        \"iata_code\": \"BER\",\n        \"id\": \"17134736\",\n        \"name\": \"Berlin Brandenburg Airport\",\n        \"time\": \"2027-02-10 09:55\"\n      },\n      \"price\": 129.6,\n      \"segments\": [\n        {\n          \"arrival_station\": {\n            \"iata_code\": \"MUC\",\n            \"id\": \"313870\",\n            \"name\": \"Munich Airport\",\n            \"time\": \"2027-02-10 11:05\"\n          },\n          \"company\": \"Lufthansa\",\n          \"company_logo\": \"https://static.omio.design/web/logos/63/lufthansa.png\",\n          \"departure_station\": {\n            \"iata_code\": \"BER\",\n            \"id\": \"17134736\",\n            \"name\": \"Berlin Brandenburg Airport\",\n            \"time\": \"2027-02-10 09:55\"\n          },\n          \"duration\": 70,\n          \"transport_id\": \"LH1949\",\n          \"travel_mode\": \"flight\"\n        }\n      ],\n      \"total_duration\": 70\n    }\n  ],\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:19 UTC\",\n    \"id\": \"6b315a2b6f082b5c1fa759eb\",\n    \"json_endpoint\": \"https://serpapi.com/searches/34Q3WFs0LyCAHn_mb5wCH2akzISRZbJG0_LtEi5ZTks/6b315a2b6f082b5c1fa759eb.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/34Q3WFs0LyCAHn_mb5wCH2akzISRZbJG0_LtEi5ZTks/6b315a2b6f082b5c1fa759eb.md\",\n    \"omio_url\": \"https://www.omio.com/app/search-frontend/results/ED9BDC94CB16B4826908B85765B7A8544/train?locale=en&origin_domain=com\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/34Q3WFs0LyCAHn_mb5wCH2akzISRZbJG0_LtEi5ZTks/6b315a2b6f082b5c1fa759eb.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:19 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/34Q3WFs0LyCAHn_mb5wCH2akzISRZbJG0_LtEi5ZTks/6b315a2b6f082b5c1fa759eb.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 5.02\n  },\n  \"search_parameters\": {\n    \"arrival_id\": \"376946\",\n    \"currency\": \"USD\",\n    \"departure_id\": \"376217\",\n    \"engine\": \"omio\",\n    \"hl\": \"en\",\n    \"outbound_date\": \"2027-02-10\"\n  },\n  \"trains\": [\n    {\n      \"arrival_station\": {\n        \"id\": \"329668\",\n        \"name\": \"Munich Hbf\",\n        \"time\": \"2027-02-10 12:41\"\n      },\n      \"booking_link\": \"https://www.omio.com/app/search-frontend/journey/train/1935260394/ED9BDC94CB16B4826908B85765B7A8544/4430863534441341985?locale=en&origin_domain=com\",\n      \"company\": \"Deutsche Bahn\",\n      \"company_logo\": \"https://static.omio.design/web/logos/63/deutsche_bahn.png\",\n      \"departure_station\": {\n        \"id\": \"334196\",\n        \"name\": \"Berlin Hbf\",\n        \"time\": \"2027-02-10 08:35\"\n      },\n      \"price\": 62.23,\n      \"segments\": [\n        {\n          \"arrival_station\": {\n            \"id\": \"329668\",\n            \"name\": \"Munich Hbf\",\n            \"time\": \"2027-02-10 12:41\"\n          },\n          \"company\": \"Deutsche Bahn\",\n          \"company_logo\": \"https://static.omio.design/web/logos/63/deutsche_bahn.png\",\n          \"departure_station\": {\n            \"id\": \"334196\",\n            \"name\": \"Berlin Hbf\",\n            \"time\": \"2027-02-10 08:35\"\n          },\n          \"duration\": 246,\n          \"transport_id\": \"ICE 1005\",\n          \"travel_mode\": \"train\"\n        }\n      ],\n      \"total_duration\": 246\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `buses[].company` | Name of the transportation company operating the bus journey. |\n| `buses[].departure_station.name` | Name of the departure station or bus terminal. |\n| `buses[].arrival_station.time` | Scheduled arrival timestamp at the destination. |\n| `buses[].price` | Ticket fare for the selected journey. |\n| `buses[].total_duration` | Total duration of the journey in minutes. |\n| `buses[].segments[].travel_mode` | Transportation mode utilized for a specific segment of the journey. |\n| `flights[].departure_station.iata_code` | Three-letter IATA code identifying the departure airport. |\n| `buses[].booking_link` | Direct URL to the reservation interface on Omio. |\n\n## Notes\n\n- Dates must use the YYYY-MM-DD format, and optional time filters must use HH:MM format.\n- Requests support up to 9 total passengers across adults, youths, and seniors.\n- For round trips, use the departure token from an outbound journey to retrieve matching return options.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/omio/search",
+  "created_at": "2026-12-27T18:14:01.04Z"
+}

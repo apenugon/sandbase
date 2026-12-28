@@ -1,0 +1,76 @@
+{
+  "name": "us-regulations/presidential-documents",
+  "display_name": "US Regulations Presidential Documents",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "List presidential executive orders, proclamations, determinations, and memoranda with optional filters for president, date range, subtype, and keywords.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/presidential-documents"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "since": {
+        "type": "string",
+        "description": "Only from this date on, YYYY-MM-DD; for cfr_versions, revisions issued from this date on."
+      },
+      "until": {
+        "type": "string",
+        "description": "Only up to this date, YYYY-MM-DD."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions."
+      },
+      "subtype": {
+        "type": "string",
+        "description": "Kind of presidential document: all (the default), executive_order, proclamation, determination or memorandum."
+      },
+      "president": {
+        "type": "string",
+        "description": "Only documents signed by one president: donald-trump, joe-biden, barack-obama, george-w-bush or william-j-clinton."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.033584)",
+    "formula_variables": [],
+    "reference_price": 0.033584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.033584
+      }
+    ]
+  },
+  "readme": "# US Regulations Presidential Documents API\n\nThis endpoint returns US presidential documents ordered from newest to oldest, returning 20 items per page. Queries can be filtered by specific president, document subtype, keyword, or date bounds. Results include metadata such as titles, document numbers, associated agencies, and links to official GovInfo PDFs.\n\n## Use cases\n\n- Track recent executive orders issued by a specific administration.\n- Monitor policy announcements regarding trade or national security by keyword.\n- Compile historical proclamations and memoranda within a targeted date range.\n- Retrieve direct links to official GovInfo PDF files for compliance records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/presidential-documents\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `president` | string | No | Only documents signed by one president: donald-trump, joe-biden, barack-obama, george-w-bush or william-j-clinton. |\n| `since` | string | No | Only from this date on, YYYY-MM-DD; for cfr_versions, revisions issued from this date on. |\n| `subtype` | string | No | Kind of presidential document: all (the default), executive_order, proclamation, determination or memorandum. |\n| `until` | string | No | Only up to this date, YYYY-MM-DD. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"presidential_documents\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.yShuaAmXQS9mzpVKYRfD5TyY8k7vEb3JXOpaQq6Npj9t9FbVukG66NmK1AZ5Ank7xT42ZnaYJvAJUTjucC1Sk8jjfklapBjLRA0mgqvz5uKzjj8AKFSHtF1dBYN2KYqCivYExVmVst6pS-DSzWA4CQB2-...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"us_regulations\",\n  \"results\": [\n    {\n      \"agencies\": [\n        \"Executive Office of the President\"\n      ],\n      \"agency_slugs\": [\n        \"executive-office-of-the-president\"\n      ],\n      \"attribution\": \"Data from U.S. Federal Register API (https://www.federalregister.gov). Note: It is not an official legal edition; refer to official GovInfo PDF.\",\n      \"doc_type\": \"Presidential Document\",\n      \"document_number\": \"2026-25792\",\n      \"is_official_legal_edition\": false,\n      \"license\": \"US-Public-Domain\",\n      \"pdf_url\": \"https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25792.pdf\",\n      \"platform\": \"us_regulations\",\n      \"published_at\": \"2026-12-17\",\n      \"rank\": 1,\n      \"source\": \"federal_register\",\n      \"title\": \"Providing for the Closing of Executive Departments and Agencies of the Federal Government on December 24, 2026\",\n      \"total_count\": 8633,\n      \"url\": \"https://www.federalregister.gov/documents/2026/12/17/2026-25792/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of records returned in the current page. |\n| `next_page_token` | Pagination token required to fetch the next set of results. |\n| `pagination.has_more` | Boolean indicating whether further pages exist. |\n| `results[].title` | Full title of the presidential document. |\n| `results[].document_number` | Unique identifier assigned to the document. |\n| `results[].doc_type` | Category of the document, such as Presidential Document. |\n| `results[].published_at` | Date the document was officially released, in YYYY-MM-DD format. |\n| `results[].pdf_url` | Web address for the official GovInfo PDF version. |\n| `results[].agencies[]` | Federal agencies and executive offices connected to the document. |\n\n## Notes\n\n- Filter dates using the YYYY-MM-DD format for the since and until parameters.\n- To view subsequent records, supply next_page_token as the page_token parameter without changing other query values.\n- The president parameter only accepts donald-trump, joe-biden, barack-obama, george-w-bush, or william-j-clinton.\n- Keyword searches accept text strings up to 100 characters.\n\n## Pricing\n\n$0.033584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/presidential-documents",
+  "created_at": "2026-12-27T14:28:05.757Z"
+}

@@ -1,0 +1,92 @@
+{
+  "name": "bing/maps-search",
+  "display_name": "Bing Maps Local Business Search",
+  "type": "api",
+  "vendor": "Bing",
+  "vendor_slug": "bing",
+  "description": "Search for local businesses and venues on Bing Maps using a query keyword and optional coordinates. Returns location details including street address, geographical coordinates, ratings, and contact info.",
+  "tags": [
+    "api",
+    "bing",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "bing",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bing/maps-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "description": "Which page of listings to return, starting at 1; each page holds up to 30 businesses and is billed once (up to 20 pages)."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 30,
+        "maximum": 30,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 30 (default 30). Billed per block of 30 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "coffee",
+        "description": "What to look for on the map, a business name or category such as coffee or pizza."
+      },
+      "language": {
+        "type": "string",
+        "description": "A two-letter language code such as en or de for the returned listings."
+      },
+      "latitude": {
+        "type": "string",
+        "description": "The latitude of the map center, from -90 to 90, given together with longitude. Without a center Bing chooses the location, which may not be the city you want."
+      },
+      "longitude": {
+        "type": "string",
+        "description": "The longitude of the map center, from -180 to 180, given together with latitude."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.ceil(Math.min(30.0, Math.max(1.0, (params.limit ?? 30) * 1.0)) / 30.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 30
+        },
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Bing Maps Local Business Search API\n\nThis endpoint returns points of interest and local businesses from Bing Maps matching a search term. Requests require a keyword and accept optional latitude and longitude coordinates to pin the search area. Results include addresses, phone numbers, external website links, review scores, and operating status.\n\n## Use cases\n\n- Locating restaurants or service providers near specific geographic coordinates.\n- Collecting business phone numbers, street addresses, and websites for local directories.\n- Evaluating review counts and rating scores for competitors within a target city.\n- Checking whether venues in an area are open or closed.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bing/maps-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What to look for on the map, a business name or category such as coffee or pizza. |\n| `language` | string | No | A two-letter language code such as en or de for the returned listings. |\n| `latitude` | string | No | The latitude of the map center, from -90 to 90, given together with longitude. Without a center Bing chooses the location, which may not be the city you want. |\n| `longitude` | string | No | The longitude of the map center, from -180 to 180, given together with latitude. |\n| `page` | integer | No | Which page of listings to return, starting at 1; each page holds up to 30 businesses and is billed once (up to 20 pages). |\n| `limit` | integer | No | Rows to return, 1 to 30 (default 30). Billed per block of 30 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 25,\n  \"platform\": \"bing_maps\",\n  \"results\": [\n    {\n      \"address\": \"459 S Hewitt St, Los Angeles, CA 90013\",\n      \"category\": \"Cafe\",\n      \"image_url\": \"https://www.bing.com/th?id=OLC.4cScBWpbA+pOaA480x360&pid=Local\",\n      \"lat\": 34.0419921875,\n      \"lng\": -118.23543548583984,\n      \"name\": \"Urth Caffé\",\n      \"open_state\": \"Opens in 13 mins\",\n      \"phone\": \"(213) 797-4534\",\n      \"place_id\": \"YNB8A6FB4DBE029AE5\",\n      \"platform\": \"bing_maps\",\n      \"rank\": 1,\n      \"rating\": 4,\n      \"rating_scale\": 5,\n      \"rating_source\": \"Yelp\",\n      \"review_count\": 6215,\n      \"website\": \"https://www.urthcaffe.com/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of results returned in the response. |\n| `results[].place_id` | The unique identifier for the place. |\n| `results[].name` | The name of the business or place. |\n| `results[].category` | The primary category describing the business type. |\n| `results[].address` | The full street address of the location. |\n| `results[].lat` | The latitude coordinate of the place. |\n| `results[].lng` | The longitude coordinate of the place. |\n| `results[].rating` | The average rating score for the business. |\n| `results[].review_count` | The total number of user reviews recorded for the venue. |\n| `results[].open_state` | The current operating status or time until opening. |\n\n## Notes\n\n- Provide latitude and longitude together to center results around a specific coordinate pair.\n- The limit parameter accepts an integer between 1 and 30, with 30 as the default.\n- Results can be paginated using the page parameter up to a maximum of 20 pages.\n- Certain fields such as phone, website, hours_text, and place URL may be omitted if data is unavailable.\n\n## Pricing\n\n$0.001 per block of 30 rows: the default 30 rows cost $0.001, up to 30 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bing/maps-search",
+  "created_at": "2026-12-27T12:51:12.81Z"
+}

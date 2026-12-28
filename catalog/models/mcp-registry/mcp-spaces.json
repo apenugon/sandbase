@@ -1,0 +1,60 @@
+{
+  "name": "mcp-registry/mcp-spaces",
+  "display_name": "MCP Registry Hugging Face MCP Spaces",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "List public Hugging Face Spaces related to Model Context Protocol (MCP) filtered by keyword and ordered by popularity, trending status, or modification date.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/mcp-spaces"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order of the Spaces: likes (default), trending or changed."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search word, such as “playwright” or “github”, up to 100 characters. In search it is matched against server names, titles and descriptions; in mcp_spaces it adds a topic. Required in search, optional elsewhere."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.026979)",
+    "formula_variables": [],
+    "reference_price": 0.026979,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.026979
+      }
+    ]
+  },
+  "readme": "# MCP Registry Hugging Face MCP Spaces API\n\nThis endpoint returns up to 50 public Hugging Face Spaces related to MCP. Callers can supply an optional search keyword and choose whether to order records by likes, trending scores, or recent changes. Each entry includes author information, SDK environments, like tallies, tags, and repository links.\n\n## Use cases\n\n- Find popular Gradio applications configured for MCP server interactions.\n- Track trending community-built MCP agents and hackathon entries.\n- Filter Hugging Face Spaces by specific keywords such as playwright or github to discover specialized tools.\n- Monitor recently modified MCP projects on the Hugging Face platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/mcp-spaces\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Search word, such as “playwright” or “github”, up to 100 characters. In search it is matched against server names, titles and descriptions; in mcp_spaces it adds a topic. Required in search, optional elsewhere. |\n| `sort` | string | No | Order of the Spaces: likes (default), trending or changed. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"mcp_spaces\",\n  \"count\": 50,\n  \"platform\": \"mcp_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Public MCP Spaces metadata from Hugging Face Hub API (https://huggingface.co/api/spaces). Individual Spaces carry their own repository licenses.\",\n      \"author\": \"Agents-MCP-Hackathon\",\n      \"collected_at\": \"2026-12-27T14:53:42+00:00\",\n      \"created_at\": \"2025-06-06T08:14:06+00:00\",\n      \"license\": \"HF-Public-Catalog-API\",\n      \"like_count\": 205,\n      \"platform\": \"mcp_registry\",\n      \"rank\": 1,\n      \"sdk\": \"gradio\",\n      \"source\": \"hf_spaces\",\n      \"space_id\": \"Agents-MCP-Hackathon/Graphify\",\n      \"tags\": [\n        \"gradio\"\n      ],\n      \"url\": \"https://huggingface.co/spaces/Agents-MCP-Hackathon/Graphify\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of Spaces returned in the response batch. |\n| `results[].space_id` | Identifier of the Space, formatted as author name slash project name. |\n| `results[].author` | Account or organization name that maintains the Space. |\n| `results[].like_count` | Total count of likes awarded to the Space on Hugging Face. |\n| `results[].sdk` | Application framework powering the Space, such as gradio. |\n| `results[].tags[]` | Topic labels and classification tags attached to the Space. |\n| `results[].url` | Direct link to access the Space on Hugging Face. |\n| `results[].created_at` | Timestamp marking when the Space was first registered. |\n\n## Notes\n\n- Responses return a maximum of 50 Spaces per request.\n- The sort parameter accepts likes, trending, or changed, defaulting to likes.\n- The keyword parameter accepts string queries up to 100 characters.\n\n## Pricing\n\n$0.026979 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/mcp-spaces",
+  "created_at": "2026-12-27T13:52:05.502Z"
+}

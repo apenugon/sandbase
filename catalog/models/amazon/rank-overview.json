@@ -1,0 +1,69 @@
+{
+  "name": "amazon/rank-overview",
+  "display_name": "Amazon Product Keyword Rank Overview",
+  "type": "api",
+  "vendor": "Amazon",
+  "vendor_slug": "amazon",
+  "description": "Look up organic keyword ranking metrics and estimated search volume for up to 20 Amazon US product ASINs.",
+  "tags": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon/rank-overview"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "asins"
+    ],
+    "properties": {
+      "asins": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "B0C2JXSHSK",
+          "B0CM8STPNH"
+        ],
+        "description": "The ASINs for rank_overview (1 to 20) or keyword_intersections (2 to 10), as an array or a comma-separated string; each is 10 uppercase letters or digits, such as B0C2JXSHSK. Only the US marketplace (amazon.com) is covered. On rank_overview each ASIN gets its own row and one without keyword data is left out; on keyword_intersections each row is a keyword all of the products rank for. Any other count is rejected before the call runs."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017271)",
+    "formula_variables": [],
+    "reference_price": 0.017271,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017271
+      }
+    ]
+  },
+  "readme": "# Amazon Product Keyword Rank Overview API\n\nThis endpoint returns organic keyword counts, top ranking positions, and search volume for products on the Amazon United States marketplace. It requires a list of 1 to 20 ASINs supplied as an array or a comma-separated string. Products that have no indexed keyword records are excluded from the output.\n\n## Use cases\n\n- Evaluate the organic search visibility of competitor products on Amazon US.\n- Monitor the count of top-ranking keywords for a specific product catalog.\n- Identify products driving the highest organic search volume within a target category.\n- Assess existing search presence for prospective inventory items before stocking.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon/rank-overview\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"asins\": [\"B0C2JXSHSK\", \"B0CM8STPNH\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asins` | array<string> | Yes | The ASINs for rank_overview (1 to 20) or keyword_intersections (2 to 10), as an array or a comma-separated string; each is 10 uppercase letters or digits, such as B0C2JXSHSK. Only the US marketplace (amazon.com) is covered. On rank_overview each ASIN gets its own row and one without keyword data is left out; on keyword_intersections each row is a keyword all of the products rank for. Any other count is rejected before the call runs. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"rank_overview\",\n  \"count\": 2,\n  \"platform\": \"amazon\",\n  \"results\": [\n    {\n      \"asin\": \"B0C2JXSHSK\",\n      \"organic_keywords\": 46,\n      \"organic_search_volume\": 2524404,\n      \"organic_top10_keywords\": 39,\n      \"organic_top1_keywords\": 25,\n      \"organic_top3_keywords\": 32,\n      \"platform\": \"amazon\",\n      \"url\": \"https://www.amazon.com/dp/B0C2JXSHSK\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The query action performed for the request. |\n| `count` | The number of matching ASIN records returned. |\n| `results[].asin` | The 10-character Amazon Standard Identification Number. |\n| `results[].organic_keywords` | The count of tracked organic keywords for the product, covering up to the top 50 by search volume. |\n| `results[].organic_search_volume` | The estimated combined search volume across the product's tracked keywords. |\n| `results[].organic_top1_keywords` | The count of tracked keywords where the product ranks in the first organic position. |\n| `results[].organic_top3_keywords` | The count of tracked keywords where the product ranks within the top three organic positions. |\n| `results[].organic_top10_keywords` | The count of tracked keywords where the product ranks within the top ten organic positions. |\n| `results[].url` | The direct URL to the product listing on amazon.com. |\n\n## Notes\n\n- Accepts 1 to 20 ASINs per call as an array or comma-separated string.\n- Coverage is limited exclusively to the Amazon US marketplace (amazon.com).\n- ASINs lacking keyword ranking data are omitted from the results.\n- Keyword counts and search volumes only account for up to each product's 50 highest-volume keywords.\n\n## Pricing\n\n$0.017271 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon/rank-overview",
+  "created_at": "2026-12-27T12:44:16.678Z"
+}

@@ -1,0 +1,17 @@
+# Uber Eats API: 1 endpoints with pricing and code examples
+
+Call 1 Uber Eats endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`uber-eats/search`](../models/uber-eats/search.md) | Search for restaurants and retail stores on Uber Eats using query terms and geographic locations. Returns store information including… | $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "uber-eats/search", "q": "coffee"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

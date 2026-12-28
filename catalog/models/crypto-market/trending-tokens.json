@@ -1,0 +1,56 @@
+{
+  "name": "crypto-market/trending-tokens",
+  "display_name": "Crypto Market Trending Tokens",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List trending cryptocurrency tokens by search popularity, 24-hour gainers, or 24-hour losers using the list_type parameter.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/trending-tokens"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "list_type": {
+        "type": "string",
+        "description": "Which list: search (default, most searched), gainers or losers over 24 hours."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Crypto Market Trending Tokens API\n\nThis endpoint returns cryptocurrency market data for trending tokens based on search volume or 24-hour performance. Users can select whether to retrieve the most searched tokens, top gainers, or top losers. Each entry includes current prices, trading volumes, market capitalization, and percentage changes across multiple timeframes.\n\n## Use cases\n\n- Identify sudden price spikes and top-performing assets over the past 24 hours.\n- Monitor which tokens attract the highest user search volume in real time.\n- Track sharp market declines to evaluate oversold conditions or risk exposure.\n- Display live ranking widgets for trending cryptocurrencies on financial dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/trending-tokens\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `list_type` | string | No | Which list: search (default, most searched), gainers or losers over 24 hours. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_tokens\",\n  \"count\": 10,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"change_24h_pct\": 136.475482002461,\n      \"change_30d_pct\": 86.44527670105,\n      \"change_7d_pct\": 158.08705348958,\n      \"collected_at\": \"2026-12-27T18:13:27+00:00\",\n      \"is_active\": true,\n      \"market_cap_rank\": 235,\n      \"market_cap_usd\": 146122039.0186343,\n      \"name\": \"Magma Finance\",\n      \"platform\": \"crypto_market\",\n      \"price_usd\": 0.47616143061062094,\n      \"rank\": 1,\n      \"slug\": \"magma-finance\",\n      \"symbol\": \"MAGMA\",\n      \"token_id\": \"39121\",\n      \"updated_at\": \"2026-12-27T18:13:17+00:00\",\n      \"url\": \"https://coinmarketcap.com/currencies/magma-finance/\",\n      \"volume_24h_usd\": 23807091.321966954\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of token records returned in the response. |\n| `results[].rank` | The position of the token within the selected trending category. |\n| `results[].name` | The full name of the cryptocurrency token. |\n| `results[].symbol` | The trading ticker symbol representing the token. |\n| `results[].price_usd` | The current price of the token in US dollars. |\n| `results[].market_cap_usd` | The total market valuation of the circulating token supply in US dollars. |\n| `results[].volume_24h_usd` | The total dollar volume traded for the token over the previous 24 hours. |\n| `results[].change_24h_pct` | The percentage price variation recorded over the last 24 hours. |\n\n## Notes\n\n- The list_type parameter accepts 'search', 'gainers', or 'losers', and defaults to 'search' when omitted.\n- Each call yields up to 30 token entries.\n- Percentage price changes are supplied across 24-hour, 7-day, and 30-day intervals.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/trending-tokens",
+  "created_at": "2026-12-27T17:50:51.4Z"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "soundcloud/playlist-likers",
+  "display_name": "SoundCloud Playlist Likers",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List accounts that liked a specific SoundCloud playlist or album, ordered from most recent to oldest. Requires a numeric playlist ID.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/playlist-likers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "playlist_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "playlist_id": {
+        "type": "string",
+        "description": "The numeric ID of a playlist or album, the id on search_playlists, search_albums or artist_playlists rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Playlist Likers API\n\nReturns user profiles that liked a target SoundCloud playlist or album, sorted from most recent to oldest. It requires the numeric playlist identifier to fetch liker details, profile counts, and avatar links. Pagination tokens provide navigation through 20 results per request.\n\n## Use cases\n\n- Identify active listeners and audience segments engaging with a specific album.\n- Monitor engagement patterns on curated playlists over time.\n- Inspect follower counts and activity levels of playlist fans for outreach opportunities.\n- Audit likes on a playlist to evaluate listener authenticity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/playlist-likers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"playlist_id\": \"801471273\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `playlist_id` | string | Yes | The numeric ID of a playlist or album, the id on search_playlists, search_albums or artist_playlists rows. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"playlist_likers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.832-fn8Xl5qO-_7ep518wVT0VW7hRn43OxGtAUIkQba3_3pCSu1pfzRWORzALkFSD8fWAAvxzlfBDtSPYV9_YfZNE8Eqj_gQY8cOGXbae6UyfZzELNRBf4JE__gTVluSRokudu4gj6uvArkD5YKPuuf_p...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://i1.sndcdn.com/avatars-0Cz5pRm8OoZUskV8-l0xzZQ-large.jpg\",\n      \"follower_count\": 21,\n      \"following_count\": 267,\n      \"id\": \"117523304\",\n      \"is_pro\": false,\n      \"is_verified\": false,\n      \"like_count\": 636,\n      \"platform\": \"soundcloud\",\n      \"playlist_count\": 89,\n      \"track_count\": 0,\n      \"url\": \"https://soundcloud.com/zerihun-mesh\",\n      \"username\": \"Zerihun-bekele Meshesha\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of liker accounts returned in the current page. |\n| `next_page_token` | A string token to pass as page_token to retrieve the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of liker accounts are available. |\n| `results[].id` | The unique numeric ID of the user account that liked the playlist. |\n| `results[].username` | The display name of the account. |\n| `results[].url` | The direct web address to the account's SoundCloud profile. |\n| `results[].follower_count` | The total number of users following this account. |\n| `results[].like_count` | The total number of tracks and playlists this user has liked. |\n| `results[].is_verified` | Whether the user account has a verified status badge. |\n\n## Notes\n\n- Supply the numeric playlist ID as a string in playlist_id.\n- Results include up to 20 profiles per page, ordered from most recent liker to oldest.\n- Omit page_token on the first call, then pass next_page_token without altering playlist_id to fetch subsequent pages.\n- The final page of results omits the next_page_token field.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/playlist-likers",
+  "created_at": "2026-12-27T17:56:16.647Z"
+}

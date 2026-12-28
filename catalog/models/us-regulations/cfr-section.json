@@ -1,0 +1,65 @@
+{
+  "name": "us-regulations/cfr-section",
+  "display_name": "US Regulations CFR Section Text",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "Get the text and heading of a specific Code of Federal Regulations section using its title number and section identifier.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/cfr-section"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "cfr_title",
+      "section"
+    ],
+    "properties": {
+      "section": {
+        "type": "string",
+        "example": "701.30",
+        "description": "A CFR section number such as 701.30, the section on cfr_search rows. An unknown section returns an empty result."
+      },
+      "cfr_title": {
+        "type": "integer",
+        "example": 21,
+        "description": "A CFR title number from 1 to 50, such as 21 for food and drugs or 15 for commerce and foreign trade; cfr_titles has every name."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002876)",
+    "formula_variables": [],
+    "reference_price": 0.002876,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002876
+      }
+    ]
+  },
+  "readme": "# US Regulations CFR Section Text API\n\nThis endpoint returns the regulatory text of an individual Code of Federal Regulations section up to 25,000 characters. Requests require a CFR title number between 1 and 50 along with a section identifier string. The output includes the part designation, section heading, content body, and truncation indicator.\n\n## Use cases\n\n- Display current regulatory requirements alongside internal corporate compliance checklists.\n- Retrieve specific food and drug labeling rules for automated product review pipelines.\n- Verify whether a federal rule section exceeds the 25,000-character text threshold.\n- Cross-reference administrative code clauses during legal and regulatory research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/cfr-section\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cfr_title\": 21, \"section\": \"701.30\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cfr_title` | integer | Yes | A CFR title number from 1 to 50, such as 21 for food and drugs or 15 for commerce and foreign trade; cfr_titles has every name. |\n| `section` | string | Yes | A CFR section number such as 701.30, the section on cfr_search rows. An unknown section returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cfr_section\",\n  \"platform\": \"us_regulations\",\n  \"results\": {\n    \"attribution\": \"Full regulatory text parsed from official U.S. Government Publishing Office GovInfo bulk XML (https://www.govinfo.gov/bulkdata/ECFR).\",\n    \"cfr_title\": 21,\n    \"heading\": \"§ 701.30   Ingredient names established for cosmetic ingredient labeling.\",\n    \"is_truncated\": false,\n    \"license\": \"US-Public-Domain\",\n    \"part\": \"701\",\n    \"platform\": \"us_regulations\",\n    \"section\": \"701.30\",\n    \"source\": \"govinfo\",\n    \"text\": \"The Commissioner establishes the following names for the purpose of cosmetic ingredient labeling pursuant to paragraph (e) of § 701.3:\\nChemical name or descr...\",\n    \"updated_at\": \"2026-12-23\",\n    \"xml_url\": \"https://www.govinfo.gov/bulkdata/ECFR/title-21/ECFR-title21.xml\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.cfr_title` | Title number of the Code of Federal Regulations from 1 to 50. |\n| `results.heading` | Official section identifier and section title heading. |\n| `results.part` | CFR part number containing the requested section. |\n| `results.section` | CFR section number returned for the query. |\n| `results.text` | Full regulatory text content of the section up to 25,000 characters. |\n| `results.is_truncated` | Boolean flag indicating whether the text was cut off at the length limit. |\n| `results.updated_at` | Date stamp indicating when the source data was last refreshed. |\n| `results.xml_url` | Direct URL to the bulk XML file containing the title data. |\n\n## Notes\n\n- Requires a valid CFR title integer between 1 and 50 and a section string such as '701.30'.\n- Returned text is limited to 25,000 characters, and is_truncated indicates if the output was cut.\n- Supplying an unknown or invalid section identifier returns an empty result object.\n\n## Pricing\n\n$0.002876 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/cfr-section",
+  "created_at": "2026-12-27T14:27:34.493Z"
+}

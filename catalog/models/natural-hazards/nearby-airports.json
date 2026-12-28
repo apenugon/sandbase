@@ -1,0 +1,81 @@
+{
+  "name": "natural-hazards/nearby-airports",
+  "display_name": "Natural Hazards Nearby Airports",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "List the closest airports to a specified geographic coordinate pair, ordered by distance.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/nearby-airports"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "latitude",
+      "longitude"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "latitude": {
+        "type": "number",
+        "example": 31.23,
+        "description": "Latitude of the center point, -90 to 90; pass it with longitude."
+      },
+      "longitude": {
+        "type": "number",
+        "example": 121.47,
+        "description": "Longitude of the center point, -180 to 180; pass it with latitude."
+      },
+      "radius_km": {
+        "type": "string",
+        "description": "Distance from the point in kilometers, 1 to 500; 100 when left out."
+      },
+      "airport_type": {
+        "type": "string",
+        "description": "large_airport, medium_airport, small_airport, heliport, seaplane_base, balloonport or closed."
+      },
+      "scheduled_only": {
+        "type": "string",
+        "description": "true for airports with scheduled passenger flights only."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.016791)",
+    "formula_variables": [],
+    "reference_price": 0.016791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.016791
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Nearby Airports API\n\nThis endpoint returns up to 20 airports closest to a target location, sorted from nearest to farthest with distance in kilometers. It requires latitude and longitude coordinates, with optional filters for airport category, search radius, and scheduled passenger service. Results contain facility identifiers, coordinates, elevation, and municipality details.\n\n## Use cases\n\n- Identify nearby aviation facilities within a given radius of a natural hazard event.\n- Filter for operational airports with scheduled commercial flights near an emergency response area.\n- Map local helipads and airfields relative to ground monitoring sensor stations.\n- Assess aviation infrastructure density around specific geographic coordinates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/nearby-airports\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"latitude\": 31.23, \"longitude\": 121.47}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `latitude` | number | Yes | Latitude of the center point, -90 to 90; pass it with longitude. |\n| `longitude` | number | Yes | Longitude of the center point, -180 to 180; pass it with latitude. |\n| `airport_type` | string | No | large_airport, medium_airport, small_airport, heliport, seaplane_base, balloonport or closed. |\n| `radius_km` | string | No | Distance from the point in kilometers, 1 to 500; 100 when left out. |\n| `scheduled_only` | string | No | true for airports with scheduled passenger flights only. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"nearby_airports\",\n  \"count\": 13,\n  \"platform\": \"natural_hazards\",\n  \"results\": [\n    {\n      \"airport_id\": \"329665\",\n      \"airport_type\": \"heliport\",\n      \"attribution\": \"Airport reference data from OurAirports (https://ourairports.com/data/) in the Public Domain.\",\n      \"collected_at\": \"2026-12-27T14:53:52+00:00\",\n      \"continent\": \"AS\",\n      \"country_code\": \"CN\",\n      \"distance_km\": 2.86,\n      \"elevation_ft\": 607,\n      \"has_scheduled_service\": false,\n      \"icao\": \"CN-0078\",\n      \"ident\": \"CN-0078\",\n      \"latitude\": 31.234386,\n      \"license\": \"Public-Domain\",\n      \"longitude\": 121.499617,\n      \"municipality\": \"Shanghai\",\n      \"name\": \"Aurora Plaza Helipad\",\n      \"platform\": \"natural_hazards\",\n      \"rank\": 1,\n      \"region_code\": \"CN-33\",\n      \"source\": \"ourairports\",\n      \"total_count\": 13\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of airport records returned in the response. |\n| `results[].airport_id` | Unique numerical identifier assigned to the airport facility. |\n| `results[].airport_type` | Classification of the facility, such as heliport, small_airport, medium_airport, large_airport, or closed. |\n| `results[].name` | Official or common name of the airport or landing site. |\n| `results[].distance_km` | Distance in kilometers between the airport and the query coordinates. |\n| `results[].has_scheduled_service` | True if the airport hosts scheduled passenger flights, otherwise false. |\n| `results[].latitude` | Latitude coordinate of the airport in decimal degrees. |\n| `results[].longitude` | Longitude coordinate of the airport in decimal degrees. |\n\n## Notes\n\n- Provide both latitude (-90 to 90) and longitude (-180 to 180) to establish the center search point.\n- The search radius defaults to 100 kilometers when omitted and accepts values from 1 to 500 kilometers.\n- Results are limited to at most 20 nearby airports, and no pagination parameters are supported.\n- This data is provided for reference only and must not be used for navigation, flight planning, or evacuation routing.\n\n## Pricing\n\n$0.016791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/nearby-airports",
+  "created_at": "2026-12-27T13:20:02.511Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "google-play/book-author",
+  "display_name": "Google Play Book Author Profile",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "Get profile details, biography, and a catalog of titles for a Google Play Books author using an author ID or profile link.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/book-author"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "author_id"
+    ],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "language": {
+        "type": "string",
+        "description": "Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language."
+      },
+      "author_id": {
+        "type": "string",
+        "example": "0h35ll",
+        "description": "A book author ID (the author_id from book_detail, such as 0h35ll) or an author page link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Google Play Book Author Profile API\n\nLook up a Google Play Books author page using an author identifier or store URL. The response includes biographical details, total title counts, and a list of books with ratings, formats, and regional pricing. Optional parameters allow selection of the storefront country and display language.\n\n## Use cases\n\n- Extract an author's complete catalog of ebooks and audiobooks on Google Play.\n- Monitor regional pricing and discount changes across an author's titles.\n- Track review ratings and primary categories for works by specific authors.\n- Aggregate author biographical information and profile images for book databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/book-author\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"author_id\": \"0h35ll\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `author_id` | string | Yes | A book author ID (the author_id from book_detail, such as 0h35ll) or an author page link. |\n| `country` | string | No | Selects the Google Play storefront country or region using a lowercase code such as us. The default is us. For search and profile it changes the storefront being queried, not the user's phone region or the developer's nationality. For reviews it does not change which reviews come back: reviews vary only with language, so us and gb return the same reviews for the same language. To compare reviews across markets, change language, not only country. Any two-letter ISO 3166-1 country code is accepted. |\n| `language` | string | No | Selects the language used for Play Store content and review queries, such as en or zh. The default is en. It does not change country automatically or guarantee that every returned review was written in that language. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"book_author\",\n  \"platform\": \"google_play\",\n  \"results\": {\n    \"author_id\": \"0h35ll\",\n    \"avatar_url\": \"https://play-lh.googleusercontent.com/t87FkvI4Vo0Su0Fdz0CzzXVo6TqIu9HMm5IbBn1bBMcby63MzSLFVPTPKz_O5tNk\",\n    \"bio\": \"Jennette McCurdy is the #1 New York Times bestselling author of Half His Age and I'm Glad My Mom Died. Her memoir, I'm Glad My Mom Died, is the winner of the...\",\n    \"book_count\": 11,\n    \"books\": [\n      {\n        \"author\": \"Jennette McCurdy\",\n        \"book_id\": \"lRhJEAAAQBAJ\",\n        \"category\": \"Biographies & memoirs\",\n        \"cover_url\": \"https://play.google.com/books/publisher/content/images/frontcover/lRhJEAAAQBAJ?fife\",\n        \"currency\": \"USD\",\n        \"description\": \"* #1 NEW YORK TIMES BESTSELLER * #1 INTERNATIONAL BESTSELLER * MORE THAN 3 MILLION COPIES SOLD!\\n \\nA heartbreaking and hilarious memoir by iCarly and Sam & Ca...\",\n        \"format\": \"ebook\",\n        \"is_free\": false,\n        \"price\": 14.99,\n        \"price_label\": \"$14.99\",\n        \"rating\": 4.7150707,\n        \"title\": \"I'm Glad My Mom Died\",\n        \"url\": \"https://play.google.com/store/books/details/Jennette_McCurdy_I_m_Glad_My_Mom_Died?id=lRhJEAAAQBAJ\"\n      }\n    ],\n    \"collected_at\": \"2026-12-27T14:51:44+00:00\",\n    \"display_name\": \"Jennette McCurdy\",\n    \"platform\": \"google_play\",\n    \"url\": \"https://play.google.com/store/info/name/Jennette_McCurdy?id=0h35ll\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.author_id` | Unique identifier for the author on Google Play. |\n| `results.display_name` | Full name of the author as shown on their profile page. |\n| `results.bio` | Biographical summary of the author. |\n| `results.book_count` | Total number of titles associated with the author profile. |\n| `results.books[].book_id` | Unique identifier for the book. |\n| `results.books[].title` | Title of the book. |\n| `results.books[].format` | Media type of the title, such as ebook or audiobook. |\n| `results.books[].rating` | Average user rating out of 5 stars. |\n| `results.books[].price` | Current listing cost in the selected storefront currency. |\n| `results.books[].original_price` | Standard price before discounts, included when an item is on sale. |\n\n## Notes\n\n- Accepts either a raw author ID (such as 0h35ll) or a full Google Play author store URL.\n- Returns up to 200 titles for the specified author.\n- Prices, currencies, and localized charts follow the provided two-letter country code, which defaults to us.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/book-author",
+  "created_at": "2026-12-27T13:08:58.395Z"
+}

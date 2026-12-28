@@ -1,6 +1,6 @@
 # Data APIs with a shared daily allowance
 
-200 endpoints across 25 platforms · snapshot 2026-12-27T12:27:24Z
+200 endpoints across 25 platforms · snapshot 2026-12-28T00:45:04Z
 
 Choose a platform, then open an endpoint for its schema and code examples. Required inputs are top-level fields. A dash means no required fields are listed.
 

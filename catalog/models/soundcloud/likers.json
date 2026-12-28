@@ -1,0 +1,62 @@
+{
+  "name": "soundcloud/likers",
+  "display_name": "SoundCloud Track Likers",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List user accounts that liked a specific SoundCloud track in reverse chronological order. Requires a numeric track ID.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/likers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "track_id"
+    ],
+    "properties": {
+      "track_id": {
+        "type": "string",
+        "description": "The track's numeric ID, the id on search, artist_tracks or tag rows."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Track Likers API\n\nThis endpoint returns the profiles of users who liked a designated SoundCloud track, starting with the most recent. Requests require a numeric track ID and return up to 20 profiles per page. Cursor tokens handle navigation across multiple pages.\n\n## Use cases\n\n- Identify active listeners and fans engaging with a specific song.\n- Analyze audience demographics and geographical spread for music releases.\n- Monitor engagement momentum over time after a track goes live.\n- Discover common followers across related artists and tracks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/likers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"track_id\": \"1785749355\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `track_id` | string | Yes | The track's numeric ID, the id on search, artist_tracks or tag rows. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"likers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.M-hpQjzs-CnClyVH3kjkg895Y5-GuAL8lvTPIhOiJ_Ju9umdAT1ua0Sbk0fFycGN0Aj5FmxKB1G816dq_HqD-TXrfiLf7Bs5RcSs4G0Uy4_HJJPwyLraSMBQbE4AirfBQe80UCpDs28cMuf3DCYcoeIBA...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://a1.sndcdn.com/images/default_avatar_large.png\",\n      \"follower_count\": 0,\n      \"following_count\": 4,\n      \"id\": \"1782875388\",\n      \"is_pro\": false,\n      \"is_verified\": false,\n      \"like_count\": 8,\n      \"platform\": \"soundcloud\",\n      \"playlist_count\": 0,\n      \"track_count\": 0,\n      \"url\": \"https://soundcloud.com/viola-carignani\",\n      \"username\": \"viola carignani\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Cursor token used to retrieve the next page of accounts. |\n| `pagination.has_more` | Boolean flag indicating whether more accounts are available. |\n| `results[].id` | Numeric identifier of the SoundCloud user account. |\n| `results[].username` | Display name of the user who liked the track. |\n| `results[].url` | Direct URL to the user's SoundCloud profile. |\n| `results[].follower_count` | Total number of accounts following this user. |\n| `results[].following_count` | Total number of accounts this user follows. |\n| `results[].like_count` | Total number of items this user has liked on the platform. |\n| `results[].is_verified` | Indicates whether the account has a verified status badge. |\n\n## Notes\n\n- Input the numeric track ID obtained from search results, tag queries, or artist track lists.\n- Each request returns a maximum of 20 user profiles.\n- Leave page_token empty on the initial request, then pass next_page_token to fetch subsequent pages.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/likers",
+  "created_at": "2026-12-27T17:56:12.183Z"
+}

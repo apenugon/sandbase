@@ -1,0 +1,63 @@
+{
+  "name": "google-play/autocomplete",
+  "display_name": "Google Play Search Suggestions",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "Get autocomplete query suggestions from the Google Play Store search box based on a partial or full search term.",
+  "tags": [
+    "api",
+    "google-play",
+    "apps"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "apps"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/autocomplete"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "spotify",
+        "description": "Parameter defines the search query. A query that would be used to provide completion options on the Google Play Store."
+      },
+      "gl": {
+        "type": "string",
+        "description": "Parameter defines the country to use for the Google Play Autocomplete search. It's a two-letter country code. (e.g., us (default) for the United States, uk for United Kingdom, or fr for France). You can find the full list of Google Play country availability here: [Google Play Countries](https://support.google.com/googleplay/answer/143779). Afterwards, head to the [Google countries page](https://serpapi.com/google-countries) for a two-letter country code."
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language to use for the Google Play Autocomplete search. It's a two or three-letter language code. (e.g., en (default) for English, es for Spanish, or fr for French), optionally followed by a two-letter or three-digit region code (e.g., en-gb for British English, or es-419 for Latin American Spanish). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages."
+      },
+      "store": {
+        "type": "string",
+        "description": "Parameter defines the Google Play Store tab to get the suggestions from. It defaults to apps. Available options: games - Games apps - Apps (default) movies - Movies & TV books - Books kids - Kids shop - Shop devices **The games, apps, kids and shop tabs share one search box, so they return the same suggestions.**"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Google Play Search Suggestions API\n\nThis endpoint returns autocomplete suggestions displayed in the Google Play Store search bar for apps, games, movies, and books. It requires a text query and accepts optional parameters to filter by country, language, and store category. Each entry provides the suggested keyword phrase, its display rank, and direct result links.\n\n## Use cases\n\n- Analyze trending keyword completions for App Store Optimization (ASO) strategies.\n- Populate search suggestion dropdowns in custom app discovery tools.\n- Track keyword variation popularity across different regional Google Play Store storefronts.\n- Discover related terms and consumer phrasing for mobile software and media.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/autocomplete\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"spotify\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the search query. A query that would be used to provide completion options on the Google Play Store. |\n| `gl` | string | No | Parameter defines the country to use for the Google Play Autocomplete search. It's a two-letter country code. (e.g., us (default) for the United States, uk for United Kingdom, or fr for France). You can find the full list of Google Play country availability here: [Google Play Countries](https://support.google.com/googleplay/answer/143779). Afterwards, head to the [Google countries page](https://serpapi.com/google-countries) for a two-letter country code. |\n| `hl` | string | No | Parameter defines the language to use for the Google Play Autocomplete search. It's a two or three-letter language code. (e.g., en (default) for English, es for Spanish, or fr for French), optionally followed by a two-letter or three-digit region code (e.g., en-gb for British English, or es-419 for Latin American Spanish). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages. |\n| `store` | string | No | Parameter defines the Google Play Store tab to get the suggestions from. It defaults to apps. Available options: games - Games apps - Apps (default) movies - Movies & TV books - Books kids - Kids shop - Shop devices **The games, apps, kids and shop tabs share one search box, so they return the same suggestions.** |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:33:38 UTC\",\n    \"google_play_autocomplete_url\": \"https://play.google.com/store/apps?hl=en&gl=us\",\n    \"id\": \"6b315a02934695743064fdd4\",\n    \"json_endpoint\": \"https://serpapi.com/searches/hGi14HDdltC2FQf3SroFoX3rNejcLSH2Pt8cESEhQHI/6b315a02934695743064fdd4.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/hGi14HDdltC2FQf3SroFoX3rNejcLSH2Pt8cESEhQHI/6b315a02934695743064fdd4.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/hGi14HDdltC2FQf3SroFoX3rNejcLSH2Pt8cESEhQHI/6b315a02934695743064fdd4.prettify\",\n    \"processed_at\": \"2026-12-27 18:33:38 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/hGi14HDdltC2FQf3SroFoX3rNejcLSH2Pt8cESEhQHI/6b315a02934695743064fdd4.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.29\n  },\n  \"search_parameters\": {\n    \"engine\": \"google_play_autocomplete\",\n    \"gl\": \"us\",\n    \"hl\": \"en\",\n    \"q\": \"spotify\",\n    \"store\": \"apps\"\n  },\n  \"suggestions\": [\n    {\n      \"link\": \"https://play.google.com/store/search?q=spotify&c=apps\",\n      \"position\": 1,\n      \"serpapi_google_play_link\": \"https://serpapi.com/search.json?engine=google_play&gl=us&hl=en&q=spotify&store=apps\",\n      \"value\": \"spotify\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `search_metadata.status` | The execution status of the request. |\n| `search_parameters.q` | The query term used to retrieve autocomplete options. |\n| `search_parameters.store` | The store department or tab targeted for the search suggestions. |\n| `suggestions[]` | List of recommended query completions returned by the store. |\n| `suggestions[].position` | The order in which the recommendation appears in the search dropdown. |\n| `suggestions[].value` | The suggested search phrase text. |\n| `suggestions[].link` | The direct URL to the Google Play Store search results page for the suggested phrase. |\n\n## Notes\n\n- The store parameter defaults to apps, with additional options for games, movies, books, kids, and shop.\n- The games, apps, kids, and shop categories share a unified search index and return the same suggestions.\n- Localization parameters gl (country) and hl (language) accept standard two-letter and regional language codes.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/autocomplete",
+  "created_at": "2026-12-27T18:09:12.565Z"
+}

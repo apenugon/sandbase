@@ -1,0 +1,67 @@
+{
+  "name": "google/ads-transparency-ad-detail",
+  "display_name": "Google Ads Transparency Ad Details",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Get detailed metadata, geographic reach, targeting criteria, and creative assets for a specific advertisement from the Google Ads Transparency Center.",
+  "tags": [
+    "api",
+    "google",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/ads-transparency-ad-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "ad_id"
+    ],
+    "properties": {
+      "ad_id": {
+        "type": "string",
+        "example": "CR03239682681637699585",
+        "description": "An ad ID starting with CR, such as CR03239682681637699585 (the ad_id on ads and removed_ads rows), or a Transparency Center ad link. Other forms are rejected before any charge."
+      },
+      "with_content": {
+        "type": "string",
+        "description": "true also reads each ad's preview content (headline, body text, landing address, business name, video ID and so on) for up to the first 3 variants, which takes 1 to 5 seconds longer; false by default."
+      },
+      "advertiser_id": {
+        "type": "string",
+        "description": "An advertiser ID starting with AR, such as AR16735076323512287233 (the advertiser_id on ads and advertiser_search rows), or a Transparency Center advertiser link. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Google Ads Transparency Ad Details API\n\nThis endpoint returns comprehensive ad details, including impression estimates, active date ranges, European Economic Area surface distributions, and variant preview links. It requires a Google ad identifier or a direct Transparency Center link, with optional parameters for advertiser identifiers and creative text parsing.\n\n## Use cases\n\n- Track competitor advertising formats, targeting criteria, and regional display surfaces.\n- Examine geographic reach and impression estimates across European Economic Area countries.\n- Verify advertiser and sponsoring entity names for regulatory compliance audits.\n- Retrieve preview URLs, dimensions, and image assets for specific ad variants.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/ads-transparency-ad-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ad_id\": \"CR03239682681637699585\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ad_id` | string | Yes | An ad ID starting with CR, such as CR03239682681637699585 (the ad_id on ads and removed_ads rows), or a Transparency Center ad link. Other forms are rejected before any charge. |\n| `advertiser_id` | string | No | An advertiser ID starting with AR, such as AR16735076323512287233 (the advertiser_id on ads and advertiser_search rows), or a Transparency Center advertiser link. Other forms are rejected before any charge. |\n| `with_content` | string | No | true also reads each ad's preview content (headline, body text, landing address, business name, video ID and so on) for up to the first 3 variants, which takes 1 to 5 seconds longer; false by default. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ad_detail\",\n  \"platform\": \"google_ads_transparency\",\n  \"results\": {\n    \"ad_id\": \"CR03239682681637699585\",\n    \"advertiser_id\": \"AR18378488041124659201\",\n    \"advertiser_name\": \"Nike Retail BV\",\n    \"category_id\": \"10014\",\n    \"category_source\": \"google\",\n    \"collected_at\": \"2026-12-27T14:50:46+00:00\",\n    \"eea_total\": {\n      \"first_shown_date\": \"2025-10-23\",\n      \"impression_count_max\": 35000,\n      \"impression_count_min\": 30000,\n      \"last_shown_date\": \"2026-12-26\",\n      \"surfaces\": [\n        {\n          \"impression_count_max\": 1000,\n          \"impression_count_min\": 0,\n          \"surface\": \"shopping\"\n        }\n      ]\n    },\n    \"format\": \"text\",\n    \"has_synthetic_media\": false,\n    \"image_url\": \"https://tpc.googlesyndication.com/archive/simgad/17414305578087070429\",\n    \"is_ad_grants\": false,\n    \"is_political\": false,\n    \"last_shown_at\": \"2026-12-27T01:39:00+00:00\",\n    \"payer_name\": \"Nike Retail BV\",\n    \"platform\": \"google_ads_transparency\",\n    \"preview_url\": \"https://displayads-formats.googleusercontent.com/ads/preview/content.js?client=ads-integrity-transparency&obfuscatedCustomerId=3259543060&creativeId=77952089...\",\n    \"regions\": [\n      {\n        \"country_code\": \"FR\",\n        \"first_shown_date\": \"2025-10-24\",\n        \"full_name\": \"France\",\n        \"geo_id\": \"2250\",\n        \"impression_count_max\": 1000,\n        \"impression_count_min\": 0,\n        \"last_shown_date\": \"2026-12-19\",\n        \"name\": \"France\",\n        \"surfaces\": [\n          {\n            \"impression_count_max\": 1000,\n            \"impression_count_min\": 0,\n            \"surface\": \"search\"\n          }\n        ],\n        \"type\": \"country\"\n      }\n    ],\n    \"shown_country_codes\": [],\n    \"targeting\": {\n      \"ages_excluded\": [],\n      \"ages_included\": [],\n      \"categories\": [\n        {\n          \"is_excluded\": false,\n          \"is_included\": true,\n          \"type\": \"demographics\"\n        }\n      ],\n      \"genders_excluded\": [],\n      \"genders_included\": [],\n      \"locations_excluded\": [],\n      \"locations_included\": []\n    },\n    \"url\": \"https://adstransparency.google.com/advertiser/AR18378488041124659201/creative/CR03239682681637699585\",\n    \"variant_count\": 2,\n    \"variants\": [\n      {\n        \"content_status\": \"none\",\n        \"external_urls\": [],\n        \"height\": 256,\n        \"image_url\": \"https://tpc.googlesyndication.com/archive/simgad/17414305578087070429\",\n        \"is_variation\": true,\n        \"preview_type\": \"image\",\n        \"variant\": 1,\n        \"width\": 348\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.ad_id` | Unique identifier of the advertisement starting with CR. |\n| `results.advertiser_name` | Registered name of the entity running the advertisement. |\n| `results.format` | Delivery medium of the ad, such as text, image, or video. |\n| `results.eea_total.impression_count_max` | Upper bound of estimated total impressions across European Economic Area countries. |\n| `results.regions[].country_code` | Two-letter country code where the advertisement appeared. |\n| `results.regions[].surfaces[].surface` | Google platform surface where the ad was served, such as search, maps, or shopping. |\n| `results.targeting.categories[].type` | Targeting category applied to the ad, such as demographics, geography, or contextual. |\n| `results.variants[].preview_url` | Direct URL to inspect or load the ad creative variant. |\n\n## Notes\n\n- Input ad_id must be a string starting with CR or a direct Google Ads Transparency Center ad link.\n- Setting with_content to true reads headline text, destination links, and business names for up to three variants, adding 1 to 5 seconds to response times.\n- Non-existent ads or ads that have passed their retention period return an empty result.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/ads-transparency-ad-detail",
+  "created_at": "2026-12-27T13:06:11.402Z"
+}

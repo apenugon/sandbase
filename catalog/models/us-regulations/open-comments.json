@@ -1,0 +1,64 @@
+{
+  "name": "us-regulations/open-comments",
+  "display_name": "US Regulations Open Comment Periods",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "List federal regulatory documents whose public comment periods remain open, with optional filtering by agency slug or search keyword.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/open-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "agency": {
+        "type": "string",
+        "description": "An agency slug such as food-and-drug-administration, the slug on agencies rows. An unknown slug is rejected before any charge."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.033584)",
+    "formula_variables": [],
+    "reference_price": 0.033584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.033584
+      }
+    ]
+  },
+  "readme": "# US Regulations Open Comment Periods API\n\nThis endpoint returns Federal Register documents currently open for public feedback, returning 20 records per page. Queries can be filtered by an agency slug or a keyword string up to 100 characters. Each entry contains document classifications, summaries, agency details, and direct links to official PDF files.\n\n## Use cases\n\n- Track active public consultation windows for proposed administrative rules.\n- Monitor open feedback opportunities matching specific industry keywords like tariff.\n- Feed compliance dashboards that alert legal teams to pending regulatory comment deadlines.\n- Retrieve direct links to official GovInfo PDFs for rules currently accepting input.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/open-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `agency` | string | No | An agency slug such as food-and-drug-administration, the slug on agencies rows. An unknown slug is rejected before any charge. |\n| `keyword` | string | No | English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"open_comments\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.3RT447lAHGjnpsVWOAgddJIvkH6odaRfGEdDUqpcVwksXBiX_HjOgNXYe61LPa_Ga_dpB-9SY2xNFiraaKL44BNVdhqgQMkxtnA1bVbH6kk8LDRECXthYbPF2EV3T0i9C5sBDaQCfwM2tz7TNa2JnA8V_...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"us_regulations\",\n  \"results\": [\n    {\n      \"agencies\": [\n        \"Federal Communications Commission\"\n      ],\n      \"agency_slugs\": [\n        \"federal-communications-commission\"\n      ],\n      \"attribution\": \"Data from U.S. Federal Register API (https://www.federalregister.gov). Note: It is not an official legal edition; refer to official GovInfo PDF.\",\n      \"doc_type\": \"Proposed Rule\",\n      \"document_number\": \"2026-26380\",\n      \"excerpt\": \"In this document, the Federal Communications Commission (FCC or Commission) adopted a Fourth Notice of Proposed Rulemaking that seeks comment on a proposed f...\",\n      \"is_official_legal_edition\": false,\n      \"license\": \"US-Public-Domain\",\n      \"pdf_url\": \"https://www.govinfo.gov/content/pkg/FR-2026-12-28/pdf/2026-26380.pdf\",\n      \"platform\": \"us_regulations\",\n      \"published_at\": \"2026-12-28\",\n      \"rank\": 1,\n      \"source\": \"federal_register\",\n      \"summary\": \"In this document, the Federal Communications Commission (FCC or Commission) adopted a Fourth Notice of Proposed Rulemaking that seeks comment on a proposed f...\",\n      \"title\": \"Promoting Technological Solutions To Combat Contraband Wireless Device Use in Correctional Facilities\",\n      \"total_count\": 1065,\n      \"url\": \"https://www.federalregister.gov/documents/2026/12/28/2026-26380/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of document records returned in the current response. |\n| `next_page_token` | Token to pass into the page_token parameter for retrieving the next page. |\n| `results[].document_number` | Unique identification number assigned to the document. |\n| `results[].title` | Headline title of the regulatory document. |\n| `results[].doc_type` | Classification of the document, such as Proposed Rule or Notice. |\n| `results[].agencies[]` | Names of federal agencies associated with the document. |\n| `results[].pdf_url` | Link to the official government PDF edition of the document. |\n| `results[].published_at` | Official release date of the document in YYYY-MM-DD format. |\n| `results[].total_count` | Total count of matching documents across all pages for the active search. |\n\n## Notes\n\n- Pagination works by passing next_page_token back as the page_token parameter on the next request while keeping other parameters unchanged.\n- The keyword parameter accepts English search terms up to 100 characters.\n- The agency parameter requires a standard slug format, such as federal-communications-commission.\n- Each call returns up to 20 documents, and the last page omits next_page_token.\n\n## Pricing\n\n$0.033584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/open-comments",
+  "created_at": "2026-12-27T14:28:02.656Z"
+}

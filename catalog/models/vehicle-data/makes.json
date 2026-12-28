@@ -1,0 +1,60 @@
+{
+  "name": "vehicle-data/makes",
+  "display_name": "Vehicle Data Registered Vehicle Makes",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "List and search vehicle makes registered with the NHTSA, including passenger cars, motorcycles, and trailers. Filter results using optional keyword matching and traverse records with page tokens.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/makes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Registered Vehicle Makes API\n\nThis endpoint returns vehicle makes registered for sale in the United States. Queries accept an optional text keyword to match partial make names, returning up to 200 records per call. Responses include official make identifiers, names, and cursor tokens for pagination.\n\n## Use cases\n\n- Populate make selection dropdowns in automotive inventory management forms.\n- Validate manufacturer names against official NHTSA registration records.\n- Power typeahead search fields in car shopping and insurance quotation portals.\n- Map internal automotive catalog entries to standardized NHTSA make identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/makes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Search words, up to 100 characters. makes matches part of the make name, vehicle_variables the attribute's name, group and description, recalls the defect, component and remedy, complaints the owner's account and component, investigations the subject, summary and component. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"makes\",\n  \"count\": 200,\n  \"next_page_token\": \"pt1.D28fcSOwt67iKCIWejKKr1P7IsGVqI0BOB12DfuEsc3gcxmDxol-VMKyQC1bkzx2IVOeGcPQcwRSAtD8bfoSk3594j3Z1cuJsBW61c1k81XThZUwiWppXRaIWfN6fMUPK9INb_bfFxZL-VoXvn8LgTJo9...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Public vehicle information from U.S. DOT NHTSA vPIC API (https://vpic.nhtsa.dot.gov/api/). Covers vehicles registered/sold in the U.S.\",\n      \"collected_at\": \"2026-12-27T14:58:47+00:00\",\n      \"license\": \"US-Public-Domain\",\n      \"make_id\": \"12858\",\n      \"make_name\": \"#1 ALPINE CUSTOMS\",\n      \"platform\": \"vehicle_data\",\n      \"rank\": 1,\n      \"source\": \"nhtsa_vpic\",\n      \"total_count\": 12496\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of records returned in the current response page. |\n| `next_page_token` | Cursor token required to retrieve the next page of results. |\n| `pagination.has_more` | True if more records exist beyond the current page. |\n| `results[].make_id` | Unique numerical identifier assigned to the vehicle make. |\n| `results[].make_name` | Official registered name of the vehicle make. |\n| `results[].rank` | Numeric position of the record within the ordered result set. |\n| `results[].total_count` | Total count of records matching the query across all pages. |\n\n## Notes\n\n- The keyword parameter accepts up to 100 characters and matches substrings in the make name.\n- Each page returns up to 200 items.\n- Omit page_token on the initial call, then provide next_page_token into page_token with all other parameters unchanged to retrieve the next page.\n- The final page of results contains no next_page_token.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/makes",
+  "created_at": "2026-12-27T13:36:32.159Z"
+}

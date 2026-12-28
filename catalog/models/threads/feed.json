@@ -1,0 +1,56 @@
+{
+  "name": "threads/feed",
+  "display_name": "Threads Recommended Feed",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Retrieve recommended posts from the Threads feed with engagement metrics, author details, and attached media assets.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Recommended Feed API\n\nThis endpoint returns a feed of recommended posts from Threads, including post text, media files, and interaction counts. It accepts an optional pagination token to browse through sequential pages of results.\n\n## Use cases\n\n- Monitor trending topics and viral discussions across Threads.\n- Track public audience engagement metrics across diverse media types.\n- Collect post content and associated media for trend analysis.\n- Ingest algorithmic feed data to study platform content recommendations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds up to 10 posts and is one call. Tokens last 24 hours; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"feed\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.9F6YXmhATfQ5w406eHp5u-B3fLjb3k3R_MTBKtjm0RtMU4_2j8gyi6QBULd1lriZ5emMmdOCuvzr5M3G2uKjHwtPIyu8Upd51ElKE9TFWPvgZvjGtQ7C3DxnGuxXMRYkT9RGm67qFc587tS8Xuj8qzl0l...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://scontent.cdninstagram.com/v/t51.82787-19/608817940_17937703290130743_6681169354887503243_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ig_cache_key=GBTT...\",\n      \"author_id\": \"64032026742\",\n      \"author_is_private\": false,\n      \"author_is_verified\": false,\n      \"author_name\": \"僑0\",\n      \"author_username\": \"qiao._.o\",\n      \"code\": \"DhaRYEZD8Pe\",\n      \"comment_count\": 11,\n      \"counts_hidden\": false,\n      \"id\": \"4060634434801484766\",\n      \"image_count\": 6,\n      \"image_urls\": [\n        \"https://scontent.cdninstagram.com/v/t51.82787-15/960752673_17990844309130743_3163572853839552761_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ig_cache_key=NDA2MDYzN...\"\n      ],\n      \"is_edited\": false,\n      \"is_federated\": false,\n      \"is_paid_partnership\": false,\n      \"is_pinned\": false,\n      \"is_reply\": false,\n      \"is_spoiler\": false,\n      \"language\": \"zh_TW\",\n      \"like_count\": 4707,\n      \"media\": [\n        {\n          \"duration_seconds\": 12.1,\n          \"has_audio\": true,\n          \"height\": 720,\n          \"thumbnail_url\": \"https://scontent.cdninstagram.com/v/t51.71878-15/972472811_1740749794066411_7947962832140193788_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&ig_cache_key=NDA2MDYzND...\",\n          \"type\": \"video\",\n          \"url\": \"https://scontent.cdninstagram.com/o1/v/t16/f2/m84/AQPztQO8Hg2CL5CAHMan58YFaQnkBlYeZWe0m_c0L_kRhd9--s3O1lGhdNSMPNOlRu-JQYE5s9iV8uggRe3hgypzpIvfoaVJySsq11o.mp4...\",\n          \"width\": 1280\n        }\n      ],\n      \"media_type\": \"carousel\",\n      \"media_url\": \"https://scontent.cdninstagram.com/o1/v/t16/f2/m84/AQPztQO8Hg2CL5CAHMan58YFaQnkBlYeZWe0m_c0L_kRhd9--s3O1lGhdNSMPNOlRu-JQYE5s9iV8uggRe3hgypzpIvfoaVJySsq11o.mp4...\",\n      \"platform\": \"threads\",\n      \"posted_at\": \"2026-12-26T11:42:47+00:00\",\n      \"quote_count\": 1,\n      \"reply_control\": \"everyone\",\n      \"repost_count\": 57,\n      \"share_count\": 448,\n      \"text\": \"爬了十個小時…（眠月線太好拍了 😭\\n回程還起霧 超漂亮\",\n      \"thread_id\": \"18153392776500016\",\n      \"thread_length\": 1,\n      \"thread_position\": 1,\n      \"topic\": \"眠月線\",\n      \"topic_id\": \"18400210207018258\",\n      \"topic_is_community\": false,\n      \"topic_name\": \"眠月線\",\n      \"url\": \"https://www.threads.com/@qiao._.o/post/DhaRYEZD8Pe\",\n      \"video_count\": 3,\n      \"video_duration_seconds\": 12.1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Cursor string used to retrieve the subsequent page of feed results. |\n| `pagination.has_more` | Boolean indicator of whether additional posts are available beyond the current page. |\n| `results[].id` | Unique numeric identifier for the post. |\n| `results[].text` | Text content of the post. |\n| `results[].author_username` | Handle of the user who made the post. |\n| `results[].like_count` | Total number of likes recorded for the post. |\n| `results[].media_type` | Format of the attached content, such as carousel, video, or text. |\n| `results[].media[].url` | Direct URL to access the post's video or image file. |\n| `results[].posted_at` | Timestamp indicating when the post was made, in ISO 8601 format. |\n\n## Notes\n\n- Omit the page_token parameter on the first call, then pass the returned next_page_token value to retrieve subsequent pages.\n- Each page yields up to 10 posts, and tokens remain valid for 24 hours.\n- Author follower counts are not provided directly in this response; author_username must be passed to threads.profile to retrieve follower metrics.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/feed",
+  "created_at": "2026-12-27T14:22:13.388Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/followers-list",
+  "display_name": "Pinterest User Followers",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List followers of a specific Pinterest account using their username. Returns profile details, follower counts, and verification status for each follower.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/followers-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "pinterest",
+        "description": "The Pinterest username whose followers you want, with or without a leading @."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the same username. The first page has about 10 followers and later pages about 25; each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.071749)",
+    "formula_variables": [],
+    "reference_price": 0.071749,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.071749
+      }
+    ]
+  },
+  "readme": "# Pinterest User Followers API\n\nThis endpoint returns a paginated list of followers for any public Pinterest profile. It requires a Pinterest username and accepts an optional page token to retrieve subsequent results. Each follower entry includes profile links, display names, IDs, and follower statistics.\n\n## Use cases\n\n- Analyze audience demographics and follower quality for specific Pinterest creators.\n- Audit verified accounts following competitor profiles on Pinterest.\n- Export user handles and profile URLs for influencer outreach research.\n- Track audience composition by inspecting followers of target brands.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/followers-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"pinterest\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The Pinterest username whose followers you want, with or without a leading @. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the same username. The first page has about 10 followers and later pages about 25; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"followers_list\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.zS_RC2ZK0Kiyevy5ygzrjSMshEL53jNRQkcOZGH5THwLrI733u0kFxFfibYgTZWtlIVdbzlWogjie--dF1ivNNNnBhAyjhh6aQNamHEwGIBFiNqcp77hXtn2vKpWNs4EmAJkFU8JNxEbaqFfmfuK16FOD...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://i.pinimg.com/280x280_RS/e4/fa/77/e4fa77e0f4c335e0ada1321d2a6ccc06.jpg\",\n      \"collected_at\": \"2026-12-27T18:15:06+00:00\",\n      \"follower_count\": 6,\n      \"is_private\": false,\n      \"is_verified\": false,\n      \"name\": \"YuliaAlpha\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"url\": \"https://www.pinterest.com/yuliyaalpha/\",\n      \"user_id\": \"997617892365288452\",\n      \"username\": \"yuliyaalpha\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of follower profiles returned in the current response. |\n| `next_page_token` | The pagination token required to retrieve the next set of results. |\n| `pagination.has_more` | Indicates whether additional pages of followers are available. |\n| `results[].username` | The Pinterest handle of the follower. |\n| `results[].user_id` | The unique numerical identifier for the follower account. |\n| `results[].name` | The public display name of the follower. |\n| `results[].follower_count` | The total number of followers belonging to the returned user. |\n| `results[].is_verified` | Indicates whether the follower account has a verified badge. |\n| `results[].avatar_url` | The direct URL to the follower's profile image. |\n\n## Notes\n\n- The username parameter accepts handles with or without a leading '@' symbol.\n- Omit page_token on the first call, then pass back next_page_token unchanged to fetch subsequent records.\n- The first page returns approximately 10 followers, while subsequent pages return about 25.\n\n## Pricing\n\n$0.071749 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/followers-list",
+  "created_at": "2026-12-27T17:35:58.006Z"
+}

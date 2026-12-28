@@ -1,0 +1,80 @@
+{
+  "name": "gov-contracts/eu-awards",
+  "display_name": "Government Contracts EU Award Notice Search",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Search EU and EEA public contract award notices by country, CPV classification, date range, or keyword. Returns winning vendors, buyer names, and award amounts sorted newest first.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/eu-awards"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Two-letter country code of the buyer, such as DE, FR or PL. Optional."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Words as they appear in the notice, in its own language, such as software or Reinigung; they are not translated. A buyer or winner name works too. Up to 100 characters. Optional."
+      },
+      "cpv_code": {
+        "type": "string",
+        "description": "CPV code of what is bought: all 8 digits, such as 72212000 for application software programming, or the first 2 to 7, such as 7221. Finer codes below it are included. Take codes from cpv_codes on any row."
+      },
+      "end_date": {
+        "type": "string",
+        "description": "Last publication day, YYYY-MM-DD. Leave it out to reach the newest notices; sent alone, it covers the 31 days up to it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First publication day, YYYY-MM-DD, from 2026-01-02 on and at most 30 days before end_date. Without end_date it must be within the last 30 days."
+      },
+      "cpv_division": {
+        "type": "string",
+        "description": "Two-digit CPV division, such as 72 IT services, 45 construction, 33 medical equipment, 79 business services or 90 cleaning and environment. For finer codes use cpv_code; pass only one of the two."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.019188)",
+    "formula_variables": [],
+    "reference_price": 0.019188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.019188
+      }
+    ]
+  },
+  "readme": "# Government Contracts EU Award Notice Search API\n\nThis endpoint returns standard public procurement award notices across the EU and EEA, showing winning suppliers, buyers, and contract valuations. Requests accept optional filters for buyer country, CPV codes or divisions, text keywords, and a date range spanning up to 31 days. Results come ordered from newest to oldest with 20 entries per page.\n\n## Use cases\n\n- Track which companies win public IT service contracts across specific European countries.\n- Monitor contract values awarded by municipal authorities in a target region.\n- Analyze market share of competitors bidding on environmental and cleaning tenders.\n- Alert procurement teams to recent awards matching specific CPV codes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/eu-awards\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Two-letter country code of the buyer, such as DE, FR or PL. Optional. |\n| `cpv_code` | string | No | CPV code of what is bought: all 8 digits, such as 72212000 for application software programming, or the first 2 to 7, such as 7221. Finer codes below it are included. Take codes from cpv_codes on any row. |\n| `cpv_division` | string | No | Two-digit CPV division, such as 72 IT services, 45 construction, 33 medical equipment, 79 business services or 90 cleaning and environment. For finer codes use cpv_code; pass only one of the two. |\n| `end_date` | string | No | Last publication day, YYYY-MM-DD. Leave it out to reach the newest notices; sent alone, it covers the 31 days up to it. |\n| `keyword` | string | No | Words as they appear in the notice, in its own language, such as software or Reinigung; they are not translated. A buyer or winner name works too. Up to 100 characters. Optional. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `start_date` | string | No | First publication day, YYYY-MM-DD, from 2026-01-02 on and at most 30 days before end_date. Without end_date it must be within the last 30 days. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"eu_awards\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.EYlcRZvxrK0CNypeCY4lR6FvCTGrJ9AyLmxH8I81fLqasZ-0vjbYqEbDVtWZMqbVz7nax0MyJR7xpnnUyUn_WoBYI0ocSlKuBxLUBoZmYVVAXMzqBEC9diykpSxrcq3D17ENvGQot8Z_idYgRvi9tOigK...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"gov_contracts\",\n  \"results\": [\n    {\n      \"attribution\": \"Tenders Electronic Daily (TED), Publications Office of the European Union (https://ted.europa.eu), CC BY 4.0 / CC0 metadata.\",\n      \"buyer_countries\": [\n        \"FI\"\n      ],\n      \"buyer_name\": \"Turun kaupunki\",\n      \"collected_at\": \"2026-12-27T14:52:10+00:00\",\n      \"cpv_codes\": [\n        \"72000000\"\n      ],\n      \"currency\": \"EUR\",\n      \"license\": \"CC-BY-4.0 / CC0-1.0\",\n      \"notice_type\": \"can-standard\",\n      \"pdf_url\": \"https://ted.europa.eu/en/notice/903322-2026/pdf\",\n      \"platform\": \"gov_contracts\",\n      \"publication_number\": \"903322-2026\",\n      \"published_at\": \"2026-12-24\",\n      \"rank\": 1,\n      \"source\": \"eu_ted\",\n      \"stage\": \"award\",\n      \"title\": \"Pysäköintilupajärjestelmä\",\n      \"total_count\": 33635,\n      \"url\": \"https://ted.europa.eu/en/notice/-/detail/903322-2026\",\n      \"value_amount\": 245000,\n      \"winner_countries\": [\n        \"FI\"\n      ],\n      \"winner_name\": \"IGL-Technologies Oy\",\n      \"xml_url\": \"https://ted.europa.eu/en/notice/903322-2026/xml\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].buyer_name` | Name of the government organization or contracting authority awarding the contract. |\n| `results[].winner_name` | Name of the contractor or consortium awarded the tender. |\n| `results[].value_amount` | Total financial figure awarded for the contract in the indicated currency. |\n| `results[].currency` | Three-letter currency code for the contract valuation amount. |\n| `results[].cpv_codes[]` | Common Procurement Vocabulary classification codes identifying the goods or services. |\n| `results[].buyer_countries[]` | Two-letter country codes representing the location of the contracting authority. |\n| `results[].pdf_url` | Direct link to download the official notice as a PDF document. |\n| `next_page_token` | Cursor string to provide in page_token on subsequent queries to retrieve the next page. |\n\n## Notes\n\n- A single query covers at most 31 days between start_date and end_date.\n- Provide either cpv_code or cpv_division, but do not pass both in the same request.\n- Pagination uses next_page_token, which must be passed into page_token on the next call alongside unchanged parameters.\n- Keywords match text in the original language of the document without translation.\n\n## Pricing\n\n$0.019188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/eu-awards",
+  "created_at": "2026-12-27T13:11:42.904Z"
+}

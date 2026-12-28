@@ -1,9 +1,10 @@
-# Taobao API: 9 endpoints with pricing and code examples
+# Taobao API: 11 endpoints with pricing and code examples
 
-Call 9 Taobao endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 11 Taobao endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`taobao/category-products`](../models/taobao/category-products.md) | List the top 20 items featured on a Taobao category page using a category identifier or page link. | from $0.028791 per run, depending on parameters |
 | [`taobao/item/description-images`](../models/taobao/item/description-images.md) | Get the description HTML and the list of description images for a Taobao or Tmall product by item ID, for catalog preparation and listing… | $0.021429 per call |
 | [`taobao/item/detail`](../models/taobao/item/detail.md) | Get a Taobao or Tmall product by item ID: title, images, price, SKU options, delivery and seller details. | $0.021429 per call |
 | [`taobao/item/detail-v2`](../models/taobao/item/detail-v2.md) | Get a Taobao or Tmall product by item ID: title, images, video, prices, attributes, SKU options with stock, shop and shipping origin.… | $0.02 per call |
@@ -13,13 +14,14 @@ Call 9 Taobao endpoints through SandBase with one API key: no separate account, 
 | [`taobao/shop-item-list`](../models/taobao/shop-item-list.md) | Get products from a Taobao or Tmall shop using both seller or user ID and shop ID, with page-based pagination and sorting by sales, new… | $0.028571 per call |
 | [`taobao/shop/detail`](../models/taobao/shop/detail.md) | Get a Taobao or Tmall shop's homepage info, shop categories and default product listing by seller ID and shop ID. Use the category IDs to… | $0.021429 per call |
 | [`taobao/shop/items`](../models/taobao/shop/items.md) | List products in a Taobao or Tmall shop by seller ID and shop ID, with optional keyword search, shop-category filter, sorting and… | $0.021429 per call |
+| [`taobao/trending-searches`](../models/taobao/trending-searches.md) | List trending search queries from the Taobao home page search box, with an optional limit parameter to cap the number of returned results. | from $0.0045 per run, depending on parameters |
 
 ## Quick start
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "taobao/item/description-images", "itemId": "920640959876"}'
+  -d '{"model": "taobao/category-products", "category_id": "50005050"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -1,0 +1,59 @@
+{
+  "name": "jd/product-review-overview",
+  "display_name": "JD.com Product Review Summary",
+  "type": "api",
+  "vendor": "JD.com",
+  "vendor_slug": "jd",
+  "description": "Get aggregate review metrics, rating scores, and feedback volume labels for a JD.com product using its item ID or page URL.",
+  "tags": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jd/product-review-overview"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "item_id"
+    ],
+    "properties": {
+      "item_id": {
+        "type": "string",
+        "example": "https://item.jd.com/100054567028.html",
+        "description": "The JD.com product: its numeric ID or https://item.jd.com/<digits>.html without a query or fragment. A product that does not exist or has no reviews comes back with counts of 0."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# JD.com Product Review Summary API\n\nThis endpoint provides high-level review statistics for a JD.com item, including positive, neutral, and negative rating percentages alongside overall review counts. It requires a single numeric item ID or a complete product URL. Non-existent items or products without feedback return count fields with zero values.\n\n## Use cases\n\n- Track customer satisfaction trends and positive feedback percentages for specific JD.com items.\n- Benchmark review volumes and ratings against direct competitor listings.\n- Display summarized review metrics and badge counts on external catalog pages.\n- Filter catalog items by overall rating score to identify low-performing stock.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jd/product-review-overview\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"item_id\": \"https://item.jd.com/100054567028.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `item_id` | string | Yes | The JD.com product: its numeric ID or https://item.jd.com/<digits>.html without a query or fragment. A product that does not exist or has no reviews comes back with counts of 0. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_review_overview\",\n  \"platform\": \"jd\",\n  \"results\": {\n    \"bad_count_label\": \"1000+\",\n    \"bad_rate\": 0.3,\n    \"collected_at\": \"2026-12-27T14:53:24+00:00\",\n    \"default_good_count_label\": \"100万+\",\n    \"followup_count_label\": \"2000+\",\n    \"good_count_label\": \"20万+\",\n    \"good_rate\": 99,\n    \"image_count_label\": \"2万+\",\n    \"item_id\": \"100054567028\",\n    \"neutral_count_label\": \"2000+\",\n    \"neutral_rate\": 0.7,\n    \"platform\": \"jd\",\n    \"rating\": 5,\n    \"rating_scale\": 5,\n    \"total_count_label\": \"200万+\",\n    \"url\": \"https://item.jd.com/100054567028.html\",\n    \"video_count_label\": \"1000+\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.item_id` | Numeric identifier of the JD.com product. |\n| `results.rating` | Overall customer rating score evaluated against the rating scale. |\n| `results.good_rate` | Percentage of reviews classified as positive. |\n| `results.neutral_rate` | Percentage of reviews classified as neutral. |\n| `results.bad_rate` | Percentage of reviews classified as negative. |\n| `results.total_count_label` | Display label showing the total count of reviews as presented on JD.com. |\n| `results.good_count_label` | Display label showing the total number of positive reviews. |\n| `results.image_count_label` | Display label showing the number of reviews that include product images. |\n| `results.collected_at` | Timestamp indicating when the review metrics were retrieved. |\n\n## Notes\n\n- Provide either a numeric ID or a standard URL in the format https://item.jd.com/<digits>.html without query parameters or URL fragments.\n- Review counts are formatted as strings matching JD.com site labels (such as Chinese numeral abbreviations) rather than raw numbers.\n- Products that do not exist or have no buyer feedback return counts equal to zero.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jd/product-review-overview",
+  "created_at": "2026-12-27T13:14:22.065Z"
+}

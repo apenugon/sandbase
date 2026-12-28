@@ -1,0 +1,75 @@
+{
+  "name": "company-registry/search",
+  "display_name": "Company Registry Company Search",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "Search registered companies by name across global and regional business registers. Returns up to 10 matching entities per page with identification numbers, addresses, and active statuses.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "description": "Status filter: all, active or inactive in search (with registry “gleif” or “fr”) and companies_by_country (which defaults to active); all, active or closed in france_search; all, active or resigned in officers, UK only. The default elsewhere is all."
+      },
+      "country": {
+        "type": "string",
+        "description": "Two-letter country code such as DE, US or GB. Required in companies_by_country; in search it works only with registry “gleif”."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "Siemens",
+        "description": "Company name or part of it, 1 to 100 characters, such as Siemens. In search, Taiwan, Singapore and the US states need at least 2; record Taiwanese names in Traditional Chinese, as registered. france_search also takes a SIREN or SIRET, and there and in finland_search it can be left out when another condition is given. search_suggest accepts a partial or misspelled name."
+      },
+      "registry": {
+        "type": "string",
+        "description": "Which official register to use: gleif (worldwide, companies with an LEI), uk (Companies House), fr (France), cz (Czechia, detail only), tw (Taiwan, approved companies only), sg (Singapore), pl or pl_associations (Poland, companies or associations and foundations, detail only), or a US state in search: us_ny, us_pa, us_tx, us_co, us_or, us_ct. The default is gleif; officers takes uk (the default) or fr."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Company Registry Company Search API\n\nThis endpoint queries official business registers for corporate entities matching a given name keyword. It defaults to the global GLEIF registry, with options to target national or state databases such as the UK, France, Singapore, Taiwan, and select US states. Results include entity identifiers, incorporation details, and official registry licenses.\n\n## Use cases\n\n- Verify legal entity names and registration numbers during merchant onboarding.\n- Retrieve Legal Entity Identifier (LEI) codes for financial compliance and KYC reviews.\n- Cross-reference company registration statuses across state databases in New York, Texas, and Oregon.\n- Look up registered addresses and incorporation dates for business background checks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"Siemens\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Company name or part of it, 1 to 100 characters, such as Siemens. In search, Taiwan, Singapore and the US states need at least 2; record Taiwanese names in Traditional Chinese, as registered. france_search also takes a SIREN or SIRET, and there and in finland_search it can be left out when another condition is given. search_suggest accepts a partial or misspelled name. |\n| `country` | string | No | Two-letter country code such as DE, US or GB. Required in companies_by_country; in search it works only with registry “gleif”. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n| `registry` | string | No | Which official register to use: gleif (worldwide, companies with an LEI), uk (Companies House), fr (France), cz (Czechia, detail only), tw (Taiwan, approved companies only), sg (Singapore), pl or pl_associations (Poland, companies or associations and foundations, detail only), or a US state in search: us_ny, us_pa, us_tx, us_co, us_or, us_ct. The default is gleif; officers takes uk (the default) or fr. |\n| `status` | string | No | Status filter: all, active or inactive in search (with registry “gleif” or “fr”) and companies_by_country (which defaults to active); all, active or closed in france_search; all, active or resigned in officers, UK only. The default elsewhere is all. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.jRD0q3Wugg93CwK-yymxQNeeCtc4LJHO-oBFD83tixvArjIe0MfaLWVMlPTyyFc_Tg_lVXy3j0BO3EhB8sEwHtbtowQcHIGcZTuVqzgX2ViCR_G6XlL9RUTPvy8yfDUZi1SWT45ZXia80fIKd_zrWTkOO...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"address\": \"Werner-von-Siemens-Str. 1, c/o Siemens Aktiengesellschaft, München, DE-BY, 80333, DE\",\n      \"city\": \"München\",\n      \"collected_at\": \"2026-12-27T14:48:03+00:00\",\n      \"company_id\": \"529900VGZ27M5ZHAEZ97\",\n      \"country\": \"DE\",\n      \"founded_on\": \"2013-10-14T22:00:00+00:00\",\n      \"jurisdiction\": \"DE\",\n      \"legal_form\": \"2HBR\",\n      \"lei\": \"529900VGZ27M5ZHAEZ97\",\n      \"license\": \"CC0 1.0\",\n      \"name\": \"Siemens Advanta Solutions GmbH\",\n      \"platform\": \"company_registry\",\n      \"postal_code\": \"80333\",\n      \"rank\": 1,\n      \"registration_authority\": \"RA000304\",\n      \"registration_id\": \"HRB 209510\",\n      \"registry\": \"gleif\",\n      \"source_registry\": \"GLEIF Global LEI Index\",\n      \"status\": \"active\",\n      \"total_count\": 969,\n      \"updated_at\": \"2026-01-15T09:45:36+00:00\",\n      \"url\": \"https://search.gleif.org/#/record/529900VGZ27M5ZHAEZ97\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The operation performed by the endpoint. |\n| `count` | The number of matching company records returned in the current page. |\n| `next_page_token` | A cursor string passed to page_token to retrieve the subsequent page of results. |\n| `pagination.has_more` | A flag indicating whether additional pages of results are available. |\n| `results[].company_id` | The primary unique identifier of the company within the selected register. |\n| `results[].name` | The registered legal name of the entity. |\n| `results[].lei` | The Legal Entity Identifier associated with the organization, if available. |\n| `results[].status` | The current operating state of the business, such as active or inactive. |\n| `results[].source_registry` | The specific official register that supplied the organization record. |\n| `results[].license` | The open-data terms governing the reuse of the returned entity data. |\n\n## Notes\n\n- Searches for Taiwan, Singapore, and US states require a keyword of at least 2 characters, and Taiwanese names must use Traditional Chinese characters.\n- The country filter only narrows results when using the default gleif registry, while status filtering is available only for gleif and fr.\n- To paginate through results, pass next_page_token as page_token in the next call without modifying other query parameters.\n- Registers for New York, Texas, and Oregon list only active or tax-paying entities, meaning an absent record does not guarantee a business does not exist.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/search",
+  "created_at": "2026-12-27T12:50:34.894Z"
+}

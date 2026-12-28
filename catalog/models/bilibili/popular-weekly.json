@@ -1,0 +1,56 @@
+{
+  "name": "bilibili/popular-weekly",
+  "display_name": "Bilibili Weekly Must-Watch Videos",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve the curated list of weekly must-watch videos from Bilibili by issue number, or access the latest issue by default.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/popular-weekly"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "issue": {
+        "type": "integer",
+        "description": "Issue number, a positive integer such as 404; the latest issue when left out. An issue that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Bilibili Weekly Must-Watch Videos API\n\nThis endpoint returns featured weekly videos from Bilibili alongside engagement metrics, creator profiles, and issue metadata. Users can supply an optional issue number to inspect historical editions or leave it blank to fetch the most recent issue. Each response includes video titles, play statistics, duration, and recommendation notes.\n\n## Use cases\n\n- Track top-performing video themes and formats across consecutive weekly editorial collections.\n- Monitor engagement metrics such as view counts, coins, and favorites for featured platform videos.\n- Discover high-performing creators selected for weekly platform highlights.\n- Archive historical weekly selections and recommendation notes for content research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/popular-weekly\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `issue` | integer | No | Issue number, a positive integer such as 404; the latest issue when left out. An issue that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"popular_weekly\",\n  \"count\": 50,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"aid\": \"117800198801024\",\n      \"author_avatar_url\": \"https://i2.hdslb.com/bfs/face/c0319584a242ef89b998d6471683195fa626cbd9.jpg\",\n      \"author_id\": \"438213104\",\n      \"author_name\": \"Flicker2045\",\n      \"author_url\": \"https://space.bilibili.com/438213104\",\n      \"category\": \"同人动画\",\n      \"category_id\": \"2037\",\n      \"cid\": \"44522145364\",\n      \"coin_count\": 96887,\n      \"comment_count\": 9068,\n      \"danmaku_count\": 11900,\n      \"duration_sec\": 295,\n      \"duration_seconds\": 295,\n      \"duration_text\": \"4:55\",\n      \"favorite_count\": 166045,\n      \"id\": \"BV1XAmRz1EQy\",\n      \"ip_location\": \"云南\",\n      \"is_original\": false,\n      \"issue_ended_at\": \"2026-12-24T15:59:59+00:00\",\n      \"issue_label\": \"第405期(1225更新)\",\n      \"issue_name\": \"2026第405期 12.18 - 12.24\",\n      \"issue_number\": 405,\n      \"issue_started_at\": \"2026-12-17T16:00:00+00:00\",\n      \"issue_subject\": \"万妖城怪谈\",\n      \"issue_video_count\": 50,\n      \"latest_issue_number\": 405,\n      \"like_count\": 580782,\n      \"part_count\": 1,\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-12-17T06:22:34+00:00\",\n      \"recommend_reason\": \"好一个反客为主\",\n      \"share_count\": 34042,\n      \"text\": \"《万妖城怪谈》第三话|《我家闹人了》\\n本作品使用@LibTV制作\\n六岁那年，张大宝说自己床底下有鬼，全家都不信。二十六年后，那只鬼跑去报了案。“我家闹人了!”\",\n      \"thumbnail_url\": \"https://i1.hdslb.com/bfs/archive/9f06e4c920006acc33ecef2297235c25939e0bcb.jpg\",\n      \"title\": \"《我家闹人了》\",\n      \"url\": \"https://www.bilibili.com/video/BV1XAmRz1EQy\",\n      \"view_count\": 7784640\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of videos included in the returned issue. |\n| `results[].id` | The unique alphanumeric identifier for the video. |\n| `results[].title` | The title of the video. |\n| `results[].author_name` | The display name of the video creator. |\n| `results[].view_count` | The total number of views the video has received. |\n| `results[].like_count` | The total number of likes received by the video. |\n| `results[].coin_count` | The number of coins awarded to the video by viewers. |\n| `results[].recommend_reason` | The editorial comment explaining why the video was selected. |\n| `results[].issue_number` | The sequential number of the weekly issue. |\n\n## Notes\n\n- Setting the issue parameter to a positive integer selects that specific week, while omitting it returns the latest issue.\n- Requesting an issue number that does not exist returns an empty list in the results array.\n- A standard weekly issue contains 50 recommended videos.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/popular-weekly",
+  "created_at": "2026-12-27T17:45:09.611Z"
+}

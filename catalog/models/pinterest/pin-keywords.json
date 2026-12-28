@@ -1,0 +1,59 @@
+{
+  "name": "pinterest/pin-keywords",
+  "display_name": "Pinterest Pin Keywords",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Get keyword tags and search guide phrases linked to a specific Pinterest pin using its URL or numeric ID.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/pin-keywords"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.pinterest.com/pin/1115274295193526523/",
+        "description": "The Pin: a Pin link with a numeric ID (/pin/<number>/) or the numeric ID. e1_ IDs are not accepted; turn them into numeric IDs with resolve_pin."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinterest Pin Keywords API\n\nThis endpoint returns related keyword suggestions and search guide phrases associated with an individual Pinterest pin. It provides the position rank, keyword text, and generated search URL for each item. Queries require a numeric pin ID or a direct pin link containing the numeric identifier.\n\n## Use cases\n\n- Analyze topical keywords associated with top-ranking pins in a specific niche.\n- Extract search suggestions to optimize text and descriptions for visual pins.\n- Monitor keyword tags across competitor pins to detect category indexing patterns.\n- Identify related search queries to expand organic discovery strategies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/pin-keywords\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.pinterest.com/pin/1115274295193526523/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The Pin: a Pin link with a numeric ID (/pin/<number>/) or the numeric ID. e1_ IDs are not accepted; turn them into numeric IDs with resolve_pin. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"pin_keywords\",\n  \"count\": 6,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:15:44+00:00\",\n      \"keyword\": \"Tufted chair\",\n      \"module_type\": \"GUIDE\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"search_url\": \"https://www.pinterest.com/search/pins/?source_module_id=OB_desc_undefined%253Atufted%2520chair_850eab88-6f50-497e-b975-63cf7e7c20ab&journey_depth=0&q=Tufted+...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of keyword tags returned for the pin. |\n| `platform` | The source platform name. |\n| `results[].collected_at` | The UTC timestamp indicating when the keyword information was retrieved. |\n| `results[].keyword` | The suggested keyword phrase associated with the pin. |\n| `results[].module_type` | The interface module classification for the tag, such as GUIDE. |\n| `results[].rank` | The display order position of the keyword on the pin page. |\n| `results[].search_url` | The Pinterest search URL corresponding to the keyword phrase. |\n\n## Notes\n\n- Accepts either a full pin URL containing a numeric ID or the numeric ID alone.\n- Alphanumeric IDs starting with 'e1_' are not accepted and must be converted to numeric IDs before querying.\n- Returns an empty list if Pinterest displays no search guide tags for the specified pin.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/pin-keywords",
+  "created_at": "2026-12-27T17:36:09.703Z"
+}

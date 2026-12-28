@@ -1,6 +1,6 @@
-# Instagram API: 110 endpoints with pricing and code examples
+# Instagram API: 115 endpoints with pricing and code examples
 
-Call 110 Instagram endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 115 Instagram endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 24 endpoints with a shared daily allowance](../browse/free-quota.md#quota-instagram) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
@@ -10,17 +10,22 @@ Call 110 Instagram endpoints through SandBase with one API key: no separate acco
 | [`instagram/basic-profile`](../models/instagram/basic-profile.md) | Fetch an Instagram account's core public profile fields (followers, posts, bio, verification) by user id. | about $0.001 per call |
 | [`instagram/comment-replies`](../models/instagram/comment-replies.md) | List the replies to an Instagram comment with cursor pagination (text, author, likes). | about $0.0011 per call |
 | [`instagram/embed`](../models/instagram/embed.md) | Fetch the public embed HTML for an Instagram profile by handle. | about $0.0012 per call |
+| [`instagram/engagement`](../models/instagram/engagement.md) | Look up engagement metrics, posting schedules, and top-performing content for an Instagram profile based on recent posts. | from $0.001 per run, depending on parameters |
 | [`instagram/hashtag-analytics`](../models/instagram/hashtag-analytics.md) | Get the total post count for any Instagram hashtag. | about $0.0011 per call |
 | [`instagram/hashtag-recent-posts`](../models/instagram/hashtag-recent-posts.md) | Instagram posts published under a hashtag, newest first, read from its live chronological feed rather than a web search index. Built for… | about $0.0012 per call |
 | [`instagram/hashtag-top-posts`](../models/instagram/hashtag-top-posts.md) | Instagram's own top-ranked posts for a hashtag, read from its live hashtag feed rather than a web search index, with view, like, and… | about $0.0011 per call |
 | [`instagram/highlight-detail`](../models/instagram/highlight-detail.md) | Fetch the details and media items of a single Instagram story highlight by id. | about $0.0012 per call |
 | [`instagram/location-posts`](../models/instagram/location-posts.md) | List public Instagram posts tagged at a location, ranked or most recent, with cursor pagination. | about $0.0012 per call |
 | [`instagram/media-transcript`](../models/instagram/media-transcript.md) | Get the spoken-audio transcript text for an Instagram post or reel by URL. Videos up to 120 seconds only; for longer videos use Instagram… | about $0.0012 per call |
+| [`instagram/persona`](../models/instagram/persona.md) | Retrieve profile details, audience metrics, persona classification, and recent posts for an Instagram account using a handle or profile URL. | from $0.001 per run, depending on parameters |
+| [`instagram/popular`](../models/instagram/popular.md) | Search popular Instagram posts and reels for a specific keyword. Returns captions, media links, play counts, creator profile details, and… | $0.01 per call |
 | [`instagram/post-comments`](../models/instagram/post-comments.md) | Get top-level comments for an Instagram post by shortcode, with cursor pagination and popular or newest sorting. Use it to review audience… | $0.014286 per call |
 | [`instagram/post-detail`](../models/instagram/post-detail.md) | Get an Instagram post by its shortcode. Use it to look up a known post before content review, archiving, comment analysis, or related… | $0.014286 per call |
 | [`instagram/post-likers`](../models/instagram/post-likers.md) | List the accounts that liked a public Instagram post, one page of likers per call, with each liker's handle, display name, verified flag… | about $0.0024 per call |
 | [`instagram/profile`](../models/instagram/profile.md) | Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle. | about $0.001 per call |
+| [`instagram/profiles-batch`](../models/instagram/profiles-batch.md) | Fetch profile details, audience counts, and recent posts for multiple Instagram accounts using a list of usernames or URLs. | from $0.001 per run, depending on parameters |
 | [`instagram/reel-transcript`](../models/instagram/reel-transcript.md) | Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel,… | about $0.0083 per call |
+| [`instagram/resolve-links`](../models/instagram/resolve-links.md) | Resolve an Instagram post URL, shortcode, or numeric media ID into standard platform identifiers. Returns the canonical URL, shortcode,… | from $0.001 per run, depending on parameters |
 | [`instagram/search`](../models/instagram/search.md) | Search Instagram for users, hashtags, or places by keyword and get matching results with names, counts, and links. | about $0.0036 per call |
 | [`instagram/search-locations`](../models/instagram/search-locations.md) | Search Instagram locations by keyword and return each place's id, name, address and coordinates. | about $0.0011 per call |
 | [`instagram/search-profiles`](../models/instagram/search-profiles.md) | Search public Instagram profiles by a bio or caption keyword. | about $0.0012 per call |

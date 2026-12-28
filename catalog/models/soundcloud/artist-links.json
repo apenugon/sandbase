@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/artist-links",
+  "display_name": "SoundCloud Artist Profile Links",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List the external website URLs and social media links displayed on a SoundCloud artist profile using their profile URL or numeric ID.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/artist-links"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/skrillex",
+        "description": "The artist's SoundCloud profile link, such as https://soundcloud.com/skrillex, or the numeric artist ID."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001249)",
+    "formula_variables": [],
+    "reference_price": 0.001249,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001249
+      }
+    ]
+  },
+  "readme": "# SoundCloud Artist Profile Links API\n\nThis endpoint returns the external websites and social networks linked by an artist on their SoundCloud profile. Users supply an artist profile URL or a numeric artist ID. If an artist has not added any external links, the endpoint returns an empty results list.\n\n## Use cases\n\n- Discover an artist's official social media accounts across multiple networks.\n- Enrich musician directory entries with personal websites and external profiles.\n- Map cross-platform identities for music talent discovery and outreach.\n- Track external merchandise, streaming, and tour links listed by artists.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/artist-links\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/skrillex\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The artist's SoundCloud profile link, such as https://soundcloud.com/skrillex, or the numeric artist ID. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_links\",\n  \"count\": 6,\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:16:53+00:00\",\n      \"network\": \"facebook\",\n      \"platform\": \"soundcloud\",\n      \"rank\": 1,\n      \"title\": \"Facebook\",\n      \"url\": \"https://www.facebook.com/skrillex\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier of the API action performed. |\n| `count` | Total count of external links returned in the response. |\n| `platform` | Name of the source audio platform. |\n| `results[].collected_at` | Timestamp recording when the profile links were retrieved. |\n| `results[].network` | Name of the destination social network or website domain type. |\n| `results[].rank` | Display order position of the link on the artist's profile. |\n| `results[].title` | Label or display text associated with the link. |\n| `results[].url` | Target web address of the external profile or website. |\n\n## Notes\n\n- The url parameter accepts either a full SoundCloud profile URL or a numeric artist ID.\n- An artist profile with no external links returns an empty results array with a count of zero.\n- The limit parameter caps the number of items returned in the response array.\n\n## Pricing\n\n$0.001249 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/artist-links",
+  "created_at": "2026-12-27T17:55:54.154Z"
+}

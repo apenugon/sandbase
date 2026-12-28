@@ -1,0 +1,63 @@
+{
+  "name": "wikipedia/langlinks",
+  "display_name": "Wikipedia Language Editions",
+  "type": "api",
+  "vendor": "Wikipedia",
+  "vendor_slug": "wikipedia",
+  "description": "List all alternate language editions of a given Wikipedia article along with their localized titles, URLs, and language names.",
+  "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wikipedia/langlinks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://en.wikipedia.org/wiki/Singapore",
+        "description": "A Wikipedia article link in any language, such as https://en.wikipedia.org/wiki/Singapore; the editions listed are all the others that have the article."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001062)",
+    "formula_variables": [],
+    "reference_price": 0.001062,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001062
+      }
+    ]
+  },
+  "readme": "# Wikipedia Language Editions API\n\nThis API retrieves links to the same Wikipedia article across every other available language edition. It requires a full Wikipedia article URL in any language and accepts an optional limit to restrict the total number of returned entries. Each result includes the edition's language code, autonym, English name, localized title, and article link.\n\n## Use cases\n\n- Map equivalent Wikipedia articles across multiple languages for multilingual content research.\n- Retrieve localized entity names and translations directly from corresponding Wikipedia titles.\n- Build cross-language navigation links for encyclopedic and reference portals.\n- Verify whether a topic exists in specific target language editions before translation workflows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wikipedia/langlinks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://en.wikipedia.org/wiki/Singapore\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Wikipedia article link in any language, such as https://en.wikipedia.org/wiki/Singapore; the editions listed are all the others that have the article. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"langlinks\",\n  \"count\": 100,\n  \"platform\": \"wikipedia\",\n  \"results\": [\n    {\n      \"autonym\": \"аԥсшәа\",\n      \"collected_at\": \"2026-12-27T15:00:15+00:00\",\n      \"language\": \"ab\",\n      \"language_name\": \"Abkhazian\",\n      \"platform\": \"wikipedia\",\n      \"rank\": 1,\n      \"title\": \"Сингапур\",\n      \"url\": \"https://ab.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D0%B3%D0%B0%D0%BF%D1%83%D1%80\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of language editions returned in the response. |\n| `results[].language` | Language code for the target Wikipedia edition. |\n| `results[].language_name` | Name of the language expressed in English. |\n| `results[].autonym` | Native name of the language written in its own script. |\n| `results[].title` | Title of the article in the target language edition. |\n| `results[].url` | Full web link to the article on the target language Wikipedia site. |\n| `results[].rank` | Ordinal position of the language entry in the results list. |\n| `results[].collected_at` | Timestamp indicating when the data was retrieved. |\n\n## Notes\n\n- The url parameter accepts an article link from any language edition of Wikipedia.\n- The limit parameter must be an integer of at least 1 and truncates the result array without fetching additional records.\n- Articles with no corresponding entries in other languages return an empty results array with a count of 0.\n\n## Pricing\n\n$0.001062 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wikipedia/langlinks",
+  "created_at": "2026-12-27T13:42:23.826Z"
+}

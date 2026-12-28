@@ -1,0 +1,67 @@
+{
+  "name": "bilibili/topic-dynamics",
+  "display_name": "Bilibili Posts Under a Topic",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List posts categorized under a specific Bilibili topic using its topic ID or URL. Returns post details, author profiles, engagement counts, and media URLs.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/topic-dynamics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "topic_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "latest (default) lists the newest posts first; hot lists only the posts Bilibili picks as hot, and can be empty for a small topic. Keep it the same on every page."
+      },
+      "topic_id": {
+        "type": "string",
+        "example": "61457",
+        "description": "Numeric topic ID, the id of a topic_search row, or a topic link such as https://www.bilibili.com/v/topic/detail/?topic_id=61457."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 20 posts per page. Tokens last 24 hours and each page is one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.036)",
+    "formula_variables": [],
+    "reference_price": 0.036,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.036
+      }
+    ]
+  },
+  "readme": "# Bilibili Posts Under a Topic API\n\nThis endpoint retrieves up to 20 posts tagged with a specific Bilibili topic per page. It requires a topic ID or topic URL, along with an optional sort order. Paginated requests require passing the token from the previous response into subsequent calls.\n\n## Use cases\n\n- Track community discussions and audience reactions around trending event topics.\n- Collect video and image posts for media research within specific interest categories.\n- Monitor mentions of specific games or brands tagged under designated topic IDs.\n- Archive public user activity and engagement metrics across niche topics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/topic-dynamics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"topic_id\": \"61457\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `topic_id` | string | Yes | Numeric topic ID, the id of a topic_search row, or a topic link such as https://www.bilibili.com/v/topic/detail/?topic_id=61457. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 20 posts per page. Tokens last 24 hours and each page is one call. |\n| `sort` | string | No | latest (default) lists the newest posts first; hot lists only the posts Bilibili picks as hot, and can be empty for a small topic. Keep it the same on every page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"topic_dynamics\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.84y4CEoG9VuKyuAyL5P3NNgVt2jG4Yhnfs-sDKr9ETJSqqVxS69CD434cByTunoDFlCm_95JXxLVTiuZEHpp9Lk5MiWZN1HHTD8mefHbkVQNts1Djxa3uI8JqO6fDG821LcZYXzSBDq19wE2zgomKXXSS...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i0.hdslb.com/bfs/face/427d48f8b03b81c340e2d2cb00fa0463bd53fda8.jpg\",\n      \"author_id\": \"651768075\",\n      \"author_is_verified\": false,\n      \"author_name\": \"帝景梅\",\n      \"author_url\": \"https://space.bilibili.com/651768075\",\n      \"author_username\": \"帝景梅\",\n      \"comment_count\": 0,\n      \"dynamic_type\": \"DRAW\",\n      \"id\": \"1286572511692062745\",\n      \"image_count\": 6,\n      \"image_urls\": [\n        \"https://i0.hdslb.com/bfs/new_dyn/34abd580cf2aaf11081507de0be65bc2651768075.jpg\"\n      ],\n      \"is_paid\": false,\n      \"is_pinned\": false,\n      \"is_repost\": false,\n      \"is_truncated\": false,\n      \"like_count\": 0,\n      \"media_type\": \"image\",\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-12-27T17:18:26+00:00\",\n      \"repost_count\": 0,\n      \"text\": \"刚过了这版本剧情 这个双主角同行的开头加派蒙也一起跟着的设定 感觉原神动画是讲的新世界吧 我要在这当古人了[星绘·沐春灼华 应援装扮_复活]\",\n      \"type\": \"dynamic\",\n      \"url\": \"https://t.bilibili.com/1286572511692062745\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of posts returned in the current response page. |\n| `next_page_token` | Token to supply as page_token in the next request to fetch the subsequent page. |\n| `pagination.has_more` | Whether additional pages of posts are available for this topic. |\n| `results[].id` | Unique identifier of the post. |\n| `results[].author_name` | Display name of the author. |\n| `results[].text` | Text content included in the post. |\n| `results[].media_type` | Type of attached media, such as image or video. |\n| `results[].like_count` | Total count of likes on the post. |\n| `results[].video_id` | BV video identifier for video-based posts. |\n| `results[].image_urls[]` | Direct URL for an image attached to the post. |\n\n## Notes\n\n- The topic_id parameter accepts a numeric ID, a topic search row ID, or a complete Bilibili topic URL.\n- Each page returns up to 20 posts; provide next_page_token as page_token with unchanged parameters to retrieve the next page.\n- The sort parameter defaults to latest; setting it to hot returns only platform-selected posts and can return an empty list for smaller topics.\n- Page tokens expire after 24 hours.\n\n## Pricing\n\n$0.036 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/topic-dynamics",
+  "created_at": "2026-12-27T17:46:30.789Z"
+}

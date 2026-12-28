@@ -1,0 +1,72 @@
+{
+  "name": "threads/profiles-batch",
+  "display_name": "Threads Bulk User Profiles",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Get profile metadata, follower metrics, and topic tags for multiple Threads accounts at once using an array of usernames or profile URLs.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/profiles-batch"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "usernames"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows."
+      },
+      "usernames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "zuck",
+          "mosseri",
+          "instagram"
+        ],
+        "description": "Threads accounts for profiles_batch, as an array of up to 20 entries; a comma-separated string is not accepted. Each entry is a username (a leading @ is dropped) or a profile link such as https://www.threads.com/@mosseri. List each account once; a different capitalization is still the same account. A request with an unrecognized entry, a duplicate or more than 20 entries is rejected with a 422. Billed per account; accounts not found are listed in missed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.max(1.0, len(params.usernames ?? []) * 1.0))",
+    "formula_variables": [
+      "params.usernames"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Bulk User Profiles API\n\nThis endpoint returns public profile information for multiple Threads accounts in a single request. Provide an array of up to 20 usernames or profile links to look up details such as follower counts, bios, verification status, and view metrics. Results also include high-resolution avatar image links and community topic tags.\n\n## Use cases\n\n- Analyze follower counts and recent profile view metrics across a list of target creators.\n- Enrich user directories with verified status, external links, and bio descriptions from Threads.\n- Inspect community topics and interest tags associated with specific brand profiles.\n- Audit account privacy settings and fediverse compatibility across multiple handles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/profiles-batch\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"usernames\": [\"zuck\", \"mosseri\", \"instagram\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `usernames` | array<string> | Yes | Threads accounts for profiles_batch, as an array of up to 20 entries; a comma-separated string is not accepted. Each entry is a username (a leading @ is dropped) or a profile link such as https://www.threads.com/@mosseri. List each account once; a different capitalization is still the same account. A request with an unrecognized entry, a duplicate or more than 20 entries is rejected with a 422. Billed per account; accounts not found are listed in missed. |\n| `limit` | integer | No | The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profiles_batch\",\n  \"count\": 3,\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"avatar_hd_url\": \"https://scontent-lax7-1.cdninstagram.com/v/t51.82787-19/825322135_17989325280103224_1252773933700107438_n.jpg?stp=dst-jpg_s640x640_tt6&_nc_cat=107&_nc_map=ur...\",\n      \"avatar_url\": \"https://scontent-lax7-1.cdninstagram.com/v/t51.82787-19/825322135_17989325280103224_1252773933700107438_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=ur...\",\n      \"bio\": \"Mostly superintelligence and MMA takes\",\n      \"display_name\": \"Mark Zuckerberg\",\n      \"follower_count\": 6510279,\n      \"input\": \"zuck\",\n      \"is_fediverse_enabled\": true,\n      \"is_private\": false,\n      \"is_verified\": true,\n      \"platform\": \"threads\",\n      \"public_view_count\": 17792266,\n      \"public_view_count_end\": \"2026-12-26\",\n      \"public_view_count_start\": \"2026-11-27\",\n      \"topics\": [\n        \"aithreads\"\n      ],\n      \"topics_detail\": [\n        {\n          \"display_name\": \"AI Threads\",\n          \"id\": \"18399895213044171\",\n          \"is_community\": true,\n          \"name\": \"aithreads\"\n        }\n      ],\n      \"url\": \"https://www.threads.com/@zuck\",\n      \"user_id\": \"63055343223\",\n      \"username\": \"zuck\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].username` | The account handle on Threads. |\n| `results[].display_name` | The public display name shown on the user profile. |\n| `results[].follower_count` | The total number of followers the account has. |\n| `results[].bio` | The biography text displayed on the user profile. |\n| `results[].is_verified` | Indicates whether the account has a verified status badge. |\n| `results[].public_view_count` | The number of public profile views accumulated during the reporting period. |\n| `results[].topics_detail[].name` | The standardized tag name for an associated profile topic. |\n| `results[].avatar_hd_url` | The direct link to the high-resolution profile picture. |\n\n## Notes\n\n- Input accepts up to 20 accounts as an array of strings; comma-separated strings, duplicates, or unrecognized entries cause a 422 error.\n- Each entry can be a username (leading @ symbols are ignored) or a full profile link.\n- The limit parameter controls the maximum number of profile records returned in the response.\n\n## Pricing\n\n$0.001 per item in `usernames`. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/profiles-batch",
+  "created_at": "2026-12-27T14:22:36.387Z"
+}

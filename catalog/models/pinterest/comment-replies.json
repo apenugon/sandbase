@@ -1,0 +1,62 @@
+{
+  "name": "pinterest/comment-replies",
+  "display_name": "Pinterest Comment Replies",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List replies to a specific Pinterest comment using its comment ID. Returns reply message text, author profile metadata, posting dates, and engagement counts.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/comment-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "comment_id"
+    ],
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "The id of a comments row (a numeric string). A row whose reply_count is 0 has no replies."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.048)",
+    "formula_variables": [],
+    "reference_price": 0.048,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.048
+      }
+    ]
+  },
+  "readme": "# Pinterest Comment Replies API\n\nThis endpoint retrieves the threaded replies posted under a specific Pinterest comment. It requires a numeric comment identifier and supports cursor-based pagination using page tokens. Each result includes the reply message, author information, timestamps, and like counts.\n\n## Use cases\n\n- Analyze user sentiment and follow-up discussions on pin comments.\n- Track customer inquiries or feedback posted in response to top-level comments.\n- Identify engaged community members participating in ongoing comment threads.\n- Archive full conversation threads from specific pins for compliance records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/comment-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"comment_id\": \"3985764495557214208\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `comment_id` | string | Yes | The id of a comments row (a numeric string). A row whose reply_count is 0 has no replies. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comment_replies\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.0w2BS0DHZooQN7JVYQgtMGSnwifNZTpM3e62o1YRq7BzuTxZrF-7lzTsYEyRbcbc800JN2GVcOybVzwXZKwYtEd9cdpkqw-O7nWwqsZhd9B18CB-coy3k1kG2OZ9b1Uf32fT7HC0k5hznzCkjqC3gwZaD...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i.pinimg.com/75x75_RS/06/d6/2a/06d62ac63ee1bbc6de631a88a21be12d.jpg\",\n      \"author_id\": \"255227641291857176\",\n      \"author_name\": \"Lennox Lynn\",\n      \"author_url\": \"https://www.pinterest.com/lennilynn14/\",\n      \"author_username\": \"lennilynn14\",\n      \"collected_at\": \"2026-12-27T18:15:04+00:00\",\n      \"id\": \"4156221995174162112\",\n      \"like_count\": 0,\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2026-12-26T14:57:47+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 0,\n      \"row_type\": \"comment\",\n      \"text\": \"Heyyyyy im a 12 year old nail tech to i do gel x and acerlycs sorry if i spelled that wrong and your nails are very good ive done that set before to! and it ...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of replies returned in the current response. |\n| `next_page_token` | The pagination token used to retrieve the next set of replies. |\n| `pagination.has_more` | Whether additional pages of replies exist for this comment. |\n| `results[].id` | The unique identifier of the reply comment. |\n| `results[].text` | The text content of the reply. |\n| `results[].author_username` | The Pinterest username of the person who posted the reply. |\n| `results[].author_id` | The unique user ID of the reply author. |\n| `results[].posted_at` | The UTC timestamp when the reply was originally posted. |\n| `results[].like_count` | The number of likes on the reply. |\n\n## Notes\n\n- Provide the comment ID as a numeric string in the comment_id parameter.\n- Comments with a reply_count of 0 will return no reply items.\n- Omit page_token for the initial request, then provide the returned next_page_token on subsequent requests to step through pages.\n\n## Pricing\n\n$0.048 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/comment-replies",
+  "created_at": "2026-12-27T17:35:52.581Z"
+}

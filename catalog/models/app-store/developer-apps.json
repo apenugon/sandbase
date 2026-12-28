@@ -1,0 +1,66 @@
+{
+  "name": "app-store/developer-apps",
+  "display_name": "App Store Apps by Developer",
+  "type": "api",
+  "vendor": "App Store",
+  "vendor_slug": "app-store",
+  "description": "List all iOS applications associated with a specific developer in a chosen App Store country storefront.",
+  "tags": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "app-store",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/app-store/developer-apps"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "developer_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "country": {
+        "type": "string",
+        "description": "App Store country, a two-letter code such as us (default), jp or de."
+      },
+      "developer_id": {
+        "type": "string",
+        "description": "Numeric App Store developer ID, such as 284882218, or the developer's apps.apple.com link; search and profile return it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# App Store Apps by Developer API\n\nThis endpoint returns the full catalog of applications associated with a single developer account in a specified country. It requires a numeric developer ID or an App Store developer profile URL. Responses contain application details including bundle IDs, ratings, categories, file sizes, and asset URLs.\n\n## Use cases\n\n- Audit the full application portfolio of a competing mobile software publisher.\n- Track version numbers and recent modifications across a developer's catalog.\n- Aggregate aggregate review counts and average ratings across all apps from one studio.\n- Gather bundle identifiers and storefront links for automated mobile application indexing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/app-store/developer-apps\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"developer_id\": \"284882218\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `developer_id` | string | Yes | Numeric App Store developer ID, such as 284882218, or the developer's apps.apple.com link; search and profile return it. |\n| `country` | string | No | App Store country, a two-letter code such as us (default), jp or de. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"developer_apps\",\n  \"count\": 17,\n  \"platform\": \"app_store\",\n  \"results\": [\n    {\n      \"app_id\": \"284882215\",\n      \"bundle_id\": \"com.facebook.Facebook\",\n      \"category\": \"Social Networking\",\n      \"category_id\": \"6005\",\n      \"content_rating\": \"12+\",\n      \"country_code\": \"US\",\n      \"currency\": \"USD\",\n      \"description\": \"Where real people propel your curiosity. Whether you’re thrifting gear, showing reels to that group who gets it, or sharing laughs over fun images reimagined...\",\n      \"developer\": \"Meta Platforms, Inc.\",\n      \"developer_id\": \"284882218\",\n      \"file_size_bytes\": 577501184,\n      \"formatted_price\": \"Free\",\n      \"genre_ids\": [\n        \"6005\"\n      ],\n      \"genres\": [\n        \"Social Networking\"\n      ],\n      \"icon_url\": \"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e5/3b/aa/e53baaed-2cb9-2fea-c17c-44ae9755e437/Icon-Production-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512...\",\n      \"is_free\": true,\n      \"min_os\": \"15.1\",\n      \"name\": \"Facebook\",\n      \"platform\": \"app_store\",\n      \"price\": 0,\n      \"rank\": 1,\n      \"rating\": 4.53,\n      \"rating_count\": 29961056,\n      \"rating_scale\": 5,\n      \"released_at\": \"2019-02-05T08:00:00+00:00\",\n      \"screenshot_urls\": [\n        \"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/d3/9c/ecd39c66-4b07-f453-c811-6513d6e05e8d/1-iOS-Marketplace.png/320x480bb.jpg\"\n      ],\n      \"seller_name\": \"Meta Platforms, Inc.\",\n      \"seller_url\": \"http://www.facebook.com/mobile\",\n      \"updated_at\": \"2026-12-17T10:29:28+00:00\",\n      \"url\": \"https://apps.apple.com/us/app/facebook/id284882215?uo=4\",\n      \"version\": \"591.0.0\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].app_id` | The unique numeric identifier assigned to the application by Apple. |\n| `results[].bundle_id` | The reverse-domain bundle identifier of the application. |\n| `results[].name` | The display name of the application on the App Store. |\n| `results[].rating` | The average user rating score calculated on a five-point scale. |\n| `results[].rating_count` | The total count of user ratings submitted for the app in the selected storefront. |\n| `results[].version` | The current application release version string. |\n| `results[].file_size_bytes` | The total download size of the application package in bytes. |\n| `results[].screenshot_urls[]` | Direct URLs to application preview screenshots. |\n\n## Notes\n\n- Accepts either a numeric developer ID or a full apps.apple.com developer profile URL.\n- Defaults to the United States (us) store if no country code is specified.\n- Setting the limit parameter restricts the response length without fetching additional records.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/app-store/developer-apps",
+  "created_at": "2026-12-27T12:47:30.819Z"
+}

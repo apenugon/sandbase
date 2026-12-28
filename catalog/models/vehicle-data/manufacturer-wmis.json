@@ -1,0 +1,67 @@
+{
+  "name": "vehicle-data/manufacturer-wmis",
+  "display_name": "Vehicle Data Manufacturer WMIs",
+  "type": "api",
+  "vendor": "Vehicle Data",
+  "vendor_slug": "vehicle-data",
+  "description": "List World Manufacturer Identifiers (WMIs) assigned to an automaker using a manufacturer name or ID.",
+  "tags": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "vehicle-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vehicle-data/manufacturer-wmis"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "manufacturer"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "manufacturer": {
+        "type": "string",
+        "example": "987",
+        "description": "Manufacturer name such as tesla, or its ID such as 955 (the manufacturer_id in decoded VINs and manufacturers). A name can match several companies; the ID is exact."
+      },
+      "vehicle_type": {
+        "type": "string",
+        "description": "Vehicle type such as car, truck, mpv, motorcycle or bus; part of the name works. vehicle_types lists those of a make."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003)",
+    "formula_variables": [],
+    "reference_price": 0.003,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003
+      }
+    ]
+  },
+  "readme": "# Vehicle Data Manufacturer WMIs API\n\nThis endpoint returns the World Manufacturer Identifiers registered to a specific vehicle maker. You provide a manufacturer name or numeric ID, with optional filters for vehicle category and record limits. Each entry includes the three-character WMI code, associated vehicle type, and registration dates.\n\n## Use cases\n\n- Identify all WMI prefixes assigned to an automaker when decoding vehicle identification numbers.\n- Filter an automaker's assigned WMI codes by specific vehicle categories like passenger cars or multipurpose vehicles.\n- Verify company ownership and official registration dates for specific three-character VIN prefixes.\n- Map global manufacturing entities to their regional plant and vehicle type designations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vehicle-data/manufacturer-wmis\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"manufacturer\": \"987\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `manufacturer` | string | Yes | Manufacturer name such as tesla, or its ID such as 955 (the manufacturer_id in decoded VINs and manufacturers). A name can match several companies; the ID is exact. |\n| `vehicle_type` | string | No | Vehicle type such as car, truck, mpv, motorcycle or bus; part of the name works. vehicle_types lists those of a make. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"manufacturer_wmis\",\n  \"count\": 7,\n  \"platform\": \"vehicle_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Public vehicle information from U.S. DOT NHTSA vPIC API (https://vpic.nhtsa.dot.gov/api/). Covers vehicles registered/sold in the U.S.\",\n      \"collected_at\": \"2026-12-27T14:58:59+00:00\",\n      \"created_on\": \"2015-03-26\",\n      \"license\": \"US-Public-Domain\",\n      \"manufacturer_id\": \"987\",\n      \"manufacturer_name\": \"HONDA MOTOR CO., LTD.\",\n      \"platform\": \"vehicle_data\",\n      \"public_available_date\": \"2015-01-01\",\n      \"rank\": 1,\n      \"source\": \"nhtsa_vpic\",\n      \"updated_on\": \"2015-06-04\",\n      \"vehicle_type\": \"Passenger Car\",\n      \"wmi\": \"JHM\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of results returned in the response. |\n| `results[].manufacturer_id` | The unique numerical identifier assigned to the vehicle manufacturer. |\n| `results[].manufacturer_name` | The official legal name of the vehicle manufacturer. |\n| `results[].wmi` | The three-character World Manufacturer Identifier code. |\n| `results[].vehicle_type` | The category of vehicle tied to this identifier, such as Passenger Car or Multipurpose Passenger Vehicle. |\n| `results[].public_available_date` | The date the identifier assignment became publicly accessible. |\n| `results[].created_on` | The date the record was first added to the registry. |\n| `results[].updated_on` | The date the record was most recently revised, if applicable. |\n\n## Notes\n\n- Inputting a numeric manufacturer ID yields an exact match, whereas a text name matches any company containing that string.\n- The vehicle_type parameter accepts partial string matches such as car, truck, mpv, motorcycle, or bus.\n- The limit parameter caps the number of returned records up to a maximum of 200 items per call.\n\n## Pricing\n\n$0.003 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vehicle-data/manufacturer-wmis",
+  "created_at": "2026-12-27T13:36:38.341Z"
+}

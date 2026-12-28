@@ -1,0 +1,58 @@
+{
+  "name": "eventbrite/organizer-detail",
+  "display_name": "Eventbrite Organizer Profiles",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "Get profile information, audience metrics, and event counts for an Eventbrite organizer using their organizer ID or profile URL.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/organizer-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "organizer_id"
+    ],
+    "properties": {
+      "organizer_id": {
+        "type": "string",
+        "description": "The organizer's numeric ID, the organizer_id on event rows, or an eventbrite.com/o/ link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002876)",
+    "formula_variables": [],
+    "reference_price": 0.002876,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002876
+      }
+    ]
+  },
+  "readme": "# Eventbrite Organizer Profiles API\n\nThis endpoint returns metadata for an Eventbrite organizer, including biographical text, social links, audience numbers, and upcoming event listings. It accepts a numeric organizer identifier or an Eventbrite organizer profile link. The output provides high-level scale metrics such as total event counts and rounded attendee numbers.\n\n## Use cases\n\n- Evaluate organizer audience size by reviewing follower counts and total attendees.\n- Collect official social media links and website domains for event hosts.\n- Track the volume of past and upcoming events hosted by specific organizations.\n- Audit organizer verification status and tenure for event directories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/organizer-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"organizer_id\": \"3598289939\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `organizer_id` | string | Yes | The organizer's numeric ID, the organizer_id on event rows, or an eventbrite.com/o/ link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"organizer_detail\",\n  \"platform\": \"eventbrite\",\n  \"results\": {\n    \"attendees_text\": \"98k\",\n    \"bio\": \"Art Hearts Fashion is a leading platform for designers and artists to showcase their collections in a contemporary fashion week setting. Our events have been...\",\n    \"event_count\": 258,\n    \"event_urls\": [\n      \"https://www.eventbrite.com/e/new-york-fashion-week-feb-2027-tickets-1750870423569\"\n    ],\n    \"followers_text\": \"7k\",\n    \"hosting_years_text\": \"10 years\",\n    \"id\": \"3598289939\",\n    \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F22408504%2F51775613928%2F2%2Foriginal.png?w=2000&auto=format%2Ccompress&q=75&sharp=10&s=017e7924...\",\n    \"is_verified\": false,\n    \"name\": \"Art Hearts Fashion\",\n    \"platform\": \"eventbrite\",\n    \"social_urls\": [\n      \"http://www.artheartsfashion.com/\"\n    ],\n    \"upcoming_event_count\": 2,\n    \"url\": \"https://www.eventbrite.com/o/art-hearts-fashion-3598289939\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier for the organizer. |\n| `results.name` | Display name of the organizer. |\n| `results.bio` | Biographical summary provided by the organizer. |\n| `results.followers_text` | Rounded count of profile followers as displayed on Eventbrite. |\n| `results.attendees_text` | Rounded total count of attendees across the organizer's events. |\n| `results.event_count` | Total count of events associated with the organizer. |\n| `results.upcoming_event_count` | Number of scheduled upcoming events. |\n| `results.event_urls[]` | Web URL for an upcoming or featured event. |\n| `results.social_urls[]` | External website or social media URL belonging to the organizer. |\n| `results.is_verified` | Indicates whether the organizer profile holds a verified status. |\n\n## Notes\n\n- The organizer_id parameter accepts a raw numeric ID or a full eventbrite.com/o/ URL.\n- Audience metrics such as followers_text and attendees_text are returned as rounded display strings.\n- Event URLs in the response provide direct links to currently listed upcoming events.\n\n## Pricing\n\n$0.002876 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/organizer-detail",
+  "created_at": "2026-12-27T15:13:42.461Z"
+}

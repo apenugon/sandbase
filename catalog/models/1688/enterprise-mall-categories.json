@@ -1,0 +1,56 @@
+{
+  "name": "1688/enterprise-mall-categories",
+  "display_name": "1688 Enterprise Mall Categories",
+  "type": "api",
+  "vendor": "1688",
+  "vendor_slug": "1688",
+  "description": "List the full category tree for the 1688 enterprise procurement mall in a single call. An optional limit parameter can restrict the maximum number of rows returned.",
+  "tags": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "1688",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/1688/enterprise-mall-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# 1688 Enterprise Mall Categories API\n\nThis endpoint returns the complete category hierarchy from the 1688 enterprise procurement mall. Each record indicates its hierarchical level, name, rank, and parent category when applicable. It requires no inputs by default, but accepts an optional limit parameter to cap the output size.\n\n## Use cases\n\n- Map 1688 enterprise procurement categories into an internal wholesale catalog.\n- Build category navigation trees and filter dropdowns for enterprise sourcing tools.\n- Track hierarchy changes across commercial goods and industrial supply categories.\n- Classify supplier product data against standard 1688 procurement category names.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/1688/enterprise-mall-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (1 or more): the most rows to return. Leave it out to get every row of the list; it only shortens the result and does not change the charge. Used on the category, word and filter lists that come in one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"enterprise_mall_categories\",\n  \"count\": 173,\n  \"platform\": \"alibaba1688\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T14:46:11+00:00\",\n      \"level\": 1,\n      \"name\": \"日用百货\",\n      \"platform\": \"1688\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the executed API operation. |\n| `count` | The total number of category rows returned. |\n| `platform` | The platform identifier associated with the request. |\n| `results[]` | List of category entries across all hierarchy levels. |\n| `results[].collected_at` | The timestamp indicating when the category record was retrieved. |\n| `results[].level` | The hierarchy depth, where 1 indicates a top-level category and 2 indicates a subcategory. |\n| `results[].name` | The category title in Chinese. |\n| `results[].parent_name` | The name of the parent category, present on subcategories. |\n| `results[].rank` | The numerical display order of the category. |\n\n## Notes\n\n- Leave out the limit parameter to retrieve the entire category hierarchy in a single response.\n- The limit parameter accepts positive integers of 1 or greater to truncate the returned list.\n- Level-1 categories do not contain a parent_name attribute.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/1688/enterprise-mall-categories",
+  "created_at": "2026-12-27T12:43:44.171Z"
+}

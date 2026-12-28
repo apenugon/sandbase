@@ -1,0 +1,59 @@
+{
+  "name": "gov-contracts/cl-tender-detail",
+  "display_name": "Government Contracts Chile Tender Details",
+  "type": "api",
+  "vendor": "Government Contracts",
+  "vendor_slug": "gov-contracts",
+  "description": "Retrieve comprehensive metadata for a single Chilean public procurement tender using its tender identifier, OCID, or official link.",
+  "tags": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "gov-contracts",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gov-contracts/cl-tender-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tender_id"
+    ],
+    "properties": {
+      "tender_id": {
+        "type": "string",
+        "example": "2273-65-L126",
+        "description": "Chilean tender number such as 2273-65-L126, the tender_id on cl_tenders rows. Its OCID or an official link with the number works too. A tender that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Government Contracts Chile Tender Details API\n\nThis API returns information on a specific Chilean public procurement tender, including buyer identification, submission deadlines, procedure types, and estimated monetary values. It requires a single tender identifier, such as a Mercado Publico code, OCID, or official link.\n\n## Use cases\n\n- Track bidding deadlines and submission requirements for Chilean municipal contracts.\n- Inspect estimated contract values and procurement methods for specific government opportunities.\n- Verify buyer names and administrative departments issuing public tenders.\n- Monitor the active status and scope of work for specific procurement notices.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gov-contracts/cl-tender-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"tender_id\": \"2273-65-L126\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `tender_id` | string | Yes | Chilean tender number such as 2273-65-L126, the tender_id on cl_tenders rows. Its OCID or an official link with the number works too. A tender that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cl_tender_detail\",\n  \"platform\": \"gov_contracts\",\n  \"results\": {\n    \"attribution\": \"ChileCompra Mercado Publico OCDS API (https://api.mercadopublico.cl). Official public procurement open data.\",\n    \"buyer_name\": \"I MUNICIPALIDAD DE LA PINTANA | DEPARTAMENTO ADQUISICIONES MUNICIPAL\",\n    \"currency\": \"CLP\",\n    \"deadline_at\": \"2026-11-09T16:00:00+00:00\",\n    \"description\": \"INTERNET CABAÑAS EL TABO. Lugar de prestación del servicio: El servicio deberá ser instalado y prestado en el inmueble ubicado en calle Las Gaviotas N° 360, ...\",\n    \"item_count\": 1,\n    \"license\": \"CL-Open-Data-OCDS\",\n    \"ocid\": \"ocds-70d2nz-2273-65-L126\",\n    \"platform\": \"gov_contracts\",\n    \"procurement_method\": \"Licitación Pública Menor a 100 UTM (L1)\",\n    \"published_at\": \"2026-11-02T13:57:55+00:00\",\n    \"source\": \"cl_chilecompra\",\n    \"status\": \"active\",\n    \"tender_id\": \"2273-65-L126\",\n    \"tender_start_at\": \"2026-11-02T13:57:55+00:00\",\n    \"title\": \"INTERNET CABAÑAS, EXP  19440 M-4\",\n    \"value_amount\": 970000\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.tender_id` | Official identification code assigned to the tender. |\n| `results.ocid` | Open Contracting Data Standard globally unique identifier. |\n| `results.title` | Official title or subject line of the procurement process. |\n| `results.description` | Full text details regarding the requested goods, services, or locations. |\n| `results.buyer_name` | Name of the government entity or municipal department acquiring the service. |\n| `results.procurement_method` | Legal bidding procedure category under Chilean procurement rules. |\n| `results.status` | Current operational state of the tender process. |\n| `results.deadline_at` | ISO 8601 timestamp for the bid submission cutoff time. |\n| `results.value_amount` | Estimated total budget or monetary amount allocated for the contract. |\n| `results.currency` | Currency code corresponding to the estimated contract amount. |\n\n## Notes\n\n- Accepts standard tender numbers like 2273-65-L126, OCID strings, or official webpage links containing the identifier.\n- Supplying an identifier that does not exist results in an empty result set.\n- Values are typically denominated in Chilean pesos (CLP).\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gov-contracts/cl-tender-detail",
+  "created_at": "2026-12-27T13:11:37.681Z"
+}

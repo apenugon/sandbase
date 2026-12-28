@@ -1,0 +1,80 @@
+{
+  "name": "product-recalls/search",
+  "display_name": "Product Recalls US, UK and EU Search",
+  "type": "api",
+  "vendor": "Product Recalls",
+  "vendor_slug": "product-recalls",
+  "description": "Search consumer product safety recalls across the United States, United Kingdom, and European Union using keywords or product identifiers. Returns product titles, hazard descriptions, risk levels, and regulatory reference links.",
+  "tags": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "product-recalls",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-recalls/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 60,
+        "maximum": 60,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 60 (default 60). Billed per block of 60 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "charger",
+        "description": "Search term, up to 100 characters, such as charger. On eu_recalls every word must match; on uk_recalls it can also be an ASIN or SKU. Required on search."
+      },
+      "date_from": {
+        "type": "string",
+        "description": "Only from this date on, YYYY-MM-DD."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004188 * Math.ceil(Math.min(60.0, Math.max(1.0, (params.limit ?? 60) * 1.0)) / 60.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.004188,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.004188
+      },
+      {
+        "params": {
+          "limit": 60
+        },
+        "usd": 0.004188
+      }
+    ]
+  },
+  "readme": "# Product Recalls US, UK and EU Search API\n\nThis endpoint returns consumer safety recall records from official agencies across the US, UK, and EU. Requests require a search keyword and accept optional filters for minimum recall date and response size. Each result includes hazard details, item classifications, and links to the regulatory reports.\n\n## Use cases\n\n- Screen retail inventory items against international safety notices to prevent distributing unsafe goods.\n- Monitor consumer electronics for reported shock and fire hazards across multiple jurisdictions.\n- Verify used or refurbished products for active recall notices before listing them on resale platforms.\n- Audit imported components by checking model numbers and product names against regulatory alert records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-recalls/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"charger\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search term, up to 100 characters, such as charger. On eu_recalls every word must match; on uk_recalls it can also be an ASIN or SKU. Required on search. |\n| `date_from` | string | No | Only from this date on, YYYY-MM-DD. |\n| `limit` | integer | No | Rows to return, 1 to 60 (default 60). Billed per block of 60 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 60,\n  \"platform\": \"product_recalls\",\n  \"results\": [\n    {\n      \"attribution\": \"European Commission Safety Gate (RAPEX) alerts via Opendatasoft public dataset healthref-europe-rapex-en (CC0 1.0 Universal).\",\n      \"brand_or_manufacturer\": \"IBHDME, TPSTER\",\n      \"category\": \"Electrical appliances and equipment\",\n      \"collected_at\": \"2026-12-27T14:54:49+00:00\",\n      \"country_of_origin\": \"People's Republic of China\",\n      \"hazard\": \"The product lacks adequate insulation between the primary and secondary circuits. The secondary USB ports and the connected cable can become live under mains...\",\n      \"license\": \"CC0-1.0\",\n      \"platform\": \"product_recalls\",\n      \"rank\": 1,\n      \"recall_date\": \"2026-12-25\",\n      \"recall_number\": \"SR/03834/26\",\n      \"region\": \"EU\",\n      \"region_total_count\": 1031,\n      \"risk_level\": \"Serious risk\",\n      \"source\": \"eu_safety_gate\",\n      \"title\": \"USB-TRAVELCHARGER\",\n      \"url\": \"https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10120278\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of recall records returned in the response. |\n| `results[].title` | Name or commercial description of the recalled item. |\n| `results[].recall_number` | Official identification code assigned to the recall notice. |\n| `results[].region` | Geographic jurisdiction of the issuing agency, such as US, UK, or EU. |\n| `results[].hazard` | Description of the defect, safety hazard, or non-compliance issue. |\n| `results[].recall_date` | Date the recall notice was issued in YYYY-MM-DD format. |\n| `results[].risk_level` | Severity classification of the hazard assigned by the regulator. |\n| `results[].brand_or_manufacturer` | Brand names or manufacturers associated with the recalled item. |\n| `results[].url` | Web link to the official report on the agency website. |\n\n## Notes\n\n- The keyword parameter is required, accepts up to 100 characters, and can match product names, ASINs, or SKUs.\n- The date_from parameter filters for records on or after the specified date in YYYY-MM-DD format.\n- The limit parameter accepts an integer from 1 to 60, defaulting to 60.\n\n## Pricing\n\n$0.004188 per block of 60 rows: the default 60 rows cost $0.004188, up to 60 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-recalls/search",
+  "created_at": "2026-12-27T13:25:30.876Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "bilibili/popular-precious",
+  "display_name": "Bilibili Must-See Classic Videos",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve the curated list of Bilibili must-see classic videos along with viewer engagement metrics and author information without requiring parameters.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/popular-precious"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Bilibili Must-See Classic Videos API\n\nThis endpoint returns Bilibili's curated must-see classic videos, including interaction statistics such as view counts, likes, coins, and shares. Each entry details author metadata, video duration, category classification, and editorial recommendation notes. It requires no request parameters.\n\n## Use cases\n\n- Track historical high-engagement videos on Bilibili for platform content analysis.\n- Identify top-performing creators featured in Bilibili's official curated lists.\n- Benchmark standard video engagement ratios across views, likes, and favorites.\n- Populate discovery feeds with recognized classic content from the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/popular-precious\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"popular_precious\",\n  \"count\": 98,\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"aid\": \"898762590\",\n      \"author_avatar_url\": \"https://i2.hdslb.com/bfs/face/0e922aee61f819b3945d1ec5e6a1397b469864d2.jpg\",\n      \"author_id\": \"170948267\",\n      \"author_name\": \"衣戈猜想\",\n      \"author_url\": \"https://space.bilibili.com/170948267\",\n      \"category\": \"农村生活\",\n      \"category_id\": \"2166\",\n      \"cid\": \"783037295\",\n      \"coin_count\": 7540691,\n      \"comment_count\": 69484,\n      \"danmaku_count\": 317139,\n      \"duration_sec\": 688,\n      \"duration_seconds\": 688,\n      \"duration_text\": \"11:28\",\n      \"favorite_count\": 2649852,\n      \"id\": \"BV1MN4y177PB\",\n      \"ip_location\": \"北京\",\n      \"is_original\": true,\n      \"like_count\": 6426570,\n      \"list_description\": \"我不允许还有人没看过这98个宝藏视频！\",\n      \"list_title\": \"入站必刷\",\n      \"part_count\": 1,\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2022-07-25T00:00:00+00:00\",\n      \"recommend_reason\": \"全网刷屏！治愈千万人的精神内耗\",\n      \"share_count\": 2539235,\n      \"thumbnail_url\": \"https://i2.hdslb.com/bfs/archive/349d11af2161fd4d734540df5206c66242b5e975.jpg\",\n      \"title\": \"回村三天，二舅治好了我的精神内耗\",\n      \"url\": \"https://www.bilibili.com/video/BV1MN4y177PB\",\n      \"view_count\": 59278308\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of classic videos included in the curated list. |\n| `results[].id` | The unique Bilibili video identifier (BV ID). |\n| `results[].title` | The title of the video. |\n| `results[].author_name` | The display name of the content creator. |\n| `results[].view_count` | The total number of views accumulated by the video. |\n| `results[].like_count` | The total number of user likes on the video. |\n| `results[].coin_count` | The total number of platform coins awarded to the video. |\n| `results[].danmaku_count` | The total number of timed bullet comments overlaid on the video. |\n| `results[].recommend_reason` | The editorial reason explaining why the video is featured. |\n\n## Notes\n\n- No request parameters are accepted or required.\n- The response returns the entire collection within a single list under the results array.\n- Engagement statistics reflect cumulative platform counts at the time of retrieval.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/popular-precious",
+  "created_at": "2026-12-27T17:45:07.801Z"
+}

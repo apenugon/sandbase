@@ -1,0 +1,76 @@
+{
+  "name": "snapchat/highlights",
+  "display_name": "Snapchat Profile Story Highlights",
+  "type": "api",
+  "vendor": "Snapchat",
+  "vendor_slug": "snapchat",
+  "description": "Get permanent Story highlights from a Snapchat profile using a username or profile URL.",
+  "tags": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/snapchat/highlights"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 100 rows."
+      },
+      "username": {
+        "type": "string",
+        "example": "mrbeast",
+        "description": "A Snapchat username such as nba, with or without @, or a snapchat.com/@username or snapchat.com/add/username link. It reads the Highlights saved on the profile; the Stories up right now, which last 24 hours, are in stories."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002459 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002459,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002459
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.002459
+      }
+    ]
+  },
+  "readme": "# Snapchat Profile Story Highlights API\n\nThis endpoint returns saved Story highlights from a public Snapchat account. It takes a Snapchat username or profile URL and returns metadata alongside direct media links for each snap inside the highlight.\n\n## Use cases\n\n- Archive permanent video and photo highlights from specific creator profiles.\n- Monitor media themes and topics featured on brand profile pages.\n- Track the count of snaps and posting dates across public profile collections.\n- Extract direct media URLs from profile highlights for offline media analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/snapchat/highlights\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"mrbeast\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A Snapchat username such as nba, with or without @, or a snapchat.com/@username or snapchat.com/add/username link. It reads the Highlights saved on the profile; the Stories up right now, which last 24 hours, are in stories. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"highlights\",\n  \"count\": 6,\n  \"platform\": \"snapchat\",\n  \"results\": [\n    {\n      \"author_name\": \"MrBeast\",\n      \"author_url\": \"https://www.snapchat.com/@mrbeast\",\n      \"cover_url\": \"https://cf-st.sc-cdn.net/d/sZh6eCQrmNyLs7ruapwZw.410.IRZXSOY?mo=GjsaFDIBBDoBfUIGCPWEzb0GSAJQXmABWhBEZkxhcmdlVGh1bWJuYWlsogEQCJoDIgsSACoHSVJaWFNPWQ%3D%3D&uc=94\",\n      \"id\": \"91542d31-c91b-495c-b144-5e56650cb070\",\n      \"platform\": \"snapchat\",\n      \"posted_at\": \"2025-02-17T14:05:36+00:00\",\n      \"snap_count\": 1,\n      \"snaps\": [\n        {\n          \"id\": \"d81d04a6-63f6-49a2-ae99-af4481e6ddd1\",\n          \"media_type\": \"video\",\n          \"media_url\": \"https://cf-st.sc-cdn.net/d/sZh6eCQrmNyLs7ruapwZw.1322.IRZXSOY?mo=GocBGhQyAQQ6AX1CBgj1hM29BkgCUF5gAVoHRGZNZWRpYaIBYAiqChJOCkwI0dTJASABSkEKPKkBTEY9Njo7Ly5QPykx...\",\n          \"thumbnail_url\": \"https://cf-st.sc-cdn.net/d/sZh6eCQrmNyLs7ruapwZw.410.IRZXSOY?mo=GjsaFDIBBDoBfUIGCPWEzb0GSAJQXmABWhBEZkxhcmdlVGh1bWJuYWlsogEQCJoDIgsSACoHSVJaWFNPWQ%3D%3D&uc=94\"\n        }\n      ],\n      \"title\": \"mrbeast\",\n      \"url\": \"https://www.snapchat.com/@mrbeast/highlight/91542d31-c91b-495c-b144-5e56650cb070\",\n      \"username\": \"mrbeast\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the highlight collection. |\n| `results[].title` | Title assigned to the highlight collection. |\n| `results[].cover_url` | Direct URL to the cover thumbnail image for the highlight. |\n| `results[].posted_at` | Timestamp indicating when the highlight was added, in ISO 8601 format. |\n| `results[].snap_count` | Total count of individual snaps contained inside the highlight. |\n| `results[].snaps[].id` | Unique identifier for a single snap inside the highlight. |\n| `results[].snaps[].media_type` | Format type of the snap asset, such as image or video. |\n| `results[].snaps[].media_url` | Direct URL to the snap photo or video file. |\n| `results[].snaps[].duration_ms` | Playback duration of the individual snap in milliseconds, when present. |\n\n## Notes\n\n- The username parameter accepts handles with or without an @ symbol, as well as full snapchat.com/@username or snapchat.com/add/username links.\n- The limit parameter accepts integer values from 1 to 100, defaulting to 100.\n- Snapchat profiles display up to 32 highlights at a time.\n- Active 24-hour stories are not returned by this endpoint.\n\n## Pricing\n\n$0.002459 per block of 100 rows: the default 100 rows cost $0.002459, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/snapchat/highlights",
+  "created_at": "2026-12-27T14:29:50.227Z"
+}

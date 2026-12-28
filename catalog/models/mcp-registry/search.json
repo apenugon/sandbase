@@ -1,0 +1,63 @@
+{
+  "name": "mcp-registry/search",
+  "display_name": "MCP Registry Server Search",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "Search Model Context Protocol servers by matching a keyword against server names, titles, and descriptions. Returns server metadata, versions, repository links, package install identifiers, and remote endpoints.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "playwright",
+        "description": "Search word, such as “playwright” or “github”, up to 100 characters. In search it is matched against server names, titles and descriptions; in mcp_spaces it adds a topic. Required in search, optional elsewhere."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006958)",
+    "formula_variables": [],
+    "reference_price": 0.006958,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006958
+      }
+    ]
+  },
+  "readme": "# MCP Registry Server Search API\n\nThis endpoint queries servers listed in the official Model Context Protocol registry matching a query term. Each search inspects server names, titles, and descriptions, returning up to 20 results per page in name order. It requires a keyword string up to 100 characters and accepts an optional token for pagination.\n\n## Use cases\n\n- Find MCP tools that integrate with specific testing frameworks or developer services.\n- Retrieve package registry identifiers and transports for automated local server setups.\n- Inspect remote endpoint URLs for hosted streaming MCP server deployments.\n- Audit version strings, code repositories, and software licenses across registry listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"playwright\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search word, such as “playwright” or “github”, up to 100 characters. In search it is matched against server names, titles and descriptions; in mcp_spaces it adds a topic. Required in search, optional elsewhere. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.pBAu5R0IjTCHMGUCvpXiUamheBwFv93LG-mFAAm-cu1QXcJuvIM5HDCQU6bsl3tmR1K3Mo6n8MRVdh2ZPu7e446TqjJjlScUxEdMEEGfUKbpkQD1VBeiGN7zSPNODypw61jJIGjfbd70v4dCg7sRcUa9B...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"mcp_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Official Model Context Protocol Registry API (https://registry.modelcontextprotocol.io/v0.1/). Individual third-party MCP servers carry their own repository ...\",\n      \"collected_at\": \"2026-12-27T14:53:34+00:00\",\n      \"description\": \"Autonomous exploratory QA agent for web apps — crawl, find bugs, verify fixes via Playwright.\",\n      \"has_packages\": true,\n      \"has_remotes\": false,\n      \"homepage_url\": \"https://docs.monkeytest.ai/guides/mcp\",\n      \"is_latest\": true,\n      \"license\": \"Apache-2.0 / MIT\",\n      \"name\": \"ai.monkeytest/monkeytester\",\n      \"namespace\": \"ai.monkeytest\",\n      \"packages\": [\n        {\n          \"identifier\": \"@monkeytestai/monkeytester\",\n          \"registry_type\": \"npm\",\n          \"transport\": \"stdio\",\n          \"version\": \"0.7.2-beta.12\"\n        }\n      ],\n      \"platform\": \"mcp_registry\",\n      \"published_at\": \"2026-12-24T10:22:37+00:00\",\n      \"rank\": 1,\n      \"remotes\": [],\n      \"repository_url\": \"https://github.com/monkeytestai/monkeytester\",\n      \"source\": \"mcp_official\",\n      \"status\": \"active\",\n      \"title\": \"MonkeyTest AI Exploratory QA\",\n      \"updated_at\": \"2026-12-24T10:22:37+00:00\",\n      \"version\": \"0.7.2-beta.12\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].name` | Unique identifier of the server in namespace and name format. |\n| `results[].title` | Human-readable display name of the server. |\n| `results[].description` | Summary explaining the functionality and capabilities of the server. |\n| `results[].version` | Release version string for the server record. |\n| `results[].status` | Operational state indicator, such as active. |\n| `results[].packages[].identifier` | Package name used to install the server from an ecosystem package registry. |\n| `results[].packages[].transport` | Communication transport protocol used by the package, such as stdio. |\n| `results[].remotes[].url` | Network address for connecting to a hosted remote server. |\n| `results[].repository_url` | Direct URL to the source code repository. |\n| `next_page_token` | Opaque token passed to the next request to fetch the subsequent page of results. |\n\n## Notes\n\n- The keyword parameter is required and accepts strings up to 100 characters.\n- Results return up to 20 items per page sorted alphabetically by server name.\n- Pass next_page_token into page_token in subsequent calls while keeping keyword unchanged.\n- The final page of results omits next_page_token.\n\n## Pricing\n\n$0.006958 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/search",
+  "created_at": "2026-12-27T13:52:29.694Z"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "crypto-market/defi-chains",
+  "display_name": "Crypto Market Blockchain TVL Rankings",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "List blockchains ranked by total value locked in decentralized finance, including network identifiers and token symbols. Filter networks by name keyword or adjust the sorting order.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/defi-chains"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: tvl (default, value locked) or name."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Part of the chain's name, such as arbitrum."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010854)",
+    "formula_variables": [],
+    "reference_price": 0.010854,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.010854
+      }
+    ]
+  },
+  "readme": "# Crypto Market Blockchain TVL Rankings API\n\nThis endpoint returns blockchains ranked by total value locked in DeFi along with chain identifiers, native tokens, and platform IDs. You can search for specific networks using a name keyword or sort results by TVL or name. Responses provide 20 records per page and include cursor tokens for navigation.\n\n## Use cases\n\n- Track capital concentration across major decentralized finance ecosystems.\n- Look up chain IDs and native token symbols for blockchain network integrations.\n- Monitor the relative market rank and total value locked of specific networks.\n- Retrieve cross-platform mapping identifiers for CoinGecko and CoinMarketCap.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/defi-chains\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Part of the chain's name, such as arbitrum. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: tvl (default, value locked) or name. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"defi_chains\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.Sdehx0DPdyUzLi6--Ns5mMpoCUu7J90AQQhoI4VVBZhscju5Z43ddbK4D_cORKI3fznWI2u1aRBMQOyQEgF6r5e6hY2mM0Bp7NN5Xy-sxAHhgMpSN1AnjJmeHjWnSpqiskHcuBwTpZvPH7ckXO27LqmtH...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"chain_id\": \"1\",\n      \"coingecko_id\": \"ethereum\",\n      \"coinmarketcap_id\": \"1027\",\n      \"collected_at\": \"2026-12-27T18:13:31+00:00\",\n      \"name\": \"Ethereum\",\n      \"platform\": \"crypto_market\",\n      \"rank\": 1,\n      \"token_symbol\": \"ETH\",\n      \"tvl_usd\": 33918201765.67128\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | Position of the blockchain network based on the selected sort order. |\n| `results[].name` | Common name of the blockchain network. |\n| `results[].tvl_usd` | Total value locked in DeFi protocols on the chain, measured in USD. |\n| `results[].chain_id` | Numerical network identifier for the blockchain. |\n| `results[].token_symbol` | Ticker symbol of the blockchain network's native token. |\n| `results[].coingecko_id` | Asset identifier used for the network on CoinGecko. |\n| `results[].coinmarketcap_id` | Asset identifier used for the network on CoinMarketCap. |\n| `results[].collected_at` | Timestamp indicating when the metric was recorded. |\n| `count` | Number of blockchain records returned in the current response. |\n| `next_page_token` | Pagination token to provide in the subsequent request to fetch the next page. |\n\n## Notes\n\n- Leave out page_token on the initial request, then pass back next_page_token from the previous response to advance.\n- The sort parameter accepts tvl as the default ordering or name for alphabetical ordering.\n- Each page delivers up to 20 blockchain records, and the final page omits next_page_token.\n\n## Pricing\n\n$0.010854 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/defi-chains",
+  "created_at": "2026-12-27T17:48:00.113Z"
+}

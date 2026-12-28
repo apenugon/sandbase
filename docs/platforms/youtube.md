@@ -1,6 +1,6 @@
-# YouTube API: 54 endpoints with pricing and code examples
+# YouTube API: 60 endpoints with pricing and code examples
 
-Call 54 YouTube endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 60 YouTube endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 11 endpoints with a shared daily allowance](../browse/free-quota.md#quota-youtube) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
@@ -14,10 +14,16 @@ Call 54 YouTube endpoints through SandBase with one API key: no separate account
 | [`youtube/channel-videos`](../models/youtube/channel-videos.md) | Get public videos from a YouTube channel, with optional cursor-based pagination. Use it to browse a channel's uploads and continue through… | $0.014286 per call |
 | [`youtube/comment-replies`](../models/youtube/comment-replies.md) | List replies to a YouTube comment using a continuation token with cursor pagination (text, author, likes, publish time). | about $0.0012 per call |
 | [`youtube/community-post`](../models/youtube/community-post.md) | Fetch a single YouTube community post by URL (text, images, channel, publish time). | about $0.0012 per call |
+| [`youtube/followers`](../models/youtube/followers.md) | Look up aggregate subscriber numbers and profile identifiers for a YouTube channel by handle, channel ID, or channel link. | from $0.001 per run, depending on parameters |
+| [`youtube/game-lives`](../models/youtube/game-lives.md) | List active live broadcasts for a specific video game on YouTube using its channel identifier. Filter streams by country and restrict the… | from $0.045 per run, depending on parameters |
+| [`youtube/music-charts`](../models/youtube/music-charts.md) | List official YouTube Music chart playlists by country code. Retrieve curated playlists for top tracks, music videos, and trending… | from $0.045 per run, depending on parameters |
+| [`youtube/music-new-releases`](../models/youtube/music-new-releases.md) | List recent music albums, singles, and curated playlists from YouTube Music with an optional result limit. | from $0.045 per run, depending on parameters |
 | [`youtube/playlist`](../models/youtube/playlist.md) | List every video in a YouTube playlist (title, length, and channel per video plus playlist owner and totals). | about $0.0012 per call |
+| [`youtube/recommended-shorts`](../models/youtube/recommended-shorts.md) | List recommended YouTube Shorts along with video titles, runtimes, URLs, and creator details using optional pagination tokens. | from $0.001188 per run, depending on parameters |
 | [`youtube/search`](../models/youtube/search.md) | Search YouTube and get matching videos (title, channel, views, length, publish time) as normalized JSON. | about $0.0005 per call |
 | [`youtube/search-hashtag`](../models/youtube/search-hashtag.md) | Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time). | about $0.0012 per call |
 | [`youtube/search-shorts`](../models/youtube/search-shorts.md) | Search YouTube Shorts by keyword and get matching Shorts (title, views, URL) with cursor pagination as normalized JSON. | about $0.0012 per call |
+| [`youtube/top-games`](../models/youtube/top-games.md) | List the most popular video games currently streamed on YouTube along with live viewer metrics. Accepts an optional limit parameter to cap… | from $0.045 per run, depending on parameters |
 | [`youtube/trending-shorts`](../models/youtube/trending-shorts.md) | List currently trending YouTube Shorts (title, channel, views, likes, duration). | about $0.0012 per call |
 | [`youtube/video`](../models/youtube/video.md) | Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID. | about $0.0008 per call |
 | [`youtube/video-captions`](../models/youtube/video-captions.md) | Get available caption tracks for a YouTube video or request captions in SRT, XML, JSON3, or plain-text format. Use it to support… | $0.014286 per call |

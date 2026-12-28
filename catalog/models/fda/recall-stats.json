@@ -1,0 +1,77 @@
+{
+  "name": "fda/recall-stats",
+  "display_name": "FDA Drug and Food Recall Counts",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Retrieve aggregated recall totals for drugs and food products grouped by risk classification, firm name, or release year.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/recall-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 100). Billed per block of 100 rows."
+      },
+      "group_by": {
+        "type": "string",
+        "description": "What to count by: classification (the default, risk class), company or year, the year the FDA published the recall."
+      },
+      "product_type": {
+        "type": "string",
+        "description": "Which recalls to count: drug (the default) or food."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.027583 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 100) * 1.0)) / 100.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.027583,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.027583
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.027583
+      }
+    ]
+  },
+  "readme": "# FDA Drug and Food Recall Counts API\n\nThis endpoint returns aggregated recall statistics for food and drug items, broken down by risk class, company, or year. Users select the target product category and the grouping field to view ranked totals. Results return up to 100 ranked entries per query.\n\n## Use cases\n\n- Identify drug manufacturers associated with the highest volume of recall reports.\n- Track multi-year safety recall volume across food and beverage categories.\n- Analyze the ratio of high-risk Class I recalls compared to Class II and Class III events.\n- Supply public health monitoring dashboards with aggregated recall frequency metrics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/recall-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group_by` | string | No | What to count by: classification (the default, risk class), company or year, the year the FDA published the recall. |\n| `product_type` | string | No | Which recalls to count: drug (the default) or food. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 100). Billed per block of 100 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recall_stats\",\n  \"count\": 4,\n  \"platform\": \"fda\",\n  \"results\": [\n    {\n      \"attribution\": \"Data provided by the U.S. Food and Drug Administration (https://open.fda.gov), CC0 1.0 Public Domain Dedication.\",\n      \"dataset\": \"drug_recall\",\n      \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n      \"group_by\": \"classification\",\n      \"license\": \"CC0-1.0\",\n      \"platform\": \"fda\",\n      \"rank\": 1,\n      \"report_count\": 14743,\n      \"source\": \"openfda\",\n      \"term\": \"class ii\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of grouped results returned in the response. |\n| `results[].dataset` | Type of product data evaluated, such as drug or food recalls. |\n| `results[].group_by` | Grouping category applied to aggregate the recall counts. |\n| `results[].rank` | Position of the entry ordered by report frequency. |\n| `results[].term` | Name of the classification tier, company, or year being counted. |\n| `results[].report_count` | Total number of recall records associated with the term. |\n| `results[].disclaimer` | Advisory text regarding data completeness and medical decision limits. |\n\n## Notes\n\n- The group_by parameter accepts classification, company, or year, defaulting to classification.\n- The product_type parameter accepts drug or food, defaulting to drug.\n- Returned company names and classification terms are formatted in lowercase.\n- The limit parameter controls the number of returned rows from 1 to 100.\n\n## Pricing\n\n$0.027583 per block of 100 rows: the default 100 rows cost $0.027583, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/recall-stats",
+  "created_at": "2026-12-27T13:04:43.165Z"
+}

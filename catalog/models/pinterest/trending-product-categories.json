@@ -1,0 +1,64 @@
+{
+  "name": "pinterest/trending-product-categories",
+  "display_name": "Pinterest Trending Product Categories",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List trending product categories on Pinterest with growth metrics filtered by geographic region, age, and gender.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/trending-product-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "age": {
+        "type": "string",
+        "description": "Age groups, comma-separated: 18-24, 25-34, 35-44, 45-49, 50-54, 55-64, 65+. Leave it out for all ages."
+      },
+      "gender": {
+        "type": "string",
+        "description": "Genders, comma-separated: female, male, unspecified. Leave it out for all genders."
+      },
+      "region": {
+        "type": "string",
+        "description": "Region; US when left out. One of US, CA, GB+IE."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest Trending Product Categories API\n\nThis endpoint returns trending product categories on Pinterest, including their rankings, growth percentages, and related search terms. Queries can be filtered by target region, age ranges, and gender segments. Omitting all parameters returns global trends across all demographics for the United States.\n\n## Use cases\n\n- Track rising e-commerce categories among specific demographic groups.\n- Identify high-growth product segments to guide inventory sourcing decisions.\n- Discover search keywords associated with popular product categories.\n- Compare category engagement and click growth between the US, Canada, and the UK.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/trending-product-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `age` | string | No | Age groups, comma-separated: 18-24, 25-34, 35-44, 45-49, 50-54, 55-64, 65+. Leave it out for all ages. |\n| `gender` | string | No | Genders, comma-separated: female, male, unspecified. Leave it out for all genders. |\n| `region` | string | No | Region; US when left out. One of US, CA, GB+IE. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_product_categories\",\n  \"count\": 55,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"category_id\": \"1403\",\n      \"category_name\": \"Saws\",\n      \"click_growth_percent\": 186,\n      \"collected_at\": \"2026-12-27T18:15:27+00:00\",\n      \"date\": \"2026-12-24\",\n      \"engagement_growth_percent\": 142,\n      \"parent_category_ids\": [\n        \"1254\"\n      ],\n      \"parent_category_names\": [\n        \"Home improvement tools & supplies\"\n      ],\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"related_keywords\": [\n        \"scroll saw patterns\"\n      ],\n      \"save_growth_percent\": -11\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of category entries returned. |\n| `results[].category_id` | The unique identifier for the category. |\n| `results[].category_name` | The label of the trending product category. |\n| `results[].rank` | The current ranking position of the category based on trend momentum. |\n| `results[].click_growth_percent` | The percentage change in user clicks for the category. |\n| `results[].engagement_growth_percent` | The percentage change in overall user interactions for the category. |\n| `results[].save_growth_percent` | The percentage change in pin saves for the category. |\n| `results[].parent_category_names[]` | The names of the broader parent categories containing this category. |\n| `results[].related_keywords[]` | Search queries frequently associated with the category. |\n\n## Notes\n\n- The region parameter accepts US, CA, or GB+IE, defaulting to US if left empty.\n- Multiple age ranges and gender options can be supplied as comma-separated values.\n- Leaving age or gender parameters omitted returns data aggregated across all demographic groups.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/trending-product-categories",
+  "created_at": "2026-12-27T17:36:42.718Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "package-registry/docker-search",
+  "display_name": "Package Registry Docker Image Search",
+  "type": "api",
+  "vendor": "Package Registry",
+  "vendor_slug": "package-registry",
+  "description": "Search public Docker Hub images matching a keyword query. Returns repository details including pull counts, star ratings, and official image designations.",
+  "tags": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "package-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/package-registry/docker-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "postgres",
+        "description": "Search words such as http or json, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018)",
+    "formula_variables": [],
+    "reference_price": 0.018,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018
+      }
+    ]
+  },
+  "readme": "# Package Registry Docker Image Search API\n\nThis endpoint returns public Docker Hub container images matching a search term of up to 100 characters. Results include repository names, descriptions, download counts, and official verification status. Paged responses deliver up to 20 repositories per query.\n\n## Use cases\n\n- Locate official container images for databases and server runtimes.\n- Compare repository popularity using recorded pull counts and user star ratings.\n- Retrieve direct repository links and namespaces for automated container workflows.\n- Filter community images from verified official platform images.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/package-registry/docker-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"postgres\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words such as http or json, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"docker_search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.YH9KDR-7P13UJAotBdwiD3vZJMMx423mUVn_NtnsFrChL8hvP9jpkPAm37uB9FPa5WX8hPziaXtHQ2bWAE5UQs5CAMsaoLbleSmVJLTbz0gxX_ENyOyFLePPn4CN720UGgIqA8vsIVA9o-w032CgXVGzz...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"package_registry\",\n  \"results\": [\n    {\n      \"attribution\": \"Public repository metadata from Docker Hub v2 API (https://hub.docker.com/v2/).\",\n      \"collected_at\": \"2026-12-27T14:54:32+00:00\",\n      \"description\": \"The PostgreSQL object-relational database system provides reliability and data integrity.\",\n      \"is_automated\": false,\n      \"is_official\": true,\n      \"license\": \"Public-Registry-Metadata\",\n      \"namespace\": \"library\",\n      \"platform\": \"package_registry\",\n      \"pull_count\": 13566927698,\n      \"rank\": 1,\n      \"repository\": \"postgres\",\n      \"source\": \"docker_hub\",\n      \"star_count\": 15072,\n      \"total_count\": 53919,\n      \"url\": \"https://hub.docker.com/_/postgres\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].repository` | Full name and path of the repository on Docker Hub. |\n| `results[].namespace` | User account or organization namespace that owns the repository. |\n| `results[].is_official` | Boolean indicator showing whether the image is an official Docker repository. |\n| `results[].is_automated` | Boolean indicator showing whether the image builds automatically from a linked code repository. |\n| `results[].pull_count` | Total lifetime count of image downloads recorded for the repository. |\n| `results[].star_count` | Total number of stars given to the repository by users. |\n| `results[].description` | Text summary detailing the container image and its contents. |\n| `results[].url` | Direct URL to the repository web page on Docker Hub. |\n| `next_page_token` | Pagination string required to retrieve the subsequent page of search results. |\n\n## Notes\n\n- The keyword query accepts up to 100 characters.\n- Results contain up to 20 repositories per response page.\n- Leave page_token empty for the initial query, then supply next_page_token from the prior response to view subsequent pages.\n- The next_page_token field is absent on the final page of results.\n\n## Pricing\n\n$0.018 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/package-registry/docker-search",
+  "created_at": "2026-12-27T13:22:13.737Z"
+}

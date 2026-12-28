@@ -1,6 +1,6 @@
-# SandBase data APIs · `oriane/youtube-video-lookup` to `polymarket/activity`
+# SandBase data APIs · `leboncoin/search` to `mastodon/servers`
 
-Page 16 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-15.md) · [Next page](api-17.md)
+Page 16 of 30 · [All api ranges](../INDEX.md#api) · [Previous page](api-15.md) · [Next page](api-17.md)
 
 [Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call) · [Check free API quota](https://sandbaseai.github.io/cli/api-quota/) · [查询免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)
 
@@ -10,155 +10,155 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
-| [`oriane/youtube-video-lookup`](../models/oriane/youtube-video-lookup.md) | ~0.084 | sync | Resolve a canonical YouTube post/video URL against Oriane's index. |
-| [`overture-maps/place`](../models/overture-maps/place.md) | ~0.01 | sync | Refresh or resolve a known Overture place id; check whether a place still exists in the latest release. |
-| [`overture-maps/places-in-bbox`](../models/overture-maps/places-in-bbox.md) | ~0.01 | sync | Enumerate POIs in an area: every restaurant in a neighbourhood, all gas stations in a town, business listings across a… |
-| [`overture-maps/places-nearby`](../models/overture-maps/places-nearby.md) | ~0.01 | sync | Find businesses or POIs near a coordinate (coffee shops near a hotel, hospitals near an address, everything on a block). |
-| [`particle/advertising-co-occurrence`](../models/particle/advertising-co-occurrence.md) | ~0.05 | sync | Use for who a sponsor shares ad breaks with: the advertisers that buy the same inventory. |
-| [`particle/advertising-company`](../models/particle/advertising-company.md) | ~0.01 | sync | Use for the company record behind a sponsor, an entity or a companies/search hit. |
-| [`particle/advertising-company-overview`](../models/particle/advertising-company-overview.md) | ~0.05 | sync | Use for a company's podcast advertising footprint in one call, across all its brands. |
-| [`particle/advertising-company-placements`](../models/particle/advertising-company-placements.md) | ~0.05 | sync | Use for the feed of a company's actual ad reads, episode by episode, to read or audit them. |
-| [`particle/advertising-company-prospects`](../models/particle/advertising-company-prospects.md) | ~0.05 | sync | Use as a buy-side prospect list: where an advertiser could go next, with the shows it already buys as the reason. |
-| [`particle/advertising-company-shows`](../models/particle/advertising-company-shows.md) | ~0.05 | sync | Use for where a company advertises, ranked by volume, with the reads to sample. |
-| [`particle/advertising-episode`](../models/particle/advertising-episode.md) | ~0.05 | sync | Use for exactly who advertised in one episode, with the offer and where in the episode the read sits. |
-| [`particle/advertising-leaderboard`](../models/particle/advertising-leaderboard.md) | ~0.05 | sync | Use for the biggest podcast advertisers overall, in a period, or on one network. |
-| [`particle/advertising-leaderboard-preview`](../models/particle/advertising-leaderboard-preview.md) | ~0.05 | sync | Use for a quick read of who is spending most on podcasts this week and who is climbing. |
-| [`particle/advertising-publisher`](../models/particle/advertising-publisher.md) | ~0.05 | sync | Use for how a network is monetised and who buys across it. |
-| [`particle/advertising-publisher-shows`](../models/particle/advertising-publisher-shows.md) | ~0.05 | sync | Use for which of a network's shows carry the advertising. |
-| [`particle/advertising-publisher-sponsors`](../models/particle/advertising-publisher-sponsors.md) | ~0.05 | sync | Use for who buys a network, and which of them buy it as a bundle: sort by podcast_coverage with a minimum. |
-| [`particle/advertising-publishers-leaderboard`](../models/particle/advertising-publishers-leaderboard.md) | ~0.05 | sync | Use for which networks carry the most advertising, or monetise their catalogue most densely. |
-| [`particle/advertising-show`](../models/particle/advertising-show.md) | ~0.05 | sync | Use for who sponsors a show and how heavily it is monetised. |
-| [`particle/advertising-show-prospects`](../models/particle/advertising-show-prospects.md) | ~0.05 | sync | Use as a prospecting list for a show selling its own inventory: who buys shows like mine and has not bought me. |
-| [`particle/advertising-show-sponsors`](../models/particle/advertising-show-sponsors.md) | ~0.05 | sync | Use for every advertiser on one show with counts and recency, or one company's brands on it. |
-| [`particle/advertising-sponsor`](../models/particle/advertising-sponsor.md) | ~0.05 | sync | Use to find who is buying advertising, or to go from a sponsor back to the company paying for it. |
-| [`particle/advertising-sponsor-publishers`](../models/particle/advertising-sponsor-publishers.md) | ~0.05 | sync | Use to tell network buys from per-show buys: a sponsor at 60 to 100 percent coverage of several publishers is buying… |
-| [`particle/advertising-sponsor-segments`](../models/particle/advertising-sponsor-segments.md) | ~0.05 | sync | Use to read the actual ad reads for a sponsor, then podcasts/segment/transcript for the words of one. |
-| [`particle/advertising-sponsor-shows`](../models/particle/advertising-sponsor-shows.md) | ~0.05 | sync | Use for where an advertiser buys: the canonical footprint of one sponsor, or of a whole company across its brands. |
-| [`particle/advertising-sponsors`](../models/particle/advertising-sponsors.md) | ~0.05 | sync | Use to find a sponsor by name or by company and pick up its id. |
-| [`particle/advertising-sponsors-trending`](../models/particle/advertising-sponsors-trending.md) | ~0.05 | sync | Use for which advertisers are ramping podcast spend right now, by airdate. |
-| [`particle/advertising-timeseries`](../models/particle/advertising-timeseries.md) | ~0.05 | sync | Use for how an advertiser's podcast spend trends by week or month, optionally on one show or network, and its… |
-| [`particle/bias-publisher`](../models/particle/bias-publisher.md) | ~0.05 | sync | Use for a network's political profile as a whole: how political its catalogue is and which way it leans. |
-| [`particle/bias-publisher-shows`](../models/particle/bias-publisher-shows.md) | ~0.05 | sync | Use to list a network's shows by political lean, or only the ones in a bucket. |
-| [`particle/bias-publishers-by-bucket`](../models/particle/bias-publishers-by-bucket.md) | ~0.05 | sync | Use for which publishers carry the most shows of one lean: the flip of a publisher's own bias profile. |
-| [`particle/bias-publishers-leaderboard`](../models/particle/bias-publishers-leaderboard.md) | ~0.05 | sync | Use for which networks lean furthest left or right, are most political, or most ideologically diverse. |
-| [`particle/bias-show`](../models/particle/bias-show.md) | ~0.05 | sync | Use for where a show sits politically and why, with the evidence to quote. |
-| [`particle/charts-chart`](../models/particle/charts-chart.md) | ~0.1 | sync | Use for what podcasts are talking about most this week in one domain: the most-mentioned shows, films, games, teams or… |
-| [`particle/charts-list`](../models/particle/charts-list.md) | ~0.1 | sync | Use to see which charts exist (all, tv-series, movies, video-games, nfl, nba, guests and so on) and who leads each,… |
-| [`particle/companies-competitors`](../models/particle/companies-competitors.md) | ~0.05 | sync | Use for a company's competitive set with the reason each one is on it, before comparing their podcast presence or… |
-| [`particle/companies-external-links`](../models/particle/companies-external-links.md) | ~0.03 | sync | Use to get a company's handles, domain, CIK or ticker. |
-| [`particle/companies-people`](../models/particle/companies-people.md) | ~0.05 | sync | Use to find executives and role holders at a company, or the marketing, brand and partnerships contacts a sponsorship… |
-| [`particle/companies-products`](../models/particle/companies-products.md) | ~0.05 | sync | Use to see what a company sells, structured by segment and product line, for example to match an ad read's offer to a… |
-| [`particle/companies-search`](../models/particle/companies-search.md) | ~0.01 | sync | Use to resolve a company by name, ticker, domain, CIK or Wikidata QID to the slug every company capability takes. |
-| [`particle/entities-list`](../models/particle/entities-list.md) | ~0.01 | sync | Use for the most-discussed entities overall, in one show, or of one kind, or to fetch several entities by slug at once. |
-| [`particle/entities-lookup`](../models/particle/entities-lookup.md) | ~0.01 | sync | Use when you hold a LinkedIn slug, a handle, a domain, a ticker or a CIK and need the Particle person or company: the… |
-| [`particle/entities-mentions`](../models/particle/entities-mentions.md) | ~0.01 | sync | Use to resolve an entity slug to its record and its linked company or person. |
-| [`particle/entities-search`](../models/particle/entities-search.md) | ~0.01 | sync | Use to turn what someone typed into a specific person, company or entity and its slug, before asking what was said… |
-| [`particle/entities-topic`](../models/particle/entities-topic.md) | ~0.01 | sync | Use to place a topic in the taxonomy and see its neighbours. |
-| [`particle/entities-topics`](../models/particle/entities-topics.md) | ~0.03 | sync | Use to find the topic_id that podcasts/search, podcasts/list and the guest capabilities filter on. |
-| [`particle/entities-types`](../models/particle/entities-types.md) | ~0.03 | sync | Use to see what the type filter on entities/list can take. |
-| [`particle/people-external-links`](../models/particle/people-external-links.md) | ~0.03 | sync | Use to get a person's LinkedIn or social handles. |
-| [`particle/people-guest`](../models/particle/people-guest.md) | ~0.03 | sync | Use when the question is about someone as a podcast guest: how often they appear, where, and since when. |
-| [`particle/people-guest-appearances`](../models/particle/people-guest-appearances.md) | ~0.03 | sync | Use for where someone has appeared, episode by episode, to read what they said: take episode.id to podcasts/transcript… |
-| [`particle/people-guest-pitch-list`](../models/particle/people-guest-pitch-list.md) | ~0.05 | sync | Use to build a pitch list for a guest: the shows most like the ones that already booked them, with the venues to cite. |
-| [`particle/people-guest-shows`](../models/particle/people-guest-shows.md) | ~0.03 | sync | Use for the set of shows behind a guest rather than the episodes: which shows book them and how often. |
-| [`particle/people-guests`](../models/particle/people-guests.md) | ~0.03 | sync | Use to find guests by name, by show, by topic or by how often they appear, and pick up the person slug. |
-| [`particle/people-guests-trending`](../models/particle/people-guests-trending.md) | ~0.05 | sync | Use for who is doing the podcast circuit right now: a book launch, a product unveil, a news moment, or someone new. |
-| [`particle/people-profile`](../models/particle/people-profile.md) | ~0.01 | sync | Use to go from a name on an episode to the person: who they are, where they work and worked, and their profile links. |
-| [`particle/people-show-guests`](../models/particle/people-show-guests.md) | ~0.03 | sync | Use for who has been on a show and how often. |
-| [`particle/people-show-recommended-guests`](../models/particle/people-show-recommended-guests.md) | ~0.05 | sync | Use as a booking pipeline for a show: guests its peers chose that it has not had yet. |
-| [`particle/podcasts-clips`](../models/particle/podcasts-clips.md) | ~0.03 | sync | Use to browse quotable moments by show, speaker or kind. |
-| [`particle/podcasts-episode`](../models/particle/podcasts-episode.md) | ~0.01 | sync | Use episode.id from a search match to get the full record and, when available, its web URL or direct audio stream. |
-| [`particle/podcasts-episode-clips`](../models/particle/podcasts-episode-clips.md) | ~0.01 | sync | Use for the quotable moments of an episode as bounded, playable ranges with a kind and a speaker. |
-| [`particle/podcasts-episode-entities`](../models/particle/podcasts-episode-entities.md) | ~0.03 | sync | Use for what an episode was about in named things: the companies, people and products it discussed, ranked by salience. |
-| [`particle/podcasts-episode-related`](../models/particle/podcasts-episode-related.md) | ~0.03 | sync | Use for who else covered this: the same story or subject on other shows, optionally within a week of the episode. |
-| [`particle/podcasts-episode-segments`](../models/particle/podcasts-episode-segments.md) | ~0.03 | sync | Use to see the structure of an episode and pick the section to read: which time ranges are ads to skip, where the… |
-| [`particle/podcasts-episode-speakers`](../models/particle/podcasts-episode-speakers.md) | ~0.03 | sync | Use to find who was on an episode and in what role, with the person slug to follow into people/profile or people/guest. |
-| [`particle/podcasts-episode-topics`](../models/particle/podcasts-episode-topics.md) | ~0.03 | sync | Use to classify an episode by subject area, or to pick up a topic_id for filtering shows and episodes. |
-| [`particle/podcasts-episodes-feed`](../models/particle/podcasts-episodes-feed.md) | ~0.01 | sync | Use to poll for new episodes of a set of shows or topics as they are transcribed: a resumable, strictly ordered pull. |
-| [`particle/podcasts-episodes-list`](../models/particle/podcasts-episodes-list.md) | ~0.01 | sync | Use for episode-level filtering without dialogue: every episode a person spoke on, every episode featuring a company,… |
-| [`particle/podcasts-episodes-lookup`](../models/particle/podcasts-episodes-lookup.md) | ~0.01 | sync | Use when you hold a Spotify or Apple Podcasts episode link, a platform episode id, or an RSS guid and need the… |
-| [`particle/podcasts-episodes-search`](../models/particle/podcasts-episodes-search.md) | ~0.03 | sync | Use to find podcast episodes and conversations that discussed a topic, such as podcast conversations about AI agents,… |
-| [`particle/podcasts-episodes-timeseries`](../models/particle/podcasts-episodes-timeseries.md) | ~0.01 | sync | Use for a trend rather than a list: how often a person appeared by month, how a show's output changed, how many… |
-| [`particle/podcasts-list`](../models/particle/podcasts-list.md) | ~0.01 | sync | Use to browse shows by attribute rather than by name: a topic, a language, a brand-suitability tier, a length band, a… |
-| [`particle/podcasts-lookup`](../models/particle/podcasts-lookup.md) | ~0.01 | sync | Use when you already hold an Apple collection id, Spotify show id, YouTube channel id or RSS feed URL and need the… |
-| [`particle/podcasts-mentions`](../models/particle/podcasts-mentions.md) | ~0.03 | sync | Use for every line of dialogue about one person or company across podcasts: the read-everything-about-X call. |
-| [`particle/podcasts-mentions-timeseries`](../models/particle/podcasts-mentions-timeseries.md) | ~0.03 | sync | Use for how mentions of a person or company trend by day, week or month, optionally within one show or network. |
-| [`particle/podcasts-publisher`](../models/particle/podcasts-publisher.md) | ~0.03 | sync | Use to go from a show's publisher reference to the network record. |
-| [`particle/podcasts-publisher-shows`](../models/particle/podcasts-publisher-shows.md) | ~0.03 | sync | Use to walk a network's catalogue by audience. |
-| [`particle/podcasts-publishers`](../models/particle/podcasts-publishers.md) | ~0.03 | sync | Use to find a network's slug by name before asking about its shows, advertising, bias or suitability. |
-| [`particle/podcasts-search`](../models/particle/podcasts-search.md) | ~0.01 | sync | Use to turn a show name into its slug and record. |
-| [`particle/podcasts-segments`](../models/particle/podcasts-segments.md) | ~0.01 | sync | Use to pull one kind of section across a show: every interview, every ad read, every topic discussion in a date range. |
-| [`particle/podcasts-show`](../models/particle/podcasts-show.md) | ~0.01 | sync | Use when a search or an episode record gave you a podcast id and the full show record is needed, including the… |
-| [`particle/podcasts-show-episodes`](../models/particle/podcasts-show-episodes.md) | ~0.03 | sync | Use to get from a show to its episodes and their ids: the latest episode, an episode by title, or the run of episodes… |
-| [`particle/podcasts-show-external-links`](../models/particle/podcasts-show-external-links.md) | ~0.03 | sync | Use to get a show's Apple, Spotify or YouTube ids and links, its social handles, or its website. |
-| [`particle/podcasts-show-format`](../models/particle/podcasts-show-format.md) | ~0.03 | sync | Use for the exact rates and distributions behind a show's format: how often it has guests, how long episodes run, how… |
-| [`particle/podcasts-show-mentions`](../models/particle/podcasts-show-mentions.md) | ~0.03 | sync | Use for how much one show talks about a person or company: an episode-level roll-up inside one podcast. |
-| [`particle/podcasts-show-ratings`](../models/particle/podcasts-show-ratings.md) | ~0.01 | sync | Use to read what listeners wrote about a show. |
-| [`particle/podcasts-show-ratings-summary`](../models/particle/podcasts-show-ratings-summary.md) | ~0.03 | sync | Use for a show's average rating and count per storefront, plus the combined figure and what recent reviews say in… |
-| [`particle/podcasts-show-related`](../models/particle/podcasts-show-related.md) | ~0.03 | sync | Use for shows like this one: competitive sets, a listener's next show, or the peer set a sponsor or guest pitch cites. |
-| [`particle/podcasts-topics`](../models/particle/podcasts-topics.md) | ~0.03 | sync | Use to see which subject areas have the most shows. |
-| [`particle/podcasts-transcript`](../models/particle/podcasts-transcript.md) | ~0.03 | sync | Use to read a whole episode rather than the excerpt a search returned. |
-| [`particle/podcasts-transcript-mentions`](../models/particle/podcasts-transcript-mentions.md) | ~0.03 | sync | Use to see exactly where and how a company, person or product was discussed within one episode, with the dialogue… |
-| [`particle/podcasts-transcript-preview`](../models/particle/podcasts-transcript-preview.md) | ~0.03 | sync | Use to read what was being said at a timestamp, or the opening of an episode, at a fifth of the full transcript's price. |
-| [`particle/rankings-categories`](../models/particle/rankings-categories.md) | ~0.03 | sync | Use to find the category_slug the chart capabilities take. |
-| [`particle/rankings-charts`](../models/particle/rankings-charts.md) | ~0.05 | sync | Use for today's chart: the US Apple overall top podcasts with no arguments, or a country and category. |
-| [`particle/rankings-countries`](../models/particle/rankings-countries.md) | ~0.03 | sync | Use to find the country codes the chart capabilities take. |
-| [`particle/rankings-history`](../models/particle/rankings-history.md) | ~0.05 | sync | Use for how a chart looked on past days, or how one show moved within it. |
-| [`particle/rankings-movers`](../models/particle/rankings-movers.md) | ~0.05 | sync | Use for what debuted, climbed, fell or dropped off a chart since yesterday or over a window. |
-| [`particle/rankings-show`](../models/particle/rankings-show.md) | ~0.05 | sync | Use for where a show charts today, everywhere it charts. |
-| [`particle/rankings-show-history`](../models/particle/rankings-show-history.md) | ~0.05 | sync | Use for a show's chart trajectory over time. |
-| [`particle/rankings-show-summary`](../models/particle/rankings-show-summary.md) | ~0.05 | sync | Use for how big a show is on the charts in one call: its best rank and how widely it charts. |
-| [`particle/rankings-sources`](../models/particle/rankings-sources.md) | ~0.03 | sync | Use to check which chart sources exist and how fresh the snapshot is. |
-| [`particle/suitability-category-publishers`](../models/particle/suitability-category-publishers.md) | ~0.05 | sync | Use to pivot on one category for a regulated or family brand: which networks carry the most, or least, alcohol,… |
-| [`particle/suitability-guest`](../models/particle/suitability-guest.md) | ~0.05 | sync | Use for what kind of shows a guest tends to appear on, in brand-safety terms. |
-| [`particle/suitability-publisher`](../models/particle/suitability-publisher.md) | ~0.05 | sync | Use for how brand-safe a network's catalogue is as a whole and where its exposure sits. |
-| [`particle/suitability-publisher-shows`](../models/particle/suitability-publisher-shows.md) | ~0.05 | sync | Use to build an inclusion or exclusion list inside one network: its shows by tier, or the ones exposed in a category. |
-| [`particle/suitability-publishers-leaderboard`](../models/particle/suitability-publishers-leaderboard.md) | ~0.05 | sync | Use for the safest or riskiest networks to buy, or the most broadly placeable. |
-| [`particle/suitability-show`](../models/particle/suitability-show.md) | ~0.05 | sync | Use for whether a show is safe to advertise on and in which categories it is exposed, with the evidence. |
-| [`patreon/explore`](../models/patreon/explore.md) | 0.002084–0.006252 | sync | List ranked creators within a specific Patreon directory category. Requires a category identifier such as podcasts or… |
-| [`patreon/profile`](../models/patreon/profile.md) | 0.002084 | sync | Look up public Patreon creator profile details using a creator handle, username slug, or profile URL. |
-| [`patreon/search`](../models/patreon/search.md) | 0.036–0.108 | sync | Search for Patreon profiles by keyword to retrieve public account metadata, patron totals, and post counts. |
-| [`patreon/user-posts`](../models/patreon/user-posts.md) | 0.002084–0.006252 | sync | List public posts and engagement statistics for a Patreon creator using their profile handle or vanity URL. |
-| [`perplexity/search`](../models/perplexity/search.md) | ~0.002 | sync | Ask Perplexity a web-grounded question and receive an answer with source citations. |
-| [`pexels/search-photos`](../models/pexels/search-photos.md) | ~0.0066 | sync | Search Pexels for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the… |
-| [`pinduoduo/categories`](../models/pinduoduo/categories.md) | 0.0045 | sync | List Pinduoduo product categories arranged in a flattened three-level hierarchy. Filter by a top-level category… |
-| [`pinduoduo/category-products`](../models/pinduoduo/category-products.md) | 0.008334 | sync | List Pinduoduo products within a designated category, returning pricing tiers, sales metrics, and merchant details. |
-| [`pinduoduo/channel-feed`](../models/pinduoduo/channel-feed.md) | 0.045 | sync | List product listings from a specific Pinduoduo channel section using its channel identifier. Returns paginated… |
-| [`pinduoduo/channels`](../models/pinduoduo/channels.md) | 0.0045 | sync | List navigation sections and subsection hierarchies across Pinduoduo channels with an optional result limit. |
-| [`pinduoduo/flash-sales`](../models/pinduoduo/flash-sales.md) | 0.045 | sync | List active limited-time flash sale products from Pinduoduo with an optional result count limit. |
-| [`pinduoduo/home-feed`](../models/pinduoduo/home-feed.md) | 0.015 | sync | List products featured on the standard Pinduoduo mobile home page using page tokens for pagination. |
-| [`pinduoduo/live-ranking`](../models/pinduoduo/live-ranking.md) | 0.045 | sync | List currently active broadcast rooms on the Pinduoduo live channel with viewer metrics and shop identifiers. |
-| [`pinduoduo/product-detail`](../models/pinduoduo/product-detail.md) | 0.008334 | sync | Retrieve detailed product information, pricing tiers, stock levels, and SKU specifications from Pinduoduo using a… |
-| [`pinduoduo/reviews`](../models/pinduoduo/reviews.md) | 0.025001 | sync | List buyer reviews for a specific Pinduoduo product by product ID or product URL, with options to filter by review… |
-| [`pinduoduo/search`](../models/pinduoduo/search.md) | 0.008334 | sync | Search for products on Pinduoduo by keyword and retrieve product listings with pricing, sales estimates, and shop… |
-| [`pinduoduo/search-suggest`](../models/pinduoduo/search-suggest.md) | 0.0045 | sync | Get search autocomplete suggestions and trending query tags from Pinduoduo for a given text prefix. |
-| [`pinduoduo/selection-categories`](../models/pinduoduo/selection-categories.md) | 0.0045 | sync | List Pinduoduo selection categories and promotional classifications across multiple tiers, with an optional record… |
-| [`pinduoduo/shop-info`](../models/pinduoduo/shop-info.md) | 0.009 | sync | Retrieve profile information, follower counts, sales volume labels, and category catalogs for a Pinduoduo shop using… |
-| [`pinduoduo/shop-products`](../models/pinduoduo/shop-products.md) | 0.008334 | sync | Lists products on sale from a specific Pinduoduo shop using its shop ID or store URL. |
-| [`pinduoduo/subsidy-check`](../models/pinduoduo/subsidy-check.md) | 0.009 | sync | Look up whether specific Pinduoduo products participate in the Ten Billion Subsidy programme using product IDs or… |
-| [`pinduoduo/subsidy-products`](../models/pinduoduo/subsidy-products.md) | 0.045 | sync | List products featured in the Pinduoduo Ten Billion Subsidy section with optional item truncation. Accepts an optional… |
-| [`pinduoduo/trending-searches`](../models/pinduoduo/trending-searches.md) | 0.0045 | sync | List the trending search keywords displayed under the Pinduoduo search box along with their ranking and search box… |
-| [`pinterest/board`](../models/pinterest/board.md) | 0.018 / call | sync | Returns a paginated list of pins from a specified Pinterest board URL, including pin metadata, images, and aggregated… |
-| [`pinterest/pin`](../models/pinterest/pin.md) | 0.018 / call | sync | Returns detailed information for a single Pinterest pin using its page URL. Supports an optional setting to return a… |
-| [`pinterest/search`](../models/pinterest/search.md) | 0.018 / call | sync | Search Pinterest pins by keyword and get pin IDs, URLs, titles, descriptions and images, with cursor pagination. |
-| [`pinterest/user-boards`](../models/pinterest/user-boards.md) | 0.018 / call | sync | Get a Pinterest user's boards by username: board name, URL, description, pin and follower counts, cover images and… |
-| [`pipixia/app/hashtag-detail`](../models/pipixia/app/hashtag-detail.md) | 0.001 / call | sync | Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier. |
-| [`pipixia/app/hashtag-post-list`](../models/pipixia/app/hashtag-post-list.md) | 0.001 / call | sync | Returns a list of posts associated with a specific hashtag on Pipixia. Filter by hashtag identifier, sort options, and… |
-| [`pipixia/app/home-feed`](../models/pipixia/app/home-feed.md) | 0.001 / call (free quota) | sync | Returns recommended posts from the Pipixia home feed. Supports cursor-based pagination to browse subsequent pages of… |
-| [`pipixia/app/home-short-drama-feed`](../models/pipixia/app/home-short-drama-feed.md) | 0.001 / call | sync | Returns short drama and novel recommendations from the Pipixia home feed. Supports pagination to browse through items… |
-| [`pipixia/app/hot-search-board-detail`](../models/pipixia/app/hot-search-board-detail.md) | 0.001 / call | sync | Returns detailed items from a Pipixia hot search board, including item identifiers, like metrics, and highlighted… |
-| [`pipixia/app/hot-search-board-list`](../models/pipixia/app/hot-search-board-list.md) | 0.001 / call (free quota) | sync | Get the Pipixia hot search boards: trending posts with daily likes and top comments. |
-| [`pipixia/app/hot-search-words`](../models/pipixia/app/hot-search-words.md) | 0.001 / call | sync | Returns the current list of trending search keywords from Pipixia. Helps track popular search topics and user query… |
-| [`pipixia/app/increase-post-view-count`](../models/pipixia/app/increase-post-view-count.md) | 0.001 / call | sync | Registers an increment for a Pipixia post view count using the specified cell ID. Returns a status code along with a… |
-| [`pipixia/app/post-comment-list`](../models/pipixia/app/post-comment-list.md) | 0.001 / call | sync | Returns comments for a Pipixia post using its video identifier. Supports cursor-based pagination and cell type… |
-| [`pipixia/app/post-detail`](../models/pipixia/app/post-detail.md) | 0.001 / call (free quota) | sync | Returns detailed data for a Pipixia post, including video and photo content, using a specific post identifier and… |
-| [`pipixia/app/post-statistics`](../models/pipixia/app/post-statistics.md) | 0.001 / call | sync | Returns engagement metrics and statistics for a single Pipixia post using its identifier. Includes figures such as… |
-| [`pipixia/app/search`](../models/pipixia/app/search.md) | 0.001 / call (free quota) | sync | Search Pipixia (ByteDance humor community) by keyword across posts, videos, images, users and hashtags. |
-| [`pipixia/app/short-url`](../models/pipixia/app/short-url.md) | 0.001 / call | sync | Returns a shortened link for a specified web address. Takes an original web link as input and converts it into a… |
-| [`pipixia/app/user-follower-list`](../models/pipixia/app/user-follower-list.md) | 0.001 / call | sync | Returns a list of followers for a specified Pipixia user account. Supports pagination through cursor tokens to… |
-| [`pipixia/app/user-following-list`](../models/pipixia/app/user-following-list.md) | 0.001 / call | sync | Retrieves the list of accounts followed by a specified Pipixia user. Returns profile summaries and engagement… |
-| [`pipixia/app/user-info`](../models/pipixia/app/user-info.md) | 0.001 / call | sync | Retrieves public profile details for a Pipixia user, including avatar image URLs. Takes a user identifier obtained… |
-| [`pipixia/app/user-post-list`](../models/pipixia/app/user-post-list.md) | 0.001 / call | sync | Returns a list of posts, including videos and photos, for a specified user profile. Supports pagination via cursor and… |
-| [`polymarket/activity`](../models/polymarket/activity.md) | 0.012 / call | sync | A wallet's activity feed: trades, splits, merges, redemptions, rewards and conversions, with time-range and type… |
+| [`leboncoin/search`](../models/leboncoin/search.md) | ~0.004 | sync | Finding second-hand goods, used cars, homes to buy or rent, commercial premises or businesses for sale in France,… |
+| [`lemmy/comment-detail`](../models/lemmy/comment-detail.md) | 0.001 | sync | Get metadata and content for a single Lemmy comment using its ID or link. Returns the comment text, vote scores, reply… |
+| [`lemmy/comment-replies`](../models/lemmy/comment-replies.md) | 0.004791 | sync | Get a Lemmy comment and its nested replies up to eight levels deep using a comment ID or link. |
+| [`lemmy/comments`](../models/lemmy/comments.md) | 0.002084–0.04168 | sync | List comments from posts within a specified Lemmy community. It accepts a community name and optional parameters for… |
+| [`lemmy/communities`](../models/lemmy/communities.md) | 0.006 | sync | List communities discovered or hosted by a Lemmy instance with engagement statistics and metadata. Filter by scope and… |
+| [`lemmy/community`](../models/lemmy/community.md) | 0.002084–0.02084 | sync | List posts from a specified Lemmy community with sorting and pagination options. Accepts community names or… |
+| [`lemmy/community-detail`](../models/lemmy/community-detail.md) | 0.001 | sync | Look up metadata, membership stats, and moderation rosters for a specific Lemmy community using its handle and server… |
+| [`lemmy/federated-instances`](../models/lemmy/federated-instances.md) | 0.012605 | sync | List the servers that a Lemmy instance links to or blocks, with filtering options for domain keywords. |
+| [`lemmy/feed`](../models/lemmy/feed.md) | 0.002084–0.01042 | sync | List posts from a Lemmy instance feed with options to filter by sort order and score time window. |
+| [`lemmy/post-comments`](../models/lemmy/post-comments.md) | 0.004188 | sync | List comments on a specific Lemmy post, including replies, author profiles, and vote counts. Requires a post ID or… |
+| [`lemmy/post-detail`](../models/lemmy/post-detail.md) | 0.001 | sync | Get detailed information about an individual Lemmy post, including vote counts, community data, author metadata, and… |
+| [`lemmy/profile`](../models/lemmy/profile.md) | 0.001 | sync | Look up account metadata for a Lemmy user, including bio, activity counts, and recent posts and comments. Requires a… |
+| [`lemmy/search`](../models/lemmy/search.md) | 0.002084–0.02084 | sync | Search Lemmy posts across federated instances by keyword. Returns matching posts with engagement metrics, community… |
+| [`lemmy/user-comments`](../models/lemmy/user-comments.md) | 0.004188 | sync | List comments submitted by a specified Lemmy user across federated communities. Takes a username with its server or a… |
+| [`lemmy/user-posts`](../models/lemmy/user-posts.md) | 0.006 | sync | List submissions submitted by a specific Lemmy user across federated instances. Accepts a username or profile URL and… |
+| [`lemon8/app/discover-banners`](../models/lemon8/app/discover-banners.md) | 0.001 / call | sync | Returns the current promotional and featured banners displayed on the Lemon8 discover page. Applications can use this… |
+| [`lemon8/app/discover-tab`](../models/lemon8/app/discover-tab.md) | 0.001 / call | sync | Returns the main content featured on the Lemon8 discover tab. Retrieve trending recommendations and highlighted posts… |
+| [`lemon8/app/discover-tab-information-tabs`](../models/lemon8/app/discover-tab-information-tabs.md) | 0.001 / call | sync | Returns the Editor's Picks and discover tab information from the Lemon8 mobile app. Use this endpoint to inspect… |
+| [`lemon8/app/hot-search-keywords`](../models/lemon8/app/hot-search-keywords.md) | 0.001 / call | sync | Returns trending search keywords and topics currently popular on Lemon8. Call this endpoint to track real-time user… |
+| [`lemon8/app/item-id`](../models/lemon8/app/item-id.md) | 0.001 / call | sync | Resolves a Lemon8 share URL into its canonical post ID. Accepts both long and short sharing links copied from the web… |
+| [`lemon8/app/item-ids`](../models/lemon8/app/item-ids.md) | 0.001 / call | sync | Batch resolves Lemon8 post IDs from shared URLs. Accepts an array of share links and returns corresponding post IDs… |
+| [`lemon8/app/post-comment-list`](../models/lemon8/app/post-comment-list.md) | 0.001 / call (free quota) | sync | Retrieves the list of comments for a specific Lemon8 post. Requires the post item ID, group ID, and media ID with… |
+| [`lemon8/app/post-detail`](../models/lemon8/app/post-detail.md) | 0.001 / call | sync | Returns detailed information for a specified Lemon8 post using its unique post ID. Retrieve post metadata and content… |
+| [`lemon8/app/search`](../models/lemon8/app/search.md) | 0.001 / call (free quota) | sync | Search Lemon8 posts and users by keyword: post titles, content, authors, images and engagement, with Top and other… |
+| [`lemon8/app/topic-info`](../models/lemon8/app/topic-info.md) | 0.001 / call | sync | Returns detailed information and background visual assets for a specific Lemon8 topic using its unique forum identifier. |
+| [`lemon8/app/topic-post-list`](../models/lemon8/app/topic-post-list.md) | 0.001 / call (free quota) | sync | Returns posts under a specific topic or hashtag on Lemon8. Requires the topic category ID, category parameter, and… |
+| [`lemon8/app/user-follower-list`](../models/lemon8/app/user-follower-list.md) | 0.001 / call | sync | Returns the followers list for a specified Lemon8 user. Accepts a user identifier and an optional pagination cursor to… |
+| [`lemon8/app/user-following-list`](../models/lemon8/app/user-following-list.md) | 0.001 / call | sync | Returns the list of accounts followed by a specified Lemon8 user. Accepts a user identifier and supports cursor-based… |
+| [`lemon8/app/user-id`](../models/lemon8/app/user-id.md) | 0.001 / call | sync | Returns a Lemon8 user ID extracted from a user profile share link. Input supports long or short sharing URLs copied… |
+| [`lemon8/app/user-ids`](../models/lemon8/app/user-ids.md) | 0.001 / call | sync | Resolves Lemon8 user identifiers in batch from shared profile links. Accepts an array of up to 10 share links per… |
+| [`lemon8/app/user-profile`](../models/lemon8/app/user-profile.md) | 0.001 / call | sync | Returns profile information for a specified Lemon8 user. The query requires a unique user identifier. |
+| [`levels-fyi/company-benefits`](../models/levels-fyi/company-benefits.md) | 0.01 / call | async | Retrieve benefits and perks data for a specific company including benefit categories, descriptions, field values, and… |
+| [`levels-fyi/company-overview`](../models/levels-fyi/company-overview.md) | 0.01 / call | async | Retrieve a company profile overview including full company details (name, description, industry, ticker, HQ location,… |
+| [`levels-fyi/h1b-salaries`](../models/levels-fyi/h1b-salaries.md) | 0.01 / call | async | Retrieve paginated H-1B visa salary records for a given year, sorted by date descending. Each record includes company,… |
+| [`levels-fyi/internship-salaries`](../models/levels-fyi/internship-salaries.md) | 0.01 / call | async | Retrieve internship salary data across all companies. Returns the full dataset including monthly and hourly pay,… |
+| [`levels-fyi/job-families`](../models/levels-fyi/job-families.md) | 0.01 / call | async | Retrieve the full directory of job titles and families organized as a flat list. Each job family includes slug, name,… |
+| [`levels-fyi/jobs`](../models/levels-fyi/jobs.md) | ~0.00085 | sync | Search Levels.fyi job listings by title or keyword and get each job with its salary range and estimated total… |
+| [`levels-fyi/popular-companies`](../models/levels-fyi/popular-companies.md) | 0.01 / call | async | Retrieve a list of popular companies from the Levels.fyi directory with their slugs and salary page URLs. Returns… |
+| [`levels-fyi/salary-summary-md`](../models/levels-fyi/salary-summary-md.md) | 0.01 / call | async | Retrieve an aggregate salary summary in Markdown format for a given company and optional job family. Includes median… |
+| [`linkedin/ad`](../models/linkedin/ad.md) | ~0.0012 | sync | Look up a single LinkedIn Ad Library ad by URL and get the advertiser, headline, creative text, format, CTA,… |
+| [`linkedin/ads`](../models/linkedin/ads.md) | ~0.0331 | sync | Search the LinkedIn Ad Library by search URL and list the matching ads (advertiser, creative text, format). |
+| [`linkedin/ads-search`](../models/linkedin/ads-search.md) | ~0.0012 | sync | Search the LinkedIn Ad Library by company or keyword and list matching ads (advertiser, headline, creative text,… |
+| [`linkedin/article`](../models/linkedin/article.md) | ~0.00569 | sync | Read a public LinkedIn article or newsletter issue by URL, including its full body text, author, publication time, and… |
+| [`linkedin/comment-reactions`](../models/linkedin/comment-reactions.md) | ~0.0026 | sync | List who reacted to a comment on a LinkedIn post - reactor name, profile URL, job title, and reaction type, 100 per… |
+| [`linkedin/comment-replies`](../models/linkedin/comment-replies.md) | ~0.0026 | sync | List up to the 10 newest replies to a comment on a LinkedIn post - reply text, replier name/URL/job title, timestamps,… |
+| [`linkedin/company`](../models/linkedin/company.md) | ~0.0011 | sync | Fetch a full LinkedIn company page by URL: name, description, industry, employee count and range, follower count,… |
+| [`linkedin/company-employees`](../models/linkedin/company-employees.md) | ~0.006 | sync | List the employees of a LinkedIn company by name or company URL, with optional job-title filtering. |
+| [`linkedin/company-posts`](../models/linkedin/company-posts.md) | ~0.0029 | sync | List a LinkedIn company page's recent posts by URL: full text, canonical link, publish date, author, engagement counts… |
+| [`linkedin/company-posts-thin`](../models/linkedin/company-posts-thin.md) | ~0.0012 | sync | Post text and link only. No engagement counts, author details, media, or reaction breakdown - for those use… |
+| [`linkedin/company-thin`](../models/linkedin/company-thin.md) | ~0.001 | sync | Basic company: name, description, employee count, industry, logo, website, tagline. No follower count, founded year,… |
+| [`linkedin/followers`](../models/linkedin/followers.md) | 0.001 | sync | Look up the total follower count and profile metadata for a LinkedIn personal profile or company page using an account… |
+| [`linkedin/group`](../models/linkedin/group.md) | ~0.0013 | sync | Fetch one LinkedIn group by URL or id: name, description, rules, member count, logo and cover image, creation date,… |
+| [`linkedin/group-posts`](../models/linkedin/group-posts.md) | ~0.0026 | sync | List the posts in a LinkedIn group by group URL, newest first: full text, canonical link, publish date, author,… |
+| [`linkedin/jobs`](../models/linkedin/jobs.md) | ~0.0195 | sync | Search LinkedIn job listings by title and location - full records with description, salary, applicant count,… |
+| [`linkedin/jobs-thin`](../models/linkedin/jobs-thin.md) | ~0.00066 | sync | Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority -… |
+| [`linkedin/post`](../models/linkedin/post.md) | ~0.0008 | sync | Fetch a single LinkedIn post or article by URL (title, text, author, like and comment counts, publish date). |
+| [`linkedin/post-comments`](../models/linkedin/post-comments.md) | ~0.0029 | sync | List comments on a LinkedIn post - full text, commenter name/URL/job title, timestamps, and engagement. |
+| [`linkedin/post-reactions`](../models/linkedin/post-reactions.md) | ~0.0029 | sync | List who reacted to a LinkedIn post - reactor name, profile URL, job title, and reaction type. Lead-gen grade. |
+| [`linkedin/post-transcript`](../models/linkedin/post-transcript.md) | ~0.0012 | sync | Get the spoken transcript of a LinkedIn video post by URL. |
+| [`linkedin/profile-comments`](../models/linkedin/profile-comments.md) | ~0.0029 | sync | List the comments a LinkedIn member has left on other people's posts - the comment text, its permalink and timestamp,… |
+| [`linkedin/profile-posts-full`](../models/linkedin/profile-posts-full.md) | ~0.005 | sync | Fetch recent public LinkedIn profile posts with enriched author, engagement, article, newsletter, media, annotation,… |
+| [`linkedin/profile-posts-thin`](../models/linkedin/profile-posts-thin.md) | ~0.005 | sync | Fetch recent public LinkedIn profile posts with portable identity, author, engagement, article, image, video, and… |
+| [`linkedin/profile-reactions`](../models/linkedin/profile-reactions.md) | ~0.0029 | sync | List the posts a LinkedIn member has reacted to - the reaction, its timestamp, and the full post it was made on with… |
+| [`linkedin/search-companies`](../models/linkedin/search-companies.md) | ~0.005 | sync | Search LinkedIn companies by keyword with optional location filtering, returning normalized company records. |
+| [`linkedin/search-groups`](../models/linkedin/search-groups.md) | ~0.0013 | sync | Search LinkedIn groups by keyword, 10 per page: group name, URL, member count, summary, and logo. |
+| [`linkedin/search-leads`](../models/linkedin/search-leads.md) | ~0.07 | sync | LinkedIn lead search with Sales Navigator's search and filters: one call returns a page of up to 25 people matching a… |
+| [`linkedin/search-posts`](../models/linkedin/search-posts.md) | ~0.0012 | sync | Search public LinkedIn posts by keyword (text, link, publish date). Results come from search-engine matches over… |
+| [`linkedin/search-posts-full`](../models/linkedin/search-posts-full.md) | ~0.004 | sync | Search public LinkedIn posts with rich author, engagement, attachment, and poll details. |
+| [`linkedin/search-profiles`](../models/linkedin/search-profiles.md) | ~0.198 | sync | Search LinkedIn profiles by keyword with optional location and job-title filters. Each match returns a full profile… |
+| [`linkedin/search-profiles-thin`](../models/linkedin/search-profiles-thin.md) | ~0.036 | sync | Cheap people search: name/handle, headline, VANITY profile URL, location. No full profile or email - for full profiles… |
+| [`linkedin/user-detail`](../models/linkedin/user-detail.md) | 0.028571 / call | sync | Get a LinkedIn profile by username, including documented core profile fields such as name and headline. Use it to… |
+| [`linkedin/web-v2/company-posts`](../models/linkedin/web-v2/company-posts.md) | 0.05 / call | sync | Returns posts from a LinkedIn organization page using the company URL. Supports ordering by top or recent posts and… |
+| [`linkedin/web-v2/company-profile`](../models/linkedin/web-v2/company-profile.md) | 0.008 / call | sync | Returns LinkedIn company profile details, including affiliated organizations, using a direct company page URL. |
+| [`linkedin/web-v2/job-detail`](../models/linkedin/web-v2/job-detail.md) | 0.05 / call | sync | Returns detailed information for a specific LinkedIn job posting via its URL. Allows optional inclusion of required… |
+| [`linkedin/web-v2/post-comments`](../models/linkedin/web-v2/post-comments.md) | 0.05 / call | sync | Returns comments for a specific LinkedIn post using its activity URN. Supports filtering by share URN, sorting by… |
+| [`linkedin/web-v2/post-detail`](../models/linkedin/web-v2/post-detail.md) | 0.008 / call | sync | Returns content and metadata for a LinkedIn post or article using its web address. Works with both standard post and… |
+| [`linkedin/web-v2/user-posts`](../models/linkedin/web-v2/user-posts.md) | 0.05 / call | sync | Retrieves a member's posts, commented posts, or reacted posts using their profile URL. Supports filtering by activity… |
+| [`linkedin/web-v2/user-profile`](../models/linkedin/web-v2/user-profile.md) | 0.008 / call | sync | Retrieves public profile details for a LinkedIn member. Input the full profile link to look up member information. |
+| [`linktree/profile`](../models/linktree/profile.md) | ~0.0011 | sync | Get a public Linktree page by URL: title, bio, picture, contact email, linked social accounts, and every link card… |
+| [`lmarena/list-available-models`](../models/lmarena/list-available-models.md) | 0.01 / call | async | List all models available for direct interaction on LMArena, including their capabilities (input/output modalities),… |
+| [`lobsters/active-stories`](../models/lobsters/active-stories.md) | 0.045 | sync | List active stories from Lobsters sorted by recent comments. Accepts an optional pagination token to retrieve… |
+| [`lobsters/comments`](../models/lobsters/comments.md) | 0.001188 | sync | Get all comments from a Lobsters story in page order using a story URL or short code. |
+| [`lobsters/domain-stories`](../models/lobsters/domain-stories.md) | 0.045 | sync | List Lobsters stories linking to a specific web domain, ordered from newest to oldest. |
+| [`lobsters/latest-posts`](../models/lobsters/latest-posts.md) | 0.001188 | sync | List recent story submissions from the Lobsters newest feed in chronological site order using optional pagination… |
+| [`lobsters/post-detail`](../models/lobsters/post-detail.md) | 0.001188 | sync | Get metadata, scores, tags, and external links for a single Lobsters story using its URL or short code. |
+| [`lobsters/profile`](../models/lobsters/profile.md) | 0.001188 | sync | Get public profile information for a Lobsters user using their username or profile URL. |
+| [`lobsters/tag-posts`](../models/lobsters/tag-posts.md) | 0.001188 | sync | List stories from Lobsters assigned to a specific tag in site display order. Requires a tag name and supports… |
+| [`lobsters/tags`](../models/lobsters/tags.md) | 0.0045 | sync | List all topic tags on Lobsters with metadata including descriptions, categories, and permission flags. An optional… |
+| [`lobsters/trending`](../models/lobsters/trending.md) | 0.001188 | sync | List hot stories from the Lobsters front page in current site order using an optional pagination token. |
+| [`loopnet/broker-profile`](../models/loopnet/broker-profile.md) | 0.03 / call | async | Get broker profile and contact information including phone numbers, company name, and professional designations. The… |
+| [`lowendtalk/category-posts`](../models/lowendtalk/category-posts.md) | 0.001188–0.00594 | sync | List recent discussions from a specific LowEndTalk category slug. Returns opening post contents, author usernames,… |
+| [`lowendtalk/comments`](../models/lowendtalk/comments.md) | 0.001188 | sync | List comments from a LowEndTalk discussion using a thread link or discussion ID. |
+| [`lowendtalk/latest-posts`](../models/lowendtalk/latest-posts.md) | 0.001188–0.00594 | sync | List recent discussions from LowEndTalk with opening post text, categories, and author details using optional… |
+| [`lowendtalk/post-detail`](../models/lowendtalk/post-detail.md) | 0.001188 | sync | Get the title, opening post content, author, and timestamp of a LowEndTalk discussion by URL or discussion ID. |
+| [`lowes/search`](../models/lowes/search.md) | 0.01 / call | sync | Search product listings across Lowes.com using search queries, location constraints, and category filters. Returns… |
+| [`makerworld/get-maker`](../models/makerworld/get-maker.md) | ~0.01 | sync | When a design card or search result gave you a maker uid. |
+| [`makerworld/get-model`](../models/makerworld/get-model.md) | ~0.01 | sync | After search_models, related_models or list_category returned a design id, or when the user pastes a… |
+| [`makerworld/get-model-reviews`](../models/makerworld/get-model-reviews.md) | ~0.01 | sync | After get_model, to read what makers who printed the model report. |
+| [`makerworld/list-category`](../models/makerworld/list-category.md) | ~0.01 | sync | For discovery without a keyword. |
+| [`makerworld/related-models`](../models/makerworld/related-models.md) | ~0.01 | sync | To widen a shortlist from a known design id. |
+| [`makerworld/search-makers`](../models/makerworld/search-makers.md) | ~0.01 | sync | To resolve a maker name to a uid for get_maker. |
+| [`makerworld/search-models`](../models/makerworld/search-models.md) | ~0.01 | sync | Start here to find design ids from a product description. |
+| [`maoyan/box-office-daily`](../models/maoyan/box-office-daily.md) | 0.159583 | sync | List the daily mainland China theatrical box office rankings, revenue shares, and market totals for a specified date.… |
+| [`maoyan/box-office-realtime`](../models/maoyan/box-office-realtime.md) | 0.111584 | sync | Get current real-time mainland China theatrical box office charts and market totals from Maoyan Pro. |
+| [`maoyan/cinema-detail`](../models/maoyan/cinema-detail.md) | 0.025001 | sync | Look up showtimes, ticket rates, movie schedules, and snack deals for a specified Maoyan cinema. |
+| [`maoyan/cinema-filters`](../models/maoyan/cinema-filters.md) | 0.0045 | sync | Retrieve cinema filter options for a specified city, including brands, administrative districts, subway stations, hall… |
+| [`maoyan/cinemas`](../models/maoyan/cinemas.md) | 0.045 | sync | List cinemas in a specific city with ticketing policies, minimum prices, and location details using a city ID. Filter… |
+| [`maoyan/cities`](../models/maoyan/cities.md) | 0.0045 | sync | List all cities with cinema listings on Maoyan ordered by popularity, with an optional result limit. |
+| [`maoyan/coming-soon`](../models/maoyan/coming-soon.md) | 0.304791 | sync | List all upcoming movies scheduled for release in a specific city on Maoyan, ordered by release date. |
+| [`maoyan/comments`](../models/maoyan/comments.md) | 0.025001 | sync | List short reviews and ratings for a film on Maoyan using a movie identifier or film URL. Filter by latest entries or… |
+| [`maoyan/most-expected`](../models/maoyan/most-expected.md) | 0.024 | sync | List upcoming theatrical releases ranked by user wish counts for a specified city on Maoyan. |
+| [`maoyan/movie-box-office`](../models/maoyan/movie-box-office.md) | 0.045 | sync | Get daily mainland China box office revenue and performance figures for a movie using its Maoyan ID or web link. |
+| [`maoyan/movie-cinema-filters`](../models/maoyan/movie-cinema-filters.md) | 0.0045 | sync | Get available cinema search filters for a specific film in a selected city and date. It returns counts and identifiers… |
+| [`maoyan/movie-cinemas`](../models/maoyan/movie-cinemas.md) | 0.045 | sync | List cinemas screening a specific film within a selected city for a given date. Filter by format, hall type, brand,… |
+| [`maoyan/movie-detail`](../models/maoyan/movie-detail.md) | 0.025001 | sync | Get detailed metadata, ratings, cast lists, and box office performance for a specific film on Maoyan using its… |
+| [`maoyan/now-showing`](../models/maoyan/now-showing.md) | 0.045 | sync | List movies currently screening, on presale, or in preview screenings in a given city using its Maoyan city identifier. |
+| [`maoyan/search`](../models/maoyan/search.md) | 0.045 | sync | Search Maoyan for movies, series, and shows matching a title keyword. Returns titles, ratings, cast, directors,… |
+| [`maoyan/show-dates`](../models/maoyan/show-dates.md) | 0.0045 | sync | List upcoming showtime dates for a specific film in a selected city using Maoyan movie and city identifiers. |
+| [`marketbeat/analyst-ratings`](../models/marketbeat/analyst-ratings.md) | 0.02 / call | async | Get historical monthly analyst rating counts and breakdown. Returns time series data with buy, hold, sell, strong buy… |
+| [`marketbeat/competitors`](../models/marketbeat/competitors.md) | 0.01 / call | async | Get competitor comparison data for a stock. Returns multiple comparison tables covering earnings/valuation,… |
+| [`marketbeat/earnings`](../models/marketbeat/earnings.md) | 0.01 / call | async | Get earnings estimates and historical earnings data including EPS estimates (low, high, average), number of analyst… |
+| [`marketbeat/financial-statements`](../models/marketbeat/financial-statements.md) | 0.02 / call | async | Get financial statements including annual and quarterly income statements, cash flow statements, balance sheets, and… |
+| [`marketbeat/insider-trades`](../models/marketbeat/insider-trades.md) | 0.01 / call | async | Get recent insider transactions for a stock including transaction dates, insider names, buy/sell actions, share… |
+| [`marketbeat/institutional-ownership`](../models/marketbeat/institutional-ownership.md) | 0.01 / call | async | Get institutional ownership data including top institutional holders, their share positions, market value, portfolio… |
+| [`marketbeat/marketrank`](../models/marketbeat/marketrank.md) | 0.01 / call | async | Get MarketRank scores and component details for a stock. Includes overall percentile score and individual category… |
+| [`marketbeat/profitability-metrics`](../models/marketbeat/profitability-metrics.md) | 0.01 / call | async | Get key profitability, valuation, debt, and other financial metrics for a stock. Returns a flat key-value mapping of… |
+| [`marketbeat/search-stocks`](../models/marketbeat/search-stocks.md) | 0.01 / call | async | Search for stock tickers by company name or symbol. Returns matching stocks with ticker, exchange, name, and URL path. |
+| [`marketbeat/short-interest`](../models/marketbeat/short-interest.md) | 0.01 / call | async | Get short interest statistics and historical short interest data for a stock. Summary includes current short interest,… |
+| [`marketbeat/stock-forecast`](../models/marketbeat/stock-forecast.md) | 0.01 / call | async | Get analyst forecast data including consensus rating breakdown over time periods, consensus comparison against sector… |
+| [`marketbeat/stock-headlines`](../models/marketbeat/stock-headlines.md) | 0.01 / call | async | Get recent news headlines for a stock from various sources. Each headline includes the title, URL, relative date, and… |
+| [`marketbeat/stock-overview`](../models/marketbeat/stock-overview.md) | 0.01 / call | async | Get comprehensive stock overview including current price, day change, key stats, company description, and company… |
+| [`mastodon/custom-emojis`](../models/mastodon/custom-emojis.md) | 0.0045 | sync | List custom emojis available on a specified Mastodon server along with their categories, image links, and shortcodes.… |
+| [`mastodon/featured-tags`](../models/mastodon/featured-tags.md) | 0.045 | sync | List the featured hashtags pinned to a Mastodon user profile along with post counts for each tag. Provide a username,… |
+| [`mastodon/fediverse-stats`](../models/mastodon/fediverse-stats.md) | 0.045 | sync | Retrieve network-wide metrics for Mastodon, including server counts, total accounts, and active users over time or… |
+| [`mastodon/followers`](../models/mastodon/followers.md) | 0.005 | sync | List accounts following a designated Mastodon profile along with their account metadata and metrics. Supply an account… |
+| [`mastodon/following`](../models/mastodon/following.md) | 0.005 | sync | List the accounts that a target Mastodon user follows, along with their profile details and engagement metrics.… |
+| [`mastodon/hashtag`](../models/mastodon/hashtag.md) | 0.002084–0.01042 | sync | Get public posts tagged with a specific hashtag from a target Mastodon instance. Provide a hashtag without the hash… |
+| [`mastodon/hashtag-detail`](../models/mastodon/hashtag-detail.md) | 0.001 | sync | Look up seven-day post volumes and distinct account totals for a specified hashtag on a Mastodon server. Returns… |
+| [`mastodon/instance-activity`](../models/mastodon/instance-activity.md) | 0.045 | sync | Get weekly usage metrics for a specified Mastodon server, including counts for logins, posts, and new user… |
+| [`mastodon/likers`](../models/mastodon/likers.md) | 0.005 | sync | List accounts that favourited a specific Mastodon post using its numeric ID or public web link. |
+| [`mastodon/poll-detail`](../models/mastodon/poll-detail.md) | 0.001 | sync | Get voting tallies, option breakdowns, voter counts, and expiration data for a specific Mastodon poll using its poll ID. |
+| [`mastodon/post-detail`](../models/mastodon/post-detail.md) | 0.001 | sync | Get engagement metrics, text content, author data, and mentions for a specific Mastodon post using its ID or URL. |
+| [`mastodon/post-edits`](../models/mastodon/post-edits.md) | 0.005021 | sync | Get the complete revision history for a Mastodon post, ordered from oldest to newest version. Accepts a numeric post… |
+| [`mastodon/post-thread`](../models/mastodon/post-thread.md) | 0.001 | sync | Fetch a specific Mastodon post along with its entire conversation context, including parent posts and reply threads.… |
+| [`mastodon/posts-batch`](../models/mastodon/posts-batch.md) | 0.005021 | sync | Retrieve full post details, engagement statistics, and author information for up to 20 Mastodon post IDs from a… |
+| [`mastodon/profile`](../models/mastodon/profile.md) | 0.002084 | sync | Get profile metadata, statistics, and bio details for a specific Mastodon user handle and instance. |
+| [`mastodon/profiles-batch`](../models/mastodon/profiles-batch.md) | 0.005021 | sync | Look up full profile details for up to 20 accounts on a given Mastodon server using their account IDs. |
+| [`mastodon/reposters`](../models/mastodon/reposters.md) | 0.005 | sync | List Mastodon accounts that boosted or reblogged a specific post using its ID or direct link. |
+| [`mastodon/search`](../models/mastodon/search.md) | 0.005021 | sync | Search for Mastodon accounts or hashtags matching a specific keyword on a chosen server instance. |
+| [`mastodon/servers`](../models/mastodon/servers.md) | 0.012605 | sync | List Mastodon instances listed in the project directory filtered by category, language, or search terms. |
 
-Page 16 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-15.md) · [Next page](api-17.md)
+Page 16 of 30 · [All api ranges](../INDEX.md#api) · [Previous page](api-15.md) · [Next page](api-17.md)

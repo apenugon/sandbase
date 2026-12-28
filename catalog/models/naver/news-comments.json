@@ -1,0 +1,67 @@
+{
+  "name": "naver/news-comments",
+  "display_name": "Naver News Article Comments",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "Get reader comments and reaction metrics for a specific Naver News article URL. Returns up to 50 comments sorted by popularity, date, or reply count.",
+  "tags": [
+    "api",
+    "naver",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/news-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://n.news.naver.com/mnews/article/028/0002837925",
+        "description": "A Naver News article link such as https://n.news.naver.com/mnews/article/001/0016511546, the url on news rows."
+      },
+      "sort": {
+        "type": "string",
+        "description": "top (default, most liked first), newest, oldest or most_replied."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# Naver News Article Comments API\n\nThis endpoint returns up to 50 reader comments from a single Naver News article link. It accepts a news article URL along with optional sorting parameters and item limits. Each result provides the comment text, masked author name, timestamps, and reaction tallies such as likes and dislikes.\n\n## Use cases\n\n- Analyze public sentiment and audience reactions to major breaking news stories.\n- Inspect the most upvoted reader opinions on editorial and political coverage.\n- Monitor engagement metrics including like-to-dislike ratios across news topics.\n- Archive reader discussions and top feedback for media research studies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/news-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://n.news.naver.com/mnews/article/028/0002837925\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Naver News article link such as https://n.news.naver.com/mnews/article/001/0016511546, the url on news rows. |\n| `sort` | string | No | top (default, most liked first), newest, oldest or most_replied. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"news_comments\",\n  \"count\": 50,\n  \"platform\": \"naver\",\n  \"results\": [\n    {\n      \"author_name\": \"vodk****\",\n      \"dislike_count\": 4,\n      \"id\": \"913957426292588569\",\n      \"is_secret\": false,\n      \"like_count\": 18,\n      \"platform\": \"naver\",\n      \"post_id\": \"028_0002837925\",\n      \"posted_at\": \"2026-12-21T17:26:23+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 0,\n      \"text\": \"이 모든게 청래때문이지 따지고보면. 인간이 참 뻔뻔스러워. 경선서지고도 지도부를 쉬지않고 흔들어.\",\n      \"total_count\": 818\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of comment records returned in this response. |\n| `results[].id` | The unique identifier of the comment. |\n| `results[].author_name` | The masked username of the commenter. |\n| `results[].text` | The text content of the reader comment. |\n| `results[].like_count` | The number of upvotes or likes received by the comment. |\n| `results[].dislike_count` | The number of downvotes or dislikes received by the comment. |\n| `results[].reply_count` | The count of direct replies attached to the comment. |\n| `results[].posted_at` | The ISO 8601 timestamp indicating when the comment appeared. |\n| `results[].total_count` | The overall number of comments logged across the entire article. |\n\n## Notes\n\n- The url parameter must be a full Naver News article link, such as https://n.news.naver.com/mnews/article/028/0002837925.\n- Returns at most 50 comments in a single call with no next-page pagination options available.\n- Author usernames are partially masked by Naver for commenter privacy.\n- Setting the limit parameter only trims the results down from the maximum 50 and does not fetch extra entries.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/news-comments",
+  "created_at": "2026-12-27T13:19:33.62Z"
+}

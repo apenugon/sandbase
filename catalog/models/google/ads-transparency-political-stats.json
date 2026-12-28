@@ -1,0 +1,71 @@
+{
+  "name": "google/ads-transparency-political-stats",
+  "display_name": "Google Political Ad Statistics",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Get aggregate political and election ad metrics across specified regions, including total spend, format breakdowns, and top advertisers. Filter data by country codes, individual advertiser identifiers, or date ranges.",
+  "tags": [
+    "api",
+    "google",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/ads-transparency-political-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "region"
+    ],
+    "properties": {
+      "region": {
+        "type": "string",
+        "example": "US",
+        "description": "The region: a two-letter country code, or EU for the 27 EU member states; separate several with commas, such as US,IN. US includes US overseas territories. Countries with political ad data: US, GB, AR, AU, BR, CL, IL, IN, MX, NZ, TW, ZA, and each of the 27 EU member states. Other countries return zero counts or an empty list."
+      },
+      "advertiser_id": {
+        "type": "string",
+        "description": "An advertiser ID starting with AR, such as AR16735076323512287233 (the advertiser_id on ads and advertiser_search rows), or a Transparency Center advertiser link. Other forms are rejected before any charge."
+      },
+      "shown_end_date": {
+        "type": "string",
+        "description": "Optional: the last day the ads were shown, YYYY-MM-DD, inclusive; not before shown_start_date."
+      },
+      "shown_start_date": {
+        "type": "string",
+        "description": "Optional: the first day the ads were shown, YYYY-MM-DD, inclusive."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Google Political Ad Statistics API\n\nThis endpoint returns political ad statistics such as total expenditure, ad formats, subregion distributions, and daily spend history. Requests require a region code or list of region codes, with optional filters for a specific advertiser ID and date intervals. All proportional metrics appear as fractions between 0 and 1.\n\n## Use cases\n\n- Track historical political campaign expenditure across specific election cycles and jurisdictions.\n- Identify the top 100 political ad buyers by spend share in a target country.\n- Compare ad format distributions between video, image, and text for political messaging.\n- Monitor daily fluctuations in election ad spend leading up to voting dates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/ads-transparency-political-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"region\": \"US\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `region` | string | Yes | The region: a two-letter country code, or EU for the 27 EU member states; separate several with commas, such as US,IN. US includes US overseas territories. Countries with political ad data: US, GB, AR, AU, BR, CL, IL, IN, MX, NZ, TW, ZA, and each of the 27 EU member states. Other countries return zero counts or an empty list. |\n| `advertiser_id` | string | No | An advertiser ID starting with AR, such as AR16735076323512287233 (the advertiser_id on ads and advertiser_search rows), or a Transparency Center advertiser link. Other forms are rejected before any charge. |\n| `shown_end_date` | string | No | Optional: the last day the ads were shown, YYYY-MM-DD, inclusive; not before shown_start_date. |\n| `shown_start_date` | string | No | Optional: the first day the ads were shown, YYYY-MM-DD, inclusive. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"political_stats\",\n  \"platform\": \"google_ads_transparency\",\n  \"results\": {\n    \"ad_count\": 967710,\n    \"collected_at\": \"2026-12-27T14:50:57+00:00\",\n    \"currency\": \"USD\",\n    \"formats\": [\n      {\n        \"ad_share\": 0.22777795000568352,\n        \"format\": \"image\",\n        \"spend_share\": 0.03651086094479554\n      }\n    ],\n    \"platform\": \"google_ads_transparency\",\n    \"region_codes\": [\n      \"US\"\n    ],\n    \"regions\": [\n      {\n        \"ad_share\": 0.01625280300916597,\n        \"country_code\": \"AS\",\n        \"full_name\": \"American Samoa\",\n        \"geo_id\": \"2016\",\n        \"name\": \"American Samoa\",\n        \"spend_share\": 1.8179210979144686e-06,\n        \"type\": \"country\"\n      }\n    ],\n    \"spend_by_currency\": [\n      {\n        \"amount\": 3442151900,\n        \"currency\": \"USD\"\n      }\n    ],\n    \"spend_history\": [\n      {\n        \"spend_share\": 3.377102642340043e-07,\n        \"ts\": \"2018-05-31T00:00:00+00:00\"\n      }\n    ],\n    \"spend_rounding\": 100,\n    \"top_advertisers\": [\n      {\n        \"advertiser_id\": \"AR03821862303154831361\",\n        \"advertiser_name\": \"Kalshi Inc\",\n        \"country_code\": \"US\",\n        \"rank\": 1,\n        \"spend_share\": 0.03985841956187341\n      }\n    ],\n    \"total_spend\": 3442151900\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.ad_count` | Total count of political advertisements matching the request criteria. |\n| `results.currency` | Currency code for the total spend amount, omitted when querying regions with multiple currencies. |\n| `results.total_spend` | Cumulative monetary amount spent on political advertisements across the requested regions. |\n| `results.formats[].format` | Creative format of the advertisements, such as image, video, or text. |\n| `results.formats[].spend_share` | Proportion of total spend allocated to this ad format, expressed as a fraction from 0 to 1. |\n| `results.regions[].name` | Name of the subregion or territory where the advertisements appeared. |\n| `results.spend_history[].ts` | Timestamp indicating the date of the daily spend entry in ISO 8601 format. |\n| `results.top_advertisers[].advertiser_name` | Display name of the political advertiser ranked among the top spenders. |\n\n## Notes\n\n- Supply region parameters as two-letter country codes or EU for all 27 member states, separated by commas for multi-region queries.\n- Advertiser identifiers must start with AR or use a direct Google Ads Transparency Center URL.\n- Dates must follow the YYYY-MM-DD format, with shown_end_date occurring on or after shown_start_date.\n- Regions outside supported political ad reporting jurisdictions return zero counts or empty lists.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/ads-transparency-political-stats",
+  "created_at": "2026-12-27T13:06:25.952Z"
+}

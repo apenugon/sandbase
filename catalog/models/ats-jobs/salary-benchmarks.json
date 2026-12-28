@@ -1,0 +1,80 @@
+{
+  "name": "ats-jobs/salary-benchmarks",
+  "display_name": "ATS Job Boards Salary Benchmarks",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "List annual compensation metrics grouped by department or company from active career site listings. Filter by industry category, specific employers, keywords, or minimum sample sizes.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/salary-benchmarks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name."
+      },
+      "category": {
+        "type": "string",
+        "description": "Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Three-letter currency code such as USD, GBP or EUR. salary_benchmarks uses one currency per call, USD by default."
+      },
+      "group_by": {
+        "type": "string",
+        "description": "What to group by: department (default) or company."
+      },
+      "companies": {
+        "type": "string",
+        "description": "Employers to read, as an array or a comma-separated string of up to 6, or 8 in compare_companies, such as greenhouse:stripe,ashby:linear; board links work too. A name without a system is read as Greenhouse. Leave out category when you use it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "min_samples": {
+        "type": "integer",
+        "description": "Smallest number of jobs with published spend a group needs, 1 to 1000. The default is 1."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Salary Benchmarks API\n\nThis endpoint returns aggregated salary statistics, including minimum, median, maximum, and percentile figures, derived from active job listings. Queries can group data by department or company across specific employers or predefined industry categories. Results return one currency per request, defaulting to USD.\n\n## Use cases\n\n- Analyze salary percentiles across departments to calibrate hiring compensation bands.\n- Compare baseline and top-end compensation between select technology employers.\n- Track the frequency of equity grants across specialized technical departments.\n- Inspect compensation metrics for specific job titles matching targeted keywords.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/salary-benchmarks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy. |\n| `companies` | string | No | Employers to read, as an array or a comma-separated string of up to 6, or 8 in compare_companies, such as greenhouse:stripe,ashby:linear; board links work too. A name without a system is read as Greenhouse. Leave out category when you use it. |\n| `currency` | string | No | Three-letter currency code such as USD, GBP or EUR. salary_benchmarks uses one currency per call, USD by default. |\n| `group_by` | string | No | What to group by: department (default) or company. |\n| `keyword` | string | No | Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name. |\n| `min_samples` | integer | No | Smallest number of jobs with published spend a group needs, 1 to 1000. The default is 1. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"salary_benchmarks\",\n  \"count\": 30,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"ats_jobs\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:12:34+00:00\",\n      \"currency\": \"USD\",\n      \"equity_offer_count\": 18,\n      \"group_by\": \"department\",\n      \"group_key\": \"Sales\",\n      \"platform\": \"ats_jobs\",\n      \"rank\": 1,\n      \"salary_max\": 450000,\n      \"salary_median\": 215000,\n      \"salary_min\": 150000,\n      \"salary_p25\": 201250,\n      \"salary_p75\": 320000,\n      \"sample_count\": 18,\n      \"sample_titles\": [\n        \"Enterprise Account Executive\"\n      ],\n      \"total_count\": 30\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].group_key` | Name of the department or company that defines this aggregated cohort. |\n| `results[].currency` | Three-letter currency code for the compensation values in this record. |\n| `results[].salary_min` | Lowest annual salary found among listings in the sample group. |\n| `results[].salary_median` | Median annual salary calculated using the midpoints of job salary ranges in the group. |\n| `results[].salary_max` | Highest annual salary found among listings in the sample group. |\n| `results[].sample_count` | Number of job listings with disclosed compensation included in the metrics. |\n| `results[].equity_offer_count` | Number of job listings in the group that mention equity offerings. |\n| `results[].sample_titles[]` | Representative job titles included within the aggregation cohort. |\n\n## Notes\n\n- Target specific employers by passing up to 6 entries formatted as ats:name (for example, ashby:linear) or direct career board links.\n- If no employers are specified, the endpoint samples up to 6 well-known companies in the selected category, defaulting to ai.\n- Only listings hosted on Ashby and Lever provide disclosed compensation data.\n- Pagination uses next_page_token, which must be passed as page_token in subsequent calls.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/salary-benchmarks",
+  "created_at": "2026-12-27T14:46:26.049Z"
+}

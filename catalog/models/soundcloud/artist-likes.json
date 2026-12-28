@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/artist-likes",
+  "display_name": "SoundCloud Liked Tracks and Playlists",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List tracks and playlists liked by a specific SoundCloud user, ordered with the most recent likes first.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/artist-likes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://soundcloud.com/flume",
+        "description": "An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud Liked Tracks and Playlists API\n\nThis endpoint returns tracks and playlists liked by a designated SoundCloud user. Provide a profile URL, a numeric account ID, or a track URL associated with the artist. Results return up to 20 entries per page alongside pagination tokens for navigating full histories.\n\n## Use cases\n\n- Analyze an artist's musical influences by reviewing their recent likes.\n- Curate discovery playlists based on items favorited by specific creators.\n- Monitor user listening trends across different genres over time.\n- Sync and back up an account's liked media collection to an external database.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/artist-likes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://soundcloud.com/flume\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An artist's profile link such as https://soundcloud.com/edsheeran, or just the numeric ID (artist_id on result rows, or id on search_users rows). A track link is read as its uploader. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_likes\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.achDIjU_XMK2u6bHQFrfdEKrpdb5iKekqfAv-EWPl3A9CIENHbG50LkrVed3BztVp6zr_ef9kvTCpBb11veEFTRaLtD5ylwPzbU3fyQj_B2l-QHsy8H_oyfKQyuct4PpKYBpkaS6CVvwhh3ZekvE5gpvO...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artist_id\": \"40938737\",\n      \"artist_name\": \"evian christ\",\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-d6319b44-61a6-486f-9e9c-aba466cdadf0-0-large.jpg\",\n      \"duration_sec\": 2727,\n      \"duration_seconds\": 2727,\n      \"id\": \"1663917667\",\n      \"like_count\": 440,\n      \"liked_at\": \"2026-11-16T08:14:57+00:00\",\n      \"platform\": \"soundcloud\",\n      \"title\": \"Revanchist\",\n      \"type\": \"playlist\",\n      \"url\": \"https://soundcloud.com/evianchrist/sets/revanchist-1\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Cursor string to pass in the page_token parameter for the next page of likes. |\n| `results[].id` | Unique numeric identifier for the liked track or playlist. |\n| `results[].type` | Classification of the liked item, such as track or playlist. |\n| `results[].title` | Title of the liked track or playlist. |\n| `results[].artist_name` | Display name of the artist who uploaded the item. |\n| `results[].liked_at` | Timestamp showing when the target account liked the item. |\n| `results[].duration_seconds` | Length of the audio track or playlist in seconds. |\n| `results[].like_count` | Total count of likes the item has received across SoundCloud. |\n| `results[].url` | Direct link to the track or playlist on SoundCloud. |\n\n## Notes\n\n- Accepts a full artist profile URL, a numeric user ID, or a track URL (which resolves to its uploader).\n- Results return up to 20 items per response, ordered from newest like to oldest.\n- For pagination, pass the next_page_token from the response into the page_token query parameter on the next call.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/artist-likes",
+  "created_at": "2026-12-27T17:55:52.245Z"
+}

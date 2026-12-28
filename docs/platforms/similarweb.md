@@ -1,6 +1,6 @@
-# Similarweb API: 6 endpoints with pricing and code examples
+# Similarweb API: 7 endpoints with pricing and code examples
 
-Call 6 Similarweb endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 7 Similarweb endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -8,6 +8,7 @@ Call 6 Similarweb endpoints through SandBase with one API key: no separate accou
 | [`similarweb/outgoing-referrals`](../models/similarweb/outgoing-referrals.md) | Get the websites a site's visitors go to next, with visits, share and change for each destination. | about $0.3 per call |
 | [`similarweb/ppc-spend`](../models/similarweb/ppc-spend.md) | Get a website's estimated monthly paid-search (PPC) ad spend in USD. | about $0.075 per call |
 | [`similarweb/referrals`](../models/similarweb/referrals.md) | Get the websites a site's referral traffic comes from, with visits, share and change for each referrer. | about $0.3 per call |
+| [`similarweb/search`](../models/similarweb/search.md) | Look up estimated traffic metrics, engagement rates, and category rankings for a target domain. | from $0.002084 per run, depending on parameters |
 | [`similarweb/traffic-engagement`](../models/similarweb/traffic-engagement.md) | Get a website's traffic and engagement metrics month by month: visits, page views, visit duration, bounce rate and more. | about $0.075 per call |
 | [`similarweb/website-top-geographies`](../models/similarweb/website-top-geographies.md) | Get the countries a website's traffic comes from, with share and visits for each country. | about $0.225 per call |
 

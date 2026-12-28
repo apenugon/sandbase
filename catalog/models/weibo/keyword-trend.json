@@ -1,0 +1,67 @@
+{
+  "name": "weibo/keyword-trend",
+  "display_name": "Weibo Keyword Trend Metrics",
+  "type": "api",
+  "vendor": "Weibo",
+  "vendor_slug": "weibo",
+  "description": "Get metric trends for a specific keyword on Weibo across custom time intervals. Requires a keyword and accepts an optional time window.",
+  "tags": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "weibo",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weibo/keyword-trend"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "瑞幸咖啡",
+        "description": "One word: a brand, product, person or industry term. For a #topic# use topic_trend. A word Weibo keeps no numbers for returns an empty result."
+      },
+      "time_range": {
+        "type": "string",
+        "description": "Period for topic_trend and keyword_trend: 24h (default, one slot per hour), 1h (one slot per 10 minutes), 7d or 30d (one slot per day). An unknown value returns 422."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Weibo Keyword Trend Metrics API\n\nThis endpoint returns engagement metrics over time for a keyword on Weibo, broken down into intervals such as 10-minute, hourly, or daily slots. It provides metrics including read counts, discussions, interactions, original posts, and video views. Users must provide a keyword and can optionally select a specific time range.\n\n## Use cases\n\n- Track hourly engagement spikes for a brand name during a campaign.\n- Monitor daily discussion and interaction volume for an industry term over a month.\n- Compare video view counts against read counts for a product launch keyword.\n- Detect sudden changes in original post volume during breaking news events.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weibo/keyword-trend\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"瑞幸咖啡\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | One word: a brand, product, person or industry term. For a #topic# use topic_trend. A word Weibo keeps no numbers for returns an empty result. |\n| `time_range` | string | No | Period for topic_trend and keyword_trend: 24h (default, one slot per hour), 1h (one slot per 10 minutes), 7d or 30d (one slot per day). An unknown value returns 422. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"keyword_trend\",\n  \"count\": 24,\n  \"platform\": \"weibo\",\n  \"results\": [\n    {\n      \"discuss_count\": 1057,\n      \"interaction_count\": 4031,\n      \"is_partial\": false,\n      \"original_post_count\": 123,\n      \"platform\": \"weibo\",\n      \"read_count\": 6571779,\n      \"time_label\": \"00:00\",\n      \"ts\": \"2026-12-26T16:00:00+00:00\",\n      \"video_view_count\": 18732\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the executed query action. |\n| `count` | The total number of time slots returned in the response. |\n| `results[].time_label` | The human-readable time label representing the slot. |\n| `results[].ts` | The ISO 8601 timestamp marking the start of the interval. |\n| `results[].read_count` | The total read count accumulated during the interval. |\n| `results[].discuss_count` | The number of discussions generated during the interval. |\n| `results[].interaction_count` | The total count of user interactions recorded in the interval. |\n| `results[].original_post_count` | The number of original posts containing the keyword in the interval. |\n| `results[].video_view_count` | The number of video plays recorded during the interval. |\n| `results[].is_partial` | Indicates whether the interval is currently active and still accumulating metrics. |\n\n## Notes\n\n- Accepted values for time_range are 1h (10-minute slots), 24h (hourly slots, default), 7d (daily slots), and 30d (daily slots).\n- Keywords that Weibo does not track return an empty results list.\n- The latest slot typically sets is_partial to true because metric counting is still in progress.\n- The limit parameter restricts the response to at most the specified number of time slots.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weibo/keyword-trend",
+  "created_at": "2026-12-27T14:32:53.504Z"
+}

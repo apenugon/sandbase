@@ -1,0 +1,63 @@
+{
+  "name": "xianyu/channel-feed",
+  "display_name": "Xianyu Channel Section Products",
+  "type": "api",
+  "vendor": "Xianyu",
+  "vendor_slug": "xianyu",
+  "description": "List items featured in specific Xianyu home-page category channels such as digital goods, fashion, or anime collectibles.",
+  "tags": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "xianyu",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xianyu/channel-feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "channel"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "channel": {
+        "type": "string",
+        "example": "digital",
+        "description": "Which home-page channel: fashion (wardrobe bargains), anime (anime and collectibles), digital (phones and electronics), coupons (cards and vouchers) or bargains (bargain picks)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Xianyu Channel Section Products API\n\nRetrieve product listings displayed on Xianyu home-page channel feeds including fashion, anime, digital, coupons, and bargains. Requests accept a specific channel identifier and an optional limit to cap the result count. The output contains listing details, seller identifiers, pricing, and feed rankings.\n\n## Use cases\n\n- Track trending second-hand electronics highlighted on the platform feed.\n- Monitor asking prices and condition tags across specific niche channels.\n- Measure buyer demand patterns using item want counts on top-ranked channel goods.\n- Identify prominent sellers appearing in bargain and coupon sections.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xianyu/channel-feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"channel\": \"digital\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `channel` | string | Yes | Which home-page channel: fashion (wardrobe bargains), anime (anime and collectibles), digital (phones and electronics), coupons (cards and vouchers) or bargains (bargain picks). |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"channel_feed\",\n  \"count\": 26,\n  \"platform\": \"xianyu\",\n  \"results\": [\n    {\n      \"category_id\": \"50025387\",\n      \"channel_name\": \"手机数码\",\n      \"city\": \"包头\",\n      \"collected_at\": \"2026-12-27T15:00:42+00:00\",\n      \"currency\": \"CNY\",\n      \"has_video\": false,\n      \"image_url\": \"https://img.alicdn.com/bao/uploaded/i3/O1CN01PQzVnm1j0BIxzcHEg_!!53-fleamarket.heic\",\n      \"images\": [\n        \"https://img.alicdn.com/bao/uploaded/i3/O1CN01PQzVnm1j0BIxzcHEg_!!53-fleamarket.heic\"\n      ],\n      \"is_auction\": false,\n      \"item_id\": \"787352306867\",\n      \"platform\": \"xianyu\",\n      \"price\": 120,\n      \"rank\": 1,\n      \"seller_avatar_url\": \"https://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png\",\n      \"seller_name\": \"碧***岚\",\n      \"tags\": [\n        \"Apple/苹果\"\n      ],\n      \"title\": \"ipad2，16G，没怎么用，机器包装盒都在，系统版本低，一 些主流都应用安装不了，机器成色好，有喜欢收藏或有特别用处的\",\n      \"url\": \"https://www.goofish.com/item?id=787352306867\",\n      \"want_count\": 142\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].item_id` | Unique numeric identifier for the product listing. |\n| `results[].rank` | Display position of the item within the channel feed starting from 1. |\n| `results[].title` | Text description and title provided by the seller. |\n| `results[].price` | Current listing price of the item in the local currency. |\n| `results[].channel_name` | Localized Chinese name of the selected home-page channel. |\n| `results[].city` | City location associated with the listing seller. |\n| `results[].want_count` | Total count of users who marked interest in the product. |\n| `results[].tags[]` | Attribute labels assigned to the listing, such as brand, condition, or seller tier. |\n\n## Notes\n\n- Accepted channel parameter values are fashion, anime, digital, coupons, and bargains.\n- Only the initial page of the channel feed is available, and pagination is not supported.\n- Setting the limit parameter restricts the total entries returned up to the maximum available on the page.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xianyu/channel-feed",
+  "created_at": "2026-12-27T14:32:02.179Z"
+}

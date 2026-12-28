@@ -1,0 +1,63 @@
+{
+  "name": "naver/search-suggest",
+  "display_name": "Naver Search Suggestions",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "Get autocomplete query suggestions from Naver's search box for a specified keyword.",
+  "tags": [
+    "api",
+    "naver",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "캠핑",
+        "description": "Text typed into Naver's search box, up to 100 characters."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Naver Search Suggestions API\n\nThis endpoint retrieves query autocompletions from Naver based on text entered into the search bar. It requires a keyword string and accepts an optional limit to cap the number of returned items. Each result contains the suggested query text along with its dropdown rank.\n\n## Use cases\n\n- Power autocomplete search dropdowns in applications targeting Korean users.\n- Discover related search queries for keyword research and content planning.\n- Track query variations and search phrasing trends on Naver.\n- Expand seed keywords for search engine optimization analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"캠핑\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Text typed into Naver's search box, up to 100 characters. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 10,\n  \"platform\": \"naver\",\n  \"results\": [\n    {\n      \"keyword\": \"캠핑장\",\n      \"platform\": \"naver\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The executed search suggestion operation. |\n| `count` | The number of suggestion items returned in the response. |\n| `platform` | The target platform name. |\n| `results[]` | The list of query suggestions. |\n| `results[].keyword` | The suggested search query text. |\n| `results[].platform` | The platform source for the individual suggestion. |\n| `results[].rank` | The position of the suggestion in the autocomplete list. |\n\n## Notes\n\n- The keyword parameter accepts text strings up to 100 characters.\n- The limit parameter must be an integer of 1 or greater and only caps the maximum number of returned items.\n- The endpoint returns up to approximately 10 suggestions per call.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/search-suggest",
+  "created_at": "2026-12-27T13:19:49.368Z"
+}

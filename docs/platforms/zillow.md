@@ -1,12 +1,13 @@
-# Zillow API: 6 endpoints with pricing and code examples
+# Zillow API: 7 endpoints with pricing and code examples
 
-Call 6 Zillow endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 7 Zillow endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 [View 2 endpoints with a shared daily allowance](../browse/free-quota.md#quota-zillow) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`zillow/agent-profile`](../models/zillow/agent-profile.md) | Fetch one Zillow real estate agent's profile by URL: name, phone, email, brokerage, rating, review count, sales, and service areas. | $0.0008 per call (free daily quota) |
+| [`zillow/agents`](../models/zillow/agents.md) | Search real estate agents on Zillow by state abbreviation, with optional filters for city, brokerage, and rating. Returns agent profiles,… | from $0.002084 to $0.02084 per run, depending on parameters |
 | [`zillow/mortgage-rates`](../models/zillow/mortgage-rates.md) | Retrieve current mortgage interest rates from Zillow Home Loans. Returns rates for various loan types including conventional fixed… | $0.05 per call |
 | [`zillow/open-houses`](../models/zillow/open-houses.md) | Retrieve the scheduled open houses for a property listing by its Zillow property ID (zpid), together with the property's address for… | $0.03 per call |
 | [`zillow/property-details`](../models/zillow/property-details.md) | Fetch full details for a single Zillow property listing by URL (price, facts and features, photos, and price/tax history). | $0.0008 per call (free daily quota) |

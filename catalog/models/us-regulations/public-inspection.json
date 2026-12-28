@@ -1,0 +1,68 @@
+{
+  "name": "us-regulations/public-inspection",
+  "display_name": "US Regulations Public Inspection List",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "List documents filed for public inspection ahead of printing in the Federal Register, with optional filters for agency, document type, and keyword.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/public-inspection"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "agency": {
+        "type": "string",
+        "description": "An agency slug such as food-and-drug-administration, the slug on agencies rows. An unknown slug is rejected before any charge."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions."
+      },
+      "doc_type": {
+        "type": "string",
+        "description": "Document type: rule for final rules, proposed_rule, notice or presidential_document. Every type when left out. public_inspection takes the first three."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.033584)",
+    "formula_variables": [],
+    "reference_price": 0.033584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.033584
+      }
+    ]
+  },
+  "readme": "# US Regulations Public Inspection List API\n\nThis endpoint returns preview regulatory documents available for public inspection before their formal appearance in the Federal Register. Requests accept optional filters for agency slugs, document classifications, search terms, and pagination tokens. Responses supply up to 20 records per page with planned appearance dates and links to inspection PDFs.\n\n## Use cases\n\n- Track upcoming Federal Aviation Administration directives before they appear in the printed register.\n- Monitor proposed rules and notices from specific bodies such as the Food and Drug Administration.\n- Search pending regulatory filings for specific terms such as tariffs or cosmetic labeling.\n- Retrieve direct links to inspection PDFs for early regulatory review workflows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/public-inspection\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `agency` | string | No | An agency slug such as food-and-drug-administration, the slug on agencies rows. An unknown slug is rejected before any charge. |\n| `doc_type` | string | No | Document type: rule for final rules, proposed_rule, notice or presidential_document. Every type when left out. public_inspection takes the first three. |\n| `keyword` | string | No | English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"public_inspection\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.v8MZdclU-rNBTXcC0WvLSHn2eWROM75wd0p40jTxhw99nmlNOw-8T9Pef1pjN5uNOhtarS2c7Ap3k3dy_GKufcN_KkwKEqZMUvn7eJBc9tBocwRgNpY4SqtWY1esvn4qiH1APSpIiLkdzGMMlg_eLVGVr...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"us_regulations\",\n  \"results\": [\n    {\n      \"agencies\": [\n        \"Federal Aviation Administration\"\n      ],\n      \"attribution\": \"Data from U.S. Federal Register API (https://www.federalregister.gov). Note: It is not an official legal edition; refer to official GovInfo PDF.\",\n      \"doc_type\": \"Rule\",\n      \"document_number\": \"2026-26198\",\n      \"filed_at\": \"2026-12-22T11:15:00-05:00\",\n      \"filing_type\": \"special\",\n      \"is_official_legal_edition\": false,\n      \"license\": \"US-Public-Domain\",\n      \"page_count\": 12,\n      \"pdf_url\": \"https://public-inspection.federalregister.gov/2026-26198.pdf\",\n      \"platform\": \"us_regulations\",\n      \"publication_date\": \"2026-12-28\",\n      \"rank\": 1,\n      \"regular_filings_updated_at\": \"2026-12-23T08:45:00-05:00\",\n      \"source\": \"federal_register\",\n      \"special_filings_updated_at\": \"2026-12-23T11:15:00-05:00\",\n      \"title\": \"Airworthiness Directives: Airbus Helicopters\",\n      \"total_count\": 138,\n      \"url\": \"https://www.federalregister.gov/public-inspection/2026-26198/airworthiness-directives-airbus-helicopters\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].document_number` | The unique identification number assigned to the filing. |\n| `results[].title` | The official title of the document filed for inspection. |\n| `results[].doc_type` | The category of the document, such as Rule or Notice. |\n| `results[].agencies[]` | The government agencies responsible for the filing. |\n| `results[].filed_at` | The timestamp indicating when the document was posted for public inspection. |\n| `results[].publication_date` | The scheduled calendar date for the document to appear in the Federal Register. |\n| `results[].pdf_url` | The direct web address of the public inspection PDF file. |\n| `next_page_token` | The pagination string to supply as page_token in the subsequent request. |\n| `pagination.has_more` | A true or false indicator showing whether additional records remain. |\n\n## Notes\n\n- The doc_type parameter accepts rule, proposed_rule, or notice.\n- Pass next_page_token into page_token with all other parameters unchanged to retrieve the next 20 results.\n- Supplying an invalid agency slug results in request rejection.\n- Search keywords must not exceed 100 characters.\n\n## Pricing\n\n$0.033584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/public-inspection",
+  "created_at": "2026-12-27T14:28:10.229Z"
+}

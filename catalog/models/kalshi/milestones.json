@@ -1,0 +1,72 @@
+{
+  "name": "kalshi/milestones",
+  "display_name": "Kalshi Event and Game Schedule",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "List scheduled games, elections, earnings reports, and other milestones starting from a specific date. Filter results by category, competition, or event type.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/milestones"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "Keep one kind, such as football_game, basketball_game, hockey_match or political_race."
+      },
+      "category": {
+        "type": "string",
+        "description": "Keep one category, as Kalshi writes it, such as Sports, Elections or Companies."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "List from this day on, such as 2026-12-25 (UTC). Left out, it starts today."
+      },
+      "competition": {
+        "type": "string",
+        "description": "Keep one competition, exactly as Kalshi writes it, such as NFL, NBA, EPL or La Liga."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009584)",
+    "formula_variables": [],
+    "reference_price": 0.009584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009584
+      }
+    ]
+  },
+  "readme": "# Kalshi Event and Game Schedule API\n\nThis endpoint returns scheduled events on Kalshi in chronological order, such as sports matches, political races, and company earnings. Requests default to starting from the current date in UTC if no start date is supplied. Optional parameters filter by specific categories, competitions, or event types.\n\n## Use cases\n\n- Track upcoming sports matches linked to Kalshi prediction markets.\n- Identify future political elections along with their associated event tickers.\n- Obtain milestone identifiers needed to query live scores and play-by-play endpoints.\n- Monitor corporate earnings release dates across upcoming calendar periods.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/milestones\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Keep one category, as Kalshi writes it, such as Sports, Elections or Companies. |\n| `competition` | string | No | Keep one competition, exactly as Kalshi writes it, such as NFL, NBA, EPL or La Liga. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `start_date` | string | No | List from this day on, such as 2026-12-25 (UTC). Left out, it starts today. |\n| `type` | string | No | Keep one kind, such as football_game, basketball_game, hockey_match or political_race. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"milestones\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.shzmGhNwtPMsKhXDfCDAy_4Y3XboJfyP_Mb9e3odRlQ5_Qn1Qs5dIBzuoYk9b7JNJH8N1emfyWiMoany7hI4YIBHRHfRZEH702dfT6dkfjV-sz3hla12VporMzaK4vkEf-16C4AUEY7b7b1KzkNYkUubF...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"category\": \"Sports\",\n      \"id\": \"15deb5b4-ec9d-5930-992f-48fbab0786db\",\n      \"platform\": \"kalshi\",\n      \"primary_event_tickers\": [\n        \"KXNHLGAME-26DEC26NYIBOS\"\n      ],\n      \"rank\": 1,\n      \"related_event_tickers\": [\n        \"KXNHLGAME-26DEC26NYIBOS\"\n      ],\n      \"start_at\": \"2026-12-27T00:00:00+00:00\",\n      \"title\": \"New York I at Boston\",\n      \"type\": \"hockey_match\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Opaque token string passed into subsequent requests to view the next page. |\n| `pagination.has_more` | Indicates whether additional result pages remain. |\n| `results[].id` | Unique identifier for the scheduled event or game. |\n| `results[].title` | Descriptive title of the scheduled event. |\n| `results[].category` | High-level classification for the event, such as Sports or Elections. |\n| `results[].type` | Specific classification of the milestone, such as hockey_match or political_race. |\n| `results[].start_at` | Scheduled start timestamp formatted in UTC with time zone offset. |\n| `results[].primary_event_tickers[]` | Market ticker symbol tied directly to this scheduled event. |\n\n## Notes\n\n- Results return 20 items per page sorted in chronological order.\n- Leaving out start_date defaults the schedule to start on today's date in UTC.\n- To step through pagination, supply the returned next_page_token into page_token on the next call while keeping other parameters identical.\n\n## Pricing\n\n$0.009584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/milestones",
+  "created_at": "2026-12-27T17:52:57.6Z"
+}

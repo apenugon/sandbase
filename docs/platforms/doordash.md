@@ -1,10 +1,11 @@
-# DoorDash API: 1 endpoints with pricing and code examples
+# DoorDash API: 2 endpoints with pricing and code examples
 
-Call 1 DoorDash endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 2 DoorDash endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`doordash/search`](../models/doordash/search.md) | Search DoorDash stores and dishes by keyword and delivery address, with store name, rating, delivery fee, ETA and menu items. | $0.01 per call |
+| [`doordash/store`](../models/doordash/store.md) | Retrieve store profiles, operating hours, full menus, item pricing, and customer reviews from DoorDash using a store ID. | $0.01 per call |
 
 ## Quick start
 

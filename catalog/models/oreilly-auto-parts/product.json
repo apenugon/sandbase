@@ -1,0 +1,55 @@
+{
+  "name": "oreilly-auto-parts/product",
+  "display_name": "O'Reilly Auto Parts Product Details",
+  "type": "api",
+  "vendor": "O'Reilly Auto Parts",
+  "vendor_slug": "oreilly-auto-parts",
+  "description": "Get specifications, retail pricing, localized stock availability, and promotional offers for an O'Reilly Auto Parts item using its product identifier.",
+  "tags": [
+    "api",
+    "oreilly-auto-parts",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "oreilly-auto-parts",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/oreilly-auto-parts/product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "store_id": {
+        "type": "string",
+        "description": "Parameter defines the O'Reilly Auto Parts store to get the price and availability for. The store ID is the store number at the end of the store's page URL on O'Reilly (e.g., https://locations.oreillyauto.com/en-us/fl/temple-terrace/autoparts-6463.html). It defaults to 135 (Springfield, MO), the store closest to O'Reilly's headquarters."
+      },
+      "product_id": {
+        "type": "string",
+        "example": "BSG0-SC1001",
+        "description": "Parameter defines the O'Reilly Auto Parts product to get: the 2 segments after the product's name in its page URL on O'Reilly, separated by a dash (e.g., BSG0-SC1001 for https://www.oreillyauto.com/detail/c/brakebest-select-brake-pads/brakebest-select-ceramic-brake-pads/bsg0/sc1001). It's also the product_id of the results of our [O'Reilly Auto Parts Search API](https://serpapi.com/oreilly-auto-parts-search-api)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# O'Reilly Auto Parts Product Details API\n\nThis API returns complete item details from O'Reilly Auto Parts, including brand information, part numbers, warranty terms, and active promotions. It also provides localized pickup and shipping availability based on a chosen store location. Requests require a product identifier and optionally accept a store number.\n\n## Use cases\n\n- Compare part specifications and warranty terms across automotive replacement components.\n- Check local store stock and estimated pickup times for automotive repair supplies.\n- Track promotional discounts and multi-item deals on specific replacement parts.\n- Extract manufacturer part numbers, line codes, and UPCs to cross-reference catalog records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/oreilly-auto-parts/product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"BSG0-SC1001\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Parameter defines the O'Reilly Auto Parts product to get: the 2 segments after the product's name in its page URL on O'Reilly, separated by a dash (e.g., BSG0-SC1001 for https://www.oreillyauto.com/detail/c/brakebest-select-brake-pads/brakebest-select-ceramic-brake-pads/bsg0/sc1001). It's also the product_id of the results of our [O'Reilly Auto Parts Search API](https://serpapi.com/oreilly-auto-parts-search-api). |\n| `store_id` | string | No | Parameter defines the O'Reilly Auto Parts store to get the price and availability for. The store ID is the store number at the end of the store's page URL on O'Reilly (e.g., https://locations.oreillyauto.com/en-us/fl/temple-terrace/autoparts-6463.html). It defaults to 135 (Springfield, MO), the store closest to O'Reilly's headquarters. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"product_results\": {\n    \"brand\": \"BrakeBest Select Brake Pads\",\n    \"brand_information\": \"BrakeBest Select offers a full line of premium brake friction, as well as select hydraulic applications and hardware components, engineered to restore drivab...\",\n    \"category\": \"Brake Pads\",\n    \"deals\": [\n      {\n        \"description\": \"Get a set of BrakeBest Select Pro or Import Direct brake pads when you purchase (2) BrakeBest Select Pro or Import Direct rotors.\",\n        \"end_date\": \"2026-12-31\",\n        \"terms\": \"Get a set of BrakeBest Select Pro or Import Direct brake pads when you purchase (2) BrakeBest Select Pro or Import Direct rotors Sales tax not included. Disc...\",\n        \"title\": \"FREE* with Purchase of 2 Rotors\"\n      }\n    ],\n    \"description\": \"Brake Pads; Ceramic; BrakeBest Select ceramic pads are 100 percent Copper-Free, based on the OE friction formulation, and slotted and chamfered to reduce noi...\",\n    \"extracted_price\": 69.99,\n    \"fulfillment\": {\n      \"free_shipping\": true,\n      \"in_stock\": false,\n      \"pickup\": true,\n      \"pickup_time\": \"by 3:25 PM today\",\n      \"shipping\": true\n    },\n    \"images\": [\n      \"https://images-prod.oreillyauto.com/parts/img/large/obb/orly_sc1001_202_ang_primary.jpg\"\n    ],\n    \"line_code\": \"BB\",\n    \"link\": \"https://www.oreillyauto.com/detail/c/brakebest-select-brake-pads/brakebest-select-ceramic-brake-pads/bsg0/sc1001\",\n    \"part_number\": \"SC1001\",\n    \"price\": \"$69.99\",\n    \"product_id\": \"BSG0-SC1001\",\n    \"product_line\": \"BrakeBest Select Brake Pads\",\n    \"rating\": 4.3,\n    \"reviews\": 3,\n    \"specifications\": [\n      {\n        \"name\": \"Brake Pad Material\",\n        \"value\": \"Ceramic\"\n      }\n    ],\n    \"thumbnail\": \"https://images-prod.oreillyauto.com/parts/img/large/obb/orly_sc1001_202_ang_primary.jpg\",\n    \"title\": \"BrakeBest Select Ceramic Brake Pads\",\n    \"unit_of_measure\": \"per Set\",\n    \"upc\": \"441769034583\",\n    \"warranty\": \"Limited Lifetime Warranty\"\n  },\n  \"search_information\": {\n    \"store_address\": \"1425 N Kansas Expressway, Springfield, MO 65802\",\n    \"store_id\": \"135\"\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:25 UTC\",\n    \"id\": \"6b315a315e878bd255d7f1c5\",\n    \"json_endpoint\": \"https://serpapi.com/searches/ZY-8XPiBCMEnf11lzxoLap_edGiGT3k1U_ax-sSfTEI/6b315a315e878bd255d7f1c5.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/ZY-8XPiBCMEnf11lzxoLap_edGiGT3k1U_ax-sSfTEI/6b315a315e878bd255d7f1c5.md\",\n    \"oreilly_auto_parts_product_url\": \"https://www.oreillyauto.com/detail/c/x/x/bsg0/sc1001\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/ZY-8XPiBCMEnf11lzxoLap_edGiGT3k1U_ax-sSfTEI/6b315a315e878bd255d7f1c5.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:25 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/ZY-8XPiBCMEnf11lzxoLap_edGiGT3k1U_ax-sSfTEI/6b315a315e878bd255d7f1c5.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.7\n  },\n  \"search_parameters\": {\n    \"engine\": \"oreilly_auto_parts_product\",\n    \"product_id\": \"BSG0-SC1001\",\n    \"store_id\": \"135\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `product_results.title` | Full name of the automotive part or product. |\n| `product_results.part_number` | Manufacturer or catalog part number for the item. |\n| `product_results.extracted_price` | Numeric retail price of the item. |\n| `product_results.fulfillment.in_stock` | Boolean indicating whether the item is physically available at the chosen store. |\n| `product_results.fulfillment.pickup_time` | Estimated time window for in-store order collection at the specified location. |\n| `product_results.specifications[].name` | Technical specification or attribute label of the component. |\n| `product_results.specifications[].value` | Measurement or value for the corresponding specification attribute. |\n| `product_results.deals[].title` | Headline of an active promotion applicable to the item. |\n| `search_information.store_id` | Store number used to evaluate local inventory and fulfillment options. |\n\n## Notes\n\n- The product_id requires the two URL segments following the product name on the O'Reilly website, joined by a hyphen.\n- The store_id accepts numeric location codes from O'Reilly store URLs and defaults to store 135 in Springfield, Missouri when omitted.\n- Fulfillment fields such as in_stock and pickup_time vary based on the supplied store location.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/oreilly-auto-parts/product",
+  "created_at": "2026-12-27T18:14:54.959Z"
+}

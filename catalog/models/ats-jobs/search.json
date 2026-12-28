@@ -1,0 +1,83 @@
+{
+  "name": "ats-jobs/search",
+  "display_name": "ATS Job Boards Multi-Company Job Search",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "Search open job listings across multiple company career sites by keyword, category, or specific employer boards. Returns matching roles sorted newest first with location, department, and salary details where available.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "engineer",
+        "description": "Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name."
+      },
+      "category": {
+        "type": "string",
+        "description": "Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy."
+      },
+      "location": {
+        "type": "string",
+        "description": "Words of the location as the employer writes it, such as London or San Francisco."
+      },
+      "companies": {
+        "type": "string",
+        "description": "Employers to read, as an array or a comma-separated string of up to 6, or 8 in compare_companies, such as greenhouse:stripe,ashby:linear; board links work too. A name without a system is read as Greenhouse. Leave out category when you use it."
+      },
+      "department": {
+        "type": "string",
+        "description": "Words of the department, such as Engineering; part of the name works. Greenhouse lists carry no department, so it works only for Ashby, Lever and Workable boards."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "workplace_type": {
+        "type": "string",
+        "description": "Way of working: remote, hybrid or onsite. Leave it out for all. Greenhouse and Workable jobs can only be told apart as remote. onsite also returns jobs that do not state one."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.016791)",
+    "formula_variables": [],
+    "reference_price": 0.016791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.016791
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Multi-Company Job Search API\n\nThis endpoint returns open positions across multiple applicant tracking systems, including Ashby, Greenhouse, Lever, and Workable. Queries accept a keyword, an industry category, or an explicit list of up to six employer identifiers. Results include position titles, direct application links, remote policies, and compensation details when provided by the employer.\n\n## Use cases\n\n- Aggregate open engineering listings across targeted competitors in a specific industry category.\n- Monitor new job openings across selected employers on Ashby and Lever.\n- Filter multi-company employment opportunities by location and remote work policy.\n- Track compensation ranges and salary disclosures across hiring companies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"engineer\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name. |\n| `category` | string | No | Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy. |\n| `companies` | string | No | Employers to read, as an array or a comma-separated string of up to 6, or 8 in compare_companies, such as greenhouse:stripe,ashby:linear; board links work too. A name without a system is read as Greenhouse. Leave out category when you use it. |\n| `department` | string | No | Words of the department, such as Engineering; part of the name works. Greenhouse lists carry no department, so it works only for Ashby, Lever and Workable boards. |\n| `location` | string | No | Words of the location as the employer writes it, such as London or San Francisco. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `workplace_type` | string | No | Way of working: remote, hybrid or onsite. Leave it out for all. Greenhouse and Workable jobs can only be told apart as remote. onsite also returns jobs that do not state one. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.s5cj3nEtvBU_VzidwDVOJSScCB6mBHoOxlQub9OMXUpM5mkriFzGsiXPyoQH2cdcPH8SKHfnUMS5yykBHN56Lh15H7MLDG4EbEsmqa5XiGlDzobUT0L6C3PwSbkfXHRanTzWVqP3t9zEO_LUS-L_c_Sbi...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ats_jobs\",\n  \"results\": [\n    {\n      \"apply_url\": \"https://jobs.ashbyhq.com/cohere/6986213a-a2c4-4fc4-9679-6c444d37dce3/application\",\n      \"ats\": \"ashby\",\n      \"collected_at\": \"2026-12-27T18:12:24+00:00\",\n      \"company\": \"cohere\",\n      \"company_name\": \"Cohere\",\n      \"department\": \"Engineering & Infra\",\n      \"employment_type\": \"FullTime\",\n      \"is_remote\": true,\n      \"job_id\": \"6986213a-a2c4-4fc4-9679-6c444d37dce3\",\n      \"location\": \"Berlin\",\n      \"platform\": \"ats_jobs\",\n      \"published_at\": \"2026-12-24T19:54:24.299000+00:00\",\n      \"rank\": 1,\n      \"team\": \"Infrastructure\",\n      \"title\": \"Senior Software Engineer, North Foundation\",\n      \"total_count\": 569,\n      \"updated_at\": \"2026-12-24T19:54:24.299000+00:00\",\n      \"url\": \"https://jobs.ashbyhq.com/cohere/6986213a-a2c4-4fc4-9679-6c444d37dce3\",\n      \"workplace_type\": \"hybrid\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | The official title of the open position. |\n| `results[].company_name` | The name of the hiring employer. |\n| `results[].ats` | The applicant tracking system hosting the job posting, such as Ashby, Greenhouse, Lever, or Workable. |\n| `results[].location` | The geographic location or office locations associated with the role. |\n| `results[].apply_url` | The direct web address to the employer application page. |\n| `results[].workplace_type` | The work arrangement designation, such as remote, hybrid, or onsite. |\n| `results[].compensation_summary` | A text summary of salary ranges, bonuses, and equity options when reported by the employer. |\n| `next_page_token` | The pagination token required to retrieve the subsequent page of results. |\n\n## Notes\n\n- Supply up to six employers formatted as ats:name or omit the parameter to search default companies within a chosen industry category.\n- Pagination advances 20 results per request by passing next_page_token into the page_token parameter of the following query.\n- Greenhouse and Workable listings do not include salary information and only identify workplace flexibility when labeled remote.\n\n## Pricing\n\n$0.016791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/search",
+  "created_at": "2026-12-27T14:46:31.808Z"
+}

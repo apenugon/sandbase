@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/followers",
+  "display_name": "Bilibili Follower and Following Counts",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get follower and following totals for any Bilibili account using its numeric member ID.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/followers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "example": "946974",
+        "description": "The account's numeric mid, the number in https://space.bilibili.com/<mid>. Nicknames are not accepted; find the account with user_search first and pass its user_id. Returns only the follower and following counts; use profile for name, bio, level and the rest."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Bilibili Follower and Following Counts API\n\nThis endpoint returns the follower and following counts for a designated Bilibili user. It requires the account's numeric member ID (mid), which is found in the user's space URL. Profile metadata like names, bios, and account levels are excluded from the output.\n\n## Use cases\n\n- Track audience growth metrics over time for specific content creators.\n- Evaluate creator reach and audience size before initiating sponsorship agreements.\n- Monitor competitor following-to-follower ratios across target categories.\n- Build internal dashboards displaying social audience volume for Bilibili channels.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/followers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"946974\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | The account's numeric mid, the number in https://space.bilibili.com/<mid>. Nicknames are not accepted; find the account with user_search first and pass its user_id. Returns only the follower and following counts; use profile for name, bio, level and the rest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"followers\",\n  \"platform\": \"bilibili\",\n  \"results\": {\n    \"follower_count\": 19390409,\n    \"following_count\": 688,\n    \"platform\": \"bilibili\",\n    \"url\": \"https://space.bilibili.com/946974\",\n    \"user_id\": \"946974\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier indicating the type of query performed. |\n| `platform` | Platform identifier for the overall response object. |\n| `results.follower_count` | Total count of users currently following this account. |\n| `results.following_count` | Total count of accounts this user currently follows. |\n| `results.platform` | Platform identifier associated with the user record. |\n| `results.url` | Direct link to the user's public space page. |\n| `results.user_id` | Numeric member ID (mid) of the requested account. |\n\n## Notes\n\n- The user_id input requires a numeric member ID (mid) rather than a display name or nickname.\n- Use a search endpoint first if you need to resolve an account nickname to its numeric user_id.\n- This endpoint outputs follower and following numbers only; other profile details must be queried separately.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/followers",
+  "created_at": "2026-12-27T17:44:56.091Z"
+}

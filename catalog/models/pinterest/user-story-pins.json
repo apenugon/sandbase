@@ -1,0 +1,63 @@
+{
+  "name": "pinterest/user-story-pins",
+  "display_name": "Pinterest Idea Pins by User",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "Lists Idea Pins published by a specific Pinterest user handle with engagement counts, media URLs, and linked boards.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/user-story-pins"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "sephora",
+        "description": "Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinterest Idea Pins by User API\n\nThis endpoint returns Idea Pins from a target Pinterest user profile. It takes a Pinterest username and provides post details, image links, board affiliations, and reaction metrics. It also supports cursor pagination for retrieving older posts.\n\n## Use cases\n\n- Track story and idea pin performance metrics for competitor accounts.\n- Archive multimedia assets and outbound product links associated with brand profiles.\n- Monitor engagement statistics such as repins, reactions, and saves across user campaigns.\n- Map Idea Pins to their respective Pinterest boards and external product destinations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/user-story-pins\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"sephora\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Pinterest user handle for the profile, user_posts, and boards actions, with or without a leading @. Full profile web URLs are not accepted. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token unchanged, with the other parameters the same as on the first page. Each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_story_pins\",\n  \"count\": 15,\n  \"next_page_token\": \"pt1.TJmD_CVV6xK27uVJSXOXKwk8kdeajyDY0gIOP39KACmIb7PUo6vGqu144zAZ3WngosEOD9lFomCpX7_9fYsvJ14QR5P1-eh02YbDpW8rShbJdKVLuDAfKpv86A40ax7tNTjW8YNLHnLdU6JteR7C2eZPt...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i.pinimg.com/140x140_RS/88/20/0a/88200abdce42bf6ad8f36dd62760d1c9.jpg\",\n      \"author_id\": \"98938660472228604\",\n      \"author_is_verified\": true,\n      \"author_name\": \"Sephora\",\n      \"author_url\": \"https://www.pinterest.com/sephora/\",\n      \"author_username\": \"sephora\",\n      \"board_id\": \"98938591753250062\",\n      \"board_name\": \"Interactive Collages Nov 26\",\n      \"board_url\": \"https://www.pinterest.com/sephora/interactive-collages-nov-26/\",\n      \"collected_at\": \"2026-12-27T18:15:56+00:00\",\n      \"dominant_color\": \"#ffffff\",\n      \"external_link\": \"https://www.sephora.com/ca/fr/product/sol-de-janeiro-cheirosa-91-intense-floral-gourmand-perfume-mist-P527252\",\n      \"has_shop_product\": true,\n      \"height\": 1500,\n      \"id\": \"98938523062473922\",\n      \"image_count\": 1,\n      \"image_url\": \"https://i.pinimg.com/originals/97/41/e9/9741e93b183d8fdad3422eb9f9118077.png\",\n      \"image_urls\": [\n        \"https://i.pinimg.com/originals/97/41/e9/9741e93b183d8fdad3422eb9f9118077.png\"\n      ],\n      \"is_ad\": false,\n      \"is_in_stock\": true,\n      \"is_repost\": false,\n      \"media_type\": \"image\",\n      \"platform\": \"pinterest\",\n      \"posted_at\": \"2026-12-03T14:10:54+00:00\",\n      \"rank\": 1,\n      \"reaction_count\": 1,\n      \"reactions\": {\n        \"1\": 1\n      },\n      \"repin_count\": 2,\n      \"save_count\": 2,\n      \"source_domain\": \"sephora.com\",\n      \"text\": \"Brume parfumée florale et gourmande Cheirosa 91 Intense\",\n      \"thread_id\": \"4111403553456057216\",\n      \"title\": \"Sol de Janeiro\",\n      \"url\": \"https://www.pinterest.com/pin/98938523062473922/\",\n      \"width\": 1000\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the pin. |\n| `results[].title` | Title or headline assigned to the Idea Pin. |\n| `results[].text` | Description or caption text associated with the pin. |\n| `results[].image_url` | Direct URL to the primary image asset of the pin. |\n| `results[].board_name` | Name of the board where the pin is saved. |\n| `results[].external_link` | Destination web address linked to the pin, if available. |\n| `results[].reaction_count` | Total count of user reactions on the pin. |\n| `results[].save_count` | Total number of times the pin has been saved or repinned. |\n| `results[].posted_at` | Timestamp indicating when the pin was posted, in ISO 8601 format. |\n| `next_page_token` | Token used to retrieve the next page of results. |\n\n## Notes\n\n- Pass the username handle with or without the leading '@' symbol, avoiding full profile URLs.\n- Omit page_token on the initial call, then use the returned next_page_token to navigate subsequent pages.\n- Each page retrieved counts as an independent API call.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/user-story-pins",
+  "created_at": "2026-12-27T17:36:52.579Z"
+}

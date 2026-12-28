@@ -1,0 +1,71 @@
+{
+  "name": "google-news/local-news",
+  "display_name": "Google News Local News",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "List local news stories from Google News for a specific city, state, or region. It takes a location name along with optional country and language edition codes.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/local-news"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "location"
+    ],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used."
+      },
+      "location": {
+        "type": "string",
+        "example": "London",
+        "description": "A city, state or region name such as London, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Google News Local News API\n\nThis endpoint returns localized Google News articles for a target city, state, or geographic area. It requires a location string and accepts optional country and language edition codes. Responses provide article headlines, redirect links, reporting outlets, release timestamps in UTC, and counts of related coverage.\n\n## Use cases\n\n- Monitor municipal breaking news and current events for specific cities.\n- Track regional press coverage for targeted organizations or public figures.\n- Aggregate local news feeds into location-based information portals.\n- Analyze reporting trends across different state or regional media markets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/local-news\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"location\": \"London\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `location` | string | Yes | A city, state or region name such as London, up to 100 characters. |\n| `country` | string | No | Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO. |\n| `language` | string | No | Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"local_news\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.lqKlhvjNixT0PKwhsoH5en3sepN8_SKGhQ8ojmwgtldE25dHYQU1YBv14r45wjximc_yVoLYLfLp2nVedJnfoESApa2ZVd6G3FpIy7IXFvEa0WZ3lxJKg2qbhWHSih2v1Bv-WMNArTrNExV5oFDA44Ftd...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_news\",\n  \"results\": [\n    {\n      \"country_code\": \"US\",\n      \"id\": \"CBMitAFBVV95cUxNLVBZRDYxMDg4VDhfUzlLZWFURGtXeThsMEZ0MjBiNEE0aGMyd3BlTlBYcFVQTndBZjF0REZpa1JITHRqdHBXOW1xVk9CWnJBR2FuTVo5V2g1cXRNSHFtSUhFbU81cHg5eElGVVNJeG1xd...\",\n      \"language\": \"en-US\",\n      \"platform\": \"google_news\",\n      \"published_at\": \"2026-12-27T12:25:11+00:00\",\n      \"rank\": 1,\n      \"related_count\": 0,\n      \"source\": \"London Evening Standard\",\n      \"source_domain\": \"standard.co.uk\",\n      \"source_url\": \"https://www.standard.co.uk\",\n      \"title\": \"Lily Allen buys £3.5million Notting Hill home after success of award-winning album on marriage split\",\n      \"total_count\": 70,\n      \"url\": \"https://news.google.com/rss/articles/CBMitAFBVV95cUxNLVBZRDYxMDg4VDhfUzlLZWFURGtXeThsMEZ0MjBiNEE0aGMyd3BlTlBYcFVQTndBZjF0REZpa1JITHRqdHBXOW1xVk9CWnJBR2FuTVo5...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Headline of the news article. |\n| `results[].url` | Google News link that redirects to the full article. |\n| `results[].source` | Name of the news organization reporting the story. |\n| `results[].source_domain` | Domain name of the reporting news organization. |\n| `results[].published_at` | UTC date and time when the article became available. |\n| `results[].related_count` | Total number of other news items covering the same story. |\n| `results[].total_count` | Total count of stories available in the regional feed. |\n| `next_page_token` | Token passed as page_token to fetch the next set of results. |\n\n## Notes\n\n- Results return up to 20 articles per page, with approximately 70 articles available per feed.\n- Pagination requires passing next_page_token into the page_token parameter with all other query parameters unchanged.\n- The country and language parameters must match a valid supported edition pair; country defaults to us.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/local-news",
+  "created_at": "2026-12-27T13:09:29.557Z"
+}

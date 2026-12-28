@@ -1,0 +1,63 @@
+{
+  "name": "zhihu/user-questions",
+  "display_name": "Zhihu User Questions",
+  "type": "api",
+  "vendor": "Zhihu",
+  "vendor_slug": "zhihu",
+  "description": "List questions asked by a specific Zhihu user using their profile URL or profile ID. Returns question titles, identifiers, answer counts, follower counts, and timestamps.",
+  "tags": [
+    "api",
+    "zhihu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "zhihu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhihu/user-questions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "jackfrued",
+        "description": "A Zhihu user: a profile link (https://www.zhihu.com/people/<profile ID>, or /org/<profile ID> for an organisation account) or the profile ID alone, such as jackfrued. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 rows per page (the last page may hold fewer); two neighbouring pages occasionally repeat a row, so deduplicate by id. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhihu User Questions API\n\nThis endpoint retrieves the questions asked by a given Zhihu personal or organization account. It takes a profile URL or user ID and returns questions ordered from newest to oldest along with engagement metrics. Detailed question metadata like topics, view counts, and full descriptions are omitted here and can be retrieved using the question identifier.\n\n## Use cases\n\n- Track inquiry topics and research interests of subject-matter experts over time.\n- Audit user activity and submission history for community moderation.\n- Analyze questions posted by corporate accounts for competitive market intelligence.\n- Collect question identifiers to retrieve detailed discussion threads and answers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhihu/user-questions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"jackfrued\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Zhihu user: a profile link (https://www.zhihu.com/people/<profile ID>, or /org/<profile ID> for an organisation account) or the profile ID alone, such as jackfrued. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 rows per page (the last page may hold fewer); two neighbouring pages occasionally repeat a row, so deduplicate by id. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_questions\",\n  \"count\": 3,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"zhihu\",\n  \"results\": [\n    {\n      \"answer_count\": 12,\n      \"author_id\": \"2cbf18f7e62649d8cedbd6a86a773441\",\n      \"author_name\": \"Python-Jack\",\n      \"author_url\": \"https://www.zhihu.com/people/jackfrued\",\n      \"author_url_token\": \"jackfrued\",\n      \"follower_count\": 13,\n      \"id\": \"387654087\",\n      \"platform\": \"zhihu\",\n      \"posted_at\": \"2020-04-14T03:51:11+00:00\",\n      \"question_type\": \"normal\",\n      \"title\": \"公司应该如何处理能力特别出众但是不按公司套路出牌的员工？\",\n      \"type\": \"question\",\n      \"updated_at\": \"2020-04-15T04:48:24+00:00\",\n      \"url\": \"https://www.zhihu.com/question/387654087\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of question items returned in the current response. |\n| `next_page_token` | Token used to retrieve the next page of results, or null if no further pages exist. |\n| `results[].id` | Unique numerical identifier for the question. |\n| `results[].title` | Title of the question. |\n| `results[].url` | Direct URL to the question on Zhihu. |\n| `results[].answer_count` | Total number of answers provided to the question. |\n| `results[].follower_count` | Number of users following the question. |\n| `results[].posted_at` | ISO 8601 timestamp indicating when the question was first posted. |\n| `results[].author_name` | Display name of the user who asked the question. |\n\n## Notes\n\n- Accepts a full Zhihu user profile URL, an organization profile URL, or just the profile ID string.\n- Each page yields up to 20 questions; pass the received next_page_token into page_token to fetch subsequent records.\n- Adjacent pages occasionally return overlapping questions, so deduplicate items by their id field.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhihu/user-questions",
+  "created_at": "2026-12-27T14:27:59.526Z"
+}

@@ -1,0 +1,85 @@
+{
+  "name": "economic-data/eu-inflation",
+  "display_name": "Economic Data EU Harmonised Inflation",
+  "type": "api",
+  "vendor": "Economic Data",
+  "vendor_slug": "economic-data",
+  "description": "Retrieve monthly Harmonised Index of Consumer Prices (HICP) inflation rates across European countries and aggregates by country code, category, and date.",
+  "tags": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "economic-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/economic-data/eu-inflation"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "geo": {
+        "type": "string",
+        "description": "Eurostat area codes separated by commas, such as DE,FR,EA20: EU, EFTA and candidate countries and aggregates such as EU27_2020. Greece is EL. Without it you get Germany, France, Italy, Spain and EA20."
+      },
+      "unit": {
+        "type": "string",
+        "description": "Which figure: RCH_A change on a year earlier in percent (default), RCH_M change on the previous month, RCH_MV12MAVR 12-month average rate, I15 index with 2015 = 100 or I25 index with 2025 = 100."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 500,
+        "maximum": 500,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 500 (default 500). Billed per block of 500 rows."
+      },
+      "coicop18": {
+        "type": "string",
+        "description": "Category of goods and services: TOTAL (default), CP01 food and non-alcoholic drinks, NRG energy, FOOD food, alcohol and tobacco, SERV services, or TOT_X_NRG_FOOD for core inflation."
+      },
+      "start_month": {
+        "type": "string",
+        "description": "First month, such as 2025-01, from 1996-01 on. The default is 2025-01. A call returns the latest 500 rows at most."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.027583 * Math.ceil(Math.min(500.0, Math.max(1.0, (params.limit ?? 500) * 1.0)) / 500.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.027583,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.027583
+      },
+      {
+        "params": {
+          "limit": 500
+        },
+        "usd": 0.027583
+      }
+    ]
+  },
+  "readme": "# Economic Data EU Harmonised Inflation API\n\nThis endpoint delivers monthly harmonised consumer price inflation records for European Union members, candidate nations, and regional aggregates. Users can filter results by country codes, goods and services categories, starting months, and calculation units. Each entry provides the numerical rate or index value, reporting period, territory name, and source citation.\n\n## Use cases\n\n- Track annual headline inflation rates across Eurozone member states.\n- Compare food and energy price changes against core inflation metrics.\n- Feed historical consumer price index series into macroeconomic forecasting models.\n- Monitor month-on-month percentage shifts in national consumer price levels across Europe.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/economic-data/eu-inflation\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `coicop18` | string | No | Category of goods and services: TOTAL (default), CP01 food and non-alcoholic drinks, NRG energy, FOOD food, alcohol and tobacco, SERV services, or TOT_X_NRG_FOOD for core inflation. |\n| `geo` | string | No | Eurostat area codes separated by commas, such as DE,FR,EA20: EU, EFTA and candidate countries and aggregates such as EU27_2020. Greece is EL. Without it you get Germany, France, Italy, Spain and EA20. |\n| `start_month` | string | No | First month, such as 2025-01, from 1996-01 on. The default is 2025-01. A call returns the latest 500 rows at most. |\n| `unit` | string | No | Which figure: RCH_A change on a year earlier in percent (default), RCH_M change on the previous month, RCH_MV12MAVR 12-month average rate, I15 index with 2015 = 100 or I25 index with 2025 = 100. |\n| `limit` | integer | No | Rows to return, 1 to 500 (default 500). Billed per block of 500 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"eu_inflation\",\n  \"count\": 115,\n  \"platform\": \"economic_data\",\n  \"results\": [\n    {\n      \"attribution\": \"Source: Eurostat (https://ec.europa.eu/eurostat). Filtered to EU-27/EFTA/candidate countries per Eurostat copyright notice.\",\n      \"coicop18\": \"TOTAL\",\n      \"collected_at\": \"2026-12-27T14:49:48+00:00\",\n      \"dataset_code\": \"prc_hicp_minr\",\n      \"geo\": \"IT\",\n      \"geo_name\": \"Italy\",\n      \"license\": \"Eurostat-Commercial-Reuse\",\n      \"period\": \"2026-11\",\n      \"platform\": \"economic_data\",\n      \"rank\": 1,\n      \"source\": \"eurostat\",\n      \"unit\": \"RCH_A\",\n      \"updated_at\": \"2026-12-17T11:00:00+01:00\",\n      \"value\": 5.6\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of data points returned in the response. |\n| `results[].geo` | Geographic area code for the country or regional aggregate. |\n| `results[].geo_name` | Full name of the geographic territory or country. |\n| `results[].period` | Reporting month in YYYY-MM format. |\n| `results[].value` | Numerical inflation rate or index measurement for the period. |\n| `results[].unit` | Unit identifier indicating the calculation method or index baseline. |\n| `results[].coicop18` | Consumption category code defining the goods and services basket. |\n| `results[].attribution` | Source reference statement required when displaying or redistributing data. |\n\n## Notes\n\n- The limit parameter accepts an integer from 1 to 500, with a default of 500 rows per request.\n- Omitting the geo parameter defaults to records for Germany, France, Italy, Spain, and the Euro area (EA20).\n- The start_month parameter accepts dates from 1996-01 onward in YYYY-MM format, defaulting to 2025-01.\n\n## Pricing\n\n$0.027583 per block of 500 rows: the default 500 rows cost $0.027583, up to 500 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/economic-data/eu-inflation",
+  "created_at": "2026-12-27T13:01:27.096Z"
+}

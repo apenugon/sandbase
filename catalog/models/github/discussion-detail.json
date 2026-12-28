@@ -1,0 +1,63 @@
+{
+  "name": "github/discussion-detail",
+  "display_name": "GitHub Discussion Details",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "Get detailed information, body text, and initial replies for a GitHub discussion using its URL or repository and discussion number.",
+  "tags": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/discussion-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://github.com/vercel/next.js/discussions/81472",
+        "description": "A discussion link; or a repository link or owner/repo together with number."
+      },
+      "number": {
+        "type": "integer",
+        "description": "The discussion number, when url is a repository."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# GitHub Discussion Details API\n\nThis endpoint returns discussion content, author information, category, upvote count, and top replies from a GitHub repository. Users can provide either the full discussion URL or the repository URL accompanied by the discussion number. It provides visibility into community questions, proposals, and responses without authenticating via user accounts.\n\n## Use cases\n\n- Extract community feedback and feature proposals from open-source repository discussions.\n- Monitor help threads to check whether community questions have marked answers.\n- Archive discussion threads and prominent replies for offline technical reference.\n- Track community engagement by measuring upvote counts and reply activity on key topics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/discussion-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://github.com/vercel/next.js/discussions/81472\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A discussion link; or a repository link or owner/repo together with number. |\n| `number` | integer | No | The discussion number, when url is a repository. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"discussion_detail\",\n  \"platform\": \"github\",\n  \"results\": {\n    \"author_username\": \"michaelhays\",\n    \"category\": \"Ideas\",\n    \"is_answered\": false,\n    \"number\": 81472,\n    \"platform\": \"github\",\n    \"replies\": [\n      {\n        \"author_username\": \"CoreyCole\",\n        \"id\": \"13772103\",\n        \"text\": \"the 'what works so far' section in the tsgo repo is relevant here. curious what bits next will need to wait on. huge win if local dev page compile times coul...\"\n      }\n    ],\n    \"reply_count\": 15,\n    \"repository\": \"vercel/next.js\",\n    \"text\": \"Goals When building a Next.js app, it would be great to run the typecheck with the native preview, tsgo. This would drastically improve build times. Proposal...\",\n    \"title\": \"Support typescript-go for builds\",\n    \"upvote_count\": 58,\n    \"url\": \"https://github.com/vercel/next.js/discussions/81472\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the discussion. |\n| `results.author_username` | The GitHub username of the account that started the discussion. |\n| `results.category` | The discussion category assigned within the repository, such as Ideas or General. |\n| `results.is_answered` | Whether an answer has been accepted for the discussion. |\n| `results.text` | The body text of the main discussion post. |\n| `results.upvote_count` | The total number of upvotes the discussion has received. |\n| `results.reply_count` | The count of replies returned in the response. |\n| `results.replies[].author_username` | The GitHub username of the reply author. |\n| `results.replies[].text` | The body text of the reply. |\n| `results.replies[].posted_at` | The timestamp when the reply was posted, formatted in ISO 8601 when present. |\n\n## Notes\n\n- Provide either a full discussion URL in url, or supply a repository link in url along with the discussion integer in number.\n- The replies array returns only the top replies shown first by GitHub, and reply_count matches the count of these items.\n- The posted_at field inside replies is optional and may be omitted for certain comments.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/discussion-detail",
+  "created_at": "2026-12-27T13:07:37.73Z"
+}

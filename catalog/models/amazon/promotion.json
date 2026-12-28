@@ -1,0 +1,63 @@
+{
+  "name": "amazon/promotion",
+  "display_name": "Amazon Promotion Details",
+  "type": "api",
+  "vendor": "Amazon",
+  "vendor_slug": "amazon",
+  "description": "Get promotion terms, schedules, savings, and qualifying products from an Amazon promotion page using a promotion ID.",
+  "tags": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon/promotion"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "promotion_id"
+    ],
+    "properties": {
+      "language": {
+        "type": "string",
+        "description": "Parameter defines the language to use for the Amazon search. It's a locale name represented as <language>_<REGION>. (e.g., on amazon.com en_US for English, es_US for Spanish, or on amazon.co.jp ja_JP for Japanese). Which languages are available depends on amazon_domain. Head to Amazon languages for a full list of supported [Amazon languages](https://serpapi.com/amazon-languages)."
+      },
+      "promotion_id": {
+        "type": "string",
+        "example": "A1C1U2DDI9B2GB",
+        "description": "Parameter defines the Amazon promotion ID of the promotion page you want to retrieve. It's the ID in the promotion's /promotion/psp/[PROMOTION ID] page URL and /promotion/details/popup/[PROMOTION ID] terms URL (e.g., A1C1U2DDI9B2GB)."
+      },
+      "amazon_domain": {
+        "type": "string",
+        "description": "Parameter defines the Amazon domain to use. It defaults to amazon.com. Head to [Amazon domains](https://serpapi.com/amazon-domains) for a full list of supported Amazon domains. amazon.cn is not supported, as Amazon no longer serves promotion pages there."
+      },
+      "include_products": {
+        "type": "string",
+        "description": "Set to true to retrieve items qualifying for the promotion (may result in a longer response time). Set to false (default) to only retrieve the promotion details."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Amazon Promotion Details API\n\nThis API retrieves structured details from Amazon promotion pages, including promotion titles, savings, terms, and eligibility rules. It requires an Amazon promotion ID and supports custom regional domains and localized languages. You can also configure requests to return all qualifying items associated with the promotion.\n\n## Use cases\n\n- Track active promotional discounts and savings schedules across brand campaigns.\n- Verify promotion terms and redemption guidelines across regional Amazon domains.\n- Inspect lists of qualifying items associated with specific promotional deals.\n- Monitor deal status and detect expired or discontinued promotions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon/promotion\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"promotion_id\": \"A1C1U2DDI9B2GB\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `promotion_id` | string | Yes | Parameter defines the Amazon promotion ID of the promotion page you want to retrieve. It's the ID in the promotion's /promotion/psp/[PROMOTION ID] page URL and /promotion/details/popup/[PROMOTION ID] terms URL (e.g., A1C1U2DDI9B2GB). |\n| `amazon_domain` | string | No | Parameter defines the Amazon domain to use. It defaults to amazon.com. Head to [Amazon domains](https://serpapi.com/amazon-domains) for a full list of supported Amazon domains. amazon.cn is not supported, as Amazon no longer serves promotion pages there. |\n| `language` | string | No | Parameter defines the language to use for the Amazon search. It's a locale name represented as <language>_<REGION>. (e.g., on amazon.com en_US for English, es_US for Spanish, or on amazon.co.jp ja_JP for Japanese). Which languages are available depends on amazon_domain. Head to Amazon languages for a full list of supported [Amazon languages](https://serpapi.com/amazon-languages). |\n| `include_products` | string | No | Set to true to retrieve items qualifying for the promotion (may result in a longer response time). Set to false (default) to only retrieve the promotion details. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"error\": \"Promotion has ended or was not found.\",\n  \"search_metadata\": {\n    \"amazon_promotion_url\": \"https://www.amazon.com/promotion/psp/A1C1U2DDI9B2GB?\",\n    \"created_at\": \"2026-12-27 18:33:51 UTC\",\n    \"id\": \"6b315a0f94c42b4fd89d1b30\",\n    \"json_endpoint\": \"https://serpapi.com/searches/_SdDtm3uMMQkc5vzyCd_wLTwGD-enC4s3jV6b_j2Ouo/6b315a0f94c42b4fd89d1b30.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/_SdDtm3uMMQkc5vzyCd_wLTwGD-enC4s3jV6b_j2Ouo/6b315a0f94c42b4fd89d1b30.md\",\n    \"processed_at\": \"2026-12-27 18:33:51 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/_SdDtm3uMMQkc5vzyCd_wLTwGD-enC4s3jV6b_j2Ouo/6b315a0f94c42b4fd89d1b30.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.78\n  },\n  \"search_parameters\": {\n    \"amazon_domain\": \"amazon.com\",\n    \"device\": \"desktop\",\n    \"engine\": \"amazon_promotion\",\n    \"promotion_id\": \"A1C1U2DDI9B2GB\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `error` | Error message explaining why promotion details could not be retrieved. |\n| `search_metadata.amazon_promotion_url` | Direct URL of the queried Amazon promotion page. |\n| `search_metadata.created_at` | Timestamp marking when the query was processed in UTC. |\n| `search_metadata.id` | Unique identifier assigned to the query request. |\n| `search_metadata.status` | Processing status of the API request. |\n| `search_metadata.total_time_taken` | Total duration of the request execution in seconds. |\n| `search_parameters.amazon_domain` | Amazon regional domain targeted by the query. |\n| `search_parameters.promotion_id` | Amazon promotion identifier provided in the request. |\n\n## Notes\n\n- The promotion_id corresponds to the identifier found in the Amazon promotion URL path after /promotion/psp/.\n- Setting include_products to true retrieves eligible items but may extend the overall response time.\n- Requests directed to amazon.cn are unsupported as Amazon no longer operates promotion pages on that domain.\n- When a promotion has expired or does not exist, the response returns an error field indicating its status.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon/promotion",
+  "created_at": "2026-12-27T18:00:37.203Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "wikipedia/article",
+  "display_name": "Wikipedia Article Details",
+  "type": "api",
+  "vendor": "Wikipedia",
+  "vendor_slug": "wikipedia",
+  "description": "Look up full content, metadata, sections, categories, and references for a Wikipedia article using its page link.",
+  "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wikipedia/article"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://en.wikipedia.org/wiki/Mount_Everest",
+        "description": "Wikipedia article link in any language, such as https://en.wikipedia.org/wiki/Mount_Everest. Mobile links (en.m.wikipedia.org) and redirect links also work."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# Wikipedia Article Details API\n\nThis endpoint returns detailed content and structured metadata for a specific Wikipedia entry based on its web address. It extracts the article title, plain text body, table of contents, external links, references, and related image assets. The request requires a standard, mobile, or redirect Wikipedia link in any language.\n\n## Use cases\n\n- Extract article plain text and section outlines for text analysis and natural language processing.\n- Retrieve citations and reference links to cross-examine factual claims across web sources.\n- Collect categories and external links to assist in building knowledge graph relations.\n- Display article summaries, section headers, and image assets inside custom research readers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wikipedia/article\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://en.wikipedia.org/wiki/Mount_Everest\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Wikipedia article link in any language, such as https://en.wikipedia.org/wiki/Mount_Everest. Mobile links (en.m.wikipedia.org) and redirect links also work. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"article\",\n  \"platform\": \"wikipedia\",\n  \"results\": {\n    \"categories\": [\n      \"China–Nepal border\"\n    ],\n    \"external_links\": [\n      {\n        \"title\": \"27°59′18″N 86°55′31″E / 27.98833°N 86.92528°E / 27.98833; 86.92528\",\n        \"url\": \"https://geohack.toolforge.org/geohack.php?pagename=Mount_Everest&params=27_59_18_N_86_55_31_E_type:mountain_scale:100000\"\n      }\n    ],\n    \"id\": \"42179\",\n    \"images\": [\n      \"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg/330px-Mt._Everest_from_Gokyo_Ri_November_5%2C_2012....\"\n    ],\n    \"language\": \"en\",\n    \"platform\": \"wikipedia\",\n    \"references\": [\n      {\n        \"text\": \"From Gokyo Ri\",\n        \"urls\": [\n          \"https://en.wikipedia.org/wiki/Gokyo_Ri\"\n        ]\n      }\n    ],\n    \"table_of_contents\": [\n      \"1 Name\"\n    ],\n    \"text\": \"Earth's highest mountain\\nNot to be confused with Mount Everett.\\nSeveral terms redirect here. For other uses, see Everest (disambiguation), Sagarmatha (disamb...\",\n    \"title\": \"Mount Everest\",\n    \"url\": \"https://en.wikipedia.org/wiki/Mount_Everest\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric page identifier assigned by Wikipedia. |\n| `results.title` | Main headline title of the Wikipedia article. |\n| `results.language` | Language code representing the Wikipedia edition of the page. |\n| `results.text` | Extracted plain text body content of the article. |\n| `results.categories[]` | Category tag assigned to the article. |\n| `results.table_of_contents[]` | Section header string from the article outline. |\n| `results.images[]` | Direct URL pointing to an image asset displayed on the page. |\n| `results.external_links[].url` | Destination web address of an external link found on the page. |\n| `results.references[].text` | Text excerpt or citation description for a listed reference. |\n\n## Notes\n\n- Accepts standard desktop links, mobile links (such as en.m.wikipedia.org), and redirect URLs.\n- Articles from any language edition of Wikipedia are supported.\n- The references array includes citations that may or may not contain structured destination URLs depending on the page formatting.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wikipedia/article",
+  "created_at": "2026-12-27T13:42:09.608Z"
+}

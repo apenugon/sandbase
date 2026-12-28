@@ -1,0 +1,56 @@
+{
+  "name": "youtube/music-new-releases",
+  "display_name": "YouTube New Music Releases",
+  "type": "api",
+  "vendor": "YouTube",
+  "vendor_slug": "youtube",
+  "description": "List recent music albums, singles, and curated playlists from YouTube Music with an optional result limit.",
+  "tags": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "youtube",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/youtube/music-new-releases"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# YouTube New Music Releases API\n\nThis endpoint retrieves the latest music albums, singles, and featured mixes from YouTube Music. It returns item metadata including artist IDs, release types, titles, and playlist URLs. An optional limit parameter controls the number of records returned.\n\n## Use cases\n\n- Track newly added albums and singles across YouTube Music.\n- Populate music discovery feeds with current curated release playlists.\n- Collect artist identifiers and playlist URLs for upcoming catalog analysis.\n- Monitor release distributions across sections such as Featured or Albums & singles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/youtube/music-new-releases\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"music_new_releases\",\n  \"count\": 49,\n  \"platform\": \"youtube\",\n  \"results\": [\n    {\n      \"id\": \"RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA\",\n      \"platform\": \"youtube\",\n      \"playlist_id\": \"RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA\",\n      \"section\": \"Featured\",\n      \"subtitle\": \"Mix • YouTube Music\",\n      \"thumbnail_url\": \"https://music.youtube.com/image/mixart?r=ENgEGNgEMh0IBxoNL2cvMTF2andwMWpsdxoKL20vMF9wOHBkeWIICgYKBAoCZW4\",\n      \"title\": \"New Release Mix\",\n      \"type\": \"playlist\",\n      \"url\": \"https://music.youtube.com/playlist?list=RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of results returned in the response. |\n| `results[].title` | The title of the release or playlist. |\n| `results[].type` | The release classification, such as album or playlist. |\n| `results[].section` | The category grouping on YouTube Music, such as Featured or Albums & singles. |\n| `results[].author_name` | The name of the artist associated with the release. |\n| `results[].author_id` | The unique YouTube channel identifier of the artist. |\n| `results[].playlist_id` | The unique identifier for the album or mix playlist. |\n| `results[].url` | The direct YouTube Music web link for the playlist. |\n\n## Notes\n\n- Provide a positive integer for limit to restrict the maximum number of items returned.\n- Omitting the limit parameter returns all available items found in the current new releases feed.\n- Artist details such as author_name and author_id are absent on generic curated mix playlists.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/youtube/music-new-releases",
+  "created_at": "2026-12-27T13:46:22.996Z"
+}

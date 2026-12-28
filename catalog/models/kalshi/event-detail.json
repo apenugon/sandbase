@@ -1,0 +1,59 @@
+{
+  "name": "kalshi/event-detail",
+  "display_name": "Kalshi Event and Market Details",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Retrieve comprehensive details for a specific Kalshi event along with all of its underlying contract markets using an event ticker or URL.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/event-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "event_ticker"
+    ],
+    "properties": {
+      "event_ticker": {
+        "type": "string",
+        "example": "https://kalshi.com/markets/kxfeddecision-27jan",
+        "description": "An event ticker such as KXFEDDECISION-27JAN, or the event's kalshi.com link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Kalshi Event and Market Details API\n\nThis endpoint provides complete information on a Kalshi event, including all associated contract markets, price quotes, open interest, and settlement sources. It requires an event ticker or direct market page URL as the query parameter.\n\n## Use cases\n\n- Track bid-ask spreads and the latest contract prices across all outcomes in an event.\n- Monitor open interest and trailing 24-hour volume across individual event markets.\n- Check official settlement sources and resolution rules for contract determination.\n- Determine if contract outcomes within an event are mutually exclusive.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/event-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_ticker\": \"https://kalshi.com/markets/kxfeddecision-27jan\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `event_ticker` | string | Yes | An event ticker such as KXFEDDECISION-27JAN, or the event's kalshi.com link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"event_detail\",\n  \"platform\": \"kalshi\",\n  \"results\": {\n    \"category\": \"Economics\",\n    \"event_ticker\": \"KXFEDDECISION-27JAN\",\n    \"image_url\": \"https://assets.kalshi.com/series-images-webp/KXFEDDECISION.webp\",\n    \"is_mutually_exclusive\": true,\n    \"market_count\": 5,\n    \"markets\": [\n      {\n        \"close_at\": \"2027-01-27T18:59:00+00:00\",\n        \"last_price\": 0.01,\n        \"no_ask\": 1,\n        \"no_bid\": 0.99,\n        \"open_interest\": 168586.65,\n        \"previous_price\": 0.01,\n        \"status\": \"open\",\n        \"ticker\": \"KXFEDDECISION-27JAN-C26\",\n        \"title\": \"Will the Federal Reserve Cut rates by >25bps at their January 2027 meeting?\",\n        \"volume\": 184236.57,\n        \"volume_24h\": 93,\n        \"yes_ask\": 0.01,\n        \"yes_bid\": 0,\n        \"yes_subtitle\": \"Cut >25bps\"\n      }\n    ],\n    \"platform\": \"kalshi\",\n    \"series_ticker\": \"KXFEDDECISION\",\n    \"settlement_sources\": [\n      {\n        \"name\": \"Federal Reserve\",\n        \"url\": \"https://www.federalreserve.gov\"\n      }\n    ],\n    \"strike_at\": \"2027-01-27T19:00:00+00:00\",\n    \"subtitle\": \"On Jan 27, 2027\",\n    \"title\": \"Fed decision in Jan 2027?\",\n    \"updated_at\": \"2026-11-30T23:33:29+00:00\",\n    \"url\": \"https://kalshi.com/markets/kxfeddecision-27jan\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.event_ticker` | Identifier code representing the parent event. |\n| `results.is_mutually_exclusive` | Indicator showing whether only one market outcome can resolve to true. |\n| `results.markets[].ticker` | Unique contract ticker for an individual market within the event. |\n| `results.markets[].last_price` | Most recent execution price for the market contract. |\n| `results.markets[].open_interest` | Total active contracts currently held by market participants. |\n| `results.markets[].volume_24h` | Total trading volume recorded over the past 24 hours. |\n| `results.markets[].yes_bid` | Highest pending bid price for the Yes outcome. |\n| `results.settlement_sources[].url` | External web address used to determine the final outcome. |\n\n## Notes\n\n- The event_ticker input accepts either a standard ticker identifier or a full kalshi.com market link.\n- Prices are reported as decimal fractions ranging between 0 and 1.\n- The markets array contains all contract variations associated with the event.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/event-detail",
+  "created_at": "2026-12-27T17:52:34.232Z"
+}

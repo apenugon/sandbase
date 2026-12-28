@@ -1,0 +1,59 @@
+{
+  "name": "academic-data/citation-counts",
+  "display_name": "Academic Data Citation Counts by Source",
+  "type": "api",
+  "vendor": "Academic Data",
+  "vendor_slug": "academic-data",
+  "description": "Look up citation and reference counts for an academic work across multiple scholarly indexes using its DOI.",
+  "tags": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "academic-data",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/academic-data/citation-counts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "doi"
+    ],
+    "properties": {
+      "doi": {
+        "type": "string",
+        "example": "10.1038/nature14539",
+        "description": "DOI of a paper, preprint or dataset, such as 10.1038/nature14539, or its doi.org link. An unknown DOI returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Academic Data Citation Counts by Source API\n\nThis endpoint returns independent citation numbers and reference totals from indexes such as Crossref, OpenCitations, DataCite, and Europe PMC side by side. It requires a valid digital object identifier (DOI) or doi.org link as input. The response provides bibliographic metrics and excludes abstracts or full-text content.\n\n## Use cases\n\n- Compare citation numbers for a paper across different academic databases.\n- Monitor citation metrics for published datasets and preprints.\n- Display external citation counts on institutional repository pages.\n- Evaluate reference totals alongside citation numbers for bibliometric analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/academic-data/citation-counts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"doi\": \"10.1038/nature14539\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `doi` | string | Yes | DOI of a paper, preprint or dataset, such as 10.1038/nature14539, or its doi.org link. An unknown DOI returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"citation_counts\",\n  \"platform\": \"academic_data\",\n  \"results\": {\n    \"attribution\": \"Aggregated citation counts from Crossref, OpenCitations (CC0), DataCite (CC0), and Europe PMC; counts are kept strictly separated by source.\",\n    \"collected_at\": \"2026-12-27T14:44:24+00:00\",\n    \"doi\": \"10.1038/nature14539\",\n    \"epmc_citation_count\": 19644,\n    \"license\": \"CC0-1.0 / public_metadata\",\n    \"opencitations_citation_count\": 73495,\n    \"opencitations_reference_count\": 40,\n    \"platform\": \"academic_data\",\n    \"source\": \"crossref+opencitations+datacite+europe_pmc\",\n    \"title\": \"Deep learning.\",\n    \"url\": \"https://doi.org/10.1038/nature14539\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The API action executed for the request. |\n| `results.doi` | The Digital Object Identifier of the referenced work. |\n| `results.title` | The title of the work associated with the identifier. |\n| `results.url` | The canonical resolver link for the DOI. |\n| `results.epmc_citation_count` | The number of citations recorded by Europe PMC. |\n| `results.opencitations_citation_count` | The number of citations recorded by OpenCitations. |\n| `results.opencitations_reference_count` | The number of references listed in the work according to OpenCitations. |\n| `results.collected_at` | The timestamp indicating when the metrics were retrieved. |\n| `results.source` | The list of indexes queried for the work. |\n\n## Notes\n\n- Accepts standard DOI strings or full doi.org resolver links.\n- Submitting an unknown DOI returns an empty result object.\n- A source field is absent if that specific index does not record the work.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/academic-data/citation-counts",
+  "created_at": "2026-12-27T12:42:46.75Z"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "google-news/story-coverage",
+  "display_name": "Google News Story Coverage",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "List news articles from multiple media outlets covering a specific story using its story identifier or link.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/story-coverage"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "story_id"
+    ],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used."
+      },
+      "story_id": {
+        "type": "string",
+        "example": "CAAqNggKIjBDQklTSGpvSmMzUnZjbmt0TXpZd1NoRUtEd2l2NnZITkVoR1RSeGVnaTlybUx5Z0FQAQ",
+        "description": "A story ID from featured_story_ids in topics, or a news.google.com/stories link. IDs expire as the news moves on."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009584)",
+    "formula_variables": [],
+    "reference_price": 0.009584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009584
+      }
+    ]
+  },
+  "readme": "# Google News Story Coverage API\n\nThis endpoint returns articles from various news outlets that cover a single developing story. It requires a story identifier or link, with optional country and language settings to specify the regional edition. Responses provide headlines, destination links, source domains, and release timestamps.\n\n## Use cases\n\n- Compare headlines and editorial angles across multiple media outlets reporting on the same event.\n- Track the total number of news organizations covering a developing news topic.\n- Aggregate direct links and source domains for reporting on major events.\n- Inspect how regional editions report on international stories across different countries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/story-coverage\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"story_id\": \"CAAqNggKIjBDQklTSGpvSmMzUnZjbmt0TXpZd1NoRUtEd2l2NnZITkVoR1RSeGVnaTlybUx5Z0FQAQ\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `story_id` | string | Yes | A story ID from featured_story_ids in topics, or a news.google.com/stories link. IDs expire as the news moves on. |\n| `country` | string | No | Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO. |\n| `language` | string | No | Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"story_coverage\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.ou04BlvuQYV-2Z1lqgv7T82dcEfyi339vwLIBhBXqxklqdJlXWFXR7JY8vK77AWW4mIX5-ef5laAUF0_aniWtsHXCOF01AY2Q_ZKWmF0yQNdIzi5jz2x-ageWgZyutK1WsRCwrwZ2QgCTqpaDmlf2GOaT...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_news\",\n  \"results\": [\n    {\n      \"country_code\": \"US\",\n      \"id\": \"CBMitwFBVV95cUxPS1JZaGtITFFid2VERjlocDFyOG50Y09YZ2ZPbEZSNUNzYWM3c0tSVVJrakhUbjNPRWlNckVXd1dwMmNFb2Izc0RKZTZXU2dSd01pcW1DRmNEMVhKTE9lTWR1eGZsb3Y1SUJUYUxNa2Q4T...\",\n      \"image_url\": \"https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1500w,f_auto,q_auto:best/rockcms/2026-12/261221-weather-usa-rs-e6a9bf.jpg\",\n      \"language\": \"en-US\",\n      \"platform\": \"google_news\",\n      \"published_at\": \"2026-12-21T11:40:00+00:00\",\n      \"publisher_count\": 51,\n      \"publisher_url\": \"https://www.nbcnews.com/weather/winter-weather/christmas-travel-chaos-powerful-snow-storms-hail-tornadoes-rcna615751\",\n      \"rank\": 1,\n      \"related_count\": 0,\n      \"source\": \"NBC News\",\n      \"source_domain\": \"nbcnews.com\",\n      \"source_url\": \"https://www.nbcnews.com\",\n      \"story_id\": \"CAAqNggKIjBDQklTSGpvSmMzUnZjbmt0TXpZd1NoRUtEd2l2NnZITkVoR1RSeGVnaTlybUx5Z0FQAQ\",\n      \"story_title\": \"Google News - News about travel • Christmas - Overview\",\n      \"title\": \"Millions face Christmas travel chaos as snowstorms, hail and tornadoes sweep through the U.S.\",\n      \"total_count\": 53,\n      \"url\": \"https://news.google.com/rss/articles/CBMitwFBVV95cUxPS1JZaGtITFFid2VERjlocDFyOG50Y09YZ2ZPbEZSNUNzYWM3c0tSVVJrakhUbjNPRWlNckVXd1dwMmNFb2Izc0RKZTZXU2dSd01pcW1D...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of article items returned in the current page. |\n| `next_page_token` | Token used to fetch the subsequent page of results. |\n| `results[].title` | The headline of the article. |\n| `results[].url` | The Google News link that redirects to the original article. |\n| `results[].source` | The name of the news organization. |\n| `results[].source_domain` | The web domain of the news organization. |\n| `results[].published_at` | The UTC timestamp indicating when the article appeared. |\n| `results[].publisher_count` | The total number of distinct news outlets covering the story. |\n| `results[].story_title` | The overarching headline or topic assigned to the story cluster. |\n| `results[].total_count` | The total number of articles tracked for this story. |\n\n## Notes\n\n- Supply story_id as an alphanumeric identifier from featured topic stories or as a full news.google.com/stories URL.\n- Story identifiers expire over time as news cycles advance.\n- To access further results, pass next_page_token into page_token on the subsequent call with all other parameters unchanged.\n- Each page returns up to 20 articles, with roughly 50 total articles available per story.\n\n## Pricing\n\n$0.009584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/story-coverage",
+  "created_at": "2026-12-27T13:09:38.279Z"
+}

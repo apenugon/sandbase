@@ -1,0 +1,76 @@
+{
+  "name": "company-data/peers",
+  "display_name": "Company Data Peers and Competitors",
+  "type": "api",
+  "vendor": "Company Data",
+  "vendor_slug": "company-data",
+  "description": "List peer companies and market competitors for a target company domain.",
+  "tags": [
+    "api",
+    "company-data",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-data",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-data/peers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domain"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 10,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 10 (default 10). Billed per block of 10 rows."
+      },
+      "domain": {
+        "type": "string",
+        "example": "stripe.com",
+        "description": "A company domain or website link, such as stripe.com or https://www.notion.com/; the scheme, www. and any path are removed. Anything that is not a domain is rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.03 * Math.ceil(Math.min(10.0, Math.max(1.0, (params.limit ?? 10) * 1.0)) / 10.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.03,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.03
+      },
+      {
+        "params": {
+          "limit": 10
+        },
+        "usd": 0.03
+      }
+    ]
+  },
+  "readme": "# Company Data Peers and Competitors API\n\nThis endpoint returns competitor profiles matched to a given company website. It requires a company domain or URL and accepts an optional limit parameter to control the number of results. Each result provides the competitor's name, website domain, and business summary.\n\n## Use cases\n\n- Identify direct market rivals when evaluating a prospective vendor or partner.\n- Enrich CRM account records with lists of alternative solution providers.\n- Map competitive landscapes across specific software and service sectors.\n- Discover sales prospects by finding peers of existing high-value customers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-data/peers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domain\": \"stripe.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domain` | string | Yes | A company domain or website link, such as stripe.com or https://www.notion.com/; the scheme, www. and any path are removed. Anything that is not a domain is rejected. |\n| `limit` | integer | No | Rows to return, 1 to 10 (default 10). Billed per block of 10 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"peers\",\n  \"count\": 10,\n  \"platform\": \"company_data\",\n  \"results\": [\n    {\n      \"description\": \"Adyen (AMS: ADYEN) is the financial technology platform of choice for leading companies. By providing end-to-end payments capabilities, data-driven insights,...\",\n      \"domain\": \"adyen.com\",\n      \"name\": \"Adyen\",\n      \"platform\": \"company_data\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of operation executed. |\n| `count` | The number of company records returned. |\n| `platform` | The internal platform identifier. |\n| `results` | The list of competitor and peer company records. |\n| `results[].name` | The operating name of the peer company. |\n| `results[].domain` | The primary website domain of the peer company. |\n| `results[].description` | The company's self-reported summary. |\n| `results[].platform` | The platform identifier associated with the specific result. |\n\n## Notes\n\n- The domain input accepts raw domain names or full URLs; schemes, www prefixes, and paths are stripped automatically.\n- The limit parameter accepts an integer from 1 to 10, defaulting to 10.\n- Inputs that cannot be parsed into a valid domain are rejected.\n\n## Pricing\n\n$0.03 per block of 10 rows: the default 10 rows cost $0.03, up to 10 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-data/peers",
+  "created_at": "2026-12-27T12:51:45.314Z"
+}

@@ -1,0 +1,80 @@
+{
+  "name": "kalshi/weather-index",
+  "display_name": "Kalshi City Minute Temperature Index",
+  "type": "api",
+  "vendor": "Kalshi",
+  "vendor_slug": "kalshi",
+  "description": "Get minute-by-minute temperature index readings for a specified city over a selected lookback window.",
+  "tags": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "kalshi",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kalshi/weather-index"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "example": "nyc",
+        "description": "nyc, chicago, miami or houston."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 1440,
+        "maximum": 1440,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 1440 (default 1440). Billed per block of 1440 rows."
+      },
+      "lookback_hours": {
+        "type": "integer",
+        "description": "How many hours back to read, 1 to 24. Left out, 2 hours."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.ceil(Math.min(1440.0, Math.max(1.0, (params.limit ?? 1440) * 1.0)) / 1440.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 1440
+        },
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Kalshi City Minute Temperature Index API\n\nThis endpoint provides minute-level temperature index readings for selected cities, ordered chronologically from oldest to newest. It requires a city code and accepts optional parameters to adjust the lookback window and row limit.\n\n## Use cases\n\n- Analyze short-term temperature fluctuations across monitored weather stations in a city.\n- Evaluate temperature settlement values for Kalshi weather event contracts.\n- Feed minute-level historical weather readings into quantitative trading models.\n- Track station coverage health and data collection status over recent hours.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kalshi/weather-index\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city\": \"nyc\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | Yes | nyc, chicago, miami or houston. |\n| `lookback_hours` | integer | No | How many hours back to read, 1 to 24. Left out, 2 hours. |\n| `limit` | integer | No | Rows to return, 1 to 1440 (default 1440). Billed per block of 1440 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"weather_index\",\n  \"count\": 115,\n  \"platform\": \"kalshi\",\n  \"results\": [\n    {\n      \"city\": \"nyc\",\n      \"platform\": \"kalshi\",\n      \"reading_status\": \"degraded\",\n      \"station_count\": 7,\n      \"temperature\": 42.6,\n      \"time_at\": \"2026-12-27T16:15:00+00:00\",\n      \"unit\": \"fahrenheit\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of minute readings returned in the response. |\n| `results[].city` | The city code associated with the temperature readings. |\n| `results[].reading_status` | The operational quality state of the weather reading, such as degraded. |\n| `results[].station_count` | The number of reporting weather stations contributing to the calculated index. |\n| `results[].temperature` | The calculated temperature index value for that minute. |\n| `results[].time_at` | The UTC timestamp for the individual minute reading. |\n| `results[].unit` | The temperature measurement unit, such as fahrenheit. |\n\n## Notes\n\n- Accepted city values are nyc, chicago, miami, and houston.\n- The lookback_hours parameter accepts integer values from 1 to 24 and defaults to 2 if omitted.\n- The limit parameter controls the maximum number of rows returned, capped between 1 and 1440.\n- Results return in chronological order starting with the oldest record.\n\n## Pricing\n\n$0.001 per block of 1440 rows: the default 1440 rows cost $0.001, up to 1440 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kalshi/weather-index",
+  "created_at": "2026-12-27T17:54:33.687Z"
+}

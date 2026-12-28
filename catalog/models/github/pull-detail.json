@@ -1,0 +1,63 @@
+{
+  "name": "github/pull-detail",
+  "display_name": "GitHub Pull Request Details",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "Get detailed metadata for a GitHub pull request using its URL or repository path and number.",
+  "tags": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/pull-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://github.com/openai/whisper/pull/1838",
+        "description": "A pull request link; or a repository link or owner/repo together with number."
+      },
+      "number": {
+        "type": "integer",
+        "description": "The pull request number, when url is a repository."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# GitHub Pull Request Details API\n\nThis endpoint returns comprehensive metadata for a GitHub pull request, including branch information, author profiles, commit counts, and merge status. You can query the data by providing a direct pull request URL or by supplying a repository identifier alongside the pull request number.\n\n## Use cases\n\n- Track whether an external contribution has merged into the target repository.\n- Audit author and merger accounts for software compliance records.\n- Inspect commit counts and branch names to monitor code review pipelines.\n- Retrieve base and head commit SHAs to verify build artifacts against source code.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/pull-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://github.com/openai/whisper/pull/1838\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A pull request link; or a repository link or owner/repo together with number. |\n| `number` | integer | No | The pull request number, when url is a repository. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"pull_detail\",\n  \"platform\": \"github\",\n  \"results\": {\n    \"author_association\": \"CONTRIBUTOR\",\n    \"author_avatar_url\": \"https://avatars.githubusercontent.com/u/19899190?v=4\",\n    \"author_name\": \"Ryan Heise\",\n    \"author_username\": \"ryanheise\",\n    \"base_branch\": \"main\",\n    \"base_sha\": \"8bc8860694949db53c42ba47ddc23786c2e02a8b\",\n    \"closed_at\": \"2023-12-18T20:11:17+00:00\",\n    \"commit_count\": 4,\n    \"head_branch\": \"fix-hallucinations\",\n    \"head_owner_username\": \"ryanheise\",\n    \"head_repository_name\": \"whisper\",\n    \"head_sha\": \"44b7171e9d8551175537e660a563cdf60df0254b\",\n    \"id\": \"1615930218\",\n    \"is_locked\": false,\n    \"is_merged\": true,\n    \"merge_commit_sha\": \"ba3f3cd54b0e5b8ce1ab3de13e32122d0d5f98ab\",\n    \"merged_at\": \"2023-12-18T20:11:17+00:00\",\n    \"merged_by_username\": \"jongwook\",\n    \"number\": 1838,\n    \"platform\": \"github\",\n    \"posted_at\": \"2023-11-24T15:15:32+00:00\",\n    \"repository\": \"openai/whisper\",\n    \"state\": \"merged\",\n    \"title\": \"Skip silence around hallucinations\",\n    \"url\": \"https://github.com/openai/whisper/pull/1838\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the pull request. |\n| `results.state` | The status of the pull request, such as merged or closed. |\n| `results.is_merged` | A boolean indicating whether the pull request has been merged. |\n| `results.commit_count` | The total number of commits included in the pull request. |\n| `results.base_branch` | The target branch where changes are integrated. |\n| `results.head_branch` | The source branch containing the proposed changes. |\n| `results.author_username` | The GitHub username of the account that opened the pull request. |\n| `results.merged_by_username` | The GitHub username of the account that merged the pull request. |\n\n## Notes\n\n- Provide either a full pull request link in `url`, or provide a repository link or owner/repo format in `url` together with the pull request integer in `number`.\n- Date and time fields use the ISO 8601 standard with UTC offsets.\n- Merge-specific attributes like `merged_at` and `merged_by_username` are empty or null if the pull request remains unmerged.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/pull-detail",
+  "created_at": "2026-12-27T13:07:52.635Z"
+}

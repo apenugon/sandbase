@@ -1,0 +1,63 @@
+{
+  "name": "taobao/category-products",
+  "display_name": "Taobao Category Products",
+  "type": "api",
+  "vendor": "Taobao",
+  "vendor_slug": "taobao",
+  "description": "List the top 20 items featured on a Taobao category page using a category identifier or page link.",
+  "tags": [
+    "api",
+    "taobao",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "taobao",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/taobao/category-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "50005050",
+        "description": "A Taobao category for category_products: the number in a category page link www.taobao.com/list/category/<number>.htm, such as 50005050 for Bluetooth earphones, or that link; numbers from parent_categories work too. Most back-office numbers in a product's category_ids have no category page and return an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.028791)",
+    "formula_variables": [],
+    "reference_price": 0.028791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.028791
+      }
+    ]
+  },
+  "readme": "# Taobao Category Products API\n\nThis endpoint returns the initial 20 products displayed on a designated Taobao category page in platform ranking order. It provides item metadata including titles, prices, image links, shop details, ratings, and category totals. Input requires a category identifier number or the full category page URL.\n\n## Use cases\n\n- Track top-ranked items within specific e-commerce product categories.\n- Monitor storefront distribution and pricing for leading items in a category.\n- Extract taxonomy breadcrumbs and total item counts for catalog mapping.\n- Sample category-level inventory for consumer goods research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/taobao/category-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"50005050\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | A Taobao category for category_products: the number in a category page link www.taobao.com/list/category/<number>.htm, such as 50005050 for Bluetooth earphones, or that link; numbers from parent_categories work too. Most back-office numbers in a product's category_ids have no category page and return an empty result. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_products\",\n  \"count\": 20,\n  \"platform\": \"taobao\",\n  \"results\": [\n    {\n      \"category_ids\": [\n        \"50011972\"\n      ],\n      \"category_name\": \"蓝牙耳机\",\n      \"category_total_count\": 157393,\n      \"collected_at\": \"2026-12-27T14:56:01+00:00\",\n      \"currency\": \"CNY\",\n      \"free_shipping\": false,\n      \"id\": \"1079352038299\",\n      \"image_urls\": [\n        \"https://img.alicdn.com/imgextra/i3/2215824413675/O1CN01E5GhXKqZBrE1chua_!!4611686018427384811-0-item_pic.jpg\"\n      ],\n      \"item_as_described_rating\": 4.91,\n      \"parent_categories\": [\n        {\n          \"category_id\": \"50018908\",\n          \"category_name\": \"影音电器\"\n        }\n      ],\n      \"platform\": \"taobao\",\n      \"price\": 118,\n      \"rank\": 1,\n      \"shop_id\": \"503709453\",\n      \"shop_name\": \"腔调会员精选旗舰店\",\n      \"title\": \"爱国者蓝牙耳机半入耳式2026新款降噪高音质无线运动超长续航游戏\",\n      \"url\": \"https://item.taobao.com/item.htm?id=1079352038299\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique item identifier on Taobao. |\n| `results[].title` | The title or display name of the listed product. |\n| `results[].price` | The current item price in Chinese Yuan. |\n| `results[].rank` | The display rank position of the product on the category page. |\n| `results[].shop_name` | The name of the store offering the product. |\n| `results[].item_as_described_rating` | The store review score measuring item description accuracy. |\n| `results[].category_total_count` | The total number of items currently on sale within the category. |\n| `results[].parent_categories[].category_name` | The name of an ancestor category in the taxonomy hierarchy. |\n\n## Notes\n\n- Accepts either a category ID number (such as 50005050) or a complete category page link.\n- The platform provides only the first 20 products without options for additional pages, custom sorting, sales numbers, or inventory counts.\n- Category IDs that lack a dedicated category page return an empty results list.\n- The limit parameter restricts the number of returned items up to 20 and never retrieves extra records.\n\n## Pricing\n\n$0.028791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/taobao/category-products",
+  "created_at": "2026-12-27T14:20:26.895Z"
+}

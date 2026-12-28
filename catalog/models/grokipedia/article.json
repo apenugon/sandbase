@@ -1,0 +1,59 @@
+{
+  "name": "grokipedia/article",
+  "display_name": "Grokipedia Article Details",
+  "type": "api",
+  "vendor": "Grokipedia",
+  "vendor_slug": "grokipedia",
+  "description": "Retrieve full text, table of contents, internal links, and external references for a Grokipedia page using its URL.",
+  "tags": [
+    "api",
+    "grokipedia",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "grokipedia",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/grokipedia/article"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://grokipedia.com/page/Mount_Everest",
+        "description": "Grokipedia article link, such as https://grokipedia.com/page/Mount_Everest."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# Grokipedia Article Details API\n\nThis endpoint extracts structured article content from Grokipedia. It requires a specific article URL as input. Output includes the title, full body text, section headings, cross-links, and citation sources.\n\n## Use cases\n\n- Extract article text and headers for automated research summarization pipelines.\n- Collect reference citations and external sources linked across specific topic pages.\n- Build topic graphs by mapping cross-linked Grokipedia articles.\n- Monitor page contents and referenced facts over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/grokipedia/article\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://grokipedia.com/page/Mount_Everest\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Grokipedia article link, such as https://grokipedia.com/page/Mount_Everest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"article\",\n  \"platform\": \"grokipedia\",\n  \"results\": {\n    \"id\": \"Mount_Everest\",\n    \"links\": [\n      {\n        \"text\": \"Himalayas\",\n        \"url\": \"https://grokipedia.com/page/Himalayas\"\n      }\n    ],\n    \"platform\": \"grokipedia\",\n    \"references\": [\n      {\n        \"title\": \"Mount Everest: China and Nepal agree on height after years of dispute\",\n        \"url\": \"https://www.cnn.com/travel/article/mount-everest-height-intl-hnk-scli\"\n      }\n    ],\n    \"table_of_contents\": [\n      \"Naming and Etymology\"\n    ],\n    \"text\": \"Mount Everest is Earth's highest mountain above sea level, with an elevation of 8,848.86 meters (29,031.7 feet) as jointly measured by Nepal and China in 202...\",\n    \"title\": \"Mount Everest\",\n    \"url\": \"https://grokipedia.com/page/Mount_Everest\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique slug or identifier for the article. |\n| `results.title` | Title of the Grokipedia article. |\n| `results.text` | Full text content of the article. |\n| `results.table_of_contents[]` | Section heading listed in the table of contents. |\n| `results.links[].text` | Anchor text of an internal Grokipedia link. |\n| `results.links[].url` | Target URL of an internal Grokipedia link. |\n| `results.references[].title` | Title of an external reference citation. |\n| `results.references[].url` | Web address of an external reference citation. |\n| `results.url` | Canonical URL of the retrieved article. |\n\n## Notes\n\n- The `url` parameter requires a complete Grokipedia page URL including the protocol and domain.\n- Internal page links and external citation sources are grouped into separate arrays in the response.\n- Body text is returned as a single consolidated text string without HTML markup.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/grokipedia/article",
+  "created_at": "2026-12-27T13:12:02.406Z"
+}

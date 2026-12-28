@@ -1,0 +1,71 @@
+{
+  "name": "google-news/entity-news",
+  "display_name": "Google News Articles by Entity",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "List Google News articles about a specific person, company, or location using a Google entity ID. Filter stories by country edition and language code.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/entity-news"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "entity_id"
+    ],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Google News edition, a two-letter country code such as us (default), gb or jp; editions lists them."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of the edition, such as en or pt-BR; by default the first one editions lists for the country."
+      },
+      "entity_id": {
+        "type": "string",
+        "example": "/m/0dl567",
+        "description": "Google entity ID, such as /m/0dl567 (Taylor Swift) or /g/11c...; Google Trends and Wikidata list it."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009584)",
+    "formula_variables": [],
+    "reference_price": 0.009584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009584
+      }
+    ]
+  },
+  "readme": "# Google News Articles by Entity API\n\nRetrieve news coverage tied to a single entity without name collisions. The endpoint requires a Google entity ID and accepts optional geographic and language settings. Each response yields up to 20 articles along with pagination tokens for loading additional pages.\n\n## Use cases\n\n- Track media coverage for public figures or executives without keyword ambiguity.\n- Monitor news mentions and press reports for target corporations and competitors.\n- Collect reporting tied to specific geographic locations, organizations, or landmarks.\n- Supply reputation monitoring dashboards with entity-verified news streams.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/entity-news\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"entity_id\": \"/m/0dl567\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `entity_id` | string | Yes | Google entity ID, such as /m/0dl567 (Taylor Swift) or /g/11c...; Google Trends and Wikidata list it. |\n| `country` | string | No | Google News edition, a two-letter country code such as us (default), gb or jp; editions lists them. |\n| `language` | string | No | Language of the edition, such as en or pt-BR; by default the first one editions lists for the country. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"entity_news\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.Zfj1J9gRTZd7nwhmvDWJUrKzQY8_7oIrg4IKRhz_9qMtqOeS8ws8h2F8mL5A0F3hKijfydBeXeMZ2HNFQlssQiKrWOMAsWd-hJQmuVq0BKHISdZy0M4NFaOmCkJaqMUOmyBOoOcX201TNY0CKq1oJpUsg...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_news\",\n  \"results\": [\n    {\n      \"country_code\": \"US\",\n      \"id\": \"CBMiW0FVX3lxTE1EOUN4U1VZZkxLeW1UNDc1Z3BLd1NkZTZBcUp0aVBNSm9Wc2FRNHoxU2E4SnktYkpoZUE5czJ0ZHREa1EtbGZJTzcwNFB6bmpPODlYVi1tcUM1ekk\",\n      \"image_url\": \"https://ichef.bbci.co.uk/news/1024/branded_news/6309/live/86dcc020-fef6-11f1-857b-116d6e26972c.jpg\",\n      \"language\": \"en-US\",\n      \"platform\": \"google_news\",\n      \"published_at\": \"2026-12-26T23:51:05+00:00\",\n      \"publisher_url\": \"https://www.bbc.com/news/articles/cmd773pyq2pyo\",\n      \"rank\": 1,\n      \"related_count\": 0,\n      \"source\": \"BBC\",\n      \"source_domain\": \"bbc.com\",\n      \"source_url\": \"https://www.bbc.com\",\n      \"title\": \"Quiz of the Year 2026, Part 3: Who asked Taylor Swift and Travis Kelce to say 'I do'?\",\n      \"total_count\": 36,\n      \"url\": \"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1EOUN4U1VZZkxLeW1UNDc1Z3BLd1NkZTZBcUp0aVBNSm9Wc2FRNHoxU2E4SnktYkpoZUE5czJ0ZHREa1EtbGZJTzcwNFB6bmpPODlYVi1t...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token used to fetch the subsequent page of articles. |\n| `pagination.has_more` | Boolean flag indicating whether more result pages exist. |\n| `results[].id` | Unique identifier for the article record. |\n| `results[].title` | Headline of the news article. |\n| `results[].source` | Name of the reporting news outlet or media organization. |\n| `results[].source_domain` | Domain name of the news provider. |\n| `results[].publisher_url` | Direct URL to the article on the original news website. |\n| `results[].published_at` | UTC timestamp indicating when the article appeared online. |\n| `results[].rank` | Position of the article within the current result set. |\n\n## Notes\n\n- Provide a Google entity ID such as /m/0dl567 or /g/11c... found in Google Trends or Wikidata.\n- Each page contains up to 20 article records.\n- Provide next_page_token as page_token on the following call while keeping all other parameters unchanged.\n- The final page omits next_page_token and sets pagination.has_more to false.\n\n## Pricing\n\n$0.009584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/entity-news",
+  "created_at": "2026-12-27T13:09:26.573Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "doordash/store",
+  "display_name": "DoorDash Store Menus and Details",
+  "type": "api",
+  "vendor": "DoorDash",
+  "vendor_slug": "doordash",
+  "description": "Retrieve store profiles, operating hours, full menus, item pricing, and customer reviews from DoorDash using a store ID.",
+  "tags": [
+    "api",
+    "doordash",
+    "food-delivery"
+  ],
+  "capabilities": [
+    "api",
+    "doordash",
+    "food-delivery"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/doordash/store"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "store_id"
+    ],
+    "properties": {
+      "menu_id": {
+        "type": "string",
+        "example": "41706",
+        "description": "Parameter defines the menu to get, for stores with more than one menu (e.g., lunch, dinner, or catering), like the menu picker of DoorDash. By default, DoorDash shows the menu that is open at the time of the search. The menus of the store and their IDs are in menus. With a menu ID the store doesn't have, the store and its menus are returned without menu_sections."
+      },
+      "store_id": {
+        "type": "string",
+        "example": "145565",
+        "description": "Parameter defines the DoorDash store to get. It's the number at the end of the store's DoorDash URL (e.g., 145565 in https://www.doordash.com/store/joe's-pizza-new-york-145565/), also returned as store_id by the [DoorDash Search API](https://serpapi.com/doordash-search-api)."
+      },
+      "next_page_token": {
+        "type": "string",
+        "description": "Parameter defines the next page token. It is used for retrieving more product sections of grocery, convenience, and other retail stores, like scrolling down their page on DoorDash. Up to 7 product sections are returned per page. The next page token can be found in the SerpApi JSON response: serpapi_pagination -> next_page_token. It must be used with the same store_id as the search it comes from."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# DoorDash Store Menus and Details API\n\nThis endpoint extracts structured data from a DoorDash merchant page, covering both restaurants and retail stores. It accepts a store identifier, an optional menu identifier, and an optional pagination token. The response provides venue metadata, available menus, categorized items with prices, and user ratings.\n\n## Use cases\n\n- Track item pricing and catalog changes across restaurant locations.\n- Verify store operating schedules and delivery availability windows.\n- Analyze consumer feedback and dish popularity ratings.\n- Monitor inventory across grocery and convenience store aisles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/doordash/store\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"menu_id\": \"41706\", \"store_id\": \"145565\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `store_id` | string | Yes | Parameter defines the DoorDash store to get. It's the number at the end of the store's DoorDash URL (e.g., 145565 in https://www.doordash.com/store/joe's-pizza-new-york-145565/), also returned as store_id by the [DoorDash Search API](https://serpapi.com/doordash-search-api). |\n| `menu_id` | string | No | Parameter defines the menu to get, for stores with more than one menu (e.g., lunch, dinner, or catering), like the menu picker of DoorDash. By default, DoorDash shows the menu that is open at the time of the search. The menus of the store and their IDs are in menus. With a menu ID the store doesn't have, the store and its menus are returned without menu_sections. |\n| `next_page_token` | string | No | Parameter defines the next page token. It is used for retrieving more product sections of grocery, convenience, and other retail stores, like scrolling down their page on DoorDash. Up to 7 product sections are returned per page. The next page token can be found in the SerpApi JSON response: serpapi_pagination -> next_page_token. It must be used with the same store_id as the search it comes from. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"menu_sections\": [\n    {\n      \"menu_items\": [\n        {\n          \"badge\": \"#1 Most liked\",\n          \"description\": \"Joe's pepperoni pie.\",\n          \"extracted_price\": 34.0,\n          \"item_id\": \"2762157\",\n          \"liked_percentage\": 87,\n          \"link\": \"https://www.doordash.com/store/145565/item/2762157/\",\n          \"price\": \"$34.00\",\n          \"reviews\": 972,\n          \"thumbnail\": \"https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photos/17452b4c-0425-48c2-9...\",\n          \"title\": \"Pepperoni Pie\"\n        }\n      ],\n      \"title\": \"Featured Items\"\n    }\n  ],\n  \"menus\": [\n    {\n      \"hours\": \"10:00 AM - 2:25 AM\",\n      \"menu_id\": \"41706\",\n      \"selected\": true,\n      \"serpapi_link\": \"https://serpapi.com/search.json?engine=doordash_store&menu_id=41706&store_id=145565\",\n      \"title\": \"Full Menu\"\n    }\n  ],\n  \"place_results\": {\n    \"address\": \"1435 Broadway, New York, NY 10018\",\n    \"bio\": \"“Since 1975, Joe’s Pizza is the Greenwich Village Institution. Famous for over 50 years.”\",\n    \"categories\": [\n      \"Italian\"\n    ],\n    \"currency\": \"USD\",\n    \"dashpass\": true,\n    \"gps_coordinates\": {\n      \"latitude\": 40.75396783923334,\n      \"longitude\": -73.98689600827085\n    },\n    \"link\": \"https://www.doordash.com/store/145565/\",\n    \"logo\": \"https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/restaurant/cover_square/Joe...\",\n    \"open_state\": \"Accepting DoorDash orders until 2:25 AM\",\n    \"operating_hours\": {\n      \"friday\": \"10 AM - 4:45 AM\",\n      \"monday\": \"10 AM - 2:45 AM\",\n      \"saturday\": \"10 AM - 4:45 AM\",\n      \"sunday\": \"10 AM - 2:45 AM\",\n      \"thursday\": \"10 AM - 3:45 AM\",\n      \"tuesday\": \"10 AM - 2:45 AM\",\n      \"wednesday\": \"10 AM - 2:45 AM\"\n    },\n    \"ordering_hours\": {\n      \"friday\": \"10 AM - 4:25 AM\",\n      \"monday\": \"10 AM - 2:25 AM\",\n      \"saturday\": \"10 AM - 4:25 AM\",\n      \"sunday\": \"10 AM - 2:25 AM\",\n      \"thursday\": \"10 AM - 3:25 AM\",\n      \"tuesday\": \"10 AM - 2:25 AM\",\n      \"wednesday\": \"10 AM - 2:25 AM\"\n    },\n    \"phone\": \"+16465594878\",\n    \"pickup_time\": \"15 min\",\n    \"price\": \"$\",\n    \"rating\": 4.5,\n    \"reviews\": 17185,\n    \"service_options\": {\n      \"catering\": false,\n      \"delivery\": true,\n      \"group_orders\": true,\n      \"pickup\": true,\n      \"scheduled_orders\": true\n    },\n    \"store_id\": \"145565\",\n    \"thumbnail\": \"https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/store/header/19846.jpg\",\n    \"title\": \"Joe's Pizza\",\n    \"type\": \"Pizzeria\",\n    \"user_reviews\": {\n      \"most_relevant\": [\n        {\n          \"contributions\": 1,\n          \"description\": \"We went Friday night when we got in to Times Square. We had 3 or 4 different popular ones around including John's, Bleeker, and Lindustre. We felt that Joe's...\",\n          \"iso_date\": \"2026-07-17T21:48:25Z\",\n          \"rating\": 4.0,\n          \"review_id\": \"9cf41885-b9e5-40cd-8a28-0342640486c8\",\n          \"source\": \"DoorDash\",\n          \"username\": \"J B\"\n        }\n      ]\n    },\n    \"written_reviews\": 271\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:33:56 UTC\",\n    \"doordash_store_url\": \"https://www.doordash.com/store/145565/\",\n    \"id\": \"6b315a1491b2638276eb344e\",\n    \"json_endpoint\": \"https://serpapi.com/searches/Jo5RSm3xyeD2MbOYa5cuaVJVO_01F_Yd5WfhB7DPLYQ/6b315a1491b2638276eb344e.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/Jo5RSm3xyeD2MbOYa5cuaVJVO_01F_Yd5WfhB7DPLYQ/6b315a1491b2638276eb344e.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/Jo5RSm3xyeD2MbOYa5cuaVJVO_01F_Yd5WfhB7DPLYQ/6b315a1491b2638276eb344e.prettify\",\n    \"processed_at\": \"2026-12-27 18:33:56 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/Jo5RSm3xyeD2MbOYa5cuaVJVO_01F_Yd5WfhB7DPLYQ/6b315a1491b2638276eb344e.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.75\n  },\n  \"search_parameters\": {\n    \"engine\": \"doordash_store\",\n    \"menu_id\": \"41706\",\n    \"store_id\": \"145565\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `place_results.title` | The name of the store or restaurant. |\n| `place_results.address` | The physical street address of the location. |\n| `place_results.operating_hours` | The daily open and close hours for the store. |\n| `menus[].menu_id` | Unique identifier for a specific store menu. |\n| `menu_sections[].title` | The category or section title within the active menu. |\n| `menu_sections[].menu_items[].item_id` | Unique identifier for the individual product or dish. |\n| `menu_sections[].menu_items[].extracted_price` | Numerical price value for the item. |\n| `place_results.user_reviews.most_relevant[].rating` | Star rating assigned by the reviewer. |\n\n## Notes\n\n- The store_id is the numeric value located at the end of a DoorDash store web address.\n- For retail and grocery stores, use next_page_token with the original store_id to retrieve up to 7 additional product sections per page.\n- If an invalid menu_id is submitted, the response returns the venue metadata without menu_sections.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/doordash/store",
+  "created_at": "2026-12-27T18:05:35.078Z"
+}

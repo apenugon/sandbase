@@ -1,0 +1,62 @@
+{
+  "name": "eventbrite/organizer-collections",
+  "display_name": "Eventbrite Organizer Collections",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List public event collections curated by an Eventbrite organizer using their organizer ID or profile URL.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/organizer-collections"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "organizer_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "organizer_id": {
+        "type": "string",
+        "description": "Number of the organizer, such as 33700555037, or the organizer's eventbrite.com link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002459)",
+    "formula_variables": [],
+    "reference_price": 0.002459,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002459
+      }
+    ]
+  },
+  "readme": "# Eventbrite Organizer Collections API\n\nThis endpoint returns public event collections curated by a specific Eventbrite organizer. Each collection record includes titles, descriptions, web URLs, and display images. Provide the organizer ID or profile URL to view the curated groups.\n\n## Use cases\n\n- Display curated event groupings directly on an event discovery portal.\n- Analyze how organizers group related events into seasonal or themed tracks.\n- Extract direct links to full event collections for event directory listings.\n- Track changes in an organizer's public collections over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/organizer-collections\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"organizer_id\": \"33700555037\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `organizer_id` | string | Yes | Number of the organizer, such as 33700555037, or the organizer's eventbrite.com link. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"organizer_collections\",\n  \"count\": 2,\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:14:18+00:00\",\n      \"collection_id\": \"1401959\",\n      \"description\": \"Get ready to celebrate New Year's Eve aboard one of New York's top Party and/or Luxury Yachts.\",\n      \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F395104939%2F6486247113%2F1%2Foriginal.20221117-035248?w=2000&auto=format%2Ccompress&q=75&sharp=1...\",\n      \"organizer_id\": \"33700555037\",\n      \"organizer_name\": \"BallDrop.com - Find Your New Years Experience\",\n      \"platform\": \"eventbrite\",\n      \"rank\": 1,\n      \"title\": \"Best NYC New Year's Eve Cruises\",\n      \"url\": \"https://www.eventbrite.com/cc/best-nyc-new-years-eve-cruises-1401959\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of collections returned in the response. |\n| `results[].collection_id` | The unique identifier for the event collection. |\n| `results[].title` | The display title of the collection. |\n| `results[].description` | A text summary describing the events included in the collection. |\n| `results[].url` | The direct web link to view the collection on Eventbrite. |\n| `results[].image_url` | The web address of the cover image associated with the collection. |\n| `results[].organizer_id` | The unique identifier of the organizer hosting the collection. |\n| `results[].organizer_name` | The public name of the event organizer. |\n| `results[].rank` | The numeric display order of the collection on the organizer's page. |\n\n## Notes\n\n- Accepts either a numerical organizer ID or a full Eventbrite organizer URL as organizer_id.\n- Returns an empty results array if the organizer has no public collections.\n- The limit parameter restricts the maximum count of returned collections.\n\n## Pricing\n\n$0.002459 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/organizer-collections",
+  "created_at": "2026-12-27T15:13:35.409Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "shopee/flash-sales",
+  "display_name": "Shopee Flash Sales",
+  "type": "api",
+  "vendor": "Shopee",
+  "vendor_slug": "shopee",
+  "description": "List flash sale products displayed on the home page of a regional Shopee store. Takes an optional country code and an optional session identifier.",
+  "tags": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopee",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopee/flash-sales"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Shopee store whose flash sale you want: tw, vn, sg (default), my, ph, th, id, br or mx, upper or lower case."
+      },
+      "session_id_param": {
+        "type": "string",
+        "description": "Which flash sale to read: the id of one of the sessions in the rows. Leave it out for the one running now. A session Shopee no longer lists returns an empty result, and IDs are not shared between stores."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025397)",
+    "formula_variables": [],
+    "reference_price": 0.025397,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025397
+      }
+    ]
+  },
+  "readme": "# Shopee Flash Sales API\n\nThis endpoint retrieves up to 16 flash sale items featured on a Shopee regional storefront. It accepts an optional country code to choose the regional market and an optional session ID to inspect a specific time slot. Responses include product pricing, discount rates, all-time sales, and a schedule of active and upcoming sessions.\n\n## Use cases\n\n- Track competitor promotional pricing and discount rates during scheduled flash campaigns.\n- Monitor inventory status and stock availability for featured deal items during active sessions.\n- Inspect upcoming flash sale schedules across different regional Shopee storefronts.\n- Evaluate all-time sales volumes for items selected for front-page promotional placement.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopee/flash-sales\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Shopee store whose flash sale you want: tw, vn, sg (default), my, ph, th, id, br or mx, upper or lower case. |\n| `session_id_param` | string | No | Which flash sale to read: the id of one of the sessions in the rows. Leave it out for the one running now. A session Shopee no longer lists returns an empty result, and IDs are not shared between stores. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"flash_sales\",\n  \"count\": 16,\n  \"platform\": \"shopee\",\n  \"results\": [\n    {\n      \"category_id\": \"101237\",\n      \"category_ids\": [\n        \"100636\"\n      ],\n      \"collected_at\": \"2026-12-27T14:55:07+00:00\",\n      \"country\": \"sg\",\n      \"currency\": \"SGD\",\n      \"discount\": \"34%\",\n      \"discount_pct\": 34,\n      \"ended_at\": \"2026-12-27T16:00:00+00:00\",\n      \"image_url\": \"https://down-sg.img.susercontent.com/file/my-11134207-820lg-mmgwzidfoe0z22\",\n      \"image_urls\": [\n        \"https://down-sg.img.susercontent.com/file/my-11134207-820lg-mmgwzidfoe0z22\"\n      ],\n      \"in_stock\": true,\n      \"is_official_shop\": false,\n      \"item_id\": 45111218339,\n      \"name\": \"Disposable Kitchen Sink Filter Bag Net Anti Blocking Drain Strainer Net for Food Waste Mesh Strainer\",\n      \"original_price\": 2.06,\n      \"platform\": \"shopee\",\n      \"price\": 1.35,\n      \"rating\": 4.86,\n      \"rating_count\": 155,\n      \"rating_scale\": 5,\n      \"session_id\": \"536875861422261\",\n      \"sessions\": [\n        {\n          \"end_at\": \"2026-12-27T16:00:00+00:00\",\n          \"id\": \"536875861422261\",\n          \"is_ongoing\": true,\n          \"name\": \"27 Dec 22:00 - 23:59\",\n          \"start_at\": \"2026-12-27T14:00:00+00:00\"\n        }\n      ],\n      \"shop_id\": 1839109238,\n      \"sold_count\": 322,\n      \"started_at\": \"2026-12-27T14:00:00+00:00\",\n      \"url\": \"https://shopee.sg/product/1839109238/45111218339\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].item_id` | Unique numerical identifier of the product on Shopee. |\n| `results[].name` | Title of the featured product. |\n| `results[].price` | Promotional price of the item during the flash sale. |\n| `results[].original_price` | Standard price of the item before the promotional discount. |\n| `results[].discount_pct` | Percentage reduction applied to the product price. |\n| `results[].sold_count` | All-time unit sales count for the product across the platform. |\n| `results[].sessions[].id` | Unique identifier for an available flash sale time slot. |\n| `results[].sessions[].is_ongoing` | Indicates whether the flash sale session is currently active. |\n\n## Notes\n\n- Supported country values are tw, vn, sg, my, ph, th, id, br, and mx, defaulting to sg when omitted.\n- Results return up to 16 home page items rather than the entire inventory of a session.\n- The price field may be missing for products in upcoming sessions that have not started.\n- Providing a session ID that is no longer listed on Shopee returns an empty results list.\n\n## Pricing\n\n$0.025397 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopee/flash-sales",
+  "created_at": "2026-12-27T14:27:53.972Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "threads/trending",
+  "display_name": "Threads Trending Topics",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "List active trending topics, keywords, and discussion summaries on Threads without requiring input parameters.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Trending Topics API\n\nThis endpoint returns the current trending topics on Threads. It provides rankings, post counts, descriptive titles, summaries, and search URLs for each trending subject. No input parameters are needed to fetch the trending list.\n\n## Use cases\n\n- Monitor breaking news and emerging viral stories on Threads in real time.\n- Identify popular keywords and cultural moments to guide content strategy.\n- Track public attention and discourse surrounding notable people or brand names.\n- Display current social discussions inside news aggregators or discovery feeds.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending\",\n  \"count\": 15,\n  \"platform\": \"threads\",\n  \"results\": [\n    {\n      \"id\": \"4546388189006108\",\n      \"keyword\": \"Dropkick Murphys\",\n      \"platform\": \"threads\",\n      \"post_count\": 127,\n      \"post_count_label\": \"127 posts\",\n      \"rank\": 1,\n      \"summary\": \"During a concert, the band displayed footage of Donald Trump and Jeffrey Epstein\",\n      \"title\": \"Dropkick Murphys plays Trump video\",\n      \"trend_type\": \"decoupled\",\n      \"url\": \"https://www.threads.com/search?q=Dropkick%20Murphys&serp_type=timely_topics&trend_fbid=4546388189006108\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of trending items returned in the response. |\n| `results[].rank` | Position of the topic on the trending leaderboard. |\n| `results[].keyword` | Primary search term or topic name associated with the trend. |\n| `results[].title` | Brief headline summarizing the trending discussion. |\n| `results[].summary` | Short explanation providing context on why the topic is trending. |\n| `results[].post_count` | Estimated total number of posts discussing the topic. |\n| `results[].post_count_label` | Human-readable text representation of the post volume. |\n| `results[].url` | Direct link to the search results page on Threads for the topic. |\n\n## Notes\n\n- No request parameters are required to call this endpoint.\n- Results are ordered sequentially by rank starting at 1.\n- The response contains a fixed snapshot of currently trending items.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/trending",
+  "created_at": "2026-12-27T14:23:00.104Z"
+}

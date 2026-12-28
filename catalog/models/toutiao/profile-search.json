@@ -1,0 +1,92 @@
+{
+  "name": "toutiao/profile-search",
+  "display_name": "Toutiao Profile Post Search",
+  "type": "api",
+  "vendor": "Toutiao",
+  "vendor_slug": "toutiao",
+  "description": "Search and list posts from a specific Toutiao user profile using keywords and a profile identifier.",
+  "tags": [
+    "api",
+    "toutiao",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "toutiao",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/toutiao/profile-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id",
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "科技",
+        "description": "Search query string for searching posts specifically within the target profile specified by user_id in profile_search. It does not perform platform-wide Toutiao searches."
+      },
+      "user_id": {
+        "type": "string",
+        "example": "MS4wLjABAAAA3KU9ifwN12G41E6PJRpZgIfzVrXWQ4WPF66ns54c0uw",
+        "description": "Target user profile token or secUid, typically starting with MS4w. A full Toutiao profile URL can also be passed in this field. It does not accept display nicknames or short numeric UIDs."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.005
+      }
+    ]
+  },
+  "readme": "# Toutiao Profile Post Search API\n\nThis endpoint returns matching posts from an individual Toutiao user account based on a search term. It requires a target profile identifier or URL alongside a search keyword. Results include post details and engagement metrics such as reads, impressions, and likes.\n\n## Use cases\n\n- Track specific topics covered by a creator over time.\n- Locate relevant articles within an individual author's feed.\n- Analyze impression and read counts for targeted subject matters across a single profile.\n- Monitor brand or competitor mentions within a selected creator's past posts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/toutiao/profile-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"MS4wLjABAAAA3KU9ifwN12G41E6PJRpZgIfzVrXWQ4WPF66ns54c0uw\", \"keyword\": \"科技\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | Target user profile token or secUid, typically starting with MS4w. A full Toutiao profile URL can also be passed in this field. It does not accept display nicknames or short numeric UIDs. |\n| `keyword` | string | Yes | Search query string for searching posts specifically within the target profile specified by user_id in profile_search. It does not perform platform-wide Toutiao searches. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile_search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.hd3w6mpd32rOTA5QxvuZkermtMLuV2DvTuLcptQb_BtCxXigKcRtZSjm3vrMNADcxM-Pfc7ip-AJiqgEPVpWhg97TjmQb6hJajpgmtotO2dvfL7YdXPWzW_n9fXCJAN36ZqYW4FX55aIKqy44GTNNiZFw...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"toutiao\",\n  \"results\": [\n    {\n      \"comment_count\": 0,\n      \"id\": \"1876663514792960\",\n      \"impression_count\": 1274,\n      \"like_count\": 0,\n      \"platform\": \"toutiao\",\n      \"posted_at\": \"2026-09-18 18:03\",\n      \"read_count\": 44,\n      \"share_count\": 0,\n      \"type\": \"article\",\n      \"url\": \"https://www.toutiao.com/article/1876663514792960\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of items returned in the current response. |\n| `next_page_token` | Token used to retrieve the subsequent page of search results. |\n| `pagination.has_more` | Indicates whether additional result pages are available. |\n| `results[].id` | Unique identifier of the post. |\n| `results[].type` | Content format classification of the item, such as article. |\n| `results[].posted_at` | Timestamp indicating when the post was shared. |\n| `results[].read_count` | Total view or read count accumulated by the item. |\n| `results[].impression_count` | Number of times the item was displayed in user feeds. |\n| `results[].like_count` | Total number of likes recorded on the item. |\n| `results[].url` | Direct web address of the post on Toutiao. |\n\n## Notes\n\n- The user_id parameter requires a profile secUid token (typically starting with MS4w) or a full profile URL; display names and numeric IDs are not accepted.\n- Searches execute strictly within the specified user's profile rather than across the wider Toutiao platform.\n- To request subsequent pages, supply the next_page_token from the prior response without altering the other parameters.\n\n## Pricing\n\n$0.001 per block of 20 rows: the default 20 rows cost $0.001, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/toutiao/profile-search",
+  "created_at": "2026-12-27T14:36:41.331Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "google/ads-transparency-removed-ads",
+  "display_name": "Google Ads Transparency Policy Violations",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "List ads taken down by Google for violating advertising policies, ordered from newest to oldest. Provide an optional page token to navigate across pages.",
+  "tags": [
+    "api",
+    "google",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/ads-transparency-removed-ads"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.118791)",
+    "formula_variables": [],
+    "reference_price": 0.118791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.118791
+      }
+    ]
+  },
+  "readme": "# Google Ads Transparency Policy Violations API\n\nThis endpoint retrieves ads taken down by Google for ad policy infractions, ordered with the most recent enforcement actions first. It provides ad identifiers, active dates, direct URLs, and specific policy violation details including enforcement methods and geographic targets. Requests accept an optional page token to retrieve subsequent batches of up to 100 records.\n\n## Use cases\n\n- Track common advertising policy violations across digital marketing campaigns.\n- Analyze whether ad enforcements rely on automated detection or human review.\n- Identify geographic regions targeted by campaigns that triggered policy infractions.\n- Monitor the duration policy-violating ad creatives remained active prior to enforcement.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/ads-transparency-removed-ads\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"removed_ads\",\n  \"count\": 100,\n  \"next_page_token\": \"pt1.P8FoAUnK6RJ7nbORnNSdOY_jub03jjc0eic95bDuFnUjQGLEhhK9ArnJGFvFcT-A98BIj-YIJF2UyHg8IYh8Q4WJmvhiQupiXcBBhTx6O_mluJp1bLp9xh0DjSQ6qLdZ-aEaqLDHYS9KbGS-4Ggzvmkgm...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_ads_transparency\",\n  \"results\": [\n    {\n      \"ad_id\": \"CR02106222455533076481\",\n      \"collected_at\": \"2026-12-27T14:50:59+00:00\",\n      \"first_shown_at\": \"2025-11-04T08:00:00+00:00\",\n      \"last_shown_at\": \"2026-11-06T08:00:00+00:00\",\n      \"platform\": \"google_ads_transparency\",\n      \"rank\": 1,\n      \"removed_at\": \"2026-11-27T14:51:09+00:00\",\n      \"url\": \"https://adstransparency.google.com/removed/creative/CR02106222455533076481\",\n      \"violations\": [\n        {\n          \"country_codes\": [],\n          \"decision_basis\": \"google_investigation\",\n          \"enforcement\": \"automated\",\n          \"geo_ids\": [],\n          \"policy_code\": \"other_restricted_businesses\",\n          \"policy_id\": \"12\",\n          \"policy_name\": \"Other restricted businesses\",\n          \"policy_type\": \"ads\",\n          \"policy_url\": \"https://support.google.com/adspolicy/answer/6368711\"\n        }\n      ]\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].ad_id` | Unique identifier for the creative. |\n| `results[].first_shown_at` | Timestamp when the ad was first displayed. |\n| `results[].last_shown_at` | Timestamp when the ad was last displayed. |\n| `results[].removed_at` | Timestamp when Google took down the ad for policy violations. |\n| `results[].url` | URL to view the enforcement record on Google Ads Transparency Center. |\n| `results[].violations[].policy_name` | Name of the specific Google advertising rule that was broken. |\n| `results[].violations[].enforcement` | Detection method used for enforcement, such as automated or human-reviewed. |\n| `results[].violations[].country_codes` | List of two-letter country codes where the violation applied. |\n| `next_page_token` | Token used to retrieve the next page of results. |\n\n## Notes\n\n- The endpoint accepts an optional page_token parameter and returns up to 100 entries per response.\n- To fetch the next batch, provide next_page_token as the page_token in the subsequent request.\n- Responses do not include advertiser identities or ad creative media.\n\n## Pricing\n\n$0.118791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/ads-transparency-removed-ads",
+  "created_at": "2026-12-27T13:06:34.789Z"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "kuaishou/product-detail",
+  "display_name": "Kuaishou Shop Product Details",
+  "type": "api",
+  "vendor": "Kuaishou",
+  "vendor_slug": "kuaishou",
+  "description": "Get product details from a Kuaishou shop using a product ID or product page link.",
+  "tags": [
+    "api",
+    "kuaishou",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "kuaishou",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kuaishou/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "string",
+        "description": "Kuaishou shop product ID, such as 3853620558032 (the product_id of a shopping_rank product row), or the product's app.kwaixiaodian.com link. A product that does not exist or was removed returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Kuaishou Shop Product Details API\n\nReturns item details including current price, estimated sales, review volume, sample customer feedback quotes, and merchant information. It accepts either a numeric product ID or a Kuaishou shop URL. Nonexistent or unavailable items return an empty result.\n\n## Use cases\n\n- Track sales numbers and listed prices for specific e-commerce listings.\n- Inspect sample customer review quotes to monitor buyer sentiment.\n- Evaluate seller metrics such as shop score, review volume, and follower counts.\n- Check product availability and title changes across seller inventories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kuaishou/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"3853620558032\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Kuaishou shop product ID, such as 3853620558032 (the product_id of a shopping_rank product row), or the product's app.kwaixiaodian.com link. A product that does not exist or was removed returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_detail\",\n  \"platform\": \"kuaishou\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T14:53:27+00:00\",\n    \"currency\": \"CNY\",\n    \"image_url\": \"https://p66-ec.becukwai.com/bs2/image-kwaishop-product/ITEM_IMAGE-1724232032-9ce661b3bad94eaf8102fc76b68ed477.jpg?x-oss-process=image/format,webp\",\n    \"original_price\": 39.9,\n    \"platform\": \"kuaishou\",\n    \"price\": 39.9,\n    \"product_id\": \"3853620558032\",\n    \"review_count\": 2376000,\n    \"review_count_estimated\": true,\n    \"review_quotes\": [\n      {\n        \"id\": \"13018769050\",\n        \"text\": \"商品刚刚收到与描述相符，物流很快服务态度很好，商品质量非常好，价格不贵值得购买\"\n      }\n    ],\n    \"seller_id\": \"1724232032\",\n    \"selling_points\": [\n      \"237.6万人给出了评价\"\n    ],\n    \"shop_follower_count_label\": \"31.2万\",\n    \"shop_logo_url\": \"https://p66.a.yximgs.com/uhead/AB/2023/02/01/15/BMjAyMzAyMDExNTU5MDFfMTcyNDIzMjAzMl8yX2hkMjc0Xzg3NQ==_s.jpg\",\n    \"shop_name\": \"大嘴鳄旗舰店\",\n    \"shop_score\": 4.92,\n    \"shop_score_level\": \"优秀\",\n    \"shop_sold_count_label\": \"1566.1万\",\n    \"shop_url\": \"https://app.kwaixiaodian.com/page/kwaishop-c-shop-detail?sellerId=1724232032\",\n    \"sold_count\": 2376000,\n    \"sold_count_estimated\": true,\n    \"title\": \"【爆品】大嘴鳄脆皮爆汁火山石烤肠40根早餐夜宵年货囤货装\",\n    \"url\": \"https://app.kwaixiaodian.com/merchant/shop/detail?id=3853620558032\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.product_id` | Identifier of the shop product. |\n| `results.title` | Full title of the product listing. |\n| `results.price` | Current listed price of the item in the specified currency. |\n| `results.sold_count` | Number of units recorded as sold. |\n| `results.sold_count_estimated` | True if the platform rounded the sold count value. |\n| `results.review_count` | Total count of reviews on the listing. |\n| `results.review_quotes[].text` | Short customer review excerpt displayed on the listing. |\n| `results.shop_name` | Display name of the merchant store. |\n| `results.shop_score` | Overall performance rating score of the store. |\n\n## Notes\n\n- Accepts either a raw numeric product ID or an app.kwaixiaodian.com product URL.\n- When counts are large, Kuaishou rounds the figures, setting sold_count_estimated or review_count_estimated to true.\n- Does not include individual variant stock numbers or variant-level pricing.\n- An invalid or unavailable product returns an empty result.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kuaishou/product-detail",
+  "created_at": "2026-12-27T13:15:57.699Z"
+}

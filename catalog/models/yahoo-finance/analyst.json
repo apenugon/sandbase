@@ -1,0 +1,59 @@
+{
+  "name": "yahoo-finance/analyst",
+  "display_name": "Yahoo Finance Analyst Ratings",
+  "type": "api",
+  "vendor": "Yahoo Finance",
+  "vendor_slug": "yahoo-finance",
+  "description": "Get consensus analyst recommendations and recent rating changes for a specific stock ticker symbol.",
+  "tags": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-finance",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-finance/analyst"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Specifies a single Yahoo Finance ticker symbol (e.g., AAPL) with required exchange suffixes retained. It does not perform full-text company name searches. The history, financials, news, analyst, and options actions process one ticker per request to retrieve historical market data, financial statements, news items, analyst coverage, or options chains."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Yahoo Finance Analyst Ratings API\n\nThis endpoint returns historical recommendation trends and recent rating actions from analyst firms for a single stock symbol. It provides breakdown counts for buy, hold, and sell recommendations across several months alongside firm-specific grade changes and price targets. Requests require a single stock ticker symbol.\n\n## Use cases\n\n- Track consensus buy, hold, and sell distribution trends across recent months.\n- Monitor individual investment firm upgrades, downgrades, and price target adjustments.\n- Display analyst sentiment breakdowns on equity research dashboards.\n- Trigger alerts when an analyst firm alters its coverage grade or target price for a tracked stock.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-finance/analyst\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"AAPL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies a single Yahoo Finance ticker symbol (e.g., AAPL) with required exchange suffixes retained. It does not perform full-text company name searches. The history, financials, news, analyst, and options actions process one ticker per request to retrieve historical market data, financial statements, news items, analyst coverage, or options chains. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"analyst\",\n  \"platform\": \"yahoo_finance\",\n  \"results\": {\n    \"platform\": \"yahoo_finance\",\n    \"recommendation_trend\": [\n      {\n        \"buy\": 20,\n        \"hold\": 12,\n        \"period\": \"0m\",\n        \"sell\": 3,\n        \"strongBuy\": 6,\n        \"strongSell\": 3\n      }\n    ],\n    \"symbol\": \"AAPL\",\n    \"upgrades_downgrades\": [\n      {\n        \"action\": \"up\",\n        \"firm\": \"China Renaissance\",\n        \"from_grade\": \"Hold\",\n        \"posted_at\": \"2026-11-11T13:02:36+00:00\",\n        \"price_target\": 425,\n        \"prior_price_target\": 0,\n        \"to_grade\": \"Buy\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.symbol` | The stock ticker symbol associated with the analyst ratings. |\n| `results.recommendation_trend[].period` | The time offset relative to the current month, such as '0m' or '-1m'. |\n| `results.recommendation_trend[].strongBuy` | The number of analysts assigning a strong buy recommendation for the period. |\n| `results.recommendation_trend[].buy` | The number of analysts assigning a buy recommendation for the period. |\n| `results.recommendation_trend[].hold` | The number of analysts assigning a hold recommendation for the period. |\n| `results.recommendation_trend[].sell` | The number of analysts assigning a sell recommendation for the period. |\n| `results.upgrades_downgrades[].firm` | The name of the research or brokerage firm issuing the rating action. |\n| `results.upgrades_downgrades[].action` | The type of action taken, such as an upgrade ('up') or maintenance ('main'). |\n| `results.upgrades_downgrades[].to_grade` | The newly assigned analyst rating grade. |\n| `results.upgrades_downgrades[].price_target` | The target share price established by the analyst firm. |\n\n## Notes\n\n- Provide an exact ticker symbol in the keyword parameter; full company name searches are not supported.\n- Tickers listed on international exchanges must include their respective exchange suffix.\n- Each query accepts only one ticker symbol per request.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-finance/analyst",
+  "created_at": "2026-12-27T13:44:04.447Z"
+}

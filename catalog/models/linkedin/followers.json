@@ -1,0 +1,63 @@
+{
+  "name": "linkedin/followers",
+  "display_name": "LinkedIn Follower Count",
+  "type": "api",
+  "vendor": "LinkedIn",
+  "vendor_slug": "linkedin",
+  "description": "Look up the total follower count and profile metadata for a LinkedIn personal profile or company page using an account handle or URL.",
+  "tags": [
+    "api",
+    "linkedin",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "linkedin",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/linkedin/followers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "channel": {
+        "type": "string",
+        "description": "The followers action accepts an account path input, though the required username parameter takes precedence. This action returns a follower count object and does not export channel member lists."
+      },
+      "username": {
+        "type": "string",
+        "example": "company/openai",
+        "description": "Specifies the username handle from a LinkedIn /in/ profile path or a full personal profile URL for person_profile, or an account path for followers. In the followers action, it returns the total follower count rather than a list of followers."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# LinkedIn Follower Count API\n\nThis endpoint returns the aggregate follower count and public profile details for a target LinkedIn account. It requires an account path, handle, or full profile URL as input. The response provides numerical counts and precision status rather than an exported list of individual followers.\n\n## Use cases\n\n- Track audience growth metrics for competitor company pages over time.\n- Verify influencer audience reach before scheduling marketing collaborations.\n- Feed business intelligence dashboards with organizational follower metrics.\n- Benchmark brand reach against industry peers across corporate LinkedIn pages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/linkedin/followers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"company/openai\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the username handle from a LinkedIn /in/ profile path or a full personal profile URL for person_profile, or an account path for followers. In the followers action, it returns the total follower count rather than a list of followers. |\n| `channel` | string | No | The followers action accepts an account path input, though the required username parameter takes precedence. This action returns a follower count object and does not export channel member lists. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"followers\",\n  \"platform\": \"linkedin\",\n  \"results\": {\n    \"follower_count\": 12508506,\n    \"id\": \"company/openai\",\n    \"platform\": \"linkedin\",\n    \"precision\": \"exact\",\n    \"url\": \"https://www.linkedin.com/company/openai\",\n    \"username\": \"company/openai\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific query action executed by the endpoint. |\n| `platform` | The name of the target social media platform. |\n| `results.follower_count` | The total number of followers tracking the profile or page. |\n| `results.id` | The account identifier or relative path used to retrieve the data. |\n| `results.precision` | The accuracy indicator of the reported count, such as exact. |\n| `results.url` | The canonical web URL of the LinkedIn profile or organization page. |\n| `results.username` | The username handle or profile path string. |\n\n## Notes\n\n- Accepts LinkedIn handle strings, company paths like 'company/openai', or full profile URLs.\n- Returns aggregate follower counts only and does not output individual follower profiles or subscriber lists.\n- The precision field indicates whether the returned count is exact and may be absent in certain responses.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/linkedin/followers",
+  "created_at": "2026-12-27T13:17:22.01Z"
+}

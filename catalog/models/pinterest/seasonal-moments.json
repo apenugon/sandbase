@@ -1,0 +1,56 @@
+{
+  "name": "pinterest/seasonal-moments",
+  "display_name": "Pinterest Seasonal Moments",
+  "type": "api",
+  "vendor": "Pinterest",
+  "vendor_slug": "pinterest",
+  "description": "List ranked seasonal events and holiday trends on Pinterest with timing milestones like takeoff dates, peak dates, and activity phases.",
+  "tags": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "pinterest",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinterest/seasonal-moments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "region": {
+        "type": "string",
+        "description": "Region; US when left out. One of US, CA, GB+IE, DE, DE+AT+CH, FR, IT, ES, IT+ES+PT+GR+MT, SE+DK+FI+NO, NL+BE+LU, MX, AR, CO, MX+AR+CO+CL, BR, AU+NZ."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Pinterest Seasonal Moments API\n\nThis endpoint returns seasonal moments and holidays tracked on Pinterest for a specified geographic region. Each record contains timeline metrics such as audience takeoff dates, peak activity windows, and trend phases. If omitted, the request defaults to the United States region.\n\n## Use cases\n\n- Schedule campaign timelines to align with when Pinterest user interest begins to rise.\n- Monitor which seasonal holidays are currently approaching, rising, or cooling down.\n- Compare peak interest lengths across seasonal events to pace advertising schedules.\n- Analyze regional timing differences for holidays across supported country groupings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinterest/seasonal-moments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `region` | string | No | Region; US when left out. One of US, CA, GB+IE, DE, DE+AT+CH, FR, IT, ES, IT+ES+PT+GR+MT, SE+DK+FI+NO, NL+BE+LU, MX, AR, CO, MX+AR+CO+CL, BR, AU+NZ. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"seasonal_moments\",\n  \"count\": 13,\n  \"platform\": \"pinterest\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T18:15:25+00:00\",\n      \"last_end_date\": \"2025-12-25\",\n      \"last_start_date\": \"2025-12-25\",\n      \"name\": \"christmas\",\n      \"next_date\": \"2026-12-25\",\n      \"peak_date\": \"2026-12-07\",\n      \"peak_length_days\": 60,\n      \"phase\": \"cooldown\",\n      \"platform\": \"pinterest\",\n      \"rank\": 1,\n      \"takeoff_date\": \"2026-11-01\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of seasonal moments returned. |\n| `results[].name` | Name of the holiday or seasonal moment. |\n| `results[].rank` | Popularity ranking of the moment within the selected region. |\n| `results[].phase` | Current activity stage of the trend, such as rising, approaching, or cooldown. |\n| `results[].takeoff_date` | Date when search and engagement activity starts to accelerate. |\n| `results[].peak_date` | Expected or recorded date of highest user activity. |\n| `results[].peak_length_days` | Duration in days that activity remains at elevated peak levels. |\n| `results[].next_date` | Calendar date for the next occurrence of the event. |\n\n## Notes\n\n- The region parameter defaults to US if not specified.\n- Regional filters accept individual country codes like CA or DE, as well as combined markets such as GB+IE, DE+AT+CH, and AU+NZ.\n- All timeline milestones use YYYY-MM-DD formatted date strings.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinterest/seasonal-moments",
+  "created_at": "2026-12-27T17:36:26.836Z"
+}

@@ -1,0 +1,79 @@
+{
+  "name": "google-news/publication-news",
+  "display_name": "Google News Outlet Articles",
+  "type": "api",
+  "vendor": "Google News",
+  "vendor_slug": "google-news",
+  "description": "List recent news articles from a specific media domain, filtered by keyword, edition, and time window.",
+  "tags": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "capabilities": [
+    "api",
+    "google-news",
+    "data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-news/publication-news"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domain"
+    ],
+    "properties": {
+      "domain": {
+        "type": "string",
+        "example": "reuters.com",
+        "description": "A publisher's main domain such as reuters.com."
+      },
+      "country": {
+        "type": "string",
+        "description": "Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Only this publisher's news that contains these words, up to 150 characters. Optional."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "time_window": {
+        "type": "string",
+        "description": "Only articles from this period: hour, day, week, month or year. Leave it out for no time limit."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009584)",
+    "formula_variables": [],
+    "reference_price": 0.009584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009584
+      }
+    ]
+  },
+  "readme": "# Google News Outlet Articles API\n\nRetrieve articles from a designated news domain with optional filtering by topic keyword, edition country, and time window. Results include article headlines, redirect URLs, source details, and counts of related coverage. Each page provides up to 20 articles from the indexed feed.\n\n## Use cases\n\n- Track newly released stories from a specific media outlet on a scheduled basis.\n- Monitor how a particular news source covers a target brand or topic using keyword filters.\n- Archive news reporting from targeted regional editions of an international newspaper.\n- Measure outlet story velocity across specific time windows such as the past day or week.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-news/publication-news\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domain\": \"reuters.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domain` | string | Yes | A publisher's main domain such as reuters.com. |\n| `country` | string | No | Two-letter code of the edition, such as us, gb or jp, from editions. Default us. Pairs not listed are rejected before any charge. Supported countries: US, GB, CN, HK, TW, JP, KR, SG, DE, FR, ES, IT, NL, RU, BR, PT, MX, AR, CL, CO, CA, AU, NZ, IN, ID, MY, TH, VN, PH, TR, PL, SE, NO, CH, AT, BE, IE, SA, AE, EG, IL, ZA, NG, UA, CZ, GR, RO. |\n| `keyword` | string | No | Only this publisher's news that contains these words, up to 150 characters. Optional. |\n| `language` | string | No | Language of the edition, such as en, ja or zh-TW, paired with the country as in editions. Left out, the country's first language is used. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `time_window` | string | No | Only articles from this period: hour, day, week, month or year. Leave it out for no time limit. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"publication_news\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.1Wqn1OPTTpKGV4RJD-JtsnKzW5pRc3QOClUHoUmYGoZs9JyYwgTUoLO6p3WwhdKsgKPtGJKdZBrWErNe9hLhiOXFlWtJqrnw-72Sv8FLLknh6eNfpOBGYV6qgZ1I19yrUx9mXe3jFOBFp7f9TDs6QX0nl...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"google_news\",\n  \"results\": [\n    {\n      \"country_code\": \"US\",\n      \"id\": \"CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZ...\",\n      \"language\": \"en-US\",\n      \"platform\": \"google_news\",\n      \"published_at\": \"2026-12-27T13:41:37+00:00\",\n      \"rank\": 1,\n      \"related_count\": 0,\n      \"source\": \"Reuters\",\n      \"source_domain\": \"reuters.com\",\n      \"source_url\": \"https://www.reuters.com\",\n      \"title\": \"Israel's central bank governor Amir Yaron announces his resignation\",\n      \"total_count\": 100,\n      \"url\": \"https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1w...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of articles returned in the current page. |\n| `next_page_token` | Token to pass into the subsequent request for the next page of results. |\n| `pagination.has_more` | True if additional pages of articles exist. |\n| `results[].title` | Headline of the news article. |\n| `results[].url` | Google News link that redirects to the article on the source website. |\n| `results[].published_at` | Timestamp indicating when the article was released, formatted in UTC. |\n| `results[].source_domain` | Root domain of the news organization. |\n| `results[].related_count` | Total number of additional articles covering the same story from other sources. |\n| `results[].total_count` | Total number of matching articles available across the entire feed. |\n\n## Notes\n\n- Each request delivers up to 20 articles, with a maximum cap of 100 articles total across all pages.\n- To retrieve the next page, pass next_page_token into page_token while keeping all other query parameters unchanged.\n- Filter stories by time interval by setting time_window to hour, day, week, month, or year.\n- The country and language parameters must correspond to a valid paired edition, with country defaulting to us.\n\n## Pricing\n\n$0.009584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-news/publication-news",
+  "created_at": "2026-12-27T13:09:35.015Z"
+}

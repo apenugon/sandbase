@@ -1,0 +1,56 @@
+{
+  "name": "company-registry/lei-issuers",
+  "display_name": "Company Registry LEI Issuers",
+  "type": "api",
+  "vendor": "Company Registry",
+  "vendor_slug": "company-registry",
+  "description": "List accredited Legal Entity Identifier (LEI) issuers along with their identification codes, accreditation dates, and official portals. Requests accept an optional pagination token to browse through multiple pages.",
+  "tags": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "company-registry",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/company-registry/lei-issuers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Company Registry LEI Issuers API\n\nThis endpoint returns organizations accredited to issue Legal Entity Identifiers, also referred to as Local Operating Units. It supplies each issuer's LEI, legal name, trading name, accreditation timestamp, and website. The initial call requires no parameters, while subsequent pages accept a page token.\n\n## Use cases\n\n- Map managing Local Operating Unit codes to their respective accredited issuing bodies.\n- Verify accreditation status and registration dates for institutional LEI providers.\n- Direct entities to official issuer websites for identifier application portals.\n- Maintain a reference directory of recognized global registration authorities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/company-registry/lei-issuers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. French officers come in one call and do not take it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"lei_issuers\",\n  \"count\": 42,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"company_registry\",\n  \"results\": [\n    {\n      \"accredited_at\": \"2018-01-30T00:00:00+00:00\",\n      \"collected_at\": \"2026-12-27T14:48:20+00:00\",\n      \"lei\": \"029200067A7K6CH0H586\",\n      \"license\": \"CC0 1.0\",\n      \"marketing_name\": \"Central Securities Clearing System plc of Nigeria\",\n      \"name\": \"Central Securities Clearing System PLC\",\n      \"platform\": \"company_registry\",\n      \"rank\": 1,\n      \"source_registry\": \"GLEIF Global LEI Index\",\n      \"total_count\": 42,\n      \"url\": \"https://search.gleif.org/#/record/029200067A7K6CH0H586\",\n      \"website\": \"https://lei.cscs.ng/cscslei/cscs-lei.php\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of issuer records included in the current response. |\n| `next_page_token` | Opaque string token for retrieving the next page of records, or null if on the last page. |\n| `results[].lei` | Twenty-character Legal Entity Identifier code of the accredited issuer. |\n| `results[].name` | Official registered legal name of the issuing organization. |\n| `results[].marketing_name` | Public or commercial brand name used by the issuer. |\n| `results[].accredited_at` | ISO 8601 timestamp marking when the organization received LEI accreditation. |\n| `results[].source_registry` | Name of the source registry supplying the record data. |\n| `results[].website` | Official web address for the issuer's LEI services. |\n\n## Notes\n\n- Leave page_token empty for the first request, then pass the returned next_page_token to fetch following pages.\n- The next_page_token field returns null when the end of the listing is reached.\n- Each record includes the originating repository under source_registry and terms of use under license.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/company-registry/lei-issuers",
+  "created_at": "2026-12-27T12:50:24.127Z"
+}

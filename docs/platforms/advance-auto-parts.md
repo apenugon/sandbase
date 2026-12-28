@@ -1,0 +1,17 @@
+# Advance Auto Parts API: 1 endpoints with pricing and code examples
+
+Call 1 Advance Auto Parts endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`advance-auto-parts/search`](../models/advance-auto-parts/search.md) | Search Advance Auto Parts catalog listings by keyword, part number, or vehicle specification, returning pricing, stock availability, and… | $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "advance-auto-parts/search", "q": "Mobil 1"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

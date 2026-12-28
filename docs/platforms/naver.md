@@ -1,6 +1,6 @@
-# Naver API: 14 endpoints with pricing and code examples
+# Naver API: 21 endpoints with pricing and code examples
 
-Call 14 Naver endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 21 Naver endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -12,12 +12,19 @@ Call 14 Naver endpoints through SandBase with one API key: no separate account, 
 | [`naver/blog-list-blog-posts`](../models/naver/blog-list-blog-posts.md) | You have a blog_id and want its recent posts or a category's posts. | about $0.01 per call |
 | [`naver/blog-search`](../models/naver/blog-search.md) | Search up to five enriched Naver blog results by keyword with stable cursor pagination: result rank, title, excerpt, post and blogger… | about $0.032 per call |
 | [`naver/blog-search-blogs`](../models/naver/blog-search-blogs.md) | You know a blogger or blog name but not its blog_id. | about $0.01 per call |
+| [`naver/flights`](../models/naver/flights.md) | Search domestic and international flight itineraries from Naver Flights using departure codes, arrival codes, dates, and passenger counts. | $0.01 per call |
+| [`naver/knowledge-in`](../models/naver/knowledge-in.md) | Search questions, community answers, and related sponsor ads from Naver Knowledge iN by keyword. It returns question snippets, answer… | $0.01 per call |
 | [`naver/maps`](../models/naver/maps.md) | Search places on Naver Maps by keyword around a location, with name, category, rating, reviews, address, phone and booking options. | $0.01 per call |
+| [`naver/news-by-section`](../models/naver/news-by-section.md) | List headline and recent news stories from a chosen Naver News section. Takes a topic section identifier and an optional limit. | from $0.016188 per run, depending on parameters |
+| [`naver/news-comments`](../models/naver/news-comments.md) | Get reader comments and reaction metrics for a specific Naver News article URL. Returns up to 50 comments sorted by popularity, date, or… | from $0.001791 per run, depending on parameters |
+| [`naver/news-rankings`](../models/naver/news-rankings.md) | List top-ranked articles across Korean news outlets for the current day, with optional filtering by media organization. | from $0.027 per run, depending on parameters |
 | [`naver/place-detail`](../models/naver/place-detail.md) | After place_search, or with an id from a pcmap.place.naver.com / m.place.naver.com / map.naver.com/p/entry/place URL. | about $0.01 per call |
 | [`naver/place-photos`](../models/naver/place-photos.md) | Images of one place. | about $0.01 per call |
 | [`naver/place-review-stats`](../models/naver/place-review-stats.md) | Aggregate review signals for one place without paging the feed. | about $0.01 per call |
 | [`naver/place-visitor-reviews`](../models/naver/place-visitor-reviews.md) | The review feed of one place. | about $0.01 per call |
+| [`naver/qa-search`](../models/naver/qa-search.md) | Search questions on Naver Knowledge iN by keyword and retrieve question titles, category classifications, and answer counts. | from $0.006 per run, depending on parameters |
 | [`naver/search`](../models/naver/search.md) | Get Naver web results for a query with organic results, news, blogs, knowledge panels and other Naver sections. | $0.01 per call |
+| [`naver/search-suggest`](../models/naver/search-suggest.md) | Get autocomplete query suggestions from Naver's search box for a specified keyword. | from $0.002396 per run, depending on parameters |
 
 ## Quick start
 

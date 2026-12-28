@@ -1,0 +1,71 @@
+{
+  "name": "eventbrite/city-events",
+  "display_name": "Eventbrite City Events",
+  "type": "api",
+  "vendor": "Eventbrite",
+  "vendor_slug": "eventbrite",
+  "description": "List public events in an Eventbrite city by location slug, with optional filtering by category and search keyword.",
+  "tags": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "eventbrite",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eventbrite/city-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "example": "ny--new-york",
+        "description": "Eventbrite city slug such as ny--new-york or united-kingdom--london; popular_cities and nearby_cities return it as location_slug."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Only events that match these words, 1 to 100 characters; leave it out for all."
+      },
+      "category": {
+        "type": "string",
+        "description": "Only one category, such as music or business; event_categories lists them all. Every category by default."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002459)",
+    "formula_variables": [],
+    "reference_price": 0.002459,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002459
+      }
+    ]
+  },
+  "readme": "# Eventbrite City Events API\n\nThis endpoint returns public events hosted within a chosen city, including event dates, venue names, street addresses, coordinates, and classification tags. A city slug is required for every request. Results return in pages of 20 items and can be filtered by category or keyword.\n\n## Use cases\n\n- Aggregate upcoming local gatherings and conferences into a regional directory.\n- Plot weekend events on an interactive metropolitan map using venue coordinates.\n- Monitor upcoming social gatherings and nightlife options matching specific keywords.\n- Filter local entertainment options by category to display relevant community listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eventbrite/city-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city\": \"ny--new-york\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | Yes | Eventbrite city slug such as ny--new-york or united-kingdom--london; popular_cities and nearby_cities return it as location_slug. |\n| `category` | string | No | Only one category, such as music or business; event_categories lists them all. Every category by default. |\n| `keyword` | string | No | Only events that match these words, 1 to 100 characters; leave it out for all. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"city_events\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.P0RHArtpoC0O4ojXwFBJpElLP9ArHAQk2xS6kHupljBF5eh6RjCfaqYCmVkQgLkn6emsU0rjhswKMaDuNzJv252IDdnen-cWOIFvJcKW6eQA_zc2ypml_zY26r1H-fenzmje2okdc00sajX4RHqYHgAFJ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"eventbrite\",\n  \"results\": [\n    {\n      \"address\": \"172 Norfolk St., New York City, NY 10002\",\n      \"city\": \"New York City\",\n      \"collected_at\": \"2026-12-27T18:14:11+00:00\",\n      \"country\": \"US\",\n      \"end_date\": \"2027-02-14\",\n      \"end_time\": \"21:00\",\n      \"id\": \"1750870423569\",\n      \"image_url\": \"https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1137416723%2F51775613928%2F1%2Foriginal.20250927-174311?crop=focalpoint&fit=crop&h=200&auto=form...\",\n      \"is_cancelled\": false,\n      \"is_online\": false,\n      \"language\": \"en-us\",\n      \"latitude\": 40.7211655,\n      \"longitude\": -73.9857196,\n      \"organizer_id\": \"3598289939\",\n      \"platform\": \"eventbrite\",\n      \"published_at\": \"2025-09-27T17:50:03+00:00\",\n      \"rank\": 1,\n      \"region\": \"NY\",\n      \"start_date\": \"2027-02-11\",\n      \"start_time\": \"19:00\",\n      \"summary\": \"New York Fashion Week Powered by Art Hearts Fashion\",\n      \"tags\": [\n        \"Fashion\"\n      ],\n      \"tickets_url\": \"https://www.eventbrite.com/checkout-external?eid=1750870423569\",\n      \"timezone\": \"America/New_York\",\n      \"title\": \"New York Fashion Week FEB 2027\",\n      \"url\": \"https://www.eventbrite.com/e/new-york-fashion-week-feb-2027-tickets-1750870423569\",\n      \"venue_name\": \"Angel Orensanz\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the event on Eventbrite. |\n| `results[].title` | Title of the event. |\n| `results[].start_date` | Starting date of the event in YYYY-MM-DD format. |\n| `results[].venue_name` | Name of the venue or facility hosting the event. |\n| `results[].address` | Full street address of the venue. |\n| `results[].latitude` | Geographic latitude of the venue location. |\n| `results[].tags` | List of descriptive topic tags and format labels assigned to the event. |\n| `results[].tickets_url` | Direct URL to access ticketing for the event. |\n| `next_page_token` | Pagination token to provide in the next request to retrieve the next page of results. |\n\n## Notes\n\n- The city parameter requires an Eventbrite location slug, such as 'ny--new-york' or 'united-kingdom--london'.\n- Each page returns up to 20 events.\n- To retrieve the next page, pass next_page_token into page_token while keeping all other query parameters unchanged.\n- When no further results are available, next_page_token is omitted.\n\n## Pricing\n\n$0.002459 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eventbrite/city-events",
+  "created_at": "2026-12-27T12:55:31.413Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "google/scholar-case-law",
+  "display_name": "Google Scholar Legal Case Details",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Retrieve legal case details from Google Scholar using a case identifier. The response contains court data, citations, dates, and query metadata.",
+  "tags": [
+    "api",
+    "google",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/scholar-case-law"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "case_id"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "example": "39377733",
+        "description": "Parameter defines the ID of the case you want to scrape. You can find case law case_id in [Google Scholar API](https://serpapi.com/google-scholar-api) results. Please head to the [Google Scholar API documentation](https://serpapi.com/google-scholar-api) to learn how to use the [as_sdt](https://serpapi.com/google-scholar-api#api-parameters-search-type-as-sdt) parameter to get case law results using [Google Scholar API](https://serpapi.com/google-scholar-api)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Google Scholar Legal Case Details API\n\nThis API retrieves case law records directly from Google Scholar. It requires a valid case identifier string obtained from Google Scholar search results. The returned data provides case information, status flags, and search metadata.\n\n## Use cases\n\n- Retrieve citation details and docket numbers for legal research databases.\n- Verify court names and decision dates for historical legal opinions.\n- Inspect query execution metadata and raw output links for legal case lookups.\n- Automate the collection of case law documents using known case identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/scholar-case-law\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"case_id\": \"39377733\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `case_id` | string | Yes | Parameter defines the ID of the case you want to scrape. You can find case law case_id in [Google Scholar API](https://serpapi.com/google-scholar-api) results. Please head to the [Google Scholar API documentation](https://serpapi.com/google-scholar-api) to learn how to use the [as_sdt](https://serpapi.com/google-scholar-api#api-parameters-search-type-as-sdt) parameter to get case law results using [Google Scholar API](https://serpapi.com/google-scholar-api). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"error\": \"Google Scholar Case Law hasn't returned any results for the case_id: 39377733.\",\n  \"search_information\": {\n    \"case_results_state\": \"Fully empty\"\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:33:41 UTC\",\n    \"google_scholar_case_law_url\": \"https://scholar.google.com/scholar_case?case=39377733\",\n    \"id\": \"6b315a05346aa6221e93aa04\",\n    \"json_endpoint\": \"https://serpapi.com/searches/g4vB7AtmVZnYaKazdEcL3VPRx0HbtdJUEackaPTcPAc/6b315a05346aa6221e93aa04.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/g4vB7AtmVZnYaKazdEcL3VPRx0HbtdJUEackaPTcPAc/6b315a05346aa6221e93aa04.md\",\n    \"processed_at\": \"2026-12-27 18:33:41 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/g4vB7AtmVZnYaKazdEcL3VPRx0HbtdJUEackaPTcPAc/6b315a05346aa6221e93aa04.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 1.53\n  },\n  \"search_parameters\": {\n    \"case_id\": \"39377733\",\n    \"engine\": \"google_scholar_case_law\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `error` | Error description returned when no case matches the requested identifier. |\n| `search_information.case_results_state` | Indication of whether the case query returned data or was empty. |\n| `search_metadata.status` | Execution status of the case law search. |\n| `search_metadata.google_scholar_case_law_url` | Direct URL to the case law page on Google Scholar. |\n| `search_metadata.total_time_taken` | Total time in seconds spent executing the search. |\n| `search_parameters.case_id` | The case identifier submitted in the request. |\n| `search_parameters.engine` | The search engine type used to process the query. |\n\n## Notes\n\n- Requires a valid Google Scholar case ID passed as a string.\n- If the supplied ID does not match an existing case, an error message is returned with an empty result state.\n- Metadata fields include direct links to the raw HTML and structured JSON outputs.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/scholar-case-law",
+  "created_at": "2026-12-27T18:07:20.086Z"
+}

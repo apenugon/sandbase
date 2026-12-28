@@ -1,0 +1,59 @@
+{
+  "name": "natural-hazards/japan-quake-detail",
+  "display_name": "Natural Hazards Japan Quake Intensity by Prefecture",
+  "type": "api",
+  "vendor": "Natural Hazards",
+  "vendor_slug": "natural-hazards",
+  "description": "Get seismic intensity levels by prefecture, epicenter details, and tsunami advisories for a specific Japanese earthquake using its report identifier.",
+  "tags": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "natural-hazards",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/natural-hazards/japan-quake-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "report_id"
+    ],
+    "properties": {
+      "report_id": {
+        "type": "string",
+        "example": "20261222210434_20261222210148_VXSE5k_1.json",
+        "description": "Report identifier ending in .json, the report_id on japan_quakes rows. An unknown report returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Natural Hazards Japan Quake Intensity by Prefecture API\n\nThis API retrieves detailed seismic observations for an individual earthquake event in Japan. It returns the epicenter location, magnitude, overall maximum intensity, tsunami commentary, and maximum intensity values for each affected prefecture. A report identifier ending in .json is required to fetch the data.\n\n## Use cases\n\n- Map regional shaking severity across Japanese prefectures following an earthquake.\n- Check official tsunami advisory comments associated with a specific seismic event.\n- Archive historical seismic intensity records and epicenter locations for geological research.\n- Evaluate potential infrastructure disruption by checking prefecture-level ground motion ratings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/natural-hazards/japan-quake-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"report_id\": \"20261222210434_20261222210148_VXSE5k_1.json\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `report_id` | string | Yes | Report identifier ending in .json, the report_id on japan_quakes rows. An unknown report returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"japan_quake_detail\",\n  \"platform\": \"natural_hazards\",\n  \"results\": {\n    \"attribution\": \"Source: Japan Meteorological Agency website (https://www.jma.go.jp/). Data processed and formatted by this API.\",\n    \"collected_at\": \"2026-12-27T14:54:05+00:00\",\n    \"epicenter\": \"茨城県南部\",\n    \"forecast_comment\": \"この地震による津波の心配はありません。\",\n    \"headline\": \"２２日２１時０１分ころ、地震がありました。\",\n    \"license\": \"CC-BY-4.0-compatible\",\n    \"magnitude\": 3.3,\n    \"max_intensity\": \"1\",\n    \"occurred_at\": \"2026-12-22T12:01:00+00:00\",\n    \"platform\": \"natural_hazards\",\n    \"prefecture_intensities\": [\n      {\n        \"code\": \"08\",\n        \"max_intensity\": \"1\",\n        \"name\": \"茨城県\"\n      }\n    ],\n    \"publishing_office\": \"気象庁\",\n    \"report_at\": \"2026-12-22T12:04:00+00:00\",\n    \"report_id\": \"20261222210434_20261222210148_VXSE5k_1.json\",\n    \"source\": \"jma\",\n    \"title\": \"震源・震度情報\",\n    \"url\": \"https://www.jma.go.jp/bosai/map.html#contents=earthquake_map\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.epicenter` | Name of the earthquake epicenter location in Japanese. |\n| `results.magnitude` | Reported magnitude value of the seismic event. |\n| `results.max_intensity` | Highest overall seismic intensity recorded across all locations. |\n| `results.occurred_at` | Timestamp indicating when the earthquake occurred in UTC. |\n| `results.forecast_comment` | Official advisory statement regarding potential tsunami danger. |\n| `results.prefecture_intensities[].code` | Standard two-digit administrative code for the prefecture. |\n| `results.prefecture_intensities[].name` | Name of the prefecture in Japanese. |\n| `results.prefecture_intensities[].max_intensity` | Maximum seismic intensity observed within the specified prefecture. |\n| `results.report_id` | Unique identifier string for the earthquake report ending in .json. |\n\n## Notes\n\n- The report_id parameter must be a string ending in .json matching an entry from earthquake listing records.\n- An unrecognized or invalid report_id returns an empty result object.\n- Data is provided for informational reference rather than real-time evacuation or safety decisions.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/natural-hazards/japan-quake-detail",
+  "created_at": "2026-12-27T13:19:21.038Z"
+}

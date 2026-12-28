@@ -1,0 +1,84 @@
+{
+  "name": "us-regulations/search",
+  "display_name": "US Regulations Federal Register Search",
+  "type": "api",
+  "vendor": "US Regulations",
+  "vendor_slug": "us-regulations",
+  "description": "Search Federal Register documents across agencies, document categories, CFR titles, keywords, and publication dates. Returns matching entries with document numbers, excerpts, summaries, and official PDF URLs.",
+  "tags": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "us-regulations",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/us-regulations/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "since": {
+        "type": "string",
+        "description": "Only from this date on, YYYY-MM-DD; for cfr_versions, revisions issued from this date on."
+      },
+      "until": {
+        "type": "string",
+        "description": "Only up to this date, YYYY-MM-DD."
+      },
+      "agency": {
+        "type": "string",
+        "description": "An agency slug such as food-and-drug-administration, the slug on agencies rows. An unknown slug is rejected before any charge."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions."
+      },
+      "doc_type": {
+        "type": "string",
+        "description": "Document type: rule for final rules, proposed_rule, notice or presidential_document. Every type when left out. public_inspection takes the first three."
+      },
+      "cfr_title": {
+        "type": "integer",
+        "description": "A CFR title number from 1 to 50, such as 21 for food and drugs or 15 for commerce and foreign trade; cfr_titles has every name."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "significant_only": {
+        "type": "string",
+        "description": "Set true for documents marked as significant rules only. Default false."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.033584)",
+    "formula_variables": [],
+    "reference_price": 0.033584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.033584
+      }
+    ]
+  },
+  "readme": "# US Regulations Federal Register Search API\n\nThis endpoint provides access to Federal Register records, returning twenty records per page based on keyword, agency, document type, CFR title, and date filters. Document records include official document identifiers, publication dates, summaries, and links to the official GovInfo PDF versions. Pagination uses tokens returned in each response to step through result sets.\n\n## Use cases\n\n- Track newly proposed rules and notices issued by specific regulatory agencies.\n- Monitor policy updates and final rules that affect specific CFR titles.\n- Retrieve direct links to official PDF publications for legal compliance archives.\n- Analyze historical regulatory notices matching targeted keywords within a defined date window.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/us-regulations/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `agency` | string | No | An agency slug such as food-and-drug-administration, the slug on agencies rows. An unknown slug is rejected before any charge. |\n| `cfr_title` | integer | No | A CFR title number from 1 to 50, such as 21 for food and drugs or 15 for commerce and foreign trade; cfr_titles has every name. |\n| `doc_type` | string | No | Document type: rule for final rules, proposed_rule, notice or presidential_document. Every type when left out. public_inspection takes the first three. |\n| `keyword` | string | No | English search words, up to 100 characters: tariff for documents, cosmetic labeling for CFR sections, an agency name for agencies, or a name, alias or IMO number for the sanctions actions. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `significant_only` | string | No | Set true for documents marked as significant rules only. Default false. |\n| `since` | string | No | Only from this date on, YYYY-MM-DD; for cfr_versions, revisions issued from this date on. |\n| `until` | string | No | Only up to this date, YYYY-MM-DD. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.yclYRyv2Q9NZ3m9gFPjFPytQFu_c3iGRilS9rHE9cymSvXHPdBn0WgKwHx3OxgXyIHBd1ZW9Q9jNeAS3LStsjR_wCPREHN_9533j3FG4ZpSIIq5x7XHiaAFOOHulLxiESymmCPU8BkvUs8i2OzHZcbVh3...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"us_regulations\",\n  \"results\": [\n    {\n      \"agencies\": [\n        \"Federal Communications Commission\"\n      ],\n      \"agency_slugs\": [\n        \"federal-communications-commission\"\n      ],\n      \"attribution\": \"Data from U.S. Federal Register API (https://www.federalregister.gov). Note: It is not an official legal edition; refer to official GovInfo PDF.\",\n      \"doc_type\": \"Proposed Rule\",\n      \"document_number\": \"2026-26380\",\n      \"excerpt\": \"In this document, the Federal Communications Commission (FCC or Commission) adopted a Fourth Notice of Proposed Rulemaking that seeks comment on a proposed f...\",\n      \"is_official_legal_edition\": false,\n      \"license\": \"US-Public-Domain\",\n      \"pdf_url\": \"https://www.govinfo.gov/content/pkg/FR-2026-12-28/pdf/2026-26380.pdf\",\n      \"platform\": \"us_regulations\",\n      \"published_at\": \"2026-12-28\",\n      \"rank\": 1,\n      \"source\": \"federal_register\",\n      \"summary\": \"In this document, the Federal Communications Commission (FCC or Commission) adopted a Fourth Notice of Proposed Rulemaking that seeks comment on a proposed f...\",\n      \"title\": \"Promoting Technological Solutions To Combat Contraband Wireless Device Use in Correctional Facilities\",\n      \"total_count\": 10000,\n      \"url\": \"https://www.federalregister.gov/documents/2026/12/28/2026-26380/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of Federal Register documents included in the current response page. |\n| `next_page_token` | The pagination token required to retrieve the subsequent page of results. |\n| `pagination.has_more` | Indicates whether additional pages of search results remain available. |\n| `results[].document_number` | The unique identifying number assigned to the Federal Register publication. |\n| `results[].title` | The title of the Federal Register publication. |\n| `results[].doc_type` | The classification of the publication, such as Proposed Rule, Notice, or Rule. |\n| `results[].agencies[]` | The name of the federal agency that issued the document. |\n| `results[].published_at` | The publication date in YYYY-MM-DD format. |\n| `results[].pdf_url` | The URL linking to the official legal edition PDF on GovInfo. |\n| `results[].total_count` | The total count of matching records, which caps at 10,000. |\n\n## Notes\n\n- Each page yields up to 20 documents; pass next_page_token back as page_token without modifying other parameters to load subsequent pages.\n- The total_count field caps at 10,000; specify narrower since and until date ranges to reach deeper result subsets.\n- Dates for since and until must follow the YYYY-MM-DD format.\n- Agency identifiers must use the agency slug format, and CFR title numbers accept integers from 1 to 50.\n\n## Pricing\n\n$0.033584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/us-regulations/search",
+  "created_at": "2026-12-27T14:28:29.871Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "bilibili/dynamic-comments",
+  "display_name": "Bilibili Post Comments",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List top-level comments on a Bilibili dynamic post using its URL or numeric ID.",
+  "tags": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/dynamic-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://t.bilibili.com/1277450782865621011",
+        "description": "The dynamic whose comments to read: its numeric ID or a dynamic link, in the same forms as dynamic_detail. Only top-level comments come back, not nested replies. Anything else returns 422."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Comment order: hot (most liked first, the default) or latest (newest first). Keep it the same on every page."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Pages hold up to 20 comments and pinned comments are only at the top of the first page; each page is one call. One order goes about 5,000 comments deep. Tokens are valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Bilibili Post Comments API\n\nRetrieve top-level comments for a specific Bilibili dynamic post. The endpoint accepts a post URL or dynamic ID, along with optional sorting options and page tokens. It returns comment contents, author details, like counts, and reply counts.\n\n## Use cases\n\n- Analyze audience sentiment and reactions on specific Bilibili posts.\n- Track user feedback and common questions on announcement posts.\n- Identify active community members and top commenters by engagement.\n- Monitor user geographic distribution using regional IP location tags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/dynamic-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://t.bilibili.com/1277450782865621011\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The dynamic whose comments to read: its numeric ID or a dynamic link, in the same forms as dynamic_detail. Only top-level comments come back, not nested replies. Anything else returns 422. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Pages hold up to 20 comments and pinned comments are only at the top of the first page; each page is one call. One order goes about 5,000 comments deep. Tokens are valid for 24 hours; the last page has no next_page_token. |\n| `sort` | string | No | Comment order: hot (most liked first, the default) or latest (newest first). Keep it the same on every page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"dynamic_comments\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.oVmX9-eqGaAHy6_nXg5TEP9q8hWHFQk44la_fc15mk28t949cmRUxZ1MFycFzlp4vxEiWqGh9s2sCWMKKG9iAQ4P3w5Be3O2PZHVzP8pl2mg08SPhL4iYyKAIhotacjEJXpStdEbW-f5uyKGMYpUEYz-z...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"bilibili\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://i0.hdslb.com/bfs/face/3bcd3cc5d7aa4096ac2c89fb1a022e3bf6b9b997.jpg\",\n      \"author_id\": \"24911832\",\n      \"author_level\": 6,\n      \"author_name\": \"薛定谔的儒雅随和\",\n      \"author_url\": \"https://space.bilibili.com/24911832\",\n      \"id\": \"325868313360\",\n      \"image_urls\": [\n        \"https://i0.hdslb.com/bfs/new_dyn/0bb9b68a520bb29b50385a94be9ba52f24911832.png\"\n      ],\n      \"ip_location\": \"广东\",\n      \"is_by_uploader\": false,\n      \"is_liked_by_uploader\": false,\n      \"is_pinned\": false,\n      \"like_count\": 5,\n      \"platform\": \"bilibili\",\n      \"posted_at\": \"2026-12-03T03:24:44+00:00\",\n      \"reply_count\": 3,\n      \"text\": \"让我想起1999的施耐德了，意难平，这个角色可以抽的吗好想要\",\n      \"url\": \"https://t.bilibili.com/1277450782865621011#reply325868313360\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of comments returned in the current response page. |\n| `next_page_token` | The pagination token required to fetch the next set of comments. |\n| `pagination.has_more` | Indicates whether additional pages of comments are available. |\n| `results[].id` | The unique identifier of the comment. |\n| `results[].author_name` | The display name of the user who left the comment. |\n| `results[].author_level` | The account level of the comment author on Bilibili. |\n| `results[].ip_location` | The geographic region or province associated with the author's IP address. |\n| `results[].like_count` | The total number of likes on the comment. |\n| `results[].reply_count` | The number of direct replies attached to this top-level comment. |\n| `results[].text` | The text body of the comment. |\n\n## Notes\n\n- Accepts either a full dynamic post link or a numeric dynamic ID.\n- Returns only top-level comments and does not include nested sub-replies.\n- Each page yields up to 20 comments, and page tokens expire after 24 hours.\n- Sorting supports either 'hot' for most liked comments first or 'latest' for newest comments first.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/dynamic-comments",
+  "created_at": "2026-12-27T17:44:48.415Z"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "crypto-market/etf-aum-history",
+  "display_name": "Crypto Market ETF Assets Over Time",
+  "type": "api",
+  "vendor": "Crypto Market",
+  "vendor_slug": "crypto-market",
+  "description": "Get historical assets under management for Bitcoin and Ethereum exchange-traded funds across custom time intervals. Filter records by fund category and select historical ranges up to full history.",
+  "tags": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "crypto-market",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crypto-market/etf-aum-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "range": {
+        "type": "string",
+        "description": "How far back: 30d (default), 90d, 1y or all."
+      },
+      "category": {
+        "type": "string",
+        "description": "Which funds: all (default), btc or eth."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018063)",
+    "formula_variables": [],
+    "reference_price": 0.018063,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018063
+      }
+    ]
+  },
+  "readme": "# Crypto Market ETF Assets Over Time API\n\nThis endpoint returns daily assets under management for Bitcoin and Ethereum exchange-traded funds. It accepts optional filters for fund category and historical duration such as 30 days, 90 days, or one year. A limit parameter can also restrict the total number of items returned.\n\n## Use cases\n\n- Track historical institutional capital allocations into spot Bitcoin and Ethereum ETFs over time.\n- Compare daily valuation shifts between Bitcoin and Ethereum fund holdings.\n- Build time-series charts displaying total crypto ETF assets for market research dashboards.\n- Analyze the relationship between aggregate ETF assets under management and spot cryptocurrency prices.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crypto-market/etf-aum-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Which funds: all (default), btc or eth. |\n| `range` | string | No | How far back: 30d (default), 90d, 1y or all. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"etf_aum_history\",\n  \"count\": 30,\n  \"platform\": \"crypto_market\",\n  \"results\": [\n    {\n      \"btc_aum_usd\": 79210175121.93,\n      \"category\": \"all\",\n      \"collected_at\": \"2026-12-27T18:13:37+00:00\",\n      \"date\": \"2026-11-28\",\n      \"eth_aum_usd\": 14488452608.8,\n      \"platform\": \"crypto_market\",\n      \"recorded_at\": \"2026-11-28T00:00:00+00:00\",\n      \"total_aum_usd\": 93698627730.73\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of data points returned in the response. |\n| `results[].date` | Calendar date for the asset snapshot in YYYY-MM-DD format. |\n| `results[].category` | Fund category covered by the record, such as all, btc, or eth. |\n| `results[].btc_aum_usd` | Total assets under management across Bitcoin ETFs in US dollars. |\n| `results[].eth_aum_usd` | Total assets under management across Ethereum ETFs in US dollars. |\n| `results[].total_aum_usd` | Combined total assets under management across tracked ETFs in US dollars. |\n| `results[].recorded_at` | ISO 8601 timestamp representing the official valuation time. |\n| `results[].collected_at` | ISO 8601 timestamp representing when the data point was ingested. |\n\n## Notes\n\n- The category parameter accepts all, btc, or eth, defaulting to all when omitted.\n- The range parameter accepts 30d, 90d, 1y, or all, with 30d selected by default.\n- The limit parameter must be a positive integer and only trims the maximum number of returned records.\n\n## Pricing\n\n$0.018063 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crypto-market/etf-aum-history",
+  "created_at": "2026-12-27T17:48:19.306Z"
+}

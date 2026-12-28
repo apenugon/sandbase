@@ -1,0 +1,103 @@
+{
+  "name": "skyscanner/car-rental",
+  "display_name": "Skyscanner Car Rental Search",
+  "type": "api",
+  "vendor": "Skyscanner",
+  "vendor_slug": "skyscanner",
+  "description": "Search car rental options across suppliers on Skyscanner using location identifiers and travel dates. Returns vehicle specifications, pick-up desk locations, rental conditions, and provider booking links.",
+  "tags": [
+    "api",
+    "skyscanner",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "skyscanner",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/skyscanner/car-rental"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "pick_up_id",
+      "pick_up_date",
+      "drop_off_date"
+    ],
+    "properties": {
+      "gl": {
+        "type": "string",
+        "description": "Parameter defines the Skyscanner market of the search: the country the prices and partners are for (e.g., us (default) for the United States, uk for the United Kingdom, or de for Germany). Skyscanner uses uk, not gb, for the United Kingdom."
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language of the results, as a Skyscanner locale (e.g., en-US for English (United States), de-DE for German, or ja-JP for Japanese). It defaults to the language of the market (en-US in the United States)."
+      },
+      "num": {
+        "type": "string",
+        "description": "Parameter defines the number of cars per page. It ranges from 1 to 100. It defaults to 15, like on Skyscanner."
+      },
+      "page": {
+        "type": "string",
+        "description": "Parameter defines the page number of the results (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). A page has 15 cars like on Skyscanner, or the number of the num parameter."
+      },
+      "sort_by": {
+        "type": "string",
+        "description": "Parameter defines the sorting of the results. It defaults to recommended. Available options: recommended - Recommended (default) cheapest - Cheapest distance - Closest"
+      },
+      "currency": {
+        "type": "string",
+        "description": "Parameter defines the currency of the returned prices (e.g., USD, EUR, or GBP). It defaults to the currency of the market (USD in the United States)."
+      },
+      "driver_age": {
+        "type": "string",
+        "description": "Parameter defines the age of the driver, from 18 to 99. It defaults to 30, like Skyscanner's default for drivers aged 25 to 70. Younger and older drivers can spend more, or get fewer cars."
+      },
+      "pick_up_id": {
+        "type": "string",
+        "example": "95565041",
+        "description": "Parameter defines where to pick up the car: an airport, a city, a district, or a train station, with its Skyscanner place ID (e.g., 95565041 for Paris Charles de Gaulle Airport, or 27544008 for London). Find place IDs in suggestions[].id of the [Skyscanner Autocomplete API](https://serpapi.com/skyscanner-autocomplete-api), with type=car_rental."
+      },
+      "drop_off_id": {
+        "type": "string",
+        "description": "Parameter defines where to drop off the car, with its Skyscanner place ID (e.g., 95565050 for London Heathrow Airport). It defaults to the pick_up_id."
+      },
+      "pick_up_date": {
+        "type": "string",
+        "example": "2027-02-10",
+        "description": "Parameter defines the pick-up date. The format is **YYYY-MM-DD** (e.g., 2027-01-26)."
+      },
+      "pick_up_time": {
+        "type": "string",
+        "description": "Parameter defines the pick-up time. The format is **HH:MM** (e.g., 14:30). It defaults to 10:00."
+      },
+      "drop_off_date": {
+        "type": "string",
+        "example": "2027-02-13",
+        "description": "Parameter defines the drop-off date. The format is **YYYY-MM-DD** (e.g., 2027-01-29). The drop-off must be later than the pick-up."
+      },
+      "drop_off_time": {
+        "type": "string",
+        "description": "Parameter defines the drop-off time. The format is **HH:MM** (e.g., 18:00). It defaults to 10:00."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Skyscanner Car Rental Search API\n\nThis API retrieves rental car options and comparisons across suppliers and booking platforms on Skyscanner. Queries require a pick-up location ID, pick-up date, and drop-off date, with optional settings for driver age, drop-off location, and currency. Each response contains vehicle specifications, location coordinates, supplier ratings, and individual partner deals.\n\n## Use cases\n\n- Compare car rental options across multiple agencies for specific airport or city locations.\n- Inspect vehicle specifications such as transmission, seating capacity, and luggage allowances for travel planning.\n- Evaluate insurance coverage terms, cancellation rules, and mileage limits among competing rental deals.\n- Retrieve direct reservation links for specific car models and partner sites.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/skyscanner/car-rental\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"pick_up_id\": \"95565041\", \"pick_up_date\": \"2027-02-10\", \"drop_off_date\": \"2027-02-13\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `pick_up_id` | string | Yes | Parameter defines where to pick up the car: an airport, a city, a district, or a train station, with its Skyscanner place ID (e.g., 95565041 for Paris Charles de Gaulle Airport, or 27544008 for London). Find place IDs in suggestions[].id of the [Skyscanner Autocomplete API](https://serpapi.com/skyscanner-autocomplete-api), with type=car_rental. |\n| `drop_off_id` | string | No | Parameter defines where to drop off the car, with its Skyscanner place ID (e.g., 95565050 for London Heathrow Airport). It defaults to the pick_up_id. |\n| `gl` | string | No | Parameter defines the Skyscanner market of the search: the country the prices and partners are for (e.g., us (default) for the United States, uk for the United Kingdom, or de for Germany). Skyscanner uses uk, not gb, for the United Kingdom. |\n| `hl` | string | No | Parameter defines the language of the results, as a Skyscanner locale (e.g., en-US for English (United States), de-DE for German, or ja-JP for Japanese). It defaults to the language of the market (en-US in the United States). |\n| `currency` | string | No | Parameter defines the currency of the returned prices (e.g., USD, EUR, or GBP). It defaults to the currency of the market (USD in the United States). |\n| `pick_up_date` | string | Yes | Parameter defines the pick-up date. The format is **YYYY-MM-DD** (e.g., 2027-01-26). |\n| `pick_up_time` | string | No | Parameter defines the pick-up time. The format is **HH:MM** (e.g., 14:30). It defaults to 10:00. |\n| `drop_off_date` | string | Yes | Parameter defines the drop-off date. The format is **YYYY-MM-DD** (e.g., 2027-01-29). The drop-off must be later than the pick-up. |\n| `drop_off_time` | string | No | Parameter defines the drop-off time. The format is **HH:MM** (e.g., 18:00). It defaults to 10:00. |\n| `driver_age` | string | No | Parameter defines the age of the driver, from 18 to 99. It defaults to 30, like Skyscanner's default for drivers aged 25 to 70. Younger and older drivers can spend more, or get fewer cars. |\n| `sort_by` | string | No | Parameter defines the sorting of the results. It defaults to recommended. Available options: recommended - Recommended (default) cheapest - Cheapest distance - Closest |\n| `num` | string | No | Parameter defines the number of cars per page. It ranges from 1 to 100. It defaults to 15, like on Skyscanner. |\n| `page` | string | No | Parameter defines the page number of the results (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, etc.). A page has 15 cars like on Skyscanner, or the number of the num parameter. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cars\": [\n    {\n      \"bags\": 1,\n      \"car_class\": \"economy\",\n      \"car_types\": [\n        \"small\"\n      ],\n      \"deals\": [\n        {\n          \"air_conditioning\": true,\n          \"car_name\": \"Citroen C3\",\n          \"collision_damage_waiver\": true,\n          \"excess\": \"$2,144\",\n          \"extracted_excess\": 2143.51,\n          \"extracted_price\": 108.53,\n          \"free_cancellation\": true,\n          \"fuel_policy\": \"full_to_full\",\n          \"included_mileage\": {\n            \"distance\": 750,\n            \"unit\": \"km\"\n          },\n          \"link\": \"https://www.skyscanner.com/carhire_deeplink/2.0/vipc/carhi/car/US,en-US,USD/477/477/2027-02-10T10:00:00/2027-02-13T10:00:00/30/cars?channel=website&client_id...\",\n          \"pay_type\": \"mix_pay\",\n          \"pick_up_type\": \"desk_in_terminal\",\n          \"price\": \"$109\",\n          \"provider\": \"VIPCars\",\n          \"provider_id\": \"vipc\",\n          \"provider_rating\": 4.6,\n          \"provider_reviews\": 78706,\n          \"score\": 8.25,\n          \"supplier\": \"Goldcar\",\n          \"theft_protection\": true,\n          \"third_party_cover\": true,\n          \"unlimited_mileage\": false\n        }\n      ],\n      \"extracted_price\": 108.53,\n      \"name\": \"Citroen C3\",\n      \"pick_up_location\": {\n        \"airport_code\": \"CDG\",\n        \"gps_coordinates\": {\n          \"latitude\": 49.00900000000001,\n          \"longitude\": 2.552\n        },\n        \"name\": \"Paris Charles de Gaulle\"\n      },\n      \"pick_up_type\": \"desk_in_terminal\",\n      \"price\": \"$109\",\n      \"score\": 8.25,\n      \"seats\": 5,\n      \"sipp_code\": \"EDAN\",\n      \"supplier\": \"Goldcar\",\n      \"supplier_logo\": \"https://logos.skyscnr.com/images/carhire/vendors/643.png\",\n      \"thumbnail\": \"https://logos.skyscnr.com/images/carhire/sippmaps/51198_cc2400_032_KCA.png\",\n      \"transmission\": \"automatic\"\n    }\n  ],\n  \"search_information\": {\n    \"extracted_lowest_price\": 77.64,\n    \"lowest_price\": \"$78\",\n    \"pick_up_location\": {\n      \"airport_code\": \"CDG\",\n      \"name\": \"Paris Charles de Gaulle\",\n      \"type\": \"airport\"\n    },\n    \"total_results\": 517\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:34:49 UTC\",\n    \"id\": \"6b315a49cd93e82066f1dc04\",\n    \"json_endpoint\": \"https://serpapi.com/searches/-k1xgnELa_mEXP98ufbAL74s8G8Ysfooa3-uwwSSn9g/6b315a49cd93e82066f1dc04.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/-k1xgnELa_mEXP98ufbAL74s8G8Ysfooa3-uwwSSn9g/6b315a49cd93e82066f1dc04.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/-k1xgnELa_mEXP98ufbAL74s8G8Ysfooa3-uwwSSn9g/6b315a49cd93e82066f1dc04.prettify\",\n    \"processed_at\": \"2026-12-27 18:34:49 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/-k1xgnELa_mEXP98ufbAL74s8G8Ysfooa3-uwwSSn9g/6b315a49cd93e82066f1dc04.html\",\n    \"skyscanner_car_rental_url\": \"https://www.skyscanner.com/carhire/results/95565041/95565041/2027-02-10T10:00/2027-02-13T10:00/30\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 17.3\n  },\n  \"search_parameters\": {\n    \"currency\": \"USD\",\n    \"driver_age\": \"30\",\n    \"drop_off_date\": \"2027-02-13\",\n    \"engine\": \"skyscanner_car_rental\",\n    \"gl\": \"us\",\n    \"hl\": \"en-US\",\n    \"pick_up_date\": \"2027-02-10\",\n    \"pick_up_id\": \"95565041\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?currency=USD&driver_age=30&drop_off_date=2027-02-13&engine=skyscanner_car_rental&gl=us&hl=en-US&page=2&pick_up_date=2027-02-1...\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `cars[].name` | Make and model of the rental vehicle. |\n| `cars[].car_class` | Standard classification indicating the vehicle category and size. |\n| `cars[].transmission` | Transmission type of the vehicle, such as automatic or manual. |\n| `cars[].pick_up_location.airport_code` | IATA code of the airport where the vehicle is collected. |\n| `cars[].deals[].provider` | Name of the booking agent or broker offering the rate. |\n| `cars[].deals[].fuel_policy` | Fuel rule associated with the offer, such as full to full. |\n| `cars[].deals[].link` | Direct URL to access the deal on the provider site. |\n| `search_information.total_results` | Total number of car rental offers matching the search criteria. |\n\n## Notes\n\n- Dates must use the YYYY-MM-DD format, and pick-up or drop-off times use 24-hour HH:MM format.\n- Location inputs require Skyscanner place IDs representing cities, districts, rail stations, or airports.\n- Pagination is controlled using the page parameter, with the num parameter configuring between 1 and 100 results per page.\n- The driver_age parameter accepts integer values from 18 to 99 and defaults to 30.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/skyscanner/car-rental",
+  "created_at": "2026-12-27T18:17:24.193Z"
+}

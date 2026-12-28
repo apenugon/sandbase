@@ -1,0 +1,59 @@
+{
+  "name": "instagram/persona",
+  "display_name": "Instagram Account Insights and Posts",
+  "type": "api",
+  "vendor": "Instagram",
+  "vendor_slug": "instagram",
+  "description": "Retrieve profile details, audience metrics, persona classification, and recent posts for an Instagram account using a handle or profile URL.",
+  "tags": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "instagram",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/instagram/persona"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "nasa",
+        "description": "Identifies an Instagram account handle without the @ symbol or as a full profile URL. Used by profile, persona, user_posts, and reels to fetch account data, and by engagement to work out one account's engagement. The followers action returns only total follower counts, whereas followers_list and following_list return account lists."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Instagram Account Insights and Posts API\n\nThis endpoint returns public account metadata, persona evaluations, and recent content for a target Instagram user. It requires a username handle or complete profile URL to look up the account. Output includes engagement counters, verification status, external links, and feed media items.\n\n## Use cases\n\n- Evaluate creator authenticity, industry niche, and follower counts for partnership screening.\n- Monitor engagement metrics including likes, comments, and shares across recent media posts.\n- Extract external bio links and official social links attached to brand profiles.\n- Audit profile details such as account type, verification badges, and privacy flags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/instagram/persona\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"nasa\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Identifies an Instagram account handle without the @ symbol or as a full profile URL. Used by profile, persona, user_posts, and reels to fetch account data, and by engagement to work out one account's engagement. The followers action returns only total follower counts, whereas followers_list and following_list return account lists. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"persona\",\n  \"persona\": {\n    \"authenticity\": \"High\",\n    \"industry\": \"Space Exploration and Science\",\n    \"niche\": \"Astronomy and Space Science\",\n    \"summary\": \"The official account of NASA, sharing breathtaking imagery of the cosmos, updates on space missions, astronaut activities, and scientific breakthroughs in as...\"\n  },\n  \"platform\": \"instagram\",\n  \"results\": {\n    \"account_type\": \"business\",\n    \"avatar_hd_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?_nc_cat=1&ig_cache_key=GBLhuwEsG5c225AAAAAAAADj9-wP...\",\n    \"avatar_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key=GBL...\",\n    \"bio\": \"Making the seemingly impossible, possible. ✨\",\n    \"bio_links_detail\": [\n      {\n        \"title\": \"NASA.gov Homepage\",\n        \"type\": \"external\",\n        \"url\": \"https://www.nasa.gov\"\n      }\n    ],\n    \"display_name\": \"NASA\",\n    \"external_url\": \"https://www.nasa.gov\",\n    \"external_urls\": [\n      {\n        \"title\": \"NASA.gov Homepage\",\n        \"url\": \"https://www.nasa.gov\"\n      }\n    ],\n    \"fbid\": \"17841401474538262\",\n    \"follower_count\": 104401068,\n    \"following_count\": 92,\n    \"has_reels\": true,\n    \"highlight_count\": 7,\n    \"is_business\": true,\n    \"is_private\": false,\n    \"is_professional\": true,\n    \"is_verified\": true,\n    \"platform\": \"instagram\",\n    \"post_count\": 5070,\n    \"recent_posts\": [\n      {\n        \"accessibility_caption\": \"Photo shared by NASA on December 07, 2026 tagging @nasagoddard, @nasaroman, @nasauniverse, @whitehouse, and @nasaadmin. May be an image of text.\",\n        \"author_avatar_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key=GBL...\",\n        \"author_follower_count\": 104401068,\n        \"author_id\": \"528817151\",\n        \"author_is_private\": false,\n        \"author_is_verified\": true,\n        \"author_name\": \"NASA\",\n        \"author_username\": \"nasa\",\n        \"coauthors\": [\n          \"whitehouse\"\n        ],\n        \"comment_count\": 7233,\n        \"height\": 1350,\n        \"id\": \"4047129633062088525\",\n        \"image_count\": 7,\n        \"image_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/946301959_18676285936049152_8966813607639299285_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_...\",\n        \"is_comments_disabled\": false,\n        \"is_paid_partnership\": false,\n        \"is_pinned\": true,\n        \"like_count\": 1532303,\n        \"media\": [\n          {\n            \"height\": 1350,\n            \"image_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/946301959_18676285936049152_8966813607639299285_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_...\",\n            \"type\": \"image\",\n            \"width\": 1074\n          }\n        ],\n        \"media_type\": \"image\",\n        \"mentions\": [\n          \"NASARoman\"\n        ],\n        \"platform\": \"instagram\",\n        \"post_id\": \"DgqSvVqn29N\",\n        \"posted_at\": \"2026-12-07T20:31:10+00:00\",\n        \"product_type\": \"carousel_container\",\n        \"repost_count\": 100484,\n        \"tagged_users\": [\n          \"nasagoddard\"\n        ],\n        \"text\": \"The Nancy Grace Roman Space Telescope’s first images are here! Scroll through to see these seven breathtaking images, starting with the Carina Nebula Complex...\",\n        \"url\": \"https://www.instagram.com/p/DgqSvVqn29N/\",\n        \"video_count\": 0,\n        \"width\": 1074\n      }\n    ],\n    \"threads_username\": \"nasa\",\n    \"url\": \"https://www.instagram.com/nasa/\",\n    \"user_id\": \"528817151\",\n    \"username\": \"nasa\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `persona.authenticity` | Estimated authenticity level determined for the account. |\n| `persona.industry` | Industry classification assigned to the profile. |\n| `results.follower_count` | Total count of accounts following the profile. |\n| `results.is_verified` | Boolean flag indicating whether the account has a verified badge. |\n| `results.bio_links_detail[].url` | Destination web address listed in the user's profile biography. |\n| `results.recent_posts[].id` | Unique numerical identifier for the recent post. |\n| `results.recent_posts[].like_count` | Total number of likes recorded on the post. |\n| `results.recent_posts[].media_type` | Media classification of the item, such as image or video. |\n\n## Notes\n\n- The username parameter accepts a raw handle without the leading @ symbol or a full Instagram profile URL.\n- Optional fields such as avatar_hd_url, category, highlight_count, and recent_posts may be absent depending on the request or account setup.\n- The is_professional flag appears only for business profiles, and has_reels is set to true only when Reels appear among recent posts.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/instagram/persona",
+  "created_at": "2026-12-27T13:13:56.609Z"
+}

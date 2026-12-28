@@ -1,0 +1,63 @@
+{
+  "name": "soundcloud/tag",
+  "display_name": "SoundCloud New Tracks by Tag",
+  "type": "api",
+  "vendor": "SoundCloud",
+  "vendor_slug": "soundcloud",
+  "description": "List the newest public tracks on SoundCloud associated with a specific tag. Filter by tag name to retrieve track metadata, audio duration, engagement statistics, and artist profiles.",
+  "tags": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "soundcloud",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/soundcloud/tag"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tag"
+    ],
+    "properties": {
+      "tag": {
+        "type": "string",
+        "example": "lofi",
+        "description": "One tag, such as lofi or house, with or without the leading #, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SoundCloud New Tracks by Tag API\n\nThis endpoint returns recently uploaded public audio tracks matching a designated tag. It requires a tag string, such as a genre or mood label, with optional pagination tokens for continuing through results. Each entry contains track details, audio metrics, artist information, and direct URLs.\n\n## Use cases\n\n- Track fresh audio uploads across specific genres such as lofi or house.\n- Discover emerging artists who recently uploaded tracks under niche music tags.\n- Monitor tag-specific activity and initial play counts for newly posted content.\n- Aggregate recently posted songs for music curation feeds and playlist tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/soundcloud/tag\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"tag\": \"lofi\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `tag` | string | Yes | One tag, such as lofi or house, with or without the leading #, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tag\",\n  \"count\": 19,\n  \"next_page_token\": \"pt1.ogQa5b0QBmIh9Mc7-5kssxBHMKG0D0QzPBhmQrf1YmUAM-5ROW7pCHPeJyy7dEvBeTP6PUYSAk8iBb848zcaBU4SfLZtRH1JS0eljzEwYR-__G1L8vWna-fI5i5pwnVClXsOjpKI5haiU_-bfVS4es-zz...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"soundcloud\",\n  \"results\": [\n    {\n      \"artist_avatar_url\": \"https://i1.sndcdn.com/avatars-GpYj5XuIXtu4zcHc-DYkY5A-large.jpg\",\n      \"artist_follower_count\": 68,\n      \"artist_id\": \"422351384\",\n      \"artist_name\": \"Jak Rakiro\",\n      \"artist_url\": \"https://soundcloud.com/rakiro-disregard-for-gravity\",\n      \"artist_verified\": false,\n      \"artwork_url\": \"https://i1.sndcdn.com/artworks-bJE3QzIv6tP2sBLk-P2pZBg-large.jpg\",\n      \"comment_count\": 0,\n      \"download_count\": 0,\n      \"duration_sec\": 353,\n      \"duration_seconds\": 353,\n      \"genre\": \"Ambient\",\n      \"id\": \"2464972260\",\n      \"license\": \"all-rights-reserved\",\n      \"like_count\": 0,\n      \"platform\": \"soundcloud\",\n      \"play_count\": 2,\n      \"posted_at\": \"2026-12-27T17:49:49+00:00\",\n      \"repost_count\": 0,\n      \"tags\": [\n        \"LoFi\"\n      ],\n      \"text\": \"[Intro — Gentle Rhodes Piano]\\n[Soft Vinyl Crackle]\\n[Deep Rolling Sub-Bass]\\n[Female Soft Humming]\\n\\n[Verse 1 — Male Solo, Deep Resonant Bass]\\nI watch the lands...\",\n      \"title\": \"The Chaos Down Below\",\n      \"url\": \"https://soundcloud.com/rakiro-disregard-for-gravity/the-chaos-down-below\",\n      \"waveform_url\": \"https://wave.sndcdn.com/hV2fXGpsIKWp_m.json\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token passed back as page_token in a subsequent request to access the next page of results. |\n| `results[].id` | Unique numeric identifier for the track. |\n| `results[].title` | Title of the track. |\n| `results[].posted_at` | Date and time when the track was uploaded, in ISO 8601 format. |\n| `results[].play_count` | Total count of stream plays recorded for the track. |\n| `results[].duration_seconds` | Total length of the track in seconds. |\n| `results[].artist_name` | Display name of the artist who uploaded the track. |\n| `results[].artist_id` | Unique numeric identifier for the artist profile. |\n| `results[].tags[]` | List of tag strings associated with the track. |\n\n## Notes\n\n- The tag parameter accepts up to 100 characters and works with or without a leading hash symbol.\n- Pagination requires passing the exact next_page_token string into page_token while keeping the tag parameter unchanged.\n- The final page of results omits the next_page_token value.\n- Freshly uploaded tracks often show a play_count, like_count, and repost_count of zero.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/soundcloud/tag",
+  "created_at": "2026-12-27T17:57:52.385Z"
+}

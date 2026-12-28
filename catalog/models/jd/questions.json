@@ -1,0 +1,62 @@
+{
+  "name": "jd/questions",
+  "display_name": "JD.com Product Questions and Answers",
+  "type": "api",
+  "vendor": "JD.com",
+  "vendor_slug": "jd",
+  "description": "Get user-submitted questions and community or seller answers for a specific JD.com product using its item ID. Retrieve question details, reply texts, author names, and timestamps across paginated results.",
+  "tags": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "jd",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jd/questions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "item_id"
+    ],
+    "properties": {
+      "item_id": {
+        "type": "string",
+        "description": "The JD.com product whose Q&A you want: the digit string or https://item.jd.com/<digits>.html without a query or fragment. A product that does not exist returns an empty result."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Usually 10 questions per page; each page is one call. Neighboring pages can repeat a question, so drop duplicates by id. Tokens last 24 hours, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003666)",
+    "formula_variables": [],
+    "reference_price": 0.003666,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003666
+      }
+    ]
+  },
+  "readme": "# JD.com Product Questions and Answers API\n\nThis endpoint returns question-and-answer threads associated with a specified JD.com listing. It requires a valid product item identifier and supports cursor-based pagination via page tokens. Each result includes question text, answer counts, author information, and individual response entries.\n\n## Use cases\n\n- Monitor consumer concerns and common inquiries regarding a specific catalog item.\n- Track official merchant replies to verify customer support coverage on product listings.\n- Audit platform Q&A sections for recurring quality or authenticity complaints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jd/questions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"item_id\": \"100270865468\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `item_id` | string | Yes | The JD.com product whose Q&A you want: the digit string or https://item.jd.com/<digits>.html without a query or fragment. A product that does not exist returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Usually 10 questions per page; each page is one call. Neighboring pages can repeat a question, so drop duplicates by id. Tokens last 24 hours, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"questions\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.-jTK1G9FhawfGhRqOIZUFMwDaBj1i0Mwhwzj3a1GmP5SyMiJjeHDPivS34MF_hsOhkzK_TodNq-WMoIHcoMZK78_1MILoPgsFLc_b-KJ8i3jBNd_e4pUPxTDRFu9_IRw7mQ6dvc_wJilX9k8Zl7otmikg...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"jd\",\n  \"results\": [\n    {\n      \"answer_count\": 2,\n      \"answers\": [\n        {\n          \"author_name\": \"Apple产品京东自营旗舰店\",\n          \"id\": \"425063168\",\n          \"ip_location\": \"四川\",\n          \"like_count\": 1,\n          \"posted_date\": \"2026-11-22\",\n          \"text\": \"您好！AirPods Pro（第三代）的音质重点在于 Apple 定制高振幅驱动单元、高动态范围放大器、自适应均衡、支持动态头部追踪的个性化空间音频，以及自适应音频、通透模式、对话感知、语音突显、个性化音量、降低高音量等功能，整体呈现更均衡、沉浸、清晰且动态表现更丰富的聆听体验。如果您还有的别的疑问，欢迎您随时进...\"\n        }\n      ],\n      \"author_name\": \"b***0\",\n      \"has_more_answers\": false,\n      \"id\": \"167310593\",\n      \"ip_location\": \"广东\",\n      \"item_id\": \"100270865468\",\n      \"platform\": \"jd\",\n      \"position\": 1,\n      \"posted_date\": \"2026-11-21\",\n      \"question_count\": 822,\n      \"seller_answer_count\": 1,\n      \"text\": \"音质与Sony对比\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of question items returned in the current page. |\n| `next_page_token` | The cursor string to pass into the next request to fetch the following page of results. |\n| `pagination.has_more` | Indicates whether additional pages of questions remain available. |\n| `results[].id` | The unique identifier for the specific product question. |\n| `results[].text` | The text content of the posted question. |\n| `results[].question_count` | The total number of questions listed for this product. |\n| `results[].seller_answer_count` | The number of answers provided directly by the seller. |\n| `results[].answers[].id` | The unique identifier of an individual answer. |\n| `results[].answers[].author_name` | The display name of the user or store profile that provided the answer. |\n| `results[].answers[].text` | The text content of the reply. |\n\n## Notes\n\n- The item_id parameter accepts either a raw numeric string or a standard URL in the format https://item.jd.com/<digits>.html.\n- Omit page_token on the initial request, then pass the returned next_page_token value for successive pages without altering other parameters.\n- Page tokens remain valid for 24 hours, and requests for nonexistent products return empty result lists.\n- Consecutive pages can occasionally repeat questions, requiring deduplication by question id.\n\n## Pricing\n\n$0.003666 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jd/questions",
+  "created_at": "2026-12-27T13:14:37.662Z"
+}

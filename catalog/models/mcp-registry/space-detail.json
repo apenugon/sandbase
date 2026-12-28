@@ -1,0 +1,59 @@
+{
+  "name": "mcp-registry/space-detail",
+  "display_name": "MCP Registry Space Details",
+  "type": "api",
+  "vendor": "MCP Registry",
+  "vendor_slug": "mcp-registry",
+  "description": "Look up metadata and runtime status for a specific Hugging Face Space using its space identifier or URL.",
+  "tags": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "mcp-registry",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mcp-registry/space-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "space_id"
+    ],
+    "properties": {
+      "space_id": {
+        "type": "string",
+        "example": "Agents-MCP-Hackathon/Graphify",
+        "description": "Space identifier as owner/name, such as Agents-MCP-Hackathon/Graphify, or its huggingface.co link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# MCP Registry Space Details API\n\nThis endpoint returns technical specifications, runtime hardware, tags, and license metadata for a designated Hugging Face Space. Querying requires either the owner and repository name string or the full Hugging Face link. The response includes status details such as the active runtime stage and community like counts.\n\n## Use cases\n\n- Check whether a Model Context Protocol server space is currently running.\n- Inspect the runtime hardware tier and SDK configuration of a target space.\n- Verify the software license and attribution requirements before integration.\n- Track community popularity metrics by monitoring the like count over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mcp-registry/space-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"space_id\": \"Agents-MCP-Hackathon/Graphify\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `space_id` | string | Yes | Space identifier as owner/name, such as Agents-MCP-Hackathon/Graphify, or its huggingface.co link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"space_detail\",\n  \"platform\": \"mcp_registry\",\n  \"results\": {\n    \"attribution\": \"Public MCP Spaces metadata from Hugging Face Hub API (https://huggingface.co/api/spaces). Individual Spaces carry their own repository licenses.\",\n    \"author\": \"Agents-MCP-Hackathon\",\n    \"collected_at\": \"2026-12-27T14:53:42+00:00\",\n    \"created_at\": \"2025-06-06T08:14:06+00:00\",\n    \"license\": \"HF-Public-Catalog-API\",\n    \"like_count\": 205,\n    \"platform\": \"mcp_registry\",\n    \"runtime_hardware\": \"cpu-basic\",\n    \"runtime_stage\": \"RUNNING\",\n    \"sdk\": \"gradio\",\n    \"source\": \"hf_spaces\",\n    \"space_id\": \"Agents-MCP-Hackathon/Graphify\",\n    \"space_license\": \"mit\",\n    \"tags\": [\n      \"gradio\"\n    ],\n    \"title\": \"Graphify\",\n    \"updated_at\": \"2025-06-10T23:16:21+00:00\",\n    \"url\": \"https://huggingface.co/spaces/Agents-MCP-Hackathon/Graphify\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.space_id` | Unique identifier of the space formatted as owner/name. |\n| `results.title` | Display title of the space repository. |\n| `results.author` | Username or organization that hosts the space. |\n| `results.runtime_stage` | Current execution state of the space, such as RUNNING. |\n| `results.runtime_hardware` | Hardware specification assigned to the space environment. |\n| `results.sdk` | Application framework powering the space interface, such as Gradio. |\n| `results.like_count` | Total number of likes accumulated by the space. |\n| `results.space_license` | Repository-specific software license applied to the project. |\n| `results.tags[]` | List of topic tags associated with the space. |\n| `results.url` | Direct web address to the space on Hugging Face. |\n\n## Notes\n\n- Accepts the space identifier in the owner/name format or as a full huggingface.co web link.\n- Each entry includes repository licensing and upstream attribution metadata.\n- Runtime stage and hardware fields reflect the operational state of the container.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mcp-registry/space-detail",
+  "created_at": "2026-12-27T13:52:48.265Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "threads/search-suggest",
+  "display_name": "Threads Search Suggestions",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Look up keyword suggestions, related topics, and matching user profiles for a search query on Threads.",
+  "tags": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "threads",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Specifies the search query to find public posts using search or creator profiles using discover_profiles. In trend_posts it is the trend's search term, the keyword of a trending row. In search_suggest it is the text typed in the search box, up to 50 characters. The discover_profiles action operates asynchronously, so the initial task status response must not be parsed as the final creator list."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Threads Search Suggestions API\n\nThis endpoint returns query autocompletions and profile matches based on partial or full text inputs. It provides suggested keyword phrases, associated topic metadata, and ranked user accounts matching the query string. Requests require a keyword parameter of up to 50 characters.\n\n## Use cases\n\n- Populate search autocompletion boxes with relevant Threads search terms.\n- Find relevant user accounts and verified profiles matching a brand name or keyword.\n- Identify trending or related discussion topics based on search volume and member count.\n- Extract account usernames and profile IDs for further profile analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies the search query to find public posts using search or creator profiles using discover_profiles. In trend_posts it is the trend's search term, the keyword of a trending row. In search_suggest it is the text typed in the search box, up to 50 characters. The discover_profiles action operates asynchronously, so the initial task status response must not be parsed as the final creator list. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"platform\": \"threads\",\n  \"results\": {\n    \"keyword\": \"coffee\",\n    \"keywords\": [\n      {\n        \"keyword\": \"coffee\"\n      }\n    ],\n    \"platform\": \"threads\",\n    \"profiles\": [\n      {\n        \"avatar_url\": \"https://scontent-lax3-1.cdninstagram.com/v/t51.2885-19/357992587_1658307407988448_4390514224540972714_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlg...\",\n        \"display_name\": \"🧘🏻‍♀️C O F F E E  L A M🧘🏻‍♀️\",\n        \"follower_count\": 329258,\n        \"is_private\": false,\n        \"is_verified\": true,\n        \"platform\": \"threads\",\n        \"rank\": 1,\n        \"url\": \"https://www.threads.com/@coffee89921\",\n        \"user_id\": \"63097155518\",\n        \"username\": \"coffee89921\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.keywords[].keyword` | Suggested search query text matching the input. |\n| `results.keywords[].topic.display_name` | Public name of the topic linked to the suggested search phrase. |\n| `results.keywords[].topic.member_count` | Total count of members associated with the topic. |\n| `results.profiles[].username` | Threads handle for the suggested user profile. |\n| `results.profiles[].display_name` | Visible profile name of the suggested account. |\n| `results.profiles[].follower_count` | Total number of followers for the account. |\n| `results.profiles[].is_verified` | Boolean indicator showing whether the account holds verification status. |\n| `results.profiles[].rank` | Numerical ranking of the account within the search suggestion results. |\n\n## Notes\n\n- The keyword query accepts search text up to 50 characters in length.\n- Topic metadata objects are included only for keywords that map to an active discussion topic.\n- The online_count field mentioned in source documentation may be omitted from responses.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/search-suggest",
+  "created_at": "2026-12-27T14:22:40.29Z"
+}

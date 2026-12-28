@@ -1,0 +1,72 @@
+{
+  "name": "ats-jobs/remote-jobs",
+  "display_name": "ATS Job Boards Remote Job Listings",
+  "type": "api",
+  "vendor": "ATS Job Boards",
+  "vendor_slug": "ats-jobs",
+  "description": "List remote and hybrid job openings across employer career boards by industry category or specific company names.",
+  "tags": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ats-jobs",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ats-jobs/remote-jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name."
+      },
+      "category": {
+        "type": "string",
+        "description": "Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy."
+      },
+      "companies": {
+        "type": "string",
+        "description": "Employers to read, as an array or a comma-separated string of up to 6, or 8 in compare_companies, such as greenhouse:stripe,ashby:linear; board links work too. A name without a system is read as Greenhouse. Leave out category when you use it."
+      },
+      "department": {
+        "type": "string",
+        "description": "Words of the department, such as Engineering; part of the name works. Greenhouse lists carry no department, so it works only for Ashby, Lever and Workable boards."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.016791)",
+    "formula_variables": [],
+    "reference_price": 0.016791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.016791
+      }
+    ]
+  },
+  "readme": "# ATS Job Boards Remote Job Listings API\n\nThis endpoint returns open remote positions listed on public career boards across Greenhouse, Lever, Ashby, and Workable. It accepts a specific list of employers or checks standard company lists by industry category. Results return up to 20 positions per page ordered by newest listings first.\n\n## Use cases\n\n- Aggregate open remote engineering roles across targeted tech employers into an internal job board.\n- Track hiring activity and compensation bands across competitors in specific sectors like artificial intelligence.\n- Filter remote job postings by department to identify companies actively hiring in sales or finance.\n- Alert job seekers when new hybrid or fully remote positions match specific title keywords.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ats-jobs/remote-jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Industry: ai, fintech, cloud_infra, saas_dev, consumer_social or biotech_autonomy. Reads well-known employers of that industry; the default is ai, or all of them in employers. salary_benchmarks takes only ai, fintech, saas_dev and biotech_autonomy. |\n| `companies` | string | No | Employers to read, as an array or a comma-separated string of up to 6, or 8 in compare_companies, such as greenhouse:stripe,ashby:linear; board links work too. A name without a system is read as Greenhouse. Leave out category when you use it. |\n| `department` | string | No | Words of the department, such as Engineering; part of the name works. Greenhouse lists carry no department, so it works only for Ashby, Lever and Workable boards. |\n| `keyword` | string | No | Words to match, up to 100 characters, taken literally: intern also finds International. Jobs are matched on title, department and location; employers matches the employer name. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"remote_jobs\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.7Fwnza2D1sibRHLSoCnZOmHYLZpH4htHLSZ5VccQZO6qxtTdaRdNaODXlGPtJ8crvo1KXqF8fxh9w3pWHiO1dyonLz2KBN6391KF6MBJ4cyJ6njon6QQ6xH_H5yFzIaEWeXSJbmGp3puzQv0CyOH_qLvR...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ats_jobs\",\n  \"results\": [\n    {\n      \"apply_url\": \"https://jobs.ashbyhq.com/Perplexity/e0a58c4c-aabe-47c5-b5da-d5ce9ee657c2/application\",\n      \"ats\": \"ashby\",\n      \"collected_at\": \"2026-12-27T18:12:24+00:00\",\n      \"company\": \"perplexity\",\n      \"company_name\": \"Perplexity AI\",\n      \"compensation_summary\": \"$250K – $350K • Offers Equity\",\n      \"department\": \"Finance\",\n      \"employment_type\": \"FullTime\",\n      \"is_remote\": true,\n      \"job_id\": \"e0a58c4c-aabe-47c5-b5da-d5ce9ee657c2\",\n      \"location\": \"San Francisco\",\n      \"platform\": \"ats_jobs\",\n      \"published_at\": \"2026-12-26T23:09:57.263000+00:00\",\n      \"rank\": 1,\n      \"salary_currency\": \"USD\",\n      \"salary_max\": 350000,\n      \"salary_min\": 250000,\n      \"team\": \"Finance\",\n      \"title\": \"AI Insights Lead\",\n      \"total_count\": 688,\n      \"updated_at\": \"2026-12-26T23:09:57.263000+00:00\",\n      \"url\": \"https://jobs.ashbyhq.com/Perplexity/e0a58c4c-aabe-47c5-b5da-d5ce9ee657c2\",\n      \"workplace_type\": \"hybrid\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Job title of the listing. |\n| `results[].company_name` | Name of the employer listing the position. |\n| `results[].workplace_type` | Workplace arrangement indicating remote or hybrid status. |\n| `results[].department` | Department or team associated with the job listing. |\n| `results[].salary_min` | Minimum base salary figure when compensation data is available. |\n| `results[].salary_max` | Maximum base salary figure when compensation data is available. |\n| `results[].salary_currency` | Three-letter currency code for the reported salary numbers. |\n| `results[].url` | Web address of the position on the career board. |\n| `results[].apply_url` | Direct link to the job application form. |\n| `next_page_token` | Token to pass in subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- Up to 6 employers can be passed in companies using the ats:name format or direct board links; if omitted, defaults to well-known employers in the selected category.\n- Keyword and department filters perform literal partial string matching across listing attributes.\n- Greenhouse and Workable listings do not include salary numbers, and Greenhouse listings lack department names.\n- Pagination proceeds by passing next_page_token as page_token in the next request while keeping other parameters identical.\n\n## Pricing\n\n$0.016791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ats-jobs/remote-jobs",
+  "created_at": "2026-12-27T14:46:21.391Z"
+}

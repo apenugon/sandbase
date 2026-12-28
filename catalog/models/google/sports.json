@@ -1,0 +1,92 @@
+{
+  "name": "google/sports",
+  "display_name": "Google Sports Scores and Standings",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Retrieve sports data including schedules, standings, player rosters, and tournament brackets using Google Knowledge Graph IDs.",
+  "tags": [
+    "api",
+    "google",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/sports"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "kgmid",
+      "sp",
+      "type"
+    ],
+    "properties": {
+      "gl": {
+        "type": "string",
+        "description": "Parameter defines the country to use for the Google search. It's a two-letter country code (e.g., us for the United States, uk for United Kingdom, or fr for France). Head to the [Google countries page](https://serpapi.com/google-countries) for a full list of supported Google countries."
+      },
+      "hl": {
+        "type": "string",
+        "description": "Parameter defines the language to use for the Google search. It's a two or three-letter language code. (e.g., en for English, es for Spanish, or fr for French), optionally followed by a two-letter or three-digit region code (e.g., en-gb for British English, or es-419 for Latin American Spanish). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages."
+      },
+      "sp": {
+        "type": "string",
+        "example": "bs",
+        "description": "Parameter defines the sport of the selected entity type. Available options: ft - Football bs - Basketball bb - Baseball cr - Cricket af - American football ih - Ice hockey rg - Rugby"
+      },
+      "moa": {
+        "type": "string",
+        "description": "Parameter defines the earliest time of the league and team games. Games after the specified time will be returned. The format is YYYY-MM-DDTHH:mm:ssZ, an ISO 8601 time in UTC (e.g., 2026-05-29T12:30:00Z). **Parameter cannot be used with mpd parameter.** **Parameter can be used with mob parameter, but should not be later.**"
+      },
+      "mob": {
+        "type": "string",
+        "description": "Parameter defines the latest time of the league and team games. Games before the specified time will be returned. The format is YYYY-MM-DDTHH:mm:ssZ, an ISO 8601 time in UTC (e.g., 2026-05-29T12:30:00Z). **Parameter cannot be used with mpd parameter.** **Parameter can be used with moa parameter, but should not be earlier.**"
+      },
+      "mpd": {
+        "type": "string",
+        "description": "Parameter defines the middle time of the league and team games. Games before and after the specified time will be returned. The format is YYYY-MM-DDTHH:mm:ssZ, an ISO 8601 time in UTC (e.g., 2026-05-29T12:30:00Z). **Parameter cannot be used with moa and mob parameters.**"
+      },
+      "tab": {
+        "type": "string",
+        "example": "sn",
+        "description": "Parameter defines the tab on the page of the selected entity type. Available options: gm - League/Team - Games sn - League/Team - Standings pl - League/Team - Players br - League/Team - Brackets st - League - Stats rn - League - Rankings ov - Game - Overview (American football) **Parameter is required for league and team entity type.** **Parameter is optional for game entity type and should be used only with American football sp value.**"
+      },
+      "type": {
+        "type": "string",
+        "example": "league",
+        "description": "Parameter defines the entity type. Available options: game - Game league - League team - Team"
+      },
+      "kgmid": {
+        "type": "string",
+        "example": "/m/0jm_",
+        "description": "Parameter defines the Google Knowledge Graph ID of the selected entity type. It can be found in Google Search API, Google Sports API, or on [Wikidata](https://www.wikidata.org) as \"Freebase ID\"."
+      },
+      "season_kgmid": {
+        "type": "string",
+        "description": "Parameter defines the Google Knowledge Graph ID of the specific standings season and should be used alongside the main league or team kgmid. Available seasons can be found in Google Sports API standings results or on [Wikidata](https://www.wikidata.org) as \"Freebase ID\". **Parameter can be used as a standalone kgmid parameter to fetch tabs other than standings.**"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Google Sports Scores and Standings API\n\nThis endpoint provides sports scores, team standings, match schedules, and player statistics from Google Sports. Queries require a Knowledge Graph ID along with the target sport, entity type, and content tab. You can filter game schedules around specific UTC timestamps and customize the region and language.\n\n## Use cases\n\n- Track upcoming schedules and live match outcomes for specific sports leagues.\n- Display current division standings and tournament brackets on a sports dashboard.\n- Inspect historical game records within a designated ISO 8601 time window.\n- Look up active player rosters and team statistics for analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/sports\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"kgmid\": \"/m/0jm_\", \"sp\": \"bs\", \"type\": \"league\", \"tab\": \"sn\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `kgmid` | string | Yes | Parameter defines the Google Knowledge Graph ID of the selected entity type. It can be found in Google Search API, Google Sports API, or on [Wikidata](https://www.wikidata.org) as \"Freebase ID\". |\n| `gl` | string | No | Parameter defines the country to use for the Google search. It's a two-letter country code (e.g., us for the United States, uk for United Kingdom, or fr for France). Head to the [Google countries page](https://serpapi.com/google-countries) for a full list of supported Google countries. |\n| `hl` | string | No | Parameter defines the language to use for the Google search. It's a two or three-letter language code. (e.g., en for English, es for Spanish, or fr for French), optionally followed by a two-letter or three-digit region code (e.g., en-gb for British English, or es-419 for Latin American Spanish). Head to the [Google languages page](https://serpapi.com/google-languages) for a full list of supported Google languages. |\n| `mpd` | string | No | Parameter defines the middle time of the league and team games. Games before and after the specified time will be returned. The format is YYYY-MM-DDTHH:mm:ssZ, an ISO 8601 time in UTC (e.g., 2026-05-29T12:30:00Z). **Parameter cannot be used with moa and mob parameters.** |\n| `moa` | string | No | Parameter defines the earliest time of the league and team games. Games after the specified time will be returned. The format is YYYY-MM-DDTHH:mm:ssZ, an ISO 8601 time in UTC (e.g., 2026-05-29T12:30:00Z). **Parameter cannot be used with mpd parameter.** **Parameter can be used with mob parameter, but should not be later.** |\n| `mob` | string | No | Parameter defines the latest time of the league and team games. Games before the specified time will be returned. The format is YYYY-MM-DDTHH:mm:ssZ, an ISO 8601 time in UTC (e.g., 2026-05-29T12:30:00Z). **Parameter cannot be used with mpd parameter.** **Parameter can be used with moa parameter, but should not be earlier.** |\n| `season_kgmid` | string | No | Parameter defines the Google Knowledge Graph ID of the specific standings season and should be used alongside the main league or team kgmid. Available seasons can be found in Google Sports API standings results or on [Wikidata](https://www.wikidata.org) as \"Freebase ID\". **Parameter can be used as a standalone kgmid parameter to fetch tabs other than standings.** |\n| `sp` | string | Yes | Parameter defines the sport of the selected entity type. Available options: ft - Football bs - Basketball bb - Baseball cr - Cricket af - American football ih - Ice hockey rg - Rugby |\n| `type` | string | Yes | Parameter defines the entity type. Available options: game - Game league - League team - Team |\n| `tab` | string | No | Parameter defines the tab on the page of the selected entity type. Available options: gm - League/Team - Games sn - League/Team - Standings pl - League/Team - Players br - League/Team - Brackets st - League - Stats rn - League - Rankings ov - Game - Overview (American football) **Parameter is required for league and team entity type.** **Parameter is optional for game entity type and should be used only with American football sp value.** |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"error\": \"Google Sports hasn't returned any results for this search.\",\n  \"search_information\": {\n    \"league_results_state\": \"Fully empty\"\n  },\n  \"search_metadata\": {\n    \"created_at\": \"2026-12-27 18:37:45 UTC\",\n    \"google_sports_url\": \"https://www.google.com/search?kgmid=/m/0jm_&sourceid=chrome&ie=UTF-8&hl=en#sie=lg;/m/0jm_;3;/m/0jm_;st;fp;1;;;;-1\",\n    \"id\": \"6b315af967e833665e659761\",\n    \"json_endpoint\": \"https://serpapi.com/searches/YgvGHRx0A5fXizpys-trLX8eGiuqqQiAIFrLhKpOu0k/6b315af967e833665e659761.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/YgvGHRx0A5fXizpys-trLX8eGiuqqQiAIFrLhKpOu0k/6b315af967e833665e659761.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/YgvGHRx0A5fXizpys-trLX8eGiuqqQiAIFrLhKpOu0k/6b315af967e833665e659761.prettify\",\n    \"processed_at\": \"2026-12-27 18:37:45 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/YgvGHRx0A5fXizpys-trLX8eGiuqqQiAIFrLhKpOu0k/6b315af967e833665e659761.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 0.57\n  },\n  \"search_parameters\": {\n    \"engine\": \"google_sports\",\n    \"hl\": \"en\",\n    \"kgmid\": \"/m/0jm_\",\n    \"sp\": \"bs\",\n    \"tab\": \"sn\",\n    \"type\": \"league\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `error` | Message explaining why no sports data was returned for the query. |\n| `search_information.league_results_state` | State of the returned results for the specified league. |\n| `search_metadata.id` | Unique identifier assigned to the search query. |\n| `search_metadata.status` | Processing status of the search request. |\n| `search_metadata.google_sports_url` | Direct Google URL generated for the sports search. |\n| `search_metadata.total_time_taken` | Total duration of query processing in seconds. |\n| `search_parameters.kgmid` | Knowledge Graph ID submitted for the entity. |\n| `search_parameters.sp` | Sport code applied to filter the results. |\n| `search_parameters.tab` | Selected page section code, such as games or standings. |\n| `search_parameters.type` | Selected entity type, such as game, league, or team. |\n\n## Notes\n\n- Time boundary parameters (`mpd`, `moa`, `mob`) require ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).\n- The `mpd` parameter cannot be combined with `moa` or `mob`.\n- The `tab` parameter is required for league and team entity types.\n- Queries with missing or inactive Knowledge Graph IDs return an error message indicating no results were found.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/sports",
+  "created_at": "2026-12-27T18:07:24.007Z"
+}

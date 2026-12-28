@@ -1,0 +1,64 @@
+{
+  "name": "advance-auto-parts/search",
+  "display_name": "Advance Auto Parts Search",
+  "type": "api",
+  "vendor": "Advance Auto Parts",
+  "vendor_slug": "advance-auto-parts",
+  "description": "Search Advance Auto Parts catalog listings by keyword, part number, or vehicle specification, returning pricing, stock availability, and delivery options for specific store locations.",
+  "tags": [
+    "api",
+    "advance-auto-parts",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "advance-auto-parts",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/advance-auto-parts/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "Mobil 1",
+        "description": "Parameter defines the search query. You can use anything that you would use in a regular Advance Auto Parts search: a part name, a brand, a part number, or a vehicle with a part (e.g., oil filter, Mobil 1, PH3614, or 2015 Toyota Camry brake pads). **Most part names lead to a category of products (e.g., oil filter leads to Oil Filter), returned in search_information.category. Part numbers that Advance Auto Parts doesn't sell return the parts that replace them, with search_information.interchangeable_parts.**"
+      },
+      "page": {
+        "type": "string",
+        "description": "Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). Advance Auto Parts returns up to 18 results per page."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Parameter defines the sorting of the results. It defaults to best_match. Available options: best_match - Best match (default) most_popular - Most popular top_rated - Top rated price_low_to_high - Price (low to high) price_high_to_low - Price (high to low) brand_a_to_z - Brand (A-Z) brand_z_to_a - Brand (Z-A)"
+      },
+      "store_id": {
+        "type": "string",
+        "example": "8319",
+        "description": "Parameter defines the Advance Auto Parts store to get the prices and the store pickup availability from. It's the store number shown on the store's page (e.g., 4710 for Store # 4710 at https://stores.advanceautoparts.com/nc/raleigh/3922-western-blvd). It defaults to 8319, a store in Chicago, IL. The same day delivery availability is for the store's ZIP code."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Advance Auto Parts Search API\n\nThis endpoint returns product listings, localized inventory, and fulfillment methods from Advance Auto Parts. Users query items using a text query, part number, or brand name, with an optional store identifier to inspect local pickup and delivery options. Responses include item attributes, user ratings, warranty terms, and pricing.\n\n## Use cases\n\n- Check localized part availability and in-store pickup readiness across retail branches.\n- Monitor retail part prices and delivery options against competing automotive stores.\n- Map interchangeable part numbers when specific original replacement parts are discontinued.\n- Aggregate customer review scores and warranty coverage for automotive lubricants and hardware.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/advance-auto-parts/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"Mobil 1\", \"store_id\": \"8319\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | Parameter defines the search query. You can use anything that you would use in a regular Advance Auto Parts search: a part name, a brand, a part number, or a vehicle with a part (e.g., oil filter, Mobil 1, PH3614, or 2015 Toyota Camry brake pads). **Most part names lead to a category of products (e.g., oil filter leads to Oil Filter), returned in search_information.category. Part numbers that Advance Auto Parts doesn't sell return the parts that replace them, with search_information.interchangeable_parts.** |\n| `store_id` | string | No | Parameter defines the Advance Auto Parts store to get the prices and the store pickup availability from. It's the store number shown on the store's page (e.g., 4710 for Store # 4710 at https://stores.advanceautoparts.com/nc/raleigh/3922-western-blvd). It defaults to 8319, a store in Chicago, IL. The same day delivery availability is for the store's ZIP code. |\n| `sort` | string | No | Parameter defines the sorting of the results. It defaults to best_match. Available options: best_match - Best match (default) most_popular - Most popular top_rated - Top rated price_low_to_high - Price (low to high) price_high_to_low - Price (high to low) brand_a_to_z - Brand (A-Z) brand_z_to_a - Brand (Z-A) |\n| `page` | string | No | Value is used to get results on a specific page. (e.g., 1 (default) is the first page of results, 2 is the 2nd page of results, 3 is the 3rd page of results, etc.). Advance Auto Parts returns up to 18 results per page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"organic_results\": [\n    {\n      \"brand\": \"Mobil 1\",\n      \"delivery\": {\n        \"availability\": \"Standard Delivery Available\",\n        \"extracted_free_delivery_threshold\": 35.0,\n        \"free_delivery_threshold\": \"$35\"\n      },\n      \"excluded_from_discounts\": true,\n      \"extracted_price\": 46.99,\n      \"link\": \"https://shop.advanceautoparts.com/p/mobil-1-high-mileage-full-synthetic-motor-oil-5w-30-5-quart-120769/11153436-P\",\n      \"part_number\": \"120769\",\n      \"pickup\": {\n        \"availability\": \"Pickup in 30 mins\",\n        \"extracted_price\": 0.0,\n        \"price\": \"Free\",\n        \"store_address\": \"2604 N Elston Ave, Chicago, IL\"\n      },\n      \"price\": \"$46.99\",\n      \"product_id\": \"11153436\",\n      \"rating\": 4.9,\n      \"reviews\": 1529,\n      \"same_day_delivery\": {\n        \"availability\": \"Not available in 60647\",\n        \"extracted_price\": 8.99,\n        \"price\": \"$8.99\",\n        \"zip_code\": \"60647\"\n      },\n      \"thumbnail\": \"https://shop.advanceautoparts.com/wcsstore/CVWEB/staticproductimage/13630/large/11153436_mbi_120769_pri_larg.jpg\",\n      \"title\": \"Mobil 1 High Mileage Full Synthetic Motor Oil 5W-30, 5 Quart\",\n      \"warranty\": \"30 Day Warranty\"\n    }\n  ],\n  \"search_information\": {\n    \"query_displayed\": \"mobil 1\",\n    \"total_results\": 165\n  },\n  \"search_metadata\": {\n    \"advance_auto_parts_url\": \"https://shop.advanceautoparts.com/web/SearchResults?searchTerm=Mobil+1\",\n    \"created_at\": \"2026-12-27 18:33:43 UTC\",\n    \"id\": \"6b315a074bd8579447719855\",\n    \"json_endpoint\": \"https://serpapi.com/searches/otbeS9Dqmqh9gG_vk7wwCKjYj7tcQ_Z3w7ldsBddziw/6b315a074bd8579447719855.json\",\n    \"markdown_endpoint\": \"https://serpapi.com/searches/otbeS9Dqmqh9gG_vk7wwCKjYj7tcQ_Z3w7ldsBddziw/6b315a074bd8579447719855.md\",\n    \"prettify_html_file\": \"https://serpapi.com/searches/otbeS9Dqmqh9gG_vk7wwCKjYj7tcQ_Z3w7ldsBddziw/6b315a074bd8579447719855.prettify\",\n    \"processed_at\": \"2026-12-27 18:33:43 UTC\",\n    \"raw_html_file\": \"https://serpapi.com/searches/otbeS9Dqmqh9gG_vk7wwCKjYj7tcQ_Z3w7ldsBddziw/6b315a074bd8579447719855.html\",\n    \"status\": \"Success\",\n    \"total_time_taken\": 1.95\n  },\n  \"search_parameters\": {\n    \"engine\": \"advance_auto_parts\",\n    \"q\": \"Mobil 1\",\n    \"store_id\": \"8319\"\n  },\n  \"serpapi_pagination\": {\n    \"current\": 1,\n    \"next\": \"https://serpapi.com/search.json?engine=advance_auto_parts&page=2&q=Mobil+1&store_id=8319\",\n    \"other_pages\": {\n      \"2\": \"https://serpapi.com/search.json?engine=advance_auto_parts&page=2&q=Mobil+1&store_id=8319\",\n      \"3\": \"https://serpapi.com/search.json?engine=advance_auto_parts&page=3&q=Mobil+1&store_id=8319\",\n      \"4\": \"https://serpapi.com/search.json?engine=advance_auto_parts&page=4&q=Mobil+1&store_id=8319\",\n      \"5\": \"https://serpapi.com/search.json?engine=advance_auto_parts&page=5&q=Mobil+1&store_id=8319\"\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `organic_results[].title` | The full product name and specification description. |\n| `organic_results[].part_number` | The manufacturer or retailer part number assigned to the item. |\n| `organic_results[].extracted_price` | The current retail cost of the product as a numeric value. |\n| `organic_results[].pickup.availability` | The in-store pickup status and estimated preparation time at the selected location. |\n| `organic_results[].same_day_delivery.availability` | The availability status of immediate same-day delivery for the store's postal code. |\n| `organic_results[].delivery.free_delivery_threshold` | The minimum order amount required to qualify for free standard delivery. |\n| `organic_results[].rating` | The average customer review rating score on a scale up to 5.0. |\n| `organic_results[].warranty` | The manufacturer or retailer warranty period attached to the item. |\n| `search_information.total_results` | The total count of matching products found for the search query. |\n\n## Notes\n\n- Pagination delivers up to 18 product results per page via the page parameter.\n- Results default to store ID 8319 in Chicago, IL if no specific store identifier is passed.\n- Searches using standard part terms map to broader categories, while missing part numbers return interchangeable substitutes.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/advance-auto-parts/search",
+  "created_at": "2026-12-27T17:59:26.265Z"
+}

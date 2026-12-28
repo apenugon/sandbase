@@ -1,0 +1,20 @@
+# Skyscanner API: 4 endpoints with pricing and code examples
+
+Call 4 Skyscanner endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`skyscanner/autocomplete`](../models/skyscanner/autocomplete.md) | Search for Skyscanner location suggestions including airports, cities, countries, and landmarks based on a text query. | $0.01 per call |
+| [`skyscanner/car-rental`](../models/skyscanner/car-rental.md) | Search car rental options across suppliers on Skyscanner using location identifiers and travel dates. Returns vehicle specifications,… | $0.01 per call |
+| [`skyscanner/flights`](../models/skyscanner/flights.md) | Search flight itineraries, schedules, and ticket rates across travel agencies and airlines. Requires departure and arrival place… | $0.01 per call |
+| [`skyscanner/hotels`](../models/skyscanner/hotels.md) | Search hotel listings, property details, and partner room rates for specific travel dates using Skyscanner location identifiers. | $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "skyscanner/autocomplete", "q": "New York"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

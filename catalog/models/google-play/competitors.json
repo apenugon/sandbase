@@ -1,0 +1,67 @@
+{
+  "name": "google-play/competitors",
+  "display_name": "Google Play App Competitors",
+  "type": "api",
+  "vendor": "Google Play",
+  "vendor_slug": "google-play",
+  "description": "List competitor application package IDs and keyword overlap metrics for a specified Android app in the US Google Play store.",
+  "tags": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "google-play",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google-play/competitors"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum."
+      },
+      "app_id": {
+        "type": "string",
+        "example": "com.whatsapp",
+        "description": "The Android package name of the app whose competitors you want, such as com.spotify.music, or its play.google.com link with ?id=. An Apple numeric ID or anything else that is not a package name is rejected before the call runs."
+      },
+      "country": {
+        "type": "string",
+        "description": "Storefront for competitors. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017271)",
+    "formula_variables": [],
+    "reference_price": 0.017271,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017271
+      }
+    ]
+  },
+  "readme": "# Google Play App Competitors API\n\nThis endpoint returns competitor package identifiers and keyword overlap scores for an app on Google Play. It requires an Android package name or a Play Store URL and targets the United States storefront. Responses contain package IDs and overlap scores rather than app titles.\n\n## Use cases\n\n- Identify competing Android apps based on shared search keywords in the US store.\n- Track search keyword overlap metrics against competing package identifiers.\n- Benchmark keyword commonality between target apps and market rivals.\n- Collect competitor package IDs to feed into automated app store intelligence pipelines.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google-play/competitors\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_id\": \"com.whatsapp\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_id` | string | Yes | The Android package name of the app whose competitors you want, such as com.spotify.music, or its play.google.com link with ?id=. An Apple numeric ID or anything else that is not a package name is rejected before the call runs. |\n| `country` | string | No | Storefront for competitors. Only the US store is covered: leave it out or pass us; any other country is rejected before the call runs. |\n| `limit` | integer | No | The most rows to return in this call, an integer from 1 to 100. The default applies when you leave it out, and a call can return fewer rows. Larger values are accepted and capped at the maximum. |\n\n## Notes\n\n- Accepts a standard Android package name like com.whatsapp or a full play.google.com URL containing the id parameter.\n- Coverage is limited strictly to the US storefront; omit the country parameter or pass us.\n- The limit parameter accepts an integer from 1 to 100, and larger values are automatically capped at 100.\n- Results contain package IDs and keyword metrics rather than app display names.\n\n## Pricing\n\n$0.017271 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google-play/competitors",
+  "created_at": "2026-12-27T13:09:11.312Z"
+}

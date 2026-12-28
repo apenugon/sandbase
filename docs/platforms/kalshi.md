@@ -1,20 +1,43 @@
-# Kalshi API: 4 endpoints with pricing and code examples
+# Kalshi API: 27 endpoints with pricing and code examples
 
-Call 4 Kalshi endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 27 Kalshi endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`kalshi/candlesticks`](../models/kalshi/candlesticks.md) | Get historical price candlesticks and trade volume for a specific Kalshi market ticker over time. | from $0.010209 per run, depending on parameters |
+| [`kalshi/category-tags`](../models/kalshi/category-tags.md) | List all Kalshi market tags organized by category without requiring any request parameters. | from $0.0045 per run, depending on parameters |
+| [`kalshi/combo-collections`](../models/kalshi/combo-collections.md) | List rule sets for Kalshi combos, including leg limits and eligible events. Supply an optional page token to browse multi-page results. | from $0.009584 per run, depending on parameters |
+| [`kalshi/combo-events`](../models/kalshi/combo-events.md) | List combo events from Kalshi with pagination support. Accepts an optional page token to browse sequential pages of results. | from $0.009584 per run, depending on parameters |
+| [`kalshi/event-detail`](../models/kalshi/event-detail.md) | Retrieve comprehensive details for a specific Kalshi event along with all of its underlying contract markets using an event ticker or URL. | from $0.001 per run, depending on parameters |
+| [`kalshi/events`](../models/kalshi/events.md) | List prediction market events from Kalshi with contract previews and metadata. Filter events by status or series ticker, and traverse… | from $0.010209 per run, depending on parameters |
+| [`kalshi/exchange-schedule`](../models/kalshi/exchange-schedule.md) | Retrieve the weekly operating schedule, standard trading sessions, and planned maintenance windows for the Kalshi exchange. | from $0.0045 per run, depending on parameters |
+| [`kalshi/exchange-status`](../models/kalshi/exchange-status.md) | Get the operational status of the Kalshi platform, including overall trading availability and segment-specific states without passing any… | from $0.0045 per run, depending on parameters |
+| [`kalshi/fee-changes`](../models/kalshi/fee-changes.md) | List historical and scheduled fee adjustments across Kalshi market series, ordered from newest to oldest, with an optional result limit. | from $0.045 per run, depending on parameters |
+| [`kalshi/incentive-programs`](../models/kalshi/incentive-programs.md) | List liquidity and volume reward programs on Kalshi filtered by program status and result limit. | from $0.045 per run, depending on parameters |
+| [`kalshi/incentive-schedules`](../models/kalshi/incentive-schedules.md) | List active recurring trading reward schedules on Kalshi, including eligible market series, reward amounts, and evaluation window durations. | from $0.045 per run, depending on parameters |
+| [`kalshi/leaderboard`](../models/kalshi/leaderboard.md) | Get rankings for top Kalshi traders sorted by projected profit and loss, trading volume, or count of markets traded. | from $0.045 per run, depending on parameters |
+| [`kalshi/live-prices`](../models/kalshi/live-prices.md) | Look up the underlying asset price history tracked by a Kalshi event using its ticker or URL. Returns up to 300 historical price points… | from $0.001 per run, depending on parameters |
+| [`kalshi/live-score`](../models/kalshi/live-score.md) | Get the current or final score and game status for an athletic event using a milestone identifier. | from $0.001 per run, depending on parameters |
 | [`kalshi/markets`](../models/kalshi/markets.md) | Get Kalshi Markets from Kalshi. Returns the official Kalshi API response unchanged. | $0.02 per call |
 | [`kalshi/markets-by-ticker`](../models/kalshi/markets-by-ticker.md) | Get Market Price from Kalshi. Returns the official Kalshi API response unchanged. | $0.02 per call |
 | [`kalshi/markets-orderbook`](../models/kalshi/markets-orderbook.md) | Get Kalshi Market OrderBook from Kalshi. Returns the official Kalshi API response unchanged. | $0.02 per call |
+| [`kalshi/milestones`](../models/kalshi/milestones.md) | List scheduled games, elections, earnings reports, and other milestones starting from a specific date. Filter results by category,… | from $0.009584 per run, depending on parameters |
+| [`kalshi/play-by-play`](../models/kalshi/play-by-play.md) | Get chronological play-by-play events and period scores for a specific sports game. Requires a milestone ID identifying the game. | from $0.001 per run, depending on parameters |
+| [`kalshi/search`](../models/kalshi/search.md) | Search Kalshi events by keyword to inspect active markets, traded contract volumes, and series metadata. | from $0.010209 per run, depending on parameters |
+| [`kalshi/series`](../models/kalshi/series.md) | List Kalshi market series with their recurrence frequencies, tags, and resolution sources. Filter by category and adjust the maximum… | from $0.0045 per run, depending on parameters |
+| [`kalshi/series-detail`](../models/kalshi/series-detail.md) | Get regulatory terms, settlement sources, and trading prohibitions for a specific Kalshi market series using its ticker. | from $0.001 per run, depending on parameters |
+| [`kalshi/sport-filters`](../models/kalshi/sport-filters.md) | List all sports, competitions, leagues, and available market types offered on Kalshi without requiring any input parameters. | from $0.0045 per run, depending on parameters |
+| [`kalshi/structured-targets`](../models/kalshi/structured-targets.md) | List teams, players, performers, companies, and other named entities tied to Kalshi prediction markets, with optional filters by… | from $0.009584 per run, depending on parameters |
+| [`kalshi/trader-profile`](../models/kalshi/trader-profile.md) | Get public profile information, social metrics, and trading activity for a specific Kalshi user by their username or profile link. | from $0.025001 per run, depending on parameters |
 | [`kalshi/trades`](../models/kalshi/trades.md) | Get Kalshi Trades from Kalshi. Returns the official Kalshi API response unchanged. | $0.02 per call |
+| [`kalshi/weather-index`](../models/kalshi/weather-index.md) | Get minute-by-minute temperature index readings for a specified city over a selected lookback window. | from $0.001 per run, depending on parameters |
 
 ## Quick start
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "kalshi/markets"}'
+  -d '{"model": "kalshi/candlesticks", "ticker": "KXFEDDECISION-27JAN-H25"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
