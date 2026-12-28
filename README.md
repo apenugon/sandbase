@@ -153,7 +153,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 | You are | Start here |
 |---|---|
 | **Building a personal agent** | [The example above](#your-personal-agent-in-one-call) and the [Python SDK](sdk/python/README.md) · [TypeScript SDK](sdk/typescript/README.md) · [Go SDK](sdk/go/) clients |
-| **Using Claude Code, Codex or Cursor** | Paste into your agent: `npm install -g @sandbaseai/cli && sandbase connect` ([CLI / MCP](https://github.com/sandbaseai/cli)) |
+| **Using Claude Code, Codex or Cursor** | [Install the CLI](https://sandbaseai.github.io/cli/#install) with Node.js 20 or later, then choose one client · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) |
 | **Calling a model or API from your app** | [Call the pieces directly](#call-the-pieces-directly) |
 | **Running a gateway or relay** (new-api, one-api, LiteLLM) | [Relay guide](docs/guides/relay-platforms.md) and [price files](exports/) |
 | **An API provider** | [Add your API](integrations/README.md) with a pull request |
