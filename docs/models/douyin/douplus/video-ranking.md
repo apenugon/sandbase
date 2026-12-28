@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send an empty body `{}` to get the defaults: `tag_id` 634 (Entertainment), `dim_type` 5 (hotness index), `time_range` 2.
 - Set `dim_type` to 1 for low-fan hits, 2 for high completion, 3 for high like-rate, 4 for high follower-growth, or 5 for hotness index.
 - Count fields such as `IndexCnt` and `NewFansCnt` are strings, so convert them to numbers before sorting.
-- To read more about one video from the list, pass its `itemId` to [Douyin Douplus Video Detail](/apis/douyin/douplus/video-detail).
+- To read more about one video from the list, pass its `itemId` to [Douyin Douplus Video Detail](video-detail.md).
 
 ### Pricing
 
@@ -181,9 +181,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin DOU+ Promotable Items](/apis/douyin/douplus/promotable-item-list): Returns the promotable video item list for a Douyin account on the DOU+ promotion page.
-- [Douyin DOU+ User Search](/apis/douyin/douplus/search-user): Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname.
-- [Douyin DOU+ Talent Categories](/apis/douyin/douplus/talent-categories): Returns the Douyin DOU+ talent category directory.
+- [Douyin DOU+ Promotable Items](promotable-item-list.md): Returns the promotable video item list for a Douyin account on the DOU+ promotion page.
+- [Douyin DOU+ User Search](search-user.md): Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname.
+- [Douyin DOU+ Talent Categories](talent-categories.md): Returns the Douyin DOU+ talent category directory.
 
 ---
 Machine-readable: [`catalog/models/douyin/douplus/video-ranking.json`](../../../../catalog/models/douyin/douplus/video-ranking.json) · Store page: https://www.sandbase.ai/model/douyin/douplus/video-ranking

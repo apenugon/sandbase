@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Valid `vertical` identifiers can be retrieved from [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
+- Valid `vertical` identifiers can be retrieved from [upspring/taxonomy-verticals](taxonomy-verticals.md).
 - The request body must be a JSON object containing the `vertical` parameter as a string.
 - The response returns the entire taxonomy set for the requested vertical at once without pagination.
 - Data comes from Upspring and is returned as the source publishes it.

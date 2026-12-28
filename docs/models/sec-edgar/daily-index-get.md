@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `accession` parameter must strictly match the regex pattern `^[0-9]{10}-[0-9]{2}-[0-9]{6}$`.
 - If `cik` is omitted, the API defaults to using the first ten digits of the accession number, which is valid for self-filed submissions but requires an explicit CIK when submitted by a filing agent.
-- Use accession numbers gathered from [sec-edgar/daily-index-list](/apis/sec-edgar/daily-index-list) or [sec-edgar/daily-index-changes](/apis/sec-edgar/daily-index-changes) to query this endpoint.
+- Use accession numbers gathered from [sec-edgar/daily-index-list](daily-index-list.md) or [sec-edgar/daily-index-changes](daily-index-changes.md) to query this endpoint.
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `asset_class` to `stocks`, `etf`, `mutualfunds`, or `crypto`. The response shape changes by asset class, so `keyStats` as shown here applies to stocks.
 - Price and range values are formatted strings, not numbers. Strip the `$` sign and split the range text before you calculate with them.
 - The result sits under `data.data`. The inner `status.rCode` is `200` on success.
-- To find a symbol first, use [Nasdaq Search Symbols](/apis/nasdaq/search-symbols). For price history, call [Nasdaq Stock Historical Quotes](/apis/nasdaq/stock-historical-quotes).
+- To find a symbol first, use [Nasdaq Search Symbols](search-symbols.md). For price history, call [Nasdaq Stock Historical Quotes](stock-historical-quotes.md).
 
 ### Pricing
 

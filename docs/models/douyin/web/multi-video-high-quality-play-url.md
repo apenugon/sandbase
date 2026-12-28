@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send up to 50 IDs in `aweme_ids`, separated by commas, for example `123,456,789`.
 - Set `region` to `CN` to get China-region CDN URLs. Other examples are `US` and `HK`.
 - In the sample response `total` is `3` while `videos` holds 2 entries, so compare `total` with `success_count` and `failed_count` when you check results.
-- To get video IDs from video links, call [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id).
+- To get video IDs from video links, call [Douyin Batch Video ID Extraction](all-aweme-id.md).
 
 ### Pricing
 
@@ -162,9 +162,9 @@ $0.25 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/multi-video-high-quality-play-url.json`](../../../../catalog/models/douyin/web/multi-video-high-quality-play-url.json) · Store page: https://www.sandbase.ai/model/douyin/web/multi-video-high-quality-play-url

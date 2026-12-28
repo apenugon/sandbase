@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - If omitted, the `year` parameter defaults to the previous calendar year.
 - The `year` parameter is ignored when a `category` slug is provided.
-- Use the returned `winner.book_id` with [goodreads/book](/apis/goodreads/book) to retrieve full metadata and author details for a winning title.
+- Use the returned `winner.book_id` with [goodreads/book](book.md) to retrieve full metadata and author details for a winning title.
 - Data comes from Goodreads and is returned as the source publishes it.
 
 ### Pricing

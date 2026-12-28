@@ -207,8 +207,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - All `value` fields are strings. Convert them to numbers before you calculate.
 - Each series in `date_values` is a list of `value` and `visit_date` pairs, one per day.
-- Send the video ID as `item_id`. Use [Douyin Xingtu Author Homepage Videos](/apis/douyin/xingtu-v2/author-homepage-videos) to find video IDs for a creator.
-- For totals and other details on the same video, call [Douyin Item Report Detail](/apis/douyin/xingtu-v2/item-report-detail).
+- Send the video ID as `item_id`. Use [Douyin Xingtu Author Homepage Videos](author-homepage-videos.md) to find video IDs for a creator.
+- For totals and other details on the same video, call [Douyin Item Report Detail](item-report-detail.md).
 
 ### Pricing
 

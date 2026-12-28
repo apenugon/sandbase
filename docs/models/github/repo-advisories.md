@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Identify the repository by passing `repo` as `owner/name`, using separate `owner` and `repo` fields, or providing a full GitHub URL in `url`.
 - Pagination is controlled using `cursor` and `per_page`, returning results ordered by publication date descending by default.
 - Specifying a `ghsa_id` or passing an individual advisory URL filters the result down to that single disclosure.
-- To search global database vulnerabilities instead of a single repository, use [github/search-advisories](/apis/github/search-advisories) or query an individual record via [github/advisory](/apis/github/advisory).
+- To search global database vulnerabilities instead of a single repository, use [github/search-advisories](search-advisories.md) or query an individual record via [github/advisory](advisory.md).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

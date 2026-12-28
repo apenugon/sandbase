@@ -186,8 +186,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send `page` to move through results. It starts at `1` by default. Compare the number of items collected with `total` to know when to stop.
-- The `id` in each item is a string of digits. Pass it to [Douban Subject Details](/apis/douban/subject-detail) to get full details of a title.
-- For movies instead of TV, use [Douban Recent Hot Movie](/apis/douban/recent-hot-movie).
+- The `id` in each item is a string of digits. Pass it to [Douban Subject Details](subject-detail.md) to get full details of a title.
+- For movies instead of TV, use [Douban Recent Hot Movie](recent-hot-movie.md).
 
 ### Pricing
 

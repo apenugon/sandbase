@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses 1-based indexing for `page` and supports a `per_page` value between 1 and 100.
 - Each row corresponds to an individual catalog number represented by its first release version.
-- For detailed label metadata rather than its catalog items, query [discogs/label](/apis/discogs/label).
+- For detailed label metadata rather than its catalog items, query [discogs/label](label.md).
 - Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing

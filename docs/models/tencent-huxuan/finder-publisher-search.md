@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send an empty body to browse the default marketplace list. Set `keyword` to filter by creator nickname.
 - Set `page` to move through results. The first page is 1. The response gives `total_num` (10000 in this sample).
 - `ret` is `0` and `msg` is empty when the call succeeds. `trace_id` identifies the request.
-- To search official account creators instead, use [Tencent Huxuan Official Account Creator Search](/apis/tencent-huxuan/mp-publisher-search).
+- To search official account creators instead, use [Tencent Huxuan Official Account Creator Search](mp-publisher-search.md).
 
 ### Pricing
 

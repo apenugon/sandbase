@@ -281,7 +281,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Only `q` is required. Use `count`, `maximum_number_of_urls`, `maximum_number_of_snippets` and `maximum_number_of_tokens` to control how much context comes back.
 - Match `grounding.generic[].url` to the keys of `sources` to get the hostname and age of each page.
 - `sources` can hold more pages than `grounding.generic`, so not every source has snippets.
-- Set `enable_source_metadata` to `true` to add fields such as `site_name`, `favicon` and `thumbnail` to `sources`. For plain result lists, try [Brave Web Search](/apis/brave/web).
+- Set `enable_source_metadata` to `true` to add fields such as `site_name`, `favicon` and `thumbnail` to `sources`. For plain result lists, try [Brave Web Search](web.md).
 
 ### Pricing
 

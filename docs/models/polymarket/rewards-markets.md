@@ -179,9 +179,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `condition_id` from a market lookup such as [Polymarket Get market by slug](/apis/polymarket/markets-slug) or [Polymarket List markets](/apis/polymarket/markets).
+- Get the `condition_id` from a market lookup such as [Polymarket Get market by slug](markets-slug.md) or [Polymarket List markets](markets.md).
 - The response includes `count`, `limit` and `next_cursor`. Pass `next_cursor` back as the `next_cursor` parameter to fetch the next page.
-- Use the `token_id` values with [Polymarket Get order book](/apis/polymarket/book) to see live bids and asks.
+- Use the `token_id` values with [Polymarket Get order book](book.md) to see live bids and asks.
 
 ### Pricing
 

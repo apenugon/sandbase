@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the group URL from the browser, or use the number in it as `groupId`. For `https://www.linkedin.com/groups/1898033` the id is `1898033`.
 - Send `url` or `groupId`, not both. If nothing matches, the call succeeds and returns `found: false`.
-- Call [LinkedIn Group Posts](/apis/linkedin/group-posts) to read the posts in a group.
-- Use [LinkedIn Group Search](/apis/linkedin/search-groups) to find group ids by keyword.
+- Call [LinkedIn Group Posts](group-posts.md) to read the posts in a group.
+- Use [LinkedIn Group Search](search-groups.md) to find group ids by keyword.
 
 ### Pricing
 

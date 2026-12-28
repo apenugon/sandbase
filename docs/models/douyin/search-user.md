@@ -255,7 +255,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `business_data[]` cards in this response show only card metadata, such as `card_id` and `data_id`. They do not show account names or follower counts, so check the card contents before you rely on them.
 - Send `page` starting from `1` to get later pages. Check `business_config.has_more` to see whether another page exists.
 - `userType` accepts `common_user`, `enterprise_user` or `personal_user`.
-- To look up one account in detail, use [Douyin User Profile (App V3)](/apis/douyin/app-v3/user-profile).
+- To look up one account in detail, use [Douyin User Profile (App V3)](app-v3/user-profile.md).
 
 ### Pricing
 

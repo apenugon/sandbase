@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `country_code` is case-insensitive, so `US` and `us` give the same request.
 - The `url` values include the country code and a short division code in the path, for example `/us/al`.
-- To find a specific place, call [AccuWeather Search Locations](/apis/accuweather/search-locations). To get conditions for a place, call [AccuWeather Weather](/apis/accuweather/weather).
+- To find a specific place, call [AccuWeather Search Locations](search-locations.md). To get conditions for a place, call [AccuWeather Weather](weather.md).
 - The request has no pagination parameters. The only input is `country_code`.
 
 ### Pricing

@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the search keyword in `query`. The request has no pagination parameter.
 - `data` and `itemSugResult` hold the same items in this response, so read either one.
 - `likes` and `index` arrive as strings. Convert them to numbers before sorting.
-- To search videos with more filters, try [Douyin Index Video Search](/apis/douyin/index/item-query).
+- To search videos with more filters, try [Douyin Index Video Search](item-query.md).
 
 ### Pricing
 
@@ -183,9 +183,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/item-sug.json`](../../../../catalog/models/douyin/index/item-sug.json) · Store page: https://www.sandbase.ai/model/douyin/index/item-sug

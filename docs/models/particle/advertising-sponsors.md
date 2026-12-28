@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled via the `cursor` parameter; pass the string from a response into subsequent requests while retaining identical filter parameters.
 - Filtering with `since` and `until` scopes the ad metrics to episodes released within that window, but sponsors with zero activity in that frame will still appear in results.
-- For ranking top spenders by ad volume rather than searching for specific entities, consult [particle/advertising-leaderboard](/apis/particle/advertising-leaderboard).
-- Once you have a sponsor's `id`, query [particle/advertising-sponsor](/apis/particle/advertising-sponsor) for individual profile details or [particle/advertising-sponsor-shows](/apis/particle/advertising-sponsor-shows) to inspect specific podcast placements.
+- For ranking top spenders by ad volume rather than searching for specific entities, consult [particle/advertising-leaderboard](advertising-leaderboard.md).
+- Once you have a sponsor's `id`, query [particle/advertising-sponsor](advertising-sponsor.md) for individual profile details or [particle/advertising-sponsor-shows](advertising-sponsor-shows.md) to inspect specific podcast placements.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -179,8 +179,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response is a JSON list, so read the comment from the first item.
-- Take the `id` from a comment list, such as [Polymarket List comments](/apis/polymarket/comments) or [Polymarket Get comments by user address](/apis/polymarket/comments-user-address).
-- Use `parentEntityID` with [Polymarket Get event by id](/apis/polymarket/events-by-id) when `parentEntityType` is `Event`.
+- Take the `id` from a comment list, such as [Polymarket List comments](comments.md) or [Polymarket Get comments by user address](comments-user-address.md).
+- Use `parentEntityID` with [Polymarket Get event by id](events-by-id.md) when `parentEntityType` is `Event`.
 
 ### Pricing
 

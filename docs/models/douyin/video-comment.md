@@ -188,8 +188,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Start with `page` set to `1`. Increase `page` while `has_more` is `1`.
 - Each comment also repeats `aweme_id` and `item_comment_total`, which match the video and the `total` value.
-- Use [Douyin Video Comment Replies (App V3)](/apis/douyin/app-v3/video-comment-replies) to read replies under a comment with a high `reply_comment_total`.
-- [Douyin Video Comments](/apis/douyin/app-v3/video-comments) is another comment API for the same kind of input.
+- Use [Douyin Video Comment Replies (App V3)](app-v3/video-comment-replies.md) to read replies under a comment with a high `reply_comment_total`.
+- [Douyin Video Comments](app-v3/video-comments.md) is another comment API for the same kind of input.
 
 ### Pricing
 

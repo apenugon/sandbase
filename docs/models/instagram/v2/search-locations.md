@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `keyword` parameter is the only input. It takes a location name or city, for example `paris`.
 - Results can include places that only contain the keyword in the name, such as a hotel in Las Vegas, so check `latitude`, `longitude`, and `city` before you pick one.
 - Use `id` as a string. Do not use `facebook_places_id` in its place, because the two values can differ.
-- To find locations near a point instead of by name, use [Instagram Location Search by Coordinates (V2)](/apis/instagram/v2/search-by-coordinates). To get posts for a chosen place, use [Instagram Location Posts (V2)](/apis/instagram/v2/location-posts).
+- To find locations near a point instead of by name, use [Instagram Location Search by Coordinates (V2)](search-by-coordinates.md). To get posts for a chosen place, use [Instagram Location Posts (V2)](location-posts.md).
 
 ### Pricing
 
@@ -170,9 +170,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
-- [Instagram General Search (V2)](/apis/instagram/v2/general-search): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
-- [Instagram Hashtag Posts (V2)](/apis/instagram/v2/hashtag-posts): Returns posts associated with a specific hashtag.
+- [Instagram Comment Replies (V2)](comment-replies.md): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
+- [Instagram General Search (V2)](general-search.md): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
+- [Instagram Hashtag Posts (V2)](hashtag-posts.md): Returns posts associated with a specific hashtag.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/search-locations.json`](../../../../catalog/models/instagram/v2/search-locations.json) · Store page: https://www.sandbase.ai/model/instagram/v2/search-locations

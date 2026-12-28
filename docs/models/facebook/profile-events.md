@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the page link in `url`. Links to a single event, group, reel, video, or search page are refused as invalid input.
 - To get the next page of events, send `nextCursor` as `cursor` in a new request. Do this when `hasNextPage` is `true`.
-- Use [Facebook Event Details](/apis/facebook/event-details) with an event `url` to read one event in full.
+- Use [Facebook Event Details](event-details.md) with an event `url` to read one event in full.
 
 ### Pricing
 

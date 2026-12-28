@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - To get the next page, pass `data.nextCursor` from the response as `cursor` in the next request.
 - Use `handle` without the @, for example `nasa`.
 - Set `requireFields` to `audioId` or `carouselCount` only if you need that field on every post. This can route the call to a dearer source and raise the price.
-- To read one post in full, call [Instagram Post Details](/apis/instagram/post-detail). For the tagged account itself, call [Instagram Profile](/apis/instagram/profile).
+- To read one post in full, call [Instagram Post Details](post-detail.md). For the tagged account itself, call [Instagram Profile](profile.md).
 
 ### Pricing
 

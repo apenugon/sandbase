@@ -239,7 +239,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Accepts a 9-digit SIREN validated with the Luhn checksum (spacing permitted) or an `annuaire-entreprises.data.gouv.fr` URL.
-- If you only have a company name or keyword rather than a SIREN, resolve it first using [recherche-entreprises/search-companies](/apis/recherche-entreprises/search-companies).
+- If you only have a company name or keyword rather than a SIREN, resolve it first using [recherche-entreprises/search-companies](search-companies.md).
 - Returns `not_found` when the identifier does not exist in the official registers or when the legal entity has opted out of public data distribution.
 - Data comes from French Company Search and is returned as the source publishes it.
 

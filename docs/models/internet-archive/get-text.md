@@ -214,7 +214,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- You can locate item identifiers using [internet-archive/search-text](/apis/internet-archive/search-text) before requesting full texts or specific pages.
+- You can locate item identifiers using [internet-archive/search-text](search-text.md) before requesting full texts or specific pages.
 - Restricted lending-library copies return null for full text, but still return search matches with page coordinates via query and single-page contents via page.
 - The full text output is capped at 200,000 characters by default, which can be modified using the max_chars parameter, or skipped entirely by setting include_text to false.
 - Data comes from Internet Archive and is returned as the source publishes it.

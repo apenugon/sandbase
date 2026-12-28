@@ -201,9 +201,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [DeepSeek V4 Flash 0731](/models/deepseek/deepseek-v4-flash-0731): the July 2026 re-post-trained GA revision with much stronger agent scores
-- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): the larger V4 tier, stronger on knowledge and complex agent tasks
-- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): DeepSeek's successor, which now answers requests to this ID on DeepSeek's API
+- [DeepSeek V4 Flash 0731](deepseek-v4-flash-0731.md): the July 2026 re-post-trained GA revision with much stronger agent scores
+- [DeepSeek V4 Pro](deepseek-v4-pro.md): the larger V4 tier, stronger on knowledge and complex agent tasks
+- [DeepSeek V4.1 Flash](deepseek-v4.1-flash.md): DeepSeek's successor, which now answers requests to this ID on DeepSeek's API
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-v4-flash.json`](../../../catalog/models/deepseek/deepseek-v4-flash.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-v4-flash

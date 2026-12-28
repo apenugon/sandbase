@@ -99,7 +99,7 @@ This API searches for Roblox users or groups matching a keyword query. It return
 
 ### Use cases
 
-- Look up a player or studio by name to retrieve their Roblox ID for the [roblox/creator](/apis/roblox/creator) endpoint.
+- Look up a player or studio by name to retrieve their Roblox ID for the [roblox/creator](creator.md) endpoint.
 - Search for community groups to inspect member counts, descriptions, and creation dates.
 - Verify whether a specific creator profile carries an official verified badge.
 - Check historical usernames associated with a Roblox account using past name records.
@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is handled via the next_cursor response string, passed back into the cursor request parameter.
 - The limit parameter controls result count per page, defaulting to 10 with a maximum of 100.
 - Group-specific fields like member_count, description, and created evaluate to null when searching for users.
-- Use the discovered record id with the [roblox/creator](/apis/roblox/creator) API to inspect full creator profiles and associated assets.
+- Use the discovered record id with the [roblox/creator](creator.md) API to inspect full creator profiles and associated assets.
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

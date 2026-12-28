@@ -146,8 +146,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Condition IDs are 0x-prefixed hex strings. Pass at most 20 distinct values, separated by commas.
 - `condition_id` and `conditionId` work as aliases for `condition`.
-- Get condition IDs from [Polymarket List markets](/apis/polymarket/markets) or [Polymarket Get market by slug](/apis/polymarket/markets-slug).
-- Use [Polymarket Market Holders](/apis/polymarket/holders) to see who holds positions in the same market.
+- Get condition IDs from [Polymarket List markets](markets.md) or [Polymarket Get market by slug](markets-slug.md).
+- Use [Polymarket Market Holders](holders.md) to see who holds positions in the same market.
 
 ### Pricing
 

@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `limit` is the total number of records across all pages. Each page holds up to 10 records, and `next_page_url` links to the next page.
 - To fetch the next page, pass the opaque `cursor` from a previous response. Other parameters are ignored when you send `cursor`.
 - Fields such as `interest_expense` and `net_income_discontinued_operations` can be `null` when the filing has no value.
-- For non-US listings, use `isin`, or set `exchange` to `LSE`. For balance sheet or cash flow data, call [Financial Datasets Get Balance Sheets](/apis/financial-datasets/financials-balance-sheets) or [Financial Datasets Get Cash Flow Statements](/apis/financial-datasets/financials-cash-flow-statements).
+- For non-US listings, use `isin`, or set `exchange` to `LSE`. For balance sheet or cash flow data, call [Financial Datasets Get Balance Sheets](financials-balance-sheets.md) or [Financial Datasets Get Cash Flow Statements](financials-cash-flow-statements.md).
 
 ### Pricing
 

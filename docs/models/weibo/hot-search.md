@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request has no parameters. Send `{}` as the body.
 - `data.realtime[].rank` starts at `0`, while `data.realtime[].realpos` starts at `1`. Pick one and use it consistently.
 - `data.hotgov.stime` looks like a Unix timestamp in seconds.
-- For other Weibo ranking views, see [Weibo Real-Time Hot Search](/apis/weibo/web-v2/hot-search) or [Weibo Hot Search Categories](/apis/weibo/app/hot-search-categories).
+- For other Weibo ranking views, see [Weibo Real-Time Hot Search](web-v2/hot-search.md) or [Weibo Hot Search Categories](app/hot-search-categories.md).
 
 ### Pricing
 

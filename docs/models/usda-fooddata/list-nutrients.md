@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `query` parameter performs a case-insensitive substring search against nutrient names, short names, and nutrient numbers.
 - If a search term yields no matches, the API returns a 200 response with an empty `nutrients` array and `count` set to 0.
-- Nutrient `id` values retrieved from this list can be passed directly to [usda-fooddata/search-foods-by-nutrient](/apis/usda-fooddata/search-foods-by-nutrient) to find foods containing specific thresholds.
+- Nutrient `id` values retrieved from this list can be passed directly to [usda-fooddata/search-foods-by-nutrient](search-foods-by-nutrient.md) to find foods containing specific thresholds.
 - Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing

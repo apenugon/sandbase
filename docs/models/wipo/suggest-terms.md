@@ -153,7 +153,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the resulting terms to construct targeted queries in [wipo/search-trademarks](/apis/wipo/search-trademarks).
+- Use the resulting terms to construct targeted queries in [wipo/search-trademarks](search-trademarks.md).
 - While the API supports index parameters like brand-name or applicant, only the `goodsServices` index consistently yields suggestions; others may return zero results.
 - Results default to goods and services terms if the `what` parameter is omitted from the request.
 - Data comes from WIPO Brand Database and is returned as the source publishes it.

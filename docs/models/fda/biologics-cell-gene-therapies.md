@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Dates for 'approved_from' and 'approved_to' must follow the YYYY-MM-DD format.
 - Pagination is managed using 'limit' to control batch size and 'skip' to offset records, with 'next_skip' signaling the offset for the next page.
-- For broader biologic coverage spanning vaccines, blood products, and CDER biologics, use [fda/biologics-purple-book](/apis/fda/biologics-purple-book).
+- For broader biologic coverage spanning vaccines, blood products, and CDER biologics, use [fda/biologics-purple-book](biologics-purple-book.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

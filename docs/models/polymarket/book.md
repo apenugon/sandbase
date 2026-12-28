@@ -162,9 +162,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `token_id` from [Polymarket Get market by slug](/apis/polymarket/markets-slug) or [Polymarket List markets](/apis/polymarket/markets). Each outcome of a market has its own token ID.
+- Get `token_id` from [Polymarket Get market by slug](markets-slug.md) or [Polymarket List markets](markets.md). Each outcome of a market has its own token ID.
 - The book is sorted from the outermost price inward in this response. Bids start at `0.001` and asks start at `0.999`, so the best bid and best ask are at the end of each list.
-- For a single quote instead of the full book, call [Polymarket Get midpoint price](/apis/polymarket/midpoint).
+- For a single quote instead of the full book, call [Polymarket Get midpoint price](midpoint.md).
 
 ### Pricing
 

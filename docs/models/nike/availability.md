@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `style_color` parameter requires a hyphenated string matching the pattern `^[A-Z0-9]{6,12}-[0-9]{3}$` (for example, `IV6045-451`).
 - Inventory data is represented as qualitative stock bands such as 'OOS' rather than numeric stock counts.
-- To retrieve catalog descriptions, media, and pricing for a style, use the [nike/product](/apis/nike/product) API.
+- To retrieve catalog descriptions, media, and pricing for a style, use the [nike/product](product.md) API.
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

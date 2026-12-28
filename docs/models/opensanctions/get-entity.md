@@ -213,8 +213,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `entity_id` parameter accepts canonical IDs (e.g., Q124822348, NK-...), source-specific IDs (e.g., ofac-35096), or full URLs, which the API resolves to the canonical record.
-- Typically invoked following an initial lookup performed with [opensanctions/search-entities](/apis/opensanctions/search-entities).
-- Individual dataset information listed in the `datasets` array can be explored further using [opensanctions/get-dataset](/apis/opensanctions/get-dataset).
+- Typically invoked following an initial lookup performed with [opensanctions/search-entities](search-entities.md).
+- Individual dataset information listed in the `datasets` array can be explored further using [opensanctions/get-dataset](get-dataset.md).
 - Data comes from OpenSanctions and is returned as the source publishes it.
 
 ### Pricing

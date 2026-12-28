@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `raw: true` to get the unprocessed page payload.
-- Read counts and likes are not included; use [WeChat MP Article Stats (H5)](/apis/wechat-mp/v2/article-stats-h5) for those.
+- Read counts and likes are not included; use [WeChat MP Article Stats (H5)](article-stats-h5.md) for those.
 - Deleted or blocked articles fail and are not charged.
 
 ### Pricing
@@ -172,9 +172,9 @@ $0.01 per successful call. Failed calls, including lookups whose target does not
 
 ### Related APIs
 
-- [WeChat MP Account Articles](/apis/wechat-mp/v2/account-articles): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
-- [Get WeChat MP Account Profile](/apis/wechat-mp/v2/account-profile): Pass a `gh_username` to get the official account profile: name / avatar / description / verification entity type, etc..
-- [Get WeChat MP Article Ads](/apis/wechat-mp/v2/article-ad): Pass an article URL to get the embedded ad slot info of the article..
+- [WeChat MP Account Articles](account-articles.md): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
+- [Get WeChat MP Account Profile](account-profile.md): Pass a `gh_username` to get the official account profile: name / avatar / description / verification entity type, etc..
+- [Get WeChat MP Article Ads](article-ad.md): Pass an article URL to get the embedded ad slot info of the article..
 
 ---
 Machine-readable: [`catalog/models/wechat-mp/v2/article-detail.json`](../../../../catalog/models/wechat-mp/v2/article-detail.json) · Store page: https://www.sandbase.ai/model/wechat-mp/v2/article-detail

@@ -162,9 +162,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `source_id` must be provided as a numeric string of up to 5 digits, matching database IDs found in [world-bank/sources](/apis/world-bank/sources).
+- The `source_id` must be provided as a numeric string of up to 5 digits, matching database IDs found in [world-bank/sources](sources.md).
 - The `id` parameter accepts alphanumeric codes including dots, underscores, and hyphens (such as `BM.GSR.TOTL.CD` or `BRA`).
-- To find valid concept dimensions for a database, use [world-bank/source-concepts](/apis/world-bank/source-concepts).
+- To find valid concept dimensions for a database, use [world-bank/source-concepts](source-concepts.md).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

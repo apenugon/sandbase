@@ -225,9 +225,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use the `offset` value from the response as the `offset` of your next request to get the next page. Stop when `has_more` is not 1.
-- Leave `category_id` empty for hot courses. Pass a topic category ID to get selected topics. The [Douyin Content Categories](/apis/douyin/creator/creator-content-category) API lists Douyin content categories.
+- Leave `category_id` empty for hot courses. Pass a topic category ID to get selected topics. The [Douyin Content Categories](creator-content-category.md) API lists Douyin content categories.
 - `order` takes 1 for recommended, 2 for most popular and 3 for latest upload.
-- `aweme_id` values are strings. Pass them to [Douyin Single Video Details](/apis/douyin/app-v3/one-video) to get full video data.
+- `aweme_id` values are strings. Pass them to [Douyin Single Video Details](../app-v3/one-video.md) to get full video data.
 
 ### Pricing
 
@@ -235,9 +235,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-hot-course.json`](../../../../catalog/models/douyin/creator/creator-hot-course.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-hot-course

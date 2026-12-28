@@ -221,7 +221,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Request the next page with the `page` parameter. `model.page.nextNo` gives the next page number.
 - `sort` accepts `_sale`, `_bid`, `bid` and `_coefp`. The default is `_sale`.
 - Prices in `startPrice` and `endPrice` are strings and both limits are inclusive.
-- Pass `itemId` to [Taobao Product Details](/apis/taobao/item/detail) for one product, or `shopId` to [Taobao Shop Product List](/apis/taobao/shop-item-list) for a full shop.
+- Pass `itemId` to [Taobao Product Details](../item/detail.md) for one product, or `shopId` to [Taobao Shop Product List](../shop-item-list.md) for a full shop.
 
 ### Pricing
 

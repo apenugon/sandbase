@@ -161,10 +161,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take the `id` from a list call such as [Polymarket List events](/apis/polymarket/events). Pass it as an integer.
-- If you only know the slug, call [Polymarket Get event by slug](/apis/polymarket/events-slug) instead.
+- Take the `id` from a list call such as [Polymarket List events](events.md). Pass it as an integer.
+- If you only know the slug, call [Polymarket Get event by slug](events-slug.md) instead.
 - `markets[].clobTokenIds` is a string that holds a JSON list. Parse it before you use the token IDs.
-- For details on one market in the event, call [Polymarket Get market by id](/apis/polymarket/markets-by-id) with the value of `markets[].id`.
+- For details on one market in the event, call [Polymarket Get market by id](markets-by-id.md) with the value of `markets[].id`.
 
 ### Pricing
 

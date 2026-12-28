@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the handle without the `@` sign, for example `bsky.app` or `jay.bsky.team`.
 - The `data.id` value is a `did:plc:` identifier that stays with the account.
-- To read what this account has posted, call [Bluesky User Posts](/apis/bluesky/user-posts).
-- To fetch one specific post, call [Bluesky Post](/apis/bluesky/post).
+- To read what this account has posted, call [Bluesky User Posts](user-posts.md).
+- To fetch one specific post, call [Bluesky Post](post.md).
 
 ### Pricing
 

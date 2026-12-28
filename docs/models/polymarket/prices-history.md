@@ -149,9 +149,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `market` is the asset (token) id, a long numeric string. Use [Polymarket Get market by slug](/apis/polymarket/markets-slug) to look up a market and find its token ids.
+- `market` is the asset (token) id, a long numeric string. Use [Polymarket Get market by slug](markets-slug.md) to look up a market and find its token ids.
 - In the example request, `fidelity` is `60` and the points are about 3,600 seconds apart, which matches one point per hour.
-- To get the current price instead of a series, call [Polymarket Get market price](/apis/polymarket/price).
+- To get the current price instead of a series, call [Polymarket Get market price](price.md).
 
 ### Pricing
 

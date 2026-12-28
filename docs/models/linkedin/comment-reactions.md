@@ -164,10 +164,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the comment URL from the `url` field of [LinkedIn Post Comments](/apis/linkedin/post-comments), or use "Copy link to comment" on LinkedIn. The URL must carry `commentUrn` and `dashCommentUrn`.
+- Get the comment URL from the `url` field of [LinkedIn Post Comments](post-comments.md), or use "Copy link to comment" on LinkedIn. The URL must carry `commentUrn` and `dashCommentUrn`.
 - A post URL without `dashCommentUrn`, or a reply URL carrying `replyUrn`, is refused as invalid input.
 - Set `page` to 2, 3, and so on to read further pages. Stop at `data.totalPages`.
-- To see reactions on the post itself, call [LinkedIn Post Reactions](/apis/linkedin/post-reactions).
+- To see reactions on the post itself, call [LinkedIn Post Reactions](post-reactions.md).
 
 ### Pricing
 

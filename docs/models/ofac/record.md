@@ -96,7 +96,7 @@ This API retrieves the full details of an individual OFAC sanctions record as re
 
 ### Use cases
 
-- Retrieve complete address and identification histories for an entity discovered through [ofac/search](/apis/ofac/search).
+- Retrieve complete address and identification histories for an entity discovered through [ofac/search](search.md).
 - Verify the specific sanctions programs and executive orders assigned to a restricted entity or individual.
 - Extract alternate names and alias strength categories for customer watchlist screening.
 - Cross-reference official tax IDs, registration numbers, and gazette numbers against onboarding records.

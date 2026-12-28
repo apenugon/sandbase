@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Only letters published since January 2021 are indexed; older archived letters are not available through this search.
 - Recency filters `issued_within_days` and `posted_within_days` only accept intervals of 7, 30, 60, or 90 days.
 - Paginate through results by supplying the returned `next_skip` value to the `skip` parameter in subsequent requests.
-- To retrieve the complete text of an individual letter, pass the `letter_id` to [fda/records-warning-letter](/apis/fda/records-warning-letter).
+- To retrieve the complete text of an individual letter, pass the `letter_id` to [fda/records-warning-letter](records-warning-letter.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

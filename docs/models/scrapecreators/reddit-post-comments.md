@@ -289,7 +289,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Requests require a valid Reddit post URL supplied to the url parameter.
 - Pagination is handled by passing the opaque string from more.cursor (or a reply thread's more.cursor) into the cursor request field; cursors must be requested individually and not combined.
 - Setting trim to true returns a reduced set of fields in the response payload.
-- To locate post URLs across communities, query [scrapecreators/reddit-search-posts](/apis/scrapecreators/reddit-search-posts) or [scrapecreators/reddit-subreddit-posts](/apis/scrapecreators/reddit-subreddit-posts).
+- To locate post URLs across communities, query [scrapecreators/reddit-search-posts](reddit-search-posts.md) or [scrapecreators/reddit-subreddit-posts](reddit-subreddit-posts.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Queries require USPTO BRS field syntax, such as `"quantum computing".ti.` for titles, `11234567.pn.` for document numbers, or `(SharkNinja).as.` for assignees.
 - Pagination uses zero-based indexing via `start` and `page_size`, but USPTO limits anonymous queries to a maximum of 1,000 documents.
-- Pass the value from `patents[].guid` into [uspto/patent-document](/apis/uspto/patent-document) to retrieve full patent descriptions and claims.
+- Pass the value from `patents[].guid` into [uspto/patent-document](patent-document.md) to retrieve full patent descriptions and claims.
 - Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing

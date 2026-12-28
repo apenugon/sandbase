@@ -224,8 +224,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The photo input accepts a raw alphanumeric ID, a full slug, or a complete URL matching https://unsplash.com/photos/{slug}.
 - Direct image files can be accessed via urls.raw or download_page, but this endpoint does not execute or resolve Unsplash's tracked download redirects.
-- To find visually or contextually similar images for a returned photo ID, query [unsplash/related-photos](/apis/unsplash/related-photos).
-- Profile and upload counts for the photographer returned in user can be expanded using [unsplash/get-user](/apis/unsplash/get-user).
+- To find visually or contextually similar images for a returned photo ID, query [unsplash/related-photos](related-photos.md).
+- Profile and upload counts for the photographer returned in user can be expanded using [unsplash/get-user](get-user.md).
 - Data comes from Unsplash and is returned as the source publishes it.
 
 ### Pricing

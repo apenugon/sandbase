@@ -199,8 +199,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Provide exactly one lookup parameter per request: `sam_number` (36-character UUID), `uei_sam` (12 alphanumeric characters), or `cage_code` (5 alphanumeric characters).
-- To quickly check if an entity is barred without retrieving full exclusion details, consider using [sam-gov/exclusions-status](/apis/sam-gov/exclusions-status).
-- To paginate or stream across the full catalog of federal exclusions, use [sam-gov/exclusions-list](/apis/sam-gov/exclusions-list).
+- To quickly check if an entity is barred without retrieving full exclusion details, consider using [sam-gov/exclusions-status](exclusions-status.md).
+- To paginate or stream across the full catalog of federal exclusions, use [sam-gov/exclusions-list](exclusions-list.md).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

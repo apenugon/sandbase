@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The vault_address parameter must be a 0x-prefixed 40-character hexadecimal string; casing is ignored and normalized to lowercase in the response.
 - The followers field defaults to null to keep responses lightweight; set include_followers to true to retrieve the complete array of depositor balances.
-- To review trading activity executed by the vault or its leader address, query [hyperliquid/account-fills](/apis/hyperliquid/account-fills) or inspect general account equity via [hyperliquid/account](/apis/hyperliquid/account).
+- To review trading activity executed by the vault or its leader address, query [hyperliquid/account-fills](account-fills.md) or inspect general account equity via [hyperliquid/account](account.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

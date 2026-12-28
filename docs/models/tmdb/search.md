@@ -97,8 +97,8 @@ The TMDB Search API queries TMDB for movies, TV shows, and people matching a tex
 
 ### Use cases
 
-- Resolve a movie or show name to a TMDB ID before fetching full details with [tmdb/get-title](/apis/tmdb/get-title).
-- Look up a person's TMDB ID by name to retrieve their filmography via [tmdb/get-person](/apis/tmdb/get-person).
+- Resolve a movie or show name to a TMDB ID before fetching full details with [tmdb/get-title](get-title.md).
+- Look up a person's TMDB ID by name to retrieve their filmography via [tmdb/get-person](get-person.md).
 - Display autocomplete search suggestions with posters and release years inside a media application.
 - Match localized titles and original titles against user input to find the correct media entity.
 
@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The query parameter must contain at least one non-whitespace character, and unknown searches return an empty list.
 - The API returns only the first page of results (up to 20 items per media type); coverage is partial if total matches exceed 20.
-- Score and popularity metrics (`vote_average`, `vote_count`, and `popularity`) may return as null; use [tmdb/get-title](/apis/tmdb/get-title) to retrieve guaranteed metrics for specific titles.
+- Score and popularity metrics (`vote_average`, `vote_count`, and `popularity`) may return as null; use [tmdb/get-title](get-title.md) to retrieve guaranteed metrics for specific titles.
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

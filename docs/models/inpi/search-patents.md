@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use `items[].id` as the input parameter to retrieve full patent details via [inpi/get-patent](/apis/inpi/get-patent).
+- Use `items[].id` as the input parameter to retrieve full patent details via [inpi/get-patent](get-patent.md).
 - Pagination is 1-based, supported page sizes are 20, 50, or 100, and the maximum accessible search window is `page * per_page <= 10000`.
 - The `total_relation` field indicates whether `total` is an exact count (`eq`) or capped as a lower bound (`gte`).
 - Data comes from INPI and is returned as the source publishes it.

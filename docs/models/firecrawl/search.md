@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `query` can be up to 500 characters. `limit` accepts whole numbers from 1 to 100.
 - The `description` value can contain Markdown and image links, so clean it before showing it to users.
-- To read the full content of a result, pass its `url` to [Firecrawl Page Scraper](/apis/firecrawl/scrape).
-- To list other pages on the same site, pass the `url` to [Firecrawl URL Discovery](/apis/firecrawl/map).
+- To read the full content of a result, pass its `url` to [Firecrawl Page Scraper](scrape.md).
+- To list other pages on the same site, pass the `url` to [Firecrawl URL Discovery](map.md).
 
 ### Pricing
 

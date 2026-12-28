@@ -200,9 +200,9 @@ Thinking tokens are part of the output count and are billed at the output price.
 
 ### Related models
 
-- [Claude Opus 5.5](/models/anthropic/claude-opus-5.5): the successor Opus at $4 / $20, where thinking can no longer be disabled
-- [Claude Opus 4.8](/models/anthropic/claude-opus-4.8): the previous Opus at the same $5 / $25 price, with a January 2026 cutoff
-- [Claude Fable 5](/models/anthropic/claude-fable-5): the higher tier it approaches, at twice the price
+- [Claude Opus 5.5](claude-opus-5.5.md): the successor Opus at $4 / $20, where thinking can no longer be disabled
+- [Claude Opus 4.8](claude-opus-4.8.md): the previous Opus at the same $5 / $25 price, with a January 2026 cutoff
+- [Claude Fable 5](claude-fable-5.md): the higher tier it approaches, at twice the price
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-opus-5.json`](../../../catalog/models/anthropic/claude-opus-5.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-opus-5

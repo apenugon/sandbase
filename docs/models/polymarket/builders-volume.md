@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `limit` counts buckets, not rows. Each bucket holds several builder rows, so a request with `limit` set to `2` can return more than two rows.
 - `limit` defaults to 30 and has a maximum of 90. `interval` accepts `day`, `week`, `month` or `all` and defaults to `day`. `timePeriod` and `time_period` work as aliases for `interval`.
-- For a ranked list of builders without the time series, call [Polymarket Builders Leaderboard](/apis/polymarket/builders-leaderboard).
+- For a ranked list of builders without the time series, call [Polymarket Builders Leaderboard](builders-leaderboard.md).
 
 ### Pricing
 

@@ -96,7 +96,7 @@ This API retrieves the complete structured record for an individual or organizat
 
 ### Use cases
 
-- Look up machine-readable details for a target discovered through [ofac/search](/apis/ofac/search).
+- Look up machine-readable details for a target discovered through [ofac/search](search.md).
 - Extract official registration numbers, tax IDs, and gazette identifiers for entity resolution pipelines.
 - Identify specific sanctions programs, directives, and legal authorities applicable to a sanctioned company.
 - Parse structured address parts and alternate name scripts for risk assessments and compliance reviews.
@@ -224,7 +224,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts `entity_id` as raw numeric digits (e.g., '17250') or full web URLs matching `/entities/{id}` or `Details.aspx?id=`.
 - Returns a `not_found` error when the underlying service does not have a record corresponding to the provided ID.
 - The dataset is intended for research rather than real-time transaction screening and may contain historically delisted records.
-- Entity IDs can be retrieved programmatically using [ofac/search](/apis/ofac/search) or tracked alongside [ofac/record](/apis/ofac/record).
+- Entity IDs can be retrieved programmatically using [ofac/search](search.md) or tracked alongside [ofac/record](record.md).
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

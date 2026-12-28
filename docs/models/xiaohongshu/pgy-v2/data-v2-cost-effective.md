@@ -152,9 +152,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the creator's Pugongying user ID as `userId`. You can find it with [Xiaohongshu Pugongying Creator Search](/apis/xiaohongshu/pgy-v2/blogger-v2).
+- Pass the creator's Pugongying user ID as `userId`. You can find it with [Xiaohongshu Pugongying Creator Search](blogger-v2.md).
 - Numeric cost fields come as numbers, while `pictureReadCost` and `videoReadCost` come as strings. Convert them before you sort.
-- For follower and performance data on the same creator, call [Xiaohongshu Pugongying Creator Core Metrics](/apis/xiaohongshu/pgy-v2/data-core-data) or [Xiaohongshu Pugongying Note Performance Metrics](/apis/xiaohongshu/pgy-v2/data-v3-notes-rate).
+- For follower and performance data on the same creator, call [Xiaohongshu Pugongying Creator Core Metrics](data-core-data.md) or [Xiaohongshu Pugongying Note Performance Metrics](data-v3-notes-rate.md).
 
 ### Pricing
 

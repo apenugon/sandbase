@@ -180,9 +180,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `query` in topic format, for example `#人工智能#`. The endpoint takes no pagination parameters.
-- Post IDs appear in `cur_mid` and in `link_list` after `mblogid=`. Pass them to [Weibo Post Detail](/apis/weibo/web-v2/post-detail) or [Weibo Post Comments](/apis/weibo/web-v2/post-comments).
+- Post IDs appear in `cur_mid` and in `link_list` after `mblogid=`. Pass them to [Weibo Post Detail](post-detail.md) or [Weibo Post Comments](post-comments.md).
 - `scheme` holds an app deep link that starts with `sinaweibo://`. It opens in the Weibo app, not in a browser.
-- For related questions and recommended bloggers on the same keyword, call [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search).
+- For related questions and recommended bloggers on the same keyword, call [Weibo AI Related Search Content](ai-related-search.md).
 
 ### Pricing
 
@@ -190,9 +190,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo All Groups Information](/apis/weibo/web-v2/all-groups): Retrieves complete group information on the Weibo platform.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo All Groups Information](all-groups.md): Retrieves complete group information on the Weibo platform.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/ai-search.json`](../../../../catalog/models/weibo/web-v2/ai-search.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/ai-search

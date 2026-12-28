@@ -324,7 +324,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The dataset repository can be specified using `repo_id`, `name`, `id`, `repo`, `model`, `model_id`, or a full Hugging Face `url`.
 - When providing a repository URL, subpaths such as `/tree`, `/blob`, or `/resolve` are ignored except when interpreted as card revisions.
-- To search or discover multiple repositories matching task tags or keywords, use [huggingface/datasets](/apis/huggingface/datasets).
+- To search or discover multiple repositories matching task tags or keywords, use [huggingface/datasets](datasets.md).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

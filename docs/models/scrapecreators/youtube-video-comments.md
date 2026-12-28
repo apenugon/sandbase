@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Paginate through the video's comments by passing the root `continuationToken` back into subsequent requests under the same parameter name.
 - Comments can be sorted using the `order` parameter (e.g., set to `top`).
-- To extract top-level video metadata and description alongside comments, use [scrapecreators/youtube-video](/apis/scrapecreators/youtube-video).
+- To extract top-level video metadata and description alongside comments, use [scrapecreators/youtube-video](youtube-video.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

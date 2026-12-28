@@ -185,8 +185,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `forum_id` from [Lemon8 Post Details](/apis/lemon8/app/post-detail), [Lemon8 Discover Editor Picks](/apis/lemon8/app/discover-tab-information-tabs), or [Lemon8 Search](/apis/lemon8/app/search) with `search_tab` set to `hashtag`.
-- To list the posts under a topic, call [Lemon8 Topic Post List](/apis/lemon8/app/topic-post-list).
+- Get `forum_id` from [Lemon8 Post Details](post-detail.md), [Lemon8 Discover Editor Picks](discover-tab-information-tabs.md), or [Lemon8 Search](search.md) with `search_tab` set to `hashtag`.
+- To list the posts under a topic, call [Lemon8 Topic Post List](topic-post-list.md).
 - Some fields can be empty or zero for a topic, such as `data.avatar`, `data.talk_count` and `data.bio_display_link`.
 
 ### Pricing
@@ -195,9 +195,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Lemon8 Discover Page Banners](/apis/lemon8/app/discover-banners): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
-- [Lemon8 Discover Page Content](/apis/lemon8/app/discover-tab): Returns the main content featured on the Lemon8 discover tab.
-- [Lemon8 Discover Editor Picks](/apis/lemon8/app/discover-tab-information-tabs): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
+- [Lemon8 Discover Page Banners](discover-banners.md): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
+- [Lemon8 Discover Page Content](discover-tab.md): Returns the main content featured on the Lemon8 discover tab.
+- [Lemon8 Discover Editor Picks](discover-tab-information-tabs.md): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
 
 ---
 Machine-readable: [`catalog/models/lemon8/app/topic-info.json`](../../../../catalog/models/lemon8/app/topic-info.json) · Store page: https://www.sandbase.ai/model/lemon8/app/topic-info

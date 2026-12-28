@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The required `toptier_code` parameter must match the regex pattern `^[0-9]{3,4}$`, such as `097` for the Department of Defense.
 - If `fiscal_year` is omitted from the request, the API defaults to the current federal fiscal year.
-- To review specific funding contracts or grants behind the aggregate figures, query [usaspending/awards-award-search](/apis/usaspending/awards-award-search) or examine individual award actions with [usaspending/awards-transactions](/apis/usaspending/awards-transactions).
+- To review specific funding contracts or grants behind the aggregate figures, query [usaspending/awards-award-search](awards-award-search.md) or examine individual award actions with [usaspending/awards-transactions](awards-transactions.md).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

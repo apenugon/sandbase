@@ -166,10 +166,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `channel_id` from a channel name or URL with [YouTube Channel ID Lookup](/apis/youtube/web/channel-id) or [YouTube Channel ID from URL (V2)](/apis/youtube/web/channel-id-v2).
+- Get the `channel_id` from a channel name or URL with [YouTube Channel ID Lookup](channel-id.md) or [YouTube Channel ID from URL (V2)](channel-id-v2.md).
 - For the next page, copy the top-level `continuation_token` from the response into the `continuation_token` request parameter.
 - Channel IDs start with `UC`. Video IDs are 11-character strings.
-- Use [YouTube Channel Information](/apis/youtube/web/channel-info) to get profile details for the same channel.
+- Use [YouTube Channel Information](channel-info.md) to get profile details for the same channel.
 
 ### Pricing
 
@@ -177,9 +177,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel ID Lookup](/apis/youtube/web/channel-id): Retrieves the unique YouTube channel ID associated with a specific channel name.
-- [YouTube Channel ID from URL (V2)](/apis/youtube/web/channel-id-v2): Resolves a YouTube channel URL into its unique channel ID and standardized channel URL.
-- [YouTube Channel Information](/apis/youtube/web/channel-info): Returns profile details and external links for a specified YouTube channel.
+- [YouTube Channel ID Lookup](channel-id.md): Retrieves the unique YouTube channel ID associated with a specific channel name.
+- [YouTube Channel ID from URL (V2)](channel-id-v2.md): Resolves a YouTube channel URL into its unique channel ID and standardized channel URL.
+- [YouTube Channel Information](channel-info.md): Returns profile details and external links for a specified YouTube channel.
 
 ---
 Machine-readable: [`catalog/models/youtube/web/channel-short-videos.json`](../../../../catalog/models/youtube/web/channel-short-videos.json) · Store page: https://www.sandbase.ai/model/youtube/web/channel-short-videos

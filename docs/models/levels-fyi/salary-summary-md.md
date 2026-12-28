@@ -146,9 +146,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get valid `company_slug` values from [Levels.fyi Popular Companies](/apis/levels-fyi/popular-companies).
-- Get valid `job_family_slug` values from [Levels.fyi Job Families](/apis/levels-fyi/job-families). Leave it out to get the summary across all roles.
-- The result is one Markdown string, not structured JSON. Use [Levels.fyi Company Overview](/apis/levels-fyi/company-overview) if you need separate fields.
+- Get valid `company_slug` values from [Levels.fyi Popular Companies](popular-companies.md).
+- Get valid `job_family_slug` values from [Levels.fyi Job Families](job-families.md). Leave it out to get the summary across all roles.
+- The result is one Markdown string, not structured JSON. Use [Levels.fyi Company Overview](company-overview.md) if you need separate fields.
 
 ### Pricing
 

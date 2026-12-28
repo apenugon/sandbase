@@ -98,7 +98,7 @@ The FDA Records Orphan Designation API retrieves detailed records for a single F
 
 - Verify the orphan drug exclusivity expiration date for an approved therapeutic indication.
 - Parse the regulatory status and withdrawal history directly from an FDA OOPD page URL.
-- Look up detailed sponsor and designation data using an ID obtained from [fda/records-orphan-designations](/apis/fda/records-orphan-designations).
+- Look up detailed sponsor and designation data using an ID obtained from [fda/records-orphan-designations](records-orphan-designations.md).
 - Monitor orphan indication approvals and trade names associated with a generic compound.
 
 ### Request
@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The designation_id parameter accepts either a 1- to 9-digit numeric OOPD key (cfgridkey) or a complete FDA detailedIndex.cfm URL.
 - If the provided designation key does not exist in the FDA database, the query returns a not_found error.
-- To search designations across sponsors or compounds before fetching individual records, use [fda/records-orphan-designations](/apis/fda/records-orphan-designations).
+- To search designations across sponsors or compounds before fetching individual records, use [fda/records-orphan-designations](records-orphan-designations.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

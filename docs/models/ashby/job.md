@@ -201,7 +201,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Supply either a full posting URL via 'url' or both 'board' and 'job_id'; passing an application URL automatically enables form question extraction.
-- Posting IDs can be discovered across an organization using the [ashby/jobs](/apis/ashby/jobs) API.
+- Posting IDs can be discovered across an organization using the [ashby/jobs](jobs.md) API.
 - This endpoint is strictly read-only and cannot be used to submit candidate applications.
 - Data comes from Ashby and is returned as the source publishes it.
 

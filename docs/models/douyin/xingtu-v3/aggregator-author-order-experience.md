@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `period` to `DAY_30` or `DAY_90`. If you leave it out, it defaults to `DAY_30`.
 - Category names are returned in Chinese. Map them to your own labels if you need another language.
-- Get the `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
-- For more creator detail, call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- Get the `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
+- For more creator detail, call [Douyin Xingtu Creator Profile](author-author-base-info.md).
 
 ### Pricing
 

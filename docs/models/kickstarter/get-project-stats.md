@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You can target a project by providing either a complete `url` or both the `creator` and `slug` parameters.
 - Requests for unknown or deleted campaigns return a `not_found` error response.
-- For complete project metadata, reward tiers, and creator details, use [kickstarter/get-project](/apis/kickstarter/get-project).
+- For complete project metadata, reward tiers, and creator details, use [kickstarter/get-project](get-project.md).
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `count` between 1 and 100 to change how many users come back per request.
 - To get the next page, pass the cursor from the previous response as `max_id`. Omit `max_id` on the first request.
 - In the sample response, `has_more` is `false` and no `next_max_id` key appears, so the list ended after one page.
-- To get the account's own details first, call [Instagram User Profile (V3)](/apis/instagram/v3/user-profile). For the reverse list, call [Instagram User Following List](/apis/instagram/v3/user-following).
+- To get the account's own details first, call [Instagram User Profile (V3)](user-profile.md). For the reverse list, call [Instagram User Following List](user-following.md).
 
 ### Pricing
 
@@ -183,9 +183,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/user-followers.json`](../../../../catalog/models/instagram/v3/user-followers.json) · Store page: https://www.sandbase.ai/model/instagram/v3/user-followers

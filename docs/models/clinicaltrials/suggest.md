@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The dictionary parameter must match one of four supported registry types: Condition, InterventionName, LeadSponsorName, or LocationFacility.
 - An empty suggestions array is returned when the provided prefix does not match any terms in the selected dictionary.
-- Suggested terms can be fed directly into [clinicaltrials/search](/apis/clinicaltrials/search) as query parameters for accurate study retrieval.
+- Suggested terms can be fed directly into [clinicaltrials/search](search.md) as query parameters for accurate study retrieval.
 - Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing

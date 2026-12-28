@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `pagination.next_cursor` back as `cursor` to get the next page. The cursor sets the page size, so `limit` is ignored when you send it.
 - Re-send filters such as `title` and `condition` on every page of a walk, because the cursor does not carry them.
 - `condition_id` values are hex strings. `event_id` is a numeric string. Timestamps are epoch seconds.
-- To see a wallet's current holdings instead, call [Polymarket Wallet Positions](/apis/polymarket/positions).
+- To see a wallet's current holdings instead, call [Polymarket Wallet Positions](positions.md).
 
 ### Pricing
 

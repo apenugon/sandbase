@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `uid` only on the first request. For later pages, pass the returned `since_id` cursor.
 - The sample response has no video cards. The account returned a `card_type` `58` card saying it has not posted any videos, and no `since_id` appeared.
 - Several top-level fields, such as `config`, `loadedInfo`, `navInfo`, `pageData` and `refreshInfo`, come back as the string `"{}"` in this response.
-- To get account details for a `uid`, call [Weibo User Profile Information](/apis/weibo/app/user-info).
+- To get account details for a `uid`, call [Weibo User Profile Information](user-info.md).
 
 ### Pricing
 
@@ -171,9 +171,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/user-videos.json`](../../../../catalog/models/weibo/app/user-videos.json) · Store page: https://www.sandbase.ai/model/weibo/app/user-videos

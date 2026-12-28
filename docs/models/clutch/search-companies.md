@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Both `category` and `page` are optional in the schema. The sample request was sent with `{}` and the response returned the `developers` category on page `0`.
 - Increase `page` by 1 to get the next page. Page numbers start at `0`.
-- Get valid `category` slugs from [Clutch List Categories](/apis/clutch/list-categories).
-- Pass the `slug` to [Clutch Company Profile](/apis/clutch/company-profile) for full company details, or to [Clutch Company Reviews](/apis/clutch/company-reviews) for reviews.
+- Get valid `category` slugs from [Clutch List Categories](list-categories.md).
+- Pass the `slug` to [Clutch Company Profile](company-profile.md) for full company details, or to [Clutch Company Reviews](company-reviews.md) for reviews.
 
 ### Pricing
 

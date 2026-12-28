@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the video id as `itemId`. It is a numeric string such as `7651935877744168194`.
-- If you only have a video link, call [TikTok Video ID from URL](/apis/tiktok/web/aweme-id) first to get the id.
-- To see stats, author and media for the same video, call [TikTok Video Detail](/apis/tiktok/web/post-detail).
+- If you only have a video link, call [TikTok Video ID from URL](aweme-id.md) first to get the id.
+- To see stats, author and media for the same video, call [TikTok Video Detail](post-detail.md).
 
 ### Pricing
 

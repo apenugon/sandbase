@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `from` and `to` query parameters must strictly follow the `YYYY-MM` format matching `^[0-9]{4}-[0-9]{2}$`.
 - Resolution tracking begins in `1999-01`, while `doi_count` and `prefix_count` return `null` for periods prior to 2003.
-- For other resolution metrics and breakdowns, refer to [doi/resolution-statistics](/apis/doi/resolution-statistics).
+- For other resolution metrics and breakdowns, refer to [doi/resolution-statistics](resolution-statistics.md).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

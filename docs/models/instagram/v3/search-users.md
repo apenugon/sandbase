@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Search by brand or person name, then match on `username` and `is_verified` to pick the right account.
 - For pagination, pass the `rank_token` from a previous response as `rank_token` in the next request.
-- Use the `id` value with [Instagram User Profile (V3)](/apis/instagram/v3/user-profile) or [Instagram User Posts (V3)](/apis/instagram/v3/user-posts) to get more detail on an account.
-- To find accounts related to one you already have, try [Instagram Similar Users (V3)](/apis/instagram/v3/similar-users).
+- Use the `id` value with [Instagram User Profile (V3)](user-profile.md) or [Instagram User Posts (V3)](user-posts.md) to get more detail on an account.
+- To find accounts related to one you already have, try [Instagram Similar Users (V3)](similar-users.md).
 
 ### Pricing
 
@@ -179,9 +179,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/search-users.json`](../../../../catalog/models/instagram/v3/search-users.json) · Store page: https://www.sandbase.ai/model/instagram/v3/search-users

@@ -225,7 +225,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You must provide either `cve_id` or `url`, as the two input parameters are mutually exclusive.
 - Supplying an `api_key_param` increases upstream NVD rate limits from 5 requests to 50 requests per 30 seconds.
-- To discover vulnerability identifiers across broader criteria rather than fetching an individual record, use [nvd/search](/apis/nvd/search) or check [nvd/recent](/apis/nvd/recent).
+- To discover vulnerability identifiers across broader criteria rather than fetching an individual record, use [nvd/search](search.md) or check [nvd/recent](recent.md).
 - Data comes from NVD and is returned as the source publishes it.
 
 ### Pricing

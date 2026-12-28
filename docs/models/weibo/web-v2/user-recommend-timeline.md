@@ -218,8 +218,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `0` as `max_id` on the first request. The response also returns `max_id` and `since_id` for the next step.
-- Get `group_id` values from [Weibo All Groups Information](/apis/weibo/web-v2/all-groups). `containerid` is usually the same value.
-- To read the full text and details of one post, call [Weibo Post Detail](/apis/weibo/web-v2/post-detail) with the post ID.
+- Get `group_id` values from [Weibo All Groups Information](all-groups.md). `containerid` is usually the same value.
+- To read the full text and details of one post, call [Weibo Post Detail](post-detail.md) with the post ID.
 
 ### Pricing
 
@@ -227,9 +227,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/user-recommend-timeline.json`](../../../../catalog/models/weibo/web-v2/user-recommend-timeline.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/user-recommend-timeline

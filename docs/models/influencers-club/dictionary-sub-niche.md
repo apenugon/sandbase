@@ -138,7 +138,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts optional JSON request parameters: string 'search' for keyword matching, string 'platform' for platform-specific taxonomies, and integer 'offset' for pagination.
 - Returns an empty array [] if no sub-niches match the provided search or platform criteria.
-- For top-level creator categories, query the related [influencers-club/dictionary-niche](/apis/influencers-club/dictionary-niche) endpoint.
+- For top-level creator categories, query the related [influencers-club/dictionary-niche](dictionary-niche.md) endpoint.
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

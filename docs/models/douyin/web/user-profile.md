@@ -205,8 +205,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `sec_user_id` as a string. It starts with `MS4wLjABAAAA` in the example.
 - Image links in `cover_url` carry `x-expires` and `x-signature` query values, so download them soon after you call the API.
-- If you only have a profile page link, call [Douyin sec_user_id from URL](/apis/douyin/web/sec-user-id) first to get the `sec_user_id`.
-- To profile many accounts in one call, use [Douyin Batch User Profile](/apis/douyin/web/batch-user-profile-v1).
+- If you only have a profile page link, call [Douyin sec_user_id from URL](sec-user-id.md) first to get the `sec_user_id`.
+- To profile many accounts in one call, use [Douyin Batch User Profile](batch-user-profile-v1.md).
 
 ### Pricing
 
@@ -214,9 +214,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/user-profile.json`](../../../../catalog/models/douyin/web/user-profile.json) · Store page: https://www.sandbase.ai/model/douyin/web/user-profile

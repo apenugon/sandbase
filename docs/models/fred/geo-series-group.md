@@ -152,8 +152,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Not every FRED series has geographic data. Use a `series_id` that is part of GeoFRED.
-- Call [FRED GeoFRED Series Data](/apis/fred/geo-series-data) to get the values for a series.
-- Call [FRED GeoFRED Regional Data](/apis/fred/geo-regional-data) to get values across regions, and [FRED GeoFRED Shape Files](/apis/fred/geo-shapes-file) to get map shapes.
+- Call [FRED GeoFRED Series Data](geo-series-data.md) to get the values for a series.
+- Call [FRED GeoFRED Regional Data](geo-regional-data.md) to get values across regions, and [FRED GeoFRED Shape Files](geo-shapes-file.md) to get map shapes.
 
 ### Pricing
 

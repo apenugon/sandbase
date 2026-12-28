@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Range fields use the string `-` when no value is available, so check for it before parsing numbers.
 - Numeric values such as `related_video_cnt.value` and `video_vv_median.value` arrive as strings.
 - `platform` accepts `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT` and `SHORT_DRAMA`. `range` accepts `DAY_30` and `DAY_90`.
-- To find an `oAuthorId`, use [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square). For the products and videos behind these metrics, call [Douyin Xingtu Conversion Resources](/apis/douyin/xingtu-v3/data-sp-author-convert-videos-or-products).
+- To find an `oAuthorId`, use [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md). For the products and videos behind these metrics, call [Douyin Xingtu Conversion Resources](data-sp-author-convert-videos-or-products.md).
 
 ### Pricing
 

@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Specify either a 6- to 8-digit `sku` or a full Best Buy `url` containing the SKU.
 - Paginate through results by passing the returned `next_cursor` into subsequent requests, or retrieve up to 10 source pages (200 reviews) in a single request using the `pages` parameter.
 - Use `sort=newest` to poll for recent reviews until an existing `review_id` is encountered, or use `sort=oldest` for historical backfills to prevent offset shifting from incoming reviews.
-- To retrieve high-level rating aggregates without fetching individual review entries, use [bestbuy/review-summary](/apis/bestbuy/review-summary).
+- To retrieve high-level rating aggregates without fetching individual review entries, use [bestbuy/review-summary](review-summary.md).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

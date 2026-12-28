@@ -169,10 +169,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `slug` from the results of [Clutch Search Companies](/apis/clutch/search-companies).
+- Get the `slug` from the results of [Clutch Search Companies](search-companies.md).
 - Start with `page` set to `0`. Increase it by 1 while `data.has_more` is `true`.
 - `rating` and `date` are returned as strings, so parse them in your own code.
-- For company details beyond reviews, call [Clutch Company Profile](/apis/clutch/company-profile).
+- For company details beyond reviews, call [Clutch Company Profile](company-profile.md).
 
 ### Pricing
 

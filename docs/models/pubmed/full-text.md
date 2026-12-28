@@ -176,8 +176,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Requests require exactly one identifier: either `pmcid` (e.g., 'PMC7144067' or '7144067') or a full PMC `url`.
-- If an article is not part of the Open Access subset, `availability` will be 'not_in_open_access_subset' and `sections` will be empty; use [pubmed/article](/apis/pubmed/article) to retrieve abstracts for restricted records.
-- PMC identifiers can be discovered or mapped from standard PMIDs using [pubmed/resolve-ids](/apis/pubmed/resolve-ids) or [pubmed/search](/apis/pubmed/search).
+- If an article is not part of the Open Access subset, `availability` will be 'not_in_open_access_subset' and `sections` will be empty; use [pubmed/article](article.md) to retrieve abstracts for restricted records.
+- PMC identifiers can be discovered or mapped from standard PMIDs using [pubmed/resolve-ids](resolve-ids.md) or [pubmed/search](search.md).
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

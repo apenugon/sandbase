@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `country_code` parameter accepts 2-character ISO codes (such as `BR`), 3-character ISO codes (such as `BRA`), or aggregate codes (such as `WLD`).
 - Regional aggregate entities return `null` for fields specific to individual economies, such as `capital_city` and `admin_region`.
-- To browse and search the full list of economies instead of requesting a single entry, use [world-bank/countries](/apis/world-bank/countries).
+- To browse and search the full list of economies instead of requesting a single entry, use [world-bank/countries](countries.md).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

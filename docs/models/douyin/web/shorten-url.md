@@ -141,7 +141,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the full link in `target_url`, including `https://`, for example a video page like `https://www.douyin.com/video/7575136499386720761`.
 - The short link is a plain string in `data`, not an object.
-- To get IDs out of Douyin links, use [Douyin Video ID Extractor](/apis/douyin/web/aweme-id) or [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id).
+- To get IDs out of Douyin links, use [Douyin Video ID Extractor](aweme-id.md) or [Douyin Batch Video ID Extraction](all-aweme-id.md).
 
 ### Pricing
 
@@ -149,9 +149,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/shorten-url.json`](../../../../catalog/models/douyin/web/shorten-url.json) · Store page: https://www.sandbase.ai/model/douyin/web/shorten-url

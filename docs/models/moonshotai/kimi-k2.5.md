@@ -197,8 +197,8 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Kimi K2.6](/models/moonshotai/kimi-k2.6): direct successor on the same 1T architecture with stronger coding and 300-agent swarms
-- [Kimi K3](/models/moonshotai/kimi-k3): next generation with 2.8T parameters and a 1M context
+- [Kimi K2.6](kimi-k2.6.md): direct successor on the same 1T architecture with stronger coding and 300-agent swarms
+- [Kimi K3](kimi-k3.md): next generation with 2.8T parameters and a 1M context
 
 ---
 Machine-readable: [`catalog/models/moonshotai/kimi-k2.5.json`](../../../catalog/models/moonshotai/kimi-k2.5.json) · Store page: https://www.sandbase.ai/model/moonshotai/kimi-k2.5

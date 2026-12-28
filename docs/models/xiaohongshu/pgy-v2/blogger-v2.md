@@ -266,7 +266,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `page` to move through results. Keep the same filters and `sort` on each call.
 - `contentTag` values use the first-level and second-level labels listed in the parameter description. Separate several values with commas.
-- To go deeper on one creator, call [Xiaohongshu Pugongying Creator Profile](/apis/xiaohongshu/pgy-v2/blogger-user-id) or [Xiaohongshu Pugongying Creator Core Metrics](/apis/xiaohongshu/pgy-v2/data-core-data).
+- To go deeper on one creator, call [Xiaohongshu Pugongying Creator Profile](blogger-user-id.md) or [Xiaohongshu Pugongying Creator Core Metrics](data-core-data.md).
 - Use `trackId` from the response to identify a search.
 
 ### Pricing

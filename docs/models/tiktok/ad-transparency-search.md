@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `query` or `advertiserId`. Use `limit` (1 to 50) and `offset` to page through results.
 - To get the next page, pass `data.nextCursor` as `cursor` in the next request.
 - A search with no match returns `found: false`.
-- For details on a single ad, try [TikTok Ad Library Ad](/apis/tiktok/ad-library-ad). For another ad search, see [TikTok Ad Library Search](/apis/tiktok/ad-library-search).
+- For details on a single ad, try [TikTok Ad Library Ad](ad-library-ad.md). For another ad search, see [TikTok Ad Library Search](ad-library-search.md).
 
 ### Pricing
 

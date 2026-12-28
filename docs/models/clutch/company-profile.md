@@ -172,10 +172,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `slug` from the results of [Clutch Search Companies](/apis/clutch/search-companies).
+- Get the `slug` from the results of [Clutch Search Companies](search-companies.md).
 - All values in `data.details` are display text, not numbers. Parse them yourself if you need numeric values.
-- Call [Clutch Company Reviews](/apis/clutch/company-reviews) for client reviews, or [Clutch Company Portfolio](/apis/clutch/company-portfolio) for past work, using the same company.
-- Call [Clutch Company Locations](/apis/clutch/company-locations) to see the full list of offices instead of the shortened `data.details.locations` value.
+- Call [Clutch Company Reviews](company-reviews.md) for client reviews, or [Clutch Company Portfolio](company-portfolio.md) for past work, using the same company.
+- Call [Clutch Company Locations](company-locations.md) to see the full list of offices instead of the shortened `data.details.locations` value.
 
 ### Pricing
 

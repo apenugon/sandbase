@@ -239,7 +239,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The url parameter must be a canonical YouTube URL (such as https://www.youtube.com/watch?v=...); shortened links are not accepted.
 - The content_type parameter accepts 'data' (default), 'comments', or 'transcript' to dictate the contents of the response payload.
 - Pagination is not resolved automatically; pass the returned pagination_token in subsequent requests to retrieve additional comment pages.
-- To obtain video URLs from a specific channel, use [influencers-club/youtube-creator-posts](/apis/influencers-club/youtube-creator-posts).
+- To obtain video URLs from a specific channel, use [influencers-club/youtube-creator-posts](youtube-creator-posts.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

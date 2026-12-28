@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepted URL formats include standard watch links (watch?v=), /shorts/, /live/, /post/, and youtu.be/ links; non-standard short links are not supported.
 - Queries only search pre-indexed records; unindexed URLs return an empty results list and do not initiate automatic background ingestion.
 - Each request returns at most one record in the results array with limit capped at 1.
-- To discover posts using broader criteria rather than a direct URL, refer to [oriane/youtube-posts-search](/apis/oriane/youtube-posts-search) or look up channel metadata via [oriane/youtube-profile-lookup](/apis/oriane/youtube-profile-lookup).
+- To discover posts using broader criteria rather than a direct URL, refer to [oriane/youtube-posts-search](youtube-posts-search.md) or look up channel metadata via [oriane/youtube-profile-lookup](youtube-profile-lookup.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

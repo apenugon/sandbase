@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `limit` to control how many competitors come back, up to 100.
 - Compare `items_count` with `total_count` to see how many more competitors exist than the response returned.
-- Pass a competitor's `target` value from the results into [Domain Intersection](/apis/dataforseo/v3/backlinks/domain_intersection/live) to see the shared linking sources.
-- Use [Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live) to get overall link totals for a competitor domain.
+- Pass a competitor's `target` value from the results into [Domain Intersection](../domain_intersection/live.md) to see the shared linking sources.
+- Use [Backlinks Summary](../summary/live.md) to get overall link totals for a competitor domain.
 
 ### Pricing
 
@@ -193,9 +193,9 @@ Billed at the actual cost of each call, about $0.02418 for the request above. Fa
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/backlinks/competitors/live.json`](../../../../../../catalog/models/dataforseo/v3/backlinks/competitors/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/backlinks/competitors/live

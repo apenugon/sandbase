@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is 1-based and restricted to a maximum of 19 pages (665 listings); apply tighter price ranges or categories to access listings beyond this ceiling.
 - Requests must provide at least one filter (`query`, `category_id`, or a location) and must not mix multiple location types (`city`, `department`, `region_id`, `zipcode`, or coordinate radius).
 - Unsupported or misconfigured filters return an error response rather than broadening the query.
-- Full listing descriptions are not included in search results and must be retrieved using [leboncoin/listing](/apis/leboncoin/listing).
+- Full listing descriptions are not included in search results and must be retrieved using [leboncoin/listing](listing.md).
 - Data comes from Leboncoin and is returned as the source publishes it.
 
 ### Pricing

@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query searches strictly across English document titles in the Cellar full-text index rather than the document body.
 - Pagination is handled via `offset` and `limit`, with `next_offset` returning `null` when the final page is reached.
 - You can pass a raw EUR-Lex search URL via the `url` parameter instead of `query`, provided it uses text terms rather than saved `qid` queries.
-- To retrieve the complete text of any discovered document using its CELEX identifier, query [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
+- To retrieve the complete text of any discovered document using its CELEX identifier, query [eur-lex/law-act-text](law-act-text.md).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

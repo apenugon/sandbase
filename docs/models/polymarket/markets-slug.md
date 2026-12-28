@@ -166,9 +166,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take the `slug` from a Polymarket market URL, or from the `slug` field in results of [Polymarket List markets](/apis/polymarket/markets) or [Polymarket Search markets, events, and profiles](/apis/polymarket/public-search).
+- Take the `slug` from a Polymarket market URL, or from the `slug` field in results of [Polymarket List markets](markets.md) or [Polymarket Search markets, events, and profiles](public-search.md).
 - Set `include_tag` to `true` to ask for tag data. The example request did not use it.
-- To look up a market by its numeric `id` instead, call [Polymarket Get market by id](/apis/polymarket/markets-by-id).
+- To look up a market by its numeric `id` instead, call [Polymarket Get market by id](markets-by-id.md).
 - Timestamps use ISO 8601 format in UTC, for example `2025-07-03T20:36:33Z`.
 
 ### Pricing

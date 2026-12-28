@@ -220,7 +220,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For patent searches, `search_by` accepts `patentNumber`, `applicationNumber` (digits only, no slashes), or `publicationNumber` (e.g., US20190069740A1; raw digits automatically receive US prefix and A1 suffix).
 - For trademark queries, set `kind` to trademark and `search_by` to either `serialNumber` or `registrationNumber`.
 - Results paginate via the `page` and `rows_per_page` query parameters, with next available page indicated by `next_page`.
-- To look up the underlying patent publication or full patent details, pair this with [uspto/patent-document](/apis/uspto/patent-document).
+- To look up the underlying patent publication or full patent details, pair this with [uspto/patent-document](patent-document.md).
 - Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing

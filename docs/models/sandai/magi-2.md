@@ -256,7 +256,7 @@ All three APIs run this model and make the same video at the same price.
 | Result | `GET /v1/run/{id}`, then `outputs[0].url` | `GET /api/v3/contents/generations/tasks/{id}`, then `content.video_url` | `GET /v2/generations/{id}`, then `output.videoUrl` |
 | Best for | New integrations and apps that call other SandBase models | Code already written for Sand AI's Ark API or the Ark SDK | Code already written for Sand AI's native API |
 | Price | $0.08 per second | $0.08 per second | $0.08 per second |
-This model runs on one provider. If you need a switch to another provider when one is unavailable, call the per-mode models on `/v1/run`: [Text to Video](/models/sandai/magi-2/text-to-video), [Image to Video](/models/sandai/magi-2/image-to-video), [Reference to Video](/models/sandai/magi-2/reference-to-video). [Compare the APIs on the MAGI-2 page](/models/magi-2).
+This model runs on one provider. If you need a switch to another provider when one is unavailable, call the per-mode models on `/v1/run`: [Text to Video](magi-2/text-to-video.md), [Image to Video](magi-2/image-to-video.md), [Reference to Video](magi-2/reference-to-video.md). [Compare the APIs on the MAGI-2 page](magi-2.md).
 ### See what MAGI-2 can do
 - [MAGI-2 videos from X](https://www.sandbase.ai/lab/ai-videos/magi-2): the most-liked MAGI-2 clips, credited to the people who made them. Short films, ads and anime.
 - Open a SandBase API model page above to see its examples.

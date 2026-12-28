@@ -224,10 +224,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass either `user_id` (numeric) or `sec_user_id` (letters, numbers, dashes). To find them from a username, call [TikTok User ID by Username](/apis/tiktok/app-v3/user-id-and-sec-user-id-by-username).
+- Pass either `user_id` (numeric) or `sec_user_id` (letters, numbers, dashes). To find them from a username, call [TikTok User ID by Username](user-id-and-sec-user-id-by-username.md).
 - Set `count` to 20 or less. For the first page, send `min_time` as `0` and `page_token` as an empty string.
 - For the next page, send the `min_time` and `page_token` values returned by the previous call.
-- To see who the account follows, call [TikTok User Following List](/apis/tiktok/app-v3/user-following-list).
+- To see who the account follows, call [TikTok User Following List](user-following-list.md).
 
 ### Pricing
 
@@ -235,9 +235,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/user-follower-list.json`](../../../../catalog/models/tiktok/app-v3/user-follower-list.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/user-follower-list

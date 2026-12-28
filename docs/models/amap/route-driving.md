@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Coordinates must be formatted as `longitude,latitude` using China's GCJ-02 coordinate system, not standard WGS-84.
 - The `strategy` parameter accepts numeric codes to balance routing tradeoffs: 0 for fastest, 1 for cheapest, 2 for shortest, 3 for avoiding highways, and 4 for avoiding congestion.
-- For alternative transportation modes over the same coordinates, see [amap/route-transit](/apis/amap/route-transit), [amap/route-cycling](/apis/amap/route-cycling), and [amap/route-walking](/apis/amap/route-walking).
+- For alternative transportation modes over the same coordinates, see [amap/route-transit](route-transit.md), [amap/route-cycling](route-cycling.md), and [amap/route-walking](route-walking.md).
 - Data comes from AMap and is returned as the source publishes it.
 
 ### Pricing

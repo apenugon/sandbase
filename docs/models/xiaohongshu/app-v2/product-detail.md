@@ -330,10 +330,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take `sku_id` from a product search result. [Xiaohongshu (RED) Product Search](/apis/xiaohongshu/app-v2/search-products) is a good starting point.
+- Take `sku_id` from a product search result. [Xiaohongshu (RED) Product Search](search-products.md) is a good starting point.
 - SKU IDs are 24-character hex strings. Variants of one product have close but different IDs.
 - `source` and `pre_page` both default to `mall_search` and can be left out.
-- For reviews of the same product, call [Xiaohongshu (RED) Product Reviews](/apis/xiaohongshu/app-v2/product-reviews).
+- For reviews of the same product, call [Xiaohongshu (RED) Product Reviews](product-reviews.md).
 
 ### Pricing
 
@@ -341,9 +341,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
-- [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
-- [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail): Returns detailed information for a Xiaohongshu image note.
+- [Xiaohongshu (RED) Creator Hot Inspiration Feed](creator-hot-inspiration-feed.md): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
+- [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Image Note Details](image-note-detail.md): Returns detailed information for a Xiaohongshu image note.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/product-detail.json`](../../../../catalog/models/xiaohongshu/app-v2/product-detail.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/product-detail

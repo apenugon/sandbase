@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Obtain the required `business_id` using [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses) or [georgia-sos/get-business](/apis/georgia-sos/get-business).
+- Obtain the required `business_id` using [georgia-sos/search-businesses](search-businesses.md) or [georgia-sos/get-business](get-business.md).
 - Results return up to 25 records per page, sorted in ascending chronological order (oldest filings first).
 - The API reports whether a document link exists via `has_document_link`, but does not download or return the underlying file contents.
 - Providing an unknown or invalid `business_id` results in a not found response.

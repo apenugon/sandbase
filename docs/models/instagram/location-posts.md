@@ -167,10 +167,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `locationId` from [Instagram Location Search](/apis/instagram/search-locations).
+- Get `locationId` from [Instagram Location Search](search-locations.md).
 - For the next page, send the `data.nextCursor` value as `cursor` with the same `locationId` and `sort`.
 - `sort` accepts `ranked` (the default) or `recent`.
-- To read a single post in full, pass its link or ID to [Instagram Post Details](/apis/instagram/post-detail).
+- To read a single post in full, pass its link or ID to [Instagram Post Details](post-detail.md).
 
 ### Pricing
 

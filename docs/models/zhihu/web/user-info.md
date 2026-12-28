@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `user_url_token` from the end of a Zhihu profile URL, such as `ming-he-43-93` in `zhihu.com/people/ming-he-43-93`.
 - `ip_info` can return a placeholder text when the location is not known.
-- To list this user's content, call [Zhihu User Answers](/apis/zhihu/web/user-answers) or [Zhihu User Articles](/apis/zhihu/web/user-articles) with the same token.
-- To see who this user follows or who follows them, use [Zhihu User Followees](/apis/zhihu/web/user-followees).
+- To list this user's content, call [Zhihu User Answers](user-answers.md) or [Zhihu User Articles](user-articles.md) with the same token.
+- To see who this user follows or who follows them, use [Zhihu User Followees](user-followees.md).
 
 ### Pricing
 
@@ -171,9 +171,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/user-info.json`](../../../../catalog/models/zhihu/web/user-info.json) · Store page: https://www.sandbase.ai/model/zhihu/web/user-info

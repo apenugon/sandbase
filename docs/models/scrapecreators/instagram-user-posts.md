@@ -379,8 +379,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the returned next_max_id value into subsequent requests to paginate through older profile posts until more_available returns false.
 - Setting trim to true returns a reduced payload with fewer nested metadata fields.
-- To retrieve individual conversation threads for a post code, use [Instagram Post Comments](/apis/scrapecreators/instagram-post-comments).
-- To fetch short-form video timelines specifically, use [Instagram User Reels](/apis/scrapecreators/instagram-user-reels).
+- To retrieve individual conversation threads for a post code, use [Instagram Post Comments](instagram-post-comments.md).
+- To fetch short-form video timelines specifically, use [Instagram User Reels](instagram-user-reels.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

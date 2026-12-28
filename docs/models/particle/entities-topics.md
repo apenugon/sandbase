@@ -97,7 +97,7 @@ This API navigates the podcast topic taxonomy tree one level at a time, returnin
 ### Use cases
 
 - Retrieve top-level taxonomy roots to populate a primary category selection menu.
-- Look up topic IDs required to filter show listings in [particle/podcasts-search](/apis/particle/podcasts-search) or [particle/podcasts-list](/apis/particle/podcasts-list).
+- Look up topic IDs required to filter show listings in [particle/podcasts-search](podcasts-search.md) or [particle/podcasts-list](podcasts-list.md).
 - Traverse down into subcategories by querying child topics using a parent's topic ID.
 - Obtain topic IDs to filter guest profiles and appearances in guest-related search endpoints.
 
@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To retrieve root topics, leave `parent_id` empty; to drill down, pass a topic ID, slug, or path hash to `parent_id`.
 - Pagination uses the opaque `cursor` parameter; pass the same filter arguments alongside the cursor when requesting the next page.
-- The returned topic `id` strings can be used directly in endpoints like [particle/podcasts-search](/apis/particle/podcasts-search) and [particle/podcasts-list](/apis/particle/podcasts-list).
+- The returned topic `id` strings can be used directly in endpoints like [particle/podcasts-search](podcasts-search.md) and [particle/podcasts-list](podcasts-list.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

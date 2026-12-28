@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `wrapped_asset_id` parameter is case-insensitive, accepts alphanumeric values up to 20 characters, and only supports assets officially wrapped by Coinbase (such as CBETH).
 - Requesting an unsupported or non-wrapped asset ID will result in a not found error.
-- To retrieve market pricing or trading volume for the wrapped asset against other currencies, use [coinbase-exchange/get-ticker](/apis/coinbase-exchange/get-ticker) or [coinbase-exchange/get-product](/apis/coinbase-exchange/get-product).
+- To retrieve market pricing or trading volume for the wrapped asset against other currencies, use [coinbase-exchange/get-ticker](get-ticker.md) or [coinbase-exchange/get-product](get-product.md).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

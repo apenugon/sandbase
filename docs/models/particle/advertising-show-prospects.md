@@ -180,8 +180,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `id` parameter accepts a Particle ID, an Apple collection ID, or a podcast slug taken directly from previous API responses; hand-crafted slugs will return a 404 error.
 - Pagination is handled using the opaque `cursor` string and `has_more` flag; subsequent requests must supply the cursor alongside identical filter parameters.
-- Use the `include` parameter to fetch decision-maker contacts or to list the specific related shows running each sponsor, which can also be inspected via [particle/podcasts-show-related](/apis/particle/podcasts-show-related).
-- To review existing sponsors already running on the show, query [particle/advertising-show-sponsors](/apis/particle/advertising-show-sponsors).
+- Use the `include` parameter to fetch decision-maker contacts or to list the specific related shows running each sponsor, which can also be inspected via [particle/podcasts-show-related](podcasts-show-related.md).
+- To review existing sponsors already running on the show, query [particle/advertising-show-sponsors](advertising-show-sponsors.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

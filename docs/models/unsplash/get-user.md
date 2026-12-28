@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `username` parameter accepts a raw handle (e.g., `timmossholder`), an `@`-prefixed handle (`@timmossholder`), or a complete profile URL (`https://unsplash.com/@timmossholder`).
 - This endpoint returns aggregate content metrics only; it does not return photo lists or image assets directly.
-- To inspect individual images created by a user, retrieve the specific image ID and query [unsplash/get-photo](/apis/unsplash/get-photo).
+- To inspect individual images created by a user, retrieve the specific image ID and query [unsplash/get-photo](get-photo.md).
 - Data comes from Unsplash and is returned as the source publishes it.
 
 ### Pricing

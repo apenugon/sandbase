@@ -181,8 +181,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send all targets in one `targets` array instead of making one call per target.
 - Read the counts from `tasks[].result[].items[]`. Match each row to your input by `target`.
-- For referring domain counts instead of backlink counts, call [DataForSEO Backlinks Bulk Referring Domain Counts](/apis/dataforseo/v3/backlinks/bulk_referring_domains/live).
-- For rank values or spam scores on the same targets, use [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live) or [DataForSEO Backlinks Bulk Spam Score](/apis/dataforseo/v3/backlinks/bulk_spam_score/live).
+- For referring domain counts instead of backlink counts, call [DataForSEO Backlinks Bulk Referring Domain Counts](../bulk_referring_domains/live.md).
+- For rank values or spam scores on the same targets, use [DataForSEO Backlinks Bulk Ranks](../bulk_ranks/live.md) or [DataForSEO Backlinks Bulk Spam Score](../bulk_spam_score/live.md).
 
 ### Pricing
 

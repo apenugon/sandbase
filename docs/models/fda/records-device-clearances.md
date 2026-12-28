@@ -201,7 +201,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `query` and `record_id` parameters are mutually exclusive; omitting both returns default dataset order.
 - Do not URL-encode the `query` parameter or use '+' as a space; use explicit whitespace around boolean operators like 'AND', 'OR', and 'TO'.
 - Pagination uses `limit` and `skip`, with `next_skip` in the response body indicating the offset for the next page.
-- For high-risk devices approved through premarket approvals rather than 510(k) clearance, use [fda/devices-pma-approvals](/apis/fda/devices-pma-approvals).
+- For high-risk devices approved through premarket approvals rather than 510(k) clearance, use [fda/devices-pma-approvals](devices-pma-approvals.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

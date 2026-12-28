@@ -217,8 +217,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - This endpoint does not support pagination parameters; `has_more` and `total_hits` simply indicate additional matches exist on Kickstarter.
-- To access full paginated discovery or apply filters, use [kickstarter/search-projects](/apis/kickstarter/search-projects) with the same search term.
-- To fetch complete details for an individual project found in the suggestions, pass the project ID or slug to [kickstarter/get-project](/apis/kickstarter/get-project).
+- To access full paginated discovery or apply filters, use [kickstarter/search-projects](search-projects.md) with the same search term.
+- To fetch complete details for an individual project found in the suggestions, pass the project ID or slug to [kickstarter/get-project](get-project.md).
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

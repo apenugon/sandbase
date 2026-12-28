@@ -194,10 +194,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Set `symbol` to the ticker. Use [Nasdaq Search Symbols](/apis/nasdaq/search-symbols) to find a ticker.
+- Set `symbol` to the ticker. Use [Nasdaq Search Symbols](search-symbols.md) to find a ticker.
 - Use `asset_class` (`stocks`, `etf`, or `mutualfunds`) to say what kind of asset the symbol is. It is optional.
 - All values are strings, including numbers and dates. Dates use `MM/DD/YYYY`.
-- For price data, call [Nasdaq Stock Quote](/apis/nasdaq/stock-quote) next.
+- For price data, call [Nasdaq Stock Quote](stock-quote.md) next.
 
 ### Pricing
 

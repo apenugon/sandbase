@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `tag_group_id` to one of `freq`, `gen`, `geo`, `geot`, `rls`, `seas` or `src` to return only one type of tag.
 - Page through results with `limit` (1 to 1000) and `offset`, and compare against `count` to know when to stop.
 - Results sort by `series_count` ascending by default. Set `order_by` to `popularity` and `sort_order` to `desc` to see the most popular tags first.
-- Use [FRED Search Series](/apis/fred/series-search) to list the series that match the tags you choose.
+- Use [FRED Search Series](series-search.md) to list the series that match the tags you choose.
 
 ### Pricing
 

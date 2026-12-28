@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `kolId` from [Douyin XingTu KOL ID by User ID](/apis/douyin/xingtu/xingtu-kolid-by-uid), [Douyin XingTu kolId Lookup](/apis/douyin/xingtu/xingtu-kolid-by-sec-user-id) or [Douyin XingTu KOL ID by Unique ID](/apis/douyin/xingtu/xingtu-kolid-by-unique-id).
+- Get `kolId` from [Douyin XingTu KOL ID by User ID](xingtu-kolid-by-uid.md), [Douyin XingTu kolId Lookup](xingtu-kolid-by-sec-user-id.md) or [Douyin XingTu KOL ID by Unique ID](xingtu-kolid-by-unique-id.md).
 - The `description` text can cover buckets that are not in `distribution_list`. In the sample, the age description says 18 to 23 is the largest group, but the list shows other ranges.
 - Match blocks by `type_display` or `type`, not by array position.
 
@@ -173,9 +173,9 @@ $0.02 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Douyin Xingtu Author Hot Comment Keywords](/apis/douyin/xingtu/author-content-hot-comment-keywords-v1): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
-- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](/apis/douyin/xingtu/author-hot-comment-tokens-v1): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
-- [Douyin XingTu KOL Profile](/apis/douyin/xingtu/kol-base-info-v1): Get the XingTu (Douyin creator marketplace) profile of a KOL: followers, location, category tags, online status and available collaboration types.
+- [Douyin Xingtu Author Hot Comment Keywords](author-content-hot-comment-keywords-v1.md): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](author-hot-comment-tokens-v1.md): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
+- [Douyin XingTu KOL Profile](kol-base-info-v1.md): Get the XingTu (Douyin creator marketplace) profile of a KOL: followers, location, category tags, online status and available collaboration types.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu/kol-audience-portrait-v1.json`](../../../../catalog/models/douyin/xingtu/kol-audience-portrait-v1.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu/kol-audience-portrait-v1

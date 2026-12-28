@@ -175,10 +175,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `user_id` from the [Toutiao Profile User ID](/apis/toutiao/app/user-id) API, which takes a profile link.
+- Get `user_id` from the [Toutiao Profile User ID](user-id.md) API, which takes a profile link.
 - `data.user_id` comes back as a number, while the request sends `user_id` as a string.
 - A profile can return zero counts and empty text fields. Check `data.name` and `data.followers_count` before you treat the account as populated.
-- To read the content of an account, call the feed path in `data.top_tab[].url`. For single posts, use [Toutiao Article Details (App)](/apis/toutiao/app/article-info).
+- To read the content of an account, call the feed path in `data.top_tab[].url`. For single posts, use [Toutiao Article Details (App)](article-info.md).
 
 ### Pricing
 
@@ -186,9 +186,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Get information of specified article](/apis/toutiao/app/article-info): Get information of specified post.
-- [Get comments of specified post](/apis/toutiao/app/comments): Get comments of specified post.
-- [Get user_id from user profile](/apis/toutiao/app/user-id): Get user_id from user profile.
+- [Get information of specified article](article-info.md): Get information of specified post.
+- [Get comments of specified post](comments.md): Get comments of specified post.
+- [Get user_id from user profile](user-id.md): Get user_id from user profile.
 
 ---
 Machine-readable: [`catalog/models/toutiao/app/user-info.json`](../../../../catalog/models/toutiao/app/user-info.json) · Store page: https://www.sandbase.ai/model/toutiao/app/user-info

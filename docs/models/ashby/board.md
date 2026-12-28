@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Requests must include exactly one lookup parameter: either `board` (the slug or URL path segment) or `url` (the full board address).
-- Team names returned in `teams[].name` match the department filter names accepted by [ashby/jobs](/apis/ashby/jobs).
+- Team names returned in `teams[].name` match the department filter names accepted by [ashby/jobs](jobs.md).
 - The `parent_id` field within the `teams` array allows reconstructing the employer's nested departmental tree.
 - Data comes from Ashby and is returned as the source publishes it.
 

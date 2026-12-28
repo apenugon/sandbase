@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the map center in `location_coordinate` as `latitude,longitude,zoom`, for example `40.7128,-74.0060,14z`.
 - The response echoes the search in `tasks[].data` and `tasks[].result[]`, including `keyword`, `language_code` and a numeric `location_code`.
 - `tasks[].result[].datetime` is a UTC timestamp such as `2026-11-03 08:29:30 +00:00`.
-- Use the `cid` of a listing with [DataForSEO Google Business Listing Info](/apis/dataforseo/v3/business_data/google/my_business_info/live/advanced) to get more detail on one business.
+- Use the `cid` of a listing with [DataForSEO Google Business Listing Info](../../../../business_data/google/my_business_info/live/advanced.md) to get more detail on one business.
 
 ### Pricing
 
@@ -221,9 +221,9 @@ Billed at the actual cost of each call, about $0.002 for the request above. Fail
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/serp/google/maps/live/advanced.json`](../../../../../../../../catalog/models/dataforseo/v3/serp/google/maps/live/advanced.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/serp/google/maps/live/advanced

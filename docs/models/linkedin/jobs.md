@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each call returns a full page of up to 25 jobs. The `limit` parameter is ignored, so the sample request with `limit` set to 3 still returns a full page.
 - For the next page, send the same request with `cursor` set to the `nextCursor` value from the last response.
 - Fields such as `descriptionText`, `company.description` and `benefits` appear only on some listings, and `experienceLevel` can be empty.
-- To get one job in more detail, use [LinkedIn Job Details](/apis/linkedin/web-v2/job-detail). For the hiring company, use [LinkedIn Company](/apis/linkedin/company).
+- To get one job in more detail, use [LinkedIn Job Details](web-v2/job-detail.md). For the hiring company, use [LinkedIn Company](company.md).
 
 ### Pricing
 

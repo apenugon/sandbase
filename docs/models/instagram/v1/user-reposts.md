@@ -165,9 +165,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To get `user_id`, call [Instagram User Info by Username](/apis/instagram/v1/user-info-by-username) with a handle and read the account ID from the result.
+- To get `user_id`, call [Instagram User Info by Username](user-info-by-username.md) with a handle and read the account ID from the result.
 - Omit `max_id` on the first call. While `more_available` is `true`, pass `next_max_id` as `max_id` to get the next page.
-- Use the `code` value with [Instagram Post Details by ID](/apis/instagram/v1/post-by-id) or the post-by-URL APIs to look up a single item in more detail.
+- Use the `code` value with [Instagram Post Details by ID](post-by-id.md) or the post-by-URL APIs to look up a single item in more detail.
 
 ### Pricing
 
@@ -175,9 +175,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/user-reposts.json`](../../../../catalog/models/instagram/v1/user-reposts.json) · Store page: https://www.sandbase.ai/model/instagram/v1/user-reposts

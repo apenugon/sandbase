@@ -165,8 +165,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `product_id` parameter is case-insensitive, but must match the pattern `^[A-Za-z0-9]{1,20}-[A-Za-z0-9]{1,20}$`.
 - Invalid or non-existent trading pair IDs return a `not_found` error response.
-- To view every trading pair currently supported by the exchange, use [coinbase-exchange/list-products](/apis/coinbase-exchange/list-products).
-- Once tick precision is validated, live market pricing can be fetched using [coinbase-exchange/get-ticker](/apis/coinbase-exchange/get-ticker).
+- To view every trading pair currently supported by the exchange, use [coinbase-exchange/list-products](list-products.md).
+- Once tick precision is validated, live market pricing can be fetched using [coinbase-exchange/get-ticker](get-ticker.md).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

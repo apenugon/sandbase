@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `categoryId` from the `node` query parameter of an Amazon category URL.
 - Set `page` to get more results. It starts at 1 by default.
-- To get full data for one item, pass its `asin` to [Amazon Product Details](/apis/amazon/product-detail).
+- To get full data for one item, pass its `asin` to [Amazon Product Details](product-detail.md).
 
 ### Pricing
 

@@ -208,9 +208,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response is a JSON array. The note data sits in `note_list[]`, and the author sits in `user`.
-- `comment_list` is empty in this response. Call [Xiaohongshu Note Comments](/apis/xiaohongshu/note-comment) to read the comments on a note.
-- For notes that contain images or video, you can also try [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail) or [Xiaohongshu (RED) Video Note Detail](/apis/xiaohongshu/app-v2/video-note-detail).
-- Use `user.id` with [Xiaohongshu (RED) User Posted Notes](/apis/xiaohongshu/app-v2/user-posted-notes) to list the author's other notes.
+- `comment_list` is empty in this response. Call [Xiaohongshu Note Comments](note-comment.md) to read the comments on a note.
+- For notes that contain images or video, you can also try [Xiaohongshu (RED) Image Note Details](app-v2/image-note-detail.md) or [Xiaohongshu (RED) Video Note Detail](app-v2/video-note-detail.md).
+- Use `user.id` with [Xiaohongshu (RED) User Posted Notes](app-v2/user-posted-notes.md) to list the author's other notes.
 
 ### Pricing
 

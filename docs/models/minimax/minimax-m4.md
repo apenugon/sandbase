@@ -197,8 +197,8 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [MiniMax M3.1 Flash](/models/minimax/minimax-m3.1-flash): MiniMax's faster, much cheaper tier with the same 1M context and effort levels
-- [MiniMax M3](/models/minimax/minimax-m3): the previous flagship, which can switch thinking off for low-latency calls
+- [MiniMax M3.1 Flash](minimax-m3.1-flash.md): MiniMax's faster, much cheaper tier with the same 1M context and effort levels
+- [MiniMax M3](minimax-m3.md): the previous flagship, which can switch thinking off for low-latency calls
 
 ---
 Machine-readable: [`catalog/models/minimax/minimax-m4.json`](../../../catalog/models/minimax/minimax-m4.json) · Store page: https://www.sandbase.ai/model/minimax/minimax-m4

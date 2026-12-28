@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Get `item_id` from a TikTok video sharing link or from TikTok Studio. It is a numeric string such as `7350810998023949599`.
 - Each keyword in the response holds a short list of comments, not every comment on the video.
-- To see views, likes and other metrics for the same video, call [TikTok Video Metrics](/apis/tiktok/analytics/video-metrics).
+- To see views, likes and other metrics for the same video, call [TikTok Video Metrics](video-metrics.md).
 
 ### Pricing
 
@@ -182,9 +182,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Creator Info and Milestones](/apis/tiktok/analytics/creator-info-and-milestones): Returns creator details and milestone history for a specified TikTok account.
-- [Detect fake views in video](/apis/tiktok/analytics/detect-fake-views): Check whether a TikTok video has fake views.
-- [TikTok Video Metrics](/apis/tiktok/analytics/video-metrics): Retrieve detailed analytics for TikTok videos, including total views, likes, comments, favorites, and 14-day daily performance trends using a video identifier.
+- [TikTok Creator Info and Milestones](creator-info-and-milestones.md): Returns creator details and milestone history for a specified TikTok account.
+- [Detect fake views in video](detect-fake-views.md): Check whether a TikTok video has fake views.
+- [TikTok Video Metrics](video-metrics.md): Retrieve detailed analytics for TikTok videos, including total views, likes, comments, favorites, and 14-day daily performance trends using a video identifier.
 
 ---
 Machine-readable: [`catalog/models/tiktok/analytics/comment-keywords.json`](../../../../catalog/models/tiktok/analytics/comment-keywords.json) · Store page: https://www.sandbase.ai/model/tiktok/analytics/comment-keywords

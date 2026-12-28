@@ -177,8 +177,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request has no parameters. Send `{}` as the body.
 - `realtime` holds the ranked list. `hotgov` and `hotgovs` hold the pinned topic, which does not appear in `realtime`.
-- For a list with a search link for each topic, call [Weibo Hot Search List](/apis/weibo/web-v2/hot-search-summary).
-- To read posts about a trending keyword, pass it to [Weibo Real-Time Search](/apis/weibo/web-v2/realtime-search) or [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search).
+- For a list with a search link for each topic, call [Weibo Hot Search List](hot-search-summary.md).
+- To read posts about a trending keyword, pass it to [Weibo Real-Time Search](realtime-search.md) or [Weibo Advanced Search](advanced-search.md).
 
 ### Pricing
 
@@ -186,9 +186,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo Hot Search List](/apis/weibo/web-v2/hot-search-summary): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
-- [Weibo Post Comments](/apis/weibo/web-v2/post-comments): Get the first-level comments on a Weibo post: comment text, author, time, likes and reply counts, with cursor pagination.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo Hot Search List](hot-search-summary.md): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
+- [Weibo Post Comments](post-comments.md): Get the first-level comments on a Weibo post: comment text, author, time, likes and reply counts, with cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/hot-search.json`](../../../../catalog/models/weibo/web-v2/hot-search.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/hot-search

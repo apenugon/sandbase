@@ -237,7 +237,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled via next_cursor, which should be passed into the cursor parameter on subsequent requests; default page size is 24 items.
 - Passing an explicit sketchfab.com URL into the url parameter auto-populates query filters, but explicit body parameters override values found in the URL.
-- Actual model file archives require authenticated user downloads, so direct download download URLs are not provided in this search endpoint; use [sketchfab/get-model](/apis/sketchfab/get-model) to inspect specific asset details.
+- Actual model file archives require authenticated user downloads, so direct download download URLs are not provided in this search endpoint; use [sketchfab/get-model](get-model.md) to inspect specific asset details.
 - Data comes from Sketchfab and is returned as the source publishes it.
 
 ### Pricing

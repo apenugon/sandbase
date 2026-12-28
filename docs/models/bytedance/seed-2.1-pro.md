@@ -196,9 +196,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-5.5](/models/openai/gpt-5.5): the frontier model ByteDance compares against most, ahead of Seed2.1 Pro on Terminal Bench 2.1 but behind on GDPVal and MCP-Atlas
-- [Claude Opus 4.7](/models/anthropic/claude-opus-4.7): the coding reference ByteDance uses in its blind TRAE comparison, still ahead on long-horizon code benchmarks
-- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): another Chinese flagship with a 1M-token context served on Volcano Engine Ark
+- [GPT-5.5](../openai/gpt-5.5.md): the frontier model ByteDance compares against most, ahead of Seed2.1 Pro on Terminal Bench 2.1 but behind on GDPVal and MCP-Atlas
+- [Claude Opus 4.7](../anthropic/claude-opus-4.7.md): the coding reference ByteDance uses in its blind TRAE comparison, still ahead on long-horizon code benchmarks
+- [DeepSeek V4 Pro](../deepseek/deepseek-v4-pro.md): another Chinese flagship with a 1M-token context served on Volcano Engine Ark
 
 ---
 Machine-readable: [`catalog/models/bytedance/seed-2.1-pro.json`](../../../catalog/models/bytedance/seed-2.1-pro.json) · Store page: https://www.sandbase.ai/model/bytedance/seed-2.1-pro

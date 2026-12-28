@@ -180,8 +180,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The required `id` parameter accepts a unique internal ID, domain name (e.g., `nvidia.com`), or company slug (e.g., `nvidia`).
-- This endpoint returns static entity data; to view ad spend and podcast campaign footprints, use [particle/advertising-company-overview](/apis/particle/advertising-company-overview).
-- To find an entity's slug or ID starting from free text, use [particle/companies-search](/apis/particle/companies-search).
+- This endpoint returns static entity data; to view ad spend and podcast campaign footprints, use [particle/advertising-company-overview](advertising-company-overview.md).
+- To find an entity's slug or ID starting from free text, use [particle/companies-search](companies-search.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

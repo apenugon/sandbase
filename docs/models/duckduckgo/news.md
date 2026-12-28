@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the search term in `q`. This is the only parameter and it is required.
 - The `date` field is relative text, not a timestamp, so store the fetch time if you need to date articles later.
-- For general web results instead of news, use [DuckDuckGo Search](/apis/duckduckgo/search).
+- For general web results instead of news, use [DuckDuckGo Search](search.md).
 
 ### Pricing
 

@@ -179,10 +179,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find a `category_id` with [FRED category](/apis/fred/category) or [FRED Get Category Children](/apis/fred/category-children).
+- Find a `category_id` with [FRED category](category.md) or [FRED Get Category Children](category-children.md).
 - The default sort is `series_count` ascending. Set `sort_order` to `desc` to see the most used tags first.
 - Page through large results with `limit` (1 to 1000) and `offset`, and compare against `count`.
-- To see tags that co-occur with chosen tags in a category, call [FRED Get Category Related Tags](/apis/fred/category-related-tags).
+- To see tags that co-occur with chosen tags in a category, call [FRED Get Category Related Tags](category-related-tags.md).
 
 ### Pricing
 

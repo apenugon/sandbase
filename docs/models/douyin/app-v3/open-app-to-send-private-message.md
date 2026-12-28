@@ -145,8 +145,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send both `uid` and `sec_uid`. Both are required and both must belong to the same account.
-- Get the `uid` and `sec_uid` pair from a user lookup such as [Douyin User Profile (App V3)](/apis/douyin/app-v3/user-profile).
-- To link to a profile page instead of a chat, use [Douyin User Profile Share Link](/apis/douyin/app-v3/open-app-to-user-profile).
+- Get the `uid` and `sec_uid` pair from a user lookup such as [Douyin User Profile (App V3)](user-profile.md).
+- To link to a profile page instead of a chat, use [Douyin User Profile Share Link](open-app-to-user-profile.md).
 
 ### Pricing
 
@@ -154,9 +154,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/open-app-to-send-private-message.json`](../../../../catalog/models/douyin/app-v3/open-app-to-send-private-message.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/open-app-to-send-private-message

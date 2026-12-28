@@ -199,9 +199,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Step 5](/models/stepfun/step-5): the stable successor at the same price, with higher benchmark scores and 53% fewer output tokens per task
-- [Qwen3.8 Max](/models/alibaba/qwen3.8-max): StepFun says Step 5 Preview has under a quarter of its total and a third of its active parameters
-- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): another large open-weight Chinese MoE model aimed at agentic coding
+- [Step 5](step-5.md): the stable successor at the same price, with higher benchmark scores and 53% fewer output tokens per task
+- [Qwen3.8 Max](../alibaba/qwen3.8-max.md): StepFun says Step 5 Preview has under a quarter of its total and a third of its active parameters
+- [DeepSeek V4 Pro](../deepseek/deepseek-v4-pro.md): another large open-weight Chinese MoE model aimed at agentic coding
 
 ---
 Machine-readable: [`catalog/models/stepfun/step-5-preview.json`](../../../catalog/models/stepfun/step-5-preview.json) · Store page: https://www.sandbase.ai/model/stepfun/step-5-preview

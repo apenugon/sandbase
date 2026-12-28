@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Paginate through results by passing the opaque string from `cursor` into subsequent requests alongside the original filter parameters.
 - The `tier` parameter accepts a comma-separated list to filter by multiple tiers (for example, `UNSAFE,SENSITIVE`).
 - Results can be ordered using `sort` with `risk_desc`, `risk_asc`, or `recently_evaluated`.
-- For granular episode-level context or per-category explanations for a specific show, use [particle/suitability-show](/apis/particle/suitability-show).
+- For granular episode-level context or per-category explanations for a specific show, use [particle/suitability-show](suitability-show.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -177,8 +177,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `percent` and gender values are fractions between 0 and 1. For example, `0.39` means 39%.
 - City, province, interest and device labels are mostly Chinese text, as returned by the platform.
-- To find a creator's `userId`, use [Xiaohongshu Pugongying Creator Search](/apis/xiaohongshu/pgy-v2/blogger-v2).
-- For headline follower numbers, call [Xiaohongshu Pugongying Follower Summary](/apis/xiaohongshu/pgy-v2/data-v3-fans-summary). For change over time, call [Xiaohongshu Pugongying Follower Growth History](/apis/xiaohongshu/pgy-v2/user-id-fans-overall-new-history).
+- To find a creator's `userId`, use [Xiaohongshu Pugongying Creator Search](blogger-v2.md).
+- For headline follower numbers, call [Xiaohongshu Pugongying Follower Summary](data-v3-fans-summary.md). For change over time, call [Xiaohongshu Pugongying Follower Growth History](user-id-fans-overall-new-history.md).
 
 ### Pricing
 

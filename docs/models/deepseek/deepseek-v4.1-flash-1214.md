@@ -176,9 +176,9 @@ Reasoning tokens are part of `completion_tokens` and are billed at the output pr
 
 ### Related models
 
-- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): DeepSeek's larger V4 model.
-- [DeepSeek V4 Flash](/models/deepseek/deepseek-v4-flash): the previous Flash generation.
-- [DeepSeek V3](/models/deepseek/deepseek-chat): DeepSeek V3, without reasoning or image input.
+- [DeepSeek V4 Pro](deepseek-v4-pro.md): DeepSeek's larger V4 model.
+- [DeepSeek V4 Flash](deepseek-v4-flash.md): the previous Flash generation.
+- [DeepSeek V3](deepseek-chat.md): DeepSeek V3, without reasoning or image input.
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-v4.1-flash-1214.json`](../../../catalog/models/deepseek/deepseek-v4.1-flash-1214.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-v4.1-flash-1214

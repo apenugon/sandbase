@@ -149,8 +149,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the full Douyin web link in `url`, for example a `https://www.douyin.com/video/<id>` link.
 - The result sits in a list under `data`. Read the first item for the short link.
-- To turn a video link into a scannable code, call [Douyin Video Share QR Code](/apis/douyin/app-v3/generate-video-share-qrcode).
-- To get video details from a share link, call [Douyin Single Video by Share URL](/apis/douyin/app-v3/one-video-by-share-url).
+- To turn a video link into a scannable code, call [Douyin Video Share QR Code](generate-video-share-qrcode.md).
+- To get video details from a share link, call [Douyin Single Video by Share URL](one-video-by-share-url.md).
 
 ### Pricing
 
@@ -158,9 +158,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Video Share QR Code](/apis/douyin/app-v3/generate-video-share-qrcode): Returns a Douyin share QR code for a designated target.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Video Share QR Code](generate-video-share-qrcode.md): Returns a Douyin share QR code for a designated target.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/generate-short-url.json`](../../../../catalog/models/douyin/app-v3/generate-short-url.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/generate-short-url

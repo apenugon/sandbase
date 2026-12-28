@@ -179,8 +179,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Requests require either a full themoviedb.org URL in `url` or both `media_type` ('movie' or 'tv') and `tmdb_id`.
-- To retrieve high-level title overview details without full personnel lists, use [tmdb/get-title](/apis/tmdb/get-title).
-- Individual cast and crew profiles can be looked up using their `person_id` via [tmdb/get-person](/apis/tmdb/get-person).
+- To retrieve high-level title overview details without full personnel lists, use [tmdb/get-title](get-title.md).
+- Individual cast and crew profiles can be looked up using their `person_id` via [tmdb/get-person](get-person.md).
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

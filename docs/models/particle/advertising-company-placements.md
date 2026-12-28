@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `id` parameter accepts a company slug, domain name, or internal identifier.
 - Date filtering via `since` and `until` supports ISO 8601 timestamps or bare dates that cover the entire UTC day.
 - Pagination uses the opaque `cursor` string; when requesting subsequent pages, retain the original query filters alongside the cursor.
-- To inspect broader advertising activity across podcasts, see [particle/advertising-company-shows](/apis/particle/advertising-company-shows) or [particle/advertising-company-overview](/apis/particle/advertising-company-overview).
+- To inspect broader advertising activity across podcasts, see [particle/advertising-company-shows](advertising-company-shows.md) or [particle/advertising-company-overview](advertising-company-overview.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

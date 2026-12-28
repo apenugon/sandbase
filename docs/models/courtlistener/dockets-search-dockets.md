@@ -207,9 +207,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Court filters require valid CourtListener court identifiers (such as 'ca9' or 'nysd'); invalid IDs or state abbreviations return zero results. Use [courtlistener/courts-courts](/apis/courtlistener/courts-courts) to find valid IDs.
+- Court filters require valid CourtListener court identifiers (such as 'ca9' or 'nysd'); invalid IDs or state abbreviations return zero results. Use [courtlistener/courts-courts](courts-courts.md) to find valid IDs.
 - Keyless access is limited to the first 20 results; pagination via cursor is unsupported and results cannot be paginated.
-- Use the returned `docket_id` with [courtlistener/dockets-docket-entries](/apis/courtlistener/dockets-docket-entries) to retrieve specific entries and documents for a docket.
+- Use the returned `docket_id` with [courtlistener/dockets-docket-entries](dockets-docket-entries.md) to retrieve specific entries and documents for a docket.
 - Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing

@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Podcast slugs must be taken directly from API responses; constructing your own slug results in a 404 error.
 - Omitting the limit parameter returns all chart appearances across all platforms and regions.
 - Pagination is handled via an opaque cursor string, which must be submitted alongside the original filter parameters.
-- For an aggregated high-level overview rather than individual chart positions, query [particle/rankings-show-summary](/apis/particle/rankings-show-summary).
+- For an aggregated high-level overview rather than individual chart positions, query [particle/rankings-show-summary](rankings-show-summary.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

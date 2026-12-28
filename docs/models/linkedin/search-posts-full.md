@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `sort` set to `date` to order by publication date instead of relevance. `datePosted` defaults to `last-day`.
 - `limit` accepts 1 to 100 and defaults to 10. No pagination parameter exists, so one call returns one search page.
 - Attachment and poll fields appear only when the serving source returns them. Name them in `requireFields` (for example `attachmentType` or `pollOptions`) to require them, which can change the price.
-- Pass a post `url` to [LinkedIn Post](/apis/linkedin/post) for the full post, or use [LinkedIn Post Comments](/apis/linkedin/post-comments) to read its comments.
+- Pass a post `url` to [LinkedIn Post](post.md) for the full post, or use [LinkedIn Post Comments](post-comments.md) to read its comments.
 
 ### Pricing
 

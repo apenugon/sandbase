@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Supply either a `flyer_id` obtained from [flipp/list-flyers](/apis/flipp/list-flyers) or [flipp/search-deals](/apis/flipp/search-deals), or a `merchant` name together with a `postal_code`.
+- Supply either a `flyer_id` obtained from [flipp/list-flyers](list-flyers.md) or [flipp/search-deals](search-deals.md), or a `merchant` name together with a `postal_code`.
 - The `postal_code` accepts 5-digit US ZIP codes (including ZIP+4) or Canadian postal codes (such as 'M5V 2T6'), with the format selecting between US and Canadian circular catalogues.
 - Flyers expire after their promotional window ends, after which querying an outdated `flyer_id` returns no data.
 - The `limit` parameter caps the number of records returned in the `items` array, while `item_total` reflects the total items available in the circular.

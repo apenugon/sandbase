@@ -245,8 +245,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Paginate by sending meta.next_cursor back as the cursor query parameter; the value is null when on the final page.
 - When filtering by exactly one advertiser_id, meta may return a status of pending, indicating you should retry after the duration in meta.retry_after_seconds.
-- Use [upspring/ads-detail](/apis/upspring/ads-detail) to fetch complete creative assets and copy for specific ad IDs found in search results.
-- To browse newest or top-performing ads without a text search query, use [upspring/ads-browse](/apis/upspring/ads-browse).
+- Use [upspring/ads-detail](ads-detail.md) to fetch complete creative assets and copy for specific ad IDs found in search results.
+- To browse newest or top-performing ads without a text search query, use [upspring/ads-browse](ads-browse.md).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

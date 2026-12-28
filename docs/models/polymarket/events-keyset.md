@@ -245,8 +245,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy `next_cursor` from the response into `after_cursor` to get the next page. Do not send `offset`, which returns a 422 error.
 - `limit` accepts 1 to 100 and defaults to 20.
-- To fetch one event, use [Polymarket Get event by slug](/apis/polymarket/events-slug) or [Polymarket Get event by id](/apis/polymarket/events-by-id).
-- For offset-style paging, use [Polymarket List events](/apis/polymarket/events).
+- To fetch one event, use [Polymarket Get event by slug](events-slug.md) or [Polymarket Get event by id](events-by-id.md).
+- For offset-style paging, use [Polymarket List events](events.md).
 
 ### Pricing
 

@@ -103,7 +103,7 @@ The IKEA Availability API returns store-level stock quantities, restock schedule
 - Check real-time in-store stock levels and physical inventory counts across regional retail locations.
 - Verify click-and-collect or home delivery eligibility and estimated delivery dates for a specific postal code.
 - Monitor out-of-stock items and upcoming restock dates across multiple stores.
-- Display localized stock statuses alongside product listings sourced via [ikea/variants](/apis/ikea/variants).
+- Display localized stock statuses alongside product listings sourced via [ikea/variants](variants.md).
 
 ### Request
 
@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Queries require either a canonical product `url` or a combination of `country` and `article_number`.
 - Article numbers accept unformatted strings (e.g., 20522046), dot-separated numbers (e.g., 002.638.50), or combination identifiers prefixed with 's'.
 - Delivery pricing and delivery date ranges remain null unless an optional `postcode` parameter is provided in the request.
-- Use [ikea/discover](/apis/ikea/discover) to identify product URLs and article numbers before checking local availability.
+- Use [ikea/discover](discover.md) to identify product URLs and article numbers before checking local availability.
 - Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing

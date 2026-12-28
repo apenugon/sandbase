@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `answer_id` from the number after `/answer/` in a Zhihu answer URL.
 - `url` is an API address. The public page link is inside `share_text`, in the form `zhihu.com/question/{question_id}/answer/{answer_id}`.
-- To list other answers to the same question, pass `question.id` to [Zhihu Question Answers](/apis/zhihu/web/question-answers).
-- To read the discussion under an answer, use [Zhihu Answer Comments](/apis/zhihu/web/comment-v5).
+- To list other answers to the same question, pass `question.id` to [Zhihu Question Answers](question-answers.md).
+- To read the discussion under an answer, use [Zhihu Answer Comments](comment-v5.md).
 
 ### Pricing
 
@@ -193,9 +193,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
-- [Zhihu Column Article Detail](/apis/zhihu/web/column-article-detail): Returns detailed information and metadata for a specific Zhihu column article, including author profile details, using a provided article ID.
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu Column Article Detail](column-article-detail.md): Returns detailed information and metadata for a specific Zhihu column article, including author profile details, using a provided article ID.
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/answer-detail.json`](../../../../catalog/models/zhihu/web/answer-detail.json) · Store page: https://www.sandbase.ai/model/zhihu/web/answer-detail

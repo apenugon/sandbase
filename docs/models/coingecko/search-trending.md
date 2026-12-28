@@ -237,8 +237,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `show_max` as `coins`, `nfts`, `categories` or a comma separated mix such as `coins,nfts,categories` to get the maximum number of results for those types.
-- Use the `coins[].item.id` value (for example `solana`) as the coin ID in [CoinGecko Coin Data by ID](/apis/coingecko/coins) or [CoinGecko Coin Price by IDs, Symbols, or Names](/apis/coingecko/simple-price).
-- Use `categories[].id` and `categories[].slug` to match a trending category with [CoinGecko Coins Categories List with Market Data](/apis/coingecko/coins-categories).
+- Use the `coins[].item.id` value (for example `solana`) as the coin ID in [CoinGecko Coin Data by ID](coins.md) or [CoinGecko Coin Price by IDs, Symbols, or Names](simple-price.md).
+- Use `categories[].id` and `categories[].slug` to match a trending category with [CoinGecko Coins Categories List with Market Data](coins-categories.md).
 
 ### Pricing
 

@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `next_cursor` from the response as `cursor` in the next request to get more comments.
 - The `tweetId` is the numeric ID at the end of a post URL.
 - Dates use the format `Tue Nov 03 04:31:13 +0000 2026`.
-- Some fields such as `description`, `friends_count` and `source` can be `null`. To fetch the post itself, call [Twitter Tweet Detail](/apis/twitter/web/tweet-detail).
+- Some fields such as `description`, `friends_count` and `source` can be `null`. To fetch the post itself, call [Twitter Tweet Detail](web/tweet-detail.md).
 
 ### Pricing
 

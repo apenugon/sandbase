@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `tags` to a value such as `story` or `comment` to filter the result type.
-- Use the `id` value from a result as the input for [Hacker News Story](/apis/hacker-news/story) to get one post, or [Hacker News Story Comments](/apis/hacker-news/story-comments) to read its discussion.
-- Pass an author name from `author` to [Hacker News Profile](/apis/hacker-news/profile) to look up that user.
+- Use the `id` value from a result as the input for [Hacker News Story](story.md) to get one post, or [Hacker News Story Comments](story-comments.md) to read its discussion.
+- Pass an author name from `author` to [Hacker News Profile](profile.md) to look up that user.
 
 ### Pricing
 

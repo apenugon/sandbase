@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `oid` has two parts separated by a colon. The example is `1022:2309405359416706203708`.
 - A `code` of `100000` with `msg` set to `succ` can still return `data.Component_Play_Playinfo` as `null`. Check that field before you use the result.
-- If you need video data for a different ID, try [Weibo Video Detail](/apis/weibo/app/video-detail).
+- If you need video data for a different ID, try [Weibo Video Detail](app/video-detail.md).
 
 ### Pricing
 

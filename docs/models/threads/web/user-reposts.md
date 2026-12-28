@@ -125,9 +125,9 @@ Flat price per call. Failed calls, including lookups whose target does not exist
 
 ### Related APIs
 
-- [Threads Post Detail](/apis/threads/web/post-detail): Returns detailed information for a specific Threads post using its numeric ID.
-- [Threads Post Detail (V2)](/apis/threads/web/post-detail-v2): Returns detailed information for a specific Threads post.
-- [Threads Profile Search](/apis/threads/web/search-profiles): Searches Threads user profiles based on a specified text query string.
+- [Threads Post Detail](post-detail.md): Returns detailed information for a specific Threads post using its numeric ID.
+- [Threads Post Detail (V2)](post-detail-v2.md): Returns detailed information for a specific Threads post.
+- [Threads Profile Search](search-profiles.md): Searches Threads user profiles based on a specified text query string.
 
 ---
 Machine-readable: [`catalog/models/threads/web/user-reposts.json`](../../../../catalog/models/threads/web/user-reposts.json) · Store page: https://www.sandbase.ai/model/threads/web/user-reposts

@@ -135,8 +135,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The body is a bare string, not an object. Read it directly instead of looking for a field name.
 - Send a full homepage link in the form `https://www.tiktok.com/@username`.
-- To resolve many profile links in one call, use [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id).
-- To get the user ID from a profile link instead, use [TikTok User ID from Profile Link](/apis/tiktok/web/user-id).
+- To resolve many profile links in one call, use [TikTok User Sec User ID Extractor](all-sec-user-id.md).
+- To get the user ID from a profile link instead, use [TikTok User ID from Profile Link](user-id.md).
 
 ### Pricing
 
@@ -144,9 +144,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/sec-user-id.json`](../../../../catalog/models/tiktok/web/sec-user-id.json) · Store page: https://www.sandbase.ai/model/tiktok/web/sec-user-id

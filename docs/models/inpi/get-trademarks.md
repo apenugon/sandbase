@@ -205,8 +205,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass up to 20 identifiers per request in the `ids` array, formatted as the office prefix (`FR`, `EM`, or `WO`) directly followed by the application number.
 - Identifiers that do not exist or return no data are listed in the `missing_ids` array instead of failing the request.
-- Use [inpi/search-trademarks](/apis/inpi/search-trademarks) to discover trademark IDs by brand name, applicant, or classification before fetching full records.
-- French applicant identifiers often correspond to SIREN numbers, which can be further investigated using [inpi/get-company](/apis/inpi/get-company).
+- Use [inpi/search-trademarks](search-trademarks.md) to discover trademark IDs by brand name, applicant, or classification before fetching full records.
+- French applicant identifiers often correspond to SIREN numbers, which can be further investigated using [inpi/get-company](get-company.md).
 - Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing

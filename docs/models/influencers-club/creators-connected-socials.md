@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requires both `platform` (e.g., 'instagram') and `handle` in the request body.
 - Certain profile attributes like `gender` can return null depending on data availability.
-- For in-depth audience demographics on an individual account, use [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full) or platform-specific enrich endpoints like [influencers-club/instagram-creator-enrich](/apis/influencers-club/instagram-creator-enrich).
+- For in-depth audience demographics on an individual account, use [influencers-club/creators-enrich-full](creators-enrich-full.md) or platform-specific enrich endpoints like [influencers-club/instagram-creator-enrich](instagram-creator-enrich.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

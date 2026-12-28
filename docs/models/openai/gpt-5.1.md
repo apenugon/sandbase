@@ -197,9 +197,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-5](/models/openai/gpt-5): the GPT-5 model it succeeds, which has no `none` reasoning default
-- [GPT-5.2](/models/openai/gpt-5.2): the next GPT-5 series flagship, aimed at professional work and long-running agents
-- [GPT-5.1-Codex](/models/openai/gpt-5.1-codex): GPT-5.1 tuned for long-running agentic coding in Codex-style harnesses
+- GPT-5: the GPT-5 model it succeeds, which has no `none` reasoning default
+- [GPT-5.2](gpt-5.2.md): the next GPT-5 series flagship, aimed at professional work and long-running agents
+- GPT-5.1-Codex: GPT-5.1 tuned for long-running agentic coding in Codex-style harnesses
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-5.1.json`](../../../catalog/models/openai/gpt-5.1.json) · Store page: https://www.sandbase.ai/model/openai/gpt-5.1

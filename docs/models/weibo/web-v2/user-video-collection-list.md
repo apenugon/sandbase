@@ -139,10 +139,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the Weibo user ID as a string in `uid`, for example `8431518763`. Use [Weibo User Search](/apis/weibo/web-v2/user-search) to find an account if you do not have the ID.
+- Pass the Weibo user ID as a string in `uid`, for example `8431518763`. Use [Weibo User Search](user-search.md) to find an account if you do not have the ID.
 - This API takes no pagination parameter. The only input is `uid`.
-- An empty `playlists` list means the account has no collections. Call [Weibo User Video List](/apis/weibo/web-v2/user-video-list) to see the user's videos instead.
-- To open a single collection, use [Weibo User Video Collection Detail](/apis/weibo/web-v2/user-video-collection-detail).
+- An empty `playlists` list means the account has no collections. Call [Weibo User Video List](user-video-list.md) to see the user's videos instead.
+- To open a single collection, use [Weibo User Video Collection Detail](user-video-collection-detail.md).
 
 ### Pricing
 
@@ -150,9 +150,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/user-video-collection-list.json`](../../../../catalog/models/weibo/web-v2/user-video-collection-list.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/user-video-collection-list

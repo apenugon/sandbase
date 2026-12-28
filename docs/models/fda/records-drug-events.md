@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query and record_id parameters are mutually exclusive; omitting both returns records in default order.
 - Search expressions in query must not be URL-encoded and must use explicit spaces around operators such as AND, OR, and TO (e.g., receivedate:[20250101 TO 20251231]).
 - Pagination is handled via limit and skip parameters, with next_skip indicating the offset for subsequent pages.
-- To review manufacturer details and packaging data for reported medications, cross-reference records with [fda/records-drug-ndc](/apis/fda/records-drug-ndc) or [fda/records-drug-labels](/apis/fda/records-drug-labels).
+- To review manufacturer details and packaging data for reported medications, cross-reference records with [fda/records-drug-ndc](records-drug-ndc.md) or [fda/records-drug-labels](records-drug-labels.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

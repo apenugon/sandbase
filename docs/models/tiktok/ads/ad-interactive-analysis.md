@@ -151,7 +151,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `material_id` as a string of digits. The placeholder value in the sample request failed with a parse error in both blocks.
 - Each block reports its own `code` and `msg`, so check both `keyframe` and `percentile` after every call.
 - `period_type` is an integer for the time range and defaults to 180 days. `metric_type` is a string that selects the analysis type.
-- For one part of the data on its own, see [TikTok Ad Keyframe Analysis](/apis/tiktok/ads/ad-keyframe-analysis) or [TikTok Ad Material Percentile Rankings](/apis/tiktok/ads/ad-percentile).
+- For one part of the data on its own, see [TikTok Ad Keyframe Analysis](ad-keyframe-analysis.md) or [TikTok Ad Material Percentile Rankings](ad-percentile.md).
 
 ### Pricing
 
@@ -159,9 +159,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Ad Keyframe Analysis](/apis/tiktok/ads/ad-keyframe-analysis): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
-- [TikTok Ad Material Percentile Rankings](/apis/tiktok/ads/ad-percentile): Returns ad performance percentile rankings within the industry for a specific ad material.
-- [TikTok Ad Detail](/apis/tiktok/ads/ads-detail): Returns detailed information about a single TikTok ad, including creative content, creator information, and engagement performance metrics using a specific ad …
+- [TikTok Ad Keyframe Analysis](ad-keyframe-analysis.md): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
+- [TikTok Ad Material Percentile Rankings](ad-percentile.md): Returns ad performance percentile rankings within the industry for a specific ad material.
+- [TikTok Ad Detail](ads-detail.md): Returns detailed information about a single TikTok ad, including creative content, creator information, and engagement performance metrics using a specific ad …
 
 ---
 Machine-readable: [`catalog/models/tiktok/ads/ad-interactive-analysis.json`](../../../../catalog/models/tiktok/ads/ad-interactive-analysis.json) · Store page: https://www.sandbase.ai/model/tiktok/ads/ad-interactive-analysis

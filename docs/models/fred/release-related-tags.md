@@ -183,9 +183,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `release_id` from [FRED Get Releases](/apis/fred/releases). Get valid tag names from [FRED Get Release Tags](/apis/fred/release-tags).
+- Get `release_id` from [FRED Get Releases](releases.md). Get valid tag names from [FRED Get Release Tags](release-tags.md).
 - Page with `limit` (1 to 1000, default 1000) and `offset`. Compare `count` with `offset` plus the number of returned tags to see if more remain.
-- To list the series behind a tag combination, call [FRED Get Release Series](/apis/fred/release-series).
+- To list the series behind a tag combination, call [FRED Get Release Series](release-series.md).
 
 ### Pricing
 

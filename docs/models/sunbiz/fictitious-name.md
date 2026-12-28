@@ -185,9 +185,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `registration_number` parameter is case-insensitive but must match the pattern `^[Gg][0-9]{11}$`.
-- You can take the `owners[].document_number` value and query [sunbiz/entity](/apis/sunbiz/entity) to inspect the owning company's full corporate filing.
+- You can take the `owners[].document_number` value and query [sunbiz/entity](entity.md) to inspect the owning company's full corporate filing.
 - Registration numbers not found in the Sunbiz database result in a `not_found` error rather than an empty payload.
-- Use [sunbiz/fictitious-names](/apis/sunbiz/fictitious-names) or [sunbiz/fictitious-names-by-owner](/apis/sunbiz/fictitious-names-by-owner) to discover valid registration numbers prior to calling this endpoint.
+- Use [sunbiz/fictitious-names](fictitious-names.md) or [sunbiz/fictitious-names-by-owner](fictitious-names-by-owner.md) to discover valid registration numbers prior to calling this endpoint.
 - Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing

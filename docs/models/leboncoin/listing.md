@@ -150,7 +150,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You can supply either 'listing_id' or 'url', where URLs must match the pattern '^https?://(?:www\.)?leboncoin\.fr/ad/[a-z0-9_]+/[0-9]+'.
 - If an ad is removed or expired, 'availability' returns 'unavailable' and the 'listing' object is null.
-- Real estate listings in category 9 (homes for sale) cannot be retrieved with this endpoint; track them using [leboncoin/search](/apis/leboncoin/search) instead.
+- Real estate listings in category 9 (homes for sale) cannot be retrieved with this endpoint; track them using [leboncoin/search](search.md) instead.
 - Private seller names, phone numbers, and email addresses are automatically omitted or masked from the output.
 - Data comes from Leboncoin and is returned as the source publishes it.
 

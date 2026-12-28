@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `limit` is the total number of periods across all pages, up to `50`. Each page holds up to 10 records, linked by `next_page_url`.
 - To get the next page, send the `cursor` from `next_page_url`. The cursor carries the original filters, so all other parameters are ignored.
 - `period` defaults to `quarterly`. Set it to `annual` for fiscal year guidance.
-- For actual reported results, call [Financial Datasets Get Earnings Data](/apis/financial-datasets/earnings). For consensus forecasts, use [Financial Datasets Get Analyst Estimates](/apis/financial-datasets/analyst-estimates).
+- For actual reported results, call [Financial Datasets Get Earnings Data](earnings.md). For consensus forecasts, use [Financial Datasets Get Analyst Estimates](analyst-estimates.md).
 
 ### Pricing
 

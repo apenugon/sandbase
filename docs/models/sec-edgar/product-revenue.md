@@ -226,7 +226,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Filings lacking XBRL data—such as standard 8-K releases or foreign quarterly releases on Form 6-K—appear as results announcements without revenue figures; use [sec-edgar/filing](/apis/sec-edgar/filing) or [sec-edgar/search](/apis/sec-edgar/search) to inspect their raw document text.
+- Filings lacking XBRL data—such as standard 8-K releases or foreign quarterly releases on Form 6-K—appear as results announcements without revenue figures; use [sec-edgar/filing](filing.md) or [sec-edgar/search](search.md) to inspect their raw document text.
 - When querying by accession_number, do not pass forms, from, to, or limit.
 - The product filter matches substring labels and member names case-insensitively, meaning a search for 'Mac' matches 'Mac' and 'MacBook'.
 - Data comes from SEC EDGAR and is returned as the source publishes it.

@@ -194,7 +194,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The repository can be specified using `repo_id`, a full URL via `url`, or aliases such as `id`, `model`, `model_id`, `name`, or `repo`.
 - When providing a Hugging Face URL containing `/datasets/`, `repo_type` defaults to `dataset`; otherwise, it defaults to `model`.
 - If a target repository does not contain a README, `has_card` returns `false` with null or empty content fields.
-- For broader model-level metadata beyond the card documentation, query [huggingface/model](/apis/huggingface/model) or [huggingface/dataset](/apis/huggingface/dataset).
+- For broader model-level metadata beyond the card documentation, query [huggingface/model](model.md) or [huggingface/dataset](dataset.md).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

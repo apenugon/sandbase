@@ -193,8 +193,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send either `av_id` or `bv_id`. The sample request sent both, and both pointed to the same video.
 - `bvid` values look like `BV18SCrBGE9E`. `aid` is a long number.
-- The response has no view, like or comment counts, so use [Bilibili Video Details](/apis/bilibili/video-detail) if you need engagement stats.
-- Pass `owner.mid` to [Bilibili App User Info](/apis/bilibili/app/user-info) to get the uploader's profile.
+- The response has no view, like or comment counts, so use [Bilibili Video Details](../video-detail.md) if you need engagement stats.
+- Pass `owner.mid` to [Bilibili App User Info](user-info.md) to get the uploader's profile.
 
 ### Pricing
 
@@ -202,9 +202,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
-- [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
+- [Bilibili App Bangumi Tab](bangumi-tab.md): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
+- [Bilibili App Cinema Tab](cinema-tab.md): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
+- [Bilibili App Home Feed](home-feed.md): Returns recommended video items from the Bilibili app home feed.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/one-video.json`](../../../../catalog/models/bilibili/app/one-video.json) · Store page: https://www.sandbase.ai/model/bilibili/app/one-video

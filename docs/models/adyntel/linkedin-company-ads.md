@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Either `company_domain` (e.g., `hubspot.com`) or `linkedin_page_id` is required in the request payload.
 - Pass `continuation_token` from a response into subsequent requests to paginate through ads until `is_last_page` returns true.
 - Set `extract` to `number_of_ads` to retrieve only the ad count rather than the list of ad records.
-- To search LinkedIn ads by content query rather than company identifier, consider using [adyntel/linkedin-keyword-search](/apis/adyntel/linkedin-keyword-search).
+- To search LinkedIn ads by content query rather than company identifier, consider using [adyntel/linkedin-keyword-search](linkedin-keyword-search.md).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

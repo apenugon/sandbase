@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Paginate results using `limit` (between 1 and 200, defaulting to 25) and `offset` (defaulting to 0).
 - Provide `slug` to fetch a single entry; unmatched slugs return a `not_found` status.
 - Category and connector type filters only apply when `kind` is set to `connectors`.
-- To retrieve full page content for an entry's URL, query [claude-com/get-page](/apis/claude-com/get-page).
+- To retrieve full page content for an entry's URL, query [claude-com/get-page](get-page.md).
 - Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing

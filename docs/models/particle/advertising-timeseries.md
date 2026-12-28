@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Requests require exactly one of sponsor_id or company_id; company_id automatically aggregates all associated sponsors.
 - Bucket intervals are UTC-aligned, with weekly intervals starting on Monday.
 - If published_after is omitted, the range covers all available history; published_before defaults to the current time.
-- To inspect specific placement records rather than aggregate time buckets, query [particle/advertising-company-placements](/apis/particle/advertising-company-placements).
+- To inspect specific placement records rather than aggregate time buckets, query [particle/advertising-company-placements](advertising-company-placements.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

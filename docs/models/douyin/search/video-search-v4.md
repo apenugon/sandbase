@@ -215,8 +215,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `cursor` as `0` for the first page. For the next page, send the `data.cursor` value from the last response, and stop when `data.hasMore` is `false`.
 - The cover URLs contain an `x-expires` parameter and are signed, so save the images soon if you need them.
-- Use `AwemeId` with [Douyin Single Video Details](/apis/douyin/app-v3/one-video) to get the full details of one video.
-- Other versions of this search are available, such as [Douyin Video search V3](/apis/douyin/search/video-search-v3).
+- Use `AwemeId` with [Douyin Single Video Details](../app-v3/one-video.md) to get the full details of one video.
+- Other versions of this search are available, such as [Douyin Video search V3](video-search-v3.md).
 
 ### Pricing
 

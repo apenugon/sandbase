@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `target` to an array of up to 10 entries, each with one `keyword` or one `domain`.
 - Use `limit` to cap the rows returned. Compare `items_count` with `total_count` to see how many rows remain.
 - Omit `platform` to get rows for both platforms, or set it to `google` or `chat_gpt` for one.
-- For brand names instead of categories, see [DataForSEO LLM Mentions Top Brands Lite](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brands_lite/live).
+- For brand names instead of categories, see [DataForSEO LLM Mentions Top Brands Lite](../top_mentioned_brands_lite/live.md).
 
 ### Pricing
 

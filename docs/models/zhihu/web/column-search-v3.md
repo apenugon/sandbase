@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `limit` for page size and `offset` to move through results. Check `paging.is_end` to know when to stop.
 - Pass `search_hash_id` from `search_action_info.search_hash_id` when requesting later pages of the same search.
-- Use the [Zhihu Column Articles](/apis/zhihu/web/column-articles) API to read the articles in a column, and [Zhihu Similar Column Recommendations](/apis/zhihu/web/column-recommend) to find related columns.
+- Use the [Zhihu Column Articles](column-articles.md) API to read the articles in a column, and [Zhihu Similar Column Recommendations](column-recommend.md) to find related columns.
 
 ### Pricing
 
@@ -226,9 +226,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/column-search-v3.json`](../../../../catalog/models/zhihu/web/column-search-v3.json) · Store page: https://www.sandbase.ai/model/zhihu/web/column-search-v3

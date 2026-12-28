@@ -515,7 +515,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use either `k` or `node` in one call, not both.
 - Each category and filter entry includes a `queryParams` object. It shows the parameters to send in a follow-up call to this API.
 - Use `page` to get further result pages. The first page is `1`.
-- To get details for one product, pass its ASIN to [Amazon Product](/apis/amazon/product) or [Amazon Product Details](/apis/amazon/product-detail).
+- To get details for one product, pass its ASIN to [Amazon Product](product.md) or [Amazon Product Details](product-detail.md).
 
 ### Pricing
 

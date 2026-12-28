@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 | `attribution` | The Open Database License (ODbL) copyright and attribution string for the data. |
 | `results[].place_id` | An internal integer identifier assigned by Nominatim for the specific place record. |
 | `results[].osm_type` | The OpenStreetMap data primitive type, such as 'node', 'way', or 'relation'. |
-| `results[].osm_id` | The unique numeric ID of the entity in OpenStreetMap, which can be retrieved with [openstreetmap/get-element](/apis/openstreetmap/get-element). |
+| `results[].osm_id` | The unique numeric ID of the entity in OpenStreetMap, which can be retrieved with [openstreetmap/get-element](get-element.md). |
 | `results[].lat` | The latitude of the place's centroid in decimal degrees. |
 | `results[].lon` | The longitude of the place's centroid in decimal degrees. |
 | `results[].boundingbox` | An object containing the northern, southern, eastern, and western coordinate extents in decimal degrees. |
@@ -225,7 +225,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use either the unstructured query parameter or structured parameters (street, city, county, state, postalcode, country); they are mutually exclusive.
 - Result pagination is handled using the continuation parameter, which passes excluded place IDs from previous calls, with page size capped at 40 via limit.
-- To look up the address of a known coordinate pair instead of searching by text, use [openstreetmap/reverse-geocode](/apis/openstreetmap/reverse-geocode).
+- To look up the address of a known coordinate pair instead of searching by text, use [openstreetmap/reverse-geocode](reverse-geocode.md).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

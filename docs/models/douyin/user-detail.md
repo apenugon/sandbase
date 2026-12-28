@@ -203,7 +203,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the account's `secUid` as the only required parameter. It is a string that starts with `MS4w`.
 - Image links in the response are signed and include an `x-expires` value, so store the image itself if you need it later.
-- To list the account's videos, call [Douyin User Videos](/apis/douyin/app-v3/user-post-videos). For another profile format, call [Douyin User Profile (App V3)](/apis/douyin/app-v3/user-profile).
+- To list the account's videos, call [Douyin User Videos](app-v3/user-post-videos.md). For another profile format, call [Douyin User Profile (App V3)](app-v3/user-profile.md).
 
 ### Pricing
 

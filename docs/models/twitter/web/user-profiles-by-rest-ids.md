@@ -172,8 +172,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass several IDs in `rest_ids` separated by commas, for example `44196397,34743251`.
-- Fields such as `desc`, `friends`, `statuses_count` and `sub_count` came back as `null` in this sample. Call [Twitter (X) User Profile](/apis/twitter/web/user-profile) or [Twitter User about profile](/apis/twitter/web/user-about) for more account details.
-- To get the posts of an account, use [Twitter (X) User Posts](/apis/twitter/web/user-post-tweet) with the same user ID.
+- Fields such as `desc`, `friends`, `statuses_count` and `sub_count` came back as `null` in this sample. Call [Twitter (X) User Profile](user-profile.md) or [Twitter User about profile](user-about.md) for more account details.
+- To get the posts of an account, use [Twitter (X) User Posts](user-post-tweet.md) with the same user ID.
 
 ### Pricing
 

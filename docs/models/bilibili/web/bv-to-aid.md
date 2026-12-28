@@ -135,7 +135,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the BV string exactly as it appears in the video link, including the `BV` prefix and letter case.
 - The body is a plain number, not a JSON object, so read it directly instead of looking up a key.
-- To get video metadata for the same video, call [Bilibili Video Details](/apis/bilibili/web/one-video) or [Bilibili Web Video Details](/apis/bilibili/web/video-detail).
+- To get video metadata for the same video, call [Bilibili Video Details](one-video.md) or [Bilibili Web Video Details](video-detail.md).
 
 ### Pricing
 
@@ -143,9 +143,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
-- [Bilibili Comprehensive Popular Videos](/apis/bilibili/web/com-popular): Returns a comprehensive list of trending videos on Bilibili, including video metadata, author details, and engagement statistics across pages.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Comprehensive Popular Videos](com-popular.md): Returns a comprehensive list of trending videos on Bilibili, including video metadata, author details, and engagement statistics across pages.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/bv-to-aid.json`](../../../../catalog/models/bilibili/web/bv-to-aid.json) · Store page: https://www.sandbase.ai/model/bilibili/web/bv-to-aid

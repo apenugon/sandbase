@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The keywords parameter accepts either a six-digit adcode (such as 110101) or a Chinese region name (such as 东城区 or 北京市).
 - Setting subdistrict to 1, 2, or 3 returns nested child regions flattened into the districts list, each mapped to its parent via parent_adcode.
 - Setting include_boundary to true fetches geographic boundary lines, which substantially increases payload size for provinces and large cities.
-- For reverse lookups from coordinates to an administrative area or street address, consider [amap/reverse-geocode](/apis/amap/reverse-geocode).
+- For reverse lookups from coordinates to an administrative area or street address, consider [amap/reverse-geocode](reverse-geocode.md).
 - Data comes from AMap and is returned as the source publishes it.
 
 ### Pricing

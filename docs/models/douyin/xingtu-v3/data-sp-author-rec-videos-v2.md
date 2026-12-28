@@ -213,9 +213,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use `platform` to pick the content channel: `SHORT_VIDEO` (default), `LIVE_STREAMING`, `PICTURE_TEXT` or `SHORT_DRAMA`.
-- Find a creator's `oAuthorId` with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Find a creator's `oAuthorId` with [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - Many metric fields return `0` or an empty string in the sample. Only `item_id`, `create_time` and `play` held values.
-- For more of a creator's posts, call [Douyin Xingtu Creator Homepage Videos](/apis/douyin/xingtu-v3/aggregator-author-homepage-videos).
+- For more of a creator's posts, call [Douyin Xingtu Creator Homepage Videos](aggregator-author-homepage-videos.md).
 
 ### Pricing
 

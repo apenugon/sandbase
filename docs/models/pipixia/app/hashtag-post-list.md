@@ -344,10 +344,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `hashtag_id` from a Pipixia share link. If the link is shortened, convert it first with [Pipixia Short URL Conversion](/apis/pipixia/app/short-url).
+- Get `hashtag_id` from a Pipixia share link. If the link is shortened, convert it first with [Pipixia Short URL Conversion](short-url.md).
 - For the next page, pass `data.cursor.loadmore_cursor` as `cursor` and raise `feed_count` by 1.
 - Image fields hold lists of URLs with `width` and `height`. The URLs in this response carry `x-expires` and `x-signature` query parameters.
-- Call [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail) for the hashtag profile on its own.
+- Call [Pipixia Hashtag Details](hashtag-detail.md) for the hashtag profile on its own.
 
 ### Pricing
 
@@ -355,9 +355,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
-- [Pipixia Home Short Drama Feed](/apis/pipixia/app/home-short-drama-feed): Returns short drama and novel recommendations from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Home Short Drama Feed](home-short-drama-feed.md): Returns short drama and novel recommendations from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/hashtag-post-list.json`](../../../../catalog/models/pipixia/app/hashtag-post-list.json) · Store page: https://www.sandbase.ai/model/pipixia/app/hashtag-post-list

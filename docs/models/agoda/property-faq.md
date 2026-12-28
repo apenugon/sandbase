@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- You can discover valid property identifiers using [agoda/search](/apis/agoda/search).
+- You can discover valid property identifiers using [agoda/search](search.md).
 - If a property ID exists but has no generated FAQs, the API returns a successful response with an empty faqs array; unknown IDs return a not found response.
 - The question field retains the literal placeholder [hotel_name], which client applications should replace with the property title before rendering.
 - Data comes from Agoda and is returned as the source publishes it.

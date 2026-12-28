@@ -169,9 +169,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find the title ID in the `tt<digits>` format in an IMDb title URL, or from other IMDb APIs such as [IMDb Base Info](/apis/imdb/title-base-query).
+- Find the title ID in the `tt<digits>` format in an IMDb title URL, or from other IMDb APIs such as [IMDb Base Info](title-base-query.md).
 - `languageCountry` accepts `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US` and `es_MX`. The default is `en_US`.
-- For cast, crew or other details of the same title, call [IMDb Top Cast and Crew](/apis/imdb/title-top-cast-and-crew) or [IMDb Details](/apis/imdb/title-details-query).
+- For cast, crew or other details of the same title, call [IMDb Top Cast and Crew](title-top-cast-and-crew.md) or [IMDb Details](title-details-query.md).
 
 ### Pricing
 

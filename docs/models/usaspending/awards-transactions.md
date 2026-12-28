@@ -190,10 +190,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Award IDs must follow standard federal format (for example, CONT_IDV_W58RGZ23D0011_9700), which can be discovered via [usaspending/awards-award-search](/apis/usaspending/awards-award-search).
+- Award IDs must follow standard federal format (for example, CONT_IDV_W58RGZ23D0011_9700), which can be discovered via [usaspending/awards-award-search](awards-award-search.md).
 - Pagination uses cursor-based navigation; pass the returned next_cursor value into the cursor parameter of the next request.
 - Funding values are reported in nominal USD as strings, where negative numbers represent de-obligations.
-- To retrieve parent award summary metadata rather than individual modification events, use [usaspending/awards-award](/apis/usaspending/awards-award).
+- To retrieve parent award summary metadata rather than individual modification events, use [usaspending/awards-award](awards-award.md).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

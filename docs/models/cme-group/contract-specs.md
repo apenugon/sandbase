@@ -184,9 +184,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Locate the required numeric `product_id` using [cme-group/product-search](/apis/cme-group/product-search).
+- Locate the required numeric `product_id` using [cme-group/product-search](product-search.md).
 - Most descriptive attributes, such as trading hours, tick rules, and expiration schedules, are returned as plain-text descriptions grouped under structured labels.
-- Combine these specifications with [cme-group/futures-settlements](/apis/cme-group/futures-settlements) or [cme-group/futures-quotes](/apis/cme-group/futures-quotes) to price and evaluate contracts correctly.
+- Combine these specifications with [cme-group/futures-settlements](futures-settlements.md) or [cme-group/futures-quotes](futures-quotes.md) to price and evaluate contracts correctly.
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

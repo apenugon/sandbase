@@ -205,7 +205,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `keyword` or `catId`. The response echoes `keyword`, `page`, `page_size` and `sort`.
 - Use `page` and `pageSize` to paginate, and stop when `has_next_page` is `false`. The returned item count may differ from `pageSize`.
 - `total_count` gives the number of matches for the query.
-- To get full specs for an item, pass its `item_id` to [1688 Product Details](/apis/1688/item/detail). To look up the seller, use [1688 Shop Info](/apis/1688/shop/info).
+- To get full specs for an item, pass its `item_id` to [1688 Product Details](../item/detail.md). To look up the seller, use [1688 Shop Info](../shop/info.md).
 
 ### Pricing
 

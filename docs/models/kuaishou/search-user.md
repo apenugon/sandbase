@@ -193,8 +193,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use `page` to get more results. It starts at 1 and defaults to 1.
-- `user_id` is a number. Pass it to [Kuaishou User Profile](/apis/kuaishou/user-detail) or [Kuaishou User Published Videos](/apis/kuaishou/user-video-list) to get more about an account.
-- [Kuaishou User Search (V2)](/apis/kuaishou/app/search-user-v2) is another user search endpoint if you need a different response.
+- `user_id` is a number. Pass it to [Kuaishou User Profile](user-detail.md) or [Kuaishou User Published Videos](user-video-list.md) to get more about an account.
+- [Kuaishou User Search (V2)](app/search-user-v2.md) is another user search endpoint if you need a different response.
 
 ### Pricing
 

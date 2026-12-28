@@ -172,8 +172,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `platform` as one of `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT` or `SHORT_DRAMA`. It defaults to `SHORT_VIDEO`.
-- Find an `oAuthorId` with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
-- For the related link metrics of the same creator, call [Douyin Xingtu Creator Link Metrics](/apis/douyin/xingtu-v3/data-sp-author-link-info).
+- Find an `oAuthorId` with [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
+- For the related link metrics of the same creator, call [Douyin Xingtu Creator Link Metrics](data-sp-author-link-info.md).
 
 ### Pricing
 

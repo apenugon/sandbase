@@ -181,10 +181,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the full company page URL, such as `https://www.linkedin.com/company/stripe`. Get the company page URL from [LinkedIn Company Search](/apis/linkedin/search-companies).
+- Use the full company page URL, such as `https://www.linkedin.com/company/stripe`. Get the company page URL from [LinkedIn Company Search](search-companies.md).
 - Set `limit` from 1 to 50 (default 10). Use `postedLimit` to restrict posts to a time window.
 - Set `includeReposts` or `includeQuotePosts` to `false` to leave those post types out.
-- To read a single post in more detail, call [LinkedIn Post](/apis/linkedin/post) with the post `url`. To read its comments, call [LinkedIn Post Comments](/apis/linkedin/post-comments).
+- To read a single post in more detail, call [LinkedIn Post](post.md) with the post `url`. To read its comments, call [LinkedIn Post Comments](post-comments.md).
 
 ### Pricing
 

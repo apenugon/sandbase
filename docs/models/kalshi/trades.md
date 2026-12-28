@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `cursor` empty for the first page. For the next page, send the `cursor` value from the previous response.
 - `limit` defaults to 100 and accepts up to 1000.
 - `min_ts` and `max_ts` are Unix timestamps, while `created_time` in the response is an ISO 8601 string.
-- To find a `ticker` first, call [Kalshi Get Kalshi Markets](/apis/kalshi/markets). For current prices of one market, use [Kalshi Get Market Price](/apis/kalshi/markets-by-ticker).
+- To find a `ticker` first, call [Kalshi Get Kalshi Markets](markets.md). For current prices of one market, use [Kalshi Get Market Price](markets-by-ticker.md).
 
 ### Pricing
 

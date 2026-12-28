@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The format of `postal_code` determines whether the catalog searches the US (e.g., '10001') or Canada (e.g., 'M5V 2T6').
 - Filtering by `merchant` performs a case-insensitive and punctuation-insensitive substring match against the retailer's name.
-- Use the returned `flyers[].flyer_id` values with [flipp/get-flyer](/apis/flipp/get-flyer) to inspect full product lists and items inside a specific ad.
+- Use the returned `flyers[].flyer_id` values with [flipp/get-flyer](get-flyer.md) to inspect full product lists and items inside a specific ad.
 - Set the optional `limit` parameter to restrict the total number of returned flyer objects according to priority ranking.
 - Data comes from Flipp and is returned as the source publishes it.
 

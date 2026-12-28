@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `register` parameter must be set to either `cryptoasset_registered` or `cryptoasset_unregistered`.
 - Pagination is 1-based; default page size is 20 rows.
-- You can use the `firm_id` from the results to look up comprehensive firm records via [fca-register/get-firm](/apis/fca-register/get-firm).
+- You can use the `firm_id` from the results to look up comprehensive firm records via [fca-register/get-firm](get-firm.md).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

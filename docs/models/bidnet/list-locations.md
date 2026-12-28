@@ -141,7 +141,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request body is empty; this endpoint takes no input arguments and does not paginate.
-- Pass the returned `locations[].id` values to [bidnet/search-solicitations](/apis/bidnet/search-solicitations) to search bids within a specific state or territory.
+- Pass the returned `locations[].id` values to [bidnet/search-solicitations](search-solicitations.md) to search bids within a specific state or territory.
 - Locations with no active postings are included in the results with an `open_count` of 0.
 - Data comes from BidNet and is returned as the source publishes it.
 

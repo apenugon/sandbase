@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Player IDs can be discovered using [espn/leaders](/apis/espn/leaders) or [espn/roster](/apis/espn/roster).
+- Player IDs can be discovered using [espn/leaders](leaders.md) or [espn/roster](roster.md).
 - Omitting the `season` parameter defaults to the current active season for the chosen league.
 - Non-soccer sport values return an `invalid_input` error, while requesting a player, league, or season combination with no recorded stats returns `not_found`.
 - Ratings and win/draw/loss counts that are sent as zero for active players are converted to `null` with a descriptive message in the `note` field.

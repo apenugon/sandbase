@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `aweme_id` from a video link with [TikTok Video ID from URL](/apis/tiktok/web/aweme-id), or for many links at once with [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id).
+- Get the `aweme_id` from a video link with [TikTok Video ID from URL](aweme-id.md), or for many links at once with [TikTok Video IDs from URLs (Batch)](all-aweme-id.md).
 - To page, send the returned `cursor` value (`20` in the example) in the next request. Use `count` to set the page size.
 - Replies to a comment are not in the list. `reply_comment_total` gives their count, and top-level comments have `reply_id` set to `"0"`.
 - `current_region` is optional and empty by default.
@@ -192,9 +192,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/post-comment.json`](../../../../catalog/models/tiktok/web/post-comment.json) · Store page: https://www.sandbase.ai/model/tiktok/web/post-comment

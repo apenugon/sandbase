@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Data is retrieved for one calendar year per request (defaults to the current year, with coverage starting from 2021).
 - Pagination uses `limit` and `skip`, with `next_skip` providing the offset for the next page of results.
-- For general application lifecycle events including supplements, refer to [fda/records-drug-applications](/apis/fda/records-drug-applications), or check [fda/approvals-first-generics](/apis/fda/approvals-first-generics) for initial generic drug authorizations.
+- For general application lifecycle events including supplements, refer to [fda/records-drug-applications](records-drug-applications.md), or check [fda/approvals-first-generics](approvals-first-generics.md) for initial generic drug authorizations.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

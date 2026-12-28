@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The sku parameter must be a numeric string between 6 and 8 digits.
-- To retrieve general catalog details or inventory status for a SKU, use [bestbuy/product](/apis/bestbuy/product) or [bestbuy/availability](/apis/bestbuy/availability).
+- To retrieve general catalog details or inventory status for a SKU, use [bestbuy/product](product.md) or [bestbuy/availability](availability.md).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

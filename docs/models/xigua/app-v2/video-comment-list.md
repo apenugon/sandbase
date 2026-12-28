@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `offset` as `0` on the first call. For later pages, pass the `offset` value returned by the previous response and stop when `has_more` is `false`.
 - `count` defaults to 20 and the parameter description recommends keeping the default.
 - `item_id` is a numeric video ID passed as a string, for example `7354954305222377999`.
-- To get the video ID from a keyword, call [Xigua Video Search](/apis/xigua/app-v2/search-video). For video details, call [Xigua Single Video Information](/apis/xigua/app-v2/one-video).
+- To get the video ID from a keyword, call [Xigua Video Search](search-video.md). For video details, call [Xigua Single Video Information](one-video.md).
 
 ### Pricing
 
@@ -169,9 +169,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Xigua Single Video Information](/apis/xigua/app-v2/one-video): Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID.
-- [Xigua Video Play URL](/apis/xigua/app-v2/one-video-play-url): Returns the direct playback URL for a specific Xigua video using its unique item identifier.
-- [Xigua Video Search](/apis/xigua/app-v2/search-video): Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and duration filters.
+- [Xigua Single Video Information](one-video.md): Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID.
+- [Xigua Video Play URL](one-video-play-url.md): Returns the direct playback URL for a specific Xigua video using its unique item identifier.
+- [Xigua Video Search](search-video.md): Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and duration filters.
 
 ---
 Machine-readable: [`catalog/models/xigua/app-v2/video-comment-list.json`](../../../../catalog/models/xigua/app-v2/video-comment-list.json) · Store page: https://www.sandbase.ai/model/xigua/app-v2/video-comment-list

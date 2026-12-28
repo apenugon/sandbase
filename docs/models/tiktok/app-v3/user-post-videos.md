@@ -255,7 +255,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `sec_user_id` or `unique_id`. If both are given, `sec_user_id` is used first.
 - For the next page, pass the `max_cursor` value from the previous response. The first page uses `0`.
 - Use `sort_type` `0` for latest videos and `1` for hot videos.
-- To get a `sec_user_id` from a username, call [TikTok User ID by Username](/apis/tiktok/app-v3/user-id-and-sec-user-id-by-username).
+- To get a `sec_user_id` from a username, call [TikTok User ID by Username](user-id-and-sec-user-id-by-username.md).
 
 ### Pricing
 
@@ -263,9 +263,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/user-post-videos.json`](../../../../catalog/models/tiktok/app-v3/user-post-videos.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/user-post-videos

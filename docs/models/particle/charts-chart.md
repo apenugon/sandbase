@@ -233,7 +233,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Valid category slugs can be retrieved from [particle/charts-list](/apis/particle/charts-list).
+- Valid category slugs can be retrieved from [particle/charts-list](charts-list.md).
 - Composite charts such as "all", "all-entertainment", and "all-sports" only support the "7d" window.
 - Use the sort parameter with "acceleration" to reorder ranked items by their growth rate instead of raw volume.
 - The include parameter accepts comma-separated values like "timeseries" and "driven_by" to append daily history or attribution data.

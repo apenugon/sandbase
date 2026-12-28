@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the `url` from the reel's address bar. Reel, /p/, and /tv/ links all work.
 - Set `wordTimestamps` to `true` to get a timestamp for every word. It is `false` by default.
 - If the post is not found, the call returns `found: false`. A photo post returns `found: true` with an empty transcript.
-- If you only need the text, use [Instagram Media Transcript](/apis/instagram/media-transcript). For post metadata and the video file, use [Instagram Post Details](/apis/instagram/post-detail).
+- If you only need the text, use [Instagram Media Transcript](media-transcript.md). For post metadata and the video file, use [Instagram Post Details](post-detail.md).
 
 ### Pricing
 

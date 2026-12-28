@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Paginate by taking the returned `next_offset_seconds` value and passing it as `offset_seconds` in the subsequent request while `has_more` is true.
 - The `video_id` must be a numeric string matching the Twitch VOD ID, up to 20 digits long.
-- You can look up broadcast details and metadata using [twitch/get-video](/apis/twitch/get-video) or locate stream archives with [twitch/list-channel-videos](/apis/twitch/list-channel-videos).
+- You can look up broadcast details and metadata using [twitch/get-video](get-video.md) or locate stream archives with [twitch/list-channel-videos](list-channel-videos.md).
 - Data comes from Twitch and is returned as the source publishes it.
 
 ### Pricing

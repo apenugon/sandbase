@@ -233,7 +233,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Date parameters (published, updated, modified) accept YYYY-MM-DD, comparison operators like >=YYYY-MM-DD, or range intervals formatted as YYYY-MM-DD..YYYY-MM-DD.
 - Pagination uses cursor-based navigation; pass the returned next_cursor value into the cursor request field for consecutive pages.
-- To look up a single known vulnerability by identifier or investigate flagged packages directly, see [github/advisory](/apis/github/advisory) and [github/malware-advisories](/apis/github/malware-advisories).
+- To look up a single known vulnerability by identifier or investigate flagged packages directly, see [github/advisory](advisory.md) and [github/malware-advisories](malware-advisories.md).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

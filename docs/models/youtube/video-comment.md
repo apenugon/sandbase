@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `videoId` is the value after `v=` in a YouTube watch URL, for example `dQw4w9WgXcQ`.
 - For the next page, pass the `continuation_token` from the response as `cursor`. Keep the same `sortBy` value (`top` or `newest`).
 - Text such as `published_time` and `like_count_a11y` follows the language settings, and the sample shows Chinese strings. Use `languageCode` and `countryCode` to change them.
-- To read replies to a comment, call [YouTube Comment Replies](/apis/youtube/comment-replies) with the comment's `reply_continuation_token`.
+- To read replies to a comment, call [YouTube Comment Replies](comment-replies.md) with the comment's `reply_continuation_token`.
 
 ### Pricing
 

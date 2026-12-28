@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Concatenate `events[].data.summary` from the `Answer` events in order to build the full answer text, since each event has `delta` set to `true`.
 - To keep a conversation going, read `events[].data.session_id` from the `Init` event and send it as `session_id` in the next call.
 - `chat_mode` is optional and defaults to `FAST`.
-- To read the full content behind a topic, use [Zhihu Article Search](/apis/zhihu/web/article-search-v3) to find articles and answers on the same query.
+- To read the full content behind a topic, use [Zhihu Article Search](article-search-v3.md) to find articles and answers on the same query.
 
 ### Pricing
 
@@ -173,9 +173,9 @@ $0.005 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
-- [Zhihu Column Article Detail](/apis/zhihu/web/column-article-detail): Returns detailed information and metadata for a specific Zhihu column article, including author profile details, using a provided article ID.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu Column Article Detail](column-article-detail.md): Returns detailed information and metadata for a specific Zhihu column article, including author profile details, using a provided article ID.
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/ai-search-stream.json`](../../../../catalog/models/zhihu/web/ai-search-stream.json) · Store page: https://www.sandbase.ai/model/zhihu/web/ai-search-stream

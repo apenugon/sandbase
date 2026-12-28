@@ -229,7 +229,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Identify the target venue using either 'place_id' (1 to 20 digits) or a direct Naver Place 'url'.
 - Paginate by setting 'continuation' to the 'next_cursor' value returned in the previous response, keeping 'place_id', 'business_type', and 'size' identical.
 - Use 'business_type' to define the category vertical (defaults to 'place' for general venues).
-- To obtain aggregate review distributions and metrics instead of the review feed, call [naver/place-review-stats](/apis/naver/place-review-stats).
+- To obtain aggregate review distributions and metrics instead of the review feed, call [naver/place-review-stats](place-review-stats.md).
 - Data comes from Naver Place and is returned as the source publishes it.
 
 ### Pricing

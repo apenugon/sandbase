@@ -262,10 +262,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `sec_user_id` from a user homepage link with [Douyin sec_user_id from URL](/apis/douyin/web/sec-user-id).
+- Get `sec_user_id` from a user homepage link with [Douyin sec_user_id from URL](sec-user-id.md).
 - For the first page, send `max_cursor` as `0`. For the next pages, send the `max_cursor` value returned by the previous response.
 - Set `filter_type` to `0` for default order or `3` to sort by popularity. Keep `count` at 20 or below.
-- Pass an `aweme_id` to [Douyin Single Video Details (V1)](/apis/douyin/web/one-video) to get full details for one video.
+- Pass an `aweme_id` to [Douyin Single Video Details (V1)](one-video.md) to get full details for one video.
 
 ### Pricing
 
@@ -273,9 +273,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/user-post-videos.json`](../../../../catalog/models/douyin/web/user-post-videos.json) · Store page: https://www.sandbase.ai/model/douyin/web/user-post-videos

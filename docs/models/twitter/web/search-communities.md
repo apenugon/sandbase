@@ -157,8 +157,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `next_cursor` from the response as `cursor` in the next request to get more results.
-- `community_id` is a numeric string. Pass it to [Twitter Community info](/apis/twitter/web/community-info) for details about one community.
-- Use [Twitter Community timeline](/apis/twitter/web/community-timeline) to read the posts of a community you found.
+- `community_id` is a numeric string. Pass it to [Twitter Community info](community-info.md) for details about one community.
+- Use [Twitter Community timeline](community-timeline.md) to read the posts of a community you found.
 
 ### Pricing
 

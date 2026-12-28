@@ -217,7 +217,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use either `id` (accepting PMID, PMCID, DOI, preprint ID, or source ID) or `url` (accepting PubMed, PMC, Europe PMC, bioRxiv, or medRxiv URLs) to identify the article.
 - If an article's license does not permit commercial reuse, `text_withheld` is set to `true`, and context sentences outside the title and abstract are omitted while identifiers remain intact.
-- Pair this endpoint with [europepmc/search](/apis/europepmc/search) to discover candidate article IDs or [europepmc/get](/apis/europepmc/get) to fetch complete article metadata.
+- Pair this endpoint with [europepmc/search](search.md) to discover candidate article IDs or [europepmc/get](get.md) to fetch complete article metadata.
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

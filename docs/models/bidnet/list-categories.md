@@ -141,7 +141,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - This endpoint takes an empty JSON object `{}` and does not accept any query parameters.
-- Use the returned `categories[].id` values to restrict queries in [bidnet/search-solicitations](/apis/bidnet/search-solicitations).
+- Use the returned `categories[].id` values to restrict queries in [bidnet/search-solicitations](search-solicitations.md).
 - All available categories are returned in a single array without pagination.
 - Data comes from BidNet and is returned as the source publishes it.
 

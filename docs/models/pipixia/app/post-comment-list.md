@@ -186,10 +186,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `cell_id` from the post share link. [Pipixia Short URL Conversion](/apis/pipixia/app/short-url) can help turn a short link into a usable identifier.
+- Get `cell_id` from the post share link. [Pipixia Short URL Conversion](short-url.md) can help turn a short link into a usable identifier.
 - For the next page, send the `data.offset` value from the previous response as `offset`. Stop when `data.has_more` is `false`.
 - Keep `cell_type` at its default of `1` for videos.
-- Call [Pipixia Post Detail](/apis/pipixia/app/post-detail) to see details of the post itself.
+- Call [Pipixia Post Detail](post-detail.md) to see details of the post itself.
 
 ### Pricing
 
@@ -197,9 +197,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/post-comment-list.json`](../../../../catalog/models/pipixia/app/post-comment-list.json) · Store page: https://www.sandbase.ai/model/pipixia/app/post-comment-list

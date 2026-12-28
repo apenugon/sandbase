@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `page` and `page_size` to move through the list. The sample shows `total` as `1000`.
 - `sub_type` values: `1001` overall, `1002` low-follower breakouts, `1003` high completion, `1004` high follower growth, `1005` high like rate.
 - `date_window` takes `1` for by hour and `2` for by day.
-- To fill `tags`, call [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag) to look up the vertical category tags.
+- To fill `tags`, call [Douyin Billboard Vertical Content Tags](content-tag.md) to look up the vertical category tags.
 
 ### Pricing
 
@@ -200,9 +200,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Fetch Chinese city list](/apis/douyin/billboard/city-list): Get city list.
-- [Fetch vertical content tags](/apis/douyin/billboard/content-tag): Get vertical content tags.
-- [Fetch fan interest author 20 users](/apis/douyin/billboard/hot-account-fans-interest-account-list): Get the fan interest author 20 users.
+- [Fetch Chinese city list](city-list.md): Get city list.
+- [Fetch vertical content tags](content-tag.md): Get vertical content tags.
+- [Fetch fan interest author 20 users](hot-account-fans-interest-account-list.md): Get the fan interest author 20 users.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-total-video-list.json`](../../../../catalog/models/douyin/billboard/hot-total-video-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-total-video-list

@@ -139,8 +139,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request needs only `token_id`. Token IDs are long numeric strings, so send them as strings.
 - The response gives the two token IDs for the market. Whichever one you send, the other is also returned.
-- Use the `condition_id` with [Polymarket Get CLOB market info](/apis/polymarket/clob-markets) to get more detail on the market.
-- Pass a token ID to [Polymarket Get order book](/apis/polymarket/book) to see current bids and asks for that outcome.
+- Use the `condition_id` with [Polymarket Get CLOB market info](clob-markets.md) to get more detail on the market.
+- Pass a token ID to [Polymarket Get order book](book.md) to see current bids and asks for that outcome.
 
 ### Pricing
 

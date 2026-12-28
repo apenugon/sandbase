@@ -162,9 +162,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `room_id` is passed as a string, for example `"22816111"`. The response returns `data.room_id` as a number.
-- Use `data.uid` from this response as the input to a user API such as [Bilibili User Profile](/apis/bilibili/web/user-profile).
-- Use `data.area_id` and `data.parent_area_id` with [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas) to match the IDs to the full list of categories.
-- For stream data of a room, call [Bilibili Room Stream Data](/apis/bilibili/web/live-videos).
+- Use `data.uid` from this response as the input to a user API such as [Bilibili User Profile](user-profile.md).
+- Use `data.area_id` and `data.parent_area_id` with [Bilibili Streaming Areas](all-live-areas.md) to match the IDs to the full list of categories.
+- For stream data of a room, call [Bilibili Room Stream Data](live-videos.md).
 
 ### Pricing
 
@@ -172,9 +172,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/live-room-detail.json`](../../../../catalog/models/bilibili/web/live-room-detail.json) · Store page: https://www.sandbase.ai/model/bilibili/web/live-room-detail

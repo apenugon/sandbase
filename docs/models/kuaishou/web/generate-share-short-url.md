@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `photo_id` as a string. It is a long numeric ID, for example `5193494945927590140`.
 - Read the link from `share.shareObject.shortLink`. `share.shareObject.shareMessage` already includes the same link.
 - `share.extParams.shareInfoWrap` and `share.extParams.logExt` are JSON strings. Parse them again if you need their contents.
-- To get post details for the same ID, call [Kuaishou Single Video Details](/apis/kuaishou/web/one-video).
+- To get post details for the same ID, call [Kuaishou Single Video Details](one-video.md).
 
 ### Pricing
 
@@ -194,9 +194,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id): Resolves a Kuaishou user ID from a provided user share link.
-- [Kuaishou Web Hot List](/apis/kuaishou/web/hot-list-v1): Returns the current trending hot list from Kuaishou Web.
-- [Kuaishou Web Hot List (V2)](/apis/kuaishou/web/hot-list-v2): Returns current trending search rankings and hot topics on Kuaishou web.
+- [Kuaishou User ID Lookup](get-user-id.md): Resolves a Kuaishou user ID from a provided user share link.
+- [Kuaishou Web Hot List](hot-list-v1.md): Returns the current trending hot list from Kuaishou Web.
+- [Kuaishou Web Hot List (V2)](hot-list-v2.md): Returns current trending search rankings and hot topics on Kuaishou web.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/web/generate-share-short-url.json`](../../../../catalog/models/kuaishou/web/generate-share-short-url.json) · Store page: https://www.sandbase.ai/model/kuaishou/web/generate-share-short-url

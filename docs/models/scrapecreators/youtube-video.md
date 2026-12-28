@@ -308,7 +308,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `url` parameter accepts both standard watch URLs (`https://www.youtube.com/watch?v=...`) and YouTube Shorts URLs.
 - Caption track URLs are provided in `captionTracks`, but raw transcript text is not returned directly in the response payload.
-- To extract discussion threads or explore more uploads from the creator, use [scrapecreators/youtube-video-comments](/apis/scrapecreators/youtube-video-comments) and [scrapecreators/youtube-channel-videos](/apis/scrapecreators/youtube-channel-videos).
+- To extract discussion threads or explore more uploads from the creator, use [scrapecreators/youtube-video-comments](youtube-video-comments.md) and [scrapecreators/youtube-channel-videos](youtube-channel-videos.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

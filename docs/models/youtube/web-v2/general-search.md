@@ -854,7 +854,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The response keeps YouTube's own nested structure, so read results by walking `itemSectionRenderer.contents[]` and checking which renderer key each item has.
 - Some labels come back in Chinese because `language_code` defaults to `zh-CN`. Set `language_code` to `en-US` for English labels.
 - Pass the `continuation_token` parameter to get the next page of results.
-- For a cleaner response, use [YouTube General Search (Web V2, V2)](/apis/youtube/web-v2/general-search-v2). To get details for a video found here, call [YouTube Video Information](/apis/youtube/web-v2/video-info).
+- For a cleaner response, use [YouTube General Search (Web V2, V2)](general-search-v2.md). To get details for a video found here, call [YouTube Video Information](video-info.md).
 
 ### Pricing
 

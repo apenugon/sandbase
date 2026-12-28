@@ -251,7 +251,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take the `bvid` from a Bilibili video URL. It looks like `BV1GJ411x7h7`.
 - The response is large. It also holds page data such as `adData`, `corePlayer`, and `constants`, which you can ignore for most uses.
 - Stream URLs in `dash_info` are long links that carry query parameters. Read them from the response when you need them.
-- To convert a `bvid` to an `aid`, you can also call [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid).
+- To convert a `bvid` to an `aid`, you can also call [Bilibili BV to AID Converter](web/bv-to-aid.md).
 
 ### Pricing
 

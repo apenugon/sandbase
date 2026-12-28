@@ -234,7 +234,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - In the sample response, only the first sub-tab contains a `list`. The other sub-tabs list just `subTabId` and `subTabName`.
 - Call with an empty body to see all sub-tabs, then send one `subTabId` or `subTabName` to filter.
 - Image objects repeat the same file under different `cdn` hosts, so use any one `url`.
-- For other Kuaishou live rankings, see [Kuaishou Stream Top List](/apis/kuaishou/app/live-top-list) and [Kuaishou Shopping Top List](/apis/kuaishou/app/shopping-top-list).
+- For other Kuaishou live rankings, see [Kuaishou Stream Top List](live-top-list.md) and [Kuaishou Shopping Top List](shopping-top-list.md).
 
 ### Pricing
 
@@ -242,9 +242,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
-- [Kuaishou Hot Board Detail](/apis/kuaishou/app/hot-board-detail): Returns trending topics and search keywords from Kuaishou hot boards based on the specified board identifier and board type.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Hot Board Detail](hot-board-detail.md): Returns trending topics and search keywords from Kuaishou hot boards based on the specified board identifier and board type.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/brand-top-list.json`](../../../../catalog/models/kuaishou/app/brand-top-list.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/brand-top-list

@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Composite charts (such as all, all-entertainment, and all-sports) only generate 7d editions.
-- Use category slugs returned in this list to fetch complete ranking rosters using [particle/charts-chart](/apis/particle/charts-chart).
+- Use category slugs returned in this list to fetch complete ranking rosters using [particle/charts-chart](charts-chart.md).
 - Pagination is reflected by the has_more boolean flag in the response payload.
 - Data comes from Particle and is returned as the source publishes it.
 

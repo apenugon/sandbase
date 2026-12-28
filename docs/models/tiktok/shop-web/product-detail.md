@@ -206,8 +206,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The example request sent only `product_id`, so `region` used its default of `MY`. The nova config sub-response reported `region not supported`, so set `region` to a value such as `SG` or `US` if you need that market.
 - Valid `region` values are `US`, `GB`, `SG`, `MY`, `PH`, `TH`, `VN` and `ID`.
-- If you only have a share link, call [TikTok Shop Product ID by Share Link](/apis/tiktok/shop-web/product-id-by-share-link) first to get the `product_id`.
-- For fuller product data, try [TikTok Shop Product Detail (V3)](/apis/tiktok/shop-web/product-detail-v3).
+- If you only have a share link, call [TikTok Shop Product ID by Share Link](product-id-by-share-link.md) first to get the `product_id`.
+- For fuller product data, try [TikTok Shop Product Detail (V3)](product-detail-v3.md).
 
 ### Pricing
 
@@ -215,9 +215,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Shop Product Details (V2)](/apis/tiktok/shop-web/product-detail-v2): Returns basic product details from TikTok Shop for a specified item.
-- [TikTok Shop Product Detail (V3)](/apis/tiktok/shop-web/product-detail-v3): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
-- [TikTok Shop Product ID by Share Link](/apis/tiktok/shop-web/product-id-by-share-link): Returns the TikTok Shop product identifier extracted from a provided product share link.
+- [TikTok Shop Product Details (V2)](product-detail-v2.md): Returns basic product details from TikTok Shop for a specified item.
+- [TikTok Shop Product Detail (V3)](product-detail-v3.md): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
+- [TikTok Shop Product ID by Share Link](product-id-by-share-link.md): Returns the TikTok Shop product identifier extracted from a provided product share link.
 
 ---
 Machine-readable: [`catalog/models/tiktok/shop-web/product-detail.json`](../../../../catalog/models/tiktok/shop-web/product-detail.json) · Store page: https://www.sandbase.ai/model/tiktok/shop-web/product-detail

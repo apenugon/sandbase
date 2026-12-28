@@ -236,7 +236,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use advertiser IDs retrieved from [upspring/advertisers-search](/apis/upspring/advertisers-search) or [upspring/advertisers-by-domain](/apis/upspring/advertisers-by-domain) for the `id` parameter.
+- Use advertiser IDs retrieved from [upspring/advertisers-search](advertisers-search.md) or [upspring/advertisers-by-domain](advertisers-by-domain.md) for the `id` parameter.
 - The `limit` parameter controls how many advertisers are returned, accepting integers from 1 to 25 with a default of 10.
 - When `country` is omitted, the search defaults to 'US' if the advertiser runs campaigns there, otherwise falling back to their primary market.
 - Filters such as `same_spend_tier` and `same_traffic_tier` are ignored if the source advertiser lacks grade estimations.

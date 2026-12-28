@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response lists only the school `name`. It has no school ID, so you cannot pass a result to another API directly.
 - `keyword` is the only input. The schema shows no pagination parameter.
-- To search Douyin content about a school, pass the returned `name` to [Douyin General Search](/apis/douyin/search/general-search-v1) or [Douyin Video Search](/apis/douyin/search/video-search-v2).
+- To search Douyin content about a school, pass the returned `name` to [Douyin General Search](general-search-v1.md) or [Douyin Video Search](video-search-v2.md).
 
 ### Pricing
 
@@ -160,9 +160,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/school-search.json`](../../../../catalog/models/douyin/search/school-search.json) · Store page: https://www.sandbase.ai/model/douyin/search/school-search

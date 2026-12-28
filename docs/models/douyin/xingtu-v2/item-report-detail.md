@@ -194,8 +194,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `item_id` is the numeric Douyin video ID, such as `7372484719365098803`. It also appears in the `video_info.url` share link.
 - Counts are returned as strings. Convert them to numbers before you sort or sum them.
-- To see how the video grows over time, call [Douyin Item Report Trend](/apis/douyin/xingtu-v2/item-report-trend). For the comments, call [Douyin Item Report Comments](/apis/douyin/xingtu-v2/item-report-comments).
-- Use `author_info.author_id` with [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info) to get more on the creator.
+- To see how the video grows over time, call [Douyin Item Report Trend](item-report-trend.md). For the comments, call [Douyin Item Report Comments](item-report-comments.md).
+- Use `author_info.author_id` with [Douyin Xingtu Author Base Info](author-base-info.md) to get more on the creator.
 
 ### Pricing
 

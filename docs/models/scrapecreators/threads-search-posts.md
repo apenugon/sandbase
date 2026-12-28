@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Returns up to 10 post results per request matching the provided query parameter.
 - Set the optional trim parameter to true to strip lower-level metadata and receive a smaller response body.
-- To retrieve all posts by a specific author discovered in search, use [scrapecreators/threads-user-posts](/apis/scrapecreators/threads-user-posts), or retrieve a full single thread with [scrapecreators/threads-post](/apis/scrapecreators/threads-post).
+- To retrieve all posts by a specific author discovered in search, use [scrapecreators/threads-user-posts](threads-user-posts.md), or retrieve a full single thread with [scrapecreators/threads-post](threads-post.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

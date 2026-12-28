@@ -231,7 +231,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `location_coordinate` as `"latitude,longitude,radius_km"`, for example `40.7128,-74.0060,10`.
 - Use `limit` to cap how many category rows come back. `offset` and `offset_token` are `null` in this response, so there was no further page.
-- To see the individual businesses behind these counts, call [Business Listings Search](/apis/dataforseo/v3/business_data/business_listings/search/live).
+- To see the individual businesses behind these counts, call [Business Listings Search](../search/live.md).
 
 ### Pricing
 

@@ -144,7 +144,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require the platform parameter (for example, instagram) and accept optional search, offset, and limit parameters.
 - Pagination is explicit and must be controlled manually using offset and limit parameters.
-- To look up locations applicable to follower demographics rather than creator profiles, query [influencers-club/dictionary-audience-locations](/apis/influencers-club/dictionary-audience-locations).
+- To look up locations applicable to follower demographics rather than creator profiles, query [influencers-club/dictionary-audience-locations](dictionary-audience-locations.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The domains array accepts a maximum of 28 exact names per request; inputs are deduplicated and lowercased automatically.
 - Setting include_aftermarket or include_pricing to true performs additional lookups to populate secondary market values and regular TLD registration tiers.
-- To generate variations from a single keyword across multiple extensions instead of querying exact names, use [namecheap/search-domains](/apis/namecheap/search-domains).
+- To generate variations from a single keyword across multiple extensions instead of querying exact names, use [namecheap/search-domains](search-domains.md).
 - Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing

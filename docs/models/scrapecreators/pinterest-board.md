@@ -292,7 +292,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled sequentially by passing the returned `cursor` string into the subsequent request.
 - Setting `trim` to `true` strips out the full `aggregated_pin_data` and `pin_join` trees, keeping only `aggregated_stats.saves` and `visual_annotation` when provided by Pinterest.
-- To look up single pin records instead of entire boards, refer to [scrapecreators/pinterest-pin](/apis/scrapecreators/pinterest-pin), or use [scrapecreators/pinterest-search-pins](/apis/scrapecreators/pinterest-search-pins) to query pins by keyword.
+- To look up single pin records instead of entire boards, refer to [scrapecreators/pinterest-pin](pinterest-pin.md), or use [scrapecreators/pinterest-search-pins](pinterest-search-pins.md) to query pins by keyword.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

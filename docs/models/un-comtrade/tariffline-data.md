@@ -228,8 +228,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Responses are capped at a maximum of 500 records per call; check the `truncated` field to verify if the output was limited.
 - National tariff-line descriptions are not provided and return as `null` in `records[].cmd_desc`.
-- Country and partner identifiers use numeric UN M49 codes, which can be retrieved using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes).
-- For standard HS6 or higher-level commodity aggregates without national tariff-line extensions, use [un-comtrade/trade-data](/apis/un-comtrade/trade-data).
+- Country and partner identifiers use numeric UN M49 codes, which can be retrieved using [un-comtrade/reference-codes](reference-codes.md).
+- For standard HS6 or higher-level commodity aggregates without national tariff-line extensions, use [un-comtrade/trade-data](trade-data.md).
 - Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing

@@ -149,8 +149,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is controlled by `page` (0 to 100000) and `pageSize` (up to 1000 records per request).
 - Filter for incremental updates by providing a UTC Unix timestamp in the `updated` query parameter.
-- Use the returned firm `id` to filter historical and upcoming ratings via [benzinga/calendar-ratings](/apis/benzinga/calendar-ratings).
-- To view individual analyst profiles and their specific coverage track records, call [benzinga/calendar-ratings-analysts](/apis/benzinga/calendar-ratings-analysts).
+- Use the returned firm `id` to filter historical and upcoming ratings via [benzinga/calendar-ratings](calendar-ratings.md).
+- To view individual analyst profiles and their specific coverage track records, call [benzinga/calendar-ratings-analysts](calendar-ratings-analysts.md).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

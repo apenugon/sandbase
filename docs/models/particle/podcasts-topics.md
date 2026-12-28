@@ -153,8 +153,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled using the `limit` integer and the opaque `cursor` string returned in previous responses.
 - Omit the `cursor` parameter on the initial request, but keep any other parameters consistent when paginating.
-- For the full hierarchical taxonomy beyond top-level topics, use [particle/entities-topics](/apis/particle/entities-topics).
-- To list specific podcast shows assigned to a retrieved `id`, query [particle/podcasts-list](/apis/particle/podcasts-list) with the `topic_id` parameter.
+- For the full hierarchical taxonomy beyond top-level topics, use [particle/entities-topics](entities-topics.md).
+- To list specific podcast shows assigned to a retrieved `id`, query [particle/podcasts-list](podcasts-list.md) with the `topic_id` parameter.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -337,7 +337,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To get the next page, pass `data.load_more_params.search_params` from the response as `search_params` while `data.has_more` is `true`.
 - `seller_id` also appears in each product under `seller_info.seller_id`, next to `shop_name`.
-- Product and SKU IDs are long numeric strings. Pass a `product_id` to [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail) for full product data.
+- Product and SKU IDs are long numeric strings. Pass a `product_id` to [TikTok Shop Product Details](product-detail.md) for full product data.
 - `seo_url.updated_at` is a millisecond-style timestamp string such as `1740633104000`.
 
 ### Pricing
@@ -346,9 +346,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail): Retrieves full product details and page component information from TikTok Shop by product ID.
-- [TikTok Shop Product Details (V2)](/apis/tiktok/shop-web/product-detail-v2): Returns basic product details from TikTok Shop for a specified item.
-- [TikTok Shop Product Detail (V3)](/apis/tiktok/shop-web/product-detail-v3): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
+- [TikTok Shop Product Details](product-detail.md): Retrieves full product details and page component information from TikTok Shop by product ID.
+- [TikTok Shop Product Details (V2)](product-detail-v2.md): Returns basic product details from TikTok Shop for a specified item.
+- [TikTok Shop Product Detail (V3)](product-detail-v3.md): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
 
 ---
 Machine-readable: [`catalog/models/tiktok/shop-web/seller-products-list.json`](../../../../catalog/models/tiktok/shop-web/seller-products-list.json) · Store page: https://www.sandbase.ai/model/tiktok/shop-web/seller-products-list

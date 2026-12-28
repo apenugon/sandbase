@@ -197,9 +197,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [MiMo-V2.6-Pro](/models/xiaomi/mimo-v2.6-pro): the 1.02T-parameter flagship of the same series, stronger on security and the hardest agent tasks at a higher price
-- [DeepSeek V4 Flash](/models/deepseek/deepseek-v4-flash): another low-cost flash tier with a 1M-token context, text-only rather than omni-modal
-- [MiniMax M3.1 Flash](/models/minimax/minimax-m3.1-flash): a similar-tier efficiency model from another Chinese lab
+- [MiMo-V2.6-Pro](mimo-v2.6-pro.md): the 1.02T-parameter flagship of the same series, stronger on security and the hardest agent tasks at a higher price
+- [DeepSeek V4 Flash](../deepseek/deepseek-v4-flash.md): another low-cost flash tier with a 1M-token context, text-only rather than omni-modal
+- [MiniMax M3.1 Flash](../minimax/minimax-m3.1-flash.md): a similar-tier efficiency model from another Chinese lab
 
 ---
 Machine-readable: [`catalog/models/xiaomi/mimo-v2.6-flash.json`](../../../catalog/models/xiaomi/mimo-v2.6-flash.json) · Store page: https://www.sandbase.ai/model/xiaomi/mimo-v2.6-flash

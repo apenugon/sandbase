@@ -274,7 +274,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Supply `store_domain` as a clean canonical hostname without protocols (https://), trailing paths, or ports.
 - Pagination relies on passing the returned `pagination.cursor` value into the subsequent request while keeping the remaining parameters identical.
-- To look up specific individual items instead of running a search, consider using [shopify/storefront-lookup-catalog](/apis/shopify/storefront-lookup-catalog).
+- To look up specific individual items instead of running a search, consider using [shopify/storefront-lookup-catalog](storefront-lookup-catalog.md).
 - Data comes from Shopify and is returned as the source publishes it.
 
 ### Pricing

@@ -141,8 +141,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass screen names without the `@` sign, for example `elonmusk` and `NASA`.
 - The check runs in one direction only. To test the reverse, swap the values of `user_name` and `follows`.
-- To see the full list of accounts instead of one pair, use [Twitter (X) User Followings](/apis/twitter/web/user-followings) or [Twitter (X) User Followers](/apis/twitter/web/user-followers).
-- To check a retweet instead of a follow, use [Twitter Check retweet](/apis/twitter/web/check-retweet).
+- To see the full list of accounts instead of one pair, use [Twitter (X) User Followings](user-followings.md) or [Twitter (X) User Followers](user-followers.md).
+- To check a retweet instead of a follow, use [Twitter Check retweet](check-retweet.md).
 
 ### Pricing
 

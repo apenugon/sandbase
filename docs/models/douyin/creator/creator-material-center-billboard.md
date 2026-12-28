@@ -172,10 +172,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Set `billboard_tag` to `0` for all categories. To get other tag values, call [Douyin Material Center Configuration](/apis/douyin/creator/creator-material-center-config).
+- Set `billboard_tag` to `0` for all categories. To get other tag values, call [Douyin Material Center Configuration](creator-material-center-config.md).
 - The request has no page parameter. Use `order_key` and `time_filter` to change which items come back.
 - Several fields, such as `publish_count`, `show_count`, `shoot_count` and `collection_count`, are `0` in this response. `aweme_list` and `related_item_ids` are `null`.
-- To see related videos for an item, try [Douyin Material Center Related Videos](/apis/douyin/creator/creator-material-center-related).
+- To see related videos for an item, try [Douyin Material Center Related Videos](creator-material-center-related.md).
 
 ### Pricing
 
@@ -183,9 +183,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-material-center-billboard.json`](../../../../catalog/models/douyin/creator/creator-material-center-billboard.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-material-center-billboard

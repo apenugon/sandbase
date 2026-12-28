@@ -271,10 +271,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `itemId` from [JD.com Product Search](/apis/jd/search/items) or [JD.com Shop Products](/apis/jd/shop/items). The example ID is `100207440191`.
+- Get `itemId` from [JD.com Product Search](../search/items.md) or [JD.com Shop Products](../shop/items.md). The example ID is `100207440191`.
 - Many fields describe page layout and feature switches, such as `floorForbids`, `floorSwitch` and `channelInfo`. Skip them if you only need product and promotion data.
 - Text values such as promotion titles and button names are in Chinese.
-- For reviews call [JD.com Product Comments](/apis/jd/item/comments). For detail images call [JD.com Product Description Images](/apis/jd/item/description-images).
+- For reviews call [JD.com Product Comments](comments.md). For detail images call [JD.com Product Description Images](description-images.md).
 
 ### Pricing
 

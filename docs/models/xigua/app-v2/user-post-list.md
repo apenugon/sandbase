@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Leave `max_behot_time` empty on the first request. For later pages, send the `behot_time` of the last post you received.
 - Check `has_more` before asking for another page.
-- To find more details about the account itself, call [Xigua User Profile Details](/apis/xigua/app-v2/user-info).
-- To read the comments on a post, use [Xigua Video Comment List](/apis/xigua/app-v2/video-comment-list).
+- To find more details about the account itself, call [Xigua User Profile Details](user-info.md).
+- To read the comments on a post, use [Xigua Video Comment List](video-comment-list.md).
 
 ### Pricing
 
@@ -177,9 +177,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Xigua Single Video Information](/apis/xigua/app-v2/one-video): Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID.
-- [Xigua Video Play URL](/apis/xigua/app-v2/one-video-play-url): Returns the direct playback URL for a specific Xigua video using its unique item identifier.
-- [Xigua Video Search](/apis/xigua/app-v2/search-video): Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and duration filters.
+- [Xigua Single Video Information](one-video.md): Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID.
+- [Xigua Video Play URL](one-video-play-url.md): Returns the direct playback URL for a specific Xigua video using its unique item identifier.
+- [Xigua Video Search](search-video.md): Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and duration filters.
 
 ---
 Machine-readable: [`catalog/models/xigua/app-v2/user-post-list.json`](../../../../catalog/models/xigua/app-v2/user-post-list.json) · Store page: https://www.sandbase.ai/model/xigua/app-v2/user-post-list

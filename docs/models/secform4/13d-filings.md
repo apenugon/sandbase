@@ -151,8 +151,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body is an empty object `{}`. There are no pagination or filter parameters.
 - `reported_datetime` and `transaction_date` can differ, so use `transaction_date` for when the trade happened.
-- For passive stakes above 5%, call [SECForm4 13G Filings](/apis/secform4/13g-filings).
-- For insider trades at a single company, call [SECForm4 Company Insider Trading](/apis/secform4/company-insider-trading).
+- For passive stakes above 5%, call [SECForm4 13G Filings](13g-filings.md).
+- For insider trades at a single company, call [SECForm4 Company Insider Trading](company-insider-trading.md).
 
 ### Pricing
 

@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - All words in the `query` string must appear in either the English or French table title, or match an exact table or CANSIM identifier.
 - Archived tables are omitted by default unless `include_archived` is explicitly set to true.
 - Pagination is controlled using `limit` and `offset`, returning an empty list with `total_matches` set to 0 when no records match.
-- Use the returned `product_id` to query table dimensions via [statcan/table-metadata](/apis/statcan/table-metadata) or retrieve records using [statcan/table-data](/apis/statcan/table-data).
+- Use the returned `product_id` to query table dimensions via [statcan/table-metadata](table-metadata.md) or retrieve records using [statcan/table-data](table-data.md).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

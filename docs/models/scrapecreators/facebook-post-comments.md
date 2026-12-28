@@ -184,10 +184,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Supplying feedback_id instead of url significantly speeds up request execution; you can retrieve this value from [scrapecreators/facebook-post](/apis/scrapecreators/facebook-post).
+- Supplying feedback_id instead of url significantly speeds up request execution; you can retrieve this value from [scrapecreators/facebook-post](facebook-post.md).
 - Pagination is handled using the cursor string returned in the response, and you must maintain the same sort value across paginated requests.
 - The sort parameter defaults to most_relevant, which may omit certain items; pass sort=all to request Facebook's broader, unfiltered view.
-- To retrieve nested discussion threads under a specific comment, query [scrapecreators/facebook-comment-replies](/apis/scrapecreators/facebook-comment-replies) using the comment's feedback_id.
+- To retrieve nested discussion threads under a specific comment, query scrapecreators/facebook-comment-replies using the comment's feedback_id.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

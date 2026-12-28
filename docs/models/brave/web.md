@@ -298,7 +298,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `q` to the search text. The `count` parameter sets the number of web results and `offset` skips pages of that size.
 - Send `enable_rich_callback` as `true` to get the `rich.hint` object when the query has a rich result.
 - `mixed.main` lists the suggested display order of result types, with an `index` that points into each list.
-- To get the rich result itself, call [Brave Rich Search](/apis/brave/web-rich) with the `callback_key`. For news only, use [Brave News Search](/apis/brave/news).
+- To get the rich result itself, call [Brave Rich Search](web-rich.md) with the `callback_key`. For news only, use [Brave News Search](news.md).
 
 ### Pricing
 

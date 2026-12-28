@@ -235,10 +235,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get valid `block_type` values from [Pipixia Hot Search](/apis/pipixia/app/hot-search-board-list).
+- Get valid `block_type` values from [Pipixia Hot Search](hot-search-board-list.md).
 - The response has no pagination parameters. `data.board.has_more_text` and `has_more_schema` point to the full board in the app.
 - Image URLs are signed and carry an `x-expires` query value, so save the files if you need them later.
-- To get more detail on a ranked post, call [Pipixia Post Detail](/apis/pipixia/app/post-detail).
+- To get more detail on a ranked post, call [Pipixia Post Detail](post-detail.md).
 
 ### Pricing
 
@@ -246,9 +246,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/hot-search-board-detail.json`](../../../../catalog/models/pipixia/app/hot-search-board-detail.json) · Store page: https://www.sandbase.ai/model/pipixia/app/hot-search-board-detail

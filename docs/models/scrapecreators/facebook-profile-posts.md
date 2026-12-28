@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Responses are capped at 3 posts per page; pass the returned `cursor` string into subsequent requests to paginate through older posts.
 - Provide either `url` (e.g., `https://www.facebook.com/NASA`) or `pageId` to target the profile.
-- To retrieve individual post details or full comment threads, use [scrapecreators/facebook-post](/apis/scrapecreators/facebook-post) or [scrapecreators/facebook-post-comments](/apis/scrapecreators/facebook-post-comments).
+- To retrieve individual post details or full comment threads, use [scrapecreators/facebook-post](facebook-post.md) or [scrapecreators/facebook-post-comments](facebook-post-comments.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

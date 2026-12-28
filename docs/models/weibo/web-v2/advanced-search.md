@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `page` to get further result pages. The default is 1.
 - Write `timescope` as `custom:YYYY-MM-DD-H:YYYY-MM-DD-H`, for example `custom:2025-09-01-0:2025-09-08-23`.
 - `search_type` accepts `all`, `hot`, `original`, `verified`, `media` or `viewpoint`. `include_type` accepts `all`, `pic`, `video`, `music` or `link`.
-- Pass a `weibo_id` to [Weibo Post Detail](/apis/weibo/web-v2/post-detail) for the full post data.
+- Pass a `weibo_id` to [Weibo Post Detail](post-detail.md) for the full post data.
 
 ### Pricing
 
@@ -203,9 +203,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Hot Search List](/apis/weibo/web-v2/hot-search-summary): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
-- [Weibo Post Detail](/apis/weibo/web-v2/post-detail): Get the full data of a single Weibo post by its ID: text (including long posts), author, publish time, location and repost, comment and like counts.
-- [Weibo AI Search Content Extension](/apis/weibo/web-v2/ai-related-search): Get content extensions related to keyword (related questions, blogger recommendations, reference posts).
+- [Weibo Hot Search List](hot-search-summary.md): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
+- [Weibo Post Detail](post-detail.md): Get the full data of a single Weibo post by its ID: text (including long posts), author, publish time, location and repost, comment and like counts.
+- [Weibo AI Search Content Extension](ai-related-search.md): Get content extensions related to keyword (related questions, blogger recommendations, reference posts).
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/advanced-search.json`](../../../../catalog/models/weibo/web-v2/advanced-search.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/advanced-search

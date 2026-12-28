@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date values must match the pattern YYYY-MM-DD; pagination uses an opaque cursor that pins the underlying index version to prevent inconsistencies.
 - Filtering by 8-K item codes applies after the filer submissions join, which can cause returned page sizes to be smaller than the requested limit.
 - The join parameter determines which records are enriched with submission details such as items and acceptance times, defaulting to 8-K filings.
-- To track revisions and new filings across days, refer to [sec-edgar/daily-index-changes](/apis/sec-edgar/daily-index-changes) or check daily file availability with [sec-edgar/daily-index-status](/apis/sec-edgar/daily-index-status).
+- To track revisions and new filings across days, refer to [sec-edgar/daily-index-changes](daily-index-changes.md) or check daily file availability with [sec-edgar/daily-index-status](daily-index-status.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Filter queries to original applications or post-approval changes using the `submission` parameter set to either `original` or `supplement`.
 - Date filters (`decided_from` and `decided_to`) require the `YYYY-MM-DD` format, and PMA numbers accept base IDs like `P160048` or full supplement codes like `P160048/S031`.
-- To look up 510(k) clearances rather than Class III PMAs, use [fda/records-device-clearances](/apis/fda/records-device-clearances), or look up device adverse events using [fda/adverse-events-device-events](/apis/fda/adverse-events-device-events).
+- To look up 510(k) clearances rather than Class III PMAs, use [fda/records-device-clearances](records-device-clearances.md), or look up device adverse events using [fda/adverse-events-device-events](adverse-events-device-events.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

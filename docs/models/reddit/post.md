@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the post link in `url`. The `/r/<subreddit>/comments/<id>/`, `/user/<name>/comments/<id>/`, `/comments/<id>/` and `/gallery/<id>` forms are accepted. Share links and links to other sites are refused as invalid input.
 - The post `id` is the short code in the URL, such as `z1c9z`.
-- To read the replies to a post, call [Reddit Post Comments](/apis/reddit/post-comments).
-- To list more posts from the same community, call [Reddit Subreddit Posts](/apis/reddit/subreddit-posts).
+- To read the replies to a post, call [Reddit Post Comments](post-comments.md).
+- To list more posts from the same community, call [Reddit Subreddit Posts](subreddit-posts.md).
 
 ### Pricing
 

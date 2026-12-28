@@ -101,7 +101,7 @@ The Naver Blog Get Post API returns the complete content and metadata of a singl
 ### Use cases
 
 - Extracting full post text and embedded image URLs from a known Naver blog post URL.
-- Fetching article details using a blog_id and log_no retrieved from [naver/blog-list-blog-posts](/apis/naver/blog-list-blog-posts).
+- Fetching article details using a blog_id and log_no retrieved from [naver/blog-list-blog-posts](blog-list-blog-posts.md).
 - Tracking post engagement metrics such as total comment counts over time.
 - Archiving blog publication metadata, including category classifications and exact publication timestamps.
 
@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'url' parameter is mutually exclusive with the 'blog_id' and 'log_no' pair; you must supply either the URL or both identifier keys.
 - Supported URL formats include desktop links (blog.naver.com/{blog_id}/{log_no}), mobile links (m.blog.naver.com/{blog_id}/{log_no}), and query-based PostView or Redirect URLs.
-- To retrieve the actual text and authors of user comments, pass the post identifiers to [naver/blog-get-post-comments](/apis/naver/blog-get-post-comments).
+- To retrieve the actual text and authors of user comments, pass the post identifiers to [naver/blog-get-post-comments](blog-get-post-comments.md).
 - Data comes from Naver Blog and is returned as the source publishes it.
 
 ### Pricing

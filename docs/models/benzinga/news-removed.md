@@ -143,7 +143,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `updatedSince` parameter expects a UTC Unix timestamp in seconds to return only removals recorded since that time.
 - Pagination is offset-based via `page` and `pageSize` (maximum 1,000), with the total offset (`page` multiplied by `pageSize`) capped at 10,000.
 - The endpoint returns an empty array when no stories have been withdrawn within the requested timeframe.
-- This feed only lists withdrawals and contains no article text; use [benzinga/news-search](/apis/benzinga/news-search) to retrieve story content.
+- This feed only lists withdrawals and contains no article text; use [benzinga/news-search](news-search.md) to retrieve story content.
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

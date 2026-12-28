@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass a valid language code in the `locale` parameter (defaults to `en`) to retrieve localized collection names and descriptions.
-- Collection IDs retrieved from `collections[].collection_id` can be used to filter or fetch article listings in [claude-help/list-articles](/apis/claude-help/list-articles) and [claude-help/search-articles](/apis/claude-help/search-articles).
+- Collection IDs retrieved from `collections[].collection_id` can be used to filter or fetch article listings in [claude-help/list-articles](list-articles.md) and [claude-help/search-articles](search-articles.md).
 - All top-level collections are returned in a single array; the endpoint does not require pagination.
 - Data comes from Claude Help Center and is returned as the source publishes it.
 

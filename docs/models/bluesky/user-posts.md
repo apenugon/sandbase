@@ -157,8 +157,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the account handle in `handle`, for example `bsky.app` or `jay.bsky.team`. The request has no other parameters, so there is no pagination option.
 - `authorHandle` can differ from the `handle` you sent, so check it if you only want posts written by that account.
-- Call [Bluesky Profile](/apis/bluesky/profile) for details about the account itself.
-- Call [Bluesky Post](/apis/bluesky/post) to look at a single post.
+- Call [Bluesky Profile](profile.md) for details about the account itself.
+- Call [Bluesky Post](post.md) to look at a single post.
 
 ### Pricing
 

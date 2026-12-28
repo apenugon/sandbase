@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use `search_type` to pick the result type and `order` to sort. For a mixed result list use [Bilibili Search All](/apis/bilibili/app/search-all).
+- Use `search_type` to pick the result type and `order` to sort. For a mixed result list use [Bilibili Search All](search-all.md).
 
 ### Pricing
 
@@ -195,9 +195,9 @@ $0.001 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
-- [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
+- [Bilibili App Bangumi Tab](bangumi-tab.md): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
+- [Bilibili App Cinema Tab](cinema-tab.md): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
+- [Bilibili App Home Feed](home-feed.md): Returns recommended video items from the Bilibili app home feed.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/search-by-type.json`](../../../../catalog/models/bilibili/app/search-by-type.json) · Store page: https://www.sandbase.ai/model/bilibili/app/search-by-type

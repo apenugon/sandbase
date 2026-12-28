@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `aweme_id` as a string. It is the long numeric video ID, for example `7372484719365098803`.
 - To page through results, pass the `cursor` value from the response into the next request. `count` sets the number of comments per page and defaults to 20.
 - Each comment repeats `item_comment_total` and `aweme_id` for the video.
-- To read replies under a comment, use [Douyin Video Comment Replies (Web)](/apis/douyin/web/video-comment-replies).
+- To read replies under a comment, use [Douyin Video Comment Replies (Web)](video-comment-replies.md).
 
 ### Pricing
 
@@ -204,9 +204,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/video-comments.json`](../../../../catalog/models/douyin/web/video-comments.json) · Store page: https://www.sandbase.ai/model/douyin/web/video-comments

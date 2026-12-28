@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Supported `range` values are 1D, 1W, 1M, 3M, 6M, 1Y, 2Y, 5Y, and 10Y; defaults to 1M if omitted.
 - The `interval` parameter defaults to 'day', but can be set to 'hour' for ranges up to 1M.
-- For historical rates across multiple currencies on a single calendar date instead of a time series, use the [xe/historical-table](/apis/xe/historical-table) API.
+- For historical rates across multiple currencies on a single calendar date instead of a time series, use the [xe/historical-table](historical-table.md) API.
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

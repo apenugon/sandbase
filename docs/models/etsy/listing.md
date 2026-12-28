@@ -216,8 +216,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests can accept either a numeric `listing_id` or a full Etsy `url` (including standard URLs, regional paths like `/uk/`, or shop subdomains).
 - Supported `currency` values for localized price outputs are USD, GBP, EUR, and CAD; `price_usd_minor` is always returned regardless of the requested currency.
-- To retrieve SKU-level pricing or option combinations for multi-attribute items, call [etsy/listing-variations](/apis/etsy/listing-variations).
-- To identify alternative recommendations or competitive items based on an item, query [etsy/similar-listings](/apis/etsy/similar-listings).
+- To retrieve SKU-level pricing or option combinations for multi-attribute items, call [etsy/listing-variations](listing-variations.md).
+- To identify alternative recommendations or competitive items based on an item, query [etsy/similar-listings](similar-listings.md).
 - Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing

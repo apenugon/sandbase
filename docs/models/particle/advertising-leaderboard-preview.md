@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint is restricted to a fixed preview of the top 10 sponsors and does not support pagination (`has_more` is false).
 - Request accepts an optional `metric` parameter (such as `ad_count`) to alter the ranking criterion.
-- For expanded results, custom date windows, or deeper filtering, use the full [particle/advertising-leaderboard](/apis/particle/advertising-leaderboard) endpoint.
+- For expanded results, custom date windows, or deeper filtering, use the full [particle/advertising-leaderboard](advertising-leaderboard.md) endpoint.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

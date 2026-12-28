@@ -203,9 +203,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `user_id` is a 24-character hex string such as `5e3a8ee700000000010070c6`. Find it with [Xiaohongshu (RED) User Search](/apis/xiaohongshu/app-v2/search-users).
+- The `user_id` is a 24-character hex string such as `5e3a8ee700000000010070c6`. Find it with [Xiaohongshu (RED) User Search](../app-v2/search-users.md).
 - The `count` values in `data.interactions` are rounded strings, not exact numbers. Some entries have `show` set to `false`.
-- To list this account's notes, call [Xiaohongshu (RED) User Posted Notes](/apis/xiaohongshu/app-v2/user-posted-notes).
+- To list this account's notes, call [Xiaohongshu (RED) User Posted Notes](../app-v2/user-posted-notes.md).
 
 ### Pricing
 
@@ -213,9 +213,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Homepage Feed](/apis/xiaohongshu/web-v3/homefeed): Retrieves recommended notes from the Xiaohongshu homepage feed.
-- [Xiaohongshu (RED) Homepage Categories](/apis/xiaohongshu/web-v3/homefeed-categories): Returns a list of available homefeed category channels on Xiaohongshu (RED).
-- [Xiaohongshu (RED) Web Note Details](/apis/xiaohongshu/web-v3/note-detail): Returns detailed information for a specific Xiaohongshu note using its identifier and security token obtained from a web share link.
+- [Xiaohongshu (RED) Homepage Feed](homefeed.md): Retrieves recommended notes from the Xiaohongshu homepage feed.
+- [Xiaohongshu (RED) Homepage Categories](homefeed-categories.md): Returns a list of available homefeed category channels on Xiaohongshu (RED).
+- [Xiaohongshu (RED) Web Note Details](note-detail.md): Returns detailed information for a specific Xiaohongshu note using its identifier and security token obtained from a web share link.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/web-v3/user-info.json`](../../../../catalog/models/xiaohongshu/web-v3/user-info.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/web-v3/user-info

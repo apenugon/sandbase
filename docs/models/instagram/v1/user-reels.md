@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Omit `max_id` on the first request. For the next page, send the value of `paging_info.max_id`.
 - Keep paging while `paging_info.more_available` is `true`.
 - `count` sets the page size from 1 to 50 and defaults to 12.
-- To find a `user_id` from a username, call [Instagram User Info by Username](/apis/instagram/v1/user-info-by-username).
+- To find a `user_id` from a username, call [Instagram User Info by Username](user-info-by-username.md).
 
 ### Pricing
 
@@ -185,9 +185,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/user-reels.json`](../../../../catalog/models/instagram/v1/user-reels.json) · Store page: https://www.sandbase.ai/model/instagram/v1/user-reels

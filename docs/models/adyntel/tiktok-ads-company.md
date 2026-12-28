@@ -273,7 +273,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the target brand's direct hostname (such as nike.com); tiktok.com is rejected as an input.
 - When influencer_ads is set to true, the response includes an additional influencers array containing creators and sample sponsored posts.
 - The API returns an HTTP 204 status code when no ad creatives are found for the provided domain.
-- To analyze advertising strategies on other networks, refer to [adyntel/meta-ads-library-advertiser](/apis/adyntel/meta-ads-library-advertiser) or [adyntel/linkedin-company-ads](/apis/adyntel/linkedin-company-ads).
+- To analyze advertising strategies on other networks, refer to [adyntel/meta-ads-library-advertiser](meta-ads-library-advertiser.md) or [adyntel/linkedin-company-ads](linkedin-company-ads.md).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

@@ -311,7 +311,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `limit` to control how many domains come back. This call used `limit` 5 and returned 5 items out of a `total_count` of 9591.
 - Every breakdown list (`platform`, `location`, `language`) uses a `key`, `mentions` and `ai_search_volume` row. A `location` key is the numeric code, for example `2840`.
 - Set `platform` to `google` or `chat_gpt` to limit results to one platform. Omit it to get both.
-- For a lighter response, try [DataForSEO LLM Mentions Top Domains Lite](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains_lite/live). For specific pages, call [DataForSEO LLM Mentions Top Pages](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages/live).
+- For a lighter response, try [DataForSEO LLM Mentions Top Domains Lite](../top_mentioned_domains_lite/live.md). For specific pages, call [DataForSEO LLM Mentions Top Pages](../top_mentioned_pages/live.md).
 
 ### Pricing
 

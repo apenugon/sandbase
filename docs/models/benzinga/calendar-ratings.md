@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Ticker filters in `parameters[tickers]` accept a comma-separated list of up to 50 stock symbols.
-- Analyst and research firm identifiers can be looked up through [benzinga/calendar-ratings-analysts](/apis/benzinga/calendar-ratings-analysts) and [benzinga/calendar-ratings-firms](/apis/benzinga/calendar-ratings-firms).
+- Analyst and research firm identifiers can be looked up through [benzinga/calendar-ratings-analysts](calendar-ratings-analysts.md) and [benzinga/calendar-ratings-firms](calendar-ratings-firms.md).
 - Pagination is configured using `page` (up to 100,000) and `pagesize` (up to 1,000 records per response).
 - Price targets arrive as decimal strings rather than raw numbers.
 - Data comes from Benzinga and is returned as the source publishes it.

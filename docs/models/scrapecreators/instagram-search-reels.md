@@ -205,7 +205,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `page` parameter supports values from 1 to 11; passing a page number of 12 or greater results in an HTTP 400 error.
 - The `date_posted` parameter only accepts `last-week`, `last-month`, or `last-year`; narrower intervals such as hour or day are not supported.
-- To look up reels from a specific account rather than general keywords, use [scrapecreators/instagram-user-reels](/apis/scrapecreators/instagram-user-reels), or fetch specific comment threads with [scrapecreators/instagram-post-comments](/apis/scrapecreators/instagram-post-comments).
+- To look up reels from a specific account rather than general keywords, use [scrapecreators/instagram-user-reels](instagram-user-reels.md), or fetch specific comment threads with [scrapecreators/instagram-post-comments](instagram-post-comments.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

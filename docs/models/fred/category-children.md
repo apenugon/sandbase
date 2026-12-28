@@ -150,8 +150,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Call with no `category_id` to get the root's children, then use an `id` from the result as `category_id` in the next call.
-- Use [FRED Get Category Series](/apis/fred/category-series) to list the data series inside a category you found.
-- Use [FRED category](/apis/fred/category) to get details for a single category id.
+- Use [FRED Get Category Series](category-series.md) to list the data series inside a category you found.
+- Use [FRED category](category.md) to get details for a single category id.
 - `realtime_start` and `realtime_end` take `YYYY-MM-DD` dates. `file_type` only accepts `json`.
 
 ### Pricing

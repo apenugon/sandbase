@@ -212,8 +212,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `note_id` is the 24-character note ID, for example `6a20edfa0000000021020951`. This differs from the numeric `comment.noteId` in the response.
 - The `userMap` object is repeated in every item and contains the same users. Comments do not name their author directly in the visible fields, so match users by reading `userMap` for the whole item.
-- For the note's own metrics, call [Xiaohongshu (RED) PGY Note Detail](/apis/xiaohongshu/pgy/note-detail).
-- To read all public comments on a note, use [Xiaohongshu (RED) Note Comments](/apis/xiaohongshu/app-v2/note-comments).
+- For the note's own metrics, call [Xiaohongshu (RED) PGY Note Detail](note-detail.md).
+- To read all public comments on a note, use [Xiaohongshu (RED) Note Comments](../app-v2/note-comments.md).
 
 ### Pricing
 

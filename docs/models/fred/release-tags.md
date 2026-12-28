@@ -179,10 +179,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `release_id` from [FRED Get Releases](/apis/fred/releases). The example request uses `53`.
+- Get the `release_id` from [FRED Get Releases](releases.md). The example request uses `53`.
 - Page through long lists with `limit` (1 to 1000) and `offset`. Compare `offset` plus the number of returned tags against `count` to know when to stop.
 - The default sort is `series_count` in ascending order, so the least used tags come first. Set `sort_order` to `desc` to see the most used tags first.
-- To see tags related to a set of tag names within the release, call [FRED Get Release Related Tags](/apis/fred/release-related-tags).
+- To see tags related to a set of tag names within the release, call [FRED Get Release Related Tags](release-related-tags.md).
 
 ### Pricing
 

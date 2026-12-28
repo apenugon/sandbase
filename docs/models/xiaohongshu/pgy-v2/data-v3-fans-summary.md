@@ -154,9 +154,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the creator's ID as `userId`, a 24-character hex string such as `5a73c5fa4eacab4c4ccc9778`. You can find it with [Xiaohongshu Pugongying Creator Search](/apis/xiaohongshu/pgy-v2/blogger-v2).
+- Pass the creator's ID as `userId`, a 24-character hex string such as `5a73c5fa4eacab4c4ccc9778`. You can find it with [Xiaohongshu Pugongying Creator Search](blogger-v2.md).
 - Rate and `BeyondRate` fields are strings, while counts are numbers. Convert the strings before you do math.
-- For age, gender and location breakdowns, call [Xiaohongshu Pugongying Follower Distribution](/apis/xiaohongshu/pgy-v2/user-id-fans-profile). For follower change over time, call [Xiaohongshu Pugongying Follower Growth History](/apis/xiaohongshu/pgy-v2/user-id-fans-overall-new-history).
+- For age, gender and location breakdowns, call [Xiaohongshu Pugongying Follower Distribution](user-id-fans-profile.md). For follower change over time, call [Xiaohongshu Pugongying Follower Growth History](user-id-fans-overall-new-history.md).
 
 ### Pricing
 

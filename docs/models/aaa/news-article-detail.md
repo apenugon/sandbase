@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `slug` from the results of [AAA News Articles](/apis/aaa/news-articles) or [AAA Search News Articles](/apis/aaa/search-news-articles).
+- Get the `slug` from the results of [AAA News Articles](news-articles.md) or [AAA Search News Articles](search-news-articles.md).
 - The `slug` is the last path segment of `data.link`.
 - `data.content` is HTML, so render it as HTML or strip the tags for plain text.
 

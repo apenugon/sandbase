@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use classification codes from [world-bank/reference](/apis/world-bank/reference) to populate the `region`, `income_level`, and `lending_type` query filters.
+- Use classification codes from [world-bank/reference](reference.md) to populate the `region`, `income_level`, and `lending_type` query filters.
 - Pagination is 1-based; inspect `next_page` to determine the subsequent `page` index, or check `pages` for the total page count.
 - Setting `include_aggregates` to false removes regional and income groupings (`region` value 'NA') after fetching the records.
 - Data comes from World Bank and is returned as the source publishes it.

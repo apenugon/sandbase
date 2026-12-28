@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Paginate using the cursor parameter set to next_cursor while maintaining identical query filters and sorting.
 - Dates must be formatted as YYYY-MM-DD for min_date and max_date.
-- To resolve committee and candidate identifiers, refer to [fec/committees](/apis/fec/committees) and [fec/candidates](/apis/fec/candidates).
+- To resolve committee and candidate identifiers, refer to [fec/committees](committees.md) and [fec/candidates](candidates.md).
 - Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing

@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `keyword` on the first request. For the next page, send the `continuation_token` from the previous response.
 - `sort_by` accepts `relevance`, `upload_date`, `view_count`, or `rating`. `upload_date` accepts `last_hour`, `today`, `this_week`, `this_month`, or `this_year`.
-- `author`, `channel_id`, and `published_time` can come back empty. Call [YouTube Video Information (V2)](/apis/youtube/web-v2/video-info-v2) with the `video_id` to get more details about a Short.
+- `author`, `channel_id`, and `published_time` can come back empty. Call [YouTube Video Information (V2)](video-info-v2.md) with the `video_id` to get more details about a Short.
 
 ### Pricing
 
@@ -180,9 +180,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Community Posts](/apis/youtube/web-v2/channel-community-posts): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Community Posts](channel-community-posts.md): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/shorts-search-v2.json`](../../../../catalog/models/youtube/web-v2/shorts-search-v2.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/shorts-search-v2

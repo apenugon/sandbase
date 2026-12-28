@@ -214,7 +214,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is configured via the `page` (1-indexed) and `pageSize` parameters (defaults to and capped at 250); pagination metadata is returned in `meta` rather than `pagination`.
 - Dates marked with an `eventStatus` of estimated or projected are subject to change as companies issue formal announcements.
-- For completed events, you can fetch spoken conference call text using [fiscal-ai/events-transcript](/apis/fiscal-ai/events-transcript).
+- For completed events, you can fetch spoken conference call text using [fiscal-ai/events-transcript](events-transcript.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the search keyword in `q`. It is the only parameter and it is required.
 - `shorts_results` and `video_results` can list the same videos. Use `video_results[].link` for the direct source URL.
 - `date` is relative text such as `1 week ago`, not a timestamp.
-- To search images for the same keyword, call [Bing Images Search](/apis/bing/images).
+- To search images for the same keyword, call [Bing Images Search](images.md).
 
 ### Pricing
 

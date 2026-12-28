@@ -150,7 +150,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the full creator profile URL, such as `https://www.instagram.com/onkimia/`. The same parameter accepts TikTok and YouTube profile URLs.
 - Check `data.email.status` before you read `data.email.value`. A `missing` status comes with a `null` value.
-- To find creators first, use [Waveinflu Creator AI Search](/apis/waveinflu/creator-search) or [Waveinflu Similar Creators](/apis/waveinflu/similar-creators), then pass their profile URLs to this API.
+- To find creators first, use [Waveinflu Creator AI Search](creator-search.md) or [Waveinflu Similar Creators](similar-creators.md), then pass their profile URLs to this API.
 
 ### Pricing
 

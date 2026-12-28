@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Slugs used in the `id` field must come directly from API responses, as manually constructed slugs result in a 404 error.
 - Valid values for `id` include podcast slugs, Particle IDs, and numeric Apple collection IDs.
-- For detailed point-in-time ranking records over time, use [particle/rankings-show-history](/apis/particle/rankings-show-history).
+- For detailed point-in-time ranking records over time, use [particle/rankings-show-history](rankings-show-history.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -156,9 +156,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `uid` is a numeric user ID passed as a string, for example `8431518763`. Look it up with [Weibo User Search](/apis/weibo/web-v2/user-search).
+- `uid` is a numeric user ID passed as a string, for example `8431518763`. Look it up with [Weibo User Search](user-search.md).
 - `page` starts at 0. Increase it to read later pages.
-- To see the accounts a user follows instead, call [Weibo User Following List](/apis/weibo/web-v2/user-following).
+- To see the accounts a user follows instead, call [Weibo User Following List](user-following.md).
 - Avatar URLs in the response carry `Expires` and `ssig` query parameters.
 
 ### Pricing
@@ -167,9 +167,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/user-fans.json`](../../../../catalog/models/weibo/web-v2/user-fans.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/user-fans

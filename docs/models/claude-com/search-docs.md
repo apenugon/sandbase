@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `limit` parameter is capped between 1 and 10 results per request, defaulting to 10.
 - Searches use semantic matching, meaning queries may return broadly relevant results rather than exact keyword matches.
 - Coverage is restricted to Claude.com help documentation; code.claude.com and platform.claude.com are separate sources.
-- Use the returned `results[].path` and `results[].anchor` values to fetch complete document contents via [claude-com/get-page](/apis/claude-com/get-page).
+- Use the returned `results[].path` and `results[].anchor` values to fetch complete document contents via [claude-com/get-page](get-page.md).
 - Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing

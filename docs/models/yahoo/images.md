@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `dimensions` is a string, so split it on `x` to get width and height as numbers.
 - Use `original` for the image file and `source` for the page it appears on. `link` points to the Yahoo results page.
-- To search for video instead of images, call [Yahoo Videos Search](/apis/yahoo/videos).
+- To search for video instead of images, call [Yahoo Videos Search](videos.md).
 
 ### Pricing
 

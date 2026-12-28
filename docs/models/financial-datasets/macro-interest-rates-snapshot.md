@@ -143,7 +143,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send an empty body `{}` to get every bank, or set `bank` to a code such as `BOJ` to get one row.
 - Get valid `bank` codes from the `/macro/interest-rates/banks` endpoint named in the parameter description.
-- For past rate changes, call [Financial Datasets Get Historical Interest Rates](/apis/financial-datasets/macro-interest-rates).
+- For past rate changes, call [Financial Datasets Get Historical Interest Rates](macro-interest-rates.md).
 
 ### Pricing
 

@@ -147,8 +147,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is returned in `outputs[0].data`. A lookup that finds nothing still succeeds and returns `found: false`.
 - `country` defaults to `US` and `language` defaults to `en-US`.
-- To see products for a suggested phrase, pass it to [TikTok Shop Search](/apis/tiktok-shop/search).
-- To browse the category tree, use [TikTok Shop Categories](/apis/tiktok-shop/categories).
+- To see products for a suggested phrase, pass it to [TikTok Shop Search](search.md).
+- To browse the category tree, use [TikTok Shop Categories](categories.md).
 
 ### Pricing
 

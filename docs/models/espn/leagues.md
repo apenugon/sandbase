@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Omit the sport parameter to list all top-level sports, or provide a sport slug (matching ^[a-z][a-z0-9-]*$) to fetch its constituent competitions.
 - The underlying source returns up to 1,000 items per request, so all sports or leagues for a sport are typically returned on page 1.
 - Passing an unrecognized sport slug results in a not_found response.
-- Use the retrieved slugs to query league-specific details like rosters in [espn/roster](/apis/espn/roster) or schedules in [espn/team-schedule](/apis/espn/team-schedule).
+- Use the retrieved slugs to query league-specific details like rosters in [espn/roster](roster.md) or schedules in [espn/team-schedule](team-schedule.md).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

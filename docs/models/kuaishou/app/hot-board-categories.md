@@ -146,7 +146,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request body is an empty object `{}`. The API has no parameters.
-- Pass `boardId` and `type` from this response to [Kuaishou Hot Board Detail](/apis/kuaishou/app/hot-board-detail) to read the items on a board.
+- Pass `boardId` and `type` from this response to [Kuaishou Hot Board Detail](hot-board-detail.md) to read the items on a board.
 - The `location` field is a JSON string. Parse it before you read `province` or `cityName`.
 
 ### Pricing
@@ -155,9 +155,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Detail](/apis/kuaishou/app/hot-board-detail): Returns trending topics and search keywords from Kuaishou hot boards based on the specified board identifier and board type.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Detail](hot-board-detail.md): Returns trending topics and search keywords from Kuaishou hot boards based on the specified board identifier and board type.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/hot-board-categories.json`](../../../../catalog/models/kuaishou/app/hot-board-categories.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/hot-board-categories

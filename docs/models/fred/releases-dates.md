@@ -169,8 +169,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Page through results with `limit` (1 to 1000) and `offset`. Compare `offset` plus `limit` with `count` to know when to stop.
 - By default, dates with no data are excluded. Set `include_release_dates_with_no_data` to `true` to include them, such as future dates in the release calendar.
-- To get dates for a single release, call [FRED Get Release Dates](/apis/fred/release-dates) with a `release_id` from this response.
-- For details on a release, call [FRED Get Release](/apis/fred/release) or [FRED Get Release Series](/apis/fred/release-series).
+- To get dates for a single release, call [FRED Get Release Dates](release-dates.md) with a `release_id` from this response.
+- For details on a release, call [FRED Get Release](release.md) or [FRED Get Release Series](release-series.md).
 
 ### Pricing
 

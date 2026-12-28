@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `zoom` parameter accepts values from 0 (country level) to 18 (building level), controlling the scale of the matched place.
 - You can supply a full Nominatim URL in the `url` parameter instead of specifying `lat`, `lon`, and `zoom` individually.
-- To look up coordinates from a text address instead, use the [openstreetmap/geocode](/apis/openstreetmap/geocode) endpoint, or fetch raw feature details using [openstreetmap/get-element](/apis/openstreetmap/get-element).
+- To look up coordinates from a text address instead, use the [openstreetmap/geocode](geocode.md) endpoint, or fetch raw feature details using [openstreetmap/get-element](get-element.md).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

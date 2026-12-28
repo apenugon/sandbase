@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - If a full domain name is passed to `sld`, it is automatically stripped down to its first label before searching.
 - When no marketplace listings exist for the queried keyword, the API returns an empty `listings` array with a `count` of 0.
-- To check standard registration availability for unlisted names, use [namecheap/check-domains](/apis/namecheap/check-domains), or browse expiry inventory via [namecheap/auctions](/apis/namecheap/auctions).
+- To check standard registration availability for unlisted names, use [namecheap/check-domains](check-domains.md), or browse expiry inventory via [namecheap/auctions](auctions.md).
 - Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing

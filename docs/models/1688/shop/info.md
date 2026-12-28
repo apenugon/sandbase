@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `shopUrl` or `memberId`. The example uses `memberId` with a value like `b2b-3945631662b7581`.
 - Some fields can come back empty, such as `chat_url`, `shop_logo`, `shop_url` and `contact_info`. `seller_id` can be `null`.
 - Numbers like `favorite_count`, `company_id` and `tp_year` are returned as strings.
-- To list the products of a shop, call [1688 Shop Products by URL](/apis/1688/shop/items-by-url). For its product groups, call [1688 Shop Categories](/apis/1688/shop/categories).
+- To list the products of a shop, call [1688 Shop Products by URL](items-by-url.md). For its product groups, call [1688 Shop Categories](categories.md).
 
 ### Pricing
 

@@ -149,7 +149,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take the `channel_id` from a channel profile. It must start with `sph` and can be up to 64 characters.
 - With `raw` set to `false`, the response is the simplified structure shown here. `raw` defaults to `true`.
-- Next, call [WeChat Channels User Videos](/apis/wechat-channels/v2/user-videos) or [WeChat Channels Account Info](/apis/wechat-channels/v2/channel-info) with the returned `username`.
+- Next, call [WeChat Channels User Videos](user-videos.md) or [WeChat Channels Account Info](channel-info.md) with the returned `username`.
 - The `username` is a long string, so copy it in full.
 
 ### Pricing
@@ -158,9 +158,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat Channels Account Info](/apis/wechat-channels/v2/channel-info): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
-- [WeChat Channels User Videos](/apis/wechat-channels/v2/user-videos): Get the videos on a WeChat Channels account's homepage with descriptions, publish time, like, comment, share and favorite counts, and media download info, with…
-- [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail): Get the full detail of a WeChat Channels video: description, author, engagement counts and the media URL with decode key for download.
+- [WeChat Channels Account Info](channel-info.md): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
+- [WeChat Channels User Videos](user-videos.md): Get the videos on a WeChat Channels account's homepage with descriptions, publish time, like, comment, share and favorite counts, and media download info, with…
+- [WeChat Channels Video Detail](video-detail.md): Get the full detail of a WeChat Channels video: description, author, engagement counts and the media URL with decode key for download.
 
 ---
 Machine-readable: [`catalog/models/wechat-channels/v2/channel-id-to-username.json`](../../../../catalog/models/wechat-channels/v2/channel-id-to-username.json) · Store page: https://www.sandbase.ai/model/wechat-channels/v2/channel-id-to-username

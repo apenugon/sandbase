@@ -127,9 +127,9 @@ Flat price per call. Failed calls, including lookups whose target does not exist
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Homepage Feed](/apis/xiaohongshu/web-v3/homefeed): Retrieves recommended notes from the Xiaohongshu homepage feed.
-- [Xiaohongshu (RED) Homepage Categories](/apis/xiaohongshu/web-v3/homefeed-categories): Returns a list of available homefeed category channels on Xiaohongshu (RED).
-- [Xiaohongshu (RED) Search Suggestions](/apis/xiaohongshu/web-v3/search-suggest): Returns search query suggestions and autocomplete terms from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Homepage Feed](homefeed.md): Retrieves recommended notes from the Xiaohongshu homepage feed.
+- [Xiaohongshu (RED) Homepage Categories](homefeed-categories.md): Returns a list of available homefeed category channels on Xiaohongshu (RED).
+- [Xiaohongshu (RED) Search Suggestions](search-suggest.md): Returns search query suggestions and autocomplete terms from Xiaohongshu (RED).
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/web-v3/note-detail.json`](../../../../catalog/models/xiaohongshu/web-v3/note-detail.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/web-v3/note-detail

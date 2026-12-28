@@ -152,8 +152,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Get `sec_user_id` from `douyin/web/user-profile`, `douyin/web/user-profile-v2`, `douyin/web/user-profile-v3` or `douyin/app-v3/user-profile`.
-- Use the returned `id` as the `kolId` input for [Douyin XingTu KOL Profile](/apis/douyin/xingtu/kol-base-info-v1), [Douyin XingTu KOL Price](/apis/douyin/xingtu/kol-service-price-v1) and [Douyin XingTu KOL Audience](/apis/douyin/xingtu/kol-fans-portrait-v1).
-- If you only have a user ID or unique ID, use [Douyin XingTu KOL ID by User ID](/apis/douyin/xingtu/xingtu-kolid-by-uid) instead.
+- Use the returned `id` as the `kolId` input for [Douyin XingTu KOL Profile](kol-base-info-v1.md), [Douyin XingTu KOL Price](kol-service-price-v1.md) and [Douyin XingTu KOL Audience](kol-fans-portrait-v1.md).
+- If you only have a user ID or unique ID, use [Douyin XingTu KOL ID by User ID](xingtu-kolid-by-uid.md) instead.
 
 ### Pricing
 
@@ -161,9 +161,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin XingTu KOL Profile](/apis/douyin/xingtu/kol-base-info-v1): Get the XingTu (Douyin creator marketplace) profile of a KOL: followers, location, category tags, online status and available collaboration types.
-- [Douyin XingTu KOL Cost Metrics](/apis/douyin/xingtu/kol-cp-info-v1): Get expected campaign metrics for a Douyin KOL from XingTu: expected views, CPM and CPE estimates, and hot-video counts.
-- [Douyin XingTu KOL Audience](/apis/douyin/xingtu/kol-fans-portrait-v1): Get the audience portrait of a Douyin KOL from XingTu: fan age, gender, region, device and interest distributions.
+- [Douyin XingTu KOL Profile](kol-base-info-v1.md): Get the XingTu (Douyin creator marketplace) profile of a KOL: followers, location, category tags, online status and available collaboration types.
+- [Douyin XingTu KOL Cost Metrics](kol-cp-info-v1.md): Get expected campaign metrics for a Douyin KOL from XingTu: expected views, CPM and CPE estimates, and hot-video counts.
+- [Douyin XingTu KOL Audience](kol-fans-portrait-v1.md): Get the audience portrait of a Douyin KOL from XingTu: fan age, gender, region, device and interest distributions.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu/xingtu-kolid-by-sec-user-id.json`](../../../../catalog/models/douyin/xingtu/xingtu-kolid-by-sec-user-id.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu/xingtu-kolid-by-sec-user-id

@@ -181,10 +181,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take `userUrlToken` from a profile URL: it is the part after `zhihu.com/people/`. You can also look it up with [Zhihu User Info](/apis/zhihu/user-info).
+- Take `userUrlToken` from a profile URL: it is the part after `zhihu.com/people/`. You can also look it up with [Zhihu User Info](user-info.md).
 - Pass `offset` starting at `0` to page through results. `paging.is_end` is `true` when there are no more pages.
 - `paging.next` and `paging.previous` hold the platform's own page URLs. Use `offset` in your request instead.
-- To list collections the user created rather than followed, call [Zhihu User Collections](/apis/zhihu/web/user-collections).
+- To list collections the user created rather than followed, call [Zhihu User Collections](web/user-collections.md).
 
 ### Pricing
 

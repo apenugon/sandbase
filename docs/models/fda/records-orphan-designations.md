@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date filter parameters (designated_from, designated_to, approved_from, and approved_to) must follow the YYYY-MM-DD format.
 - Text search filters match at the beginning of words, so searching for "ALS" will not match terms like "metals".
 - Results are ordered with the newest designation first, or newest approval first when filtering by approval dates.
-- For general prescription drug approvals and regulatory history, see [fda/records-drug-applications](/apis/fda/records-drug-applications) or [fda/records-orange-book](/apis/fda/records-orange-book).
+- For general prescription drug approvals and regulatory history, see [fda/records-drug-applications](records-drug-applications.md) or [fda/records-orange-book](records-orange-book.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

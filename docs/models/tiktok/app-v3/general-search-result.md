@@ -326,8 +326,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `count` and `offset` to page through results. `sort_type` takes `0` (relevance) or `1` (most likes). `publish_time` takes `0`, `1`, `7`, `30`, `90` or `180`.
 - One response can mix user cards and videos, so check `data[].card_title` or `data[].feedback_type` before you read a result.
-- To search only videos, call [TikTok Video Keyword Search](/apis/tiktok/app-v3/video-search-result). To search only accounts, call [TikTok User Search Results](/apis/tiktok/app-v3/user-search-result).
-- To get full details for a video from the results, call [TikTok Video Details (V3)](/apis/tiktok/app-v3/one-video-v3).
+- To search only videos, call [TikTok Video Keyword Search](video-search-result.md). To search only accounts, call [TikTok User Search Results](user-search-result.md).
+- To get full details for a video from the results, call [TikTok Video Details (V3)](one-video-v3.md).
 
 ### Pricing
 
@@ -335,9 +335,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Creator Search Insights](/apis/tiktok/app-v3/creator-search-insights): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
-- [TikTok Creator Search Insights Detail](/apis/tiktok/app-v3/creator-search-insights-detail): Get detailed statistics for a TikTok Creator Search Insights query: popularity over time and audience breakdown by age, gender and country.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Creator Search Insights](creator-search-insights.md): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
+- [TikTok Creator Search Insights Detail](creator-search-insights-detail.md): Get detailed statistics for a TikTok Creator Search Insights query: popularity over time and audience breakdown by age, gender and country.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/general-search-result.json`](../../../../catalog/models/tiktok/app-v3/general-search-result.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/general-search-result

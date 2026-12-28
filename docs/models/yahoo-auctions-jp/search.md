@@ -222,7 +222,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination uses `offset` and `limit`, with the cursor for the next batch returned in `next_offset`.
 - To exclude Yahoo! Flea Market cross-listings and focus purely on auctions, set `seller_types` to `["AUC_STORE", "AUCTION"]`.
 - When `status` is set to `CLOSED`, the response returns historical ended auctions and populates the `statistics` field with sold-price metrics.
-- Obtain target category identifiers using [yahoo-auctions-jp/category-facets](/apis/yahoo-auctions-jp/category-facets), or inspect individual listing details via [yahoo-auctions-jp/item](/apis/yahoo-auctions-jp/item).
+- Obtain target category identifiers using [yahoo-auctions-jp/category-facets](category-facets.md), or inspect individual listing details via [yahoo-auctions-jp/item](item.md).
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

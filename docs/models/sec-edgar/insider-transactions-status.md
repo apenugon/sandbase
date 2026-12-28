@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The quarter parameter must match the case-insensitive format ^[0-9]{4}[qQ][1-4]$ (e.g., 2026q3).
 - By default, the endpoint performs a HEAD request; setting include_hash to true downloads the 8 to 15 MB ZIP to compute content_hash, tables, and record_count.
-- Check this endpoint to verify publication versions before querying granular rows with [sec-edgar/insider-transactions-list](/apis/sec-edgar/insider-transactions-list) or [sec-edgar/insider-transactions-get](/apis/sec-edgar/insider-transactions-get).
+- Check this endpoint to verify publication versions before querying granular rows with [sec-edgar/insider-transactions-list](insider-transactions-list.md) or [sec-edgar/insider-transactions-get](insider-transactions-get.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

@@ -124,8 +124,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a top-level array. It has no wrapper object.
 - The request needs no parameters. Send an empty JSON object `{}`.
-- This list has no market data. Call [CoinGecko Coins Categories List with Market Data](/apis/coingecko/coins-categories) for market data per category.
-- To find coins themselves, call [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
+- This list has no market data. Call [CoinGecko Coins Categories List with Market Data](coins-categories.md) for market data per category.
+- To find coins themselves, call [CoinGecko Coins List (ID Map)](coins-list.md).
 
 ### Pricing
 

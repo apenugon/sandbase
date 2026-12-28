@@ -321,8 +321,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the value of `next_search_param` as `searchParams` in the next request to get the following page. Keep going while `has_more` is `true`.
 - `region` accepts `US`, `GB`, `SG`, `MY`, `PH`, `TH`, `VN` and `ID`. The default is `US`.
-- Product IDs are long numeric strings. Send them to [TikTok Shop Product Details (V2)](/apis/tiktok/shop-web/product-detail-v2) or [TikTok Shop Product Detail (V3)](/apis/tiktok/shop-web/product-detail-v3) for more data on one product.
-- If you only have a shop share link, use [TikTok Shop ID by Share Link](/apis/tiktok/shop-web/shop-id-by-share-link) to find the seller ID.
+- Product IDs are long numeric strings. Send them to [TikTok Shop Product Details (V2)](product-detail-v2.md) or [TikTok Shop Product Detail (V3)](product-detail-v3.md) for more data on one product.
+- If you only have a shop share link, use [TikTok Shop ID by Share Link](shop-id-by-share-link.md) to find the seller ID.
 
 ### Pricing
 
@@ -330,9 +330,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail): Retrieves full product details and page component information from TikTok Shop by product ID.
-- [TikTok Shop Product Details (V2)](/apis/tiktok/shop-web/product-detail-v2): Returns basic product details from TikTok Shop for a specified item.
-- [TikTok Shop Product Detail (V3)](/apis/tiktok/shop-web/product-detail-v3): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
+- [TikTok Shop Product Details](product-detail.md): Retrieves full product details and page component information from TikTok Shop by product ID.
+- [TikTok Shop Product Details (V2)](product-detail-v2.md): Returns basic product details from TikTok Shop for a specified item.
+- [TikTok Shop Product Detail (V3)](product-detail-v3.md): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
 
 ---
 Machine-readable: [`catalog/models/tiktok/shop-web/seller-products-list-v2.json`](../../../../catalog/models/tiktok/shop-web/seller-products-list-v2.json) · Store page: https://www.sandbase.ai/model/tiktok/shop-web/seller-products-list-v2

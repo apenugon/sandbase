@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request has no parameters. Send an empty JSON object `{}`.
 - Each endpoint has a UUID in `data.endpoints[].id`. The same model can appear once per host.
 - `intelligenceIndex` and `omniscience` are `null` for some models, so check for `null` before you sort on them.
-- To look up models without host data, use [Artificial Analysis Models List](/apis/artificial-analysis/models-list) or [Artificial Analysis Search Models](/apis/artificial-analysis/search-models).
+- To look up models without host data, use [Artificial Analysis Models List](models-list.md) or [Artificial Analysis Search Models](search-models.md).
 
 ### Pricing
 

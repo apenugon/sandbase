@@ -197,9 +197,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-5.4](/models/openai/gpt-5.4): the full GPT-5.4 model, stronger on long context and terminal tasks but slower
-- [GPT-5.4 Nano](/models/openai/gpt-5.4-nano): the smallest GPT-5.4 tier, API-only, for classification, extraction and ranking
-- [GPT-5 Mini](/models/openai/gpt-5-mini): the earlier mini model that GPT-5.4 mini outperforms at similar latency
+- [GPT-5.4](gpt-5.4.md): the full GPT-5.4 model, stronger on long context and terminal tasks but slower
+- GPT-5.4 Nano: the smallest GPT-5.4 tier, API-only, for classification, extraction and ranking
+- GPT-5 Mini: the earlier mini model that GPT-5.4 mini outperforms at similar latency
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-5.4-mini.json`](../../../catalog/models/openai/gpt-5.4-mini.json) · Store page: https://www.sandbase.ai/model/openai/gpt-5.4-mini

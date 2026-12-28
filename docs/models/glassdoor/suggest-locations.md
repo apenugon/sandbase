@@ -144,8 +144,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `term` parameter must contain at least one non-whitespace character.
 - Terms that yield no matches return an empty array in `locations`.
-- Pass the resulting `location_id` and `location_type` directly to [glassdoor/search-jobs](/apis/glassdoor/search-jobs) to filter listings by place.
-- To retrieve search suggestions for job titles and skills instead of places, use [glassdoor/suggest-keywords](/apis/glassdoor/suggest-keywords).
+- Pass the resulting `location_id` and `location_type` directly to [glassdoor/search-jobs](search-jobs.md) to filter listings by place.
+- To retrieve search suggestions for job titles and skills instead of places, use [glassdoor/suggest-keywords](suggest-keywords.md).
 - Data comes from Glassdoor and is returned as the source publishes it.
 
 ### Pricing

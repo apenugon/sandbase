@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses offset and limit parameters, with limit defaulting to 500 and offset defaulting to 0.
 - The q parameter performs a case-insensitive substring search across the name and description fields.
-- To read full documentation pages referenced in the entries, use [claude-code-docs/get-page](/apis/claude-code-docs/get-page).
+- To read full documentation pages referenced in the entries, use [claude-code-docs/get-page](get-page.md).
 - Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing

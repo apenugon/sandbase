@@ -197,8 +197,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `data.nextCursor` as `cursor` in the next request to get the next page of ads.
 - `status` defaults to `ACTIVE`. Set it to `ALL` or `INACTIVE` to see ended ads.
-- `companyName` must match exactly and is case-sensitive. If no page matches, the response has `found: false`. Use [Facebook Company Search](/apis/facebook/search-companies) to find a page ID.
-- To inspect a single ad in more detail, call [Facebook Ad Details](/apis/facebook/ad-details) with the ad `id`.
+- `companyName` must match exactly and is case-sensitive. If no page matches, the response has `found: false`. Use [Facebook Company Search](search-companies.md) to find a page ID.
+- To inspect a single ad in more detail, call [Facebook Ad Details](ad-details.md) with the ad `id`.
 
 ### Pricing
 

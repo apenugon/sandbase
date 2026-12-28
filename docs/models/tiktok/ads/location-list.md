@@ -133,7 +133,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send an empty JSON object `{}`. The API has no request parameters.
 - Use `id` as the code to store or match against. Use `value` when you need a display name.
-- To look up places by name on TikTok, call [TikTok Location Search](/apis/tiktok/app-v3/location-search).
+- To look up places by name on TikTok, call [TikTok Location Search](../app-v3/location-search.md).
 
 ### Pricing
 
@@ -141,9 +141,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Ad Interactive Analysis](/apis/tiktok/ads/ad-interactive-analysis): Returns audience retention and interaction analytics across video timestamps for a specified ad creative.
-- [TikTok Ad Keyframe Analysis](/apis/tiktok/ads/ad-keyframe-analysis): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
-- [TikTok Ad Material Percentile Rankings](/apis/tiktok/ads/ad-percentile): Returns ad performance percentile rankings within the industry for a specific ad material.
+- [TikTok Ad Interactive Analysis](ad-interactive-analysis.md): Returns audience retention and interaction analytics across video timestamps for a specified ad creative.
+- [TikTok Ad Keyframe Analysis](ad-keyframe-analysis.md): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
+- [TikTok Ad Material Percentile Rankings](ad-percentile.md): Returns ad performance percentile rankings within the industry for a specific ad material.
 
 ---
 Machine-readable: [`catalog/models/tiktok/ads/location-list.json`](../../../../catalog/models/tiktok/ads/location-list.json) · Store page: https://www.sandbase.ai/model/tiktok/ads/location-list

@@ -148,8 +148,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `keyword` is required and can be up to 200 characters. `region` defaults to `US` and `language` defaults to `en`.
-- Suggestions are returned as plain text strings with no IDs or URLs. To get videos for a suggestion, pass it to [YouTube General Search (Web V2, V2)](/apis/youtube/web-v2/general-search-v2).
-- To find channels for a suggestion, use [YouTube Channel Search](/apis/youtube/web-v2/search-channels).
+- Suggestions are returned as plain text strings with no IDs or URLs. To get videos for a suggestion, pass it to [YouTube General Search (Web V2, V2)](general-search-v2.md).
+- To find channels for a suggestion, use [YouTube Channel Search](search-channels.md).
 
 ### Pricing
 
@@ -157,9 +157,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Community Posts](/apis/youtube/web-v2/channel-community-posts): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Community Posts](channel-community-posts.md): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/search-suggestions.json`](../../../../catalog/models/youtube/web-v2/search-suggestions.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/search-suggestions

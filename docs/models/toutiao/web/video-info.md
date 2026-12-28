@@ -140,8 +140,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the post ID as a string in `aweme_id`, for example `7431543350882206242`.
 - A `success` message does not mean the post has full details. The sample response returned only `data.delete`.
-- To get more video fields, try [Toutiao Video Information](/apis/toutiao/app/video-info).
-- For article posts, use [Toutiao Article Details (Web)](/apis/toutiao/web/article-info).
+- To get more video fields, try [Toutiao Video Information](../app/video-info.md).
+- For article posts, use [Toutiao Article Details (Web)](article-info.md).
 
 ### Pricing
 
@@ -149,7 +149,7 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Toutiao Article Details (Web)](/apis/toutiao/web/article-info): Returns detailed post information and interface action settings for a specified Toutiao article based on its unique post identifier.
+- [Toutiao Article Details (Web)](article-info.md): Returns detailed post information and interface action settings for a specified Toutiao article based on its unique post identifier.
 
 ---
 Machine-readable: [`catalog/models/toutiao/web/video-info.json`](../../../../catalog/models/toutiao/web/video-info.json) · Store page: https://www.sandbase.ai/model/toutiao/web/video-info

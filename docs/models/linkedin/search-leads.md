@@ -243,7 +243,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `page` from 1 to 100 to move through results. `data.page`, `data.totalPages` and `data.totalResults` show where you are in the result set.
 - Provide `query` or `salesNavUrl`. When you set `salesNavUrl`, it overrides `query` and all other filters, and only `page` still applies.
 - `image` is missing for some leads, so check for it before use.
-- To get the full record for a lead, pass its `url` to [LinkedIn User Profile](/apis/linkedin/user-detail). For full profiles in one search call, use [LinkedIn Profile Search](/apis/linkedin/search-profiles).
+- To get the full record for a lead, pass its `url` to [LinkedIn User Profile](user-detail.md). For full profiles in one search call, use [LinkedIn Profile Search](search-profiles.md).
 
 ### Pricing
 

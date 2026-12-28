@@ -164,10 +164,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- You must provide either a complete results page URL via `url`, or a two-letter `state` code and an `election_id` discoverable via [clarity-elections/list-elections](/apis/clarity-elections/list-elections).
+- You must provide either a complete results page URL via `url`, or a two-letter `state` code and an `election_id` discoverable via [clarity-elections/list-elections](list-elections.md).
 - For county-specific elections queried without a URL, specify `county` formatted with underscores instead of spaces to match the Clarity URL path segment.
 - By default, the endpoint pulls the most recent vote batch; pass a numeric `version` to lock results to a specific historical upload snapshot.
-- For drill-down data on a single race or district, use [clarity-elections/get-contest-details](/apis/clarity-elections/get-contest-details).
+- For drill-down data on a single race or district, use [clarity-elections/get-contest-details](get-contest-details.md).
 - Data comes from Clarity Elections and is returned as the source publishes it.
 
 ### Pricing

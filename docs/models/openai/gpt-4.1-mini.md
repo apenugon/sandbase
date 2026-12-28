@@ -194,9 +194,9 @@ Real response to "List exactly three common houseplants that tolerate low light.
 
 ### Related models
 
-- [GPT-4.1](/models/openai/gpt-4.1): the full-size GPT-4.1, stronger on coding at higher latency and cost
-- [GPT-4.1 Nano](/models/openai/gpt-4.1-nano): the smallest, cheapest GPT-4.1 tier for classification and autocomplete
-- [GPT-5 Mini](/models/openai/gpt-5-mini): the reasoning model OpenAI recommends for more complex tasks
+- [GPT-4.1](gpt-4.1.md): the full-size GPT-4.1, stronger on coding at higher latency and cost
+- GPT-4.1 Nano: the smallest, cheapest GPT-4.1 tier for classification and autocomplete
+- GPT-5 Mini: the reasoning model OpenAI recommends for more complex tasks
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-4.1-mini.json`](../../../catalog/models/openai/gpt-4.1-mini.json) · Store page: https://www.sandbase.ai/model/openai/gpt-4.1-mini

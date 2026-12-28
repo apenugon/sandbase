@@ -199,8 +199,8 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Grok 4.5](/models/x-ai/grok-4.5): newer coding-focused model with a 500k context and always-on reasoning
-- [Grok 4.7](/models/x-ai/grok-4.7): xAI's current flagship, stronger on coding but about 2.4x the output price and half the context
+- [Grok 4.5](grok-4.5.md): newer coding-focused model with a 500k context and always-on reasoning
+- [Grok 4.7](grok-4.7.md): xAI's current flagship, stronger on coding but about 2.4x the output price and half the context
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-4.3.json`](../../../catalog/models/x-ai/grok-4.3.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-4.3

@@ -100,7 +100,7 @@ The SuccessFactors Jobs Get Job API retrieves detailed information for a single 
 ### Use cases
 
 - Extract structured job specifications and application links from pasted career site URLs.
-- Fetch the full text and HTML job descriptions for postings discovered through [successfactors/search-jobs](/apis/successfactors/search-jobs).
+- Fetch the full text and HTML job descriptions for postings discovered through [successfactors/search-jobs](search-jobs.md).
 - Monitor active job listings to verify closing dates and requisition details for specific employers.
 - Collect localized job details by requesting specific language versions using locale codes.
 
@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - You must supply either a full posting `url` or both `career_site` and `job_id` together.
-- Job IDs retrieved via [successfactors/search-jobs](/apis/successfactors/search-jobs) can be passed directly into the `job_id` parameter.
+- Job IDs retrieved via [successfactors/search-jobs](search-jobs.md) can be passed directly into the `job_id` parameter.
 - The `locale` parameter accepts standard language-country codes (such as `en_US` or `de_DE`) to retrieve localized versions of the posting.
 - Data comes from SuccessFactors Jobs and is returned as the source publishes it.
 

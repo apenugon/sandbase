@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the number in the product page URL (`item.htm?id=...`) as `itemId`. The response returns it as `item.num_iid`.
 - Each `propPath` is a list of `pid:vid` pairs joined by `;`. Match them to `item.sku_props[].pid` and `item.sku_props[].values[].vid` to find the option names for a SKU.
 - Some fields can be `null` for a given item, such as `item.sales`, `item.video` and `seller.seller_id`.
-- To find item IDs, use [Taobao Product Search](/apis/taobao/search/items). For customer feedback on the same item, call [Taobao Product Reviews](/apis/taobao/item/reviews) or [Taobao Product Questions](/apis/taobao/item/questions).
+- To find item IDs, use [Taobao Product Search](../search/items.md). For customer feedback on the same item, call [Taobao Product Reviews](reviews.md) or [Taobao Product Questions](questions.md).
 
 ### Pricing
 

@@ -198,9 +198,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen3.8 Max](/models/alibaba/qwen3.8-max): the next flagship, adding vision and higher coding scores
-- [Qwen3.7 Plus](/models/alibaba/qwen3.7-plus): the cheaper Qwen3.7 tier with image and video input
-- [Qwen4 Max](/models/alibaba/qwen4-max): the current Qwen flagship
+- [Qwen3.8 Max](qwen3.8-max.md): the next flagship, adding vision and higher coding scores
+- [Qwen3.7 Plus](qwen3.7-plus.md): the cheaper Qwen3.7 tier with image and video input
+- [Qwen4 Max](qwen4-max.md): the current Qwen flagship
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3.7-max.json`](../../../catalog/models/alibaba/qwen3.7-max.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3.7-max

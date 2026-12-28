@@ -188,8 +188,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts either a raw numeric notice ID (e.g., `315702`) or a full URL path (`https://www.ungm.org/Public/Notice/315702`) in the `notice` parameter.
 - Returns a not found error if the provided identifier does not correspond to an existing notice.
-- Pair with [ungm/search-notices](/apis/ungm/search-notices) to find relevant `notice_id` values across UN agencies.
-- To interpret or search the classifications in `unspsc_codes`, refer to [ungm/search-unspsc](/apis/ungm/search-unspsc).
+- Pair with [ungm/search-notices](search-notices.md) to find relevant `notice_id` values across UN agencies.
+- To interpret or search the classifications in `unspsc_codes`, refer to [ungm/search-unspsc](search-unspsc.md).
 - Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing

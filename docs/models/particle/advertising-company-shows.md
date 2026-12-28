@@ -273,7 +273,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results are paginated up to a maximum limit of 24 shows per page using an opaque cursor string.
 - Dates passed to `since` and `until` must follow ISO 8601 format; bare date strings are evaluated across the full UTC day.
 - The `include_facets` parameter returns exhaustive filter metadata only on the initial request when no `cursor` is provided.
-- For broader brand-level campaign metrics, explore [particle/advertising-company-overview](/apis/particle/advertising-company-overview) or inspect specific placements via [particle/advertising-company-placements](/apis/particle/advertising-company-placements).
+- For broader brand-level campaign metrics, explore [particle/advertising-company-overview](advertising-company-overview.md) or inspect specific placements via [particle/advertising-company-placements](advertising-company-placements.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

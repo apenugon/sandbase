@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The optional date parameter requires a valid business day formatted as YYYY-MM-DD; omitting it returns data for the newest published index.
 - Daily index publications typically become available around 22:00 US Eastern and are not published on weekends or federal holidays.
-- Use the returned publication_id or date to query filing items through [sec-edgar/ownership-13d13g-list](/apis/sec-edgar/ownership-13d13g-list) or track revisions with [sec-edgar/ownership-13d13g-changes](/apis/sec-edgar/ownership-13d13g-changes).
+- Use the returned publication_id or date to query filing items through [sec-edgar/ownership-13d13g-list](ownership-13d13g-list.md) or track revisions with [sec-edgar/ownership-13d13g-changes](ownership-13d13g-changes.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

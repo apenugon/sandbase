@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Filter dates using YYYY-MM-DD format; the date range evaluates against whichever milestone is set in parameters[date_sort] (announced, expected, or completed).
 - Pagination uses zero-based page offsets capped at 100,000 via page and limits batch size to 1,000 via pagesize.
 - The parameters[tickers] parameter accepts a comma-separated list of up to 50 stock symbols.
-- For related media articles and analysis surrounding a deal, use [benzinga/news-search](/apis/benzinga/news-search).
+- For related media articles and analysis surrounding a deal, use [benzinga/news-search](news-search.md).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

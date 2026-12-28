@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `page_num` from 1 to 250 and `page_size` from 1 to 20.
 - Send the `seed` value from the previous response with each next page request.
 - The `telephone` value in `distributor_extra_info` is an encoded string, and it is empty for some sellers.
-- Use [Xiaohongshu PGY blogger filter options](/apis/xiaohongshu/pgy/blogger-filter-options) to look up filter choices, and [Xiaohongshu (RED) PGY Blogger Details](/apis/xiaohongshu/pgy/blogger-detail) for a single creator.
+- Use [Xiaohongshu PGY blogger filter options](blogger-filter-options.md) to look up filter choices, and [Xiaohongshu (RED) PGY Blogger Details](blogger-detail.md) for a single creator.
 
 ### Pricing
 

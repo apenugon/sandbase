@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Specify the target channel using either `channelId` or `handle` (for example, 'nasa').
 - Paginate through results by taking the `continuationToken` from the response and passing it in the next request's `continuationToken` parameter.
 - Results can be ordered using the `sort` parameter, which accepts 'latest' or 'popular'.
-- To retrieve complete metadata, transcripts, or comment threads for an individual video, query [scrapecreators/youtube-video](/apis/scrapecreators/youtube-video) or [scrapecreators/youtube-video-comments](/apis/scrapecreators/youtube-video-comments).
+- To retrieve complete metadata, transcripts, or comment threads for an individual video, query [scrapecreators/youtube-video](youtube-video.md) or [scrapecreators/youtube-video-comments](youtube-video-comments.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

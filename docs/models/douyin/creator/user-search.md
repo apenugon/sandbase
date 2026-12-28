@@ -154,9 +154,9 @@ $0.001 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/user-search.json`](../../../../catalog/models/douyin/creator/user-search.json) · Store page: https://www.sandbase.ai/model/douyin/creator/user-search

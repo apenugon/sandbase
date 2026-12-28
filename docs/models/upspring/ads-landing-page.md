@@ -252,7 +252,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The required `id` parameter corresponds to a `page_id` obtained from [upspring/ads-landing-pages](/apis/upspring/ads-landing-pages) or an ad's `landing_page.id` from [upspring/ads-detail](/apis/upspring/ads-detail).
+- The required `id` parameter corresponds to a `page_id` obtained from [upspring/ads-landing-pages](ads-landing-pages.md) or an ad's `landing_page.id` from [upspring/ads-detail](ads-detail.md).
 - The `countries` parameter accepts a comma-separated list of ISO country codes (such as `US` or `US,GB`) to restrict comparison pages to specific regions without affecting the main page output.
 - Timestamp fields such as `captured_at` and `fetched_at` are provided in ISO 8601 UTC format.
 - Data comes from Upspring and is returned as the source publishes it.

@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `page` and `pageSize` to page through results. Read `has_next_page` to see if more pages exist, and `total_count` for the total number of matches.
 - `imgUrl` should be an image URL or a reference from Image Conversion. Convert external images first.
 - `items[].category_path` is a list of category IDs as strings.
-- For full product data on a result, pass its `item_id` to [1688 Product Details](/apis/1688/item/detail).
+- For full product data on a result, pass its `item_id` to [1688 Product Details](../item/detail.md).
 
 ### Pricing
 

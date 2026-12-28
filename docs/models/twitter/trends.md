@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Omit `location` to get worldwide trends.
 - Set `limit` between 1 and 50. The default is 50.
 - Use `requireFields` with `isHashtag` or `promoted` only if you need those fields. This can change which source serves the call and its price.
-- To read the posts behind a trend, pass its `query` value to [Twitter Search Timeline](/apis/twitter/search).
+- To read the posts behind a trend, pass its `query` value to [Twitter Search Timeline](search.md).
 
 ### Pricing
 

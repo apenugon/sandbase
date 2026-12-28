@@ -146,7 +146,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The call takes no parameters. Send an empty JSON object `{}`.
 - The response returns all Partners in one list. There is no pagination.
 - The `url` value is a relative path. The `slug` matches the last part of that path.
-- For a fuller profile of one Partner, try [Y Combinator Person Detail](/apis/ycombinator/person-detail).
+- For a fuller profile of one Partner, try [Y Combinator Person Detail](person-detail.md).
 
 ### Pricing
 

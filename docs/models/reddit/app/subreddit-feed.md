@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `subreddit_name` without the `r/` prefix, for example `technology`.
 - For the next page, send the value of `subredditV3.elements.pageInfo.endCursor` as `after`.
 - Skip items with a non-null `adPayload` if you only want organic posts. The first edge, with `groupId` of `sortcell`, is not a post either.
-- To get the full content and comments of a post, take the ID from `groupId` and call [Reddit Post Details](/apis/reddit/app/post-details) or [Reddit App Post Comments](/apis/reddit/app/post-comments).
+- To get the full content and comments of a post, take the ID from `groupId` and call [Reddit Post Details](post-details.md) or [Reddit App Post Comments](post-comments.md).
 
 ### Pricing
 
@@ -196,9 +196,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/subreddit-feed.json`](../../../../catalog/models/reddit/app/subreddit-feed.json) · Store page: https://www.sandbase.ai/model/reddit/app/subreddit-feed

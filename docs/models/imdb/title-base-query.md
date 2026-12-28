@@ -204,8 +204,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Find the title ID in an IMDb title URL. It starts with `tt` followed by digits.
 - `languageCountry` accepts `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US`, and `es_MX`. The default is `en_US`.
-- For more fields on the same title, call [IMDb Details](/apis/imdb/title-details-query) or [IMDb Plot Summary](/apis/imdb/title-plot-query).
-- For cast and crew, call [IMDb Top Cast and Crew](/apis/imdb/title-top-cast-and-crew).
+- For more fields on the same title, call [IMDb Details](title-details-query.md) or [IMDb Plot Summary](title-plot-query.md).
+- For cast and crew, call [IMDb Top Cast and Crew](title-top-cast-and-crew.md).
 
 ### Pricing
 

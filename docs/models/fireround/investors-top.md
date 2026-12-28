@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `window` parameter accepts `7d`, `30d` (the default), or `90d`.
 - The `stage` parameter accepts comma-separated values like `series_a,series_b` or plain text stage labels.
 - The `limit` parameter controls how many investors are returned, ranging from 1 to 50 with a default of 10.
-- To inspect an individual firm's historical activity or search for specific deals, use [fireround/investors-profile](/apis/fireround/investors-profile) or [fireround/rounds-search](/apis/fireround/rounds-search).
+- To inspect an individual firm's historical activity or search for specific deals, use [fireround/investors-profile](investors-profile.md) or [fireround/rounds-search](rounds-search.md).
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

@@ -184,10 +184,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `query_id_str` from the [TikTok Creator Search Insights](/apis/tiktok/app-v3/creator-search-insights) API.
+- Get `query_id_str` from the [TikTok Creator Search Insights](creator-search-insights.md) API.
 - `time_range` accepts `past_7_days`, `past_30_days`, `past_60_days`, `past_6_months` or `custom`. Send `start_date` and `end_date` in seconds only with `custom`.
 - Set `dimension_list` to a comma-separated mix of `gender`, `age` and `country` to choose which breakdowns you want.
-- For the popularity trend of a query over time, see [TikTok Creator Search Insights Trend](/apis/tiktok/app-v3/creator-search-insights-trend).
+- For the popularity trend of a query over time, see [TikTok Creator Search Insights Trend](creator-search-insights-trend.md).
 
 ### Pricing
 
@@ -195,9 +195,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Creator Search Insights](/apis/tiktok/app-v3/creator-search-insights): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
-- [TikTok Search](/apis/tiktok/app-v3/general-search-result): Search TikTok by keyword across videos and users (Top tab).
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Creator Search Insights](creator-search-insights.md): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
+- [TikTok Search](general-search-result.md): Search TikTok by keyword across videos and users (Top tab).
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/creator-search-insights-detail.json`](../../../../catalog/models/tiktok/app-v3/creator-search-insights-detail.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/creator-search-insights-detail

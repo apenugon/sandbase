@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Specify tickers in `SYMBOL.EXCHANGE` format (e.g., `AAPL.US`, `BP.LSE`, or `EURUSD.FOREX`); comma-separated lists are not supported.
 - Omitting the `from` and `to` parameters returns the entire available price history, which can span decades and exceed 20,000 bars.
 - Weekly (`w`) and monthly (`m`) bars are indexed by the date of the first trading day in that period.
-- To inspect the corporate actions modifying the adjusted close, consult [eodhd/corporate-actions-dividends](/apis/eodhd/corporate-actions-dividends) or [eodhd/corporate-actions-splits](/apis/eodhd/corporate-actions-splits).
+- To inspect the corporate actions modifying the adjusted close, consult [eodhd/corporate-actions-dividends](corporate-actions-dividends.md) or [eodhd/corporate-actions-splits](corporate-actions-splits.md).
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

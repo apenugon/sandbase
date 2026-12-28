@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `max_num_results` (1 to 100) to set how many results to return.
 - Use `as_ylo` and `as_yhi` (each 1900 to 2030) to set the lower and upper publication year.
-- Results are general web pages, so they can include company sites and encyclopedia entries. For results from Google Scholar, call [Scholar Search (Google Scholar)](/apis/scholar/search-scholar).
-- For a combined search, try [Scholar Smart Search](/apis/scholar/search-mixed).
+- Results are general web pages, so they can include company sites and encyclopedia entries. For results from Google Scholar, call [Scholar Search (Google Scholar)](search-scholar.md).
+- For a combined search, try [Scholar Smart Search](search-mixed.md).
 
 ### Pricing
 

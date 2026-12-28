@@ -214,7 +214,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results are in `tasks[].result`. Each call returns one task with its own `id`.
 - Many `brand_entities[].urls`, `sources`, and `markdown` values are `null`, so check for `null` before you read them.
 - Use `location_code` `2840` for the United States and `language_code` `en` for English.
-- To get a plain model answer without the web UI layout, call [DataForSEO ChatGPT LLM Response](/apis/dataforseo/v3/ai_optimization/chat_gpt/llm_responses/live). For the same kind of answer from Gemini, use [DataForSEO Gemini Search Answer](/apis/dataforseo/v3/ai_optimization/gemini/llm_scraper/live/advanced).
+- To get a plain model answer without the web UI layout, call [DataForSEO ChatGPT LLM Response](../../llm_responses/live.md). For the same kind of answer from Gemini, use [DataForSEO Gemini Search Answer](../../../gemini/llm_scraper/live/advanced.md).
 
 ### Pricing
 

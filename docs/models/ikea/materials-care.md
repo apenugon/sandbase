@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - URLs must match standard IKEA product path patterns ending with an 8-digit article identifier, excluding query strings and URL fragments.
 - Regional storefront URLs (such as ikea.de or ikea.nl) are accepted and normalized to www.ikea.com paths.
-- To retrieve product stock and fulfillment options alongside material specs, query [ikea/availability](/apis/ikea/availability).
+- To retrieve product stock and fulfillment options alongside material specs, query [ikea/availability](availability.md).
 - Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing

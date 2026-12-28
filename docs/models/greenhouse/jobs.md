@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - You must provide exactly one of `board_token` or `url` to identify the target employer board.
 - Pagination is 1-based; pass the value of `next_page` into subsequent requests using the `page` parameter.
 - Keyword filtering is applied case-insensitively across the `title` and `location` fields.
-- To retrieve full job descriptions and application forms, query [greenhouse/job](/apis/greenhouse/job) with the specific job `id`, or use [greenhouse/search](/apis/greenhouse/search) for board-native department and office filtering.
+- To retrieve full job descriptions and application forms, query [greenhouse/job](job.md) with the specific job `id`, or use [greenhouse/search](search.md) for board-native department and office filtering.
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

@@ -172,9 +172,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - To get the next page, pass the `nextCursor` value as `cursor` in the next request with the same `query`.
-- `posts` is `null` in this response, so use a profile API to get post data for a handle. Try [Instagram Profile](/apis/instagram/profile) or [Instagram Basic Profile](/apis/instagram/basic-profile).
+- `posts` is `null` in this response, so use a profile API to get post data for a handle. Try [Instagram Profile](profile.md) or [Instagram Basic Profile](basic-profile.md).
 - Use `requireFields` with values such as `bioLinks`, `category`, `isBusiness`, or `private` when your workflow needs those fields to be present. This can change the price of the call.
-- To find accounts related to a result, call [Instagram Similar Profiles](/apis/instagram/similar-profiles).
+- To find accounts related to a result, call [Instagram Similar Profiles](similar-profiles.md).
 
 ### Pricing
 

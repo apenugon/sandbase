@@ -92,7 +92,7 @@ Same call via the path form: `POST /v1/api/wayback-machine/oldest` with the body
 
 ## Details
 
-The Wayback Machine Oldest API returns the earliest indexed snapshot of a webpage stored in the Internet Archive. It accepts a single target URL and returns metadata alongside a direct link to the oldest recorded capture. If you need a comprehensive list of all captures across time instead of just the earliest, use the [wayback-machine/history](/apis/wayback-machine/history) API.
+The Wayback Machine Oldest API returns the earliest indexed snapshot of a webpage stored in the Internet Archive. It accepts a single target URL and returns metadata alongside a direct link to the oldest recorded capture. If you need a comprehensive list of all captures across time instead of just the earliest, use the [wayback-machine/history](history.md) API.
 
 ### Use cases
 
@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The 'url' parameter must be a valid, fully qualified web address including the protocol (e.g., https://).
 - The 'captures' array returns at most one snapshot representing the earliest available record.
 - Navigating to the 'archive_url' in a browser may trigger an HTTP redirect if the original page redirected at capture time.
-- To extract raw page text or HTML from a specific snapshot, use the [wayback-machine/content](/apis/wayback-machine/content) API.
+- To extract raw page text or HTML from a specific snapshot, use the [wayback-machine/content](content.md) API.
 - Data comes from Wayback Machine and is returned as the source publishes it.
 
 ### Pricing

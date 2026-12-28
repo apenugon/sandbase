@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results are paginated with 20 items per page; supply the value of `next_continuation` into the `continuation` query parameter to fetch subsequent pages.
 - The `q` parameter performs a case-insensitive substring match across dataset names, titles, summaries, and publisher names.
-- Dataset identifiers retrieved from `datasets[].dataset` can be passed directly into [opensanctions/get-dataset](/apis/opensanctions/get-dataset) or used to scope queries in [opensanctions/search-entities](/apis/opensanctions/search-entities).
+- Dataset identifiers retrieved from `datasets[].dataset` can be passed directly into [opensanctions/get-dataset](get-dataset.md) or used to scope queries in [opensanctions/search-entities](search-entities.md).
 - Data comes from OpenSanctions and is returned as the source publishes it.
 
 ### Pricing

@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `itemId` from a product search or detail call, such as [1688 Product Search](/apis/1688/search/items) or [1688 Product Details](/apis/1688/item/detail).
+- Get the `itemId` from a product search or detail call, such as [1688 Product Search](../search/items.md) or [1688 Product Details](detail.md).
 - Increase `page` by 1 to read more reviews. `page` starts at 1.
 - `sortType` accepts `default` or `latest`. The response echoes the choice in `sort_type`.
 - The review list is not guaranteed to be in date order when `sortType` is `default`. The sample `feedback_date` values are not sorted.

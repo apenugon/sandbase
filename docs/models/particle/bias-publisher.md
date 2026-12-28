@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The id parameter accepts either an internal publisher ID string or a URL slug (e.g., 'iheartpodcasts').
-- To retrieve individual show bias ratings that comprise this aggregate data, use [particle/bias-publisher-shows](/apis/particle/bias-publisher-shows) or [particle/bias-show](/apis/particle/bias-show).
+- To retrieve individual show bias ratings that comprise this aggregate data, use [particle/bias-publisher-shows](bias-publisher-shows.md) or [particle/bias-show](bias-show.md).
 - Calculations in the lean object only include shows identified as containing political content.
 - Data comes from Particle and is returned as the source publishes it.
 

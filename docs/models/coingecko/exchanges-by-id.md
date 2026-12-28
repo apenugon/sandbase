@@ -86,7 +86,7 @@ Same call via the path form: `POST /v1/api/coingecko/exchanges-by-id` with the b
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Exchange ID. *refers to [`/exchanges/list`](/reference/exchanges-list). default `"binance"` |
+| `id` | string | yes | Exchange ID. *refers to [`/exchanges/list`](exchanges-list.md). default `"binance"` |
 | `dex_pair_format` | string |  | Set to `symbol` to display DEX pair base and target as symbols. Default: `contract_address` one of: `contract_address`, `symbol` |
 
 ## Details
@@ -115,7 +115,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `id` | string | Yes | Exchange ID. *refers to [`/exchanges/list`](/reference/exchanges-list). |
+| `id` | string | Yes | Exchange ID. *refers to [`/exchanges/list`](exchanges-list.md). |
 | `dex_pair_format` | string | No | Set to `symbol` to display DEX pair base and target as symbols. Default: `contract_address` |
 
 ### Example response
@@ -156,10 +156,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get valid `id` values from [CoinGecko Exchanges List (ID Map)](/apis/coingecko/exchanges-list).
+- Get valid `id` values from [CoinGecko Exchanges List (ID Map)](exchanges-list.md).
 - Set `dex_pair_format` to `symbol` to show DEX pair base and target as symbols instead of contract addresses.
 - Timestamps such as `last_traded_at` and `status_updates[].created_at` use ISO 8601 format.
-- Use the `coin_id` values from tickers with [CoinGecko Coin Data by ID](/apis/coingecko/coins) to look up each coin. For a longer ticker list, call [CoinGecko Exchange Tickers by ID](/apis/coingecko/exchanges-tickers).
+- Use the `coin_id` values from tickers with [CoinGecko Coin Data by ID](coins.md) to look up each coin. For a longer ticker list, call [CoinGecko Exchange Tickers by ID](exchanges-tickers.md).
 
 ### Pricing
 

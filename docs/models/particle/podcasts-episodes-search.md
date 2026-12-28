@@ -256,8 +256,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Paginate across results by passing the string from `cursor` into the next request while preserving all other filter parameters.
 - Adjust the `context` parameter to expand or contract the number of dialogue lines surrounding each match instead of fetching entire episode transcripts.
-- Use `episode.id` with [particle/podcasts-episode](/apis/particle/podcasts-episode) to fetch episode-level streaming audio and full web URLs, which are omitted from search results.
-- For tracking every line spoken about a specific person or brand, use [particle/podcasts-mentions](/apis/particle/podcasts-mentions) rather than general topic search.
+- Use `episode.id` with [particle/podcasts-episode](podcasts-episode.md) to fetch episode-level streaming audio and full web URLs, which are omitted from search results.
+- For tracking every line spoken about a specific person or brand, use [particle/podcasts-mentions](podcasts-mentions.md) rather than general topic search.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

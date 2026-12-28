@@ -173,8 +173,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `kind` parameter defaults to `cybersecurity_advisory`, and `limit` defaults to 5.
 - Fields such as `cves`, `cwes`, and `stix_files` may be empty arrays if the published notice does not reference specific vulnerability IDs or packaged threat files.
-- This endpoint does not include industrial control system alerts; for operational technology notices, use [cisa-kev/ics-latest](/apis/cisa-kev/ics-latest).
-- To retrieve detailed content for a single advisory ID, use [cisa-kev/aa-advisory](/apis/cisa-kev/aa-advisory).
+- This endpoint does not include industrial control system alerts; for operational technology notices, use [cisa-kev/ics-latest](ics-latest.md).
+- To retrieve detailed content for a single advisory ID, use [cisa-kev/aa-advisory](aa-advisory.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

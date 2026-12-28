@@ -140,7 +140,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `subreddit_id` from the [Reddit App Subreddit Info](/apis/reddit/app/subreddit-info) API. The ID starts with `t5_`.
+- Get `subreddit_id` from the [Reddit App Subreddit Info](subreddit-info.md) API. The ID starts with `t5_`.
 - The result applies to the account tied to the call, so the same `subreddit_id` can return different values for different accounts.
 - `need_format` is optional and is a boolean. The example request omits it.
 
@@ -150,9 +150,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
-- [Reddit Search](/apis/reddit/app/dynamic-search): Search Reddit posts, communities, comments, media and users with the Reddit app search.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Search](dynamic-search.md): Search Reddit posts, communities, comments, media and users with the Reddit app search.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/check-subreddit-muted.json`](../../../../catalog/models/reddit/app/check-subreddit-muted.json) · Store page: https://www.sandbase.ai/model/reddit/app/check-subreddit-muted

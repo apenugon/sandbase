@@ -164,10 +164,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `commentId` from the `id` field of a comment returned by [Instagram Post Comment List](/apis/instagram/post-comments).
+- Get `commentId` from the `id` field of a comment returned by [Instagram Post Comment List](post-comments.md).
 - To get the next page, pass the value of `data.nextCursor` as `cursor`. A `null` value means the list is complete.
 - Reply `id` values are strings. Keep them as strings in your code.
-- A newer version of this endpoint exists: [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies).
+- A newer version of this endpoint exists: [Instagram Comment Replies (V2)](v2/comment-replies.md).
 
 ### Pricing
 

@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `max_num_results` between 1 and 100 to control how many papers come back.
 - `as_ylo` is the earliest publication year and `as_yhi` is the latest. Both accept values from 1900 to 2030.
-- For other search modes, see [Scholar Smart Search](/apis/scholar/search-mixed) and [Scholar Web Search](/apis/scholar/search-web).
+- For other search modes, see [Scholar Smart Search](search-mixed.md) and [Scholar Web Search](search-web.md).
 
 ### Pricing
 

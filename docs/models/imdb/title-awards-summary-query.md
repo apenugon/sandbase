@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Find the title ID in the `tt<digits>` part of an IMDb title page URL, or get it from another IMDb API in this catalog.
 - `languageCountry` accepts `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US` and `es_MX`. The default is `en_US`.
-- For basic title data, call [IMDb Base Info](/apis/imdb/title-base-query). For ranking lists, call [IMDb Chart Rankings](/apis/imdb/title-chart-rankings).
+- For basic title data, call [IMDb Base Info](title-base-query.md). For ranking lists, call [IMDb Chart Rankings](title-chart-rankings.md).
 
 ### Pricing
 

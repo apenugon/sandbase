@@ -199,9 +199,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Gemini 3.5 Flash](/models/google/gemini-3.5-flash): the model 3.6 Flash is based on; Google routes its calls here
-- [Gemini 3.8 Flash](/models/google/gemini-3.8-flash): the newer Flash model with stronger long-horizon coding
-- [Gemini 3.5 Flash Lite](/models/google/gemini-3.5-flash-lite): the cheaper sibling released the same day
+- [Gemini 3.5 Flash](gemini-3.5-flash.md): the model 3.6 Flash is based on; Google routes its calls here
+- [Gemini 3.8 Flash](gemini-3.8-flash.md): the newer Flash model with stronger long-horizon coding
+- [Gemini 3.5 Flash Lite](gemini-3.5-flash-lite.md): the cheaper sibling released the same day
 
 ---
 Machine-readable: [`catalog/models/google/gemini-3.6-flash.json`](../../../catalog/models/google/gemini-3.6-flash.json) · Store page: https://www.sandbase.ai/model/google/gemini-3.6-flash

@@ -266,7 +266,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The accession_number must match the regex pattern ^[0-9]{10}-[0-9]{2}-[0-9]{6}$ and quarter must match ^[0-9]{4}[qQ][1-4]$.
 - The quarter parameter must match the filing's FILING_DATE quarter; if the accession number is absent from that quarter's submission dataset, a not found error is returned.
 - Footnote cross-references appear as footnote IDs (such as F1 or F2) in transaction column suffix keys like TRANS_SHARES_FN.
-- Use [sec-edgar/insider-transactions-list](/apis/sec-edgar/insider-transactions-list) to discover accession numbers and filing dates before fetching detailed records.
+- Use [sec-edgar/insider-transactions-list](insider-transactions-list.md) to discover accession numbers and filing dates before fetching detailed records.
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

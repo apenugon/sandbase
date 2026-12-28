@@ -197,7 +197,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `limit` and `offset`. Use `order` and `ascending` to control sorting.
 - Set `exclude_events` to `true` to leave out the nested `events` list.
 - Timestamps are ISO 8601 strings, and the IDs in the response are strings.
-- To fetch one series by its ID, call [Polymarket Get series by id](/apis/polymarket/series-by-id). To list events directly, call [Polymarket List events](/apis/polymarket/events).
+- To fetch one series by its ID, call [Polymarket Get series by id](series-by-id.md). To list events directly, call [Polymarket List events](events.md).
 
 ### Pricing
 

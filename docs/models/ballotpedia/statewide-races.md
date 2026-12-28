@@ -209,8 +209,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Historical data covers elections back to 2022; the API returns 'not_found' if no statewide races or measures exist on the queried date.
-- For district-level, county, or municipal races not covered by statewide queries, use [ballotpedia/geocode-address](/apis/ballotpedia/geocode-address) to resolve the voter's location first.
-- Identifiers returned in `districts[].ballot_measures` can be passed to [ballotpedia/ballot-measure-details](/apis/ballotpedia/ballot-measure-details) to retrieve full ballot summaries and text.
+- For district-level, county, or municipal races not covered by statewide queries, use [ballotpedia/geocode-address](geocode-address.md) to resolve the voter's location first.
+- Identifiers returned in `districts[].ballot_measures` can be passed to [ballotpedia/ballot-measure-details](ballot-measure-details.md) to retrieve full ballot summaries and text.
 - Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing

@@ -270,8 +270,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Resolve person or company slugs using [particle/entities-search](/apis/particle/entities-search) before querying this endpoint; unlinked entries fall back to name matching.
-- To search for general topics or exact spoken phrases rather than resolved entities, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
+- Resolve person or company slugs using [particle/entities-search](entities-search.md) before querying this endpoint; unlinked entries fall back to name matching.
+- To search for general topics or exact spoken phrases rather than resolved entities, use [particle/podcasts-episodes-search](podcasts-episodes-search.md).
 - Pagination uses opaque cursors returned in the cursor field; repeat the original query parameters alongside cursor to fetch subsequent pages.
 - Mentions inside advertisement segments are excluded by default unless include_ads is set to true.
 - Data comes from Particle and is returned as the source publishes it.

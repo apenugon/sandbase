@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the pin URL from the browser address bar. It has the form `https://www.pinterest.com/pin/<id>/`.
 - Many fields, such as `adData` and `affiliateLink`, come back as `null` when the pin has no such data.
-- To see more pins from the same board, use [Pinterest Board Pins](/apis/pinterest/board). To find pins by keyword, use [Pinterest Search](/apis/pinterest/search).
+- To see more pins from the same board, use [Pinterest Board Pins](board.md). To find pins by keyword, use [Pinterest Search](search.md).
 
 ### Pricing
 

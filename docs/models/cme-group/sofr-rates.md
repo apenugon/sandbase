@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint requires no query parameters or request body; sending an empty JSON payload returns the latest available multi-day data series.
 - The field days[].overnight can be null for the latest business day until the final daily rate is established and published.
-- To compare these benchmark rates with market-implied rate path shifts, refer to [cme-group/fedwatch-probability-history](/apis/cme-group/fedwatch-probability-history).
+- To compare these benchmark rates with market-implied rate path shifts, refer to [cme-group/fedwatch-probability-history](fedwatch-probability-history.md).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

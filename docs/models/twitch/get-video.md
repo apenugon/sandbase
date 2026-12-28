@@ -186,8 +186,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide either `video_id` (a numeric string) or `url` (in the format `https://www.twitch.tv/videos/<id>`).
 - The `chapters` and `muted_segments` arrays return empty if no category switches or audio mutes occurred.
-- To retrieve historical chat messages recorded during this broadcast, use [twitch/get-video-chat](/apis/twitch/get-video-chat).
-- To find video IDs for a specific creator, use [twitch/list-channel-videos](/apis/twitch/list-channel-videos).
+- To retrieve historical chat messages recorded during this broadcast, use [twitch/get-video-chat](get-video-chat.md).
+- To find video IDs for a specific creator, use [twitch/list-channel-videos](list-channel-videos.md).
 - Data comes from Twitch and is returned as the source publishes it.
 
 ### Pricing

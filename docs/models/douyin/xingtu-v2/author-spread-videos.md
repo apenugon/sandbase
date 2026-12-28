@@ -171,10 +171,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `o_author_id` is the creator ID used by Xingtu. If you only have a Douyin ID, look it up with [Douyin XingTu kolId by Douyin ID](/apis/douyin/xingtu-v2/xingtu-kolid-by-unique-id).
+- `o_author_id` is the creator ID used by Xingtu. If you only have a Douyin ID, look it up with [Douyin XingTu kolId by Douyin ID](xingtu-kolid-by-unique-id.md).
 - The `author_id` inside each video (for example `78050876812`) differs from the `o_author_id` you send in the request.
 - `avg_watch_dura` was `"0"` for every video in this response, so do not rely on it.
-- For the creator's own homepage posts, call [Douyin Xingtu Author Homepage Videos](/apis/douyin/xingtu-v2/author-homepage-videos).
+- For the creator's own homepage posts, call [Douyin Xingtu Author Homepage Videos](author-homepage-videos.md).
 
 ### Pricing
 

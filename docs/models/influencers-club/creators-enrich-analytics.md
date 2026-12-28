@@ -454,7 +454,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require both 'handle' and 'platform' string fields; setting 'include_lookalikes' to true will append similar creator accounts to the audience data.
 - Individual sub-metrics may return error blocks, such as 'empty_audience' with a false 'success' flag, if insufficient data exists for that metric.
-- For complete profile metadata beyond audience analytics, query [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full), or check [influencers-club/creators-audience-overlap](/apis/influencers-club/creators-audience-overlap) to compare shared audiences.
+- For complete profile metadata beyond audience analytics, query [influencers-club/creators-enrich-full](creators-enrich-full.md), or check [influencers-club/creators-audience-overlap](creators-audience-overlap.md) to compare shared audiences.
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

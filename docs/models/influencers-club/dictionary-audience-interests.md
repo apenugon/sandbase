@@ -139,7 +139,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The search parameter performs text matching on interest names.
 - Pagination is controlled using the numeric offset parameter.
 - When no parameters are provided, the API returns the initial list of audience interest categories.
-- To look up brand-specific category classifications instead, see [influencers-club/dictionary-audience-brand-categories](/apis/influencers-club/dictionary-audience-brand-categories).
+- To look up brand-specific category classifications instead, see [influencers-club/dictionary-audience-brand-categories](dictionary-audience-brand-categories.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

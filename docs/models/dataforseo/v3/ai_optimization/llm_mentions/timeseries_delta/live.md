@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `target` to an array of objects, each with one `domain` or one `keyword`. Example: `[{"domain": "nike.com"}]`.
 - `date_from` can be no earlier than 2025-08-01. Dates use `yyyy-mm-dd`.
 - `location_code` defaults to 2840 (United States) and `language_code` defaults to `en`. Omit `platform` to include both Google and ChatGPT.
-- In the sample, `items_count` is 4 while three rows are shown, because the response was trimmed. For absolute values per period, call [DataForSEO LLM Mentions History](/apis/dataforseo/v3/ai_optimization/llm_mentions/historical/live).
+- In the sample, `items_count` is 4 while three rows are shown, because the response was trimmed. For absolute values per period, call [DataForSEO LLM Mentions History](../historical/live.md).
 
 ### Pricing
 

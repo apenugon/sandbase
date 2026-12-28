@@ -193,8 +193,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Only numeric `uid` values are accepted; creator handles cannot be passed directly into this endpoint.
-- Use [makerworld/search-makers](/apis/makerworld/search-makers) to look up a creator's `uid` if you only have their name or handle.
-- Detailed model data for IDs found in `featured_designs` or `pinned_design_ids` can be retrieved using [makerworld/get-model](/apis/makerworld/get-model).
+- Use [makerworld/search-makers](search-makers.md) to look up a creator's `uid` if you only have their name or handle.
+- Detailed model data for IDs found in `featured_designs` or `pinned_design_ids` can be retrieved using [makerworld/get-model](get-model.md).
 - Data comes from MakerWorld and is returned as the source publishes it.
 
 ### Pricing

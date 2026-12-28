@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled via an opaque `cursor` string; when passing the cursor to fetch the next page, ensure all other filter parameters remain unchanged.
 - The `direction` parameter controls ranking order, accepting `most_exposed` for descending exposure share or `least_exposed` for ascending exposure share.
-- To analyze a single publisher across all content risk categories instead of ranking by one category, use [particle/suitability-publisher](/apis/particle/suitability-publisher).
+- To analyze a single publisher across all content risk categories instead of ranking by one category, use [particle/suitability-publisher](suitability-publisher.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

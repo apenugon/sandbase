@@ -158,8 +158,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `objectId` is the only required input. Add `objectNonceId` when you have it, since it can improve media lookup.
 - The response returns `object_nonce_id` (for example `13119916371223643581_0_146_0_0`), which you can pass as `objectNonceId` in later calls.
-- To find an `objectId` first, call [WeChat Channels Video Search](/apis/wechat-channels/search-video) or [WeChat Channels Account Videos](/apis/wechat-channels/account-videos).
-- For fuller post details on the same video, call [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail).
+- To find an `objectId` first, call [WeChat Channels Video Search](search-video.md) or [WeChat Channels Account Videos](account-videos.md).
+- For fuller post details on the same video, call [WeChat Channels Video Detail](v2/video-detail.md).
 
 ### Pricing
 

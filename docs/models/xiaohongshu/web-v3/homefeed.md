@@ -196,8 +196,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send `data.cursor_score` from the response as `cursor_score` in the next request to page forward. `num` accepts up to 40.
-- Call [Xiaohongshu (RED) Homepage Categories](/apis/xiaohongshu/web-v3/homefeed-categories) to find valid `category` channel IDs.
-- Pass an item's `id` and `xsec_token` to [Xiaohongshu (RED) Web Note Details](/apis/xiaohongshu/web-v3/note-detail) to get the full note.
+- Call [Xiaohongshu (RED) Homepage Categories](homefeed-categories.md) to find valid `category` channel IDs.
+- Pass an item's `id` and `xsec_token` to [Xiaohongshu (RED) Web Note Details](note-detail.md) to get the full note.
 - Each author has their own `xsec_token` under `note_card.user`, separate from the note-level `xsec_token`.
 
 ### Pricing
@@ -206,9 +206,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Homepage Categories](/apis/xiaohongshu/web-v3/homefeed-categories): Returns a list of available homefeed category channels on Xiaohongshu (RED).
-- [Xiaohongshu (RED) Web Note Details](/apis/xiaohongshu/web-v3/note-detail): Returns detailed information for a specific Xiaohongshu note using its identifier and security token obtained from a web share link.
-- [Xiaohongshu (RED) Search Suggestions](/apis/xiaohongshu/web-v3/search-suggest): Returns search query suggestions and autocomplete terms from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Homepage Categories](homefeed-categories.md): Returns a list of available homefeed category channels on Xiaohongshu (RED).
+- [Xiaohongshu (RED) Web Note Details](note-detail.md): Returns detailed information for a specific Xiaohongshu note using its identifier and security token obtained from a web share link.
+- [Xiaohongshu (RED) Search Suggestions](search-suggest.md): Returns search query suggestions and autocomplete terms from Xiaohongshu (RED).
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/web-v3/homefeed.json`](../../../../catalog/models/xiaohongshu/web-v3/homefeed.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/web-v3/homefeed

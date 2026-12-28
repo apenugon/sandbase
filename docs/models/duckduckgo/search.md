@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `q` is required and can be up to 500 characters. `kl` sets the region and language, for example `us-en`.
 - The response has no pagination fields, and the request has no page parameter.
-- For news articles on a topic, call [DuckDuckGo News Search](/apis/duckduckgo/news). For places, call [DuckDuckGo Maps](/apis/duckduckgo/maps).
+- For news articles on a topic, call [DuckDuckGo News Search](news.md). For places, call [DuckDuckGo Maps](maps.md).
 
 ### Pricing
 

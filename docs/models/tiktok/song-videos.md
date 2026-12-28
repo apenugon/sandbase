@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Find the song ID in a TikTok music URL. It is the long number at the end of the URL.
 - To get the next page, send the same `clipId` with `cursor` set to the `data.nextCursor` value from the previous response.
 - Add `requireFields: ["nextCursor"]` if you need every response to be able to return a next-page cursor. This can raise the price of the call.
-- For details about the song itself, use [TikTok Music Details](/apis/tiktok/app-v3/music-detail). A similar video list is also available from [TikTok Music Video List](/apis/tiktok/app-v3/music-video-list).
+- For details about the song itself, use [TikTok Music Details](app-v3/music-detail.md). A similar video list is also available from [TikTok Music Video List](app-v3/music-video-list.md).
 
 ### Pricing
 

@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input parameter `photo` accepts an Unsplash photo ID, a photo slug, or a full web URL formatted like `https://unsplash.com/photos/{slug}`.
 - Responses return a fixed batch of up to 20 related photos in the `results` array without pagination parameters.
-- To look up the complete profile and metadata for a specific image in the results, query [unsplash/get-photo](/apis/unsplash/get-photo).
+- To look up the complete profile and metadata for a specific image in the results, query [unsplash/get-photo](get-photo.md).
 - Data comes from Unsplash and is returned as the source publishes it.
 
 ### Pricing

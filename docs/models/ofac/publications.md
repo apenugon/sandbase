@@ -145,7 +145,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Years with no sanctions list releases return a successful 200 response with an empty `publications` array.
 - Publication delta URLs point to temporary presigned S3 objects that expire after one hour and must be fetched immediately rather than stored.
 - Timestamps reported within publications are naive US Eastern time strings without explicit timezone offsets.
-- To look up the current operational status of the upstream registry, refer to [ofac/source-status](/apis/ofac/source-status).
+- To look up the current operational status of the upstream registry, refer to [ofac/source-status](source-status.md).
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

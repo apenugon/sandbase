@@ -286,7 +286,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `url` parameter requires a full tweet URL formatted like `https://x.com/jack/status/20`.
 - Setting `trim` to true returns a smaller payload, while `cache_max_age` allows returning cached results up to a specified age in days (such as `1d`).
-- To fetch multiple posts from an author timeline rather than a single status, use [scrapecreators/x-user-posts](/apis/scrapecreators/x-user-posts).
+- To fetch multiple posts from an author timeline rather than a single status, use [scrapecreators/x-user-posts](x-user-posts.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

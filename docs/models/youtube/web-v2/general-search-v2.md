@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `keyword` is required for the first request. For later pages, send the `continuation_token` from the previous response.
 - Set `type` to `channel` or `playlist` to fill those lists instead of videos.
 - `duration` accepts `short`, `medium` or `long`. `sort_by` accepts `relevance`, `upload_date`, `view_count` or `rating`.
-- Pass a `channel_id` to [YouTube Channel Videos](/apis/youtube/web-v2/channel-videos), or a `video_id` to [YouTube Video Information (V2)](/apis/youtube/web-v2/video-info-v2), for more detail.
+- Pass a `channel_id` to [YouTube Channel Videos](channel-videos.md), or a `video_id` to [YouTube Video Information (V2)](video-info-v2.md), for more detail.
 
 ### Pricing
 
@@ -195,9 +195,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Community Posts](/apis/youtube/web-v2/channel-community-posts): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Community Posts](channel-community-posts.md): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/general-search-v2.json`](../../../../catalog/models/youtube/web-v2/general-search-v2.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/general-search-v2

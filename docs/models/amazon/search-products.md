@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass an ASIN such as `B0DHJ896RY` as `keyword` to search for a specific product.
 - Use `page` to get more results. Each response holds one page of `products`, and `total_products` shows the overall match count.
-- For full details on one ASIN, call [Amazon Product Details](/apis/amazon/product-detail).
+- For full details on one ASIN, call [Amazon Product Details](product-detail.md).
 
 ### Pricing
 

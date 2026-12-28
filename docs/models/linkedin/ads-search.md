@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `data.nextCursor` as `paginationToken` in the next request to get the following page.
 - Dates use the `YYYY-MM-DD` format in requests. Ad dates in the response are full ISO timestamps.
 - Some ads return empty strings for `headline`, `cta`, `endDate` and `totalImpressions`, so check for blanks before you use them.
-- To get more detail on a single ad, pass its `id` to [LinkedIn Ad Details](/apis/linkedin/ad).
+- To get more detail on a single ad, pass its `id` to [LinkedIn Ad Details](ad.md).
 
 ### Pricing
 

@@ -278,7 +278,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Categories with no data come back as `null`, for example `babymother`, `beauty`, `car` and `cei_dairy`. Check for `null` before reading them.
 - The `cei_` categories carry `industry_code`, `industry_name`, `time_type` and `ranking_time`. In the sample, `time_type` is `week` and `ranking_time` is `2026W43`.
 - Links such as `detail_url` and `rank_url` use either the `sinaweibo://` app scheme or `https://m.weibo.cn` addresses.
-- For live hot search topics, call [Weibo Hot Search Rankings](/apis/weibo/app/hot-search).
+- For live hot search topics, call [Weibo Hot Search Rankings](hot-search.md).
 
 ### Pricing
 
@@ -286,9 +286,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/hot-search-categories.json`](../../../../catalog/models/weibo/app/hot-search-categories.json) · Store page: https://www.sandbase.ai/model/weibo/app/hot-search-categories

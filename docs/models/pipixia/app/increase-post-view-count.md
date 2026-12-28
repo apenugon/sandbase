@@ -144,9 +144,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `cell_id` from the Pipixia post share link. It is the same as the video ID. Use [Pipixia Short URL Conversion](/apis/pipixia/app/short-url) to resolve a short link.
+- Get `cell_id` from the Pipixia post share link. It is the same as the video ID. Use [Pipixia Short URL Conversion](short-url.md) to resolve a short link.
 - Set `cell_type` to `1` for a video. Leave it out for other post types.
-- To read the post's current counts, call [Pipixia Post Statistics](/apis/pipixia/app/post-statistics) or [Pipixia Post Detail](/apis/pipixia/app/post-detail).
+- To read the post's current counts, call [Pipixia Post Statistics](post-statistics.md) or [Pipixia Post Detail](post-detail.md).
 
 ### Pricing
 
@@ -154,9 +154,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/increase-post-view-count.json`](../../../../catalog/models/pipixia/app/increase-post-view-count.json) · Store page: https://www.sandbase.ai/model/pipixia/app/increase-post-view-count

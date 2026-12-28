@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date filters `since` and `until` must be formatted as `YYYY-MM-DD` and filter inclusively.
 - Pagination is controlled using `limit` (defaulting to 20) and `offset` (defaulting to 0), with `next_offset` indicating the next cursor.
 - Changelog entries are exclusively in English; passing alternative `locale` values or localized URLs still returns English content.
-- For full Help Center documentation outside the product changelog, use [claude-help/get-article](/apis/claude-help/get-article) or [claude-help/search-articles](/apis/claude-help/search-articles).
+- For full Help Center documentation outside the product changelog, use [claude-help/get-article](get-article.md) or [claude-help/search-articles](search-articles.md).
 - Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing

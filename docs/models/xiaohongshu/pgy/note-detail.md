@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `note_id` is a 24-character hex string. It also appears in `data.noteId` and in the `data.noteLink` path.
-- `data.userInfo.userId` is the author's ID. Pass it to [Xiaohongshu (RED) PGY Blogger Details](/apis/xiaohongshu/pgy/blogger-detail) for the full creator profile.
-- For featured comments on the same note, call [Xiaohongshu PGY note featured comments](/apis/xiaohongshu/pgy/note-comments).
+- `data.userInfo.userId` is the author's ID. Pass it to [Xiaohongshu (RED) PGY Blogger Details](blogger-detail.md) for the full creator profile.
+- For featured comments on the same note, call [Xiaohongshu PGY note featured comments](note-comments.md).
 - `data.videoInfo` is `null` for this image note, and several other fields can also be `null`.
 
 ### Pricing
@@ -172,9 +172,9 @@ $0.02 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Blogger Core Data](/apis/xiaohongshu/pgy/blogger-core-data): Returns Pugongying core performance metrics and daily trend data for a specified Xiaohongshu blogger, filterable by date range, note type, and traffic source.
-- [Xiaohongshu (RED) PGY Blogger Data Summary](/apis/xiaohongshu/pgy/blogger-data-summary): Returns an account-level data summary for a Xiaohongshu blogger on the Pugongying (PGY) platform based on the specified blogger user ID.
-- [Xiaohongshu (RED) PGY Blogger Details](/apis/xiaohongshu/pgy/blogger-detail): Retrieves detailed profile information for a specific Xiaohongshu blogger on the PGY platform using their user ID.
+- [Xiaohongshu (RED) Blogger Core Data](blogger-core-data.md): Returns Pugongying core performance metrics and daily trend data for a specified Xiaohongshu blogger, filterable by date range, note type, and traffic source.
+- [Xiaohongshu (RED) PGY Blogger Data Summary](blogger-data-summary.md): Returns an account-level data summary for a Xiaohongshu blogger on the Pugongying (PGY) platform based on the specified blogger user ID.
+- [Xiaohongshu (RED) PGY Blogger Details](blogger-detail.md): Retrieves detailed profile information for a specific Xiaohongshu blogger on the PGY platform using their user ID.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/pgy/note-detail.json`](../../../../catalog/models/xiaohongshu/pgy/note-detail.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/pgy/note-detail

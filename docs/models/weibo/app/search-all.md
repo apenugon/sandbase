@@ -439,7 +439,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the keyword in `query`. Send `page` to move through results, starting at `1`.
 - The tab `containerid` values show the `type` code of each view, for example `type=1` for the all-results tab, `type=61` for real-time and `type=63` for images. The schema does not document how these map to `search_type`.
-- Take a `uid` from a user card and call [Weibo User Profile Information](/apis/weibo/app/user-info) to get that account's profile.
+- Take a `uid` from a user card and call [Weibo User Profile Information](user-info.md) to get that account's profile.
 - The response also contains layout and tracking data such as `dsl`, `style` and `actionlog`. You can ignore these for data work.
 
 ### Pricing
@@ -448,9 +448,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/search-all.json`](../../../../catalog/models/weibo/app/search-all.json) · Store page: https://www.sandbase.ai/model/weibo/app/search-all

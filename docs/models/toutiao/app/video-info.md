@@ -144,8 +144,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `group_id` from the Toutiao video link. It is a long numeric string, for example `7431543350882206242`.
 - Check `err_no` and whether `data` is `null` before you read any video fields.
-- To read comments on the same post, call [Toutiao Post Comments](/apis/toutiao/app/comments).
-- If this lookup fails, try [Toutiao Specified Video Details](/apis/toutiao/web/video-info) with the same post.
+- To read comments on the same post, call [Toutiao Post Comments](comments.md).
+- If this lookup fails, try [Toutiao Specified Video Details](../web/video-info.md) with the same post.
 
 ### Pricing
 
@@ -153,9 +153,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Toutiao Article Details (App)](/apis/toutiao/app/article-info): Returns details and interface settings for a specified Toutiao post.
-- [Toutiao Post Comments](/apis/toutiao/app/comments): Returns user comments and interaction metrics for a specific Toutiao post.
-- [Toutiao Profile User ID](/apis/toutiao/app/user-id): Resolves a Toutiao user profile URL into numeric and secure user identifiers.
+- [Toutiao Article Details (App)](article-info.md): Returns details and interface settings for a specified Toutiao post.
+- [Toutiao Post Comments](comments.md): Returns user comments and interaction metrics for a specific Toutiao post.
+- [Toutiao Profile User ID](user-id.md): Resolves a Toutiao user profile URL into numeric and secure user identifiers.
 
 ---
 Machine-readable: [`catalog/models/toutiao/app/video-info.json`](../../../../catalog/models/toutiao/app/video-info.json) · Store page: https://www.sandbase.ai/model/toutiao/app/video-info

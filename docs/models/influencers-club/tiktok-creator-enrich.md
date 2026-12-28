@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'url' parameter must be a full canonical TikTok profile URL (e.g., 'https://www.tiktok.com/@mrbeast'); shortened links are not supported.
 - Optional attributes like external profile links, specific bio links, or mention status may return null or be excluded when data is unavailable.
-- To extract raw post metrics or specific TikTok video data, use [influencers-club/tiktok-creator-posts](/apis/influencers-club/tiktok-creator-posts) or [influencers-club/tiktok-video-details](/apis/influencers-club/tiktok-video-details).
+- To extract raw post metrics or specific TikTok video data, use [influencers-club/tiktok-creator-posts](tiktok-creator-posts.md) or [influencers-club/tiktok-video-details](tiktok-video-details.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

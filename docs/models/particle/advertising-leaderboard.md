@@ -175,8 +175,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Date parameters `since` and `until` accept ISO 8601 strings, where bare dates cover the entire UTC day.
 - Pagination is cursor-based; when `has_more` is true, pass the `cursor` value along with identical filter parameters to fetch the next page.
-- For an unpaginated quick view of the top ten sponsors, use [particle/advertising-leaderboard-preview](/apis/particle/advertising-leaderboard-preview).
-- To inspect aggregated network-level placement rankings instead of individual sponsors, use [particle/advertising-publishers-leaderboard](/apis/particle/advertising-publishers-leaderboard).
+- For an unpaginated quick view of the top ten sponsors, use [particle/advertising-leaderboard-preview](advertising-leaderboard-preview.md).
+- To inspect aggregated network-level placement rankings instead of individual sponsors, use [particle/advertising-publishers-leaderboard](advertising-publishers-leaderboard.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

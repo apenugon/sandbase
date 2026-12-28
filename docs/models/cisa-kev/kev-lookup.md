@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts up to 100 CVE IDs per request in the `cve_ids` array; inputs are case-insensitive and duplicate entries are evaluated once.
 - When a queried CVE is not listed in KEV, `in_kev` returns `false` and the `entry` field is omitted or null.
-- To look up newly published entries across the entire catalog rather than specific CVEs, use [cisa-kev/kev-recent](/apis/cisa-kev/kev-recent) or search with [cisa-kev/kev-search](/apis/cisa-kev/kev-search).
+- To look up newly published entries across the entire catalog rather than specific CVEs, use [cisa-kev/kev-recent](kev-recent.md) or search with [cisa-kev/kev-search](kev-search.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

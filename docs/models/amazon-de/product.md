@@ -240,7 +240,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Requests require either a 10-character `asin` matching `^[A-Za-z0-9]{10}$` or a valid amazon.de HTTPS product `url`.
 - All pricing, seller information, and delivery availability correspond specifically to delivery address postcode 10115 in Berlin, Germany.
 - Optional `language` parameter defaults to German (`de_DE`) but accepts standard storefront locale codes.
-- To view competing sellers and non-buy-box merchants, use [amazon-de/offers](/apis/amazon-de/offers).
+- To view competing sellers and non-buy-box merchants, use [amazon-de/offers](offers.md).
 - Data comes from Amazon Germany and is returned as the source publishes it.
 
 ### Pricing

@@ -101,7 +101,7 @@ This API returns search autocomplete suggestions from Amazon France (amazon.fr) 
 - Populate real-time autocomplete dropdowns in search bars targeting French shoppers.
 - Scope query recommendations to specific departments such as electronics or books.
 - Discover trending and common search phrases related to a base product keyword.
-- Normalize and expand partial queries before querying the [amazon-fr/search](/apis/amazon-fr/search) API.
+- Normalize and expand partial queries before querying the [amazon-fr/search](search.md) API.
 
 ### Request
 
@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `limit` parameter must be an integer between 1 and 11, with a default value of 10.
 - The `alias` parameter accepts alphanumeric strings and hyphens (up to 40 characters), defaulting to `aps` for all departments.
-- Suggested keyword values can be passed directly to [amazon-fr/search](/apis/amazon-fr/search) to fetch product listings.
+- Suggested keyword values can be passed directly to [amazon-fr/search](search.md) to fetch product listings.
 - Data comes from Amazon France and is returned as the source publishes it.
 
 ### Pricing

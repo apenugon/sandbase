@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take the `id` from an IMDb title URL or from another IMDb API. It always starts with `tt`.
 - `title.externalLinks.pageInfo` returns `hasNextPage`, `startCursor` and `endCursor`. This request has no cursor parameter, so the response shows only the first few links out of `total`.
 - `languageCountry` accepts `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US` and `es_MX`. The default is `en_US`.
-- For audience opinions, call [IMDb User Reviews Summary](/apis/imdb/title-user-reviews-summary-query).
+- For audience opinions, call [IMDb User Reviews Summary](title-user-reviews-summary-query.md).
 
 ### Pricing
 

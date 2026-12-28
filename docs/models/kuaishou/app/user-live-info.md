@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `user_id` as a string, for example `3795214411`.
-- If you only have a username or profile link, call [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id) first to get the ID.
-- To see past streams for the same account, call [Kuaishou User Broadcast Replay](/apis/kuaishou/web/user-live-replay).
+- If you only have a username or profile link, call [Kuaishou User ID Lookup](../web/get-user-id.md) first to get the ID.
+- To see past streams for the same account, call [Kuaishou User Broadcast Replay](../web/user-live-replay.md).
 
 ### Pricing
 
@@ -164,9 +164,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/user-live-info.json`](../../../../catalog/models/kuaishou/app/user-live-info.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/user-live-info

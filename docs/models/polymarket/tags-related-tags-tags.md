@@ -156,9 +156,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response is a bare JSON array, not an object. Some optional fields, such as `forceShow`, `publishedAt` and `updatedBy`, are missing on some items.
-- Get the tag `id` from [Polymarket List tags](/apis/polymarket/tags) or [Polymarket Get tag by slug](/apis/polymarket/tags-slug).
+- Get the tag `id` from [Polymarket List tags](tags.md) or [Polymarket Get tag by slug](tags-slug.md).
 - `status` accepts `active`, `closed` or `all`. `omit_empty` is a boolean filter.
-- For the relationship records between tags, call [Polymarket Get related tags (relationships) by tag id](/apis/polymarket/tags-related-tags).
+- For the relationship records between tags, call [Polymarket Get related tags (relationships) by tag id](tags-related-tags.md).
 
 ### Pricing
 

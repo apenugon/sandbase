@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `cursor` empty on the first call. Then pass `data.cursor` from the previous response, for example `r_1`.
 - `source` defaults to `creator_center` and `tab` defaults to `0`.
 - Deeplinks use the `xhsdiscover://` scheme and work in the Xiaohongshu app, not in a browser.
-- For the posts under a topic, try [Xiaohongshu (RED) Topic Feed](/apis/xiaohongshu/app-v2/topic-feed) or [Xiaohongshu (RED) Topic Details](/apis/xiaohongshu/app-v2/topic-info).
+- For the posts under a topic, try [Xiaohongshu (RED) Topic Feed](topic-feed.md) or [Xiaohongshu (RED) Topic Details](topic-info.md).
 
 ### Pricing
 
@@ -186,9 +186,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
-- [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail): Returns detailed information for a Xiaohongshu image note.
-- [Xiaohongshu (RED) Note Comments](/apis/xiaohongshu/app-v2/note-comments): Get the comments on a Xiaohongshu note: comment text, time, likes, reply counts and location, with sorting and cursor pagination.
+- [Xiaohongshu (RED) Creator Hot Inspiration Feed](creator-hot-inspiration-feed.md): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
+- [Xiaohongshu (RED) Image Note Details](image-note-detail.md): Returns detailed information for a Xiaohongshu image note.
+- [Xiaohongshu (RED) Note Comments](note-comments.md): Get the comments on a Xiaohongshu note: comment text, time, likes, reply counts and location, with sorting and cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/creator-inspiration-feed.json`](../../../../catalog/models/xiaohongshu/app-v2/creator-inspiration-feed.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/creator-inspiration-feed

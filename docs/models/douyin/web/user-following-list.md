@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `sec_user_id` from a user's profile link. Use [Douyin sec_user_id from URL](/apis/douyin/web/sec-user-id) to extract it.
+- Get `sec_user_id` from a user's profile link. Use [Douyin sec_user_id from URL](sec-user-id.md) to extract it.
 - Send `source_type` as `2` on the first request. Use `1` on every later request.
 - To get the next page, set `max_time` to the `max_time` value from the previous response while `has_more` is `true`. The first request uses `0`.
 - The `count` parameter defaults to 20.
@@ -188,9 +188,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/user-following-list.json`](../../../../catalog/models/douyin/web/user-following-list.json) · Store page: https://www.sandbase.ai/model/douyin/web/user-following-list

@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `itemId` from [Douyin Shop Product Search](/apis/douyin/ec/search-items) or [Douyin Shop Items](/apis/douyin/ec/shop-items).
+- Get `itemId` from [Douyin Shop Product Search](search-items.md) or [Douyin Shop Items](shop-items.md).
 - Send `page` to move through the results. Keep requesting while `HasMore` is `true`.
 - `Comments[].ProductId` matches the `itemId` you sent. `Comments[].ShopId` identifies the shop.
 - `Order` and `Product` are JSON strings inside the response. Parse them again to read the shop name and product title.

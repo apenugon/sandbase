@@ -140,8 +140,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The sample response for `keyword` set to `openai` held only `log_id`, `status_code` and `status_msg`. It did not include a list of suggestions, so check for extra keys before you read them.
 - The API takes a single required `keyword` string and has no pagination parameters.
-- To see current popular terms without a seed keyword, call [TikTok Daily Trending Search Words](/apis/tiktok/web/trending-searchwords).
-- To see the results for a suggested phrase, pass it to [TikTok Web General Search](/apis/tiktok/web/general-search).
+- To see current popular terms without a seed keyword, call [TikTok Daily Trending Search Words](trending-searchwords.md).
+- To see the results for a suggested phrase, pass it to [TikTok Web General Search](general-search.md).
 
 ### Pricing
 
@@ -149,9 +149,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/search-keyword-suggest.json`](../../../../catalog/models/tiktok/web/search-keyword-suggest.json) · Store page: https://www.sandbase.ai/model/tiktok/web/search-keyword-suggest

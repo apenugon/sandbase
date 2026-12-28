@@ -372,7 +372,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass `organic_results[].product_id` as `product_id` to [eBay Product](/apis/ebay/product) to get details for one listing.
+- Pass `organic_results[].product_id` as `product_id` to [eBay Product](product.md) to get details for one listing.
 - For the next page, set `_pgn` to the next page number. Use `_ipg` to set the page size to `60`, `120`, or `240`.
 - `search_information.total_results` gives the total number of matching listings.
 - The `inline_results` array holds extra groups of items, such as best selling products and sponsored picks, with fewer fields than `organic_results`.

@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send domains such as `nike.com`, subdomains, or full page URLs in `targets`. You can mix them in one call.
 - Read results from `tasks[].result[].items[]`. Each target gets one item.
-- To see the full backlink profile of a target, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live). For rank values on many targets, use [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live).
+- To see the full backlink profile of a target, call [DataForSEO Backlinks Summary](../summary/live.md). For rank values on many targets, use [DataForSEO Backlinks Bulk Ranks](../bulk_ranks/live.md).
 
 ### Pricing
 

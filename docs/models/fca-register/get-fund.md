@@ -210,7 +210,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide either `fund_id` (matching `^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$`) or a full register product `url` starting with `https://register.fca.org.uk/s/product?id=`.
 - Sub-fund IDs returned in the `sub_funds` array can be passed back into this endpoint to inspect individual sub-fund records.
-- To look up valid fund identifiers from a name or product reference number, use [fca-register/search-funds](/apis/fca-register/search-funds).
+- To look up valid fund identifiers from a name or product reference number, use [fca-register/search-funds](search-funds.md).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

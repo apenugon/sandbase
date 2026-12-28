@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `max_output_tokens` to cap the answer length. In the example, 200 was requested and `output_tokens` came back as `203`.
 - The answer is in `tasks[].result[].items[]`, which has `type` set to `message`. Each message holds `sections[]` with `type` set to `text`.
-- For the same prompt on other models, see [DataForSEO ChatGPT LLM Response](/apis/dataforseo/v3/ai_optimization/chat_gpt/llm_responses/live), [DataForSEO Claude LLM Response](/apis/dataforseo/v3/ai_optimization/claude/llm_responses/live) or [DataForSEO Gemini LLM Response](/apis/dataforseo/v3/ai_optimization/gemini/llm_responses/live).
+- For the same prompt on other models, see [DataForSEO ChatGPT LLM Response](../../chat_gpt/llm_responses/live.md), [DataForSEO Claude LLM Response](../../claude/llm_responses/live.md) or [DataForSEO Gemini LLM Response](../../gemini/llm_responses/live.md).
 
 ### Pricing
 

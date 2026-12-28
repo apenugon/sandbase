@@ -201,7 +201,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `group_range` to `day`, `week`, `month` or `year` to change the size of each period. Dates use the `yyyy-mm-dd` format.
 - Each call is one task. Read the rows from `tasks[].result[].items[]`.
-- For a single current snapshot of a domain, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live). For gained and lost links per period, call [DataForSEO Backlinks New and Lost Over Time](/apis/dataforseo/v3/backlinks/timeseries_new_lost_summary/live).
+- For a single current snapshot of a domain, call [DataForSEO Backlinks Summary](../summary/live.md). For gained and lost links per period, call [DataForSEO Backlinks New and Lost Over Time](../timeseries_new_lost_summary/live.md).
 
 ### Pricing
 

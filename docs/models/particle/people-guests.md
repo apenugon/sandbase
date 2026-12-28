@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is cursor-based; when `has_more` is true, pass the `cursor` value along with unchanged filter parameters to fetch the next set of results.
 - The `appeared_since` parameter expects a standard ISO 8601 date string.
-- To find guests who are currently surging in episode bookings across shows, query [particle/people-guests-trending](/apis/particle/people-guests-trending) instead.
+- To find guests who are currently surging in episode bookings across shows, query [particle/people-guests-trending](people-guests-trending.md) instead.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

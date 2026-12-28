@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must provide exactly one lookup field among asset_id, bundle_id, or url.
 - Bundle-specific keys like bundle_items and bundle_type return null when querying standard asset items.
-- To discover item IDs by keyword or category, use [roblox/marketplace-search](/apis/roblox/marketplace-search).
+- To discover item IDs by keyword or category, use [roblox/marketplace-search](marketplace-search.md).
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

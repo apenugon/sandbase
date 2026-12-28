@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a plain JSON array, so there is no wrapper object. Use `limit` and `offset` to page through it.
 - The `order` parameter takes a comma-separated list of fields, and `ascending` sets the sort direction.
-- To fetch one tag, call [Polymarket Get tag by id](/apis/polymarket/tags-by-id) with the `id`, or [Polymarket Get tag by slug](/apis/polymarket/tags-slug) with the `slug`.
-- To see tags linked to a tag, call [Polymarket Get related tags (relationships) by tag id](/apis/polymarket/tags-related-tags).
+- To fetch one tag, call [Polymarket Get tag by id](tags-by-id.md) with the `id`, or [Polymarket Get tag by slug](tags-slug.md) with the `slug`.
+- To see tags linked to a tag, call [Polymarket Get related tags (relationships) by tag id](tags-related-tags.md).
 
 ### Pricing
 

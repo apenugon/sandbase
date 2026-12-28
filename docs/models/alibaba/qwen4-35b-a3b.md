@@ -109,7 +109,7 @@ These points come from the Qwen team's model card.
 ### When to use it
 - High-volume coding, tool-calling and agent workloads where cost matters more than peak quality.
 - Long-document and long-context tasks up to 1M tokens.
-- For the strongest Qwen4 model, use [Qwen4 Max](/models/alibaba/qwen4-max).
+- For the strongest Qwen4 model, use [Qwen4 Max](qwen4-max.md).
 ### Call it
 The model works on Chat Completions (`/v1/chat/completions`).
 ```python
@@ -172,8 +172,8 @@ Real response to "A team of 5 engineers must migrate 40 services; each engineer 
 | Cache write, 5-minute | $0.075 |
 Reasoning tokens are part of the output count and are billed at the output price.
 ### Related models
-- [Qwen4 Max](/models/alibaba/qwen4-max): the Qwen4 flagship on the same architecture
-- [Qwen3.5 35B A3B](/models/alibaba/qwen3.5-35b-a3b): the previous open-weight model at this size
+- [Qwen4 Max](qwen4-max.md): the Qwen4 flagship on the same architecture
+- [Qwen3.5 35B A3B](qwen3.5-35b-a3b.md): the previous open-weight model at this size
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen4-35b-a3b.json`](../../../catalog/models/alibaba/qwen4-35b-a3b.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen4-35b-a3b

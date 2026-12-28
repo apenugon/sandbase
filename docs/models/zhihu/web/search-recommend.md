@@ -151,8 +151,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request has no parameters. Send `{}` as the body.
 - `query_id` is `0` and `redirect_link` is empty in the sample, so use the `query` text as the identifier for the phrase.
-- To search with a returned phrase, pass its `query` text to [Zhihu Article Search](/apis/zhihu/web/article-search-v3).
-- For the current trending questions, see [Zhihu Hot List](/apis/zhihu/web/hot-list).
+- To search with a returned phrase, pass its `query` text to [Zhihu Article Search](article-search-v3.md).
+- For the current trending questions, see [Zhihu Hot List](hot-list.md).
 
 ### Pricing
 
@@ -160,9 +160,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/search-recommend.json`](../../../../catalog/models/zhihu/web/search-recommend.json) · Store page: https://www.sandbase.ai/model/zhihu/web/search-recommend

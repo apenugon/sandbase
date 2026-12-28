@@ -138,7 +138,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the link in the `link` field. The example input is an intermediate link that includes extra parameters such as `chksm` and `scene`.
 - In the sample response, `long_url` drops the `chksm` and `scene` parameters from the input link and keeps `__biz`, `mid`, `idx` and `sn`.
-- To read the article itself, pass the returned link to [WeChat MP Article Detail](/apis/wechat-mp/article-detail) or [WeChat MP Article Detail (H5, Recommended)](/apis/wechat-mp/v2/article-detail-h5).
+- To read the article itself, pass the returned link to [WeChat MP Article Detail](article-detail.md) or [WeChat MP Article Detail (H5, Recommended)](v2/article-detail-h5.md).
 
 ### Pricing
 

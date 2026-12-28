@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Paginate sequentially through results by passing the integer from `next_page` into subsequent requests while `has_more` is true.
 - The `observed_at_ms` field provides an epoch millisecond timestamp indicating when the search result snapshot was taken.
-- To retrieve detailed specifications or store inventory for a returned SKU, use [bestbuy/product](/apis/bestbuy/product) or [bestbuy/availability](/apis/bestbuy/availability).
+- To retrieve detailed specifications or store inventory for a returned SKU, use [bestbuy/product](product.md) or [bestbuy/availability](availability.md).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

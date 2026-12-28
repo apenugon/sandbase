@@ -203,8 +203,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `platform` as `google` or `chat_gpt` to limit the data to one platform. Omit it to cover both.
 - `month` is a plain number and `year` is a separate field, so build dates from the two values.
-- For a single snapshot of a target instead of a monthly series, try [DataForSEO LLM Mentions Target Metrics](/apis/dataforseo/v3/ai_optimization/llm_mentions/target_metrics/live).
-- To see month-over-month changes directly, use [DataForSEO LLM Mentions Change Over Time](/apis/dataforseo/v3/ai_optimization/llm_mentions/timeseries_delta/live).
+- For a single snapshot of a target instead of a monthly series, try [DataForSEO LLM Mentions Target Metrics](../target_metrics/live.md).
+- To see month-over-month changes directly, use [DataForSEO LLM Mentions Change Over Time](../timeseries_delta/live.md).
 
 ### Pricing
 

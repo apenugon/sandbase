@@ -98,7 +98,7 @@ The FCA Register Search Individuals API searches approved individuals and direct
 
 ### Use cases
 
-- Look up an individual's unique identifier to query their full record via [fca-register/get-individual](/apis/fca-register/get-individual).
+- Look up an individual's unique identifier to query their full record via [fca-register/get-individual](get-individual.md).
 - Verify the controlled functions and active roles an individual holds at authorized firms.
 - Search for individuals across the FCA register using their Individual Reference Number (IRN).
 - Check whether an individual appears as an approved person or directory person under FCA regulation.
@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `query` parameter accepts an Individual Reference Number (IRN) or a name, with multi-word names split on whitespace to match terms separately.
 - Pagination is 1-based; when additional results exist, pass the integer from `next_page` into the `page` parameter of your next request.
 - Searches that yield no matches return a standard 200 response with `total` set to 0 and `results` as an empty array.
-- Use the identifier retrieved from `results` to fetch detailed profiles with [fca-register/get-individual](/apis/fca-register/get-individual).
+- Use the identifier retrieved from `results` to fetch detailed profiles with [fca-register/get-individual](get-individual.md).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

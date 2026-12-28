@@ -202,9 +202,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Grok 4.6](/models/x-ai/grok-4.6): the previous flagship at the same price and speed, with lower scores on every benchmark xAI published for 4.7
-- [Grok 4.5](/models/x-ai/grok-4.5): earlier coding model with cheaper cached input ($0.30 vs $0.50 per 1M) and no `xhigh` effort
-- [Grok 4.3](/models/x-ai/grok-4.3): 1M context at lower prices, and the only one of these that can turn reasoning off
+- [Grok 4.6](grok-4.6.md): the previous flagship at the same price and speed, with lower scores on every benchmark xAI published for 4.7
+- [Grok 4.5](grok-4.5.md): earlier coding model with cheaper cached input ($0.30 vs $0.50 per 1M) and no `xhigh` effort
+- [Grok 4.3](grok-4.3.md): 1M context at lower prices, and the only one of these that can turn reasoning off
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-4.7.json`](../../../catalog/models/x-ai/grok-4.7.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-4.7

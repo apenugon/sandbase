@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `query` parameter accepts npm qualifiers such as `keywords:cli`, `author:username`, `scope:org`, `not:deprecated`, and `is:unstable`.
 - Pagination is controlled using `size` (up to 250 hits per page) and `cursor`, which takes a numeric string offset representing the starting index for the next page.
-- To fetch complete metadata or full release histories for a specific package found in the results, use [npm/get-package](/apis/npm/get-package).
+- To fetch complete metadata or full release histories for a specific package found in the results, use [npm/get-package](get-package.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

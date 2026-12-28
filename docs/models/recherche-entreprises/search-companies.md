@@ -321,7 +321,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is configured using `page` and `per_page` (maximum 25 per request), with an overall query depth limit of 10,000 results (`page * per_page ≤ 10,000`).
 - Executive birth date parameters require the format `YYYY-MM` or `YYYY-MM-DD`, with the day component ignored when evaluating age criteria.
-- Retrieve the complete, standalone record for any discovered legal entity by passing its SIREN identifier to [recherche-entreprises/get-company](/apis/recherche-entreprises/get-company).
+- Retrieve the complete, standalone record for any discovered legal entity by passing its SIREN identifier to [recherche-entreprises/get-company](get-company.md).
 - Data comes from French Company Search and is returned as the source publishes it.
 
 ### Pricing

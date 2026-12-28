@@ -197,8 +197,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `doi` parameter accepts a bare identifier (such as `10.1038/nature12373`), an identifier with a `doi:` prefix, or a full `https://doi.org/` URL.
 - Abstract text is omitted and `abstract_stripped` is set to true unless an active CC0 or CC BY license URL is verified for the work.
-- To look up works by metadata keywords or author names instead of an exact DOI, use the [crossref/works-search](/apis/crossref/works-search) API.
-- Detailed metadata for organizations listed in `funders` can be resolved using the [crossref/funders-get](/apis/crossref/funders-get) API.
+- To look up works by metadata keywords or author names instead of an exact DOI, use the [crossref/works-search](works-search.md) API.
+- Detailed metadata for organizations listed in `funders` can be resolved using the [crossref/funders-get](funders-get.md) API.
 - Data comes from Crossref and is returned as the source publishes it.
 
 ### Pricing

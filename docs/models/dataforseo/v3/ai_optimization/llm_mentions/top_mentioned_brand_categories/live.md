@@ -311,7 +311,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `limit` to cap the number of items returned. The response also shows `offset` (here `0`) and `total_count`, so you can see how many items exist.
 - Location is a numeric code in `location_code` (for example `2840`) and language is a code in `language_code` (for example `en`). The same values come back as `key` in the `location` and `language` lists.
 - Omit `platform` to get both Google AI Overviews and ChatGPT, or set it to `google` or `chat_gpt` to narrow the result.
-- For a lighter version of this data, use [DataForSEO LLM Mentions Top Brand Categories Lite](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brand_categories_lite/live). For individual brand rankings, use [DataForSEO LLM Mentions Top Brands](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brands/live).
+- For a lighter version of this data, use [DataForSEO LLM Mentions Top Brand Categories Lite](../top_mentioned_brand_categories_lite/live.md). For individual brand rankings, use [DataForSEO LLM Mentions Top Brands](../top_mentioned_brands/live.md).
 
 ### Pricing
 

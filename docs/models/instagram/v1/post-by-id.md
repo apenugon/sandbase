@@ -169,8 +169,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use the `id` value from the response as `post_id`. The ID is a long numeric string, so send it as a string.
-- If you only have a post URL, call [Instagram Post Details by URL](/apis/instagram/v1/post-by-url) instead.
-- To convert between the `shortcode` and the numeric ID, use [Instagram Shortcode to Media ID](/apis/instagram/v1/shortcode-to-media-id).
+- If you only have a post URL, call [Instagram Post Details by URL](post-by-url.md) instead.
+- To convert between the `shortcode` and the numeric ID, use [Instagram Shortcode to Media ID](shortcode-to-media-id.md).
 - In this example, `owner.edge_followed_by.count` is `0`, so use a user profile API for follower numbers.
 
 ### Pricing
@@ -179,9 +179,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/post-by-id.json`](../../../../catalog/models/instagram/v1/post-by-id.json) · Store page: https://www.sandbase.ai/model/instagram/v1/post-by-id

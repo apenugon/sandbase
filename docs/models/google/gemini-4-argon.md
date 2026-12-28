@@ -197,9 +197,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Gemini 4 Carbon](/models/google/gemini-4-carbon): Google's replacement for Argon, built on it and thinking longer
-- [Gemini 4 Neon](/models/google/gemini-4-neon): Google's suggested migration target when speed matters more than depth
-- [Gemini 3.8 Flash](/models/google/gemini-3.8-flash): the Gemini 3 Flash model Argon's cyber results were compared against
+- [Gemini 4 Carbon](gemini-4-carbon.md): Google's replacement for Argon, built on it and thinking longer
+- [Gemini 4 Neon](gemini-4-neon.md): Google's suggested migration target when speed matters more than depth
+- [Gemini 3.8 Flash](gemini-3.8-flash.md): the Gemini 3 Flash model Argon's cyber results were compared against
 
 ---
 Machine-readable: [`catalog/models/google/gemini-4-argon.json`](../../../catalog/models/google/gemini-4-argon.json) · Store page: https://www.sandbase.ai/model/google/gemini-4-argon

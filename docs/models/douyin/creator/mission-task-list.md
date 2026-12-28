@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Start with `cursor` set to `0`. Pass `next_cursor` from the response as `cursor` for the next page, and stop when `has_more` is false.
 - Set `limit` between 1 and 100 to change the page size. The parameter description recommends 24.
-- Set `industry_lv1` and `industry_lv2` to `-1` to include all industries. Use [Douyin Creator Industry Category Config](/apis/douyin/creator/industry-category-config) to look up industry IDs.
+- Set `industry_lv1` and `industry_lv2` to `-1` to include all industries. Use [Douyin Creator Industry Category Config](industry-category-config.md) to look up industry IDs.
 - `start_time` and `end_time` are Unix timestamps in seconds.
 
 ### Pricing
@@ -200,9 +200,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/mission-task-list.json`](../../../../catalog/models/douyin/creator/mission-task-list.json) · Store page: https://www.sandbase.ai/model/douyin/creator/mission-task-list

@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'url' parameter must be a canonical Twitch profile URL (e.g., 'https://www.twitch.tv/ninja'); URL shorteners are not supported.
 - Optional attributes like 'instagram_link', 'twitter_link', or individual panel entries may return null or empty strings when unavailable.
-- If you only need cross-platform handles without demographic enrichment, use [influencers-club/twitch-connected-socials](/apis/influencers-club/twitch-connected-socials).
+- If you only need cross-platform handles without demographic enrichment, use [influencers-club/twitch-connected-socials](twitch-connected-socials.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

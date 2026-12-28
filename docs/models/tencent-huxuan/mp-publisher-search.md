@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `{}` to browse the default list. Add `keyword` to search, and raise `page` (starting at 1) to move through results.
 - `total_num` gives the result count for the query and `ret` is `0` on success.
 - Price values such as `advertorial_price[].value` are raw integers, and the response does not state the currency or unit.
-- To find creators on the video account side, use [Tencent Huxuan Video Account Creator Search](/apis/tencent-huxuan/finder-publisher-search).
+- To find creators on the video account side, use [Tencent Huxuan Video Account Creator Search](finder-publisher-search.md).
 
 ### Pricing
 

@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Coverage is restricted to funding rounds announced from 2026 onward; pre-2026 historical funding is generally not included.
 - Pagination is handled via cursor using the value returned in next_cursor, with page sizes configured between 1 and 50 using limit.
 - Broad sector queries automatically encompass narrower subsectors, such as ai returning results tagged as ai infrastructure.
-- To view active rounds generating media discussion rather than querying by criteria, see [fireround/rounds-trending](/apis/fireround/rounds-trending).
+- To view active rounds generating media discussion rather than querying by criteria, see [fireround/rounds-trending](rounds-trending.md).
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

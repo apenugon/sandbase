@@ -139,8 +139,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body is an empty JSON object `{}`. There is no pagination.
 - `keyword_url` is a relative path. Add the Weibo domain before you open it in a browser.
-- To read the posts behind a topic, pass the `keyword` to [Weibo Real-Time Search](/apis/weibo/web-v2/realtime-search) or [Weibo Topic Search](/apis/weibo/web-v2/topic-search).
-- For a different view of the ranking, see [Weibo Real-Time Hot Search](/apis/weibo/web-v2/hot-search).
+- To read the posts behind a topic, pass the `keyword` to [Weibo Real-Time Search](realtime-search.md) or [Weibo Topic Search](topic-search.md).
+- For a different view of the ranking, see [Weibo Real-Time Hot Search](hot-search.md).
 
 ### Pricing
 
@@ -148,9 +148,9 @@ $0.0015 per successful call. Failed calls are not charged. It is included in the
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo Post Detail](/apis/weibo/web-v2/post-detail): Get the full data of a single Weibo post by its ID: text (including long posts), author, publish time, location and repost, comment and like counts.
-- [Weibo AI Search Content Extension](/apis/weibo/web-v2/ai-related-search): Get content extensions related to keyword (related questions, blogger recommendations, reference posts).
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo Post Detail](post-detail.md): Get the full data of a single Weibo post by its ID: text (including long posts), author, publish time, location and repost, comment and like counts.
+- [Weibo AI Search Content Extension](ai-related-search.md): Get content extensions related to keyword (related questions, blogger recommendations, reference posts).
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/hot-search-summary.json`](../../../../catalog/models/weibo/web-v2/hot-search-summary.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/hot-search-summary

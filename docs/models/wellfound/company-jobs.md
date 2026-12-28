@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the company's Wellfound slug for `company_slug`. It is the company name part of its Wellfound URL, in lowercase with hyphens, such as `juniper-square`.
 - The `compensation` value is often empty, so do not rely on it being filled.
-- To get details about the company itself, call [Wellfound Company Profile](/apis/wellfound/company-profile).
-- To see which roles and startups are popular right now, try [Wellfound Trending Jobs](/apis/wellfound/trending-jobs) or [Wellfound Trending Startups](/apis/wellfound/trending-startups).
+- To get details about the company itself, call [Wellfound Company Profile](company-profile.md).
+- To see which roles and startups are popular right now, try [Wellfound Trending Jobs](trending-jobs.md) or [Wellfound Trending Startups](trending-startups.md).
 
 ### Pricing
 

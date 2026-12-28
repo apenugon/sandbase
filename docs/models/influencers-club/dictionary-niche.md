@@ -143,7 +143,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is controlled manually using the numeric offset parameter.
 - Results can be filtered by keyword using the search parameter, or restricted to a specific network using the platform parameter.
 - An empty request payload returns the full list of top-level niche categories.
-- To access more granular categories under each vertical, query [influencers-club/dictionary-sub-niche](/apis/influencers-club/dictionary-sub-niche).
+- To access more granular categories under each vertical, query [influencers-club/dictionary-sub-niche](dictionary-sub-niche.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

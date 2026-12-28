@@ -217,10 +217,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Get `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - `platform` accepts `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT` and `SHORT_DRAMA`. The default is `SHORT_VIDEO`.
 - `flowType` accepts `EXCLUDE` or `INCLUDE`. The default is `EXCLUDE`. `onlyAssign` defaults to `false`.
-- Call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info) for the creator's profile details.
+- Call [Douyin Xingtu Creator Profile](author-author-base-info.md) for the creator's profile details.
 
 ### Pricing
 

@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The required `id` parameter accepts a company slug (such as `nvidia`), a domain name (`nvidia.com`), or an internal company ID.
 - The optional `status` parameter accepts a comma-separated list of lifecycle statuses, defaulting to `active`.
 - Hierarchy depth is standard across responses, nesting from `segment` to `product_line` down to `product` level objects.
-- If you need to locate valid company slugs or domains first, query [particle/companies-search](/apis/particle/companies-search).
+- If you need to locate valid company slugs or domains first, query [particle/companies-search](companies-search.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

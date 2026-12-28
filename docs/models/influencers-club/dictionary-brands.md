@@ -147,7 +147,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled manually via the numeric `offset` and `limit` query parameters.
 - Set the `exact` boolean parameter to `true` to restrict results to strict matches against the `search` string.
-- To look up related marketing taxonomy values, reference [influencers-club/dictionary-audience-brand-names](/apis/influencers-club/dictionary-audience-brand-names) or [influencers-club/dictionary-audience-brand-categories](/apis/influencers-club/dictionary-audience-brand-categories).
+- To look up related marketing taxonomy values, reference [influencers-club/dictionary-audience-brand-names](dictionary-audience-brand-names.md) or [influencers-club/dictionary-audience-brand-categories](dictionary-audience-brand-categories.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Application numbers can be submitted with or without prefixes, such as 'NDA218705', 'BLA 761303', or '761303'.
 - Date filters ('letter_date_from' and 'letter_date_to') require 'YYYY-MM-DD' format.
 - Results support offset pagination via 'skip' and 'limit' parameters, with the next page offset provided in 'next_skip'.
-- Application numbers can be cross-referenced with [fda/records-drug-applications](/apis/fda/records-drug-applications) and [fda/records-drug-application-documents](/apis/fda/records-drug-application-documents) for broader submission histories.
+- Application numbers can be cross-referenced with [fda/records-drug-applications](records-drug-applications.md) and [fda/records-drug-application-documents](records-drug-application-documents.md) for broader submission histories.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

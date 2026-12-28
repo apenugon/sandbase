@@ -147,8 +147,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send up to 50 strings in `room_ids`. The sample response returned one `data` entry for each ID sent.
 - Match results by `room_id_str`. The numeric `room_id` is a long integer that some JSON parsers may round.
-- To check a single room, use [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online).
-- To get details about a live room, call [TikTok Broadcast Room Information](/apis/tiktok/app-v3/live-room-info).
+- To check a single room, use [TikTok LIVE Status](check-live-room-online.md).
+- To get details about a live room, call [TikTok Broadcast Room Information](live-room-info.md).
 
 ### Pricing
 
@@ -156,9 +156,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
-- [TikTok Creator Search Insights](/apis/tiktok/app-v3/creator-search-insights): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
+- [TikTok Creator Search Insights](creator-search-insights.md): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/check-live-room-online-batch.json`](../../../../catalog/models/tiktok/app-v3/check-live-room-online-batch.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/check-live-room-online-batch

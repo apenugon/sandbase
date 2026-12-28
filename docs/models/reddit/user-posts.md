@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `data.nextCursor` back as `cursor` to get the next page. Keep the same `username` and `sort`.
 - The `subreddit` field can be an empty string, as in the sample response for posts made on a user profile.
 - Add `isArchived` or `isLocked` to `requireFields` if you need those fields in the output.
-- To read the comments on a post, call [Reddit Post Comments](/apis/reddit/post-comments). For a user's comments instead of posts, use [Reddit User Comments](/apis/reddit/user-comments).
+- To read the comments on a post, call [Reddit Post Comments](post-comments.md). For a user's comments instead of posts, use [Reddit User Comments](user-comments.md).
 
 ### Pricing
 

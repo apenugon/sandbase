@@ -196,9 +196,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-5 Mini](/models/openai/gpt-5-mini): a hosted OpenAI model released two days later that adds image input
-- [GPT-6 Luna](/models/openai/gpt-6-luna): OpenAI's current efficient tier, with image input and a far larger context window
-- [GPT-4.1 Mini](/models/openai/gpt-4.1-mini): a non-reasoning hosted model with image input and a 1M-token context
+- GPT-5 Mini: a hosted OpenAI model released two days later that adds image input
+- [GPT-6 Luna](gpt-6-luna.md): OpenAI's current efficient tier, with image input and a far larger context window
+- [GPT-4.1 Mini](gpt-4.1-mini.md): a non-reasoning hosted model with image input and a 1M-token context
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-oss-120b.json`](../../../catalog/models/openai/gpt-oss-120b.json) · Store page: https://www.sandbase.ai/model/openai/gpt-oss-120b

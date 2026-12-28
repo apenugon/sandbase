@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `pageNum` to move through pages. It defaults to `1`.
 - Many numeric fields are `0` and many others are `null` for some creators, so check values before you rely on them.
-- To read more about a creator in the list, call [Xiaohongshu Pugongying Creator Profile](/apis/xiaohongshu/pgy-v2/blogger-user-id) or [Xiaohongshu Pugongying Creator Core Metrics](/apis/xiaohongshu/pgy-v2/data-core-data).
+- To read more about a creator in the list, call [Xiaohongshu Pugongying Creator Profile](blogger-user-id.md) or [Xiaohongshu Pugongying Creator Core Metrics](data-core-data.md).
 
 ### Pricing
 

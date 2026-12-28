@@ -155,9 +155,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the `slug` of a tag from [Polymarket List tags](/apis/polymarket/tags) as the input.
+- Use the `slug` of a tag from [Polymarket List tags](tags.md) as the input.
 - `omit_empty` is a boolean and `status` accepts `active`, `closed` or `all`.
-- To look up related tags by numeric id instead, call [Polymarket Get tags related to a tag id](/apis/polymarket/tags-related-tags-tags).
+- To look up related tags by numeric id instead, call [Polymarket Get tags related to a tag id](tags-related-tags-tags.md).
 - Some fields, such as `forceShow`, `publishedAt` and `updatedBy`, are missing on some items, so check for them before reading.
 
 ### Pricing

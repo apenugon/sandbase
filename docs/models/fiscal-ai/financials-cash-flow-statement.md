@@ -440,8 +440,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Companies can be identified using companyKey (e.g., NASDAQ_AAPL), ticker combined with exchange, SEC cik, or fscl.
 - Data reflects the latest figures on file rather than point-in-time snapshots; when later filings revise historical numbers, the restated amounts are returned.
-- For unmapped statements preserving original presentation structures, call [fiscal-ai/financials-cash-flow-statement-as-reported](/apis/fiscal-ai/financials-cash-flow-statement-as-reported).
-- To retrieve companion standardized statements for the same filing periods, use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) and [fiscal-ai/financials-balance-sheet](/apis/fiscal-ai/financials-balance-sheet).
+- For unmapped statements preserving original presentation structures, call [fiscal-ai/financials-cash-flow-statement-as-reported](financials-cash-flow-statement-as-reported.md).
+- To retrieve companion standardized statements for the same filing periods, use [fiscal-ai/financials-income-statement](financials-income-statement.md) and [fiscal-ai/financials-balance-sheet](financials-balance-sheet.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

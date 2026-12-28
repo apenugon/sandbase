@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Dates passed to `from` and `to` must follow the `YYYY-MM-DD` pattern; `from` defaults to `2001-01-01` if omitted while setting `to`, and `to` defaults to the current date if omitted while setting `from`.
 - Exact phrase queries in `query` must be wrapped in double quotes.
 - Setting the `snippets` object triggers sentence-level query match extraction directly from the matched document, which the index does not return by default.
-- To look up company identification numbers or browse all recent filings for a specific filer, use [sec-edgar/company](/apis/sec-edgar/company) or [sec-edgar/filings](/apis/sec-edgar/filings).
+- To look up company identification numbers or browse all recent filings for a specific filer, use [sec-edgar/company](company.md) or [sec-edgar/filings](filings.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

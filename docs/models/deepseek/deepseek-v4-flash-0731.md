@@ -198,9 +198,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [DeepSeek V4 Flash](/models/deepseek/deepseek-v4-flash): the April 2026 preview with the same architecture before re-post-training
-- [DeepSeek V4 Pro 0813](/models/deepseek/deepseek-v4-pro-0813): the matching GA release of the larger V4 Pro
-- [DeepSeek V4 Flash Vision Exp (Experimental)](/models/deepseek/deepseek-v4-flash-vision-exp): built on V4 Flash with image input added
+- [DeepSeek V4 Flash](deepseek-v4-flash.md): the April 2026 preview with the same architecture before re-post-training
+- [DeepSeek V4 Pro 0813](deepseek-v4-pro-0813.md): the matching GA release of the larger V4 Pro
+- [DeepSeek V4 Flash Vision Exp (Experimental)](deepseek-v4-flash-vision-exp.md): built on V4 Flash with image input added
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-v4-flash-0731.json`](../../../catalog/models/deepseek/deepseek-v4-flash-0731.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-v4-flash-0731

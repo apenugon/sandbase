@@ -223,7 +223,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination requires passing next_cursor into the cursor parameter of the next request; pages may return fewer items than page_size but will not be empty before the end.
 - Cursors are tied to a single publication version; if OFAC publishes a new file during pagination, the API returns an invalid_input error with issue code publication_changed and pagination must restart from the beginning.
-- Check [ofac/source-status](/apis/ofac/source-status) first to confirm whether the publication has changed before running a full sync, or use [ofac/records-changes](/apis/ofac/records-changes) to retrieve incremental updates.
+- Check [ofac/source-status](source-status.md) first to confirm whether the publication has changed before running a full sync, or use [ofac/records-changes](records-changes.md) to retrieve incremental updates.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

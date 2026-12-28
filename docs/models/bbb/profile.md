@@ -248,9 +248,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Requests require either a complete profile 'url' or both 'bbb_id' and 'business_id', which can be obtained via [bbb/search](/apis/bbb/search).
+- Requests require either a complete profile 'url' or both 'bbb_id' and 'business_id', which can be obtained via [bbb/search](search.md).
 - Section-specific suffixes on the profile URL, such as '/complaints' or '/customer-reviews', are automatically handled.
-- This endpoint returns summary counts for feedback; detailed complaint and review texts can be retrieved using [bbb/complaints](/apis/bbb/complaints) and [bbb/reviews](/apis/bbb/reviews).
+- This endpoint returns summary counts for feedback; detailed complaint and review texts can be retrieved using [bbb/complaints](complaints.md) and [bbb/reviews](reviews.md).
 - Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing

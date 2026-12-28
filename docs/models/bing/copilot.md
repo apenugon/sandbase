@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send the prompt as `q`. It is the only parameter and it is required.
 - The result is in `outputs[0].data`.
 - `search_information` came back as an empty object for the sample request, so do not rely on it.
-- To find images or videos on the same topic, call [Bing Images Search](/apis/bing/images) or [Bing Videos Search](/apis/bing/videos).
+- To find images or videos on the same topic, call [Bing Images Search](images.md) or [Bing Videos Search](videos.md).
 
 ### Pricing
 

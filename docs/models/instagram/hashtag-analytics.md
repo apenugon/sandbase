@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `limit` parameter is deprecated and has no effect. You can leave it out.
 - The response holds one entry in `data.items[]`. Read `postsCount` for exact math and `postsFormatted` for display.
-- To see posts under a hashtag, call [Instagram Hashtag Top Posts](/apis/instagram/hashtag-top-posts) or [Instagram Hashtag Recent Posts](/apis/instagram/hashtag-recent-posts).
+- To see posts under a hashtag, call [Instagram Hashtag Top Posts](hashtag-top-posts.md) or [Instagram Hashtag Recent Posts](hashtag-recent-posts.md).
 
 ### Pricing
 

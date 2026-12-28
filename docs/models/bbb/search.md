@@ -101,7 +101,7 @@ This API searches for Better Business Bureau (BBB) profiles across the United St
 ### Use cases
 
 - Verify BBB accreditation status and letter grades for local service contractors.
-- Retrieve official BBB profile URLs to pass into [bbb/profile](/apis/bbb/profile) for detailed company reports.
+- Retrieve official BBB profile URLs to pass into [bbb/profile](profile.md) for detailed company reports.
 - Extract local business phone numbers and geographic coordinates within a specific city or postal code.
 - Identify related service categories and taxonomy IDs matching a broader industry search term.
 
@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results return up to 15 items per page, and the `page` parameter supports values from 1 to 50.
 - BBB query matching is fuzzy, so compare the returned `results[].name` against your target business to verify precision.
 - Address fields like `results[].address` may be null when businesses do not list a public storefront.
-- Use the returned `results[].profile_url` or identifiers with [bbb/profile](/apis/bbb/profile) or [bbb/reviews](/apis/bbb/reviews) to fetch in-depth company histories and customer feedback.
+- Use the returned `results[].profile_url` or identifiers with [bbb/profile](profile.md) or [bbb/reviews](reviews.md) to fetch in-depth company histories and customer feedback.
 - Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing

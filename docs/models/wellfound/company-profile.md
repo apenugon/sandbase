@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take the slug from the company page URL on Wellfound. Examples are `stripe`, `mixpanel` and `juniper-square`.
 - If the company is not found, the API returns `stale_input` instead of a profile.
-- Call [Wellfound Company Jobs](/apis/wellfound/company-jobs) next to list open roles at the company.
+- Call [Wellfound Company Jobs](company-jobs.md) next to list open roles at the company.
 
 ### Pricing
 

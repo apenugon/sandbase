@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The input `id` parameter requires a two-letter country or regional prefix followed by the document number, such as `EP1035843`, `FR3145888`, or `WO9918941`.
-- To find patent identifiers by keyword, applicant, or date criteria, use [inpi/search-patents](/apis/inpi/search-patents).
+- To find patent identifiers by keyword, applicant, or date criteria, use [inpi/search-patents](search-patents.md).
 - Nested entity fields such as `city`, `identifier`, and `country` inside `applicants` and `inventors` can be null if not supplied in the source filing.
 - Data comes from INPI and is returned as the source publishes it.
 

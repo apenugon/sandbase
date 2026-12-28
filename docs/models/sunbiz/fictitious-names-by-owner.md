@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide exactly one lookup identifier: either `document_number` (1 to 12 alphanumeric characters) or `fei_ein` (9 digits, with or without a hyphen).
 - Returns a `not_found` error if the registry has no fictitious names listed for the identifier; the source does not differentiate between an invalid identifier and an entity with zero registered DBAs.
 - Use the `cursor` parameter with the exact string from `next_cursor` to retrieve subsequent pages for entities with large numbers of DBAs.
-- To obtain detailed corporate data for the owning entity before querying DBAs, use [sunbiz/entity](/apis/sunbiz/entity).
+- To obtain detailed corporate data for the owning entity before querying DBAs, use [sunbiz/entity](entity.md).
 - Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing

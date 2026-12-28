@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Requests require either a complete complaint `url` or both `company_shortname` and a 16-character `complaint_id`.
-- Target identifiers can be gathered from [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints) or [reclame-aqui/search-complaints](/apis/reclame-aqui/search-complaints).
+- Target identifiers can be gathered from [reclame-aqui/company-complaints](company-complaints.md) or [reclame-aqui/search-complaints](search-complaints.md).
 - Requests referencing non-existent, deleted, or invalid complaint IDs return a not found error.
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 

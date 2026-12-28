@@ -146,7 +146,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `sku` input must match the pattern `^[0-9]{6,8}$`.
 - Standalone products without alternative configurations return empty arrays for `dimensions` and `variants`.
-- Live stock counts and costs must be fetched separately using [bestbuy/availability](/apis/bestbuy/availability) and [bestbuy/pricing](/apis/bestbuy/pricing).
+- Live stock counts and costs must be fetched separately using [bestbuy/availability](availability.md) and [bestbuy/pricing](pricing.md).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The required `id` parameter must follow the pattern `FR{application number}-{design index}` (e.g., `FR20242952-032`) or `WODM/{number}-{index}`.
-- To obtain valid design identifiers, search by keyword or classification using [inpi/search-designs](/apis/inpi/search-designs).
+- To obtain valid design identifiers, search by keyword or classification using [inpi/search-designs](search-designs.md).
 - Dates are returned as ISO 8601 calendar strings (`YYYY-MM-DD`), and update timestamps in `last_update` include full UTC time.
 - Data comes from INPI and is returned as the source publishes it.
 

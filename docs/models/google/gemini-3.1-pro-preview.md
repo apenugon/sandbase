@@ -203,9 +203,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Gemini 3.1 Pro Preview Custom Tools](/models/google/gemini-3.1-pro-preview-customtools): the same model on an endpoint tuned to prefer custom tools over bash
-- [Gemini 2.5 Pro](/models/google/gemini-2.5-pro): the previous-generation Pro model
-- [Gemini 4 Neon](/models/google/gemini-4-neon): a newer Gemini 4 model for complex coding and reasoning
+- [Gemini 3.1 Pro Preview Custom Tools](gemini-3.1-pro-preview-customtools.md): the same model on an endpoint tuned to prefer custom tools over bash
+- Gemini 2.5 Pro: the previous-generation Pro model
+- [Gemini 4 Neon](gemini-4-neon.md): a newer Gemini 4 model for complex coding and reasoning
 
 ---
 Machine-readable: [`catalog/models/google/gemini-3.1-pro-preview.json`](../../../catalog/models/google/gemini-3.1-pro-preview.json) · Store page: https://www.sandbase.ai/model/google/gemini-3.1-pro-preview

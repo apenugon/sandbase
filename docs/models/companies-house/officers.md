@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The company_number parameter must be an eight-character alphanumeric string preserving all leading zeros and standard prefixes.
 - Results can be restricted to currently appointed officers by setting current_only to true.
-- You can take the records[].officer_id value to look up an individual's full appointment history across all companies using [companies-house/officer-appointments](/apis/companies-house/officer-appointments).
+- You can take the records[].officer_id value to look up an individual's full appointment history across all companies using [companies-house/officer-appointments](officer-appointments.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

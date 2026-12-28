@@ -260,8 +260,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The athlete_id parameter must be an ESPN numeric ID (found in player URLs or via [espn/roster](/apis/espn/roster)); third-party IDs like MLBAM or Baseball-Reference will return a not_found error.
-- Career statistics often return null for soccer athletes; when null, check season_summary for basic current-year metrics or query [espn/player-season-stats](/apis/espn/player-season-stats) for competition-specific lines.
+- The athlete_id parameter must be an ESPN numeric ID (found in player URLs or via [espn/roster](roster.md)); third-party IDs like MLBAM or Baseball-Reference will return a not_found error.
+- Career statistics often return null for soccer athletes; when null, check season_summary for basic current-year metrics or query [espn/player-season-stats](player-season-stats.md) for competition-specific lines.
 - Metric names, column counts, and category labels vary by sport and are preserved verbatim as formatted by ESPN.
 - Data comes from ESPN and is returned as the source publishes it.
 

@@ -177,8 +177,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - For the first page, leave `last_buffer` empty. For the next page, send the top-level `last_buffer` value from the response in an `application/x-www-form-urlencoded` form body.
-- If you only have an `exportId` from a video search result, convert it first with [WeChat Channels Export Id Conversion](/apis/wechat-channels/convert-export-id). You can find videos with [WeChat Channels Video Search](/apis/wechat-channels/search-video).
-- To read the replies under a comment, call [WeChat Channels Video Sub Comments](/apis/wechat-channels/video-sub-comment).
+- If you only have an `exportId` from a video search result, convert it first with [WeChat Channels Export Id Conversion](convert-export-id.md). You can find videos with [WeChat Channels Video Search](search-video.md).
+- To read the replies under a comment, call [WeChat Channels Video Sub Comments](video-sub-comment.md).
 
 ### Pricing
 

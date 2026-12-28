@@ -217,7 +217,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Page sizes can range from 1 to 500 rows, with a default of 100.
 - Pagination uses the continuation parameter pinned to a specific snapshot; if a new daily extract is published during pagination, calls will return an invalid_input error with issue code publication_changed.
-- Because this endpoint produces full daily snapshots rather than incremental delta logs, diffing subsequent runs is required to track status changes, or you can check specific records using [sam-gov/exclusions-get](/apis/sam-gov/exclusions-get).
+- Because this endpoint produces full daily snapshots rather than incremental delta logs, diffing subsequent runs is required to track status changes, or you can check specific records using [sam-gov/exclusions-get](exclusions-get.md).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

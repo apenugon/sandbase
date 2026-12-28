@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Searches default to titles of in-force national laws; set `search_in` to `full text` or `versions` to `past` to search body content or repealed records.
 - The `region` parameter applies only when `type` is set to `local_ordinance`, using province or metropolitan city names.
 - Each page returns a maximum of 50 records, navigable via the `page` parameter.
-- Once you retrieve a law's exact identifier or title, use [korea-law/law](/apis/korea-law/law) to fetch its full statutory text or [korea-law/versions](/apis/korea-law/versions) to inspect its revision history.
+- Once you retrieve a law's exact identifier or title, use [korea-law/law](law.md) to fetch its full statutory text or [korea-law/versions](versions.md) to inspect its revision history.
 - Data comes from Korean Law and is returned as the source publishes it.
 
 ### Pricing

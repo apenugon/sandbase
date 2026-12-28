@@ -192,8 +192,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `pagination.next_cursor` as `cursor` to get the next page. `pagination.has_more` tells you if another page exists.
 - Re-send `title`, `condition` and other filters on each page of a walk. The cursor only carries the page position, size, status and sort.
-- Use `status` set to `CLOSED` for ended positions. [Polymarket Closed Positions](/apis/polymarket/closed-positions) is a related API for that.
-- To see who holds a market, call [Polymarket Market Holders](/apis/polymarket/holders) with a condition id.
+- Use `status` set to `CLOSED` for ended positions. [Polymarket Closed Positions](closed-positions.md) is a related API for that.
+- To see who holds a market, call [Polymarket Market Holders](holders.md) with a condition id.
 
 ### Pricing
 

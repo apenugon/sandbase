@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Requires a valid ad ID string, which can be acquired from [upspring/ads-search](/apis/upspring/ads-search) or [upspring/ads-browse](/apis/upspring/ads-browse).
+- Requires a valid ad ID string, which can be acquired from [upspring/ads-search](ads-search.md) or [upspring/ads-browse](ads-browse.md).
 - The request parameter `include` is deprecated; setting it to `descriptors` returns no additional fields.
 - Results in both `same_brand` and `same_vertical` arrays are ranked in descending order by the `similarity` score.
 - Data comes from Upspring and is returned as the source publishes it.

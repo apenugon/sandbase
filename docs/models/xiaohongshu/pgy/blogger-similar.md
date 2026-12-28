@@ -175,8 +175,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `page_size` between 1 and 4. The default is `4`.
 - Use `page_num` to move through the list. Compare `data.total` with the number of items you have collected to know when to stop.
-- Get a `user_id` from [Xiaohongshu (RED) PGY Blogger Search](/apis/xiaohongshu/pgy/blogger-list). It is a 24-character hex string, such as `5c668b3e0000000012021605`.
-- Call [Xiaohongshu (RED) PGY Blogger Details](/apis/xiaohongshu/pgy/blogger-detail) to look deeper at one of the similar bloggers.
+- Get a `user_id` from [Xiaohongshu (RED) PGY Blogger Search](blogger-list.md). It is a 24-character hex string, such as `5c668b3e0000000012021605`.
+- Call [Xiaohongshu (RED) PGY Blogger Details](blogger-detail.md) to look deeper at one of the similar bloggers.
 
 ### Pricing
 

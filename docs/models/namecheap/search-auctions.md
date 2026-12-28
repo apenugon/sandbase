@@ -196,8 +196,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses opaque string tokens via `next_continuation` passed into the `continuation` request field, with page sizes capped at 100 rows.
 - Keywords support comma-separated values for OR logic, matching prefixes and substrings across domain names.
-- For quick access to an unfiltered, fixed 30-row auction feed without query parameters, use [namecheap/auctions](/apis/namecheap/auctions).
-- To inspect full listing details, bid histories, or seller information for an individual auction, pass `sales[].id` to [namecheap/auction-detail](/apis/namecheap/auction-detail).
+- For quick access to an unfiltered, fixed 30-row auction feed without query parameters, use [namecheap/auctions](auctions.md).
+- To inspect full listing details, bid histories, or seller information for an individual auction, pass `sales[].id` to [namecheap/auction-detail](auction-detail.md).
 - Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing

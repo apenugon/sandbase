@@ -215,7 +215,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `target` array takes up to 10 entities. Each entity has one `domain` or one `keyword`.
 - Set `platform` to `google` or `chat_gpt` to limit results to one engine. Omit it to get both.
 - Use `limit` to set the page size. `total_count` shows how many mentions exist overall.
-- For aggregate counts instead of single answers, try [DataForSEO LLM Mentions Target Metrics](/apis/dataforseo/v3/ai_optimization/llm_mentions/target_metrics/live) or [DataForSEO LLM Mentions Top Pages](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages/live).
+- For aggregate counts instead of single answers, try [DataForSEO LLM Mentions Target Metrics](../target_metrics/live.md) or [DataForSEO LLM Mentions Top Pages](../top_mentioned_pages/live.md).
 
 ### Pricing
 

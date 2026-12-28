@@ -220,7 +220,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Bounding boxes can be up to 100 km on a side; boxes crossing the 180-degree meridian must be divided into two separate requests.
 - Each call scans a bounded number of map tiles, which means a page in dense areas may return fewer places than the specified limit while still returning a valid next_cursor.
 - Requests return not_found if no places match, or invalid_input on the first page if the tile scan limit is reached without finding a match, which requires narrowing the box or loosening filters.
-- To search around a center point with a radius instead of a box, use [overture-maps/places-nearby](/apis/overture-maps/places-nearby).
+- To search around a center point with a radius instead of a box, use [overture-maps/places-nearby](places-nearby.md).
 - Data comes from Overture Maps and is returned as the source publishes it.
 
 ### Pricing

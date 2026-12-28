@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `video_id` or `video_url`. If you send both, `video_url` is ignored.
 - The `video_id` is the value after `v=` in a watch URL, for example `dQw4w9WgXcQ`.
 - Display text fields such as `comment_count` and `short_view_count` follow a localized format. Use `like_count` and `length_seconds` for numeric strings.
-- To read comments, call [YouTube Video Comments](/apis/youtube/web-v2/video-comments). To get more videos like this one, call [YouTube Related Videos (Web V2)](/apis/youtube/web-v2/related-videos).
+- To read comments, call [YouTube Video Comments](video-comments.md). To get more videos like this one, call [YouTube Related Videos (Web V2)](related-videos.md).
 
 ### Pricing
 
@@ -191,9 +191,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Community Posts](/apis/youtube/web-v2/channel-community-posts): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Community Posts](channel-community-posts.md): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/video-info-v2.json`](../../../../catalog/models/youtube/web-v2/video-info-v2.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/video-info-v2

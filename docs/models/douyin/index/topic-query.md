@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - All counts and IDs are returned as strings. Convert them to numbers before you sort or sum them.
 - `app_name` accepts `aweme` or `toutiao`. It defaults to `aweme`.
-- Use [Douyin Topic Search Suggestions](/apis/douyin/index/topic-suggest) to find topic keywords to search with.
+- Use [Douyin Topic Search Suggestions](topic-suggest.md) to find topic keywords to search with.
 
 ### Pricing
 
@@ -178,9 +178,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/topic-query.json`](../../../../catalog/models/douyin/index/topic-query.json) · Store page: https://www.sandbase.ai/model/douyin/index/topic-query

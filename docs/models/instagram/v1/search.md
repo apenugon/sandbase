@@ -179,8 +179,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `query` is any search keyword, such as a brand or topic name. Set `select` to a value like `hashtags` to limit the result type.
 - When `has_more` is `true`, use the `page_token` value to continue. The response does not show the name of the request parameter that accepts it.
-- The `id` values are strings. Pass one to [Instagram User Profile by ID](/apis/instagram/v1/user-info-by-id) to get the full profile.
-- To list posts for a hashtag you found, call [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts).
+- The `id` values are strings. Pass one to [Instagram User Profile by ID](user-info-by-id.md) to get the full profile.
+- To list posts for a hashtag you found, call [Instagram Hashtag Posts (V1)](hashtag-posts.md).
 
 ### Pricing
 
@@ -188,9 +188,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/search.json`](../../../../catalog/models/instagram/v1/search.json) · Store page: https://www.sandbase.ai/model/instagram/v1/search

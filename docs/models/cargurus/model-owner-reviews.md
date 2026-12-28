@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The required `entity_id` parameter follows the regex pattern `^d[0-9]{1,9}$` and can be retrieved using [cargurus/suggest-vehicles](/apis/cargurus/suggest-vehicles) or [cargurus/list-models](/apis/cargurus/list-models).
+- The required `entity_id` parameter follows the regex pattern `^d[0-9]{1,9}$` and can be retrieved using [cargurus/suggest-vehicles](suggest-vehicles.md) or [cargurus/list-models](list-models.md).
 - Model-level summary fields (`average_rating`, `rating_counts`, and `total_ratings`) are currently returned as `null`, and `ratings_by_year` returns an empty array.
 - Requesting an unlisted or unrecognized entity identifier returns a `not_found` error.
 - Data comes from CarGurus and is returned as the source publishes it.

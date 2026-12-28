@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `group_id` from the Toutiao post link.
 - Start with `offset` set to `0`, then add 20 for each next page, as the parameter description states.
 - Stop paging when `has_more` is `false`.
-- To get details about the post itself, call [Toutiao Article Details (App)](/apis/toutiao/app/article-info).
+- To get details about the post itself, call [Toutiao Article Details (App)](article-info.md).
 
 ### Pricing
 
@@ -169,9 +169,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Toutiao Article Details (App)](/apis/toutiao/app/article-info): Returns details and interface settings for a specified Toutiao post.
-- [Toutiao Profile User ID](/apis/toutiao/app/user-id): Resolves a Toutiao user profile URL into numeric and secure user identifiers.
-- [Toutiao User Profile](/apis/toutiao/app/user-info): Get a Toutiao (Jinri Toutiao) user profile by user ID: name, bio, avatar, follower, following and like counts, and content tabs.
+- [Toutiao Article Details (App)](article-info.md): Returns details and interface settings for a specified Toutiao post.
+- [Toutiao Profile User ID](user-id.md): Resolves a Toutiao user profile URL into numeric and secure user identifiers.
+- [Toutiao User Profile](user-info.md): Get a Toutiao (Jinri Toutiao) user profile by user ID: name, bio, avatar, follower, following and like counts, and content tabs.
 
 ---
 Machine-readable: [`catalog/models/toutiao/app/comments.json`](../../../../catalog/models/toutiao/app/comments.json) · Store page: https://www.sandbase.ai/model/toutiao/app/comments

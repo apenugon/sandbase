@@ -90,11 +90,11 @@ Same call via the path form: `POST /v1/api/coingecko/coins-market-chart` with th
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list). default `"bitcoin"` |
+| `id` | string | yes | Coin ID. *refers to [`/coins/list`](coins-list.md). default `"bitcoin"` |
 | `days` | string | yes | Data up to number of days ago. You may use any integer or `max` for number of days. default `"1"` |
 | `interval` | string |  | Data interval, leave empty for auto granularity. one of: `1m`, `5m`, `hourly`, `daily` |
 | `precision` | string |  | Decimal place for currency price value. one of: `full`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` … |
-| `vs_currency` | string | yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). default `"usd"` |
+| `vs_currency` | string | yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). default `"usd"` |
 
 ## Details
 
@@ -123,8 +123,8 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `days` | string | Yes | Data up to number of days ago. You may use any integer or `max` for number of days. |
-| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list). |
-| `vs_currency` | string | Yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). |
+| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](coins-list.md). |
+| `vs_currency` | string | Yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). |
 | `interval` | string | No | Data interval, leave empty for auto granularity. |
 | `precision` | string | No | Decimal place for currency price value. |
 
@@ -166,10 +166,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the coin `id` from [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
-- Get valid `vs_currency` values from [CoinGecko Supported Currencies List](/apis/coingecko/simple-supported-vs-currencies).
+- Get the coin `id` from [CoinGecko Coins List (ID Map)](coins-list.md).
+- Get valid `vs_currency` values from [CoinGecko Supported Currencies List](simple-supported-vs-currencies.md).
 - Each entry in the three lists is a two-item array, and the lists share the same timestamps. In the sample with `days` set to `1`, points are 5 minutes apart.
-- For a fixed start and end time, use [CoinGecko Coin Historical Chart Data within Time Range by ID](/apis/coingecko/coins-market-chart-range).
+- For a fixed start and end time, use [CoinGecko Coin Historical Chart Data within Time Range by ID](coins-market-chart-range.md).
 
 ### Pricing
 

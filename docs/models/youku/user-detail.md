@@ -219,8 +219,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response keeps the platform's original structure. Find sections by `componentId` instead of by position in `componentList`.
 - Feed items appear both in `dataNode` and again inside `moduleList[].dataNode` of the same component.
-- Short video items carry an ID in `logInfo.spmD`-style report fields such as `scmD`, for example `video_XNjU3Njg2MzE3Mg==`. Use the part after `video_` as a video ID in [Youku Video Details](/apis/youku/video-detail).
-- To find videos by keyword instead of by account, use [Youku Video Search](/apis/youku/search-video).
+- Short video items carry an ID in `logInfo.spmD`-style report fields such as `scmD`, for example `video_XNjU3Njg2MzE3Mg==`. Use the part after `video_` as a video ID in [Youku Video Details](video-detail.md).
+- To find videos by keyword instead of by account, use [Youku Video Search](search-video.md).
 
 ### Pricing
 

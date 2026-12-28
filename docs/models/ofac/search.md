@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The endpoint returns all matching rows at once without pagination, and searches yielding no matches return a successful response with total set to 0.
 - Only name uses fuzzy matching evaluated against min_score; id_number matches are exact, case-insensitive, and do not return a score.
 - Digital currency addresses passed in name or address are automatically rerouted and screened as id_number values to prevent false negatives.
-- Entity identifiers from results[].entity_id can be passed directly to [ofac/entity](/apis/ofac/entity) or [ofac/record](/apis/ofac/record) to inspect full entry details.
+- Entity identifiers from results[].entity_id can be passed directly to [ofac/entity](entity.md) or [ofac/record](record.md) to inspect full entry details.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

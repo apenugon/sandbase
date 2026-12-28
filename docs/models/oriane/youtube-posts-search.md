@@ -262,7 +262,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Queries require at least one filtering field, such as handle or caption; supplying multiple fields filters results to match all conditions simultaneously.
 - Results are paginated using the limit parameter (1 to 100, default 10) and offset parameter (default 0).
 - Searches query an existing catalog rather than a live YouTube feed; unmatched queries return empty results without triggering an ingestion run.
-- For direct channel data or single-item retrieval, use [oriane/youtube-profiles-search](/apis/oriane/youtube-profiles-search) or [oriane/youtube-video-lookup](/apis/oriane/youtube-video-lookup).
+- For direct channel data or single-item retrieval, use [oriane/youtube-profiles-search](youtube-profiles-search.md) or [oriane/youtube-video-lookup](youtube-video-lookup.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

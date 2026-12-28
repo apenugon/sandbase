@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each item in `data.items` has its own columns, so read the keys of each row per table instead of assuming one shape.
 - All values are strings with units attached, such as `$` and `%` signs or a `B` suffix. Strip them before doing math.
 - The rating count values join the number and the label with no space, for example `56Buy rating(s)`. Parse the leading digits to get the count.
-- For the analyst ratings behind the sentiment table, call [MarketBeat Analyst Ratings](/apis/marketbeat/analyst-ratings).
+- For the analyst ratings behind the sentiment table, call [MarketBeat Analyst Ratings](analyst-ratings.md).
 
 ### Pricing
 

@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `platform` accepts `instagram`, `tiktok` or `youtube`.
 - `filters` can narrow results by `minFollowers`, `maxFollowers`, `regions`, `languages`, `genders` and more. Set `playCountMetric` to `median` or `average` to choose how `minPlayCount` and `maxPlayCount` are compared.
 - Use `limit` (1 to 100) to set how many creators come back. This API has no pagination parameter.
-- To start from a known account instead of a brief, use [Waveinflu Similar Creators](/apis/waveinflu/similar-creators). To find contact details for a creator, try [Waveinflu Email Lookup](/apis/waveinflu/email-lookup).
+- To start from a known account instead of a brief, use [Waveinflu Similar Creators](similar-creators.md). To find contact details for a creator, try [Waveinflu Email Lookup](email-lookup.md).
 
 ### Pricing
 

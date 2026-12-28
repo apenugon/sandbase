@@ -243,7 +243,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To view committee details or candidate profiles associated with filing IDs, refer to [fec/committees](/apis/fec/committees) and [fec/candidates](/apis/fec/candidates).
+- To view committee details or candidate profiles associated with filing IDs, refer to [fec/committees](committees.md) and [fec/candidates](candidates.md).
 - Pagination is 1-based using `page` and `per_page` (maximum 100 rows per page), with subsequent requests taking the integer returned in `next_page`.
 - Dates for `min_receipt_date` and `max_receipt_date` must use the YYYY-MM-DD format.
 - Setting `most_recent` to true excludes superseded filings and only returns the final amended report version.

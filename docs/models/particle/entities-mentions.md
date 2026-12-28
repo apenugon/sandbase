@@ -157,8 +157,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The id request parameter accepts either an entity ID, an entity slug (such as apple or ryan-day), or a linked person slug.
-- To find transcript lines where this entity is mentioned, query [particle/podcasts-mentions](/apis/particle/podcasts-mentions).
-- To list podcast episodes where this entity appears or is discussed, pass the entity id to [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
+- To find transcript lines where this entity is mentioned, query [particle/podcasts-mentions](podcasts-mentions.md).
+- To list podcast episodes where this entity appears or is discussed, pass the entity id to [particle/podcasts-episodes-list](podcasts-episodes-list.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -177,8 +177,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy `articleUrl` from a WeChat article link. The sample URL contains the `__biz`, `mid`, `idx` and `sn` parameters, which match `biz`, `mid`, `idx` and `hashid` in the response.
 - Set `content_format` to `RICH_TEXT` to ask for rich text. The default is `TEXT`.
-- For view and like counts, call [WeChat MP Article Metrics](/apis/wechat-mp/article-metrics). For reader comments, call [WeChat MP Article Comments](/apis/wechat-mp/article-comment).
-- A newer version of this endpoint is available as [WeChat MP Article Detail (H5, Recommended)](/apis/wechat-mp/v2/article-detail-h5).
+- For view and like counts, call [WeChat MP Article Metrics](article-metrics.md). For reader comments, call [WeChat MP Article Comments](article-comment.md).
+- A newer version of this endpoint is available as [WeChat MP Article Detail (H5, Recommended)](v2/article-detail-h5.md).
 
 ### Pricing
 

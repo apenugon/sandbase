@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `sec_uid` is the long string that starts with `MS4w`. It is the same value that appears in `item_info_list[].aweme_info.author.sec_uid`.
 - `count` sets the number of items per call. `target_id` defaults to `31` (likes and comments). `aim_ids` takes comma separated codes.
 - `cursor` and `has_more` are returned in the response. The request schema has no cursor parameter, so use `count` to control the size of the list.
-- To get full video data for an `aweme_id`, call [Douyin Douplus Video Detail](/apis/douyin/douplus/video-detail).
+- To get full video data for an `aweme_id`, call [Douyin Douplus Video Detail](video-detail.md).
 
 ### Pricing
 
@@ -201,9 +201,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin DOU+ User Search](/apis/douyin/douplus/search-user): Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname.
-- [Douyin DOU+ Talent Categories](/apis/douyin/douplus/talent-categories): Returns the Douyin DOU+ talent category directory.
-- [Douyin DOU+ Talents by Category](/apis/douyin/douplus/talents-by-category): Returns a list of DOU+ talents filtered by category name or keyword.
+- [Douyin DOU+ User Search](search-user.md): Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname.
+- [Douyin DOU+ Talent Categories](talent-categories.md): Returns the Douyin DOU+ talent category directory.
+- [Douyin DOU+ Talents by Category](talents-by-category.md): Returns a list of DOU+ talents filtered by category name or keyword.
 
 ---
 Machine-readable: [`catalog/models/douyin/douplus/promotable-item-list.json`](../../../../catalog/models/douyin/douplus/promotable-item-list.json) · Store page: https://www.sandbase.ai/model/douyin/douplus/promotable-item-list

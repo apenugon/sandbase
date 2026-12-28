@@ -316,7 +316,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - DOIs can be provided as bare strings (10.1038/nature12373) or prefixed as `doi:` and full `https://doi.org/` URLs.
 - The `format` parameter determines the response body: `csl_json` and `datacite_json` populate the `document` object, while formats like `bibtex` and `citation` populate the `text` field.
-- To look up the registration authority for a DOI prefix before requesting full metadata, use [doi/prefix](/apis/doi/prefix) or [doi/registration-agency](/apis/doi/registration-agency).
+- To look up the registration authority for a DOI prefix before requesting full metadata, use [doi/prefix](prefix.md) or [doi/registration-agency](registration-agency.md).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

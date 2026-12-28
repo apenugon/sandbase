@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `sec_uid` as a string. Use the same account ID format shown in the example, which starts with `MS4w`.
 - The `data` list has no pagination parameters. The request takes only `sec_uid`.
 - Some topics return `0` in every `challenge_data` field and an empty `trends` list. Use `challenge_base_info` for those topics.
-- To see which accounts the same followers like, call [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list). For search terms, call [Douyin Account Fan Interest Search Terms](/apis/douyin/billboard/hot-account-fans-interest-search-list).
+- To see which accounts the same followers like, call [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md). For search terms, call [Douyin Account Fan Interest Search Terms](hot-account-fans-interest-search-list.md).
 
 ### Pricing
 
@@ -186,9 +186,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-account-fans-interest-topic-list.json`](../../../../catalog/models/douyin/billboard/hot-account-fans-interest-topic-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-account-fans-interest-topic-list

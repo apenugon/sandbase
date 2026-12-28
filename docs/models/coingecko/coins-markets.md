@@ -86,17 +86,17 @@ Same call via the path form: `POST /v1/api/coingecko/coins-markets` with the bod
 
 | name | type | required | description |
 |---|---|---|---|
-| `ids` | string |  | Coins' IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](/reference/coins-list) default `"bitcoin"` |
+| `ids` | string |  | Coins' IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](coins-list.md) default `"bitcoin"` |
 | `page` | integer |  | Page through results. Default: 1  |
 | `names` | string |  | Coins' names, comma-separated if querying more than 1 coin. default `"Bitcoin"` |
 | `order` | string |  | Sort result by field. Default: market_cap_desc one of: `market_cap_asc`, `market_cap_desc`, `volume_asc`, `volume_desc`, `id_asc`, `id_desc` |
 | `locale` | string |  | Language background. Default: en one of: `ar`, `bg`, `cs`, `da`, `de`, `el`, `en`, `es`, `fi`, `fr`, `he`, `hi` … |
 | `symbols` | string |  | Coins' symbols, comma-separated if querying more than 1 coin. default `"btc"` |
-| `category` | string |  | Filter based on coins' category. *refers to [`/coins/categories/list`](/reference/coins-categories-list)  |
+| `category` | string |  | Filter based on coins' category. *refers to [`/coins/categories/list`](coins-categories-list.md)  |
 | `per_page` | integer |  | Total results per page. Default: 100 Valid values: 1...250  |
 | `precision` | string |  | Decimal places for currency price value one of: `full`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` … |
 | `sparkline` | boolean |  | Include sparkline 7-day data. Default: false  |
-| `vs_currency` | string | yes | Target currency of coins and market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies) default `"usd"` |
+| `vs_currency` | string | yes | Target currency of coins and market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md) default `"usd"` |
 | `include_tokens` | string |  | For `symbols` lookups, specify `all` to include all matching tokens. Default `top` returns top-ranked tokens by market cap or volume. one of: `top`, `all` |
 | `include_rehypothecated` | boolean |  | Include rehypothecated tokens in results. When true, returns `market_cap_rank_with_rehypothecated` field. Default: false  |
 | `price_change_percentage` | string |  | Include price change percentage timeframe, comma-separated if querying more than 1 timeframe. Valid values: `1h`, `24h`, `7d`, `14d`, `30d`, `200d`, `1y`  |
@@ -127,9 +127,9 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `vs_currency` | string | Yes | Target currency of coins and market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies) |
-| `category` | string | No | Filter based on coins' category. *refers to [`/coins/categories/list`](/reference/coins-categories-list) |
-| `ids` | string | No | Coins' IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](/reference/coins-list) |
+| `vs_currency` | string | Yes | Target currency of coins and market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md) |
+| `category` | string | No | Filter based on coins' category. *refers to [`/coins/categories/list`](coins-categories-list.md) |
+| `ids` | string | No | Coins' IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](coins-list.md) |
 | `include_rehypothecated` | boolean | No | Include rehypothecated tokens in results. When true, returns `market_cap_rank_with_rehypothecated` field. Default: false |
 | `include_tokens` | string | No | For `symbols` lookups, specify `all` to include all matching tokens. Default `top` returns top-ranked tokens by market cap or volume. |
 | `locale` | string | No | Language background. Default: en |
@@ -183,9 +183,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response is a JSON array with one object per coin. Use `page` and `per_page` (1 to 250) to step through the list.
-- Pass `ids`, `names` or `symbols` as comma-separated values to limit the result to specific coins. Find valid IDs with [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
-- Find valid `vs_currency` values with [CoinGecko Supported Currencies List](/apis/coingecko/simple-supported-vs-currencies).
-- Call [CoinGecko Coin Data by ID](/apis/coingecko/coins) with a coin `id` for full details on one coin.
+- Pass `ids`, `names` or `symbols` as comma-separated values to limit the result to specific coins. Find valid IDs with [CoinGecko Coins List (ID Map)](coins-list.md).
+- Find valid `vs_currency` values with [CoinGecko Supported Currencies List](simple-supported-vs-currencies.md).
+- Call [CoinGecko Coin Data by ID](coins.md) with a coin `id` for full details on one coin.
 
 ### Pricing
 

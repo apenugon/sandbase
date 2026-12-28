@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Substance name lookups require full, exact matching (case-insensitive across several casing variations); partial substring searches do not return results.
 - UNII search parameters must match the 10-character alphanumeric format ^ *[A-Za-z0-9]{10} *$.
 - Pagination is controlled using the `limit` and `skip` query parameters, with next page offsets indicated by `next_skip`.
-- To find finished drug products containing a specific active substance, query [fda/records-drug-ndc](/apis/fda/records-drug-ndc) or [fda/records-drug-labels](/apis/fda/records-drug-labels).
+- To find finished drug products containing a specific active substance, query [fda/records-drug-ndc](records-drug-ndc.md) or [fda/records-drug-labels](records-drug-labels.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

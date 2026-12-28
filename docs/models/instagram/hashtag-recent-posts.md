@@ -174,8 +174,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `data.nextCursor` as the `cursor` parameter in the next request to get the next page of older posts.
 - Send the hashtag without the leading #, for example `skincare`.
-- Reels do not appear here. For engagement-ranked posts, call [Instagram Hashtag Top Posts](/apis/instagram/hashtag-top-posts).
-- To get full details for one post, pass its URL or `shortcode` to [Instagram Post Details](/apis/instagram/post-detail).
+- Reels do not appear here. For engagement-ranked posts, call [Instagram Hashtag Top Posts](hashtag-top-posts.md).
+- To get full details for one post, pass its URL or `shortcode` to [Instagram Post Details](post-detail.md).
 
 ### Pricing
 

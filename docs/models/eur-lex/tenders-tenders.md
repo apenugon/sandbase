@@ -269,7 +269,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is controlled using the `page` and `limit` query parameters, with the next available page reflected in `next_page`.
 - Date filter parameters (`published_after` and `published_before`) require the `YYYY-MM-DD` format, and `cpv` requires an exact 8-digit numeric string.
 - The `scope` parameter defaults to `active`, which omits expired competition notices; set `scope` to `all` to include past deadlines and archived notices.
-- To retrieve comprehensive details for a single notice, query [eur-lex/tenders-tender](/apis/eur-lex/tenders-tender) using the notice identifier.
+- To retrieve comprehensive details for a single notice, query [eur-lex/tenders-tender](tenders-tender.md) using the notice identifier.
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

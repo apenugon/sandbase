@@ -224,7 +224,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `limit` and `offset` to page through results.
 - Set `closed` to `any` together with an identifier such as `id`, `slug`, or `condition_ids` to include open and closed markets in a lookup.
 - Timestamps are ISO 8601 strings in UTC, for example `2025-07-03T20:36:33Z`.
-- To fetch a single market, call [Polymarket Get market by slug](/apis/polymarket/markets-slug) or [Polymarket Get market by id](/apis/polymarket/markets-by-id). For the order book, call [Polymarket Get order book](/apis/polymarket/book).
+- To fetch a single market, call [Polymarket Get market by slug](markets-slug.md) or [Polymarket Get market by id](markets-by-id.md). For the order book, call [Polymarket Get order book](book.md).
 
 ### Pricing
 

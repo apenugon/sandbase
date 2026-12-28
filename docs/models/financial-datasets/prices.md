@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `YYYY-MM-DD` for `start_date` and `end_date`. The `interval` parameter accepts `day`, `week`, `month` or `year`.
 - Weekend dates are absent from the daily response. The sample jumps from `2026-10-02` to `2026-10-05`.
 - To page through a long result, pass the cursor from `next_page_url` as `cursor`. When you send `cursor`, all other parameters are ignored.
-- For the latest price only, call [Financial Datasets Get Stock Price Snapshot](/apis/financial-datasets/prices-snapshot).
+- For the latest price only, call [Financial Datasets Get Stock Price Snapshot](prices-snapshot.md).
 
 ### Pricing
 

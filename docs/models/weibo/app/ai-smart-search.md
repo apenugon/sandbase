@@ -357,8 +357,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the keyword in `query`. Use `page` to move through pages, starting at 1.
 - The sample cards carry layout data only. This response does not show post text or user fields.
-- For another way to search by keyword, try [Weibo Keyword Search](/apis/weibo/search-all).
-- Call [Weibo Post Detail (App)](/apis/weibo/app/status-detail) when you have a post ID and need the full post.
+- For another way to search by keyword, try [Weibo Keyword Search](../search-all.md).
+- Call [Weibo Post Detail (App)](status-detail.md) when you have a post ID and need the full post.
 
 ### Pricing
 
@@ -366,9 +366,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
-- [Weibo Hot Search Categories](/apis/weibo/app/hot-search-categories): Returns all available hot search categories from Weibo.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
+- [Weibo Hot Search Categories](hot-search-categories.md): Returns all available hot search categories from Weibo.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/ai-smart-search.json`](../../../../catalog/models/weibo/app/ai-smart-search.json) · Store page: https://www.sandbase.ai/model/weibo/app/ai-smart-search

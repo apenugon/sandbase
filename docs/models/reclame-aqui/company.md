@@ -232,8 +232,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require either a valid `shortname` slug or a complete `url`; any sub-path of an official profile URL is accepted.
 - If the company slug does not correspond to an existing profile, the API returns a `not_found` error.
-- You can discover valid company slugs by querying the [reclame-aqui/search-companies](/apis/reclame-aqui/search-companies) endpoint.
-- To review the individual complaints that feed these reputation scores, use [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
+- You can discover valid company slugs by querying the [reclame-aqui/search-companies](search-companies.md) endpoint.
+- To review the individual complaints that feed these reputation scores, use [reclame-aqui/company-complaints](company-complaints.md).
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

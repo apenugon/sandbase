@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body does not accept filtering parameters and must be submitted as an empty JSON object.
 - File metrics like line counts and SHA-256 hashes are calculated for primary national files; state-level files may leave content_hash, record_count, and size_bytes as null.
-- To query individual estimate rows rather than tracking raw file releases, use [census/saipe-get](/apis/census/saipe-get) or [census/saipe-list](/apis/census/saipe-list).
+- To query individual estimate rows rather than tracking raw file releases, use [census/saipe-get](saipe-get.md) or [census/saipe-list](saipe-list.md).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

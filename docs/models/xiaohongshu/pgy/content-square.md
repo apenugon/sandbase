@@ -216,8 +216,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `page_num` and `page_size` to page through results. Each board holds only 100 items, and `page_size` accepts 1 to 34.
 - Some filters apply to certain boards only: `category` to board 1, `author_type`, `price` and `fans` to board 4, `sub_biz_type` to board 8, `marketing_target` to board 3.
-- Pass the `userId` to [Xiaohongshu (RED) PGY Blogger Details](/apis/xiaohongshu/pgy/blogger-detail) to get creator details.
-- Pass the `noteId` to [Xiaohongshu (RED) PGY Note Detail](/apis/xiaohongshu/pgy/note-detail) to get details for one note.
+- Pass the `userId` to [Xiaohongshu (RED) PGY Blogger Details](blogger-detail.md) to get creator details.
+- Pass the `noteId` to [Xiaohongshu (RED) PGY Note Detail](note-detail.md) to get details for one note.
 
 ### Pricing
 

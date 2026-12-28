@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- You must query between 1 and 10 product IDs that originate from that specific store's search, such as [shopify/storefront-search-catalog](/apis/shopify/storefront-search-catalog), rather than Global Catalog IDs.
+- You must query between 1 and 10 product IDs that originate from that specific store's search, such as [shopify/storefront-search-catalog](storefront-search-catalog.md), rather than Global Catalog IDs.
 - Enter the store_domain as a bare hostname (such as www.lemsshoes.com) without URL protocols, paths, or ports.
 - Unmatched product IDs are omitted from products and reported under messages with the code not_found.
 - Data comes from Shopify and is returned as the source publishes it.

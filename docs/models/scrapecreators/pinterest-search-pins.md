@@ -300,7 +300,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled by passing the returned `cursor` string value into the `cursor` parameter on subsequent requests.
 - Setting the `trim` request parameter to `true` returns a simplified response object with fewer nested metadata fields.
-- To retrieve individual pin or board records directly by identifier, use [scrapecreators/pinterest-pin](/apis/scrapecreators/pinterest-pin) or [scrapecreators/pinterest-board](/apis/scrapecreators/pinterest-board).
+- To retrieve individual pin or board records directly by identifier, use [scrapecreators/pinterest-pin](pinterest-pin.md) or [scrapecreators/pinterest-board](pinterest-board.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

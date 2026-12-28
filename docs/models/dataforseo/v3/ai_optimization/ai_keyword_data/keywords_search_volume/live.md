@@ -201,7 +201,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send up to 1,000 keywords in one `keywords` array.
 - Use `location_code` such as `2840` for the United States and `language_code` such as `en`.
 - `ai_monthly_searches` lists months from newest to oldest in the sample response.
-- To see how AI tools answer a keyword, call [DataForSEO ChatGPT Search Answer](/apis/dataforseo/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced). To see which brands and domains AI answers mention, try [DataForSEO LLM Mentions Search](/apis/dataforseo/v3/ai_optimization/llm_mentions/search_mentions/live).
+- To see how AI tools answer a keyword, call [DataForSEO ChatGPT Search Answer](../../chat_gpt/llm_scraper/live/advanced.md). To see which brands and domains AI answers mention, try [DataForSEO LLM Mentions Search](../../llm_mentions/search_mentions/live.md).
 
 ### Pricing
 

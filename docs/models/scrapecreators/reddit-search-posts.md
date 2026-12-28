@@ -259,7 +259,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is handled via cursor tokens: pass the value of the returned 'after' field into the 'after' request parameter on the next call.
 - Sorting by 'new' applies strict chronological ordering across the entire platform, which may yield weakly related matches compared to 'relevance'.
 - Set 'filter' to 'comments' to search individual comments instead of posts, though 'comment_count' sorting is only valid for post searches.
-- To fetch individual comment threads from search results, use the [scrapecreators/reddit-post-comments](/apis/scrapecreators/reddit-post-comments) endpoint, or retrieve subreddit feeds directly with [scrapecreators/reddit-subreddit-posts](/apis/scrapecreators/reddit-subreddit-posts).
+- To fetch individual comment threads from search results, use the [scrapecreators/reddit-post-comments](reddit-post-comments.md) endpoint, or retrieve subreddit feeds directly with [scrapecreators/reddit-subreddit-posts](reddit-subreddit-posts.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

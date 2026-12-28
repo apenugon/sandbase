@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `title` with the words to match. Add `description` to match words in the app text as well.
 - `limit` sets how many apps come back. The response includes `offset` and `offset_token` for fetching further results.
 - Use `app_id` as the identifier for the same app in other calls. The response also returns `language_code`, `location_code` and `se_domain`.
-- To search Apple's store instead, use [DataForSEO App Store App Listings Search](/apis/dataforseo/v3/app_data/apple/app_listings/search/live).
+- To search Apple's store instead, use [DataForSEO App Store App Listings Search](../../../apple/app_listings/search/live.md).
 
 ### Pricing
 

@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `channel_id` from [YouTube Channel ID Lookup](/apis/youtube/web/channel-id) or [YouTube Channel ID from URL (V2)](/apis/youtube/web/channel-id-v2). The example ID starts with `UC`.
+- Get `channel_id` from [YouTube Channel ID Lookup](channel-id.md) or [YouTube Channel ID from URL (V2)](channel-id-v2.md). The example ID starts with `UC`.
 - To get more results, send the returned `continuation_token` as `continuation_token` in the next request with the same other parameters.
 - Fields such as `category`, `is_live_content` and `keywords` were empty (`null` or `[]`) in the example response.
 - `country_code` defaults to `us` and `language_code` defaults to `en`. The response shows them as `country` and `lang`.
@@ -196,9 +196,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel ID Lookup](/apis/youtube/web/channel-id): Retrieves the unique YouTube channel ID associated with a specific channel name.
-- [YouTube Channel ID from URL (V2)](/apis/youtube/web/channel-id-v2): Resolves a YouTube channel URL into its unique channel ID and standardized channel URL.
-- [YouTube Channel Information](/apis/youtube/web/channel-info): Returns profile details and external links for a specified YouTube channel.
+- [YouTube Channel ID Lookup](channel-id.md): Retrieves the unique YouTube channel ID associated with a specific channel name.
+- [YouTube Channel ID from URL (V2)](channel-id-v2.md): Resolves a YouTube channel URL into its unique channel ID and standardized channel URL.
+- [YouTube Channel Information](channel-info.md): Returns profile details and external links for a specified YouTube channel.
 
 ---
 Machine-readable: [`catalog/models/youtube/web/search-channel.json`](../../../../catalog/models/youtube/web/search-channel.json) · Store page: https://www.sandbase.ai/model/youtube/web/search-channel

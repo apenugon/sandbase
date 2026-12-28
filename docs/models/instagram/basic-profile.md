@@ -165,10 +165,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `userId` must be the all-digits id. A handle returns no profile, so use [Instagram User Info by Username](/apis/instagram/v1/user-info-by-username) to look up a handle first.
+- `userId` must be the all-digits id. A handle returns no profile, so use [Instagram User Info by Username](v1/user-info-by-username.md) to look up a handle first.
 - `posts` came back as `null` in this response. Pass `requireFields: ["posts"]` to be served only by a source that returns it. This can raise the price.
 - `requireFields` accepts `bioLinks`, `isBusiness`, `posts`, `title` and `url`.
-- For a larger profile payload, try [Instagram Profile](/apis/instagram/profile).
+- For a larger profile payload, try [Instagram Profile](profile.md).
 
 ### Pricing
 

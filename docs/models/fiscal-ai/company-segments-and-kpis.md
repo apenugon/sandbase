@@ -229,7 +229,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Identifier support includes `companyKey` (exchange and ticker formatted as `NASDAQ_AAPL`), `fscl`, CIK, or standard security codes like ISIN, FIGI, and CUSIP.
 - Metric values in `data[].metricsValues` are indexed by internal IDs that map to names and metadata defined in the `metrics` and `segmentGroups` arrays.
 - Data coverage is narrower than standard financial statements and varies depending on individual corporate disclosure practices.
-- To retrieve core statement-level line items instead of segment breakdowns, use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement).
+- To retrieve core statement-level line items instead of segment breakdowns, use [fiscal-ai/financials-income-statement](financials-income-statement.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

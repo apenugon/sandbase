@@ -156,8 +156,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send a city name or other place name as `query`. Add a state or region to the text if the first results are the wrong place.
 - Treat `pageId` as a string. The values are long numeric IDs.
-- To browse listings after you pick a location, call [Facebook Marketplace](/apis/facebook/marketplace).
-- To read a single listing, use [Facebook Marketplace Item](/apis/facebook/marketplace-item).
+- To browse listings after you pick a location, call [Facebook Marketplace](marketplace.md).
+- To read a single listing, use [Facebook Marketplace Item](marketplace-item.md).
 
 ### Pricing
 

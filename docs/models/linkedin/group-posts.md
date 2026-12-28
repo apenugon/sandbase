@@ -200,10 +200,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the full group URL in `url`, for example `https://www.linkedin.com/groups/1898033`. Use [LinkedIn Group Search](/apis/linkedin/search-groups) to find groups.
+- Pass the full group URL in `url`, for example `https://www.linkedin.com/groups/1898033`. Use [LinkedIn Group Search](search-groups.md) to find groups.
 - Set `page` to 2, 3 and so on to go further back in time. Each page holds about 100 posts.
 - `postedLimit` filters the page after it is loaded, so a page can return fewer posts or none.
-- Call [LinkedIn Post](/apis/linkedin/post) or [LinkedIn Post Comments](/apis/linkedin/post-comments) to look closer at a single post.
+- Call [LinkedIn Post](post.md) or [LinkedIn Post Comments](post-comments.md) to look closer at a single post.
 
 ### Pricing
 

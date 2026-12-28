@@ -275,7 +275,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results reflect Oriane's pre-indexed database; empty search results do not trigger automatic live crawling or ingestion.
 - The 'limit' parameter accepts values between 1 and 100 with a default of 10, and pagination is controlled via 'offset'.
 - Selecting higher 'projection' tiers ('basic', 'default', or 'full') unlocks richer metadata such as engagement rates, audience details, or transcripts.
-- To find creator accounts instead of individual posts, use the [oriane/instagram-profiles-search](/apis/oriane/instagram-profiles-search) API.
+- To find creator accounts instead of individual posts, use the [oriane/instagram-profiles-search](instagram-profiles-search.md) API.
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

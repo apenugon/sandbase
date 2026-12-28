@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `screen_name` from the profile URL. For https://twitter.com/NASA, use `NASA`.
 - For the next page, send the `next_cursor` value from the last response as `cursor`, with the same `screen_name`.
 - The timeline can include tweets from the looked-up user and from other accounts in the same thread. Check `timeline[].author.screen_name` to tell them apart.
-- To read the replies under a single tweet, use [Twitter (X) Tweet Comments](/apis/twitter/web/post-comments) with its `tweet_id`.
+- To read the replies under a single tweet, use [Twitter (X) Tweet Comments](post-comments.md) with its `tweet_id`.
 
 ### Pricing
 
@@ -212,9 +212,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Twitter (X) Latest Tweet Comments](/apis/twitter/web/latest-post-comments): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
-- [Twitter (X) Tweet Comments](/apis/twitter/web/post-comments): Returns comment threads and replies under a specified tweet.
-- [Twitter (X) Retweet User List](/apis/twitter/web/retweet-user-list): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
+- [Twitter (X) Latest Tweet Comments](latest-post-comments.md): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
+- [Twitter (X) Tweet Comments](post-comments.md): Returns comment threads and replies under a specified tweet.
+- [Twitter (X) Retweet User List](retweet-user-list.md): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
 
 ---
 Machine-readable: [`catalog/models/twitter/web/user-tweet-replies.json`](../../../../catalog/models/twitter/web/user-tweet-replies.json) · Store page: https://www.sandbase.ai/model/twitter/web/user-tweet-replies

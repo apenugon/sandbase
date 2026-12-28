@@ -230,9 +230,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the returned `cursor` value as the `cursor` parameter to get the next page.
-- Find a `community_id` with [Twitter Search communities](/apis/twitter/web/search-communities). Use [Twitter Community info](/apis/twitter/web/community-info) for details about the community itself.
+- Find a `community_id` with [Twitter Search communities](search-communities.md). Use [Twitter Community info](community-info.md) for details about the community itself.
 - Fields such as `bookmarks`, `source` and `avatar` can be `null`.
-- Use the post `tweet_id` with [Twitter Tweet Detail](/apis/twitter/web/tweet-detail) to get a single post.
+- Use the post `tweet_id` with [Twitter Tweet Detail](tweet-detail.md) to get a single post.
 
 ### Pricing
 

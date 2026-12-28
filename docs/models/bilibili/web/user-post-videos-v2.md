@@ -178,9 +178,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `uid` is the numeric user ID, for example `178360345`. If you only have a profile link, use [Bilibili User ID Extraction](/apis/bilibili/web/get-user-id) to get it.
+- `uid` is the numeric user ID, for example `178360345`. If you only have a profile link, use [Bilibili User ID Extraction](get-user-id.md) to get it.
 - Use `pn` for the page number (default `1`) and `ps` for the page size (default `30`, max `100`). Leave `keyword` empty to return all videos.
-- To get full details for a video, pass its `bvid` to [Bilibili Video Details](/apis/bilibili/web/one-video).
+- To get full details for a video, pass its `bvid` to [Bilibili Video Details](one-video.md).
 - The result is returned in `outputs[0].data`.
 
 ### Pricing

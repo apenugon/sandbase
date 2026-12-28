@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `{}` to get the first page. `idx` defaults to the current timestamp.
 - For the next page, try passing the last item's `idx` as the `idx` parameter. Use `flush` set to `1` for a refresh load.
 - Some items carry an `ad_info` object. Items without it are normal video cards.
-- To get full details for a video, pass its `args.aid` to [Bilibili App Single Video Details](/apis/bilibili/app/one-video).
+- To get full details for a video, pass its `args.aid` to [Bilibili App Single Video Details](one-video.md).
 
 ### Pricing
 
@@ -203,9 +203,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
-- [Bilibili App Single Video Details](/apis/bilibili/app/one-video): Returns detailed video metadata for a specific Bilibili video.
+- [Bilibili App Bangumi Tab](bangumi-tab.md): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
+- [Bilibili App Cinema Tab](cinema-tab.md): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
+- [Bilibili App Single Video Details](one-video.md): Returns detailed video metadata for a specific Bilibili video.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/home-feed.json`](../../../../catalog/models/bilibili/app/home-feed.json) · Store page: https://www.sandbase.ai/model/bilibili/app/home-feed

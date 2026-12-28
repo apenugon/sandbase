@@ -332,7 +332,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each entry in `targets` needs a `key` label and a `target` array, for example `[{"domain": "nike.com"}]`. The `key` comes back unchanged in `items[].key`.
 - Set `platform` to `google` or `chat_gpt` to limit the metrics to one platform. Leave it out to get both.
 - The `location` rows use the numeric code in `key`, such as `2840`. The `language` rows use the code, such as `en`.
-- For a single target with more detail, see [DataForSEO LLM Mentions Target Metrics](/apis/dataforseo/v3/ai_optimization/llm_mentions/target_metrics/live). For the pages and domains behind the mentions, see [DataForSEO LLM Mentions Search](/apis/dataforseo/v3/ai_optimization/llm_mentions/search_mentions/live).
+- For a single target with more detail, see [DataForSEO LLM Mentions Target Metrics](../target_metrics/live.md). For the pages and domains behind the mentions, see [DataForSEO LLM Mentions Search](../search_mentions/live.md).
 
 ### Pricing
 

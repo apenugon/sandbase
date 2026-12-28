@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send either `id` or `url`. The `id` is the number at the end of the item URL, for example `1656586118821988`.
 - The response has a top-level `found` flag. It is `true` when the listing was found.
-- To find listing IDs first, use [Facebook Marketplace](/apis/facebook/marketplace). To find a location to search in, use [Facebook Marketplace Location Search](/apis/facebook/marketplace-location-search).
+- To find listing IDs first, use [Facebook Marketplace](marketplace.md). To find a location to search in, use [Facebook Marketplace Location Search](marketplace-location-search.md).
 
 ### Pricing
 

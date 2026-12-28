@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `page` from 1 to 100 to move through results. Each page holds up to 10 groups.
 - `membersText` is a string such as `984K members`, so parse it yourself if you need a number.
-- Pass a group `id` or `url` to [LinkedIn Group](/apis/linkedin/group) for group details, or to [LinkedIn Group Posts](/apis/linkedin/group-posts) for its posts.
+- Pass a group `id` or `url` to [LinkedIn Group](group.md) for group details, or to [LinkedIn Group Posts](group-posts.md) for its posts.
 
 ### Pricing
 

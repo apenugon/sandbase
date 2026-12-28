@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `zpid` as a numeric string, for example `"29505949"`. The response returns it as a number.
 - An empty `openHouses` array with `openHouseCount` of `0` is a valid result for a listing with no scheduled open houses.
-- Call [Zillow Property Details](/apis/zillow/property-details) with the same `zpid` for more information about the property.
+- Call [Zillow Property Details](property-details.md) with the same `zpid` for more information about the property.
 
 ### Pricing
 

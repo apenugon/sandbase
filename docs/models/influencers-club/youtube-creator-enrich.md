@@ -219,8 +219,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The url parameter requires a canonical YouTube channel URL (e.g., https://www.youtube.com/@handle); shortened URLs are not supported.
 - External social links and optional metadata fields may return null or empty arrays when data is absent.
-- To look up related social handles without full demographic and channel enrichment, use [influencers-club/youtube-connected-socials](/apis/influencers-club/youtube-connected-socials).
-- To fetch individual video content and metrics for a channel, use [influencers-club/youtube-creator-posts](/apis/influencers-club/youtube-creator-posts).
+- To look up related social handles without full demographic and channel enrichment, use [influencers-club/youtube-connected-socials](youtube-connected-socials.md).
+- To fetch individual video content and metrics for a channel, use [influencers-club/youtube-creator-posts](youtube-creator-posts.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

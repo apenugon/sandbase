@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the account name as `username`, for example `instagram`, without the `@` sign.
 - Set `first` to change the page size (default 10, max 50). Use `after` for forward paging and `before` with `last` for backward paging.
-- Use the `pk` value of a highlight with [Instagram Highlight Detail](/apis/instagram/highlight-detail) to read the stories inside it.
+- Use the `pk` value of a highlight with [Instagram Highlight Detail](../highlight-detail.md) to read the stories inside it.
 - The cover image URLs in the response are long and contain query parameters, so store the full string.
 
 ### Pricing
@@ -204,9 +204,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/user-highlights.json`](../../../../catalog/models/instagram/v3/user-highlights.json) · Store page: https://www.sandbase.ai/model/instagram/v3/user-highlights

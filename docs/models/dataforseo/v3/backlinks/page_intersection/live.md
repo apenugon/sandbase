@@ -224,7 +224,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Key `targets` as `"1"`, `"2"` and so on. The same keys label the lists inside `page_intersection`.
 - Use `limit` to set how many referring pages come back. Compare `items_count` with `total_count` to see how many matches remain.
 - Results sit in `tasks[].result`. Each call runs one task.
-- To list every backlink for a single target, call [Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live). To compare at domain level, use [Backlinks Domain Intersection](/apis/dataforseo/v3/backlinks/domain_intersection/live).
+- To list every backlink for a single target, call [Backlinks List](../backlinks/live.md). To compare at domain level, use [Backlinks Domain Intersection](../domain_intersection/live.md).
 
 ### Pricing
 

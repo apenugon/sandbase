@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Date filters 'since' and 'until' accept ISO 8601 formatted strings; using a date without a time component filters across the entire UTC day.
 - Pagination is handled via 'cursor' and 'limit'; pass the returned 'cursor' string along with your original filter parameters to advance through pages.
-- To view advertising distribution aggregated at the publisher level rather than by individual shows, use [Particle Advertising Sponsor Publishers](/apis/particle/advertising-sponsor-publishers).
+- To view advertising distribution aggregated at the publisher level rather than by individual shows, use [Particle Advertising Sponsor Publishers](advertising-sponsor-publishers.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

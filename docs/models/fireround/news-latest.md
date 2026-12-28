@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `since` parameter accepts relative windows such as `7d` or `30d`, shortcuts like `today` and `yesterday`, or calendar formats like `YYYY-MM-DD` and `YYYY-MM`.
 - To isolate coverage for a single organization, pass its domain or identifier to `company` rather than using `q`, which matches broad keywords across headlines.
 - Pagination is controlled using `limit` (between 1 and 100, default 20) and passing `next_cursor` into `cursor`.
-- To look up company identifiers or review full round histories, use [fireround/companies-search](/apis/fireround/companies-search) and [fireround/rounds-search](/apis/fireround/rounds-search).
+- To look up company identifiers or review full round histories, use [fireround/companies-search](companies-search.md) and [fireround/rounds-search](rounds-search.md).
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the channel username as `channel`, for example `telegram`.
 - If `mtproto_required` is `true` and `similar` is empty, the call returned no recommendations. Read `note` for the reason.
-- To get profile details for a channel you found, call [Telegram Channel Info](/apis/telegram/web/channel-info). To read its recent posts, call [Telegram Channel Posts](/apis/telegram/web/channel-posts).
+- To get profile details for a channel you found, call [Telegram Channel Info](channel-info.md). To read its recent posts, call [Telegram Channel Posts](channel-posts.md).
 
 ### Pricing
 
@@ -150,9 +150,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Telegram Batch Channel Info](/apis/telegram/web/batch-channel-info): Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.
-- [Telegram Channel Info](/apis/telegram/web/channel-info): Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the public web preview.
-- [Telegram Channel Posts](/apis/telegram/web/channel-posts): Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor pagination.
+- [Telegram Batch Channel Info](batch-channel-info.md): Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.
+- [Telegram Channel Info](channel-info.md): Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the public web preview.
+- [Telegram Channel Posts](channel-posts.md): Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/telegram/web/similar-channels.json`](../../../../catalog/models/telegram/web/similar-channels.json) · Store page: https://www.sandbase.ai/model/telegram/web/similar-channels

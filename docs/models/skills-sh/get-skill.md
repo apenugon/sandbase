@@ -157,8 +157,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Provide either `id` (e.g., `vercel-labs/agent-skills/vercel-react-best-practices`) or `url` to identify the skill.
-- To look up skill IDs by keyword, use [skills-sh/search-skills](/apis/skills-sh/search-skills).
-- To browse trending and top-ranked skills, use [skills-sh/list-leaderboard](/apis/skills-sh/list-leaderboard).
+- To look up skill IDs by keyword, use [skills-sh/search-skills](search-skills.md).
+- To browse trending and top-ranked skills, use [skills-sh/list-leaderboard](list-leaderboard.md).
 - Data comes from skills.sh and is returned as the source publishes it.
 
 ### Pricing

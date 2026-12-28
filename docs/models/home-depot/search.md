@@ -331,7 +331,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Page through results with `nao` (offset). A page holds 24 products, so use `0`, `24`, `48` and so on. The `serpapi_pagination.other_pages` object lists the parameters for each page.
 - Pass values from `filters[].value[].value` as `hd_filter_tokens` to narrow a US search. Use `hd_sort` to change the order.
-- Use `products[].product_id` with [Home Depot Product](/apis/home-depot/product) for full product details, or [Home Depot Product Reviews](/apis/home-depot/product-reviews) for customer reviews.
+- Use `products[].product_id` with [Home Depot Product](product.md) for full product details, or [Home Depot Product Reviews](product-reviews.md) for customer reviews.
 - The response echoes the `store_id` and `delivery_zip` used. Set both to get pickup and delivery data for a specific area.
 
 ### Pricing

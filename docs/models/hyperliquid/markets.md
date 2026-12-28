@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Omit parameters to return all native DEX contracts, pass `coin` to filter for a single pair, or specify `dex` to inspect a specific HIP-3 builder DEX.
 - Quantitative figures such as prices, volumes, and funding rates are returned as numeric strings to preserve floating-point precision.
-- This endpoint provides only the latest market snapshot; use [hyperliquid/funding-history](/apis/hyperliquid/funding-history) for past funding payments and [hyperliquid/candles](/apis/hyperliquid/candles) for historical OHLCV data.
+- This endpoint provides only the latest market snapshot; use [hyperliquid/funding-history](funding-history.md) for past funding payments and [hyperliquid/candles](candles.md) for historical OHLCV data.
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

@@ -139,7 +139,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the full tweet link in `url`, in the form `https://x.com/<user>/status/<tweet id>`.
-- The tweet must contain a video. Use [X (Twitter) Twitter Tweet](/apis/twitter/tweet) to get the tweet's own details, such as its text and author.
+- The tweet must contain a video. Use [X (Twitter) Twitter Tweet](tweet.md) to get the tweet's own details, such as its text and author.
 - The response has no timestamps or speaker labels, only a single `transcript` string.
 
 ### Pricing

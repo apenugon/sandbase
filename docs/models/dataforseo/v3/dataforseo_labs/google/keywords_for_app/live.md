@@ -235,7 +235,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `app_id` from the Google Play listing URL, where it follows `id=`. You can also find it with [DataForSEO Google Play App Listings Search](/apis/dataforseo/v3/app_data/google/app_listings/search/live).
+- Get the `app_id` from the Google Play listing URL, where it follows `id=`. You can also find it with [DataForSEO Google Play App Listings Search](../../../app_data/google/app_listings/search/live.md).
 - `location_code` `2840` and `language_code` `en` were used in the example request.
 - Use `limit` to set how many keywords come back. `total_count` shows how many exist in total.
 - Rows are not shown sorted by `rank_absolute` in the example, so sort the list yourself if you need the best ranks first.

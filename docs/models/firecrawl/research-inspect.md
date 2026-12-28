@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The paperId parameter accepts indexed paper IDs or prefixed external IDs (such as arxiv:1706.03762), but IDs with the web: prefix cannot be inspected.
-- Use [firecrawl/research-search](/apis/firecrawl/research-search) to find valid paper IDs based on keyword queries.
-- If you need the full body text instead of just the abstract and metadata, use [firecrawl/research-read](/apis/firecrawl/research-read).
+- Use [firecrawl/research-search](research-search.md) to find valid paper IDs based on keyword queries.
+- If you need the full body text instead of just the abstract and metadata, use [firecrawl/research-read](research-read.md).
 - Data comes from Firecrawl Research and is returned as the source publishes it.
 
 ### Pricing

@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use [Tripadvisor Search](/apis/tripadvisor/search) to find the `place_id` of a place. It also appears in review links after `-d`, for example `d18941405`.
+- Use [Tripadvisor Search](search.md) to find the `place_id` of a place. It also appears in review links after `-d`, for example `d18941405`.
 - To page through reviews, raise `start` by the value of `num`. `num` accepts 1 to 50.
 - The `pagination` object was empty in this response, so use `start` and `search_information.total_results` to decide when to stop.
 - The `sort.by` field shows the applied order. It returned `DATE` for the default `recent` sort.

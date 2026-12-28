@@ -275,7 +275,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take the title ID from the IMDb title URL, or from another title API such as [IMDb Base Info](/apis/imdb/title-base-query).
+- Take the title ID from the IMDb title URL, or from another title API such as [IMDb Base Info](title-base-query.md).
 - Each entry has its own ID, for example `tr1008159` for trivia, `gf1546878` for goofs, `qt0470748` for quotes and `cz0007591` for crazy credits.
 - Quote `characters[].name.id` uses the `nm<digits>` format, which is the IMDb name ID.
 - Compare the `total` counts with the number of `edges` returned to see how many entries are not in the response.

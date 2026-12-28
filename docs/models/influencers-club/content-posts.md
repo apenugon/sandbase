@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is manual: when result.more_available is true, pass result.next_token into the pagination_token parameter of the next call.
 - Optional fields like image_versions, title, and user.full_name may return null or empty objects depending on the post and platform.
-- To retrieve comprehensive metrics or deeper metadata for a specific post discovered here, query [influencers-club/content-details](/apis/influencers-club/content-details).
+- To retrieve comprehensive metrics or deeper metadata for a specific post discovered here, query [influencers-club/content-details](content-details.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

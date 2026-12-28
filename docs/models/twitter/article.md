@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the canonical x.com or twitter.com status URL of the wrapper post, not a link to the article body.
 - The same `createdUtc` format (Unix seconds) is used for both the article and `data.author`.
 - If the lookup finds nothing, the call still succeeds and returns `found: false`.
-- To read the wrapper post itself, call [Twitter Post Detail](/apis/twitter/post-detail). To list the author's other posts, call [Twitter User Published Posts](/apis/twitter/user-posts).
+- To read the wrapper post itself, call [Twitter Post Detail](post-detail.md). To list the author's other posts, call [Twitter User Published Posts](user-posts.md).
 
 ### Pricing
 

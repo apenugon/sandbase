@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The holiday list is forward-looking only (roughly one year out); past holidays are never returned, and non-CME Globex holidays like Columbus Day and Veterans Day are excluded.
-- Use the returned `start_period` and `end_period` dates as date inputs when querying [cme-group/trading-hours-by-product](/apis/cme-group/trading-hours-by-product) for product-level schedules.
-- The taxonomy values provided in `asset_classes`, `sub_groups`, and `exchanges` supply the filter criteria accepted by [cme-group/trading-hours-search](/apis/cme-group/trading-hours-search).
+- Use the returned `start_period` and `end_period` dates as date inputs when querying cme-group/trading-hours-by-product for product-level schedules.
+- The taxonomy values provided in `asset_classes`, `sub_groups`, and `exchanges` supply the filter criteria accepted by [cme-group/trading-hours-search](trading-hours-search.md).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

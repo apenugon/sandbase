@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Specify the target repository by providing either `url` or `repo` (optionally combined with `owner`).
 - If the repository exists but contains no non-draft, non-prerelease releases, `found` returns `false` and `release` is `null`.
-- To retrieve full historical release lists rather than just the single latest version, use [github/releases](/apis/github/releases).
+- To retrieve full historical release lists rather than just the single latest version, use [github/releases](releases.md).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

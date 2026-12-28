@@ -275,8 +275,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `data.group_id`, `data.item_id` and `data.str_item_id` all hold the same ID as the `aweme_id` you sent.
 - `data.h5_extra.audio_info` gives `audioDuration` and the audio ID when an audio version of the article exists.
-- To read the reader comments on a post, call [Toutiao Post Comments](/apis/toutiao/app/comments).
-- For the author's profile, use [Toutiao User Profile](/apis/toutiao/app/user-info) with the account ID.
+- To read the reader comments on a post, call [Toutiao Post Comments](../app/comments.md).
+- For the author's profile, use [Toutiao User Profile](../app/user-info.md) with the account ID.
 
 ### Pricing
 
@@ -284,7 +284,7 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Toutiao Specified Video Details](/apis/toutiao/web/video-info): Returns detailed information for a specified Toutiao video post.
+- [Toutiao Specified Video Details](video-info.md): Returns detailed information for a specified Toutiao video post.
 
 ---
 Machine-readable: [`catalog/models/toutiao/web/article-info.json`](../../../../catalog/models/toutiao/web/article-info.json) · Store page: https://www.sandbase.ai/model/toutiao/web/article-info

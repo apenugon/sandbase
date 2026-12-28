@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `data.objs[].origin_trend_str` repeats the trend data as one string of `date:value` pairs separated by commas. Use `trends` for easier parsing.
 - Page through results with `page` and `page_size`. The response returns the current values in `data.page`.
-- Get valid `tags` values from [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag).
+- Get valid `tags` values from [Douyin Billboard Vertical Content Tags](content-tag.md).
 - `data.objs[].cover_url` is a signed image link that contains an `x-expires` parameter, so download the image soon after you fetch it.
 
 ### Pricing
@@ -185,9 +185,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-total-topic-list.json`](../../../../catalog/models/douyin/billboard/hot-total-topic-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-total-topic-list

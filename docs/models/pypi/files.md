@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Project names are automatically normalized under PEP 503 rules, meaning names are case-insensitive and hyphens, underscores, and periods are treated as identical.
 - File arrays are paginated using `cursor` and `limit`, while `versions` always contains the complete version history regardless of pagination offset.
-- For granular per-release metadata such as project descriptions, dependencies, and author profiles, use [pypi/release](/apis/pypi/release) or [pypi/project](/apis/pypi/project).
+- For granular per-release metadata such as project descriptions, dependencies, and author profiles, use [pypi/release](release.md) or [pypi/project](project.md).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `billboard_tag` defaults to `0`, which means all tags. Other values come from the config interface.
 - The schema does not describe the values for `order_key` and `time_filter`. Both default to `1`.
 - The cover URLs are signed and include an `x-expires` value, so download images soon after the call.
-- For other Douyin creator rankings, see [Douyin Creator Hot Spot Billboard](/apis/douyin/creator/creator-hot-spot-billboard) and [Douyin Creator Hot Music Billboard](/apis/douyin/creator/creator-hot-music-billboard).
+- For other Douyin creator rankings, see [Douyin Creator Hot Spot Billboard](creator-hot-spot-billboard.md) and [Douyin Creator Hot Music Billboard](creator-hot-music-billboard.md).
 
 ### Pricing
 
@@ -182,9 +182,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-hot-topic-billboard.json`](../../../../catalog/models/douyin/creator/creator-hot-topic-billboard.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-hot-topic-billboard

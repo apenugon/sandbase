@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date parameters ('dissolved_from', 'dissolved_to', 'incorporated_from', 'incorporated_to') require 'YYYY-MM-DD' format, with dissolution searches limited to 2010 or later.
 - Each page yields up to 20 records, and queries cannot paginate beyond the 10,000-result threshold.
 - Only a single 5-digit SIC code string ('^[0-9]{5}$') is accepted at a time; comma-separated lists or multiple SIC inputs are rejected.
-- For detailed company profiles using the returned 'company_number', query [companies-house/company](/apis/companies-house/company).
+- For detailed company profiles using the returned 'company_number', query [companies-house/company](company.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

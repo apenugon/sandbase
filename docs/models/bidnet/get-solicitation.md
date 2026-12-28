@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Open solicitations return teaser details with member-restricted data set to null and enumerated in `locked_fields`, whereas closed solicitations return full public specifications.
 - The `id` parameter accepts 10-digit hosted solicitation IDs or 12-digit notice IDs; pass `kind` to explicitly distinguish between notice and solicitation when using other ID formats.
-- Use [bidnet/search-solicitations](/apis/bidnet/search-solicitations) to query for available opportunities and obtain their IDs or page URLs before calling this endpoint.
+- Use [bidnet/search-solicitations](search-solicitations.md) to query for available opportunities and obtain their IDs or page URLs before calling this endpoint.
 - Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing

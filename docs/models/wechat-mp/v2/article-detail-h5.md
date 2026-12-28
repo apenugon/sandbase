@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass a short link (`https://mp.weixin.qq.com/s/…`) or a long link that contains `__biz` in `url`.
 - Set `raw` to `true` (the default) for the full response shown here. Set it to `false` for a simplified parsed structure.
 - Links in the album info contain `&amp;` in place of `&`. Replace it before you open the link.
-- For comments on the article, call [WeChat MP Article Comments](/apis/wechat-mp/v2/article-comments). For account details, call [WeChat MP Account Profile](/apis/wechat-mp/v2/account-profile).
+- For comments on the article, call [WeChat MP Article Comments](article-comments.md). For account details, call [WeChat MP Account Profile](account-profile.md).
 
 ### Pricing
 

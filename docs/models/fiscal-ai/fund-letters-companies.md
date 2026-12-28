@@ -96,7 +96,7 @@ This endpoint returns a ranked directory of public companies mentioned across in
 - Rank global companies by overall discussion volume across investment management letters.
 - Identify which stocks attract the broadest attention across unique fund managers and individual funds.
 - Determine the date range of historical fund letter coverage for a given corporate entity.
-- Retrieve persistent company keys and Fiscal identifiers before querying letter transcripts via [fund-letters-company](/apis/fiscal-ai/fund-letters-company).
+- Retrieve persistent company keys and Fiscal identifiers before querying letter transcripts via [fund-letters-company](fund-letters-company.md).
 
 ### Request
 
@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results are paginated with `pageNumber` (1-indexed) and `pageSize` (default and maximum of 250 rows).
 - The returned dataset is pre-sorted from highest to lowest `letterCount`.
-- Use `companyKey` with [fund-letters-company](/apis/fiscal-ai/fund-letters-company) to view specific letter extracts, or browse fund authors via [fund-letters-investors](/apis/fiscal-ai/fund-letters-investors).
+- Use `companyKey` with [fund-letters-company](fund-letters-company.md) to view specific letter extracts, or browse fund authors via [fund-letters-investors](fund-letters-investors.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

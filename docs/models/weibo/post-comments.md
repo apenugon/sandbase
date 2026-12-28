@@ -187,10 +187,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take the post `mid` from a post detail or user feed response. [Weibo Post Detail](/apis/weibo/web-v2/post-detail) returns post data.
+- Take the post `mid` from a post detail or user feed response. [Weibo Post Detail](web-v2/post-detail.md) returns post data.
 - For the next page, pass the `max_id` value from the response as `maxId`. Stop when `max_id` is `0`.
 - `sort` accepts `TIME` (default) or `HOT`.
-- To read replies under a comment, call [Weibo Post Sub-Comments](/apis/weibo/web-v2/post-sub-comments).
+- To read replies under a comment, call [Weibo Post Sub-Comments](web-v2/post-sub-comments.md).
 
 ### Pricing
 

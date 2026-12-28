@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `screen_name` from the profile link. In `https://twitter.com/elonmusk` the value is `elonmusk`.
 - To page through results, pass the `next_cursor` value from the last response as `cursor`. Keep going while `more_users` is `true`.
 - Some followed accounts have no `description` key, so check for it before you read it.
-- To see who follows the user instead, use [Twitter (X) User Followers](/apis/twitter/web/user-followers).
+- To see who follows the user instead, use [Twitter (X) User Followers](user-followers.md).
 
 ### Pricing
 
@@ -173,9 +173,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Twitter (X) Latest Tweet Comments](/apis/twitter/web/latest-post-comments): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
-- [Twitter (X) Tweet Comments](/apis/twitter/web/post-comments): Returns comment threads and replies under a specified tweet.
-- [Twitter (X) Retweet User List](/apis/twitter/web/retweet-user-list): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
+- [Twitter (X) Latest Tweet Comments](latest-post-comments.md): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
+- [Twitter (X) Tweet Comments](post-comments.md): Returns comment threads and replies under a specified tweet.
+- [Twitter (X) Retweet User List](retweet-user-list.md): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
 
 ---
 Machine-readable: [`catalog/models/twitter/web/user-followings.json`](../../../../catalog/models/twitter/web/user-followings.json) · Store page: https://www.sandbase.ai/model/twitter/web/user-followings

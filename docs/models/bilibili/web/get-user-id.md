@@ -137,7 +137,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a full space link such as `https://space.bilibili.com/178360345` in `share_link`.
 - `user_id` is a string, so keep it as text if you pass it on to other calls.
-- Use the ID with [Bilibili User Profile](/apis/bilibili/web/user-profile) to get account details, or with [Bilibili User Post Videos](/apis/bilibili/web/user-post-videos) to list the user's videos.
+- Use the ID with [Bilibili User Profile](user-profile.md) to get account details, or with [Bilibili User Post Videos](user-post-videos.md) to list the user's videos.
 
 ### Pricing
 
@@ -145,9 +145,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/get-user-id.json`](../../../../catalog/models/bilibili/web/get-user-id.json) · Store page: https://www.sandbase.ai/model/bilibili/web/get-user-id

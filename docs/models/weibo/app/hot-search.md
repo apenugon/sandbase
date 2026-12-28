@@ -282,7 +282,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Read topics from the `items` entry whose `itemId` is `hotword`. Other entries in `items` are text labels.
 - The first card in the example has no `desc_extr`. Check that it exists before you read it.
-- The `filter_type` values in `channelInfo.channelConfig.refresh_configs` include `realtimehot`, `fun`, `gamenav`, `lifenav`, `region`, `social` and `sportnav`. To list the categories, call [Weibo Hot Search Categories](/apis/weibo/app/hot-search-categories).
+- The `filter_type` values in `channelInfo.channelConfig.refresh_configs` include `realtimehot`, `fun`, `gamenav`, `lifenav`, `region`, `social` and `sportnav`. To list the categories, call [Weibo Hot Search Categories](hot-search-categories.md).
 - `region_name` only takes effect when `category` is `region`.
 
 ### Pricing
@@ -291,9 +291,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Categories](/apis/weibo/app/hot-search-categories): Returns all available hot search categories from Weibo.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Categories](hot-search-categories.md): Returns all available hot search categories from Weibo.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/hot-search.json`](../../../../catalog/models/weibo/app/hot-search.json) · Store page: https://www.sandbase.ai/model/weibo/app/hot-search

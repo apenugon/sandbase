@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The response is plain text, not JSON. Lines are separated by `\r\n` and columns by `;`. The first line is the header, and each later line is one row.
 - The response shown has no date column. Do not assume a date for a row beyond its position in the list.
 - Set `database` to a regional code such as `us`, `uk` or `de`. Pass the bare domain, such as `nike.com`.
-- For a current snapshot of the same domain, call [Semrush Domain Overview](/apis/semrush/domain-overview). For the keywords behind the traffic, call [Semrush Domain Organic Keywords](/apis/semrush/domain-organic-keywords).
+- For a current snapshot of the same domain, call [Semrush Domain Overview](domain-overview.md). For the keywords behind the traffic, call [Semrush Domain Organic Keywords](domain-organic-keywords.md).
 
 ### Pricing
 

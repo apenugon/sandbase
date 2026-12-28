@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `app_id` is the numeric App Store ID, for example `6448311069`. Find it in the app's App Store URL or through [DataForSEO App Store App Listings Search](/apis/dataforseo/v3/app_data/apple/app_listings/search/live).
+- `app_id` is the numeric App Store ID, for example `6448311069`. Find it in the app's App Store URL or through [DataForSEO App Store App Listings Search](../../../app_data/apple/app_listings/search/live.md).
 - `location_code` `2840` and `language_code` `en` select the US English market.
 - Use `limit` to set how many competitors come back. `total_count` shows how many exist in all.
 

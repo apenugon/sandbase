@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request has no parameters. Send `{}` as the body.
 - Area codes are strings. Keep them as strings so you do not lose any digits.
 - Municipalities such as `北京` appear at both the province level (`11`) and the city level (`110000`) with the same label.
-- To check which dates you can query next, call [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date).
+- To check which dates you can query next, call [Douyin Index Valid Dates](all-valid-date.md).
 
 ### Pricing
 
@@ -174,9 +174,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
-- [Douyin Brand Hot Videos Time Scope](/apis/douyin/index/brand-hot-videos-time-scope): Returns the queryable time scope for Douyin brand hot videos.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Brand Hot Videos Time Scope](brand-hot-videos-time-scope.md): Returns the queryable time scope for Douyin brand hot videos.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/all-area.json`](../../../../catalog/models/douyin/index/all-area.json) · Store page: https://www.sandbase.ai/model/douyin/index/all-area

@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `username` or `user_id`. The example response used both values together.
 - `data.additional_data.user.id` holds the account ID. Use it as `user_id` in other calls.
 - Story links are image versions in `image_versions.items`. Each story lists several sizes.
-- To see saved stories that stay on a profile, call [Instagram User Highlights (V2)](/apis/instagram/v2/user-highlights) or [Instagram Highlight Stories](/apis/instagram/v2/highlight-stories).
+- To see saved stories that stay on a profile, call [Instagram User Highlights (V2)](user-highlights.md) or [Instagram Highlight Stories](highlight-stories.md).
 
 ### Pricing
 
@@ -195,9 +195,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
-- [Instagram General Search (V2)](/apis/instagram/v2/general-search): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
-- [Instagram Hashtag Posts (V2)](/apis/instagram/v2/hashtag-posts): Returns posts associated with a specific hashtag.
+- [Instagram Comment Replies (V2)](comment-replies.md): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
+- [Instagram General Search (V2)](general-search.md): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
+- [Instagram Hashtag Posts (V2)](hashtag-posts.md): Returns posts associated with a specific hashtag.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/user-stories.json`](../../../../catalog/models/instagram/v2/user-stories.json) · Store page: https://www.sandbase.ai/model/instagram/v2/user-stories

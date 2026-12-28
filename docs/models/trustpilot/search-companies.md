@@ -189,9 +189,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use `page` and `limit` to move through results. `limit` has a maximum of 20.
-- Pass the company `domain` or `id` to the next call. [Trustpilot Company Overview](/apis/trustpilot/company-overview) gives more detail on one company.
-- Call [Trustpilot Company Reviews](/apis/trustpilot/company-reviews) to read the individual reviews of a company.
-- To browse by industry instead of keyword, use [Trustpilot Companies By Category](/apis/trustpilot/companies-by-category).
+- Pass the company `domain` or `id` to the next call. [Trustpilot Company Overview](company-overview.md) gives more detail on one company.
+- Call [Trustpilot Company Reviews](company-reviews.md) to read the individual reviews of a company.
+- To browse by industry instead of keyword, use [Trustpilot Companies By Category](companies-by-category.md).
 
 ### Pricing
 

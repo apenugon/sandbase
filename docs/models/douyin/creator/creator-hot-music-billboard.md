@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `order_key` values: 1 for highest views, 2 for most likes, 4 for highest popularity, 5 for most submissions.
 - `time_filter` values: 1 for 24 hours, 2 for 7 days, 3 for 30 days.
-- Leave `billboard_tag` at 0 for all categories. Other values come from a config interface. For related Douyin creator data, see [Douyin Creator Hot Topic Billboard](/apis/douyin/creator/creator-hot-topic-billboard).
+- Leave `billboard_tag` at 0 for all categories. Other values come from a config interface. For related Douyin creator data, see [Douyin Creator Hot Topic Billboard](creator-hot-topic-billboard.md).
 - Fields such as `aweme_list`, `key_words`, `related_item_ids`, `show_count` and `shoot_count` were empty or 0 in the sample response.
 
 ### Pricing
@@ -182,9 +182,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-hot-music-billboard.json`](../../../../catalog/models/douyin/creator/creator-hot-music-billboard.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-hot-music-billboard

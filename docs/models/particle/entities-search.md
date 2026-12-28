@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The search query `q` accepts plain names, nicknames, stock tickers, domain names, or social media handles like `@sama`.
 - Pagination uses the opaque `cursor` string; pass this token back while keeping identical search parameters to fetch the next page.
 - The entity details object appears under `knowledge_graph_entity`, `person`, or `company` depending on the returned `type`.
-- Once an entity slug is obtained, query [particle/entities-mentions](/apis/particle/entities-mentions) or [particle/podcasts-mentions](/apis/particle/podcasts-mentions) to inspect coverage.
+- Once an entity slug is obtained, query [particle/entities-mentions](entities-mentions.md) or [particle/podcasts-mentions](podcasts-mentions.md) to inspect coverage.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -165,10 +165,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Get `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - `liveCrowdType` accepts `AUDIENCE` or `FANS`. `liveType` accepts `ALL`, `GAME`, `ECOMMERCE` or `OTHER`. Both are optional.
-- For non-live follower data, call [Douyin Xingtu Follower Distribution](/apis/douyin/xingtu-v3/data-sp-author-fans-distribution).
-- For live performance numbers, call [Douyin Xingtu Live Statistics](/apis/douyin/xingtu-v3/aggregator-author-live-statistics).
+- For non-live follower data, call [Douyin Xingtu Follower Distribution](data-sp-author-fans-distribution.md).
+- For live performance numbers, call [Douyin Xingtu Live Statistics](aggregator-author-live-statistics.md).
 
 ### Pricing
 

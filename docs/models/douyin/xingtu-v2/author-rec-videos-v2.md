@@ -213,10 +213,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the creator ID for `o_author_id` from a lookup such as [Douyin XingTu kolId by Douyin ID](/apis/douyin/xingtu-v2/xingtu-kolid-by-unique-id) or [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v2/search-creator).
+- Get the creator ID for `o_author_id` from a lookup such as [Douyin XingTu kolId by Douyin ID](xingtu-kolid-by-unique-id.md) or [Douyin Xingtu Creator Search](search-creator.md).
 - Keep `platform_source` and `platform_channel` at `1` for Douyin video.
 - Many numeric fields, such as `duration`, `impression` and `avg_watch`, were `0` in the sample. Rely on `item_id`, `play` and `create_time` for these videos.
-- Use the `item_id` values with [Douyin Item Report Detail](/apis/douyin/xingtu-v2/item-report-detail) to look deeper at a single video.
+- Use the `item_id` values with [Douyin Item Report Detail](item-report-detail.md) to look deeper at a single video.
 
 ### Pricing
 

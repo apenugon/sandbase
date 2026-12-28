@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The zip_code parameter requires a string matching the 5-digit regex pattern ^[0-9]{5}$.
 - Operating hours are returned as an array of date-specific entries with opening and closing times in local 24-hour format.
-- Use the returned store_id values to query product inventory using [bestbuy/availability](/apis/bestbuy/availability).
+- Use the returned store_id values to query product inventory using [bestbuy/availability](availability.md).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

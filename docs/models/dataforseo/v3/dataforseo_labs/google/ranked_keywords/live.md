@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use `filters` and `order_by` from the official schema, e.g. `["ranked_serp_element.serp_item.rank_group", "<=", 10]` for top-10 rankings only.
-- Positions come from the latest database update, not a live search. For live positions use [Google Organic SERP](/apis/dataforseo/v3/serp/google/organic/live/advanced).
+- Positions come from the latest database update, not a live search. For live positions use [Google Organic SERP](../../../serp/google/organic/live/advanced.md).
 
 ### Pricing
 
@@ -195,9 +195,9 @@ Billed at the actual cost of each call, about $0.0126 for the request above. Fai
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/dataforseo_labs/google/ranked_keywords/live.json`](../../../../../../../catalog/models/dataforseo/v3/dataforseo_labs/google/ranked_keywords/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/dataforseo_labs/google/ranked_keywords/live

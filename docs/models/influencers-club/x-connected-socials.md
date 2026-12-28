@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request requires a canonical X or Twitter profile URL (e.g., 'https://x.com/nasa'); shortened URLs are not supported.
 - Fields such as 'gender' may return empty strings or null depending on platform availability.
-- To retrieve full engagement breakdowns and demographic analytics for the primary account, consider using [influencers-club/x-creator-enrich](/apis/influencers-club/x-creator-enrich).
+- To retrieve full engagement breakdowns and demographic analytics for the primary account, consider using [influencers-club/x-creator-enrich](x-creator-enrich.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

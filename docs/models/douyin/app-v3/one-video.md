@@ -243,8 +243,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the post ID in `aweme_id` as a string, for example `7448118827402972455`.
 - The response is large and includes many nested author and display fields. Most fields you need sit directly under `aweme_detail`.
-- To look up a hashtag found in `aweme_detail.cha_list[]`, call [Douyin Hashtag Details](/apis/douyin/app-v3/hashtag-detail).
-- If you only have a share link, use [Douyin Single Video by Share URL](/apis/douyin/app-v3/one-video-by-share-url) instead.
+- To look up a hashtag found in `aweme_detail.cha_list[]`, call [Douyin Hashtag Details](hashtag-detail.md).
+- If you only have a share link, use [Douyin Single Video by Share URL](one-video-by-share-url.md) instead.
 
 ### Pricing
 
@@ -252,9 +252,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/one-video.json`](../../../../catalog/models/douyin/app-v3/one-video.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/one-video

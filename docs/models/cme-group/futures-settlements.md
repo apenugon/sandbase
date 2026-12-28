@@ -177,8 +177,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Historical queries are restricted to dates listed in available_trade_dates, which typically covers only the last five trading sessions.
-- You can look up the numeric product_id for a symbol using [cme-group/product-search](/apis/cme-group/product-search).
-- To access real-time intraday quotes prior to end-of-day settlement finalization, use [cme-group/futures-quotes](/apis/cme-group/futures-quotes).
+- You can look up the numeric product_id for a symbol using [cme-group/product-search](product-search.md).
+- To access real-time intraday quotes prior to end-of-day settlement finalization, use [cme-group/futures-quotes](futures-quotes.md).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

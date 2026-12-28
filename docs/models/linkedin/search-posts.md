@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `data.nextCursor` from a response as `cursor` in the next request to get more posts.
 - `datePosted` accepts `last-hour`, `last-day`, `last-week`, `last-month` or `last-year`.
 - `requireCursor` is deprecated and has no effect. You can leave it out.
-- To get more detail about one post, call [LinkedIn Post](/apis/linkedin/post). For more post fields per result, see [LinkedIn Post Search (full)](/apis/linkedin/search-posts-full).
+- To get more detail about one post, call [LinkedIn Post](post.md). For more post fields per result, see [LinkedIn Post Search (full)](search-posts-full.md).
 
 ### Pricing
 

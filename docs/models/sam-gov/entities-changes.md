@@ -99,7 +99,7 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-changes` with the bo
 
 ## Details
 
-This endpoint returns SAM.gov entity registrations that were modified within a specified date range. It requires start and end dates formatted as YYYY-MM-DD, with optional filters for registration status and physical state. Each response page contains up to 10 full entity records matching the output structure of [sam-gov/entities-search](/apis/sam-gov/entities-search).
+This endpoint returns SAM.gov entity registrations that were modified within a specified date range. It requires start and end dates formatted as YYYY-MM-DD, with optional filters for registration status and physical state. Each response page contains up to 10 full entity records matching the output structure of [sam-gov/entities-search](entities-search.md).
 
 ### Use cases
 
@@ -281,7 +281,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date parameters `updated_from` and `updated_to` are inclusive and must use the YYYY-MM-DD format.
 - Pagination uses 0-based indexing with a maximum `size` of 10 records per page, and the offset (`page` * `size`) cannot exceed 10,000.
 - Queries spanning windows with more than 10,000 records must be narrowed using the two-letter `state` parameter or `registration_status` ('A' for active, 'E' for expired).
-- To retrieve a single organization's full record by its identifier instead of polling changes, use [sam-gov/entities-get](/apis/sam-gov/entities-get).
+- To retrieve a single organization's full record by its identifier instead of polling changes, use [sam-gov/entities-get](entities-get.md).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

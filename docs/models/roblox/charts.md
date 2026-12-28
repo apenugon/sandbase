@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Country filters accept a two-letter lowercase code (e.g., 'us', 'br') or 'all'.
 - The 'limit' parameter defaults to 50 items and can return up to 100 entries depending on chart availability.
-- Use the 'universe_id' field with [roblox/experience](/apis/roblox/experience) to look up detailed metadata for an individual game.
+- Use the 'universe_id' field with [roblox/experience](experience.md) to look up detailed metadata for an individual game.
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

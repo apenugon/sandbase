@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query parameter accepts a standalone keyword, a full domain including an extension, or a pasted Namecheap search results URL.
 - Supplying custom extensions via the tlds parameter accepts up to 28 items without leading dots; if omitted, it defaults to a standard list of 20 popular TLDs.
 - Setting include_aftermarket or include_pricing to true triggers additional lookups to populate the respective child objects.
-- To look up raw catalog fees across all extensions independently of a keyword search, refer to [namecheap/tld-pricing](/apis/namecheap/tld-pricing).
+- To look up raw catalog fees across all extensions independently of a keyword search, refer to [namecheap/tld-pricing](tld-pricing.md).
 - Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing

@@ -204,9 +204,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-6.1 Sol](/models/openai/gpt-6.1-sol): the upgrade OpenAI's docs point to, with a later knowledge cutoff and no `none` effort
-- [GPT-6 Astra](/models/openai/gpt-6-astra): the GPT-6 flagship that Sol was trained to approach
-- [GPT-6 Luna](/models/openai/gpt-6-luna): the smaller, faster GPT-6 tier released the same day
+- [GPT-6.1 Sol](gpt-6.1-sol.md): the upgrade OpenAI's docs point to, with a later knowledge cutoff and no `none` effort
+- [GPT-6 Astra](gpt-6-astra.md): the GPT-6 flagship that Sol was trained to approach
+- [GPT-6 Luna](gpt-6-luna.md): the smaller, faster GPT-6 tier released the same day
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-6-sol.json`](../../../catalog/models/openai/gpt-6-sol.json) · Store page: https://www.sandbase.ai/model/openai/gpt-6-sol

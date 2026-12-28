@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `aweme_ids` is a single string such as `123,456,789`. Do not send a JSON array.
 - Pass `region` as an ISO country code such as `CN`, `US` or `HK`. Use `CN` for users in mainland China to get China-region CDN URLs.
 - In the sample, `total` is 3 but `success_count` is 2 and `failed_count` is 0, so always compare `videos[].video_id` against your input list instead of relying on the counts.
-- To get video IDs first, use [Douyin User Videos](/apis/douyin/app-v3/user-post-videos) or [Douyin Hashtag Video List](/apis/douyin/app-v3/hashtag-video-list). For one video at a time, use [Douyin High Quality Video Play URL (App V3)](/apis/douyin/app-v3/video-high-quality-play-url).
+- To get video IDs first, use [Douyin User Videos](user-post-videos.md) or [Douyin Hashtag Video List](hashtag-video-list.md). For one video at a time, use [Douyin High Quality Video Play URL (App V3)](video-high-quality-play-url.md).
 
 ### Pricing
 
@@ -162,9 +162,9 @@ $0.25 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/multi-video-high-quality-play-url.json`](../../../../catalog/models/douyin/app-v3/multi-video-high-quality-play-url.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/multi-video-high-quality-play-url

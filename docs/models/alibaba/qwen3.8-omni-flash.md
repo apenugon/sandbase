@@ -199,9 +199,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen3.8 Max](/models/alibaba/qwen3.8-max): the Qwen3.8 flagship for text, image and video work without audio input
-- [Qwen4 Max](/models/alibaba/qwen4-max): the newer flagship for image and video reasoning, no audio
-- [Qwen3.7 Flash](/models/alibaba/qwen3.7-flash): a lower-tier fast model for text, image and video without audio
+- [Qwen3.8 Max](qwen3.8-max.md): the Qwen3.8 flagship for text, image and video work without audio input
+- [Qwen4 Max](qwen4-max.md): the newer flagship for image and video reasoning, no audio
+- [Qwen3.7 Flash](qwen3.7-flash.md): a lower-tier fast model for text, image and video without audio
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3.8-omni-flash.json`](../../../catalog/models/alibaba/qwen3.8-omni-flash.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3.8-omni-flash

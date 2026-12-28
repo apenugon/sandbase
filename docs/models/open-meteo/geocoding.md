@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `countryCode`, for example `DE`, to keep only results from one country.
 - Use `count` (1-100) to change how many results come back. The default is 10.
-- Pass `latitude` and `longitude` from a result to [Open-Meteo Weather Forecast](/apis/open-meteo/forecast), and add `timezone` to get local times.
+- Pass `latitude` and `longitude` from a result to [Open-Meteo Weather Forecast](forecast.md), and add `timezone` to get local times.
 - `feature_code` describes the type of place. For example, `PPLC` marks the capital in the Berlin, Germany result.
 
 ### Pricing

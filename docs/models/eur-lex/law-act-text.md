@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Legal acts available only in PDF or Formex formats cannot be parsed and will return an error.
 - Setting `max_chars` caps the length of both `text` and article extracts, though `char_count` and `article_count` always reflect the complete document.
-- Acts can be located via [eur-lex/law-search](/apis/eur-lex/law-search) or inspected for metadata using [eur-lex/law-act](/apis/eur-lex/law-act).
+- Acts can be located via [eur-lex/law-search](law-search.md) or inspected for metadata using [eur-lex/law-act](law-act.md).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

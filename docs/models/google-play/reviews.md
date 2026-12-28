@@ -224,10 +224,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `product_id` from the product's Google Play URL (the value after `id=`) or from [Google Play App Search](/apis/google-play/apps).
+- Get the `product_id` from the product's Google Play URL (the value after `id=`) or from [Google Play App Search](apps.md).
 - To page through results, send `litescrape_pagination.next_page_token` as `next_page_token`. Keep `product_id`, `store`, `hl`, `gl`, `platform`, `rating`, `sort_by`, and `num` the same.
 - `litescrape_pagination.next.queryParams` holds the full set of parameters for the next request.
-- For app details such as the description and overall rating, call [Google Play Product Details](/apis/google-play/product).
+- For app details such as the description and overall rating, call [Google Play Product Details](product.md).
 
 ### Pricing
 

@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The coin parameter accepts native perpetuals (such as BTC), HIP-3 builder perps prefixed with the DEX name (such as xyz:TSLA), and spot pairs (such as PURR/USDC or @107).
 - Trades are always returned sorted newest first.
-- This endpoint returns public market prints; to inspect private fills for a specific address, use [hyperliquid/account-fills](/apis/hyperliquid/account-fills).
+- This endpoint returns public market prints; to inspect private fills for a specific address, use [hyperliquid/account-fills](account-fills.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

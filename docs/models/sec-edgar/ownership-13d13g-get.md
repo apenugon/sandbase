@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `accession` parameter must match the EDGAR accession regex pattern `^[0-9]{10}-[0-9]{2}-[0-9]{6}$`.
 - If the schedule was submitted by a filing agent rather than self-filed, provide the filer or issuer CIK in `cik` to locate the record.
 - Requests return `not_found` if the accession is not a Schedule 13D/13G or does not appear in the target CIK's submissions document.
-- To locate accession numbers by date or entity, use [sec-edgar/ownership-13d13g-list](/apis/sec-edgar/ownership-13d13g-list).
+- To locate accession numbers by date or entity, use [sec-edgar/ownership-13d13g-list](ownership-13d13g-list.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `url` or `handle`. The example request uses `url`.
 - Check `found` first. A lookup that finds no page returns `found: false`.
 - `about` can be an empty string when the page has no description.
-- To get a page's ads, call [Facebook Company Ads](/apis/facebook/company-ads). For recent posts, call [Facebook Get Profile Posts](/apis/facebook/profile-posts).
+- To get a page's ads, call [Facebook Company Ads](company-ads.md). For recent posts, call [Facebook Get Profile Posts](profile-posts.md).
 
 ### Pricing
 

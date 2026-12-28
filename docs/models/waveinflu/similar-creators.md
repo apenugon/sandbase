@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `platform` to `instagram`, `tiktok`, or `youtube`. The default is `youtube`.
 - `target_account` accepts a handle with or without `@`, or a profile URL.
 - `limit` ranges from 1 to 100 and defaults to 25.
-- To find creators by a text description instead of a seed account, use [Waveinflu Creator AI Search](/apis/waveinflu/creator-search). To look up a contact email, use [Waveinflu Email Lookup](/apis/waveinflu/email-lookup).
+- To find creators by a text description instead of a seed account, use [Waveinflu Creator AI Search](creator-search.md). To look up a contact email, use [Waveinflu Email Lookup](email-lookup.md).
 
 ### Pricing
 

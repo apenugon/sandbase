@@ -135,8 +135,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - This endpoint takes no request parameters and returns all metrics in a single JSON array without pagination.
-- Verify that `hasDailyData` is true before requesting metric records from [fiscal-ai/ratios-daily](/apis/fiscal-ai/ratios-daily).
-- Use the values found in `ratioId` to query historical interval metrics in [fiscal-ai/ratios-series](/apis/fiscal-ai/ratios-series).
+- Verify that `hasDailyData` is true before requesting metric records from fiscal-ai/ratios-daily.
+- Use the values found in `ratioId` to query historical interval metrics in [fiscal-ai/ratios-series](ratios-series.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

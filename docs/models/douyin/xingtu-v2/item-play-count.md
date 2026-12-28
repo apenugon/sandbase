@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `item_id` is the numeric Douyin video ID, which also appears in the `item.url` share link.
 - `need_cover_url` defaults to `true`. Set it to `false` if you do not need `item.cover_url`.
 - The `stats` object and `watch_cnt` are also at the top level, so you can read the play count without opening `item`.
-- To get stats for many videos in one call, use [Douyin Xingtu Batch Video Stats](/apis/douyin/xingtu-v2/multi-get-item-stats). For creator details, call [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info) with the author ID.
+- To get stats for many videos in one call, use [Douyin Xingtu Batch Video Stats](multi-get-item-stats.md). For creator details, call [Douyin Xingtu Author Base Info](author-base-info.md) with the author ID.
 
 ### Pricing
 
@@ -195,9 +195,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Get Author Audience Distribution](/apis/douyin/xingtu-v2/author-audience-distribution): Get creator audience profile distribution.
-- [Get Author Base Info](/apis/douyin/xingtu-v2/author-base-info): Get creator/author base information.
-- [Get Author Business Card Info](/apis/douyin/xingtu-v2/author-business-card-info): Get creator/author business card information.
+- [Get Author Audience Distribution](author-audience-distribution.md): Get creator audience profile distribution.
+- [Get Author Base Info](author-base-info.md): Get creator/author base information.
+- [Get Author Business Card Info](author-business-card-info.md): Get creator/author business card information.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu-v2/item-play-count.json`](../../../../catalog/models/douyin/xingtu-v2/item-play-count.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu-v2/item-play-count

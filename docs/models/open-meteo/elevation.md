@@ -144,8 +144,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send up to 100 coordinates in one request. Put them in `latitude` and `longitude` as comma-separated lists.
 - Values in `elevation` appear in the same order as the input coordinates. Position 0 in `latitude` pairs with position 0 in `longitude`.
-- If you only have a place name, use [Open-Meteo Geocoding](/apis/open-meteo/geocoding) first to get its coordinates.
-- To get weather for the same coordinates, use [Open-Meteo Weather Forecast](/apis/open-meteo/forecast).
+- If you only have a place name, use [Open-Meteo Geocoding](geocoding.md) first to get its coordinates.
+- To get weather for the same coordinates, use [Open-Meteo Weather Forecast](forecast.md).
 
 ### Pricing
 

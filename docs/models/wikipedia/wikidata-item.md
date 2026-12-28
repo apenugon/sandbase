@@ -347,7 +347,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a Wikidata QID (such as `Q42`) into the `identifier` request field.
 - Use the `fields` array with dot notation (such as `entity.labels.en`) to restrict the response payload and avoid timeouts on large records.
-- To resolve property IDs found inside item statements into human-readable definitions, use [wikipedia/wikidata-property](/apis/wikipedia/wikidata-property).
+- To resolve property IDs found inside item statements into human-readable definitions, use [wikipedia/wikidata-property](wikidata-property.md).
 - Data comes from Wikipedia and is returned as the source publishes it.
 
 ### Pricing

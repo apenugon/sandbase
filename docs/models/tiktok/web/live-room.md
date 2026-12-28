@@ -143,8 +143,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request needs `danmaku_type` (for example `WebcastChatMessage`) and `live_room_url` (for example `https://www.tiktok.com/@mpl.id.official/live`).
 - The sample call returned no chat messages, only the notice fields shown above.
-- To read room messages through SandBase, try [TikTok Room Danmaku Messages](/apis/tiktok/web/live-im-fetch).
-- To check whether a room is live first, call [TikTok Stream Status Check](/apis/tiktok/web/check-live-alive).
+- To read room messages through SandBase, try [TikTok Room Danmaku Messages](live-im-fetch.md).
+- To check whether a room is live first, call [TikTok Stream Status Check](check-live-alive.md).
 
 ### Pricing
 
@@ -152,9 +152,9 @@ $0.0015 per successful call. Failed calls are not charged. It is included in the
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/live-room.json`](../../../../catalog/models/tiktok/web/live-room.json) · Store page: https://www.sandbase.ai/model/tiktok/web/live-room

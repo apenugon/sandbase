@@ -166,10 +166,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `release_id` is required. To find an id, call [FRED Get Releases](/apis/fred/releases) or [FRED Get Series Release](/apis/fred/series-release).
+- `release_id` is required. To find an id, call [FRED Get Releases](releases.md) or [FRED Get Series Release](series-release.md).
 - Page through results with `limit` (1 to 10000) and `offset`. Compare `count` with `offset` to see if more rows remain.
 - By default, release dates with no data are excluded, which also leaves out future dates. Set `include_release_dates_with_no_data` to `true` to include them.
-- To see details about the release itself, call [FRED Get Release](/apis/fred/release).
+- To see details about the release itself, call [FRED Get Release](release.md).
 
 ### Pricing
 

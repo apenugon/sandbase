@@ -203,9 +203,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen3.7 Plus](/models/alibaba/qwen3.7-plus): the stronger Qwen3.7 tier with GUI and mobile agent focus
-- [Qwen3.7 Max](/models/alibaba/qwen3.7-max): the largest Qwen3.7 model
-- [Qwen3.8 Omni Flash](/models/alibaba/qwen3.8-omni-flash): a Flash-class model that also takes audio
+- [Qwen3.7 Plus](qwen3.7-plus.md): the stronger Qwen3.7 tier with GUI and mobile agent focus
+- [Qwen3.7 Max](qwen3.7-max.md): the largest Qwen3.7 model
+- [Qwen3.8 Omni Flash](qwen3.8-omni-flash.md): a Flash-class model that also takes audio
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3.7-flash.json`](../../../catalog/models/alibaba/qwen3.7-flash.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3.7-flash

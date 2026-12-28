@@ -410,7 +410,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Find the ASIN in the product page URL after `/dp/`, for example `B0CP9YB3Q4`.
 - Set `amazon_domain` to read another Amazon site. It defaults to `amazon.com`.
 - Each variant item has its own `asin`. Pass that value as `asin` to call this API again for that item.
-- To find ASINs first, use [Amazon Search](/apis/amazon/search) or [Amazon Best Sellers](/apis/amazon/best-sellers).
+- To find ASINs first, use [Amazon Search](search.md) or [Amazon Best Sellers](best-sellers.md).
 
 ### Pricing
 

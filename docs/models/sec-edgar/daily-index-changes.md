@@ -214,7 +214,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date parameters `since` and `until` must follow the `YYYY-MM-DD` format; `until` defaults to the value of `since` if omitted.
 - Pagination uses an opaque cursor string via `continuation` which pins the publication; calls fail with an `invalid_input` error at `/continuation` if the source publication updates between requests.
 - Filtering by 8-K `items` is applied after joining submissions, which can cause the returned `records` count on a page to be lower than `page_size`.
-- To discover deleted or modified filings not tracked in this daily additions feed, compare changes against the weekly index using [sec-edgar/daily-index-status](/apis/sec-edgar/daily-index-status).
+- To discover deleted or modified filings not tracked in this daily additions feed, compare changes against the weekly index using [sec-edgar/daily-index-status](daily-index-status.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

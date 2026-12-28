@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The list is in the `seriess` key (with a double s).
 - Page through results with `limit` (1 to 1000) and `offset`. Compare `count` with `offset` to see how many results remain.
 - `last_updated` uses the format `YYYY-MM-DD HH:MM:SS` followed by a UTC offset, such as `2026-10-02 08:24:37-05`.
-- Pass an `id` to [FRED Get Series Observations](/apis/fred/series-observations) to get the data values, or to [FRED Get Series](/apis/fred/series) for series metadata.
+- Pass an `id` to [FRED Get Series Observations](series-observations.md) to get the data values, or to [FRED Get Series](series.md) for series metadata.
 
 ### Pricing
 

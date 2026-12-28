@@ -169,8 +169,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the full post or reel URL in `url`, for example `https://www.facebook.com/reel/2166091230582141/`.
 - Set `requireFields` to names such as `views`, `reactions`, `videoUrl`, or `authorVerified` when your code needs them. A dearer source may then serve the call.
-- To read the comments on a post, call [Facebook Post Comments](/apis/facebook/post-comments).
-- To get the spoken text of a video post, call [Facebook Post Transcript](/apis/facebook/post-transcript).
+- To read the comments on a post, call [Facebook Post Comments](post-comments.md).
+- To get the spoken text of a video post, call [Facebook Post Transcript](post-transcript.md).
 
 ### Pricing
 

@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `location_coordinate` from the latitude and longitude of the area you want, then add a zoom level such as `14z`.
 - The sample response lists `datetime` in the form `2026-11-03 08:29:29 +00:00`.
 - `item_types` shows the kinds of elements in the result. The sample contains only `local_pack`.
-- Use `cid` to identify a business, then call [DataForSEO Google Business Listing Info](/apis/dataforseo/v3/business_data/google/my_business_info/live/advanced) for more detail on it.
+- Use `cid` to identify a business, then call [DataForSEO Google Business Listing Info](../../../../business_data/google/my_business_info/live/advanced.md) for more detail on it.
 
 ### Pricing
 
@@ -214,9 +214,9 @@ Billed at the actual cost of each call, about $0.002 for the request above. Fail
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/serp/google/local_finder/live/advanced.json`](../../../../../../../../catalog/models/dataforseo/v3/serp/google/local_finder/live/advanced.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/serp/google/local_finder/live/advanced

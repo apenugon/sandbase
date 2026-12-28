@@ -291,7 +291,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send each page URL in `pages` under a numbered key: `"1"`, `"2"`, and so on.
 - Set `limit` to control how many keywords return, up to 100. The sample call used `limit` 5.
 - Compare `items_count` with `total_count` to see whether more shared keywords exist than the response holds.
-- To study backlinks in depth for a page, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live) or [DataForSEO Backlinks Page Intersection](/apis/dataforseo/v3/backlinks/page_intersection/live).
+- To study backlinks in depth for a page, call [DataForSEO Backlinks Summary](../../../backlinks/summary/live.md) or [DataForSEO Backlinks Page Intersection](../../../backlinks/page_intersection/live.md).
 
 ### Pricing
 
@@ -299,9 +299,9 @@ Billed at the actual cost of each call, about $0.0126 for the request above. Fai
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/dataforseo_labs/google/page_intersection/live.json`](../../../../../../../catalog/models/dataforseo/v3/dataforseo_labs/google/page_intersection/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/dataforseo_labs/google/page_intersection/live

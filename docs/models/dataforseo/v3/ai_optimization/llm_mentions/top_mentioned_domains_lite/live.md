@@ -215,7 +215,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Items are ordered from the highest `metrics.mentions` down in this response.
 - Use `limit` to set how many domains come back. Compare `items_count` with `total_count` to see how many more exist.
 - Omit `platform` to get rows for both Google and ChatGPT. Set it to `google` or `chat_gpt` to get one.
-- For full metrics on each domain, call [DataForSEO LLM Mentions Top Domains](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains/live). For specific pages instead of domains, use [DataForSEO LLM Mentions Top Pages Lite](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages_lite/live).
+- For full metrics on each domain, call [DataForSEO LLM Mentions Top Domains](../top_mentioned_domains/live.md). For specific pages instead of domains, use [DataForSEO LLM Mentions Top Pages Lite](../top_mentioned_pages_lite/live.md).
 
 ### Pricing
 

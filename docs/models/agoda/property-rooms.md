@@ -233,7 +233,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `property_id` values can be retrieved using [agoda/search](/apis/agoda/search) or [agoda/suggest](/apis/agoda/suggest).
+- `property_id` values can be retrieved using [agoda/search](search.md) or [agoda/suggest](suggest.md).
 - `check_in` must follow the `YYYY-MM-DD` date format and be set to today or a future date; defaults to 30 days ahead if omitted.
 - `currency` must be provided as a 3-letter ISO alphabetic code matching regex `^[A-Za-z]{3}$` (such as `USD`).
 - Data comes from Agoda and is returned as the source publishes it.

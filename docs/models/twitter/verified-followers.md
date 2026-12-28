@@ -165,10 +165,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `user_id` is the numeric ID of the account, such as `11348282`. Use [Twitter User Profile](/apis/twitter/user-detail) to look up an ID from a handle.
+- `user_id` is the numeric ID of the account, such as `11348282`. Use [Twitter User Profile](user-detail.md) to look up an ID from a handle.
 - For the first page, leave `cursor` empty. For the next page, send the `next_cursor` value as `cursor` while `has_next_page` is `true`.
 - The cursor is a string with two numbers separated by `|`. Pass it back unchanged.
-- To list all followers, not only verified ones, use [X / Twitter Followers](/apis/twitter/followers).
+- To list all followers, not only verified ones, use [X / Twitter Followers](followers.md).
 
 ### Pricing
 

@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `audioId` from the Instagram audio page URL.
 - To get the next page, send `data.nextCursor` as `cursor` along with the same `audioId`. Stop when `hasMore` is `false`.
 - Pass `requireFields` with names such as `reshares` or `taggedUsers` when you need those fields on every reel. The call may then cost more.
-- To read one reel in full, pass its `code` to [Instagram Post Details](/apis/instagram/post-detail).
+- To read one reel in full, pass its `code` to [Instagram Post Details](post-detail.md).
 
 ### Pricing
 

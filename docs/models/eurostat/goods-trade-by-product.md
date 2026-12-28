@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Product codes must be 2, 4, 6, or 8 digits representing an HS chapter, heading, subheading, or CN8 code.
 - Periods with zero declared trade and months newer than the latest Eurostat release (typically a six-week lag) are omitted from the results rather than returned as zero values.
 - Only EU member states and EU27_2020 are valid reporters; commercial reuse excludes non-EU reporters and Austrian CN8-level details.
-- To analyze broader domestic manufacturing volumes alongside trade data, consult [eurostat/industrial-production-by-product](/apis/eurostat/industrial-production-by-product).
+- To analyze broader domestic manufacturing volumes alongside trade data, consult [eurostat/industrial-production-by-product](industrial-production-by-product.md).
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

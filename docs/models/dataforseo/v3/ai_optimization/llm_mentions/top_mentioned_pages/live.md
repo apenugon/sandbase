@@ -311,7 +311,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `limit` to control how many pages come back. The response also includes `offset` and `total_count`.
 - Leave out `platform` to get both `google` and `chat_gpt`. Set it to one value to limit the results to that platform.
 - `location_code` 2840 is the United States and `language_code` `en` is English. Both are the defaults.
-- For a cheaper version of this data, use [DataForSEO LLM Mentions Top Pages Lite](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages_lite/live). To rank domains instead of pages, use [DataForSEO LLM Mentions Top Domains](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains/live).
+- For a cheaper version of this data, use [DataForSEO LLM Mentions Top Pages Lite](../top_mentioned_pages_lite/live.md). To rank domains instead of pages, use [DataForSEO LLM Mentions Top Domains](../top_mentioned_domains/live.md).
 
 ### Pricing
 

@@ -94,7 +94,7 @@ This API returns the latest trade dataset releases and revisions published by UN
 
 - Monitor whether new monthly or annual trade data has landed for a monitored market.
 - Detect dataset revisions that require re-running historical trade analysis pipelines.
-- Trigger data ingestion workflows for downstream tools like [un-comtrade/trade-data](/apis/un-comtrade/trade-data).
+- Trigger data ingestion workflows for downstream tools like [un-comtrade/trade-data](trade-data.md).
 - Track publication activity across all reporting countries over recent days.
 
 ### Request
@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The optional `reporter_code` parameter must be a string containing 1 to 4 digits matching a valid UN M49 code.
-- Look up valid numerical country codes using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes) before filtering.
+- Look up valid numerical country codes using [un-comtrade/reference-codes](reference-codes.md) before filtering.
 - The endpoint does not support offset or page-based pagination; it returns a fixed snapshot of recent releases.
 - Data comes from UN Comtrade and is returned as the source publishes it.
 

@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `page` and `limit` to move through the list. The example request with `limit` set to `5` returned `totalCount` of `100` and `hasMore` as `true`.
 - Set `time_range` to `7`, `30` or `90` days. The default is `7`.
 - Set `industry_id` to a first-level industry ID such as `25000000000` (Games) to filter the list. Leave it out for all industries.
-- Get valid `country_code` values from [TikTok Ads Location List](/apis/tiktok/ads/location-list).
+- Get valid `country_code` values from [TikTok Ads Location List](location-list.md).
 
 ### Pricing
 
@@ -210,9 +210,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Get ad interactive analysis](/apis/tiktok/ads/ad-interactive-analysis): Get ad interactive time analysis to understand audience retention and engagement at different video time points Analyze ad video attractiveness curve to find o…
-- [Get ad keyframe analysis](/apis/tiktok/ads/ad-keyframe-analysis): Get keyframe analysis of ad videos to understand audience retention at different time points Analyze which time points attract viewers most and where viewers d…
-- [Get ad percentile data](/apis/tiktok/ads/ad-percentile): Get ad percentile ranking data within the industry Understand ad performance levels relative to peers across various metrics Help evaluate ad effectiveness and…
+- [Get ad interactive analysis](ad-interactive-analysis.md): Get ad interactive time analysis to understand audience retention and engagement at different video time points Analyze ad video attractiveness curve to find o…
+- [Get ad keyframe analysis](ad-keyframe-analysis.md): Get keyframe analysis of ad videos to understand audience retention at different time points Analyze which time points attract viewers most and where viewers d…
+- [Get ad percentile data](ad-percentile.md): Get ad percentile ranking data within the industry Understand ad performance levels relative to peers across various metrics Help evaluate ad effectiveness and…
 
 ---
 Machine-readable: [`catalog/models/tiktok/ads/trends-hashtag-list.json`](../../../../catalog/models/tiktok/ads/trends-hashtag-list.json) · Store page: https://www.sandbase.ai/model/tiktok/ads/trends-hashtag-list

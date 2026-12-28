@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts up to 200 identifiers per request, but all identifiers in a single call must share the same type.
 - Identifier type (`idtype`) is automatically inferred if omitted based on format patterns (e.g., prefix `PMC` for PMCIDs, `10.x` prefixes for DOIs, or numeric strings for PMIDs).
 - Only articles indexed in PubMed Central can be resolved; valid PMIDs that lack a PMC archive record will return in the `unmatched` list.
-- Resolved PMCIDs can be used downstream to retrieve manuscript content via [pubmed/full-text](/apis/pubmed/full-text), while PMIDs can be passed to [pubmed/article](/apis/pubmed/article).
+- Resolved PMCIDs can be used downstream to retrieve manuscript content via [pubmed/full-text](full-text.md), while PMIDs can be passed to [pubmed/article](article.md).
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

@@ -143,8 +143,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This API takes no parameters and returns the full list in one response, with no pagination.
 - `tags` is one string, not a list. Split it on commas to get the individual tag IDs.
-- Use a `primaryTagId` or `tags` value with [Polymarket List events](/apis/polymarket/events) to find events for a league.
-- Use [Polymarket Get valid sports market types](/apis/polymarket/sports-market-types) to see which sports market types exist, and [Polymarket Get series by id](/apis/polymarket/series-by-id) to look up a `series` value.
+- Use a `primaryTagId` or `tags` value with [Polymarket List events](events.md) to find events for a league.
+- Use [Polymarket Get valid sports market types](sports-market-types.md) to see which sports market types exist, and [Polymarket Get series by id](series-by-id.md) to look up a `series` value.
 
 ### Pricing
 

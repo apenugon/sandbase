@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Provide either `repo` (optionally combined with `owner`) or a full GitHub `url`, but not both.
-- You can supply up to 5 labels in the `labels` array per request; to discover valid label names first, consult [github/labels](/apis/github/labels).
+- You can supply up to 5 labels in the `labels` array per request; to discover valid label names first, consult [github/labels](labels.md).
 - Each call makes 1 base search plus 1 additional search per requested label, which increments `upstream_requests`.
 - Data comes from GitHub and is returned as the source publishes it.
 

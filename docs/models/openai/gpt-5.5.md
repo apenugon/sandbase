@@ -203,9 +203,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-5.5 Pro](/models/openai/gpt-5.5-pro): the same generation run with more compute per request, for harder, higher-accuracy work
-- [GPT-5.4](/models/openai/gpt-5.4): the previous flagship, with a lower per-token price and an older knowledge cutoff
-- [GPT-6.2 Astra](/models/openai/gpt-6.2-astra): OpenAI's newer flagship, which the GPT-5.5 announcement page now points to
+- GPT-5.5 Pro: the same generation run with more compute per request, for harder, higher-accuracy work
+- [GPT-5.4](gpt-5.4.md): the previous flagship, with a lower per-token price and an older knowledge cutoff
+- [GPT-6.2 Astra](gpt-6.2-astra.md): OpenAI's newer flagship, which the GPT-5.5 announcement page now points to
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-5.5.json`](../../../catalog/models/openai/gpt-5.5.json) · Store page: https://www.sandbase.ai/model/openai/gpt-5.5

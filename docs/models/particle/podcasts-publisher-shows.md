@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts either an alphanumeric publisher ID or a URL slug (such as 'iheartpodcasts') in the id parameter.
 - Pagination is handled via an opaque string cursor; preserve all initial query parameters when requesting subsequent pages.
-- To view the same publisher catalog ranked by advertising volume rather than audience size, use [particle/advertising-publisher-shows](/apis/particle/advertising-publisher-shows).
+- To view the same publisher catalog ranked by advertising volume rather than audience size, use [particle/advertising-publisher-shows](advertising-publisher-shows.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

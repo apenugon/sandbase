@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'limit' parameter accepts values from 1 to 10; requests cannot return more than 10 results per query.
 - Search operates semantically and may return loosely related hits for unconventional or ambiguous queries.
-- To retrieve the complete text of a match, pass the returned 'path' and 'anchor' to [claude-code-docs/get-page](/apis/claude-code-docs/get-page).
+- To retrieve the complete text of a match, pass the returned 'path' and 'anchor' to [claude-code-docs/get-page](get-page.md).
 - Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing

@@ -142,8 +142,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The endpoint takes an empty JSON object as its request body and requires no query parameters or company identifiers.
-- Use the returned `standardizedMetricId` values when querying endpoints like [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) and [fiscal-ai/financials-balance-sheet](/apis/fiscal-ai/financials-balance-sheet).
-- To view standardized metrics filtered or grouped by specific industry templates, refer to [fiscal-ai/metrics-standardized-by-template](/apis/fiscal-ai/metrics-standardized-by-template).
+- Use the returned `standardizedMetricId` values when querying endpoints like [fiscal-ai/financials-income-statement](financials-income-statement.md) and [fiscal-ai/financials-balance-sheet](financials-balance-sheet.md).
+- To view standardized metrics filtered or grouped by specific industry templates, refer to [fiscal-ai/metrics-standardized-by-template](metrics-standardized-by-template.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

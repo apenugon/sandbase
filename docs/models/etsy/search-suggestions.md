@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request must include a `query` parameter with at least one non-whitespace character.
-- This endpoint does not provide listing details or catalog search results; use [etsy/listing](/apis/etsy/listing) or [etsy/similar-listings](/apis/etsy/similar-listings) to fetch item data.
+- This endpoint does not provide listing details or catalog search results; use [etsy/listing](listing.md) or [etsy/similar-listings](similar-listings.md) to fetch item data.
 - Responses return a fixed list of suggestions without cursor or offset pagination.
 - Data comes from Etsy and is returned as the source publishes it.
 

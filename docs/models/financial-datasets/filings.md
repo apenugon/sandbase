@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `filing_type` as an array. Repeat it to ask for several forms, for example `10-K` and `10-Q`.
 - `limit` is the total number of filings across all pages. Each page holds up to 10 records.
 - To get the next page, send the `cursor` value from the previous response's `next_page_url`. When you send `cursor`, all other parameters are ignored.
-- To read the items inside a filing, call [Financial Datasets Get SEC Filing Items](/apis/financial-datasets/filings-items).
+- To read the items inside a filing, call [Financial Datasets Get SEC Filing Items](filings-items.md).
 
 ### Pricing
 

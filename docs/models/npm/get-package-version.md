@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You can identify the target package by passing `name` and optional `version`, or by supplying a full `url` pointing to an npm version page.
 - The `version` parameter accepts explicit semantic version strings (like `4.18.2`) or dist-tags (like `latest` or `next`), defaulting to `latest`.
-- To look up historical or summary metadata across all package releases rather than a single version, use [npm/get-package](/apis/npm/get-package).
+- To look up historical or summary metadata across all package releases rather than a single version, use [npm/get-package](get-package.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

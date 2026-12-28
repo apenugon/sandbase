@@ -158,7 +158,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The ticker parameter accepts only a single symbol (e.g., AAPL.US); comma-separated queries are not supported.
 - Fields such as declarationDate, recordDate, paymentDate, and period are frequently null for instruments listed outside North America.
-- To adjust historic share counts alongside dividend payouts, pair this endpoint with [eodhd/corporate-actions-splits](/apis/eodhd/corporate-actions-splits).
+- To adjust historic share counts alongside dividend payouts, pair this endpoint with [eodhd/corporate-actions-splits](corporate-actions-splits.md).
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

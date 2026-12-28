@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - When vintage is not provided, query is required and must contain at least 2 characters.
 - Omitting vintage queries the entire catalog and takes significantly longer (5–10 seconds) than scoping to a specific year (~0.5 seconds).
 - Pagination is handled via cursor and page_size parameters, returning next_cursor when further pages exist.
-- To retrieve the exact field names or geography hierarchies found in these records, inspect the endpoints using [census/variables](/apis/census/variables) or [census/geographies](/apis/census/geographies).
+- To retrieve the exact field names or geography hierarchies found in these records, inspect the endpoints using [census/variables](variables.md) or [census/geographies](geographies.md).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

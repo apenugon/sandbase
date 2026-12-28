@@ -335,7 +335,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Metrics represent management-defined non-GAAP adjustments rather than standardized accounting rules; for standardized GAAP statements, use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement).
+- Metrics represent management-defined non-GAAP adjustments rather than standardized accounting rules; for standardized GAAP statements, use [fiscal-ai/financials-income-statement](financials-income-statement.md).
 - Identify companies using `fscl` to maintain continuity through ticker changes and relistings, or use `companyKey` formatted as exchange and ticker separated by an underscore (for example, `NASDAQ_AAPL`).
 - `periodType` accepts comma-separated values such as `annual`, `quarterly`, `semi-annual`, `ltm`, `ytd`, or `latest`, and defaults to `annual` when omitted.
 - Ratios and margin metrics (such as `adjusted_ebit_margin`) leave the `currency` string empty and carry no source filing citations.

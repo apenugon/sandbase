@@ -187,8 +187,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The bioguide_id parameter is case-insensitive and requires one letter followed by six digits (for example, 'O000172').
-- To view the complete voting roster for an entire roll call, call [house-clerk/vote](/apis/house-clerk/vote).
-- To view multiple roll call votes cast by the same lawmaker, query [house-clerk/member-votes](/apis/house-clerk/member-votes).
+- To view the complete voting roster for an entire roll call, call [house-clerk/vote](vote.md).
+- To view multiple roll call votes cast by the same lawmaker, query house-clerk/member-votes.
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

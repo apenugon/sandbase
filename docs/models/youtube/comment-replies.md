@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the first `continuationToken` from the replies entry of a comment returned by [YouTube Video Comments](/apis/youtube/video-comments).
+- Get the first `continuationToken` from the replies entry of a comment returned by [YouTube Video Comments](video-comments.md).
 - To paginate, pass `data.nextCursor` from the last response as `continuationToken` in the next call.
 - `createdUtc` is the same for all replies in the sample response, while `publishedTime` is relative text. Use `id` to tell replies apart.
 

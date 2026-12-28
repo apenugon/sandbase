@@ -202,10 +202,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `company_slug` must follow the pattern `^[A-Za-z0-9][A-Za-z0-9._()'&,-]*$` and can be retrieved from job cards returned by [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs).
+- The `company_slug` must follow the pattern `^[A-Za-z0-9][A-Za-z0-9._()'&,-]*$` and can be retrieved from job cards returned by [ziprecruiter/search-jobs](search-jobs.md).
 - The `location` parameter must be formatted as 'City, ST' (for example, 'Austin, TX'), and `radius_miles` defaults to 25 if omitted.
 - Responses are capped at a single page containing up to 20 job cards, even when `total_listings` indicates higher matching totals.
-- Full details for individual postings can be queried using the `jobs[].jid` value with [ziprecruiter/job](/apis/ziprecruiter/job).
+- Full details for individual postings can be queried using the `jobs[].jid` value with [ziprecruiter/job](job.md).
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

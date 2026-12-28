@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the `level` parameter to restrict results to specific summary tiers like `state`, `county`, `tract`, `place`, or `zip code tabulation area`.
 - When a query produces no matches, `records` is an empty list and `count` is 0.
-- The resolved geography predicates and FIPS codes can be used to query dataset values in [census/popest-get](/apis/census/popest-get) and [census/saipe-get](/apis/census/saipe-get).
+- The resolved geography predicates and FIPS codes can be used to query dataset values in [census/popest-get](popest-get.md) and [census/saipe-get](saipe-get.md).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

@@ -97,9 +97,9 @@ This API returns the structural dimension concepts available within a specified 
 ### Use cases
 
 - Inspecting supported query dimensions for an unfamiliar World Bank database source.
-- Validating concept keys before querying allowed dimension members using [world-bank/concept-values](/apis/world-bank/concept-values).
+- Validating concept keys before querying allowed dimension members using [world-bank/concept-values](concept-values.md).
 - Checking whether a database includes specialized dimensions like Counterpart-Area alongside standard time and series keys.
-- Building dynamic schema filters prior to retrieving raw database records through [world-bank/source-data](/apis/world-bank/source-data).
+- Building dynamic schema filters prior to retrieving raw database records through [world-bank/source-data](source-data.md).
 
 ### Request
 
@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `source_id` must be formatted as a string containing 1 to 5 digits (for example, `"2"` for World Development Indicators or `"6"` for International Debt Statistics).
-- The returned concept `id` strings can be passed directly to [world-bank/concept-values](/apis/world-bank/concept-values) to retrieve the allowed values for each dimension.
+- The returned concept `id` strings can be passed directly to [world-bank/concept-values](concept-values.md) to retrieve the allowed values for each dimension.
 - This endpoint returns all dimensions defined for the requested database source in a single response array without pagination.
 - Data comes from World Bank and is returned as the source publishes it.
 

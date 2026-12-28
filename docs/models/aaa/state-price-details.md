@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the two-letter postal code for `state_code`, such as `WA`. The description says all 50 states and DC are supported.
 - Current and past prices under `data.prices` are numbers. Prices under `data.highest_recorded` are strings.
 - The grade names differ between sections: `data.prices` uses `Regular`, while `data.highest_recorded` labels the regular grade `Regular Unleaded`. Mid-Grade and Premium appear only under `data.prices`.
-- For city-level prices in a state, call [AAA Metro Prices By State](/apis/aaa/metro-prices-by-state). For a national figure, call [AAA National Average](/apis/aaa/national-average).
+- For city-level prices in a state, call [AAA Metro Prices By State](metro-prices-by-state.md). For a national figure, call [AAA National Average](national-average.md).
 
 ### Pricing
 

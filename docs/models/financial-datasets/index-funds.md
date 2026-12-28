@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response covers one page of holdings. In the sample, `fund.returned` is `10` out of `fund.total_holdings` of `505`.
 - Use `next_page_url` to fetch the next page when there are more holdings than `fund.returned`.
-- To look up a holding in more detail, call [Financial Datasets Get Company Facts](/apis/financial-datasets/company-facts) with its `ticker`.
-- To get a holding's price, call [Financial Datasets Get Stock Price Snapshot](/apis/financial-datasets/prices-snapshot).
+- To look up a holding in more detail, call [Financial Datasets Get Company Facts](company-facts.md) with its `ticker`.
+- To get a holding's price, call [Financial Datasets Get Stock Price Snapshot](prices-snapshot.md).
 
 ### Pricing
 

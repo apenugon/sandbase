@@ -102,7 +102,7 @@ This API returns financial summary totals aggregated per two-year election cycle
 - Track the total fundraising and spending totals of a candidate's principal campaign committee over successive election cycles.
 - Evaluate the financial strength of a political action committee (PAC) by checking its ending cash on hand and outstanding debts.
 - Compare the ratio of itemized versus unitemized small-dollar individual contributions across multiple campaign cycles.
-- Retrieve high-level financial benchmarks before looking up itemized expenses in the [fec/disbursements](/apis/fec/disbursements) endpoint.
+- Retrieve high-level financial benchmarks before looking up itemized expenses in the [fec/disbursements](disbursements.md) endpoint.
 
 ### Request
 
@@ -217,7 +217,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The committee_id parameter must follow the FEC format consisting of the letter C followed by eight digits (e.g., C00500843).
 - Results are ordered with the newest election cycle first.
 - Pagination is 1-based using page and per_page (up to 100); next_page provides the integer for the subsequent page or null when on the final page.
-- To find the primary committee ID for a specific candidate, query the [fec/committees](/apis/fec/committees) endpoint first.
+- To find the primary committee ID for a specific candidate, query the [fec/committees](committees.md) endpoint first.
 - Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing

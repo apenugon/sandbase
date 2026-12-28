@@ -211,8 +211,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `page` to move through results. The `pagination` object shows `pageNum`, `pageSize` and `hasMore`. Keep requesting the next page while `hasMore` is `true`.
 - Each entry of `list` is itself an array that holds the question object.
-- To get the `itemId`, use the number in the product link, such as `672400567264` in `https://a.m.taobao.com/i672400567264.htm`. You can also find items with [Taobao Product Search](/apis/taobao/search/items).
-- For buyer reviews of the same product, call [Taobao Product Reviews](/apis/taobao/item/reviews). For price and specs, call [Taobao Product Details](/apis/taobao/item/detail).
+- To get the `itemId`, use the number in the product link, such as `672400567264` in `https://a.m.taobao.com/i672400567264.htm`. You can also find items with [Taobao Product Search](../search/items.md).
+- For buyer reviews of the same product, call [Taobao Product Reviews](reviews.md). For price and specs, call [Taobao Product Details](detail.md).
 
 ### Pricing
 

@@ -227,9 +227,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Requests must include either an `id` (PMID, PMCID, preprint ID, DOI, or `SOURCE:ID` from [europepmc/search](/apis/europepmc/search)) or a supported repository `url`.
+- Requests must include either an `id` (PMID, PMCID, preprint ID, DOI, or `SOURCE:ID` from [europepmc/search](search.md)) or a supported repository `url`.
 - If the provided identifier or URL cannot be resolved to an indexed record, the endpoint returns a `not_found` error.
-- When `full_text` is "available", the complete document body can be retrieved via [europepmc/full-text](/apis/europepmc/full-text).
+- When `full_text` is "available", the complete document body can be retrieved via [europepmc/full-text](full-text.md).
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

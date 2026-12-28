@@ -195,8 +195,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take `music_id` from the music field of a video, for example from [Douyin Single Video Details](/apis/douyin/app-v3/one-video), or from a music list such as [Douyin Music Hot Search List](/apis/douyin/app-v3/music-hot-search-list).
-- To list videos that use this sound, call [Douyin Music Video List](/apis/douyin/app-v3/music-video-list) with the same ID.
+- Take `music_id` from the music field of a video, for example from [Douyin Single Video Details](one-video.md), or from a music list such as [Douyin Music Hot Search List](music-hot-search-list.md).
+- To list videos that use this sound, call [Douyin Music Video List](music-video-list.md) with the same ID.
 - Many top-level fields such as `related_musics`, `rec_list` and `trends_infos` come back empty or `null` for this track.
 
 ### Pricing
@@ -205,9 +205,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/music-detail.json`](../../../../catalog/models/douyin/app-v3/music-detail.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/music-detail

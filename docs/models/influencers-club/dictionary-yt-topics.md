@@ -131,7 +131,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request takes an empty JSON object `{}` and requires no parameters.
 - Returns a static array of topic groups; if no data matches or is available, an empty array is returned.
-- For related taxonomy lookups, see [influencers-club/dictionary-niche](/apis/influencers-club/dictionary-niche) and [influencers-club/dictionary-sub-niche](/apis/influencers-club/dictionary-sub-niche).
+- For related taxonomy lookups, see [influencers-club/dictionary-niche](dictionary-niche.md) and [influencers-club/dictionary-sub-niche](dictionary-sub-niche.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

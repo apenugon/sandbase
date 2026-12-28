@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Only one company identifier is required, but `fscl` is recommended across calls as it persists through ticker changes and relistings.
 - If providing a `ticker`, you must also pass the matching `exchange` code or MIC to avoid ambiguous lookups.
 - The API returns an index of filing records and URLs; raw document content or bytes are not returned directly in the response payload.
-- To look up valid identifiers before querying filings, use [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile).
+- To look up valid identifiers before querying filings, use [fiscal-ai/company-profile](company-profile.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

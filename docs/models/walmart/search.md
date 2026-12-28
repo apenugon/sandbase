@@ -419,8 +419,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `page` to move through results. The response lists page links such as `2` and `3` under `serpapi_pagination.other_pages`. The maximum `page` value is `100`.
-- Use `organic_results[].serpapi_product_page_url.queryParams.product_id` (the same value as `us_item_id`) to look up one product with [Walmart Product Page](/apis/walmart/scrape/product).
-- Use the same item ID with [Walmart Product Reviews](/apis/walmart/product-reviews) to read reviews.
+- Use `organic_results[].serpapi_product_page_url.queryParams.product_id` (the same value as `us_item_id`) to look up one product with [Walmart Product Page](scrape/product.md).
+- Use the same item ID with [Walmart Product Reviews](product-reviews.md) to read reviews.
 - The `product_id` field at the top of each result is a different value from `us_item_id`. Use `us_item_id` for follow-up calls.
 
 ### Pricing

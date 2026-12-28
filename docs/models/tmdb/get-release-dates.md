@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests accept either `tmdb_id` or `url`; only one parameter is needed to fetch release information.
 - Fields such as `certification`, `language`, and `note` may return `null` when not documented.
-- If you only have a title or want broader movie details before querying releases, use [tmdb/search](/apis/tmdb/search) or [tmdb/get-title](/apis/tmdb/get-title).
+- If you only have a title or want broader movie details before querying releases, use [tmdb/search](search.md) or [tmdb/get-title](get-title.md).
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

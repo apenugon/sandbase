@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a video ID such as `7348044435755846962` or an author UID in `object_id`. The sample response shows `SCHEMA_VIDEO` in `event_extra` for a video ID.
 - `event_extra` is a string, not an object. Parse it as JSON to read its contents.
-- To find a video ID first, call [Douyin Single Video by Share URL](/apis/douyin/app-v3/one-video-by-share-url). To make a shorter link instead of a QR code, use [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url).
+- To find a video ID first, call [Douyin Single Video by Share URL](one-video-by-share-url.md). To make a shorter link instead of a QR code, use [Douyin Short Link Generator](generate-short-url.md).
 
 ### Pricing
 
@@ -164,9 +164,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/generate-video-share-qrcode.json`](../../../../catalog/models/douyin/app-v3/generate-video-share-qrcode.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/generate-video-share-qrcode

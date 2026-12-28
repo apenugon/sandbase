@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Format `start_time` and `end_time` as `YYYYMMDDHhmm`, for example `202610270000`. Both are required.
 - Page with `limit` (1 to 1000) and `offset`. Compare `offset` plus `limit` against `count` to know when to stop.
 - `filter_value` accepts `macro`, `regional` or `all`. The response echoes it with `filter_variable` set to `geography`.
-- Call [FRED Get Series Observations](/apis/fred/series-observations) with a series `id` to get its data values, or [FRED Get Series](/apis/fred/series) for its metadata.
+- Call [FRED Get Series Observations](series-observations.md) with a series `id` to get its data values, or [FRED Get Series](series.md) for its metadata.
 
 ### Pricing
 

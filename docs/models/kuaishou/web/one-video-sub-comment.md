@@ -172,10 +172,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `photo_id` and `root_comment_id` are both required. The root comment ID is the `comment_id` of a top-level comment, which you can get from [Kuaishou Video Comments (Web)](/apis/kuaishou/web/one-video-comment).
+- `photo_id` and `root_comment_id` are both required. The root comment ID is the `comment_id` of a top-level comment, which you can get from [Kuaishou Video Comments (Web)](one-video-comment.md).
 - For the next page, send the returned `pcursor` value as the `pcursor` request parameter.
 - In replies, `photo_id` appears as a long number, while the request `photo_id` is a short string like `3xgarycnydawq3g`.
-- To get the video itself, use [Kuaishou Single Video Details](/apis/kuaishou/web/one-video).
+- To get the video itself, use [Kuaishou Single Video Details](one-video.md).
 
 ### Pricing
 
@@ -183,9 +183,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Kuaishou Web Share Short URL](/apis/kuaishou/web/generate-share-short-url): Returns a shareable short URL for a specified Kuaishou video or photo post.
-- [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id): Resolves a Kuaishou user ID from a provided user share link.
-- [Kuaishou Web Hot List](/apis/kuaishou/web/hot-list-v1): Returns the current trending hot list from Kuaishou Web.
+- [Kuaishou Web Share Short URL](generate-share-short-url.md): Returns a shareable short URL for a specified Kuaishou video or photo post.
+- [Kuaishou User ID Lookup](get-user-id.md): Resolves a Kuaishou user ID from a provided user share link.
+- [Kuaishou Web Hot List](hot-list-v1.md): Returns the current trending hot list from Kuaishou Web.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/web/one-video-sub-comment.json`](../../../../catalog/models/kuaishou/web/one-video-sub-comment.json) · Store page: https://www.sandbase.ai/model/kuaishou/web/one-video-sub-comment

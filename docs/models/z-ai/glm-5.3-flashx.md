@@ -194,8 +194,8 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GLM 5.3 Flash](/models/z-ai/glm-5.3-flash): same model at a lower price without the 200 tokens per second speed tier
-- [GLM 5.3](/models/z-ai/glm-5.3): text-only flagship for harder coding and security tasks
+- [GLM 5.3 Flash](glm-5.3-flash.md): same model at a lower price without the 200 tokens per second speed tier
+- [GLM 5.3](glm-5.3.md): text-only flagship for harder coding and security tasks
 
 ---
 Machine-readable: [`catalog/models/z-ai/glm-5.3-flashx.json`](../../../catalog/models/z-ai/glm-5.3-flashx.json) · Store page: https://www.sandbase.ai/model/z-ai/glm-5.3-flashx

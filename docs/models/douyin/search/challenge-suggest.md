@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the search text in `keyword`. The schema default is `游戏`.
 - The response has no pagination fields. It returns one list of suggestions per request.
-- Use `cid` to identify a challenge. For more on a hashtag, see [Douyin Hashtag Details](/apis/douyin/app-v3/hashtag-detail). To list its videos, see [Douyin Hashtag Video List](/apis/douyin/app-v3/hashtag-video-list).
-- For full search results with more fields, use [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1).
+- Use `cid` to identify a challenge. For more on a hashtag, see [Douyin Hashtag Details](../app-v3/hashtag-detail.md). To list its videos, see [Douyin Hashtag Video List](../app-v3/hashtag-video-list.md).
+- For full search results with more fields, use [Douyin Challenge Search](challenge-search-v1.md).
 
 ### Pricing
 
@@ -179,9 +179,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Discussion Search](/apis/douyin/search/discuss-search): Returns discussion and question-and-answer search results from Douyin.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Discussion Search](discuss-search.md): Returns discussion and question-and-answer search results from Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/challenge-suggest.json`](../../../../catalog/models/douyin/search/challenge-suggest.json) · Store page: https://www.sandbase.ai/model/douyin/search/challenge-suggest

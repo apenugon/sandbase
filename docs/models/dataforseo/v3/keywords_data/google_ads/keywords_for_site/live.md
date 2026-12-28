@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `location_code` `2840` for the United States and `language_code` `en` for English, as in the example request.
 - The `target` can be a bare domain such as `nike.com` or a page.
 - Results sit under `tasks[].result[]`. Check `tasks[].status_code` (`20000` means success) before reading them.
-- Use [DataForSEO AI Keyword Search Volume](/apis/dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live) to look up AI search volume for keywords you pick from this list.
+- Use [DataForSEO AI Keyword Search Volume](../../../ai_optimization/ai_keyword_data/keywords_search_volume/live.md) to look up AI search volume for keywords you pick from this list.
 
 ### Pricing
 
@@ -208,9 +208,9 @@ Billed at the actual cost of each call, about $0.09 for the request above. Faile
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/keywords_data/google_ads/keywords_for_site/live.json`](../../../../../../../catalog/models/dataforseo/v3/keywords_data/google_ads/keywords_for_site/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/keywords_data/google_ads/keywords_for_site/live

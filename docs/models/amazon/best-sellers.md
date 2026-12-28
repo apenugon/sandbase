@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the `category` value from an Amazon Best Sellers URL. It can be a slug like `electronics` or a nested path.
 - Use `page` to move through the list. It defaults to `1`.
 - `country` defaults to `US`. The response echoes it in `country` and gives the matching `domain`, such as `www.amazon.com`.
-- Use the `asin` values with [Amazon Product Details](/apis/amazon/product-detail) to get more data on a single product.
+- Use the `asin` values with [Amazon Product Details](product-detail.md) to get more data on a single product.
 
 ### Pricing
 

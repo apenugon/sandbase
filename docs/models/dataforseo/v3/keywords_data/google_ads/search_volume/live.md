@@ -200,9 +200,9 @@ Billed at the actual cost of each call, about $0.09 for the request above. Faile
 
 ### Related APIs
 
-- [DataForSEO Google Trends](/apis/dataforseo/v3/keywords_data/google_trends/explore/live): Get Google Trends interest over time for up to 5 keywords by location, language and time range, with weekly values on a 0–100 scale.
-- [DataForSEO Website Screenshot](/apis/dataforseo/v3/on_page/page_screenshot): Capture a full-page or viewport screenshot of any URL in desktop, mobile or tablet view.
-- [DataForSEO Google SERP (Advanced)](/apis/dataforseo/v3/serp/google/organic/live/advanced): Get live Google organic search results for any keyword, location and language, including AI Overviews, featured snippets, People Also Ask and other SERP featur…
+- [DataForSEO Google Trends](../../google_trends/explore/live.md): Get Google Trends interest over time for up to 5 keywords by location, language and time range, with weekly values on a 0–100 scale.
+- [DataForSEO Website Screenshot](../../../on_page/page_screenshot.md): Capture a full-page or viewport screenshot of any URL in desktop, mobile or tablet view.
+- [DataForSEO Google SERP (Advanced)](../../../serp/google/organic/live/advanced.md): Get live Google organic search results for any keyword, location and language, including AI Overviews, featured snippets, People Also Ask and other SERP featur…
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/keywords_data/google_ads/search_volume/live.json`](../../../../../../../catalog/models/dataforseo/v3/keywords_data/google_ads/search_volume/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/keywords_data/google_ads/search_volume/live

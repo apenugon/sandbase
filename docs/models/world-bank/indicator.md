@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The indicator_id must match the pattern ^[A-Za-z0-9._-]+$, such as NY.GDP.MKTP.CD.
 - When an indicator exists in multiple databases (e.g., SP.POP.TOTL), provide source_id matching ^[0-9]{1,5}$ to retrieve the correct database metadata.
-- Once the metadata is confirmed, fetch the actual metric values using the [world-bank/data](/apis/world-bank/data) endpoint.
+- Once the metadata is confirmed, fetch the actual metric values using the [world-bank/data](data.md) endpoint.
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

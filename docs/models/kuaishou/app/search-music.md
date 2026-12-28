@@ -227,7 +227,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `pcursor` empty for the first page. Send the returned `pcursor` value to get the next page.
 - `recoPcursor` returned `no_more` in the sample response.
 - Audio URLs carry a `pkey` query parameter in the link, so use the full URL as returned.
-- For chart-style music lists, see [Kuaishou Music Ranking](/apis/kuaishou/app/music-ranking).
+- For chart-style music lists, see [Kuaishou Music Ranking](music-ranking.md).
 
 ### Pricing
 
@@ -235,9 +235,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/search-music.json`](../../../../catalog/models/kuaishou/app/search-music.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/search-music

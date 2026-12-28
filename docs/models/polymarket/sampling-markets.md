@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `{}` to get the first page. The response has `count`, `limit` and `next_cursor`.
 - To get the next page, copy `next_cursor` from the response into the `next_cursor` request parameter.
-- Use `token_id` with [Polymarket Get order book](/apis/polymarket/book) or [Polymarket Get midpoint price](/apis/polymarket/midpoint) to get live market data for one outcome.
-- For a shorter response per market, use [Polymarket Get sampling simplified markets](/apis/polymarket/sampling-simplified-markets).
+- Use `token_id` with [Polymarket Get order book](book.md) or [Polymarket Get midpoint price](midpoint.md) to get live market data for one outcome.
+- For a shorter response per market, use [Polymarket Get sampling simplified markets](sampling-simplified-markets.md).
 
 ### Pricing
 

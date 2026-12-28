@@ -149,7 +149,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Returns an empty suggestions array when no matching titles correspond to the submitted prefix.
 - Results are capped at a maximum of 10 suggestions per request, with no pagination parameters.
-- Normalized title values from this endpoint can be passed into [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs) or [ziprecruiter/salary](/apis/ziprecruiter/salary).
+- Normalized title values from this endpoint can be passed into [ziprecruiter/search-jobs](search-jobs.md) or [ziprecruiter/salary](salary.md).
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

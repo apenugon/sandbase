@@ -223,8 +223,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `live_id` from the replay items of [WeChat Channels Stream Replay History](/apis/wechat-channels/v2/live-history), or from a live entry or live share.
-- Pass `finder_username` in the `v2_…@finder` format to improve the hit rate. [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username) converts a Channel ID into this value.
+- Get `live_id` from the replay items of [WeChat Channels Stream Replay History](live-history.md), or from a live entry or live share.
+- Pass `finder_username` in the `v2_…@finder` format to improve the hit rate. [WeChat Channels ID to Username](channel-id-to-username.md) converts a Channel ID into this value.
 - `liveId` is a number in the response, while `live_id` is a string in the request.
 - Most fields in the raw response are `null`, `0` or empty strings for this ended session.
 
@@ -234,9 +234,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
-- [WeChat Channels Account Info](/apis/wechat-channels/v2/channel-info): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
-- [WeChat Channels Collection Videos](/apis/wechat-channels/v2/collection-videos): Returns videos contained within a WeChat Channels collection using a collection ID.
+- [WeChat Channels ID to Username](channel-id-to-username.md): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
+- [WeChat Channels Account Info](channel-info.md): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
+- [WeChat Channels Collection Videos](collection-videos.md): Returns videos contained within a WeChat Channels collection using a collection ID.
 
 ---
 Machine-readable: [`catalog/models/wechat-channels/v2/live-detail.json`](../../../../catalog/models/wechat-channels/v2/live-detail.json) · Store page: https://www.sandbase.ai/model/wechat-channels/v2/live-detail

@@ -141,8 +141,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `itemId` as a string. The response returns `item_id` as a number.
 - Use `detail_imgs` when you only need image links. Parse `detail_html` when you also need the order of the images in the description.
-- For other data about the same listing, call [1688 Product Details](/apis/1688/item/detail) with the same ID.
-- If you only have a product link, use [1688 Product Details by URL](/apis/1688/item/detail-by-url).
+- For other data about the same listing, call [1688 Product Details](detail.md) with the same ID.
+- If you only have a product link, use [1688 Product Details by URL](detail-by-url.md).
 
 ### Pricing
 

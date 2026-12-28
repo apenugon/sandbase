@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `cursor` as `0` for the first page. For the next page, pass the `data.cursor` value from the previous response (`30` in the sample) and stop when `has_more` is `false`.
 - `keyword` is the search text. Many accounts can share one `nick_name`, so use `user_id` to tell them apart.
 - Fields such as `monitor_id`, `group_id` and `target_cnt` were `0` and `fans_trends` was `null` in the sample response.
-- For a similar user search with a different response layout, see [Douyin User Search (Search)](/apis/douyin/search/user-search).
+- For a similar user search with a different response layout, see [Douyin User Search (Search)](user-search.md).
 
 ### Pricing
 
@@ -184,9 +184,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/user-search-v2.json`](../../../../catalog/models/douyin/search/user-search-v2.json) · Store page: https://www.sandbase.ai/model/douyin/search/user-search-v2

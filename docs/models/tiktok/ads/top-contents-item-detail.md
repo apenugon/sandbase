@@ -210,7 +210,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `item_id` from the `itemID` values in [TikTok Top contents list](/apis/tiktok/ads/top-contents-list). Use the same `period_end_timestamp` and `country_code` as in that call.
+- Get `item_id` from the `itemID` values in [TikTok Top contents list](top-contents-list.md). Use the same `period_end_timestamp` and `country_code` as in that call.
 - `period_end_timestamp` is a 10-digit Unix timestamp in seconds. Do not pass `0`, because it returns an empty result.
 - Counts and timestamps such as `videoViews`, `followers`, and `createTime` arrive as strings. Rates such as `engagementRate` arrive as numbers.
 - `cookie` is optional.

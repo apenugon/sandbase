@@ -143,8 +143,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Only `objectId` is required. Add `objectNonceId` if you have it, since it can improve lookup accuracy.
-- This API returns title data only. For download links or engagement counts, call [WeChat Channels Video Download URL](/apis/wechat-channels/video-download-url) or [WeChat Channels Video Metrics](/apis/wechat-channels/video-metrics).
-- For fuller video data, use [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail).
+- This API returns title data only. For download links or engagement counts, call [WeChat Channels Video Download URL](video-download-url.md) or [WeChat Channels Video Metrics](video-metrics.md).
+- For fuller video data, use [WeChat Channels Video Detail](v2/video-detail.md).
 
 ### Pricing
 

@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the numeric `id` or `mid` from a post, or the post ID returned by a Weibo search API, as the `id` input.
 - `is_get_long_text` is a string and defaults to `"true"`.
 - The key under `pic_infos` is the image ID, so read `pic_ids` first and then look up each ID.
-- To read replies, call [Weibo Post Comments](/apis/weibo/web-v2/post-comments) next.
+- To read replies, call [Weibo Post Comments](post-comments.md) next.
 
 ### Pricing
 
@@ -181,9 +181,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo Hot Search List](/apis/weibo/web-v2/hot-search-summary): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
-- [Weibo AI Search Content Extension](/apis/weibo/web-v2/ai-related-search): Get content extensions related to keyword (related questions, blogger recommendations, reference posts).
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo Hot Search List](hot-search-summary.md): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
+- [Weibo AI Search Content Extension](ai-related-search.md): Get content extensions related to keyword (related questions, blogger recommendations, reference posts).
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/post-detail.json`](../../../../catalog/models/weibo/web-v2/post-detail.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/post-detail

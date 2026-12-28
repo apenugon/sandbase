@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `buffer` empty on the first call. For later pages, send the `buffer` from the previous response in an `application/x-www-form-urlencoded` form body.
 - In the sample response, `continue_flag` is `false`, which means no further page was reported.
 - Use the full article URL, including the `__biz`, `mid`, `idx` and `sn` query values.
-- For replies under a comment, see [WeChat MP Comment Replies](/apis/wechat-mp/v2/comment-replies).
+- For replies under a comment, see [WeChat MP Comment Replies](v2/comment-replies.md).
 
 ### Pricing
 

@@ -212,8 +212,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Text search and metadata values are returned exclusively in Arabic as published on the source portal.
-- Use [etimad/list-lookups](/apis/etimad/list-lookups) to find valid IDs for `activity_id`, `sub_activity_id`, `agency_code`, `area_ids`, and `tender_type_id`.
-- The `tender_id_string` extracted from results can be passed directly to [etimad/get-tender](/apis/etimad/get-tender) to access comprehensive tender documentation.
+- Use [etimad/list-lookups](list-lookups.md) to find valid IDs for `activity_id`, `sub_activity_id`, `agency_code`, `area_ids`, and `tender_type_id`.
+- The `tender_id_string` extracted from results can be passed directly to [etimad/get-tender](get-tender.md) to access comprehensive tender documentation.
 - Pagination is 1-based using `page`, with `page_size` capped at a maximum of 24 records per request.
 - Data comes from Etimad Tenders and is returned as the source publishes it.
 

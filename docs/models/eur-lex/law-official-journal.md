@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The date parameter must follow the YYYY-MM-DD pattern; queries on weekends, official holidays, or dates without an issue return an empty records array.
 - Pagination is handled via offset and limit parameters, with next_offset indicating whether additional items are available.
-- You can inspect full metadata for retrieved CELEX IDs using [eur-lex/law-act](/apis/eur-lex/law-act) or fetch raw document contents using [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
+- You can inspect full metadata for retrieved CELEX IDs using [eur-lex/law-act](law-act.md) or fetch raw document contents using [eur-lex/law-act-text](law-act-text.md).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

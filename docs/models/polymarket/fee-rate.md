@@ -136,7 +136,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `token_id` is a long numeric string in the sample request. Send it as a string.
-- [Polymarket Get fee rate by path parameter](/apis/polymarket/fee-rate-by-token-id) returns the fee rate with the token ID in the path instead of the request body.
+- [Polymarket Get fee rate by path parameter](fee-rate-by-token-id.md) returns the fee rate with the token ID in the path instead of the request body.
 
 ### Pricing
 

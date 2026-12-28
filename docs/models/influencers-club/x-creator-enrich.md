@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must use a full canonical profile URL (such as https://x.com/username or https://www.twitter.com/username); URL shorteners are not supported.
 - Optional fields such as cross-platform links (e.g., youtube_link, instagram_link) return null when no linked account is discovered.
-- To map out linked social profiles across other networks from an X handle, see [influencers-club/x-connected-socials](/apis/influencers-club/x-connected-socials).
+- To map out linked social profiles across other networks from an X handle, see [influencers-club/x-connected-socials](x-connected-socials.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

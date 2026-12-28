@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `daily` together with `timezone` to get daily values such as `wave_height_max`. Use `timezone` set to `auto` to resolve the zone from the coordinates.
 - Use `forecast_days` (0-8) and `past_days` (0-92) to set the time range, or use `start_date` and `end_date` in `yyyy-mm-dd` format.
 - `cell_selection` defaults to `sea`, so the forecast uses the nearest sea grid cell. Set it to `land` or `nearest` to change this.
-- Set `length_unit` to `imperial` for wave heights in feet. Check `hourly_units` for the unit in each response. For land weather at the same point, call [Open-Meteo Weather Forecast](/apis/open-meteo/forecast).
+- Set `length_unit` to `imperial` for wave heights in feet. Check `hourly_units` for the unit in each response. For land weather at the same point, call [Open-Meteo Weather Forecast](forecast.md).
 
 ### Pricing
 

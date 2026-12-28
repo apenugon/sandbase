@@ -704,8 +704,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the first request with only `keyword`. To get more results, send the same `keyword` with the `after` pagination token.
 - IDs carry a type prefix: `t3_` for posts, `t2_` for users and `t5_` for subreddits.
-- To read the discussion under a post, call [Reddit Post Comments](/apis/reddit/post-comments). For the post itself, call [Reddit Post](/apis/reddit/post).
-- To search for communities instead of posts, use [Reddit Subreddit Search](/apis/reddit/subreddit-search).
+- To read the discussion under a post, call [Reddit Post Comments](post-comments.md). For the post itself, call [Reddit Post](post.md).
+- To search for communities instead of posts, use [Reddit Subreddit Search](subreddit-search.md).
 
 ### Pricing
 

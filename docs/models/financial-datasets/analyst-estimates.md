@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the stock symbol in `ticker`, for example `AAPL`.
 - The sample request used `period` set to `annual`. Rows are ordered by `fiscal_period`, earliest first.
 - Use `limit` to cap the number of rows returned. It is sent as a string, such as `"2"`.
-- For reported results to compare with these estimates, call [Financial Datasets Get Earnings Data](/apis/financial-datasets/earnings) or [Financial Datasets Get Income Statements](/apis/financial-datasets/financials-income-statements).
+- For reported results to compare with these estimates, call [Financial Datasets Get Earnings Data](earnings.md) or [Financial Datasets Get Income Statements](financials-income-statements.md).
 
 ### Pricing
 

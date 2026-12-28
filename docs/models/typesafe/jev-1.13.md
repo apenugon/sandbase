@@ -111,7 +111,7 @@ These points come from TypeSafe's documentation and changelog.
 
 - Existing integrations tuned on Jev 1.13, where you want results that do not shift with a new release. TypeSafe notes that results "can change between Jev releases."
 - Routing, rubric scoring and yes/no checks on text.
-- For new work, or for locating objects in images, use [Jev 1.14](/models/typesafe/jev-1.14).
+- For new work, or for locating objects in images, use [Jev 1.14](jev-1.14.md).
 
 ### Call it
 
@@ -198,7 +198,7 @@ Real response to a Choice, Score and Noul request about the ticket "The mobile a
 
 ### Related models
 
-- [Jev 1.14](/models/typesafe/jev-1.14): the current Jev version, with Box questions and better multilingual support.
+- [Jev 1.14](jev-1.14.md): the current Jev version, with Box questions and better multilingual support.
 
 ---
 Machine-readable: [`catalog/models/typesafe/jev-1.13.json`](../../../catalog/models/typesafe/jev-1.13.json) · Store page: https://www.sandbase.ai/model/typesafe/jev-1.13

@@ -199,9 +199,9 @@ Thinking tokens count as output tokens and are billed at the output price.
 
 ### Related models
 
-- [Claude Opus 5.5](/models/anthropic/claude-opus-5): Anthropic's model for long-running agentic coding and knowledge work.
-- [Claude Sonnet 5](/models/anthropic/claude-sonnet-5): the previous Sonnet model, at the same input and output price.
-- [Claude Haiku 5.5](/models/anthropic/claude-haiku-5.5): Anthropic's fastest tier, for classification, extraction and routing.
+- [Claude Opus 5.5](claude-opus-5.md): Anthropic's model for long-running agentic coding and knowledge work.
+- [Claude Sonnet 5](claude-sonnet-5.md): the previous Sonnet model, at the same input and output price.
+- [Claude Haiku 5.5](claude-haiku-5.5.md): Anthropic's fastest tier, for classification, extraction and routing.
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-sonnet-5.5.json`](../../../catalog/models/anthropic/claude-sonnet-5.5.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-sonnet-5.5

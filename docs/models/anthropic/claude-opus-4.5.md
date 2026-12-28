@@ -200,9 +200,9 @@ Thinking tokens are part of the output count and are billed at the output price.
 
 ### Related models
 
-- [Claude Opus 5.5](/models/anthropic/claude-opus-5.5): Anthropic's named replacement, with a 1M window at $4 / $20
-- [Claude Opus 4.6](/models/anthropic/claude-opus-4.6): the next Opus, which added adaptive thinking and a 1M window
-- [Claude Sonnet 4.5](/models/anthropic/claude-sonnet-4.5): the Sonnet it was compared against at launch
+- [Claude Opus 5.5](claude-opus-5.5.md): Anthropic's named replacement, with a 1M window at $4 / $20
+- [Claude Opus 4.6](claude-opus-4.6.md): the next Opus, which added adaptive thinking and a 1M window
+- [Claude Sonnet 4.5](claude-sonnet-4.5.md): the Sonnet it was compared against at launch
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-opus-4.5.json`](../../../catalog/models/anthropic/claude-opus-4.5.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-opus-4.5

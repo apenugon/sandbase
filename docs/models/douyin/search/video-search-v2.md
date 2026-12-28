@@ -212,9 +212,9 @@ $0.015 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Douyin General Search](/apis/douyin/search/general-search-v1): Search Douyin (Chinese TikTok) from the app's general search tab and get videos with descriptions, authors and play, like, comment and share counts.
-- [Fetch hashtag search V1](/apis/douyin/search/challenge-search-v1): Fetch hashtag/challenge search results from Douyin App.
-- [Fetch hashtag search V2](/apis/douyin/search/challenge-search-v2): Fetch hashtag/challenge search results from Douyin App using V2 API.
+- [Douyin General Search](general-search-v1.md): Search Douyin (Chinese TikTok) from the app's general search tab and get videos with descriptions, authors and play, like, comment and share counts.
+- [Fetch hashtag search V1](challenge-search-v1.md): Fetch hashtag/challenge search results from Douyin App.
+- [Fetch hashtag search V2](challenge-search-v2.md): Fetch hashtag/challenge search results from Douyin App using V2 API.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/video-search-v2.json`](../../../../catalog/models/douyin/search/video-search-v2.json) · Store page: https://www.sandbase.ai/model/douyin/search/video-search-v2

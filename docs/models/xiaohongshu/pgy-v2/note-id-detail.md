@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `noteId` is a 24-character hex string, like `6abccf9c000000000a02609a`. It also appears in `noteLink`.
 - `noteLink` is a full note URL that includes an `xsec_token`.
-- To find note IDs for a creator, call [Xiaohongshu Pugongying Creator Note List](/apis/xiaohongshu/pgy-v2/data-v2-notes-detail).
-- For the creator's own profile, use `userInfo.userId` with [Xiaohongshu Pugongying Creator Profile](/apis/xiaohongshu/pgy-v2/blogger-user-id).
+- To find note IDs for a creator, call [Xiaohongshu Pugongying Creator Note List](data-v2-notes-detail.md).
+- For the creator's own profile, use `userInfo.userId` with [Xiaohongshu Pugongying Creator Profile](blogger-user-id.md).
 
 ### Pricing
 

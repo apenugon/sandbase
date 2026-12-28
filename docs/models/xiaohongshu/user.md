@@ -176,8 +176,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Take `userId` from the profile URL, where it follows `/user/profile/`. You can also paste the full profile URL.
-- To find a user ID by name, call [Xiaohongshu (RED) User Search](/apis/xiaohongshu/app-v2/search-users).
-- To read this user's posts next, call [Xiaohongshu (RED) User Posted Notes](/apis/xiaohongshu/app-v2/user-posted-notes) with the same ID.
+- To find a user ID by name, call [Xiaohongshu (RED) User Search](app-v2/search-users.md).
+- To read this user's posts next, call [Xiaohongshu (RED) User Posted Notes](app-v2/user-posted-notes.md) with the same ID.
 
 ### Pricing
 

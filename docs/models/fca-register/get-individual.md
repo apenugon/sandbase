@@ -193,8 +193,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To look up an individual ID by name or IRN, use [fca-register/search-individuals](/apis/fca-register/search-individuals).
-- Firm details returned in `controlled_functions[].firm_id` can be queried using [fca-register/get-firm](/apis/fca-register/get-firm).
+- To look up an individual ID by name or IRN, use [fca-register/search-individuals](search-individuals.md).
+- Firm details returned in `controlled_functions[].firm_id` can be queried using [fca-register/get-firm](get-firm.md).
 - You can provide either an `individual_id` matching the pattern `^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$` or a full `url` starting with `https://register.fca.org.uk/s/individual?id=`.
 - Dates across functions and history are returned in standard ISO YYYY-MM-DD format.
 - Data comes from FCA Register and is returned as the source publishes it.

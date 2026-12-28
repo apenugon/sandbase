@@ -138,8 +138,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `token_id` is a long numeric string in the sample request. Send it as a string, not a number.
 - A `price` of `0.5` with an empty `side` is the default for a token with no trades. It is not a real trade.
-- To find a token ID from a market, call [Polymarket Get market by slug](/apis/polymarket/markets-slug) or [Polymarket Get market by id](/apis/polymarket/markets-by-id).
-- For current quotes instead of the last trade, call [Polymarket Get midpoint price](/apis/polymarket/midpoint).
+- To find a token ID from a market, call [Polymarket Get market by slug](markets-slug.md) or [Polymarket Get market by id](markets-by-id.md).
+- For current quotes instead of the last trade, call [Polymarket Get midpoint price](midpoint.md).
 
 ### Pricing
 

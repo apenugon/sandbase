@@ -191,13 +191,13 @@ The prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase A
 
 These SandBase API models take one mode each:
 
-- [Grok Imagine Image 2.0 Text to Image](/models/x-ai/grok-imagine-image/2.0/text-to-image)
-- [Grok Imagine Image 2.0 Edit](/models/x-ai/grok-imagine-image/2.0/edit)
+- [Grok Imagine Image 2.0 Text to Image](grok-imagine-image/2.0/text-to-image.md)
+- [Grok Imagine Image 2.0 Edit](grok-imagine-image/2.0/edit.md)
 
 ### Learn more
 
 - [xAI image generation guide](https://docs.x.ai/docs/guides/image-generations): the official request and response reference for the xAI API.
-- [Grok Imagine Image (previous version)](/models/x-ai/grok-imagine-image): $0.02 per image.
+- [Grok Imagine Image (previous version)](grok-imagine-image.md): $0.02 per image.
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-image-2.0.json`](../../../catalog/models/x-ai/grok-imagine-image-2.0.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-image-2.0

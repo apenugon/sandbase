@@ -136,7 +136,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Virtual market categories like CC (crypto), FOREX, MONEY, GBOND, and EUFUND have empty or 'Unknown' country fields.
 - This endpoint does not paginate and returns all supported exchanges in a single array.
-- To retrieve all securities listed on an individual exchange, pass the exchange's Code to [eodhd/exchanges-symbols](/apis/eodhd/exchanges-symbols).
+- To retrieve all securities listed on an individual exchange, pass the exchange's Code to [eodhd/exchanges-symbols](exchanges-symbols.md).
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

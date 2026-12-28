@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `start_date` and `end_date` as `YYYY-MM`. The `data[].date` values come back as `YYYY-MM-01`.
 - Set `web_source` to `desktop`, `mobile_web` or `total`. The example response used `total`.
 - `country` accepts only `ww` (worldwide) and `granularity` accepts only `monthly`.
-- To see which keywords drive the paid traffic, call [Similarweb Website Keywords](/apis/similarweb/search-website-keywords). For the ad networks involved, call [Similarweb Ad Networks](/apis/similarweb/ad-networks).
+- To see which keywords drive the paid traffic, call Similarweb Website Keywords. For the ad networks involved, call Similarweb Ad Networks.
 
 ### Pricing
 

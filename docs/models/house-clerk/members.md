@@ -194,7 +194,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `state` parameter requires a two-letter case-insensitive postal code matching `^[A-Za-z]{2}$`.
-- When looking up detailed information for a single representative by Bioguide ID, use the [house-clerk/member](/apis/house-clerk/member) endpoint.
+- When looking up detailed information for a single representative by Bioguide ID, use the [house-clerk/member](member.md) endpoint.
 - Vacant seats are reported separately in the `vacancies` list rather than within the `members` array.
 - Data comes from House Clerk and is returned as the source publishes it.
 

@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - When neither `source_id` nor `topic_id` is supplied, the API defaults to source 2 (World Development Indicators).
 - Pagination is 1-based; pass the returned `next_page` value into `page` to retrieve subsequent records alongside the configured `per_page` size.
 - Keyword matching with `query` requires every whitespace-separated word to be present in the indicator ID or name (case-insensitive).
-- Topic identifiers can be discovered using [world-bank/reference](/apis/world-bank/reference), while full details for a chosen metric can be retrieved via [world-bank/indicator](/apis/world-bank/indicator).
+- Topic identifiers can be discovered using [world-bank/reference](reference.md), while full details for a chosen metric can be retrieved via [world-bank/indicator](indicator.md).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

@@ -100,7 +100,7 @@ This API returns detailed structure and metadata for a single Statistics Canada 
 
 ### Use cases
 
-- Inspect available dimensions and member IDs to build query filters for [statcan/table-data](/apis/statcan/table-data).
+- Inspect available dimensions and member IDs to build query filters for [statcan/table-data](table-data.md).
 - Resolve a table URL copied from the Statistics Canada website into standardized IDs and metadata.
 - Verify the temporal coverage, update frequency, and archive status of a specific statistical cube.
 - Search for specific geographic regions or product categories within large dimension member hierarchies.

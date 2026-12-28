@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must include exactly one of universe_id, place_id, or url.
 - Pagination defaults to 50 records per request and can be adjusted with limit up to 100.
-- To find an experience's place ID or universe ID from a query, use [roblox/search](/apis/roblox/search) or view general stats with [roblox/experience](/apis/roblox/experience).
+- To find an experience's place ID or universe ID from a query, use [roblox/search](search.md) or view general stats with [roblox/experience](experience.md).
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

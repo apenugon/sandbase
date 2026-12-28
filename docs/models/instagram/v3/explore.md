@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Omit `max_id` on the first request. For later pages, pass a cursor from the previous response as `max_id`, and check `more_available` first.
 - Each clips entry also has its own `max_id` string, separate from the page-level cursor.
-- For a feed of reels only, see [Instagram Recommended Reels Feed](/apis/instagram/v3/recommended-reels).
+- For a feed of reels only, see [Instagram Recommended Reels Feed](recommended-reels.md).
 
 ### Pricing
 
@@ -200,9 +200,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Shortcode Extractor](/apis/instagram/v3/extract-shortcode): Extracts and returns the unique shortcode identifier from an Instagram post, reel, or TV URL.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Shortcode Extractor](extract-shortcode.md): Extracts and returns the unique shortcode identifier from an Instagram post, reel, or TV URL.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/explore.json`](../../../../catalog/models/instagram/v3/explore.json) · Store page: https://www.sandbase.ai/model/instagram/v3/explore

@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Category URLs must follow the format `.../cat/{category-name-id}/` with no query parameters or hash fragments.
 - Results are limited to the initial page of category results; pagination parameters and sorting filters are not supported.
-- Detailed product attributes like stock or materials are omitted, but product URLs can be resolved using [ikea/variants](/apis/ikea/variants) or [ikea/availability](/apis/ikea/availability).
+- Detailed product attributes like stock or materials are omitted, but product URLs can be resolved using [ikea/variants](variants.md) or [ikea/availability](availability.md).
 - Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing

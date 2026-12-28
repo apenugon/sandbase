@@ -238,7 +238,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You can identify the item using either id (URL slug or UUID) or url (the full product URL).
 - Supported country parameter values include US (prices in USD) and GB (prices in GBP).
-- Use [stockx/search-products](/apis/stockx/search-products) or [stockx/browse-products](/apis/stockx/browse-products) to discover product slugs, and use the returned variants[].id values with [stockx/get-sales](/apis/stockx/get-sales) or [stockx/get-price-levels](/apis/stockx/get-price-levels).
+- Use [stockx/search-products](search-products.md) or [stockx/browse-products](browse-products.md) to discover product slugs, and use the returned variants[].id values with [stockx/get-sales](get-sales.md) or [stockx/get-price-levels](get-price-levels.md).
 - Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing

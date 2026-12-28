@@ -174,8 +174,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The API returns a maximum of 10 results per query and does not support pagination offsets or cursors.
-- To narrow broad search results, pass a `collection_id` obtained from `collection_facets` or via [claude-help/list-collections](/apis/claude-help/list-collections).
-- Article contents can be retrieved in full by passing the `article_id` or `url` to [claude-help/get-article](/apis/claude-help/get-article).
+- To narrow broad search results, pass a `collection_id` obtained from `collection_facets` or via [claude-help/list-collections](list-collections.md).
+- Article contents can be retrieved in full by passing the `article_id` or `url` to [claude-help/get-article](get-article.md).
 - Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing

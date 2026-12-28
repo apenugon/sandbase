@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is controlled using the `page` parameter, supporting values from 1 to 20.
 - Pass keywords directly via the `query` field exactly as entered in the Amazon.com.br search bar.
-- Use the extracted `asin` to retrieve detailed item data using [amazon-br/product](/apis/amazon-br/product) or view seller listings via [amazon-br/offer](/apis/amazon-br/offer).
+- Use the extracted `asin` to retrieve detailed item data using [amazon-br/product](product.md) or view seller listings via [amazon-br/offer](offer.md).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

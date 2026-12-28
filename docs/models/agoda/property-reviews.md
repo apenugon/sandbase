@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - When `provider_id` is omitted, the API interleaves reviews across all available sources, returning up to `page_size` items per provider.
 - Pass `provider_id` set to `332` to restrict review results exclusively to Agoda-verified guests.
-- Properties can be located using the [agoda/search](/apis/agoda/search) or [agoda/suggest](/apis/agoda/suggest) endpoints to obtain the required numerical `property_id`.
+- Properties can be located using the [agoda/search](search.md) or [agoda/suggest](suggest.md) endpoints to obtain the required numerical `property_id`.
 - Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing

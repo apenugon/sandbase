@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The search radius defaults to 500 meters and accepts values between 1 and 2000 meters.
 - If no matching places exist within the radius, the endpoint returns a not_found response.
 - Multiple categories can be supplied as comma-separated values, matching against primary, basic, and alternate category taxonomies.
-- To search within rectangular map bounds instead of a radial distance, use [overture-maps/places-in-bbox](/apis/overture-maps/places-in-bbox).
+- To search within rectangular map bounds instead of a radial distance, use [overture-maps/places-in-bbox](places-in-bbox.md).
 - Data comes from Overture Maps and is returned as the source publishes it.
 
 ### Pricing

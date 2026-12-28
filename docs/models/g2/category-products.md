@@ -160,9 +160,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get valid `category_slug` values from [G2 Categories](/apis/g2/categories).
+- Get valid `category_slug` values from [G2 Categories](categories.md).
 - Increase `page` to read more products in the same category. The response echoes the current page in `data.page`.
-- Pass a product `slug` to [G2 Product Overview](/apis/g2/product-overview) for details or to [G2 Product Reviews](/apis/g2/product-reviews) for individual reviews.
+- Pass a product `slug` to [G2 Product Overview](product-overview.md) for details or to [G2 Product Reviews](product-reviews.md) for individual reviews.
 
 ### Pricing
 

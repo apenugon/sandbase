@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `page` to move through results. The response returns the current page as a string in `data.page`.
 - Keywords can be skills, places or topics, such as `Solidity`, `London`, `Bitcoin`, `frontend` or `Rust`.
 - Results can include roles that are not engineering jobs, so check `title` before you use a listing.
-- Pass the `job_id` or `url` to [Web3.career Job Detail](/apis/web3-career/job-detail) to get more about a single job.
+- Pass the `job_id` or `url` to [Web3.career Job Detail](job-detail.md) to get more about a single job.
 
 ### Pricing
 

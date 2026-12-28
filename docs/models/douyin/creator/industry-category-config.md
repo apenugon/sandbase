@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - No parameters are needed. Send `{}` as the request body.
 - The first item in every list has `key` set to `-1` and label `全部` (all). Skip it if you only want real categories.
 - The `key` type is mixed. The `-1` entry is a string, and the other entries are numbers. Compare keys as strings to be safe.
-- To look up a subcategory list, use the top-level `key` as the property name in `data.industry_subcategories`. For content topics rather than industries, call [Douyin Content Categories](/apis/douyin/creator/creator-content-category).
+- To look up a subcategory list, use the top-level `key` as the property name in `data.industry_subcategories`. For content topics rather than industries, call [Douyin Content Categories](creator-content-category.md).
 
 ### Pricing
 
@@ -217,9 +217,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/industry-category-config.json`](../../../../catalog/models/douyin/creator/industry-category-config.json) · Store page: https://www.sandbase.ai/model/douyin/creator/industry-category-config

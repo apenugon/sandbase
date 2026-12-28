@@ -199,9 +199,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen3.6 27B](/models/alibaba/qwen3.6-27b): a later dense open model with stronger coding scores
-- [Qwen3.8 27B](/models/alibaba/qwen3.8-27b): the current Qwen3.8 dense open model
-- [Qwen3 VL 30B A3B Instruct](/models/alibaba/qwen3-vl-30b-a3b-instruct): the previous-generation 3B-active vision MoE without thinking mode
+- [Qwen3.6 27B](qwen3.6-27b.md): a later dense open model with stronger coding scores
+- [Qwen3.8 27B](qwen3.8-27b.md): the current Qwen3.8 dense open model
+- [Qwen3 VL 30B A3B Instruct](qwen3-vl-30b-a3b-instruct.md): the previous-generation 3B-active vision MoE without thinking mode
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3.5-35b-a3b.json`](../../../catalog/models/alibaba/qwen3.5-35b-a3b.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3.5-35b-a3b

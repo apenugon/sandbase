@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the `url` from the video page. Shorts URLs (youtube.com/shorts/...) and youtu.be links also work.
 - To page through comments, send `data.nextCursor` from the last response as `cursor`, with the same `url` and `order`.
 - Use `order` with `top` or `newest` to choose the sort.
-- To read the replies under a comment, call [YouTube Comment Replies](/apis/youtube/comment-replies). For video metadata, call [YouTube Video Details](/apis/youtube/video-detail).
+- To read the replies under a comment, call [YouTube Comment Replies](comment-replies.md). For video metadata, call [YouTube Video Details](video-detail.md).
 
 ### Pricing
 

@@ -183,8 +183,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `pageNum` to move through results. The sample response shows `pageSize` of `10`.
 - `pageInfoDto.totalPage` returned `0` in the sample even though `total` was `100`, so rely on `total` and `pageSize` to work out the page count.
-- Take `noteList[].noteInfo.noteId` to [Xiaohongshu Pugongying Note Details](/apis/xiaohongshu/pgy-v2/note-id-detail) for a single note.
-- Take `noteList[].userInfo.userId` to [Xiaohongshu Pugongying Creator Profile](/apis/xiaohongshu/pgy-v2/blogger-user-id) to look at the author.
+- Take `noteList[].noteInfo.noteId` to [Xiaohongshu Pugongying Note Details](note-id-detail.md) for a single note.
+- Take `noteList[].userInfo.userId` to [Xiaohongshu Pugongying Creator Profile](blogger-user-id.md) to look at the author.
 
 ### Pricing
 

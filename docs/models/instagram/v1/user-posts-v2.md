@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send the cursor from `page_info.end_cursor` as `end_cursor` to get the next page. Omit `end_cursor` on the first call.
 - Stop paging when `has_next_page` is `false`.
 - Set `count` from 1 to 50. The default is 12.
-- The `count` field under `edge_owner_to_timeline_media` was `null` in this response, so do not rely on it as a post total. To get a `user_id` from a handle, call [Instagram User Info by Username](/apis/instagram/v1/user-info-by-username).
+- The `count` field under `edge_owner_to_timeline_media` was `null` in this response, so do not rely on it as a post total. To get a `user_id` from a handle, call [Instagram User Info by Username](user-info-by-username.md).
 
 ### Pricing
 
@@ -199,9 +199,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/user-posts-v2.json`](../../../../catalog/models/instagram/v1/user-posts-v2.json) · Store page: https://www.sandbase.ai/model/instagram/v1/user-posts-v2

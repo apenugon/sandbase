@@ -230,7 +230,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Both `since` and `until` require `YYYY-MM-DD` date formatting; if `until` is omitted, it defaults to the `since` date.
 - Pagination uses the opaque `continuation` cursor, which pins the index publication state; if publication updates mid-run, requests return an `invalid_input` error with code `publication_changed`.
 - Amendments arrive as new accession entries with form types like `SCHEDULE 13D/A` rather than updates to prior records.
-- For bulk queries covering a specific entity or issuer across time rather than an append feed, use [sec-edgar/ownership-13d13g-list](/apis/sec-edgar/ownership-13d13g-list).
+- For bulk queries covering a specific entity or issuer across time rather than an append feed, use [sec-edgar/ownership-13d13g-list](ownership-13d13g-list.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

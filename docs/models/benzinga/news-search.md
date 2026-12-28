@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Single-day queries accept 'yyyy-mm-dd' format in the date parameter, while time-based synchronization requires UTC Unix timestamps in updatedSince or publishedSince.
 - Pagination uses page (offset from 0 to 100,000) and pageSize (maximum 100 stories per call).
 - Filter parameters such as tickers, isin, and cusips accept comma-separated strings of up to 50 identifiers per request.
-- For structured analyst recommendations and upgrades instead of news text, query [benzinga/calendar-ratings](/apis/benzinga/calendar-ratings).
+- For structured analyst recommendations and upgrades instead of news text, query [benzinga/calendar-ratings](calendar-ratings.md).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

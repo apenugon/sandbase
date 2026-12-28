@@ -200,9 +200,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen3.8 Max](/models/alibaba/qwen3.8-max): the floating alias for the same model family, which Alibaba can update
-- [Qwen4 Max](/models/alibaba/qwen4-max): the newer flagship generation with fewer active parameters
-- [Qwen3.8 Max Prime](/models/alibaba/qwen3.8-max-prime): a separate higher-speed listing of Qwen3.8 Max on SandBase
+- [Qwen3.8 Max](qwen3.8-max.md): the floating alias for the same model family, which Alibaba can update
+- [Qwen4 Max](qwen4-max.md): the newer flagship generation with fewer active parameters
+- [Qwen3.8 Max Prime](qwen3.8-max-prime.md): a separate higher-speed listing of Qwen3.8 Max on SandBase
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3.8-max-0902.json`](../../../catalog/models/alibaba/qwen3.8-max-0902.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3.8-max-0902

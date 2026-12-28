@@ -191,9 +191,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Coordinates must be supplied in standard WGS84 decimal degrees using the `lat` and `long` parameters.
-- If you only have a street address, convert it to coordinates first using [ballotpedia/geocode-address](/apis/ballotpedia/geocode-address).
+- If you only have a street address, convert it to coordinates first using [ballotpedia/geocode-address](geocode-address.md).
 - Setting `include_historical` to true returns every election and boundary layout active since 2022, which significantly increases response payload size.
-- To retrieve the current representatives for the returned area rather than upcoming district races, use [ballotpedia/officeholders-for-coordinate](/apis/ballotpedia/officeholders-for-coordinate).
+- To retrieve the current representatives for the returned area rather than upcoming district races, use [ballotpedia/officeholders-for-coordinate](officeholders-for-coordinate.md).
 - Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing

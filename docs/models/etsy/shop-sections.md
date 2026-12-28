@@ -144,7 +144,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The required numeric shop_id can be obtained from the shop metadata via the [etsy/listing](/apis/etsy/listing) API.
+- The required numeric shop_id can be obtained from the shop metadata via the [etsy/listing](listing.md) API.
 - An empty sections array indicates that the seller has not configured any custom shop categories.
 - This endpoint provides section-level counts and structure only; listing enumeration per section is not supported.
 - Data comes from Etsy and is returned as the source publishes it.

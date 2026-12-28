@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Every value inside `service_options` is a string that holds JSON. Parse it again to read the options.
 - `platform_source` takes `1` for Douyin or `2` for Toutiao. `task_category` takes `1` for Douyin video, `6` for Douyin live or `11` for Toutiao article.
-- Use the option codes as filter values when you search creators with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v2/search-creator).
+- Use the option codes as filter values when you search creators with [Douyin Xingtu Creator Search](search-creator.md).
 
 ### Pricing
 

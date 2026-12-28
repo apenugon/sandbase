@@ -464,9 +464,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take the item ID from a 1688 product link. If you only have a URL, call [1688 Product Details by URL](/apis/1688/item/detail-by-url).
+- Take the item ID from a 1688 product link. If you only have a URL, call [1688 Product Details by URL](detail-by-url.md).
 - Many text values are in Chinese. Some descriptions contain HTML tags such as `<span>`.
-- For the long description images, call [1688 Product Description Images](/apis/1688/item/description-images). For shipping costs to an address, call [1688 Product Shipping Fee](/apis/1688/item/shipping).
+- For the long description images, call [1688 Product Description Images](description-images.md). For shipping costs to an address, call [1688 Product Shipping Fee](shipping.md).
 
 ### Pricing
 

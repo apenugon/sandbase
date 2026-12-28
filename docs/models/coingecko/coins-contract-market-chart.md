@@ -92,11 +92,11 @@ Same call via the path form: `POST /v1/api/coingecko/coins-contract-market-chart
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Asset platform ID. *refers to [`/asset_platforms`](/reference/asset-platforms-list). default `"ethereum"` |
+| `id` | string | yes | Asset platform ID. *refers to `/asset_platforms`. default `"ethereum"` |
 | `days` | string | yes | Data up to number of days ago. You may use any integer or `max` for number of days. default `"1"` |
 | `interval` | string |  | Data interval, leave empty for auto granularity. one of: `1m`, `5m`, `hourly`, `daily` |
 | `precision` | string |  | Decimal place for currency price value. one of: `full`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` … |
-| `vs_currency` | string | yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). default `"usd"` |
+| `vs_currency` | string | yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). default `"usd"` |
 | `contract_address` | string | yes | The contract address of token. default `"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"` |
 
 ## Details
@@ -127,8 +127,8 @@ The result is returned in `outputs[0].data`.
 |---|---|---|---|
 | `contract_address` | string | Yes | The contract address of token. |
 | `days` | string | Yes | Data up to number of days ago. You may use any integer or `max` for number of days. |
-| `id` | string | Yes | Asset platform ID. *refers to [`/asset_platforms`](/reference/asset-platforms-list). |
-| `vs_currency` | string | Yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). |
+| `id` | string | Yes | Asset platform ID. *refers to `/asset_platforms`. |
+| `vs_currency` | string | Yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). |
 | `interval` | string | No | Data interval, leave empty for auto granularity. |
 | `precision` | string | No | Decimal place for currency price value. |
 
@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `id` to an asset platform ID such as `ethereum`. The `contract_address` must be a token on that platform.
 - Set `interval` to `1m`, `5m`, `hourly` or `daily`, or leave it empty for automatic granularity. In the sample call, points are 5 minutes apart.
 - Use `precision` to set the decimal places of the price values.
-- To chart a custom start and end date, call [CoinGecko Coin Historical Chart Data within Time Range by Token Address](/apis/coingecko/coins-contract-market-chart-range). For coins by CoinGecko ID, use [CoinGecko Coin Historical Chart Data by ID](/apis/coingecko/coins-market-chart).
+- To chart a custom start and end date, call [CoinGecko Coin Historical Chart Data within Time Range by Token Address](coins-contract-market-chart-range.md). For coins by CoinGecko ID, use [CoinGecko Coin Historical Chart Data by ID](coins-market-chart.md).
 
 ### Pricing
 

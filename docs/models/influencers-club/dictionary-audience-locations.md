@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is handled manually via the numeric 'offset' query parameter.
 - The 'search' parameter accepts plain text strings to filter locations by name.
 - An empty JSON object can be submitted in the request to fetch the default initial list of audience locations.
-- For creator-specific geographic filters rather than audience demographics, see [influencers-club/dictionary-locations](/apis/influencers-club/dictionary-locations).
+- For creator-specific geographic filters rather than audience demographics, see [influencers-club/dictionary-locations](dictionary-locations.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

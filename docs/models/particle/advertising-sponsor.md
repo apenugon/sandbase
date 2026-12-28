@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `id` parameter accepts a sponsor ID, company slug, domain, or company ID; passing a company reference aggregates stats across all sponsors mapped to it.
 - The `since` and `until` parameters accept ISO 8601 date strings or date-times, with bare dates covering the entire UTC day.
-- To find the specific podcast shows where a sponsor runs campaigns, query [particle/advertising-sponsor-shows](/apis/particle/advertising-sponsor-shows).
+- To find the specific podcast shows where a sponsor runs campaigns, query [particle/advertising-sponsor-shows](advertising-sponsor-shows.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must supply exactly one of `board_token` (a 1 to 100 character alphanumeric slug) or `url` (a supported Greenhouse board web address, including EU-hosted variants).
 - `board_token` matching is case-insensitive.
-- After confirming a board's existence, list its current open roles using [greenhouse/jobs](/apis/greenhouse/jobs) or query specific positions with [greenhouse/search](/apis/greenhouse/search).
+- After confirming a board's existence, list its current open roles using [greenhouse/jobs](jobs.md) or query specific positions with [greenhouse/search](search.md).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

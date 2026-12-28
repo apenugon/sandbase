@@ -222,7 +222,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Every array in `data.financialData` lines up by index with `data.financialData.datekey`. Read the same index across arrays to get one period.
 - Some values can be `null`, for example `interestExpense` and `interestIncome` in the current periods.
 - The `period` field is `annual` in this response. `data.details.fiscalYear` gives the company fiscal year range, such as `October - September`.
-- To find a valid ticker, use [StockAnalysis Search Stocks](/apis/stockanalysis/search-stocks) or [StockAnalysis Stock List](/apis/stockanalysis/stock-list).
+- To find a valid ticker, use [StockAnalysis Search Stocks](search-stocks.md) or [StockAnalysis Stock List](stock-list.md).
 
 ### Pricing
 

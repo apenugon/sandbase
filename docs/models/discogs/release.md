@@ -265,9 +265,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Requires a valid release ID string passed in the release_id request parameter, which can be discovered via [discogs/search](/apis/discogs/search).
+- Requires a valid release ID string passed in the release_id request parameter, which can be discovered via [discogs/search](search.md).
 - Release dates may contain partial or approximate values, such as zeroed-out days or months (e.g., '1987-07-00').
-- To look up the overarching master release that links all pressing variants together, see [discogs/master](/apis/discogs/master).
+- To look up the overarching master release that links all pressing variants together, see [discogs/master](master.md).
 - Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing

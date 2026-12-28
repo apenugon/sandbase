@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the shop homepage URL as `shopUrl`. The example uses a `memberId` query value in a `winport.m.1688.com` URL.
 - Increase `page` while `has_next_page` is `true` to read the full list. The returned count per page may differ from `pageSize`.
 - The response echoes the chosen sort order in `sort`. Use `sales` for best sellers or `time_down` for newest listings.
-- To get category IDs for the `cat` filter, call [1688 Shop Categories](/apis/1688/shop/categories). To read one product in full, call [1688 Product Details](/apis/1688/item/detail) with `item_id`.
+- To get category IDs for the `cat` filter, call [1688 Shop Categories](categories.md). To read one product in full, call [1688 Product Details](../item/detail.md) with `item_id`.
 
 ### Pricing
 

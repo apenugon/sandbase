@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Position values are reported in whole USD for filings submitted on or after 2023-01-03, while filings submitted prior to that date report values rounded to thousands of USD.
 - Pagination is controlled using the `limit` and `offset` request parameters, with `has_more` indicating if additional positions exist.
 - By default, the endpoint returns the latest Form 13F-HR, but specific filings can be selected by passing a `report_date` (YYYY-MM-DD) or an `accession_number`.
-- To look up related filing metadata or primary document URLs for a filer, refer to [sec-edgar/filings](/apis/sec-edgar/filings).
+- To look up related filing metadata or primary document URLs for a filer, refer to [sec-edgar/filings](filings.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

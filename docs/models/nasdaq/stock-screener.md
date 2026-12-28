@@ -232,7 +232,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Prices, changes, and market cap come back as formatted strings. Remove `$`, `,` and `%` before you do math.
 - Use `totalrecords` with `limit` and `offset` to work out how many pages exist.
 - The `filters` object also lists `country`, `sector`, `region`, `recommendation`, and `exsubcategory` options. The request parameters for this API only accept `exchange`, `market_cap`, `limit`, and `offset`.
-- Pass a `symbol` from the rows to [Nasdaq Stock Quote](/apis/nasdaq/stock-quote) for a detailed quote, or to [Nasdaq Stock Financials](/apis/nasdaq/stock-financials) for company financials.
+- Pass a `symbol` from the rows to [Nasdaq Stock Quote](stock-quote.md) for a detailed quote, or to [Nasdaq Stock Financials](stock-financials.md) for company financials.
 
 ### Pricing
 

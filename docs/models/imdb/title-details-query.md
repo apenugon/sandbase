@@ -295,7 +295,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The list sections `akas`, `alternateVersions` and `filmingLocations` each return `total`, `pageInfo.hasNextPage` and `pageInfo.endCursor`. The response shows only the first page of each.
 - Set `languageCountry` to one of `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US` or `es_MX`. The default is `en_US`.
-- For plot text, call [IMDb Plot Summary](/apis/imdb/title-plot-query). For cast and crew, call [IMDb Top Cast and Crew](/apis/imdb/title-top-cast-and-crew).
+- For plot text, call [IMDb Plot Summary](title-plot-query.md). For cast and crew, call [IMDb Top Cast and Crew](title-top-cast-and-crew.md).
 
 ### Pricing
 

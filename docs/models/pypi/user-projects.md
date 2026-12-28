@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `username` parameter accepts characters matching the regex pattern `^[A-Za-z0-9._-]+$`.
 - PyPI returns an empty list for unknown usernames instead of a 404 status code, meaning non-existent users will return a count of zero.
-- To retrieve release information and package details for any discovered package, see [pypi/project](/apis/pypi/project).
+- To retrieve release information and package details for any discovered package, see [pypi/project](project.md).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

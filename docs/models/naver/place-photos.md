@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To request subsequent pages, pass the value of the 'next' field into the 'continuation' parameter while keeping 'place_id', 'business_type', and 'sections' identical.
 - The 'sections' parameter can be customized to query specific subsets, such as business photos ('biz') or review media ('placeReview').
-- To retrieve written text and ratings alongside user review photos, pair this endpoint with [naver/place-visitor-reviews](/apis/naver/place-visitor-reviews).
+- To retrieve written text and ratings alongside user review photos, pair this endpoint with [naver/place-visitor-reviews](place-visitor-reviews.md).
 - Data comes from Naver Place and is returned as the source publishes it.
 
 ### Pricing

@@ -334,8 +334,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request takes no parameters. Send an empty JSON object `{}`.
-- The list of brief cards in `items` is trimmed to layout data here. For ranked hot search topics, call [Weibo Hot Search Rankings](/apis/weibo/app/hot-search) next.
-- To browse hot search groups, use [Weibo Hot Search Categories](/apis/weibo/app/hot-search-categories).
+- The list of brief cards in `items` is trimmed to layout data here. For ranked hot search topics, call [Weibo Hot Search Rankings](hot-search.md) next.
+- To browse hot search groups, use [Weibo Hot Search Categories](hot-search-categories.md).
 
 ### Pricing
 

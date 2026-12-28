@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - All values in each item are strings, including numbers and percentages. Parse them before you sort or sum.
 - `Reporting Date` is the filing date of the position, in the format `11/3/2026`.
-- To find a ticker first, call [MarketBeat Search Stocks](/apis/marketbeat/search-stocks).
-- For insider activity on the same stock, call [MarketBeat Insider Trades](/apis/marketbeat/insider-trades).
+- To find a ticker first, call [MarketBeat Search Stocks](search-stocks.md).
+- For insider activity on the same stock, call [MarketBeat Insider Trades](insider-trades.md).
 
 ### Pricing
 

@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `url` as a plain string. You do not need to URL encode it.
 - Set `body` only for POST requests. Leave it out for GET requests.
 - Send the returned `user_agent` with your signed request so the headers match the signature.
-- For single-token needs, see [TikTok Web X-Gnarly Signature](/apis/tiktok/web/generate-xgnarly) or [TikTok Web X-Bogus Signature](/apis/tiktok/web/generate-xbogus).
+- For single-token needs, see [TikTok Web X-Gnarly Signature](generate-xgnarly.md) or [TikTok Web X-Bogus Signature](generate-xbogus.md).
 
 ### Pricing
 
@@ -163,9 +163,9 @@ $0.005 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/generate-xgnarly-and-xbogus.json`](../../../../catalog/models/tiktok/web/generate-xgnarly-and-xbogus.json) · Store page: https://www.sandbase.ai/model/tiktok/web/generate-xgnarly-and-xbogus

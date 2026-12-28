@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The id field accepts a company domain (like nvidia.com), slug (like nvidia), or internal identifier.
 - Omitting the limit parameter returns all known links; when paginating, pass the cursor string from the previous response along with the original filters.
-- To perform the reverse lookup from an external identifier or handle to a company record, use [particle/entities-lookup](/apis/particle/entities-lookup).
+- To perform the reverse lookup from an external identifier or handle to a company record, use [particle/entities-lookup](entities-lookup.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `file_number` parameter must be numeric digits only, matching the pattern `^[0-9]{1,10}$`.
 - If no matching registration is found for the given file number, the request fails with a `not_found` error.
 - This endpoint returns public entity and agent details only; it does not include franchise tax records or certified filing histories.
-- If you do not know the file number, look up the entity by name using [delaware-corps/search](/apis/delaware-corps/search).
+- If you do not know the file number, look up the entity by name using [delaware-corps/search](search.md).
 - Data comes from Delaware Corporations and is returned as the source publishes it.
 
 ### Pricing

@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Supported `granularity` values in seconds are 60 (1m), 300 (5m), 900 (15m), 3600 (1h), 21600 (6h), and 86400 (1d).
 - Timestamps for `start` and `end` must be RFC 3339 date-time strings (e.g. `2026-07-24T00:00:00Z`) or UTC dates (`YYYY-MM-DD`).
 - Buckets without trading activity are omitted, so illiquid pairs may return fewer candle rows than the duration between `start` and `end` implies.
-- Valid trading pair identifiers for `product_id` can be retrieved using [coinbase-exchange/list-products](/apis/coinbase-exchange/list-products).
+- Valid trading pair identifiers for `product_id` can be retrieved using [coinbase-exchange/list-products](list-products.md).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

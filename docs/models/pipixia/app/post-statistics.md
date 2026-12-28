@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Get `cell_id` from the post share link. It is the same as the video ID.
 - `bury_count` returns `-1` in the sample, which means no usable value was returned.
 - The response holds one object inside `data.data`, so read the first item of the list.
-- To get the post's text, media and author, call [Pipixia Post Detail](/apis/pipixia/app/post-detail). To read its comments, call [Pipixia Post Comments](/apis/pipixia/app/post-comment-list).
+- To get the post's text, media and author, call [Pipixia Post Detail](post-detail.md). To read its comments, call [Pipixia Post Comments](post-comment-list.md).
 
 ### Pricing
 
@@ -187,9 +187,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/post-statistics.json`](../../../../catalog/models/pipixia/app/post-statistics.json) · Store page: https://www.sandbase.ai/model/pipixia/app/post-statistics

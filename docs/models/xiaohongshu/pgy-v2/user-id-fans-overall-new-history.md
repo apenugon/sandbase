@@ -151,8 +151,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `dateType` as `DAY_30` (default) or `DAY_90` to change the window.
 - Set `increaseType` to `FANS_TOTAL` (default) for total followers or `FANS_INCREASE` for new-follower growth.
-- Get the `userId` from [Xiaohongshu Pugongying Creator Search](/apis/xiaohongshu/pgy-v2/blogger-v2). It is a 24-character hex string.
-- For a one-call snapshot of follower stats, use [Xiaohongshu Pugongying Follower Summary](/apis/xiaohongshu/pgy-v2/data-v3-fans-summary).
+- Get the `userId` from [Xiaohongshu Pugongying Creator Search](blogger-v2.md). It is a 24-character hex string.
+- For a one-call snapshot of follower stats, use [Xiaohongshu Pugongying Follower Summary](data-v3-fans-summary.md).
 
 ### Pricing
 

@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `query` as free text. Optional inputs are `max_num_results` (1 to 100), `as_ylo` and `as_yhi` (years from 1900 to 2030).
 - The `snippet` key is missing from some results, so check for it before reading it.
-- For other search styles, see [Scholar Search (Google Scholar)](/apis/scholar/search-scholar) or [Scholar Web Search](/apis/scholar/search-web).
+- For other search styles, see [Scholar Search (Google Scholar)](search-scholar.md) or [Scholar Web Search](search-web.md).
 
 ### Pricing
 

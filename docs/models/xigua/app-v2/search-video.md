@@ -297,7 +297,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, pass `offset` as `0`. For the next page, pass the `offset` value from the previous response (10 in this example).
 - Keep requesting while `has_more` is `true`.
 - `min_duration` and `max_duration` are in seconds.
-- To get more detail on a video, pass its `group_id` to [Xigua Single Video Information](/apis/xigua/app-v2/one-video) or read its comments with [Xigua Video Comment List](/apis/xigua/app-v2/video-comment-list).
+- To get more detail on a video, pass its `group_id` to [Xigua Single Video Information](one-video.md) or read its comments with [Xigua Video Comment List](video-comment-list.md).
 
 ### Pricing
 
@@ -305,9 +305,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Get single video data](/apis/xigua/app-v2/one-video): Get single video data (less information, does not include title and other information, but includes information about related videos).
-- [Get single video play URL](/apis/xigua/app-v2/one-video-play-url): App V2 One Video Play Url provides a focused capability for applications, automation, and data workflows.
-- [Personal information](/apis/xigua/app-v2/user-info): Personal information.
+- [Get single video data](one-video.md): Get single video data (less information, does not include title and other information, but includes information about related videos).
+- [Get single video play URL](one-video-play-url.md): App V2 One Video Play Url provides a focused capability for applications, automation, and data workflows.
+- [Personal information](user-info.md): Personal information.
 
 ---
 Machine-readable: [`catalog/models/xigua/app-v2/search-video.json`](../../../../catalog/models/xigua/app-v2/search-video.json) · Store page: https://www.sandbase.ai/model/xigua/app-v2/search-video

@@ -99,7 +99,7 @@ Returns the most viewed clips for a specified Twitch channel filtered by time pe
 ### Use cases
 
 - Identify top-performing highlights from a channel's broadcasts over the past week or month.
-- Retrieve clip slugs to fetch direct MP4 download links using the [twitch/get-clip](/apis/twitch/get-clip) API.
+- Retrieve clip slugs to fetch direct MP4 download links using the [twitch/get-clip](get-clip.md) API.
 - Map clips back to their exact timestamps within source VODs using video IDs and offsets.
 - Monitor which games or categories generate the highest viewer engagement for a creator.
 
@@ -194,7 +194,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `login` parameter must match the channel handle format (1 to 25 characters, alphanumeric and underscores).
 - Results return up to 100 clips on a single page, and deeper pages cannot be queried.
-- To obtain playable MP4 stream URLs for retrieved items, pass `clips[].slug` into [twitch/get-clip](/apis/twitch/get-clip).
+- To obtain playable MP4 stream URLs for retrieved items, pass `clips[].slug` into [twitch/get-clip](get-clip.md).
 - Data comes from Twitch and is returned as the source publishes it.
 
 ### Pricing

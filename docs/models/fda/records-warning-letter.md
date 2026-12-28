@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The url parameter must point to a valid warning letter path under fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/.
 - If the provided URL does not resolve to an active letter page, the API returns a not_found error.
-- To find letter URLs by company name, issue date, or product type, query [fda/records-warning-letters](/apis/fda/records-warning-letters).
+- To find letter URLs by company name, issue date, or product type, query [fda/records-warning-letters](records-warning-letters.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

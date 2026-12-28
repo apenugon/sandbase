@@ -191,10 +191,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Get `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - `platform` accepts `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT` or `SHORT_DRAMA`. It defaults to `SHORT_VIDEO`.
 - `industryTag` defaults to `ALL`. Set a value such as `AUTOMOTIVE` or `BEAUTY_AND_COSMETICS` to read the scores for one industry.
-- For the creator's cost performance details, call [Douyin Xingtu Cost Performance Analysis](/apis/douyin/xingtu-v3/data-sp-author-cp-info).
+- For the creator's cost performance details, call [Douyin Xingtu Cost Performance Analysis](data-sp-author-cp-info.md).
 
 ### Pricing
 

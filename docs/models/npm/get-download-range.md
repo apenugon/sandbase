@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Custom date ranges use the format `YYYY-MM-DD:YYYY-MM-DD` and cannot exceed 18 months per query.
 - Download statistics typically lag the current date by 1 to 3 days.
-- For summary totals without individual daily breakdowns, consider using [npm/get-downloads](/apis/npm/get-downloads).
+- For summary totals without individual daily breakdowns, consider using [npm/get-downloads](get-downloads.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

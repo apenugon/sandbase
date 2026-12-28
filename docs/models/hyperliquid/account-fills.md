@@ -102,7 +102,7 @@ This API returns trade execution history and per-event liquidation records for a
 
 - Auditing historical fill prices, quantities, and execution timestamps for an individual account or vault.
 - Tracking liquidation events to extract liquidation mark prices and execution methods for a targeted address.
-- Reconciling filled trade history against balance changes tracked in [hyperliquid/account-ledger](/apis/hyperliquid/account-ledger).
+- Reconciling filled trade history against balance changes tracked in [hyperliquid/account-ledger](account-ledger.md).
 - Calculating trade volume and realized trading performance over customized historical intervals.
 
 ### Request
@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Queries require either `start_time` (Unix milliseconds) or `cursor` to define the start of the window; `end_time` is optional and defaults to the present time.
 - To paginate through results, pass the string value from `next_cursor` into the `cursor` parameter on the subsequent request while maintaining the same query parameters.
 - Setting `aggregate_by_time` to true consolidates multiple partial fills for the same order occurring at the exact same millisecond into a single row.
-- To inspect open positions and asset balances rather than historical trade executions, refer to [hyperliquid/account](/apis/hyperliquid/account).
+- To inspect open positions and asset balances rather than historical trade executions, refer to [hyperliquid/account](account.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

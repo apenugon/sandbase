@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `keyword` without the `#`. For example, use `cat` for `#cat`.
 - `feed_type` accepts `top`, `recent`, or `reels`. The default is `top`.
 - To get more items, send the `pagination_token` from the previous response in the next request.
-- To get details on one post from the results, call [Instagram Post Details (V2)](/apis/instagram/v2/post-info). To find related hashtags first, use [Instagram Hashtag Search (V2)](/apis/instagram/v2/search-hashtags).
+- To get details on one post from the results, call [Instagram Post Details (V2)](post-info.md). To find related hashtags first, use [Instagram Hashtag Search (V2)](search-hashtags.md).
 
 ### Pricing
 
@@ -215,9 +215,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
-- [Instagram General Search (V2)](/apis/instagram/v2/general-search): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
-- [Instagram Highlight Stories](/apis/instagram/v2/highlight-stories): Returns all stories contained within a specific Instagram highlight using its unique identifier.
+- [Instagram Comment Replies (V2)](comment-replies.md): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
+- [Instagram General Search (V2)](general-search.md): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
+- [Instagram Highlight Stories](highlight-stories.md): Returns all stories contained within a specific Instagram highlight using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/hashtag-posts.json`](../../../../catalog/models/instagram/v2/hashtag-posts.json) · Store page: https://www.sandbase.ai/model/instagram/v2/hashtag-posts

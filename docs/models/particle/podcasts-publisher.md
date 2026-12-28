@@ -143,8 +143,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request parameter `id` accepts either the publisher's alphanumeric ID or its URL slug (e.g., 'iheartpodcasts').
-- To retrieve the individual shows owned by this network, pass the publisher identifier to [particle/podcasts-publisher-shows](/apis/particle/podcasts-publisher-shows).
-- For network-level advertising analysis, use [particle/advertising-publisher](/apis/particle/advertising-publisher).
+- To retrieve the individual shows owned by this network, pass the publisher identifier to [particle/podcasts-publisher-shows](podcasts-publisher-shows.md).
+- For network-level advertising analysis, use [particle/advertising-publisher](advertising-publisher.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

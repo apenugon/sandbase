@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the full post link, such as `https://www.instagram.com/p/DPwhVB-jo9k/`, as `post_url`.
 - `data.medias` is a list, so a post with several items can return several links.
 - Media links are signed CDN URLs with long query strings. Store the file if you need it later.
-- For other lookups by URL, see [Instagram Post Details by URL](/apis/instagram/v1/post-by-url) or [Instagram Post Details by ID](/apis/instagram/v1/post-by-id).
+- For other lookups by URL, see [Instagram Post Details by URL](post-by-url.md) or [Instagram Post Details by ID](post-by-id.md).
 
 ### Pricing
 
@@ -167,9 +167,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/post-by-url-v2.json`](../../../../catalog/models/instagram/v1/post-by-url-v2.json) · Store page: https://www.sandbase.ai/model/instagram/v1/post-by-url-v2

@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is limited to the first 1,000 reachable results (page * per_page <= 1000).
 - Queries containing '@' or 'in:email' are rejected to comply with GitHub's Acceptable Use Policy.
 - Numeric and date fields like 'followers', 'repos', and 'created' support range qualifiers such as '>=N', '<N', or 'N..M'.
-- To search for repositories associated with discovered users, use [github/search-repos](/apis/github/search-repos).
+- To search for repositories associated with discovered users, use [github/search-repos](search-repos.md).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

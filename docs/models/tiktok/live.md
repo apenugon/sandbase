@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `handle` without the leading @, for example `thejustalex`.
 - `roomId`, `userId` and `startTime` are the values to reuse in follow-up calls. `startTime` is in seconds, not milliseconds.
-- For room details, try [TikTok Broadcast Room Information](/apis/tiktok/app-v3/live-room-info). For a plain online check, try [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online).
+- For room details, try [TikTok Broadcast Room Information](app-v3/live-room-info.md). For a plain online check, try [TikTok LIVE Status](app-v3/check-live-room-online.md).
 
 ### Pricing
 

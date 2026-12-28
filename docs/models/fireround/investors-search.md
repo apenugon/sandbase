@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Coverage is limited to funding rounds announced from 2026 onward, so historical pre-2026 data and complete historical portfolios are not returned.
 - Pagination is handled via `page` (starting at 1) and `limit` (between 1 and 100, defaulting to 20), with `next_page` returning `null` on the last page.
 - When a search query yields no matches, the response includes a `did_you_mean` field containing up to three suggested name alternatives.
-- Pass the returned `data[].id` to [fireround/investors-profile](/apis/fireround/investors-profile) to fetch detailed sector breakdowns and full portfolio lists.
+- Pass the returned `data[].id` to [fireround/investors-profile](investors-profile.md) to fetch detailed sector breakdowns and full portfolio lists.
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

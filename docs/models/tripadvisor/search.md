@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `start` (offset) and `num` (up to 30 results in one response).
 - Use `place_type` to limit results to one type: `accommodation`, `attraction`, `attraction_product`, `eatery` or `geo`.
 - `place_id` is a numeric string. The same value appears after `-d` in the `link` URL.
-- To read guest reviews for a result, use [Tripadvisor Reviews](/apis/tripadvisor/reviews) next.
+- To read guest reviews for a result, use [Tripadvisor Reviews](reviews.md) next.
 
 ### Pricing
 

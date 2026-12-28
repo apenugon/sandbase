@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Queries do not filter for exact matches; the response returns 20 alphabetical entries starting at or near your query even if no exact match exists.
 - For pagination, pass the unmodified `next_cursor` or `previous_cursor` value into `cursor` while retaining the original `query` parameter.
-- Use the returned `registration_number` with [sunbiz/fictitious-name](/apis/sunbiz/fictitious-name) to retrieve the underlying owner entity, or use [sunbiz/search](/apis/sunbiz/search) to search standard corporate entity names.
+- Use the returned `registration_number` with [sunbiz/fictitious-name](fictitious-name.md) to retrieve the underlying owner entity, or use [sunbiz/search](search.md) to search standard corporate entity names.
 - Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing

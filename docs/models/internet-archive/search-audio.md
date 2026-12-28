@@ -216,8 +216,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To obtain direct media download URLs and file durations for an item, pass its identifier to the [internet-archive/get-audio](/apis/internet-archive/get-audio) API.
-- To locate valid collection identifiers for the collection parameter, query the [internet-archive/search-collections](/apis/internet-archive/search-collections) API.
+- To obtain direct media download URLs and file durations for an item, pass its identifier to the [internet-archive/get-audio](get-audio.md) API.
+- To locate valid collection identifiers for the collection parameter, query the [internet-archive/search-collections](search-collections.md) API.
 - When commercial_use is set to true, items lacking a declared license are dropped from results because their rights status cannot be verified.
 - Results support cursor-based pagination using the continuation string, up to an index depth of 10,000 items.
 - Data comes from Internet Archive and is returned as the source publishes it.

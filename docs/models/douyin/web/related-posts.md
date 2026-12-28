@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Send the target video ID in `aweme_id`. Get it from a video link with [Douyin Video ID Extractor](/apis/douyin/web/aweme-id).
+- Send the target video ID in `aweme_id`. Get it from a video link with [Douyin Video ID Extractor](aweme-id.md).
 - To page, raise `refresh_index` by 1 on each call, starting at 1. `count` defaults to 20 and the docs advise leaving it unchanged.
 - Many fields are `null` for some videos, such as `comment_list` and `anchors`. Check for `null` before you read them.
 - Image URLs such as `cover_url` contain `x-expires` and `x-signature` query values, so save the image if you need it long term.
@@ -217,9 +217,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/related-posts.json`](../../../../catalog/models/douyin/web/related-posts.json) · Store page: https://www.sandbase.ai/model/douyin/web/related-posts

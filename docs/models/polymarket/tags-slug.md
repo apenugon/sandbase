@@ -146,8 +146,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `slug` is required. The example request uses `product-marekt-fit`.
 - The `include_template` parameter is optional and has no description in the schema. The example request leaves it out, and the response shows no template fields.
-- To look up a tag by its id instead, call [Polymarket Get tag by id](/apis/polymarket/tags-by-id). To browse tags, call [Polymarket List tags](/apis/polymarket/tags).
-- To find tags linked to this one, pass the `id` to [Polymarket Get related tags (relationships) by tag id](/apis/polymarket/tags-related-tags).
+- To look up a tag by its id instead, call [Polymarket Get tag by id](tags-by-id.md). To browse tags, call [Polymarket List tags](tags.md).
+- To find tags linked to this one, pass the `id` to [Polymarket Get related tags (relationships) by tag id](tags-related-tags.md).
 
 ### Pricing
 

@@ -141,10 +141,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `ticker` value from [Kalshi Get Kalshi Markets](/apis/kalshi/markets). Use the market's ticker, not the event ticker.
+- Get the `ticker` value from [Kalshi Get Kalshi Markets](markets.md). Use the market's ticker, not the event ticker.
 - Set `depth` from 1 to 100 to limit the number of levels. The default `0` returns all levels.
 - Both lists can come back empty, as in the example for `KXHIGHNY-26OCT31-B60.5`.
-- For the last price of a market, call [Kalshi Get Market Price](/apis/kalshi/markets-by-ticker).
+- For the last price of a market, call [Kalshi Get Market Price](markets-by-ticker.md).
 
 ### Pricing
 

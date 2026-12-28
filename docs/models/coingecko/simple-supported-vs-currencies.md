@@ -120,8 +120,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response is a JSON array of strings, not an object, so there are no named keys.
-- To look up coin IDs, call [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
-- To get market data for coins, call [CoinGecko Coins List with Market Data](/apis/coingecko/coins-markets).
+- To look up coin IDs, call [CoinGecko Coins List (ID Map)](coins-list.md).
+- To get market data for coins, call [CoinGecko Coins List with Market Data](coins-markets.md).
 
 ### Pricing
 

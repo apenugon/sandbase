@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination uses opaque cursor strings via the `cursor` parameter; all other original filter parameters must be preserved across requests.
 - The `min_engagement` filter accepts numbers between 0 and 100, where scores above 70 indicate high-performing clips.
 - The `type` parameter accepts exact enum values such as SPICY, CONTROVERSIAL, EMOTIONAL, FUNNY, SHOCKING, INSIGHTFUL, INFORMATIVE, EDUCATIONAL, PHILOSOPHICAL, AHA_MOMENT, NOTABLE_LINE, BEST_STORY, or DEBATE_DISAGREEMENT.
-- To access full speech text for an individual snippet, pass its identifier to [particle/podcasts-clip-transcript](/apis/particle/podcasts-clip-transcript), or use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search) to find clips matched to specific topics.
+- To access full speech text for an individual snippet, pass its identifier to particle/podcasts-clip-transcript, or use [particle/podcasts-episodes-search](podcasts-episodes-search.md) to find clips matched to specific topics.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

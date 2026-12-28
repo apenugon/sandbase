@@ -198,9 +198,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `currency` parameter accepts either standard 3-letter codes (e.g., JPY) or encyclopedia slugs (e.g., eur-euro), which can be retrieved via [xe/list-currencies](/apis/xe/list-currencies).
+- The `currency` parameter accepts either standard 3-letter codes (e.g., JPY) or encyclopedia slugs (e.g., eur-euro), which can be retrieved via [xe/list-currencies](list-currencies.md).
 - Percentage and policy figures like `central_bank_rate` and `inflation_rate` are expressed as decimals (e.g., 0.0125 equals 1.25%).
-- This endpoint provides profile reference facts; use [xe/convert](/apis/xe/convert) or [xe/live-rates](/apis/xe/live-rates) for dedicated rate calculations.
+- This endpoint provides profile reference facts; use [xe/convert](convert.md) or [xe/live-rates](live-rates.md) for dedicated rate calculations.
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

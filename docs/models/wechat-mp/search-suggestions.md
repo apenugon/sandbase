@@ -143,7 +143,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `businessType` to one of `ALL`, `ACCOUNT`, `ARTICLE`, `CHANNEL`, `MOMENTS`, `LIVE`, `EMOJI`, `AUDIO`, `BOOK`, `WECHAT_INDEX`, `NEWS`, `MINI_PROGRAM` or `ENCYCLOPEDIA`. The default is `ALL`.
 - The request has no pagination parameters.
-- To search the WeChat Index for a chosen phrase, call [WeChat MP WeChat Index Search](/apis/wechat-mp/search-wechat-index).
+- To search the WeChat Index for a chosen phrase, call [WeChat MP WeChat Index Search](search-wechat-index.md).
 
 ### Pricing
 

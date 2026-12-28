@@ -220,8 +220,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Call with an empty body to get every sub-tab. Then pass `subTabId` (for example `101`) or `subTabName` to filter.
 - Read `subTabId` and `subTabName` from the first response to know which values to pass in later calls.
-- Streamer IDs in `logInfo.authorid` are numeric strings. Use them as the input for other Kuaishou user APIs, such as [Kuaishou User Broadcast Details](/apis/kuaishou/app/user-live-info).
-- For a general stream ranking, see [Kuaishou Stream Top List](/apis/kuaishou/app/live-top-list).
+- Streamer IDs in `logInfo.authorid` are numeric strings. Use them as the input for other Kuaishou user APIs, such as [Kuaishou User Broadcast Details](user-live-info.md).
+- For a general stream ranking, see [Kuaishou Stream Top List](live-top-list.md).
 
 ### Pricing
 
@@ -229,9 +229,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/shopping-top-list.json`](../../../../catalog/models/kuaishou/app/shopping-top-list.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/shopping-top-list

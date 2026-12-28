@@ -274,7 +274,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the title ID in `id`. It looks like `tt0111161`.
 - Release dates come as separate `year`, `month`, and `day` numbers, not as one date string. Only `productionStatusHistory[].date` uses the `YYYY-MM-DD` format.
-- For fuller title data, call [IMDb Details](/apis/imdb/title-details-query) or [IMDb Base Info](/apis/imdb/title-base-query) next.
+- For fuller title data, call [IMDb Details](title-details-query.md) or [IMDb Base Info](title-base-query.md) next.
 
 ### Pricing
 

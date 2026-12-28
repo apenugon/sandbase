@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `id` parameter accepts a Particle show ID, Apple collection ID, or show slug, but slugs must be retrieved from API responses rather than hand-constructed.
 - Pass `include=trend` or `include=history` (comma-separated) to append comparative data against prior evaluations.
 - If a podcast has not yet been processed through brand-suitability analysis, the endpoint returns a 404 response.
-- For basic show metadata and the top-level `suitability_tier` property without granular evidence, use [particle/podcasts-show](/apis/particle/podcasts-show).
+- For basic show metadata and the top-level `suitability_tier` property without granular evidence, use [particle/podcasts-show](podcasts-show.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

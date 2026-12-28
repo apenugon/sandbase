@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- You can retrieve product identifiers or size-specific `variant_id` values using [stockx/get-product](/apis/stockx/get-product).
+- You can retrieve product identifiers or size-specific `variant_id` values using [stockx/get-product](get-product.md).
 - The endpoint only exposes the most recent batch of sales up to the `first` parameter limit; there is no cursor support to paginate through older historical transactions.
 - Market country options determine the returned currency, currently supporting US (USD) and GB (GBP).
 - Data comes from StockX and is returned as the source publishes it.

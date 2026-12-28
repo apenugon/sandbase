@@ -175,10 +175,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Paper identifiers should be indexed IDs (such as "arxiv:1706.03762") typically retrieved from [firecrawl/research-search](/apis/firecrawl/research-search); IDs prefixed with "web:" cannot be read.
+- Paper identifiers should be indexed IDs (such as "arxiv:1706.03762") typically retrieved from [firecrawl/research-search](research-search.md); IDs prefixed with "web:" cannot be read.
 - Use the optional "k" parameter to control the maximum number of relevant passages returned.
 - An empty "passages" array indicates that no content matched the query, not that the paper failed to index or load.
-- To view general paper details, references, and citations without running a passage search, use [firecrawl/research-inspect](/apis/firecrawl/research-inspect).
+- To view general paper details, references, and citations without running a passage search, use [firecrawl/research-inspect](research-inspect.md).
 - Data comes from Firecrawl Research and is returned as the source publishes it.
 
 ### Pricing

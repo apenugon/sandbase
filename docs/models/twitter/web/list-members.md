@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `list_id` is the number at the end of a list URL, for example `84839422`.
 - To get the next page, send the `next_cursor` value from the response as `cursor`, and repeat while `more_users` is `true`.
 - Some fields can be `null` or empty, such as `profile_image`, `website` and `business_account`, so handle missing values.
-- To read the posts of the same list, call [Twitter List timeline](/apis/twitter/web/list-timeline). To see who follows the list, call [Twitter List followers](/apis/twitter/web/list-followers).
+- To read the posts of the same list, call [Twitter List timeline](list-timeline.md). To see who follows the list, call [Twitter List followers](list-followers.md).
 
 ### Pricing
 

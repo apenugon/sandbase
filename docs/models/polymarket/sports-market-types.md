@@ -126,8 +126,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request body is an empty JSON object `{}`. There are no parameters and no pagination.
-- Call [Polymarket Get sports metadata information](/apis/polymarket/sports) for metadata about the sports themselves.
-- Call [Polymarket List markets](/apis/polymarket/markets) to list markets on Polymarket.
+- Call [Polymarket Get sports metadata information](sports.md) for metadata about the sports themselves.
+- Call [Polymarket List markets](markets.md) to list markets on Polymarket.
 
 ### Pricing
 

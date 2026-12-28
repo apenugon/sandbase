@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take the `id` from an IMDb title URL or from another title API. It starts with `tt` followed by digits.
 - `languageCountry` accepts `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US` or `es_MX`. The default is `en_US`.
 - The response holds only a few featured reviews and no review text. Use the review `id` to match entries on your side.
-- For professional reviews, call [IMDb Critics Review Summary](/apis/imdb/title-critics-review-summary-query). For title metadata, call [IMDb Base Info](/apis/imdb/title-base-query).
+- For professional reviews, call [IMDb Critics Review Summary](title-critics-review-summary-query.md). For title metadata, call [IMDb Base Info](title-base-query.md).
 
 ### Pricing
 

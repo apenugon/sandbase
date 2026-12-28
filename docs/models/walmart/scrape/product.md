@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the `url` from a Walmart product page. The product ID is the last part of the path, for example `17581855155`.
 - Use `country` to pick the marketplace, and use `storeId` or `zipCode` to localize availability.
-- To find product URLs first, call [Walmart Search](/apis/walmart/search).
-- To read customer reviews for the product, call [Walmart Product Reviews](/apis/walmart/product-reviews).
+- To find product URLs first, call [Walmart Search](../search.md).
+- To read customer reviews for the product, call [Walmart Product Reviews](../product-reviews.md).
 
 ### Pricing
 

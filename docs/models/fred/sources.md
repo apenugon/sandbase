@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - All parameters are optional. A call with only `file_type` set to `json` returns up to 1000 sources, starting at `offset` 0.
 - To page through results, raise `offset` by the value of `limit` until you pass `count`.
 - Use `order_by` with `source_id`, `name`, `realtime_start`, or `realtime_end`, and set `sort_order` to `asc` or `desc`.
-- To get one source by its `id`, call [FRED Get Source](/apis/fred/source). To see the releases a source publishes, call [FRED Get Source Releases](/apis/fred/source-releases).
+- To get one source by its `id`, call [FRED Get Source](source.md). To see the releases a source publishes, call [FRED Get Source Releases](source-releases.md).
 
 ### Pricing
 

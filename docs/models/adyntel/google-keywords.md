@@ -228,7 +228,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass a clean domain hostname in company_domain without protocol prefixes or URL paths (for example, nike.com).
 - The limit parameter only accepts the value 1, as the endpoint produces a single overview record per domain.
 - The API returns HTTP 204 if no keyword tracking data exists for the requested domain.
-- To review specific ad creatives and campaign copy, use [adyntel/google-ads](/apis/adyntel/google-ads).
+- To review specific ad creatives and campaign copy, use [adyntel/google-ads](google-ads.md).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

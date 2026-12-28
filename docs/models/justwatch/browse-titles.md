@@ -247,7 +247,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Provider short codes passed to the `providers` parameter can be resolved using [justwatch/providers](/apis/justwatch/providers).
+- Provider short codes passed to the `providers` parameter can be resolved using [justwatch/providers](providers.md).
 - Pagination uses cursor-based navigation; pass the returned cursor string into the `cursor` request parameter along with `first` to control page size.
 - The `country` parameter requires an uppercase two-letter ISO 3166-1 alpha-2 code, while `language` expects a lowercase two-letter ISO 639-1 code.
 - Data comes from JustWatch and is returned as the source publishes it.

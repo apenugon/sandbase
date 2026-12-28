@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination uses `limit` (defaults to 10) and `offset` (defaults to 0), with `next_offset` indicating the subsequent page.
 - Version parameters `version` and `since_version` accept version strings formatted like `2.1.300` or prefixed with `v`.
 - Querying an unknown `version` returns a `not_found` error response.
-- To search across standard documentation rather than release notes, use [claude-code-docs/search-docs](/apis/claude-code-docs/search-docs).
+- To search across standard documentation rather than release notes, use [claude-code-docs/search-docs](search-docs.md).
 - Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing

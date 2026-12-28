@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `offset_token` from `tasks[].result[]` to continue past the first page. `offset` shows where the current page starts.
 - `limit` sets the maximum number of apps returned. The example request uses `10`.
 - `location_code` is `2840` and `language_code` is `en` in this response. `se_domain` is `itunes.apple.com`.
-- To search Android apps instead, use [DataForSEO Google Play App Listings Search](/apis/dataforseo/v3/app_data/google/app_listings/search/live).
+- To search Android apps instead, use [DataForSEO Google Play App Listings Search](../../../google/app_listings/search/live.md).
 
 ### Pricing
 

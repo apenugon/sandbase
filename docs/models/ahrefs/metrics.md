@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Both `target` and `date` are required. Pass the domain, for example `ahrefs.com`, and a date such as `2026-10-01`.
 - Call the API with different `date` values to build a time series for one domain.
-- To see the authority score of the same domain, call [Ahrefs Ahrefs Domain Rating](/apis/ahrefs/domain-rating).
+- To see the authority score of the same domain, call [Ahrefs Ahrefs Domain Rating](domain-rating.md).
 
 ### Pricing
 

@@ -105,7 +105,7 @@ This API retrieves the text content and size metadata for a single file in a pub
 - Fetching repository documentation such as README.md or LICENSE files for display in external tools.
 - Reading project manifests like package.json, Cargo.toml, or requirements.txt without cloning the repository.
 - Inspecting source code files at a specific pinned commit SHA for audit and review workflows.
-- Checking workflow configurations or CI definitions across public projects discovered via [github/search-repos](/apis/github/search-repos).
+- Checking workflow configurations or CI definitions across public projects discovered via [github/search-repos](search-repos.md).
 
 ### Request
 

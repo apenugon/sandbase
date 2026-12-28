@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `application_number` supports NDA and BLA formats with or without prefixes and spaces (for example, 'BLA125842', 'NDA 218705', or '761303'). Applications without published letters return a not found response.
 - The `letter_date` parameter accepts YYYY-MM-DD formatting, and `submission` is only needed to disambiguate multiple letters issued on the same day.
-- To search and discover letters across multiple applications before retrieving the full text here, query [fda/records-complete-response-letters](/apis/fda/records-complete-response-letters).
+- To search and discover letters across multiple applications before retrieving the full text here, query [fda/records-complete-response-letters](records-complete-response-letters.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

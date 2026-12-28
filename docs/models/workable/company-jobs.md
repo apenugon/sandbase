@@ -194,8 +194,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Supply either `id` (an 8 to 64 character short ID or UUID) or a full `url`; do not combine differing company references.
 - Pagination uses `cursor`; pass the `next_cursor` value along with the original `id` or `url` to retrieve the next 20 listings.
-- To read the complete text and application requirements of an individual listing, pass `items[].id` to [workable/board-job](/apis/workable/board-job).
-- For positions hosted directly on an organization's custom careers subdomain rather than the public board, use [workable/employer-jobs](/apis/workable/employer-jobs).
+- To read the complete text and application requirements of an individual listing, pass `items[].id` to [workable/board-job](board-job.md).
+- For positions hosted directly on an organization's custom careers subdomain rather than the public board, use [workable/employer-jobs](employer-jobs.md).
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

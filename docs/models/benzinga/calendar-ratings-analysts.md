@@ -204,8 +204,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use `pageSize` (up to 1,000) and `page` (up to 100,000) to paginate through the directory, or use `updated` to poll incrementally.
-- To retrieve individual rating events published by an analyst, pass `id` into [benzinga/calendar-ratings](/apis/benzinga/calendar-ratings).
-- To browse research institutions instead of individual people, query [benzinga/calendar-ratings-firms](/apis/benzinga/calendar-ratings-firms).
+- To retrieve individual rating events published by an analyst, pass `id` into [benzinga/calendar-ratings](calendar-ratings.md).
+- To browse research institutions instead of individual people, query [benzinga/calendar-ratings-firms](calendar-ratings-firms.md).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

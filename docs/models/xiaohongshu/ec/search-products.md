@@ -237,7 +237,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `keyword` alone for the first page. Read `search_id` and `next_page` from the response.
 - For page 2 and later, send `page` and the `searchId` from the first-page response.
-- Pass `content.id` to [Xiaohongshu (RED) Product Detail](/apis/xiaohongshu/app-v2/product-detail) to get details for one product.
+- Pass `content.id` to [Xiaohongshu (RED) Product Detail](../app-v2/product-detail.md) to get details for one product.
 - The `preload` field is a JSON string, so parse it before you read it.
 
 ### Pricing

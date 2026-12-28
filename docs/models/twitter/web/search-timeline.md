@@ -218,8 +218,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Page forward by sending `next_cursor` from the last response as `cursor`. The response also returns `prev_cursor`.
 - Set `search_type` to `Top`, `Latest`, `Media`, `People` or `Lists`. The default is `Top`.
-- To read the replies under a post, pass its `tweet_id` to [Twitter (X) Tweet Comments](/apis/twitter/web/post-comments).
-- To get full details for one post, use [Twitter Tweet Detail](/apis/twitter/web/tweet-detail).
+- To read the replies under a post, pass its `tweet_id` to [Twitter (X) Tweet Comments](post-comments.md).
+- To get full details for one post, use [Twitter Tweet Detail](tweet-detail.md).
 
 ### Pricing
 
@@ -227,9 +227,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Get the latest tweet comments](/apis/twitter/web/latest-post-comments): Get the latest tweet comments.
-- [Get comments](/apis/twitter/web/post-comments): Get comments under the tweet.
-- [ReTweet User list](/apis/twitter/web/retweet-user-list): Get ReTweet User list.
+- [Get the latest tweet comments](latest-post-comments.md): Get the latest tweet comments.
+- [Get comments](post-comments.md): Get comments under the tweet.
+- [ReTweet User list](retweet-user-list.md): Get ReTweet User list.
 
 ---
 Machine-readable: [`catalog/models/twitter/web/search-timeline.json`](../../../../catalog/models/twitter/web/search-timeline.json) · Store page: https://www.sandbase.ai/model/twitter/web/search-timeline

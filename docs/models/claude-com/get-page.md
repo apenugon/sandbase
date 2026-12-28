@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide either `path` (such as `docs/connectors/mcp-tunnels/overview`) or `url`; URLs outside the `claude.com` domain are rejected.
 - You can isolate a single heading and its subsections by passing `section` as plain heading text or an anchor slug, or by appending `#anchor` to `url`.
 - Requests return `not_found` if the page does not exist, redirects off claude.com, or contains an invalid section.
-- To locate relevant doc paths prior to retrieval, use [claude-com/search-docs](/apis/claude-com/search-docs), or use [claude-com/get-pricing](/apis/claude-com/get-pricing) for structured pricing models.
+- To locate relevant doc paths prior to retrieval, use [claude-com/search-docs](search-docs.md), or use [claude-com/get-pricing](get-pricing.md) for structured pricing models.
 - Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing

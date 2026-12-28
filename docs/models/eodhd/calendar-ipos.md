@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date parameters must use the `YYYY-MM-DD` format; specifying `to` requires `from`, and the window cannot exceed 366 days.
 - The `ipos` array is not pre-sorted, and a single deal can appear multiple times if it has entries across different filing or pricing stages.
 - Numeric metrics like `offer_price`, `price_from`, `price_to`, and `shares` return `0` when values have not yet been determined.
-- After an IPO begins trading, retrieve detailed company data by querying [eodhd/fundamentals-company](/apis/eodhd/fundamentals-company) with the new ticker symbol.
+- After an IPO begins trading, retrieve detailed company data by querying [eodhd/fundamentals-company](fundamentals-company.md) with the new ticker symbol.
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

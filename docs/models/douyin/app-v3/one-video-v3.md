@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `aweme_id` is the numeric ID of the post, for example `7592116912205630761`. It appears in Douyin share links of the form `/share/video/<aweme_id>/`.
 - When a post is hidden, the response has a `filter_detail` object and no `aweme_detail` object. Check for `filter_detail` before you read post fields.
-- To resolve a share link into a post, use [Douyin Single Video by Share URL](/apis/douyin/app-v3/one-video-by-share-url).
-- To get only counts for many posts, use [Douyin Video Statistics (Batch)](/apis/douyin/app-v3/multi-video-statistics).
+- To resolve a share link into a post, use [Douyin Single Video by Share URL](one-video-by-share-url.md).
+- To get only counts for many posts, use [Douyin Video Statistics (Batch)](multi-video-statistics.md).
 
 ### Pricing
 
@@ -170,9 +170,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Hot Search List](/apis/douyin/app-v3/hot-search-list): Get the Douyin hot search list and other boards (seeding, entertainment, social and challenge lists): trending words with heat values and video counts.
-- [Douyin Video Statistics (Batch)](/apis/douyin/app-v3/multi-video-statistics): Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.
-- [Douyin User Videos](/apis/douyin/app-v3/user-post-videos): Get the videos on a Douyin user's profile with descriptions, publish time and play, like, comment and share counts.
+- [Douyin Hot Search List](hot-search-list.md): Get the Douyin hot search list and other boards (seeding, entertainment, social and challenge lists): trending words with heat values and video counts.
+- [Douyin Video Statistics (Batch)](multi-video-statistics.md): Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.
+- [Douyin User Videos](user-post-videos.md): Get the videos on a Douyin user's profile with descriptions, publish time and play, like, comment and share counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/one-video-v3.json`](../../../../catalog/models/douyin/app-v3/one-video-v3.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/one-video-v3

@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - This API needs no parameters. Send `{}` as the body.
 - City codes in `city_code_list` (for example `110000`) differ from those in `province_list[].city_list[]` (for example `1816670` for 北京), so match codes within the same list.
 - Names are returned in Chinese.
-- For ranked data, call [Douyin Creator Material Center Billboard](/apis/douyin/creator/creator-material-center-billboard) or [Douyin Creator Hot Spot Billboard](/apis/douyin/creator/creator-hot-spot-billboard).
+- For ranked data, call [Douyin Creator Material Center Billboard](creator-material-center-billboard.md) or [Douyin Creator Hot Spot Billboard](creator-hot-spot-billboard.md).
 
 ### Pricing
 
@@ -176,9 +176,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-material-center-config.json`](../../../../catalog/models/douyin/creator/creator-material-center-config.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-material-center-config

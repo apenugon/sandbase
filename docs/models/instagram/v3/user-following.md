@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `next_max_id` from the response as `max_id` in the next request. Omit `max_id` on the first call.
 - Set `count` from 1 to 100 to change the page size. The default is 12.
 - Stop paging when `has_more` is `false`.
-- To get full details for a followed account, call [Instagram User Profile (V3)](/apis/instagram/v3/user-profile). To see who follows an account, call [Instagram User Followers (V3)](/apis/instagram/v3/user-followers).
+- To get full details for a followed account, call [Instagram User Profile (V3)](user-profile.md). To see who follows an account, call [Instagram User Followers (V3)](user-followers.md).
 
 ### Pricing
 
@@ -185,9 +185,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/user-following.json`](../../../../catalog/models/instagram/v3/user-following.json) · Store page: https://www.sandbase.ai/model/instagram/v3/user-following

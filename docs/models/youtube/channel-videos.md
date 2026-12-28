@@ -181,8 +181,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `continuation_token` from the response as `cursor` to get the next page.
 - The `channelId` starts with `UC`, as in `UCuAXFkgsw1L7xaCfnd5JJOw`. The channel `url` in the response shows where it appears.
-- Use a `video_id` from this response with [YouTube Video Details](/apis/youtube/video-detail) to get more about one video.
-- For short-form uploads, call [YouTube Channel Shorts](/apis/youtube/channel-shorts). For live streams, call [YouTube Channel Live Streams](/apis/youtube/channel-lives).
+- Use a `video_id` from this response with [YouTube Video Details](video-detail.md) to get more about one video.
+- For short-form uploads, call [YouTube Channel Shorts](channel-shorts.md). For live streams, call [YouTube Channel Live Streams](channel-lives.md).
 
 ### Pricing
 

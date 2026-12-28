@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `captionKind` to `manual` or `automatic` to accept only that caption type. With either value, no other language is returned.
 - If the video has no captions in the requested `language`, you get another language the video has. Check `data.language` to see which one.
 - Name fields in `requireFields`, such as `views` or `likes`, when you need them present. This can route the call to a different source and change the price.
-- If nothing is found, the call still succeeds and returns `found: false`. For more video metadata, call [YouTube Video Details](/apis/youtube/video-detail).
+- If nothing is found, the call still succeeds and returns `found: false`. For more video metadata, call [YouTube Video Details](video-detail.md).
 
 ### Pricing
 

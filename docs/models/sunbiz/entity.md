@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `document_number` parameter must be an alphanumeric string between 1 and 12 characters matching the pattern `^[A-Z0-9]{1,12}$`.
 - Unsupported registration layouts or unrecognized document numbers result in an explicit error.
-- If you only have a company name and need to find the document number, query [sunbiz/search](/apis/sunbiz/search) first.
+- If you only have a company name and need to find the document number, query [sunbiz/search](search.md) first.
 - Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing

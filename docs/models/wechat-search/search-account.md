@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `page` starts at 1 and each page returns one account, so increase `page` to see more matches.
 - Use the returned `name` or `biz` value as the input for profile or article lookups.
-- To search articles by keyword instead, call [WeChat Article Search](/apis/wechat-search/search-article).
+- To search articles by keyword instead, call [WeChat Article Search](search-article.md).
 
 ### Pricing
 

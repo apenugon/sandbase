@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send either `handle` or `channelId`. The handle in the response (`channelHandle`) has no leading `@`.
 - For the next page, repeat the request with `cursor` set to the `data.nextCursor` value.
-- To get details for one post, use the post `id` or `url` with [YouTube Community Post](/apis/youtube/community-post).
-- To get the channel ID from a handle first, call [YouTube Channel](/apis/youtube/channel).
+- To get details for one post, use the post `id` or `url` with [YouTube Community Post](community-post.md).
+- To get the channel ID from a handle first, call [YouTube Channel](channel.md).
 
 ### Pricing
 

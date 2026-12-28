@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `query` and `record_id` parameters are mutually exclusive; omit both to browse the dataset in default order.
 - Search expressions in `query` use openFDA syntax with literal spaces around operators (`AND`, `OR`, `TO`) and should not be URL-encoded.
 - Pagination is controlled using `skip` and `limit`, with `next_skip` providing the offset for fetching the next page.
-- To access recall reports for other product categories, refer to [fda/records-drug-recalls](/apis/fda/records-drug-recalls) and [fda/records-device-recalls](/apis/fda/records-device-recalls).
+- To access recall reports for other product categories, refer to [fda/records-drug-recalls](records-drug-recalls.md) and [fda/records-device-recalls](records-device-recalls.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

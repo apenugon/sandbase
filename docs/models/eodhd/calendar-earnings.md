@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - When querying without the symbols parameter, the date range between from and to cannot exceed 31 days.
 - The symbols parameter accepts up to 10 comma-separated tickers without spaces; specify both from and to when querying specific symbols.
-- For multi-year historical earnings trends and detailed financial statements, query [eodhd/fundamentals-company](/apis/eodhd/fundamentals-company).
+- For multi-year historical earnings trends and detailed financial statements, query [eodhd/fundamentals-company](fundamentals-company.md).
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `series` parameter accepts a raw numeric ID (`66175`), a slugged ID (`66175-middle-earth`), or a full Goodreads series URL.
 - Position values in `books[].position` are strings because series frequently assign fractional positions to prequels (e.g., '0.5') or side stories (e.g., '1.5').
-- Individual book IDs (`books[].book_id`) can be passed to [goodreads/book](/apis/goodreads/book) to retrieve full edition metadata, genres, and community reviews.
+- Individual book IDs (`books[].book_id`) can be passed to [goodreads/book](book.md) to retrieve full edition metadata, genres, and community reviews.
 - Data comes from Goodreads and is returned as the source publishes it.
 
 ### Pricing

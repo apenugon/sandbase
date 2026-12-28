@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `limit` parameter accepts integers from 1 to 100 and defaults to 100; there is no offset or pagination beyond the top 100 ranks.
 - The `language` parameter accepts full lowercase language names (such as english, french, or german) matching the pattern ^[a-z]{2,20}$.
-- To check real-time player counts for games outside the top 100, use [steam/current-players](/apis/steam/current-players).
+- To check real-time player counts for games outside the top 100, use [steam/current-players](current-players.md).
 - Data comes from Steam and is returned as the source publishes it.
 
 ### Pricing

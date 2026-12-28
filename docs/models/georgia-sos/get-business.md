@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Requires a numeric `business_id` (1 to 12 digits); if you only have a control number, look up the entity first using [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
+- Requires a numeric `business_id` (1 to 12 digits); if you only have a control number, look up the entity first using [georgia-sos/search-businesses](search-businesses.md).
 - Submitting an unknown or nonexistent `business_id` produces a not found response rather than an entity record.
 - Registry fields that contain placeholder 'NONE' values on the state website are normalized to null in the response.
 - Data comes from Georgia Corporations and is returned as the source publishes it.

@@ -141,8 +141,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the full share URL in `share_link`, for example `https://affiliate-us.tiktok.com/api/v1/share/AJ4hS3OdXmSg`.
 - Keep `product_id` as a string, because the value is a long number.
-- Pass `product_id` to [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail) or [TikTok Shop Product Detail (V3)](/apis/tiktok/shop-web/product-detail-v3) to get full product data.
-- For a share link that points to a shop instead of a product, use [TikTok Shop ID by Share Link](/apis/tiktok/shop-web/shop-id-by-share-link).
+- Pass `product_id` to [TikTok Shop Product Details](product-detail.md) or [TikTok Shop Product Detail (V3)](product-detail-v3.md) to get full product data.
+- For a share link that points to a shop instead of a product, use [TikTok Shop ID by Share Link](shop-id-by-share-link.md).
 
 ### Pricing
 
@@ -150,9 +150,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail): Retrieves full product details and page component information from TikTok Shop by product ID.
-- [TikTok Shop Product Details (V2)](/apis/tiktok/shop-web/product-detail-v2): Returns basic product details from TikTok Shop for a specified item.
-- [TikTok Shop Product Detail (V3)](/apis/tiktok/shop-web/product-detail-v3): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
+- [TikTok Shop Product Details](product-detail.md): Retrieves full product details and page component information from TikTok Shop by product ID.
+- [TikTok Shop Product Details (V2)](product-detail-v2.md): Returns basic product details from TikTok Shop for a specified item.
+- [TikTok Shop Product Detail (V3)](product-detail-v3.md): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
 
 ---
 Machine-readable: [`catalog/models/tiktok/shop-web/product-id-by-share-link.json`](../../../../catalog/models/tiktok/shop-web/product-id-by-share-link.json) · Store page: https://www.sandbase.ai/model/tiktok/shop-web/product-id-by-share-link

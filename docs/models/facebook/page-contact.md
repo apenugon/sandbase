@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `page` to a full Page URL such as `https://www.facebook.com/joesstonecrab` or to a numeric page ID.
 - The Page is returned as the single entry in `data.items`. When nothing matches, the response has `found: false`.
 - Use `requireFields` with `adStatus`, `createdUtc`, or `followers` to make sure the answering source returns those fields. This can change the price of the call.
-- To search for Pages by name first, use [Facebook Page Search](/apis/facebook/search-pages).
+- To search for Pages by name first, use [Facebook Page Search](search-pages.md).
 
 ### Pricing
 

@@ -298,7 +298,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the content_type parameter to toggle between standard post data, comments, audio, or video transcripts.
 - Pagination is explicit; use the pagination_token field to request subsequent pages when paginating comments or related collections.
 - Optional fields such as video_url, carousel_media, or location may return null depending on the media type and platform availability.
-- To retrieve a creator's historical post IDs before requesting individual details, use [influencers-club/content-posts](/apis/influencers-club/content-posts).
+- To retrieve a creator's historical post IDs before requesting individual details, use [influencers-club/content-posts](content-posts.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

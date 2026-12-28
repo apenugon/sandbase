@@ -138,7 +138,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `url` value is a relative path. Add the Levels.fyi site origin to open the page in a browser.
-- Use `slug` as the company identifier when you call [Levels.fyi Company Overview](/apis/levels-fyi/company-overview) or [Levels.fyi Company Benefits](/apis/levels-fyi/company-benefits).
+- Use `slug` as the company identifier when you call [Levels.fyi Company Overview](company-overview.md) or [Levels.fyi Company Benefits](company-benefits.md).
 - The request has no parameters, so there is no pagination. Send an empty JSON object `{}`.
 
 ### Pricing

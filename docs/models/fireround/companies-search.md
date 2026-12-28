@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is controlled using `page` (starting at 1) and `limit` (between 1 and 100, default 20), with `next_page` returning null on the last page.
 - When a company search matches no names, the response includes a `did_you_mean` array containing up to three suggested company IDs and names.
 - Coverage is restricted primarily to funding rounds announced from 2026 onward, so historical pre-2026 data is largely unavailable.
-- For valuation figures and comprehensive round-by-round histories, query [fireround/companies-profile](/apis/fireround/companies-profile) or [fireround/companies-rounds](/apis/fireround/companies-rounds).
+- For valuation figures and comprehensive round-by-round histories, query [fireround/companies-profile](companies-profile.md) or [fireround/companies-rounds](companies-rounds.md).
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

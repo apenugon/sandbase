@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `room_id` as a string, for example `7462723839303093032`.
-- To get a `room_id` from a live room link, call [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id) to get the webcast ID, then [Douyin Webcast ID to Room ID](/apis/douyin/web/webcast-id-2-room-id).
+- To get a `room_id` from a live room link, call [Douyin Webcast ID Extraction](all-webcast-id.md) to get the webcast ID, then [Douyin Webcast ID to Room ID](webcast-id-2-room-id.md).
 - A `status_code` of `0` appears in the sample response alongside the `data` object.
 
 ### Pricing
@@ -186,9 +186,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/user-live-videos-by-room-id-v2.json`](../../../../catalog/models/douyin/web/user-live-videos-by-room-id-v2.json) · Store page: https://www.sandbase.ai/model/douyin/web/user-live-videos-by-room-id-v2

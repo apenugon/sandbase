@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide an episode ID or slug in `id`; podcast show slugs are not accepted.
 - Omit `limit` to retrieve all segments at once, or use it alongside `cursor` to paginate through results.
-- To retrieve the spoken text for any returned segment, use [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript).
+- To retrieve the spoken text for any returned segment, use particle/podcasts-segment-transcript.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

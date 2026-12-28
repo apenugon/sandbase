@@ -145,8 +145,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Leave out `category_id` or send `0` to get the root category.
-- Call [FRED Get Category Children](/apis/fred/category-children) to list the categories below this one.
-- Call [FRED Get Category Series](/apis/fred/category-series) to list the data series inside a category.
+- Call [FRED Get Category Children](category-children.md) to list the categories below this one.
+- Call [FRED Get Category Series](category-series.md) to list the data series inside a category.
 - `file_type` accepts only `json`.
 
 ### Pricing

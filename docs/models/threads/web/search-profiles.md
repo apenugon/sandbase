@@ -158,8 +158,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The only input is `query`. A name or handle both work as search text.
 - Results are not exact matches only. A search for `OpenAI` also returned accounts like `choi.openai` and `openani.me`, so compare `username` before you pick one.
-- Use `id` or `pk` as the user ID in [Threads User Info by ID](/apis/threads/web/user-info-by-id), or the `username` in [Threads User Profile](/apis/threads/web/user-info).
-- To read an account's content, pass the match to [Threads User Posts](/apis/threads/web/user-posts).
+- Use `id` or `pk` as the user ID in [Threads User Info by ID](user-info-by-id.md), or the `username` in [Threads User Profile](user-info.md).
+- To read an account's content, pass the match to [Threads User Posts](user-posts.md).
 
 ### Pricing
 
@@ -167,9 +167,9 @@ $0.003 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Threads Post Detail](/apis/threads/web/post-detail): Returns detailed information for a specific Threads post using its numeric ID.
-- [Threads Post Detail (V2)](/apis/threads/web/post-detail-v2): Returns detailed information for a specific Threads post.
-- [Threads Recent Content Search](/apis/threads/web/search-recent): Searches recent Threads content matching a specified keyword query.
+- [Threads Post Detail](post-detail.md): Returns detailed information for a specific Threads post using its numeric ID.
+- [Threads Post Detail (V2)](post-detail-v2.md): Returns detailed information for a specific Threads post.
+- [Threads Recent Content Search](search-recent.md): Searches recent Threads content matching a specified keyword query.
 
 ---
 Machine-readable: [`catalog/models/threads/web/search-profiles.json`](../../../../catalog/models/threads/web/search-profiles.json) · Store page: https://www.sandbase.ai/model/threads/web/search-profiles

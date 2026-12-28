@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the numeric Weibo user ID as `uid`, as a string. The same ID appears in `data.user.idstr` and in `data.user.profile_url`.
 - `data.tabList[]` lists the profile tabs (`home`, `feed`, `newVideo`) shown for the account.
-- To read this user's posts, call [Weibo User Published Posts](/apis/weibo/user-post). For videos, call [Weibo User Video List](/apis/weibo/user-video-list).
+- To read this user's posts, call [Weibo User Published Posts](user-post.md). For videos, call [Weibo User Video List](user-video-list.md).
 
 ### Pricing
 

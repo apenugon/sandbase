@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `limit` to set the number of results, from 1 to 10. The default is 10.
 - Pass a company name such as `stripe` or a full company URL in `company`.
 - Use `requireFields` only when you need a field such as `openToWork` or `premium` guaranteed. It can change the price of the call.
-- To read details about one person, take the `url` value and call [LinkedIn User Profile](/apis/linkedin/user-detail). For company details, use [LinkedIn Company](/apis/linkedin/company).
+- To read details about one person, take the `url` value and call [LinkedIn User Profile](user-detail.md). For company details, use [LinkedIn Company](company.md).
 
 ### Pricing
 

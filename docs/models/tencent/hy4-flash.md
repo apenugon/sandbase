@@ -195,9 +195,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Hy4](/models/tencent/hy4): The flagship Hy4 with 49B active parameters, for complex long-horizon work at a higher cost per task.
-- [Hy4 preview](/models/tencent/hy4-preview): The text-only preview of the larger Hy4 backbone, which Tencent says Hy4 flash slightly outperforms on office tasks.
-- [Claude Haiku 5.5](/models/anthropic/claude-haiku-5.5): The small proprietary model Tencent compared Hy4 flash against in its blind user test.
+- [Hy4](hy4.md): The flagship Hy4 with 49B active parameters, for complex long-horizon work at a higher cost per task.
+- [Hy4 preview](hy4-preview.md): The text-only preview of the larger Hy4 backbone, which Tencent says Hy4 flash slightly outperforms on office tasks.
+- [Claude Haiku 5.5](../anthropic/claude-haiku-5.5.md): The small proprietary model Tencent compared Hy4 flash against in its blind user test.
 
 ---
 Machine-readable: [`catalog/models/tencent/hy4-flash.json`](../../../catalog/models/tencent/hy4-flash.json) · Store page: https://www.sandbase.ai/model/tencent/hy4-flash

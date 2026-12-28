@@ -156,8 +156,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `id` is the number in the story URL, for example `item?id=47340079`.
 - The list is flat. Replies are linked to their parent through `parentId`, so group by `parentId` to build the thread tree.
-- To get the title, score, or link of the story itself, call [Hacker News Story](/apis/hacker-news/story).
-- To find a story id by keyword, call [Hacker News Search](/apis/hacker-news/search).
+- To get the title, score, or link of the story itself, call [Hacker News Story](story.md).
+- To find a story id by keyword, call [Hacker News Search](search.md).
 
 ### Pricing
 

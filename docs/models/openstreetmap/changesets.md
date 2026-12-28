@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `bbox` parameter must be formatted as comma-separated WGS84 coordinates in `min_lon,min_lat,max_lon,max_lat` order.
 - Results default to newest first, with output restricted to the value specified in the `limit` parameter.
-- To inspect specific geometry or data edited within these changesets, use [openstreetmap/map-bbox](/apis/openstreetmap/map-bbox) or query individual element versions with [openstreetmap/element-history](/apis/openstreetmap/element-history).
+- To inspect specific geometry or data edited within these changesets, use [openstreetmap/map-bbox](map-bbox.md) or query individual element versions with [openstreetmap/element-history](element-history.md).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

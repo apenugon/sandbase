@@ -414,9 +414,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the creator's numeric ID as `user_id`, for example `203680252`. If you only have a profile link, use [Bilibili User ID Extraction](/apis/bilibili/web/get-user-id) to get it.
-- The `data.archive.item[]` list in this response holds a short page of videos. For the full video list, call [Bilibili User Videos](/apis/bilibili/app/user-videos).
-- Use the `bvid` value from `data.archive.item[]` with [Bilibili App Single Video Details](/apis/bilibili/app/one-video) to get details of one video.
+- Pass the creator's numeric ID as `user_id`, for example `203680252`. If you only have a profile link, use [Bilibili User ID Extraction](../web/get-user-id.md) to get it.
+- The `data.archive.item[]` list in this response holds a short page of videos. For the full video list, call [Bilibili User Videos](user-videos.md).
+- Use the `bvid` value from `data.archive.item[]` with [Bilibili App Single Video Details](one-video.md) to get details of one video.
 
 ### Pricing
 
@@ -424,9 +424,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
-- [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
+- [Bilibili App Bangumi Tab](bangumi-tab.md): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
+- [Bilibili App Cinema Tab](cinema-tab.md): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
+- [Bilibili App Home Feed](home-feed.md): Returns recommended video items from the Bilibili app home feed.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/user-info.json`](../../../../catalog/models/bilibili/app/user-info.json) · Store page: https://www.sandbase.ai/model/bilibili/app/user-info

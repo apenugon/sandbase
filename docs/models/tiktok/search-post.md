@@ -301,7 +301,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `offset` set to 0, 20, 40, and so on. Keep `has_more` in mind when deciding whether to continue.
 - Read the results from `search_item_list`. In this response the top-level `aweme_list` is an empty array.
 - `region` takes a two-letter ISO 3166-1 code such as `US` or `GB`. `sortType` accepts `RELEVANCE` or `MOST_LIKED`.
-- To get more detail on one post from the results, call [TikTok Video Details](/apis/tiktok/app-v3/one-video).
+- To get more detail on one post from the results, call [TikTok Video Details](app-v3/one-video.md).
 
 ### Pricing
 

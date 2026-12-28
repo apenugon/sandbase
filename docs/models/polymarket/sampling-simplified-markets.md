@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Leave `next_cursor` out for the first page. Pass the `next_cursor` value from the response to get the next page.
-- Use `token_id` as the input for token-based calls such as [Polymarket Get order book](/apis/polymarket/book) and [Polymarket Get midpoint price](/apis/polymarket/midpoint).
-- Use `condition_id` with [Polymarket Get CLOB market info](/apis/polymarket/clob-markets) to get more detail on a single market.
+- Use `token_id` as the input for token-based calls such as [Polymarket Get order book](book.md) and [Polymarket Get midpoint price](midpoint.md).
+- Use `condition_id` with [Polymarket Get CLOB market info](clob-markets.md) to get more detail on a single market.
 
 ### Pricing
 

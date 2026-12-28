@@ -402,9 +402,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find the `slug` in the `cta_urls.detail` field of a product, without the leading and trailing slashes. You can also get it from [GetApp List Software By Category](/apis/getapp/list-software-by-category).
+- Find the `slug` in the `cta_urls.detail` field of a product, without the leading and trailing slashes. You can also get it from [GetApp List Software By Category](list-software-by-category.md).
 - Each alternative has its own `cta_urls.detail` path, so you can call this API again with that value as the `slug`.
-- For more depth on one product, see [GetApp Software Reviews](/apis/getapp/software-reviews) or [GetApp Software Pricing](/apis/getapp/software-pricing).
+- For more depth on one product, see [GetApp Software Reviews](software-reviews.md) or [GetApp Software Pricing](software-pricing.md).
 
 ### Pricing
 

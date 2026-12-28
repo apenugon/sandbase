@@ -226,7 +226,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `mix_id` is a numeric string, for example `7384792941870450726`. Send it as a string.
 - A successful call returns `status_code` `0` and the data under `mix_info`.
-- To list the videos inside a mix, call [Douyin Video Mix Post List](/apis/douyin/app-v3/video-mix-post-list) with the same mix ID.
+- To list the videos inside a mix, call [Douyin Video Mix Post List](video-mix-post-list.md) with the same mix ID.
 
 ### Pricing
 
@@ -234,9 +234,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/video-mix-detail.json`](../../../../catalog/models/douyin/app-v3/video-mix-detail.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/video-mix-detail

@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `tweetId` from the number at the end of a tweet URL, for example `1585341984679469056` in `https://x.com/<user>/status/1585341984679469056`.
 - To get the next page, pass the `next_cursor` value as `cursor` while `has_next_page` is `true`.
 - `sinceTime` and `untilTime` are unix timestamps in seconds. `createdAt` in the response uses a text date format instead.
-- To read the original post itself, call [Twitter Tweet Detail](/apis/twitter/web/tweet-detail) or [X (Twitter) Twitter Tweet](/apis/twitter/tweet).
+- To read the original post itself, call [Twitter Tweet Detail](web/tweet-detail.md) or [X (Twitter) Twitter Tweet](tweet.md).
 
 ### Pricing
 

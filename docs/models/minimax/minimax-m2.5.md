@@ -197,8 +197,8 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [MiniMax M2.7](/models/minimax/minimax-m2.7): its direct successor in the M2 series, stronger on production debugging
-- [MiniMax M3.1 Flash](/models/minimax/minimax-m3.1-flash): MiniMax's current low-cost model, with images, video and 1M context
+- [MiniMax M2.7](minimax-m2.7.md): its direct successor in the M2 series, stronger on production debugging
+- [MiniMax M3.1 Flash](minimax-m3.1-flash.md): MiniMax's current low-cost model, with images, video and 1M context
 
 ---
 Machine-readable: [`catalog/models/minimax/minimax-m2.5.json`](../../../catalog/models/minimax/minimax-m2.5.json) · Store page: https://www.sandbase.ai/model/minimax/minimax-m2.5

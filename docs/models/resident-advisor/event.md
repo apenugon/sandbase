@@ -257,7 +257,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require exactly one identifier parameter: either a numeric `event_id` matching `^[0-9]{1,12}$` or a full event `url`.
 - Ticket availability represents an anonymous point-in-time snapshot and does not reflect ticket holds, member allocations, or secondary resale inventory.
-- Event identifiers can be discovered across regions using [resident-advisor/events](/apis/resident-advisor/events) or [resident-advisor/search](/apis/resident-advisor/search).
+- Event identifiers can be discovered across regions using [resident-advisor/events](events.md) or [resident-advisor/search](search.md).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

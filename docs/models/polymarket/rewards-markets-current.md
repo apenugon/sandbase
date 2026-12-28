@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the `next_cursor` value from one response as the `next_cursor` parameter to fetch the next page. `count` and `limit` were both `500` in the sample.
 - `sponsored` defaults to `false`, which returns standard configurations.
-- Use `condition_id` to look up a single market with [Polymarket Get raw rewards for a specific market](/apis/polymarket/rewards-markets) or market details with [Polymarket Get CLOB market info](/apis/polymarket/clob-markets).
+- Use `condition_id` to look up a single market with [Polymarket Get raw rewards for a specific market](rewards-markets.md) or market details with [Polymarket Get CLOB market info](clob-markets.md).
 
 ### Pricing
 

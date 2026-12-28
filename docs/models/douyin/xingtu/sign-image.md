@@ -148,7 +148,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `uri` value from the image fields in other Xingtu responses, such as [Douyin XingTu KOL Profile](/apis/douyin/xingtu/kol-base-info-v1).
+- Get the `uri` value from the image fields in other Xingtu responses, such as [Douyin XingTu KOL Profile](kol-base-info-v1.md).
 - The signed URLs carry an `x-expires` query value. Request a new URL once a link has expired.
 - `format` defaults to `webp` and `durationTS` defaults to `86400` seconds (24 hours).
 
@@ -158,9 +158,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Xingtu Author Hot Comment Keywords](/apis/douyin/xingtu/author-content-hot-comment-keywords-v1): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
-- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](/apis/douyin/xingtu/author-hot-comment-tokens-v1): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
-- [Douyin Xingtu KOL Audience Portrait (V1)](/apis/douyin/xingtu/kol-audience-portrait-v1): Returns audience demographic and portrait insights for a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Keywords](author-content-hot-comment-keywords-v1.md): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](author-hot-comment-tokens-v1.md): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
+- [Douyin Xingtu KOL Audience Portrait (V1)](kol-audience-portrait-v1.md): Returns audience demographic and portrait insights for a Douyin Xingtu creator.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu/sign-image.json`](../../../../catalog/models/douyin/xingtu/sign-image.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu/sign-image

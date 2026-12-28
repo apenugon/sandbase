@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send an empty JSON object `{}` as the body. There are no parameters.
 - Price, change, previous close, and volume are formatted strings with commas. Remove the commas and the `%` sign before you do math on them.
 - `indexCharts` is `null` in this response, and `data.data[]` is a list that holds one item for `COMP`.
-- For more detail on an index, call [Nasdaq Index Detail](/apis/nasdaq/index-detail).
+- For more detail on an index, call [Nasdaq Index Detail](index-detail.md).
 
 ### Pricing
 

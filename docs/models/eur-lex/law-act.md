@@ -247,8 +247,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You must identify the act using either `celex`, a EUR-Lex `url`, or the combination of `type`, `year`, and `number`.
 - Titles are returned in the language specified by the ISO 639-1 `language` parameter, defaulting to English or the URL's embedded language.
-- To retrieve the raw or structured full-text content of the act, use [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
-- To look up the specific national measures referenced by `national_measures_count`, query [eur-lex/law-transposition](/apis/eur-lex/law-transposition).
+- To retrieve the raw or structured full-text content of the act, use [eur-lex/law-act-text](law-act-text.md).
+- To look up the specific national measures referenced by `national_measures_count`, query [eur-lex/law-transposition](law-transposition.md).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

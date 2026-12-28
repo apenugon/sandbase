@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the channel name without the `@` sign as `channel`, for example `telegram`.
 - To load older posts, pass `pagination.before_cursor` as `before`. To load newer posts, pass `pagination.after_cursor` as `after`.
 - `pagination.has_more_before` tells you if older posts remain. `limit` accepts 1 to 100.
-- For full channel metadata, call [Telegram Channel Info](/apis/telegram/web/channel-info). To find posts by keyword, call [Telegram Channel Post Search](/apis/telegram/web/channel-search).
+- For full channel metadata, call [Telegram Channel Info](channel-info.md). To find posts by keyword, call [Telegram Channel Post Search](channel-search.md).
 
 ### Pricing
 
@@ -212,9 +212,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Batch channel info](/apis/telegram/web/batch-channel-info): Fetch basic info (title/description/avatar/subscribers/verified) for multiple public channels concurrently.
-- [Get channel info](/apis/telegram/web/channel-info): Get public Telegram channel metadata: title, description, avatar, subscriber count, verified badge and media counters..
-- [Search posts in a channel](/apis/telegram/web/channel-search): Search posts in a channel by keyword (case-insensitive)..
+- [Batch channel info](batch-channel-info.md): Fetch basic info (title/description/avatar/subscribers/verified) for multiple public channels concurrently.
+- [Get channel info](channel-info.md): Get public Telegram channel metadata: title, description, avatar, subscriber count, verified badge and media counters..
+- [Search posts in a channel](channel-search.md): Search posts in a channel by keyword (case-insensitive)..
 
 ---
 Machine-readable: [`catalog/models/telegram/web/channel-posts.json`](../../../../catalog/models/telegram/web/channel-posts.json) · Store page: https://www.sandbase.ai/model/telegram/web/channel-posts

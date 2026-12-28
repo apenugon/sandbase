@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `list` parameter must be set to either `sdn` for the Specially Designated Nationals list or `consolidated` for the Consolidated non-SDN list.
-- Use this endpoint to verify that `publication_id` or `content_hash` has changed before running synchronization routines against [ofac/records-changes](/apis/ofac/records-changes) or [ofac/records-list](/apis/ofac/records-list).
+- Use this endpoint to verify that `publication_id` or `content_hash` has changed before running synchronization routines against [ofac/records-changes](records-changes.md) or [ofac/records-list](records-list.md).
 - When `bulk_file.fits_single_fetch` is false, downstream ingest workflows must handle the file using chunked or streaming downloads.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 

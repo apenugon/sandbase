@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Only `url` is required. Add `max_depth` and `limit` to keep the result small on large sites.
-- The `results` list holds plain URL strings with no titles or page text. Pass them to [Tavily URL Content Extraction](/apis/tavily/extract) to get page content.
-- To find pages by topic instead of by site structure, use [Tavily Search](/apis/tavily/search).
+- The `results` list holds plain URL strings with no titles or page text. Pass them to [Tavily URL Content Extraction](extract.md) to get page content.
+- To find pages by topic instead of by site structure, use [Tavily Search](search.md).
 
 ### Pricing
 

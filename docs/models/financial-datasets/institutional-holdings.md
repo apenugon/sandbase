@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the stock symbol in `ticker`. Use `limit` to cap the number of holdings returned.
 - For the next page, pass the cursor from the previous response's `next_page_url` as `cursor`.
 - Rows can come from different `report_period` values, so check this field before you compare holders.
-- To look up filings or insider activity for the same company, try [Financial Datasets Get Company SEC Filings](/apis/financial-datasets/filings) or [Financial Datasets Get Insider Trades](/apis/financial-datasets/insider-trades).
+- To look up filings or insider activity for the same company, try [Financial Datasets Get Company SEC Filings](filings.md) or [Financial Datasets Get Insider Trades](insider-trades.md).
 
 ### Pricing
 

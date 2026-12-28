@@ -376,7 +376,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the account name in the handle parameter without a leading @ character.
 - Set the optional trim parameter to true to receive an abbreviated response structure.
-- To look up individual post details rather than a profile timeline, use [scrapecreators/x-post](/apis/scrapecreators/x-post).
+- To look up individual post details rather than a profile timeline, use [scrapecreators/x-post](x-post.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

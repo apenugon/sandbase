@@ -183,8 +183,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide either an article 'url' or both 'date' (YYYY-MM-DD) and 'letter' (a single character such as 'a' representing the day's release sequence).
 - If an article matching the specified parameters does not exist, the API returns a not_found error.
-- To list article letters and URLs available on a given date, query [statcan/daily-releases](/apis/statcan/daily-releases).
-- To extract raw data series from the table IDs found in 'tables', use [statcan/table-data](/apis/statcan/table-data).
+- To list article letters and URLs available on a given date, query [statcan/daily-releases](daily-releases.md).
+- To extract raw data series from the table IDs found in 'tables', use [statcan/table-data](table-data.md).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

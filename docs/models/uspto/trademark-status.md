@@ -203,8 +203,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must include exactly one parameter: either an 8-digit `serial_number` or a 6-to-8-digit `registration_number`.
 - Dates throughout the response use the `YYYY-MM-DD` format, while `observed_at_ms` provides the retrieval timestamp in Unix milliseconds.
-- If you need to discover serial or registration numbers by company name or mark text first, query [uspto/trademark-search](/apis/uspto/trademark-search).
-- To review recorded ownership transfers and security interests, use [uspto/assignments](/apis/uspto/assignments).
+- If you need to discover serial or registration numbers by company name or mark text first, query [uspto/trademark-search](trademark-search.md).
+- To review recorded ownership transfers and security interests, use [uspto/assignments](assignments.md).
 - Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing

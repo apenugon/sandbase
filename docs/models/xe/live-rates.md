@@ -156,8 +156,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The base parameter defaults to USD if not provided in the request.
 - Supply an array of currency codes in the quotes parameter to limit the response to specific currencies in that explicit order.
-- For converting a single currency pair with additional spread or range statistics, use [xe/convert](/apis/xe/convert).
-- To look up the full list of supported fiat, cryptocurrency, and metal identifiers, refer to [xe/list-currencies](/apis/xe/list-currencies).
+- For converting a single currency pair with additional spread or range statistics, use [xe/convert](convert.md).
+- To look up the full list of supported fiat, cryptocurrency, and metal identifiers, refer to [xe/list-currencies](list-currencies.md).
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

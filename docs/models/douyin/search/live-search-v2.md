@@ -180,8 +180,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `cursor` as `0` for the first request. For the next page, send the `data.cursor` value from the last response, and stop when `data.hasMore` is `false`.
 - `keyword` accepts a Douyin ID or a nickname.
-- To look up a full profile, pass the returned `secUid` to [Douyin User Profile (App V3)](/apis/douyin/app-v3/user-profile).
-- To list an account's videos, use [Douyin User Videos](/apis/douyin/app-v3/user-post-videos) with the `secUid`.
+- To look up a full profile, pass the returned `secUid` to [Douyin User Profile (App V3)](../app-v3/user-profile.md).
+- To list an account's videos, use [Douyin User Videos](../app-v3/user-post-videos.md) with the `secUid`.
 
 ### Pricing
 

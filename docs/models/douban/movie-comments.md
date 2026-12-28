@@ -157,9 +157,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find the `subjectId` with [Douban Recent Hot Movie](/apis/douban/recent-hot-movie) or [Douban Recent Hot Tv](/apis/douban/recent-hot-tv). Use [Douban Subject Details](/apis/douban/subject-detail) for the title's own data.
+- Find the `subjectId` with [Douban Recent Hot Movie](recent-hot-movie.md) or [Douban Recent Hot Tv](recent-hot-tv.md). Use [Douban Subject Details](subject-detail.md) for the title's own data.
 - `sort` accepts `time` (default) or `new_score`. Use `page` to get more comments, starting at `1`.
-- For longer reviews, call [Douban Movie Reviews](/apis/douban/movie-reviews).
+- For longer reviews, call [Douban Movie Reviews](movie-reviews.md).
 
 ### Pricing
 

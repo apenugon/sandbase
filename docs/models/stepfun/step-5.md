@@ -200,9 +200,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Step 5 Preview](/models/stepfun/step-5-preview): the earlier preview at the same price, with open weights but lower scores and longer outputs
-- [Kimi K3](/models/moonshotai/kimi-k3): a larger open-weight agentic model that StepFun uses as a size reference for the Step 5 line
-- [MiMo-V2.6-Flash](/models/xiaomi/mimo-v2.6-flash): a cheaper model with a 1M-token context that also takes audio input
+- [Step 5 Preview](step-5-preview.md): the earlier preview at the same price, with open weights but lower scores and longer outputs
+- [Kimi K3](../moonshotai/kimi-k3.md): a larger open-weight agentic model that StepFun uses as a size reference for the Step 5 line
+- [MiMo-V2.6-Flash](../xiaomi/mimo-v2.6-flash.md): a cheaper model with a 1M-token context that also takes audio input
 
 ---
 Machine-readable: [`catalog/models/stepfun/step-5.json`](../../../catalog/models/stepfun/step-5.json) · Store page: https://www.sandbase.ai/model/stepfun/step-5

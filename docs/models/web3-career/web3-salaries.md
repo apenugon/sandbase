@@ -139,7 +139,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The API has no parameters. Send `{}` as the request body.
 - `average_salary` is a string, not a number. Strip the `$` and convert `k` to thousands if you need a numeric value.
-- To look at open positions, call [Web3.career Job Listings](/apis/web3-career/job-listings) or [Web3.career Search Jobs](/apis/web3-career/search-jobs).
+- To look at open positions, call [Web3.career Job Listings](job-listings.md) or [Web3.career Search Jobs](search-jobs.md).
 
 ### Pricing
 

@@ -217,7 +217,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `board_type` as a string. The default `"0"` with an empty `board_sub_type` returns the main hot search list.
 - `data.word_list[].hotlist_param` is a JSON string that holds the board type, rank and a Unix timestamp.
 - Some entries in `data.word_list`, such as the one with `is_n1` set to `true`, have `hot_value` 0 and no `position`. Check for these before ranking.
-- For brand boards, call [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list). For music boards, call [Douyin Music Hot Search List](/apis/douyin/app-v3/music-hot-search-list).
+- For brand boards, call [Douyin Brand Hot Search List](brand-hot-search-list.md). For music boards, call [Douyin Music Hot Search List](music-hot-search-list.md).
 
 ### Pricing
 
@@ -225,9 +225,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Video Statistics (Batch)](/apis/douyin/app-v3/multi-video-statistics): Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.
-- [Douyin User Videos](/apis/douyin/app-v3/user-post-videos): Get the videos on a Douyin user's profile with descriptions, publish time and play, like, comment and share counts.
-- [Get Douyin brand hot search list data](/apis/douyin/app-v3/brand-hot-search-list): Get Douyin brand hot search category data.
+- [Douyin Video Statistics (Batch)](multi-video-statistics.md): Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.
+- [Douyin User Videos](user-post-videos.md): Get the videos on a Douyin user's profile with descriptions, publish time and play, like, comment and share counts.
+- [Get Douyin brand hot search list data](brand-hot-search-list.md): Get Douyin brand hot search category data.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/hot-search-list.json`](../../../../catalog/models/douyin/app-v3/hot-search-list.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/hot-search-list

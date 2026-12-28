@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Start with `cursor` set to `0`. For the next page, send the `data.cursor` value from the previous response while `data.has_more` is `true`.
 - `user_id` is a long string that starts with `MS4w`. It is not the numeric Douyin ID you search with.
-- Use [Douyin Account Metric Trends](/apis/douyin/billboard/hot-account-trends-list) or [Douyin Hot Account Fan Portrait](/apis/douyin/billboard/hot-account-fans-portrait-list) to look deeper into an account found here.
+- Use [Douyin Account Metric Trends](hot-account-trends-list.md) or [Douyin Hot Account Fan Portrait](hot-account-fans-portrait-list.md) to look deeper into an account found here.
 
 ### Pricing
 
@@ -181,9 +181,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-account-search-list.json`](../../../../catalog/models/douyin/billboard/hot-account-search-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-account-search-list

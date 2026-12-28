@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses 1-based indexing via `page` and `per_page`, but the calculated offset (`page * per_page`) cannot exceed 10,000 results.
 - Supported page sizes match standard INPI presets of 20, 50, or 100 items per request.
-- Pass the retrieved `items[].id` value into [inpi/get-design](/apis/inpi/get-design) to access full record details and image assets.
+- Pass the retrieved `items[].id` value into [inpi/get-design](get-design.md) to access full record details and image assets.
 - Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing

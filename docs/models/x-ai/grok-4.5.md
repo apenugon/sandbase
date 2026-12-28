@@ -201,9 +201,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Grok 4.7](/models/x-ai/grok-4.7): current flagship at the same $2/$6 price, with `xhigh` effort and higher coding scores
-- [Grok 4.6](/models/x-ai/grok-4.6): its direct successor, adding `xhigh` effort at a higher cached-input price
-- [Grok 4.3](/models/x-ai/grok-4.3): older, cheaper model with a 1M context and optional reasoning
+- [Grok 4.7](grok-4.7.md): current flagship at the same $2/$6 price, with `xhigh` effort and higher coding scores
+- [Grok 4.6](grok-4.6.md): its direct successor, adding `xhigh` effort at a higher cached-input price
+- [Grok 4.3](grok-4.3.md): older, cheaper model with a 1M context and optional reasoning
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-4.5.json`](../../../catalog/models/x-ai/grok-4.5.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-4.5

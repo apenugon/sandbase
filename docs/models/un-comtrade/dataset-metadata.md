@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Reporter codes must be numeric UN M49 identifiers, which can be retrieved using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes).
+- Reporter codes must be numeric UN M49 identifiers, which can be retrieved using [un-comtrade/reference-codes](reference-codes.md).
 - The period parameter accepts four-digit years (YYYY) for annual data or six-digit values (YYYYMM) for monthly data, and supports comma-separated lists.
 - If no published dataset matches the requested reporter, period, and classification parameters, the endpoint returns a not_found status.
 - Data comes from UN Comtrade and is returned as the source publishes it.

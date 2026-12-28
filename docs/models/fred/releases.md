@@ -172,8 +172,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `limit` (1 to 1000) and `offset` to page through the list. Compare `count` with `offset` plus `limit` to see if more results remain.
 - `realtime_start` and `realtime_end` take YYYY-MM-DD dates and both default to today's date.
-- Pass a release `id` to [FRED Get Release](/apis/fred/release) for one release, or to [FRED Get Release Series](/apis/fred/release-series) to list its series.
-- For publication dates of releases, call [FRED Get Releases Dates](/apis/fred/releases-dates).
+- Pass a release `id` to [FRED Get Release](release.md) for one release, or to [FRED Get Release Series](release-series.md) to list its series.
+- For publication dates of releases, call [FRED Get Releases Dates](releases-dates.md).
 
 ### Pricing
 

@@ -201,7 +201,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - At least one search field (handle, displayName, or bio) must be provided; specifying multiple search fields requires all of them to match.
 - Searches using an exact handle return at most one result and require an offset of 0, while displayName and bio queries can be paginated using limit (up to 100) and offset.
 - Sort ordering supports followersCount, createdAt, and updatedAt with optional :asc or :desc qualifiers.
-- To search for media content created by accounts instead of user profiles, use [oriane/instagram-posts-search](/apis/oriane/instagram-posts-search).
+- To search for media content created by accounts instead of user profiles, use [oriane/instagram-posts-search](instagram-posts-search.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

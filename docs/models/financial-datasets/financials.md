@@ -226,7 +226,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `period` as `annual`, `quarterly` or `ttm`. Use `report_period_*` to filter by period end date and `filing_date_*` to filter by filing date.
 - `limit` is the total number of records across all pages. Each page holds up to 10 records. Pass the cursor from `next_page_url` as `cursor` to get the next page, and do not change it.
 - For non-US listings, use `isin`, or use `ticker` with `exchange` set to `LSE`.
-- To fetch only one statement, use [Financial Datasets Get Balance Sheets](/apis/financial-datasets/financials-balance-sheets), [Financial Datasets Get Cash Flow Statements](/apis/financial-datasets/financials-cash-flow-statements) or [Financial Datasets Get Income Statements](/apis/financial-datasets/financials-income-statements).
+- To fetch only one statement, use [Financial Datasets Get Balance Sheets](financials-balance-sheets.md), [Financial Datasets Get Cash Flow Statements](financials-cash-flow-statements.md) or [Financial Datasets Get Income Statements](financials-income-statements.md).
 
 ### Pricing
 

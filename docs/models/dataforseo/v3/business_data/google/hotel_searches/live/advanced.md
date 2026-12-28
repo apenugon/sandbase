@@ -223,7 +223,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `location_code` from the DataForSEO location list. The example uses `2840` for the United States.
 - The response echoes the search as `keyword` with the country added, for example `hotels in new york, United States`. `check_url` links to the matching Google Hotels page.
 - Fields such as `prices.items`, `prices.prices_by_dates` and `reviews.rating_distribution` were `null` in this response.
-- To get more detail on one hotel, pass its `hotel_identifier` to [DataForSEO Google Hotel Details](/apis/dataforseo/v3/business_data/google/hotel_info/live/advanced).
+- To get more detail on one hotel, pass its `hotel_identifier` to [DataForSEO Google Hotel Details](../../hotel_info/live/advanced.md).
 
 ### Pricing
 
@@ -231,9 +231,9 @@ Billed at the actual cost of each call, about $0.004 for the request above. Fail
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/business_data/google/hotel_searches/live/advanced.json`](../../../../../../../../catalog/models/dataforseo/v3/business_data/google/hotel_searches/live/advanced.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/business_data/google/hotel_searches/live/advanced

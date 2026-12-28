@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To obtain a valid `id`, look up firms using [fireround/investors-search](/apis/fireround/investors-search) or browse leading firms via [fireround/investors-top](/apis/fireround/investors-top).
+- To obtain a valid `id`, look up firms using [fireround/investors-search](investors-search.md) or browse leading firms via [fireround/investors-top](investors-top.md).
 - Coverage is focused on funding events announced from 2026 onward, meaning complete historical portfolios and pre-2026 rounds are generally not present.
 - The `id` parameter accepts Fireround investor slugs (such as `andreessen-horowitz`), formal firm names, or primary domains (such as `a16z.com`).
 - Data comes from Fireround and is returned as the source publishes it.

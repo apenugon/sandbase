@@ -165,8 +165,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Only `US` and `VN` publish a category tree. Other `region` values are not accepted.
 - `categoryId` values are strings, not numbers. Keep them as strings when you store or compare them.
-- To see products and results from TikTok Shop, call [TikTok Shop Search](/apis/tiktok-shop/search) next.
-- To look at a single item, use [TikTok Shop Product](/apis/tiktok-shop/product).
+- To see products and results from TikTok Shop, call [TikTok Shop Search](search.md) next.
+- To look at a single item, use [TikTok Shop Product](product.md).
 
 ### Pricing
 

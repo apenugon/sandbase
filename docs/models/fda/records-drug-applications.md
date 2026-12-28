@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query and record_id parameters are mutually exclusive; pass neither parameter to page through the default order.
 - Search expressions must not be URL-encoded, must use literal spaces around boolean operators (AND, OR, TO), and do not use '+' as a space.
 - Paging is handled via the skip and limit parameters, with the next starting index returned in next_skip.
-- To access related application approval packages and review letters, use [fda/records-drug-application-documents](/apis/fda/records-drug-application-documents) or [fda/records-complete-response-letters](/apis/fda/records-complete-response-letters).
+- To access related application approval packages and review letters, use [fda/records-drug-application-documents](records-drug-application-documents.md) or [fda/records-complete-response-letters](records-complete-response-letters.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

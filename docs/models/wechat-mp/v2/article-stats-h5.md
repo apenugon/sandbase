@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `comment_id` from `comment_raw.comment_id` on later calls for the same article. This skips fetching the article page and shortens the response time.
 - Set `raw` to `false` to get a simplified parsed structure instead of the raw response.
 - Check `unavailable` before using a count. Fields listed there are `null`.
-- To read the comments themselves, call [WeChat MP Article Comments](/apis/wechat-mp/v2/article-comments).
+- To read the comments themselves, call [WeChat MP Article Comments](article-comments.md).
 
 ### Pricing
 

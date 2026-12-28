@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass a public page or profile address in `url`, for example `https://www.facebook.com/Spurs`.
 - To get the next page, send the same `url` with `cursor` set to the `data.nextCursor` value from the previous response.
 - Use `requireFields` with `imageHeight`, `imageWidth`, or `nextPageId` if your request needs those fields. This can change which source serves the call and its price.
-- To find a page first, try [Facebook Page Search](/apis/facebook/search-pages). To read posts from the same page, use [Facebook Get Profile Posts](/apis/facebook/profile-posts).
+- To find a page first, try [Facebook Page Search](search-pages.md). To read posts from the same page, use [Facebook Get Profile Posts](profile-posts.md).
 
 ### Pricing
 

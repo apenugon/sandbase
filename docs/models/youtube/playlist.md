@@ -164,8 +164,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `playlistId` from the `list` parameter in a playlist URL, for example `PLMC9KNkIncKtPzgY-5rmhvj7fax8fdxoj`.
 - The request has no pagination parameter. Compare `data.totalVideos` with the length of `data.videos` to see how many videos came back.
-- Pass a video ID from `data.videos[].id` to [YouTube Video Details](/apis/youtube/video-detail) for more about one video.
-- Use [YouTube Channel Playlists](/apis/youtube/channel-playlists) to find playlist IDs for a channel.
+- Pass a video ID from `data.videos[].id` to [YouTube Video Details](video-detail.md) for more about one video.
+- Use [YouTube Channel Playlists](channel-playlists.md) to find playlist IDs for a channel.
 
 ### Pricing
 

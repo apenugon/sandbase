@@ -223,7 +223,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Dates for received_from and received_to must be provided in YYYY-MM-DD format, and product_code requires a three-letter alphabetic string.
 - When using count_by to aggregate data, skip must be set to 0, and the response populates the counts array instead of reports.
-- MAUDE records contain unconfirmed submissions; to review clearance documentation or device recalls, use [fda/records-device-clearances](/apis/fda/records-device-clearances) and [fda/records-device-recalls](/apis/fda/records-device-recalls).
+- MAUDE records contain unconfirmed submissions; to review clearance documentation or device recalls, use [fda/records-device-clearances](records-device-clearances.md) and [fda/records-device-recalls](records-device-recalls.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

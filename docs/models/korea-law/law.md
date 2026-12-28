@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To look up a version identifier before querying full text, use [korea-law/search](/apis/korea-law/search) or [korea-law/versions](/apis/korea-law/versions).
+- To look up a version identifier before querying full text, use [korea-law/search](search.md) or [korea-law/versions](versions.md).
 - Filtering by the articles array requires matching exact article numbers (e.g., '60' or '43의2'); requesting a nonexistent article triggers an error.
 - Historical versions can be pinned using the on parameter with a YYYY-MM-DD date format regardless of whether id, name, or url was supplied.
 - Full statutes can be very large; responses are paginated across whole articles with about 120,000 characters per page.

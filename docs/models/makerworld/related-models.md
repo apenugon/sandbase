@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To paginate through results, provide the integer returned in `next_offset` as the `offset` parameter in the subsequent request.
 - The `limit` parameter controls how many model cards are returned per page, defaulting to 5 in the example.
-- Use [makerworld/get-model](/apis/makerworld/get-model) to retrieve the full specifications and profile for any design ID discovered in `results[].id`.
+- Use [makerworld/get-model](get-model.md) to retrieve the full specifications and profile for any design ID discovered in `results[].id`.
 - Data comes from MakerWorld and is returned as the source publishes it.
 
 ### Pricing

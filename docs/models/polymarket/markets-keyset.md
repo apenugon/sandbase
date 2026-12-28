@@ -236,7 +236,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - To get the next page, copy `next_cursor` into `after_cursor` and keep the other filters the same.
 - Do not send `offset`. It returns a 422 error. Use the cursor instead.
 - By default only open markets return. To look up closed markets, set `closed` to `true` or `any` together with an identifier such as `id`, `slug` or `condition_ids`.
-- For a single market, use [Polymarket Get market by slug](/apis/polymarket/markets-slug) or [Polymarket Get market by id](/apis/polymarket/markets-by-id).
+- For a single market, use [Polymarket Get market by slug](markets-slug.md) or [Polymarket Get market by id](markets-by-id.md).
 
 ### Pricing
 

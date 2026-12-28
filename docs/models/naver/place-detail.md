@@ -260,8 +260,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Provide either `place_id` (a 1 to 20 digit numeric string) or a supported Naver Place URL under `pcmap.place.naver.com`, `m.place.naver.com`, or `map.naver.com/p/entry/place`.
-- To read individual user feedback rather than total counts, use [naver/place-visitor-reviews](/apis/naver/place-visitor-reviews).
-- For the complete image gallery beyond the sample images in this response, query [naver/place-photos](/apis/naver/place-photos).
+- To read individual user feedback rather than total counts, use [naver/place-visitor-reviews](place-visitor-reviews.md).
+- For the complete image gallery beyond the sample images in this response, query [naver/place-photos](place-photos.md).
 - Data comes from Naver Place and is returned as the source publishes it.
 
 ### Pricing

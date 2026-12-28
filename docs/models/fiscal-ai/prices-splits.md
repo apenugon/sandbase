@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Historical price data returned by [fiscal-ai/prices-daily](/apis/fiscal-ai/prices-daily) is already split-adjusted, so this endpoint is not needed to adjust prices from that feed.
+- Historical price data returned by [fiscal-ai/prices-daily](prices-daily.md) is already split-adjusted, so this endpoint is not needed to adjust prices from that feed.
 - Identification requires at least one parameter; `fscl` persists across ticker changes and corporate renamings, while `companyKey` joins the exchange code and ticker with an underscore.
 - The endpoint returns an empty array if the requested company has no recorded stock splits or stock dividends.
 - Data comes from Fiscal.ai and is returned as the source publishes it.

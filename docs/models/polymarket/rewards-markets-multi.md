@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send the `next_cursor` value from the response as the `next_cursor` parameter to get the next page.
 - `page_size` defaults to 100 and is capped at 500.
 - `order_by` accepts values such as `volume_24hr`, `spread`, `rate_per_day` and `reward_end_date`. Set `position` to `ASC` or `DESC`.
-- To read the full details of one market, call [Polymarket Get market by id](/apis/polymarket/markets-by-id). To see its order book, call [Polymarket Get order book](/apis/polymarket/book) with a `token_id`.
+- To read the full details of one market, call [Polymarket Get market by id](markets-by-id.md). To see its order book, call [Polymarket Get order book](book.md) with a `token_id`.
 
 ### Pricing
 

@@ -540,7 +540,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `page` as a string. The first page is `1`. Check `resultInfo.hasNextPage` before you request the next page.
 - `sort` accepts `active` (default), `recent`, `credit`, `price_asc`, `price_desc`, `price_drop` and `newest`.
 - The response keeps the platform's original structure and Chinese labels. The trimmed sample shows filter and paging data, so look for the listing entries under `resultList`.
-- To read one listing in full, call [Xianyu Item Details](/apis/xianyu/item/detail).
+- To read one listing in full, call [Xianyu Item Details](../item/detail.md).
 
 ### Pricing
 

@@ -171,8 +171,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response shows no pagination field, and the schema has no page parameter.
 - Leave `date_type`, `label_type` and `duration_type` at `0` and `category_id` at `"0"` for an unfiltered search. Pass `category_id` as a string.
-- Use [Douyin Video Search Filter Options](/apis/douyin/index/item-filter-options) to look up the filter values, and [Douyin Video Search Suggestions](/apis/douyin/index/item-sug) to find keywords.
-- Pass the video to [Douyin Video Index Trend](/apis/douyin/index/item-index) for more detail on its index.
+- Use [Douyin Video Search Filter Options](item-filter-options.md) to look up the filter values, and [Douyin Video Search Suggestions](item-sug.md) to find keywords.
+- Pass the video to [Douyin Video Index Trend](item-index.md) for more detail on its index.
 
 ### Pricing
 
@@ -180,9 +180,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/item-query.json`](../../../../catalog/models/douyin/index/item-query.json) · Store page: https://www.sandbase.ai/model/douyin/index/item-query

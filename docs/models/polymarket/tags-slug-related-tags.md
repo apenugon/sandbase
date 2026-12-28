@@ -147,9 +147,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response is a plain JSON array. Each item holds only IDs, not tag names or slugs.
-- To get the name and slug of a `relatedTagID`, call [Polymarket Get tag by id](/apis/polymarket/tags-by-id).
-- To look up relationships by numeric tag ID instead of slug, use [Polymarket Get related tags (relationships) by tag id](/apis/polymarket/tags-related-tags).
-- To get the full tag objects for related tags, use [Polymarket Get tags related to a tag id](/apis/polymarket/tags-related-tags-tags).
+- To get the name and slug of a `relatedTagID`, call [Polymarket Get tag by id](tags-by-id.md).
+- To look up relationships by numeric tag ID instead of slug, use [Polymarket Get related tags (relationships) by tag id](tags-related-tags.md).
+- To get the full tag objects for related tags, use [Polymarket Get tags related to a tag id](tags-related-tags-tags.md).
 
 ### Pricing
 

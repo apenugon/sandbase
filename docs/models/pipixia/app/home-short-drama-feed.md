@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `page` as an integer. Start at 1 and add 1 for each further page.
 - Not every item in `data` carries `feed_data`, so check that it exists before reading `book_data`.
 - IDs such as `book_id` are long numeric strings. Keep them as strings in your code.
-- To browse regular posts instead of dramas, call [Pipixia App Home Feed](/apis/pipixia/app/home-feed).
+- To browse regular posts instead of dramas, call [Pipixia App Home Feed](home-feed.md).
 
 ### Pricing
 
@@ -194,9 +194,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/home-short-drama-feed.json`](../../../../catalog/models/pipixia/app/home-short-drama-feed.json) · Store page: https://www.sandbase.ai/model/pipixia/app/home-short-drama-feed

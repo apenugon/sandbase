@@ -559,7 +559,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Data always reflects the latest available figures on file rather than point-in-time snapshots; check `isRestated` and `lastSourceFilingDate` to identify amended periods.
-- To trace line items without standardized mappings, query [fiscal-ai/financials-income-statement-as-reported](/apis/fiscal-ai/financials-income-statement-as-reported).
+- To trace line items without standardized mappings, query [fiscal-ai/financials-income-statement-as-reported](financials-income-statement-as-reported.md).
 - Company identification supports multiple standards, but `fscl` is the only persistent identifier that survives ticker changes and corporate actions.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 

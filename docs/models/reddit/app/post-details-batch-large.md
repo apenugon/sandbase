@@ -240,7 +240,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Build `post_ids` from IDs that start with `t3_`. Separate them with commas and send at most 30.
 - Check `__typename` on each entry. A `DeletedSubredditPost` entry has no other fields.
 - Set `include_comment_id` to `true` and pass a `t1_` ID in `comment_id` to add a specific comment.
-- To read the comments of a post, call [Reddit App Post Comments](/apis/reddit/app/post-comments). For a single post, use [Reddit Post Details](/apis/reddit/app/post-details).
+- To read the comments of a post, call [Reddit App Post Comments](post-comments.md). For a single post, use [Reddit Post Details](post-details.md).
 
 ### Pricing
 
@@ -248,9 +248,9 @@ $0.025 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/post-details-batch-large.json`](../../../../catalog/models/reddit/app/post-details-batch-large.json) · Store page: https://www.sandbase.ai/model/reddit/app/post-details-batch-large

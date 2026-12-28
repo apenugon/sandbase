@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Only `oAuthorId` is required. Other parameters default to `platform` `SHORT_VIDEO`, `range` `DAY_30`, `type` `PERSONAL_VIDEO`, `onlyAssign` `false`, and `flowType` `EXCLUDE`.
 - Several objects can come back empty, such as `expect_cpe`, `expect_cpm`, `play_stability`, and `sales_expect_cpm`. Check for empty objects before reading them.
-- Use [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square) to find creators, and [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info) for profile details.
+- Use [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md) to find creators, and [Douyin Xingtu Creator Profile](author-author-base-info.md) for profile details.
 
 ### Pricing
 

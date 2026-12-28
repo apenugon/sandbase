@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Specify the target repository using either a combined `repo` path like `owner/name`, individual `owner` and `repo` fields, or a full GitHub `url`.
 - Pagination is 1-based and controlled using `page` and `per_page`; check `has_next` or `next_page` to continue fetching subsequent records.
-- If you only need the single most recent stable release rather than historical pages, use [github/latest-release](/apis/github/latest-release).
+- If you only need the single most recent stable release rather than historical pages, use [github/latest-release](latest-release.md).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

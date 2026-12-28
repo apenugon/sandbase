@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `rankingsChartType` to `TOP_250` for the movie chart or `TOP_250_TV` for the TV chart.
 - `languageCountry` accepts values like `en_US`, `fr_FR`, `de_DE` and `es_MX`. It defaults to `en_US`.
-- Pass the title `id` to [IMDb Base Info](/apis/imdb/title-base-query) or [IMDb Details](/apis/imdb/title-details-query) to get more about a chart title.
+- Pass the title `id` to [IMDb Base Info](title-base-query.md) or [IMDb Details](title-details-query.md) to get more about a chart title.
 
 ### Pricing
 

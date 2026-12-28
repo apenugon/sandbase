@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Queries accept one calendar year at a time between 2016 and the current year, defaulting to the current year when omitted.
 - Pagination uses `skip` and `limit`, with the response returning `next_skip` when additional records exist.
-- To track patent litigation preceding generic entry, check [fda/patent-challenges-paragraph-iv-certifications](/apis/fda/patent-challenges-paragraph-iv-certifications), or see [fda/records-drug-applications](/apis/fda/records-drug-applications) for comprehensive ANDA filings.
+- To track patent litigation preceding generic entry, check [fda/patent-challenges-paragraph-iv-certifications](patent-challenges-paragraph-iv-certifications.md), or see [fda/records-drug-applications](records-drug-applications.md) for comprehensive ANDA filings.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

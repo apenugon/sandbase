@@ -664,7 +664,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The tracking context under each item repeats the post title, type and NSFW flag. The `post` object itself carries the author, comment count and creation time.
 - `sort` works only for post, comment and media searches. `time_range` works only for post and media searches.
 - Pass the cursor from the response as `after` to get the next page.
-- Set `need_format` to `true` to get cleaned data. To read a full post, call [Reddit Post Details](/apis/reddit/app/post-details) with a post ID, or [Reddit App Post Comments](/apis/reddit/app/post-comments) for its comments.
+- Set `need_format` to `true` to get cleaned data. To read a full post, call [Reddit Post Details](post-details.md) with a post ID, or [Reddit App Post Comments](post-comments.md) for its comments.
 
 ### Pricing
 
@@ -672,9 +672,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Check if Subreddit is Muted](/apis/reddit/app/check-subreddit-muted): Check if a specified Reddit subreddit is muted by the current user.
-- [Fetch Reddit APP Comment Replies (Sub-comments)](/apis/reddit/app/comment-replies): Fetch replies (sub-comments/second-level comments) under a specified Reddit APP comment Use this endpoint when a comment node has more.cursor field to get its …
-- [Fetch Reddit APP Community Highlights](/apis/reddit/app/community-highlights): Fetch featured highlight content of a specified Reddit APP community, including popular posts and important announcements.
+- [Check if Subreddit is Muted](check-subreddit-muted.md): Check if a specified Reddit subreddit is muted by the current user.
+- [Fetch Reddit APP Comment Replies (Sub-comments)](comment-replies.md): Fetch replies (sub-comments/second-level comments) under a specified Reddit APP comment Use this endpoint when a comment node has more.cursor field to get its …
+- [Fetch Reddit APP Community Highlights](community-highlights.md): Fetch featured highlight content of a specified Reddit APP community, including popular posts and important announcements.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/dynamic-search.json`](../../../../catalog/models/reddit/app/dynamic-search.json) · Store page: https://www.sandbase.ai/model/reddit/app/dynamic-search

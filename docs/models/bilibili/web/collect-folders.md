@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the user's numeric UID as a string in `uid`. If you only have a profile link, use [Bilibili User ID Extraction](/apis/bilibili/web/get-user-id) to get the UID.
-- To see the videos inside a folder, call [Bilibili User Collection Folder Videos](/apis/bilibili/web/user-collection-videos) with a folder ID from `data.list[]`.
+- Pass the user's numeric UID as a string in `uid`. If you only have a profile link, use [Bilibili User ID Extraction](get-user-id.md) to get the UID.
+- To see the videos inside a folder, call [Bilibili User Collection Folder Videos](user-collection-videos.md) with a folder ID from `data.list[]`.
 - The request has no pagination parameters. The response returns the folders in `data.list` along with a total in `data.count`.
 
 ### Pricing
@@ -171,9 +171,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili Comprehensive Popular Videos](/apis/bilibili/web/com-popular): Returns a comprehensive list of trending videos on Bilibili, including video metadata, author details, and engagement statistics across pages.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili Comprehensive Popular Videos](com-popular.md): Returns a comprehensive list of trending videos on Bilibili, including video metadata, author details, and engagement statistics across pages.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/collect-folders.json`](../../../../catalog/models/bilibili/web/collect-folders.json) · Store page: https://www.sandbase.ai/model/bilibili/web/collect-folders

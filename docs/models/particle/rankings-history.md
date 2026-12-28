@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses an opaque cursor string returned in `cursor`; pass this value into the `cursor` query parameter alongside the original filters to fetch next pages.
 - Dates for `since` and `until` filter parameters must be formatted as ISO 8601 timestamps.
-- To track one show across every chart rather than a single chart slot, use [particle/rankings-show-history](/apis/particle/rankings-show-history).
+- To track one show across every chart rather than a single chart slot, use [particle/rankings-show-history](rankings-show-history.md).
 - Available chart types are currently limited to `top_podcasts`, and country codes require two-letter ISO 3166-1 alpha-2 strings (such as `us` or `gb`).
 - Data comes from Particle and is returned as the source publishes it.
 

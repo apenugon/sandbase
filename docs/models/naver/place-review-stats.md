@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `place_id` parameter must be a numeric string up to 20 digits, while `business_type` defaults to 'place' and accepts lowercase strings up to 30 characters.
 - Keyword voting metrics under `voted_keywords` separate the number of contributing reviewers (`user_count`) from the total selected tags (`total_count`).
-- To read full review text or inspect individual reviewer comments, query [naver/place-visitor-reviews](/apis/naver/place-visitor-reviews), or use [naver/place-photos](/apis/naver/place-photos) to view submitted media.
+- To read full review text or inspect individual reviewer comments, query [naver/place-visitor-reviews](place-visitor-reviews.md), or use [naver/place-photos](place-photos.md) to view submitted media.
 - Data comes from Naver Place and is returned as the source publishes it.
 
 ### Pricing

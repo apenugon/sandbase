@@ -173,9 +173,9 @@ Real response to "In two sentences, explain what an API gateway does." through C
 
 ### Related models
 
-- [GPT-4.1 Mini](/models/openai/gpt-4.1-mini): a newer small OpenAI model with a longer context window.
-- [GPT-5.6 Luna](/models/openai/gpt-5.6-luna): OpenAI's current small reasoning tier.
-- [GPT-4o](/models/openai/gpt-4o): the full GPT-4o model, when mini is not accurate enough.
+- [GPT-4.1 Mini](gpt-4.1-mini.md): a newer small OpenAI model with a longer context window.
+- [GPT-5.6 Luna](gpt-5.6-luna.md): OpenAI's current small reasoning tier.
+- [GPT-4o](gpt-4o.md): the full GPT-4o model, when mini is not accurate enough.
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-4o-mini.json`](../../../catalog/models/openai/gpt-4o-mini.json) · Store page: https://www.sandbase.ai/model/openai/gpt-4o-mini

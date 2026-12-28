@@ -370,7 +370,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Values represent the latest on file rather than point-in-time snapshots, so restated values overwrite original values.
-- Line items use company-specific disclosures rather than standardized taxonomies; use [fiscal-ai/financials-balance-sheet](/apis/fiscal-ai/financials-balance-sheet) when cross-company comparability is required.
+- Line items use company-specific disclosures rather than standardized taxonomies; use [fiscal-ai/financials-balance-sheet](financials-balance-sheet.md) when cross-company comparability is required.
 - Identify companies using `fscl` across ticker or exchange changes, or use `companyKey` formatted as `EXCHANGE_TICKER`.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 

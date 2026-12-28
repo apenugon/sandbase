@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Every value inside `data.history[]` is a string, including numbers and dollar amounts. Parse them before doing math.
 - Empty strings in the revenue guidance keys mean no value was returned for that quarter.
-- Use [MarketBeat Search Stocks](/apis/marketbeat/search-stocks) to find a ticker, and [MarketBeat Analyst Ratings](/apis/marketbeat/analyst-ratings) for rating changes on the same stock.
+- Use [MarketBeat Search Stocks](search-stocks.md) to find a ticker, and [MarketBeat Analyst Ratings](analyst-ratings.md) for rating changes on the same stock.
 
 ### Pricing
 

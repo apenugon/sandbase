@@ -151,8 +151,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response holds a single account object under `data`, not a list, so there is no pagination.
 - Copy the full `data.username` value, including the `@finder` suffix, into the next call.
-- Call [WeChat Channels Account Videos](/apis/wechat-channels/account-videos) with the returned `username` to list the account's videos.
-- Use [WeChat Channels Account Info](/apis/wechat-channels/v2/channel-info) for more detail on an account.
+- Call [WeChat Channels Account Videos](account-videos.md) with the returned `username` to list the account's videos.
+- Use [WeChat Channels Account Info](v2/channel-info.md) for more detail on an account.
 
 ### Pricing
 

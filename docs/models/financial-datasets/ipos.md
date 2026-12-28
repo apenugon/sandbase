@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `limit` to set how many filings to return. For the next page, pass the cursor from the response's `next_page_url` as `cursor`.
 - `cik` is a 10-digit string with leading zeros. `accession_number` follows the pattern `0001193125-26-302144`.
 - Several fields, including `financials` and `status`, were `null` or `SKIPPED` in the sample, so check for `null` before using a value.
-- To read the filing contents after finding a company, call [Financial Datasets Get Company SEC Filings](/apis/financial-datasets/filings) or [Financial Datasets Get Company Facts](/apis/financial-datasets/company-facts).
+- To read the filing contents after finding a company, call [Financial Datasets Get Company SEC Filings](filings.md) or [Financial Datasets Get Company Facts](company-facts.md).
 
 ### Pricing
 

@@ -252,7 +252,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first request, send only `query`. Omit `rank_token` and `next_max_id`.
 - For the next page, send `next_max_id` and `rank_token` from the previous response, together with the same `query`.
 - The pagination values appear at the top level of the response and inside `media_grid`. Both copies match.
-- Use [Instagram Post Details (V3)](/apis/instagram/v3/post-info) to look up a post, or [Instagram Hashtag Posts (V3)](/apis/instagram/v3/hashtag-posts) to browse a hashtag.
+- Use [Instagram Post Details (V3)](post-info.md) to look up a post, or [Instagram Hashtag Posts (V3)](hashtag-posts.md) to browse a hashtag.
 
 ### Pricing
 
@@ -260,9 +260,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/general-search.json`](../../../../catalog/models/instagram/v3/general-search.json) · Store page: https://www.sandbase.ai/model/instagram/v3/general-search

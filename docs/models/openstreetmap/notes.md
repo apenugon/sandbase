@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `bbox` parameter requires four comma-separated coordinates in `min_lon,min_lat,max_lon,max_lat` order and cannot exceed an area of 25 square degrees.
 - Use `closed_days` to control closed note visibility: set to `0` to return only open notes, or `-1` to include all closed notes regardless of when they were resolved.
-- To extract raw map features like roads and buildings within the same area instead of user notes, use [openstreetmap/map-bbox](/apis/openstreetmap/map-bbox).
+- To extract raw map features like roads and buildings within the same area instead of user notes, use [openstreetmap/map-bbox](map-bbox.md).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

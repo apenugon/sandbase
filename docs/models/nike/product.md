@@ -203,7 +203,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must supply either a valid style-color code matching the pattern ^[A-Z0-9]{6,12}-[0-9]{3}$ (such as DR9747-404) or a full Nike product URL.
 - Set include_family to true to receive linked variant styles; otherwise, the family field returns null.
-- For product discovery across search terms, use [nike/search](/apis/nike/search), or use [nike/availability](/apis/nike/availability) when only stock checks are needed.
+- For product discovery across search terms, use [nike/search](search.md), or use [nike/availability](availability.md) when only stock checks are needed.
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

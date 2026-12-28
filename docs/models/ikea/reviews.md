@@ -164,8 +164,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input url must match a canonical IKEA product page URL format without query strings or hash fragments.
 - The API does not support pagination or historical lookups, returning only the review excerpts initially embedded on the page.
-- Reviews may encompass the entire product family rather than the specific item color or size selected in the URL; to check specific item options, use [ikea/variants](/apis/ikea/variants).
-- Fields like delivery_availability and store_stock return null in this endpoint; use [ikea/availability](/apis/ikea/availability) to check stock levels.
+- Reviews may encompass the entire product family rather than the specific item color or size selected in the URL; to check specific item options, use [ikea/variants](variants.md).
+- Fields like delivery_availability and store_stock return null in this endpoint; use [ikea/availability](availability.md) to check stock levels.
 - Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing

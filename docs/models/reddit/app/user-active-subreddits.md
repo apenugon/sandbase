@@ -142,8 +142,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `username` without the `u/` prefix, as in the example `spez`.
 - Handle a `null` value in `activeSubreddits` in your code, since the sample response for `spez` returned no list.
-- To see what a user posts or comments, call [Reddit User Posts](/apis/reddit/app/user-posts) or [Reddit User Comments](/apis/reddit/app/user-comments).
-- For account details, call [Reddit App User Profile](/apis/reddit/app/user-profile).
+- To see what a user posts or comments, call [Reddit User Posts](user-posts.md) or [Reddit User Comments](user-comments.md).
+- For account details, call [Reddit App User Profile](user-profile.md).
 
 ### Pricing
 
@@ -151,9 +151,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/user-active-subreddits.json`](../../../../catalog/models/reddit/app/user-active-subreddits.json) · Store page: https://www.sandbase.ai/model/reddit/app/user-active-subreddits

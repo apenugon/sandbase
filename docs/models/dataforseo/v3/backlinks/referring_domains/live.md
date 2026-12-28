@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass a domain such as `nike.com` or a page URL in `target`.
 - Set `limit` to control how many rows come back, up to 100.
 - Read `total_count` to see the full number of referring domains, since `items_count` only shows the rows returned.
-- For the individual links behind a domain, call [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live). For overall totals for the target, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live).
+- For the individual links behind a domain, call [DataForSEO Backlinks List](../backlinks/live.md). For overall totals for the target, call [DataForSEO Backlinks Summary](../summary/live.md).
 
 ### Pricing
 
@@ -199,9 +199,9 @@ Billed at the actual cost of each call, about $0.02418 for the request above. Fa
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/backlinks/referring_domains/live.json`](../../../../../../catalog/models/dataforseo/v3/backlinks/referring_domains/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/backlinks/referring_domains/live

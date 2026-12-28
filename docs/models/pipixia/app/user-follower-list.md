@@ -187,10 +187,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `user_id` from the account's share link. If you only have a short link, use [Pipixia Short URL Conversion](/apis/pipixia/app/short-url) first.
+- Get `user_id` from the account's share link. If you only have a short link, use [Pipixia Short URL Conversion](short-url.md) first.
 - For the next page, send `data.cursor.loadmore_cursor` as `cursor`. The first request can omit `cursor`, which defaults to 0.
-- Many profile fields in each user, such as `followers_count` and `like_count`, are `null` in this list. Call [Pipixia User Information](/apis/pipixia/app/user-info) for fuller profile data.
-- To see the accounts a user follows, call [Pipixia User Following List](/apis/pipixia/app/user-following-list).
+- Many profile fields in each user, such as `followers_count` and `like_count`, are `null` in this list. Call [Pipixia User Information](user-info.md) for fuller profile data.
+- To see the accounts a user follows, call [Pipixia User Following List](user-following-list.md).
 
 ### Pricing
 
@@ -198,9 +198,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/user-follower-list.json`](../../../../catalog/models/pipixia/app/user-follower-list.json) · Store page: https://www.sandbase.ai/model/pipixia/app/user-follower-list

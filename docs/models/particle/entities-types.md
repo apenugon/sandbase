@@ -145,7 +145,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Omit the `limit` parameter to retrieve all entity categories in a single request.
 - Pagination is handled via an opaque `cursor` string; pass the cursor from the previous response along with identical filter options to fetch subsequent pages.
-- The returned `slug` values can be used to filter entities in [particle/entities-list](/apis/particle/entities-list) or to filter episodes in [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
+- The returned `slug` values can be used to filter entities in [particle/entities-list](entities-list.md) or to filter episodes in [particle/podcasts-episodes-search](podcasts-episodes-search.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

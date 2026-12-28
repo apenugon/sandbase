@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Package names must be provided without URL encoding, including scoped packages (for example, `@types/node`).
 - Version-level granularity is only provided by npm for the `last-week` time window; historical version breakdowns are not available.
 - If the package does not exist in the npm registry, the request results in a `not_found` error.
-- To retrieve historical download ranges or daily totals for the overall package, see [npm/get-download-range](/apis/npm/get-download-range) or [npm/get-downloads](/apis/npm/get-downloads).
+- To retrieve historical download ranges or daily totals for the overall package, see [npm/get-download-range](get-download-range.md) or [npm/get-downloads](get-downloads.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

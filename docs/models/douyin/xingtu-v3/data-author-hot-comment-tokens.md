@@ -147,10 +147,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from a creator search such as [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Get `oAuthorId` from a creator search such as [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - `oAuthorId` is a numeric string, for example `6870161898013196295`. Send it as a string.
-- For keywords from the creator's own content instead of the comments, call [Douyin Xingtu Content Keyword Analysis](/apis/douyin/xingtu-v3/gauthor-author-content-hot-keywords).
-- To see who the audience is, call [Douyin Xingtu Audience Distribution](/apis/douyin/xingtu-v3/data-sp-author-audience-distribution).
+- For keywords from the creator's own content instead of the comments, call [Douyin Xingtu Content Keyword Analysis](gauthor-author-content-hot-keywords.md).
+- To see who the audience is, call [Douyin Xingtu Audience Distribution](data-sp-author-audience-distribution.md).
 
 ### Pricing
 

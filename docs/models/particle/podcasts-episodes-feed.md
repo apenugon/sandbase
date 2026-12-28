@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - At least one filter (`podcast_ids`, `topic_ids`, or `popularity_threshold`) must be included in the request, covering at most 100 shows total.
 - When polling with a returned `cursor`, all original filter parameters must be retained across requests.
 - If no episodes match during the polling window, `data` returns an empty array with `has_more` set to `false` and a fresh `cursor` for subsequent checks.
-- For one-off static lookups by date rather than an ingestion-ordered stream, use [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
+- For one-off static lookups by date rather than an ingestion-ordered stream, use [particle/podcasts-episodes-list](podcasts-episodes-list.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

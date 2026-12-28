@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The timestamp parameter must be a 14-digit string in YYYYMMDDhhmmss format; use [wayback-machine/history](/apis/wayback-machine/history) or [wayback-machine/oldest](/apis/wayback-machine/oldest) to find valid timestamps.
+- The timestamp parameter must be a 14-digit string in YYYYMMDDhhmmss format; use [wayback-machine/history](history.md) or [wayback-machine/oldest](oldest.md) to find valid timestamps.
 - The API does not execute JavaScript or load external media assets, and responses are subject to a maximum payload size of 2 MiB.
 - Binary file types, such as PDFs or executable files, are unsupported and rejected as invalid input.
 - Data comes from Wayback Machine and is returned as the source publishes it.

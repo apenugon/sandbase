@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The date parameter must strictly match the YYYY-MM-DD regular expression format.
 - Use the optional quotes array parameter to restrict returned rows to a subset of currency codes.
 - If an unknown currency is requested or the date falls outside the available historical dataset, the API returns a not_found error.
-- For tracking historical rate movements of a single currency pair over a continuous date range, use [xe/rate-history](/apis/xe/rate-history) instead.
+- For tracking historical rate movements of a single currency pair over a continuous date range, use [xe/rate-history](rate-history.md) instead.
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

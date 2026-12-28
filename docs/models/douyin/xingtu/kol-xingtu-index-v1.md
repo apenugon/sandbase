@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `kolId` from [Douyin XingTu KOL ID by User ID](/apis/douyin/xingtu/xingtu-kolid-by-uid), [Douyin XingTu kolId Lookup](/apis/douyin/xingtu/xingtu-kolid-by-sec-user-id) or [Douyin XingTu KOL ID by Unique ID](/apis/douyin/xingtu/xingtu-kolid-by-unique-id).
+- Get `kolId` from [Douyin XingTu KOL ID by User ID](xingtu-kolid-by-uid.md), [Douyin XingTu kolId Lookup](xingtu-kolid-by-sec-user-id.md) or [Douyin XingTu KOL ID by Unique ID](xingtu-kolid-by-unique-id.md).
 - Pass `kolId` as a string, for example `7048929565493690398`.
 - `rank` is a string, while `value`, `avg_value` and `rank_percent` are numbers.
 
@@ -199,9 +199,9 @@ $0.02 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Douyin Xingtu Author Hot Comment Keywords](/apis/douyin/xingtu/author-content-hot-comment-keywords-v1): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
-- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](/apis/douyin/xingtu/author-hot-comment-tokens-v1): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
-- [Douyin Xingtu KOL Audience Portrait (V1)](/apis/douyin/xingtu/kol-audience-portrait-v1): Returns audience demographic and portrait insights for a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Keywords](author-content-hot-comment-keywords-v1.md): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](author-hot-comment-tokens-v1.md): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
+- [Douyin Xingtu KOL Audience Portrait (V1)](kol-audience-portrait-v1.md): Returns audience demographic and portrait insights for a Douyin Xingtu creator.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu/kol-xingtu-index-v1.json`](../../../../catalog/models/douyin/xingtu/kol-xingtu-index-v1.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu/kol-xingtu-index-v1

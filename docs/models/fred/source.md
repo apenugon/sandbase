@@ -154,8 +154,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find `source_id` values with [FRED Get Sources](/apis/fred/sources) or [FRED Get Release Sources](/apis/fred/release-sources).
-- To list the releases that come from this source, call [FRED Get Source Releases](/apis/fred/source-releases) with the same `source_id`.
+- Find `source_id` values with [FRED Get Sources](sources.md) or [FRED Get Release Sources](release-sources.md).
+- To list the releases that come from this source, call [FRED Get Source Releases](source-releases.md) with the same `source_id`.
 - `realtime_start` and `realtime_end` are optional and take `YYYY-MM-DD` dates. Both default to today's date.
 
 ### Pricing

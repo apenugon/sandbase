@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Period parameters 'since' and 'until' must match the semi-annual regex pattern ^[0-9]{4}-S[12]$, such as 2025-S1.
 - Omitting the 'cities' array returns data for all 33 available EU and UK capital and duty-station cities.
-- This dataset measures staff remuneration correction parities rather than general national consumer price levels; for broader country-level comparisons, use [eurostat/price-level-indices](/apis/eurostat/price-level-indices).
+- This dataset measures staff remuneration correction parities rather than general national consumer price levels; for broader country-level comparisons, use [eurostat/price-level-indices](price-level-indices.md).
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

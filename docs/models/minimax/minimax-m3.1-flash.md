@@ -198,8 +198,8 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [MiniMax M4](/models/minimax/minimax-m4): MiniMax's larger flagship, priced higher, for the hardest long-horizon coding
-- [MiniMax M3](/models/minimax/minimax-m3): the predecessor, slower and pricier per MiniMax, but able to turn thinking off
+- [MiniMax M4](minimax-m4.md): MiniMax's larger flagship, priced higher, for the hardest long-horizon coding
+- [MiniMax M3](minimax-m3.md): the predecessor, slower and pricier per MiniMax, but able to turn thinking off
 
 ---
 Machine-readable: [`catalog/models/minimax/minimax-m3.1-flash.json`](../../../catalog/models/minimax/minimax-m3.1-flash.json) · Store page: https://www.sandbase.ai/model/minimax/minimax-m3.1-flash

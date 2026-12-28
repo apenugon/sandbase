@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Filers can be targeted using a `cik`, exchange `ticker` (such as AAPL or BRK-B), or entity `name`.
 - The `from` and `to` date parameters require the YYYY-MM-DD format.
 - Setting `include_amendments` to true includes /A amended versions of forms specified in the `forms` array.
-- For full document content and metadata for a specific accession number, use [sec-edgar/filing](/apis/sec-edgar/filing).
+- For full document content and metadata for a specific accession number, use [sec-edgar/filing](filing.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

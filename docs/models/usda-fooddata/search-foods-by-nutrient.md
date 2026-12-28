@@ -185,8 +185,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the internal nutrient ID rather than the nutrient number; valid IDs can be found via [usda-fooddata/list-nutrients](/apis/usda-fooddata/list-nutrients).
-- Once you identify relevant foods, fetch their complete profile using [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
+- Use the internal nutrient ID rather than the nutrient number; valid IDs can be found via [usda-fooddata/list-nutrients](list-nutrients.md).
+- Once you identify relevant foods, fetch their complete profile using [usda-fooddata/get-food](get-food.md).
 - Pagination defaults to 25 items per page (up to 100), sorted descending by nutrient value unless configured otherwise.
 - Invalid nutrient IDs return a not_found status, whereas valid nutrients that appear in no food items return an empty results array with zero total hits.
 - Data comes from USDA FoodData and is returned as the source publishes it.

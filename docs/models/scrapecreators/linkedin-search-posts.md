@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses the returned `cursor` string value; passing a cursor value of 12 or higher triggers a 400 Bad Request error.
 - The `date_posted` parameter only accepts specific window values (`last-hour`, `last-day`, `last-week`, `last-month`, `last-year`), and provider rejects alternatives like `past-week` or `past-day`.
-- To retrieve individual post details by URL or ID instead of searching, use [scrapecreators/linkedin-post](/apis/scrapecreators/linkedin-post).
+- To retrieve individual post details by URL or ID instead of searching, use scrapecreators/linkedin-post.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

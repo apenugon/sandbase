@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the video ID as `item_id`. It is a numeric string such as `7372484719365098803`.
 - All counts come back as strings, so convert them to numbers before you sum or compare them.
-- For other views of the same video, call [Douyin Item Report Detail](/apis/douyin/xingtu-v2/item-report-detail), [Douyin Item Report Trend](/apis/douyin/xingtu-v2/item-report-trend) or [Douyin Item Report Comments](/apis/douyin/xingtu-v2/item-report-comments).
+- For other views of the same video, call [Douyin Item Report Detail](item-report-detail.md), [Douyin Item Report Trend](item-report-trend.md) or [Douyin Item Report Comments](item-report-comments.md).
 
 ### Pricing
 

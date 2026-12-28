@@ -184,9 +184,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use indexed identifiers from [firecrawl/research-search](/apis/firecrawl/research-search) as the paperId; web: IDs cannot be inspected or read.
+- Use indexed identifiers from [firecrawl/research-search](research-search.md) as the paperId; web: IDs cannot be inspected or read.
 - Metadata fields like authors, createdDate, and updateDate are omitted when unknown and are never present on web: link results.
-- You can inspect paper metadata using [firecrawl/research-inspect](/apis/firecrawl/research-inspect) or fetch paper content using [firecrawl/research-read](/apis/firecrawl/research-read) with the returned paperId.
+- You can inspect paper metadata using [firecrawl/research-inspect](research-inspect.md) or fetch paper content using [firecrawl/research-read](research-read.md) with the returned paperId.
 - Data comes from Firecrawl Research and is returned as the source publishes it.
 
 ### Pricing

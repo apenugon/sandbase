@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `username` without the u/ prefix, for example `spez`.
 - Set `requireFields` to `["verified"]` if you need a real `verified` value. Without it, `verified` can come back as `null`.
-- For the content a user wrote, call [Reddit User Posts](/apis/reddit/user-posts) or [Reddit User Comments](/apis/reddit/user-comments).
-- [Reddit User Public Trophies](/apis/reddit/app/user-trophies) lists the trophies behind the `trophies` count.
+- For the content a user wrote, call [Reddit User Posts](user-posts.md) or [Reddit User Comments](user-comments.md).
+- [Reddit User Public Trophies](app/user-trophies.md) lists the trophies behind the `trophies` count.
 
 ### Pricing
 

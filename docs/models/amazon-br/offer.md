@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require either a 10-character string in `asin` or a valid Amazon.com.br product URL in `url`.
 - Setting `include_other_offers` to true retrieves up to 10 alternative seller listings from the first page of the public offers drawer.
-- For broader product catalog metadata and full specifications, use [amazon-br/product](/apis/amazon-br/product), or search for items using [amazon-br/search](/apis/amazon-br/search).
+- For broader product catalog metadata and full specifications, use [amazon-br/product](product.md), or search for items using [amazon-br/search](search.md).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

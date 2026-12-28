@@ -160,8 +160,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send `page` to move through results. The response echoes it in `data.page`. An empty request returns page `1`.
-- Pass a `job_id` to [Web3.career Job Detail](/apis/web3-career/job-detail) to get the full posting.
-- To narrow results, use [Web3.career Search Jobs](/apis/web3-career/search-jobs) or [Web3.career Remote Jobs](/apis/web3-career/remote-jobs).
+- Pass a `job_id` to [Web3.career Job Detail](job-detail.md) to get the full posting.
+- To narrow results, use [Web3.career Search Jobs](search-jobs.md) or [Web3.career Remote Jobs](remote-jobs.md).
 
 ### Pricing
 

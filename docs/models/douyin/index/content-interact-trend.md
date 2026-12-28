@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `tag_id` must be a specific category ID. `0` for all categories is not supported.
 - Both `start_date` and `end_date` are inclusive.
 - `top_list` does not need to contain every date that appears in `rate_list`.
-- To check which dates have data, call [Douyin Content Guide Valid Dates](/apis/douyin/index/content-valid-date). For volume and consumption of the same category, see [Douyin Content Volume Trend](/apis/douyin/index/content-publish-trend) and [Douyin Content Consumption Trend](/apis/douyin/index/content-consume-trend).
+- To check which dates have data, call [Douyin Content Guide Valid Dates](content-valid-date.md). For volume and consumption of the same category, see [Douyin Content Volume Trend](content-publish-trend.md) and [Douyin Content Consumption Trend](content-consume-trend.md).
 
 ### Pricing
 
@@ -184,9 +184,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/content-interact-trend.json`](../../../../catalog/models/douyin/index/content-interact-trend.json) · Store page: https://www.sandbase.ai/model/douyin/index/content-interact-trend

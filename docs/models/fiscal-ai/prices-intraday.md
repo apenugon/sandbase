@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Prices are rounded to two decimal places, making the feed suitable for analyzing session movement rather than high-frequency execution ticks.
-- Queries with no available trade data return an empty array rather than an error; call [fiscal-ai/prices-daily](/apis/fiscal-ai/prices-daily) for the same dates to distinguish unscheduled non-trading days from coverage gaps, and use it as a fallback for non-US securities.
+- Queries with no available trade data return an empty array rather than an error; call [fiscal-ai/prices-daily](prices-daily.md) for the same dates to distinguish unscheduled non-trading days from coverage gaps, and use it as a fallback for non-US securities.
 - The `fscl` identifier remains constant across corporate relistings and ticker changes, whereas `ticker` inputs must be accompanied by an `exchange`.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 

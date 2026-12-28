@@ -101,7 +101,7 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episodes-list` with
 
 ## Details
 
-Returns a chronologically ordered list of full podcast episode records sorted newest first. The endpoint accepts optional filters including show, entity, person, company identifiers, publication date ranges, language codes, and transcript availability. When searching across the spoken dialogue itself rather than metadata, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
+Returns a chronologically ordered list of full podcast episode records sorted newest first. The endpoint accepts optional filters including show, entity, person, company identifiers, publication date ranges, language codes, and transcript availability. When searching across the spoken dialogue itself rather than metadata, use [particle/podcasts-episodes-search](podcasts-episodes-search.md).
 
 ### Use cases
 
@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is handled via the `cursor` field; pass the cursor string from the response along with the exact same filter parameters to fetch the next page.
 - Date filters `published_after` and `published_before` accept ISO 8601 formatted strings (e.g., `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SSZ`).
 - Language filters expect ISO 639-1 primary subtags (such as `en` or `fr`), which automatically match regional variants like `fr-CA`.
-- To retrieve individual full episode details or read the full text transcript, use [particle/podcasts-episode](/apis/particle/podcasts-episode) or [particle/podcasts-transcript](/apis/particle/podcasts-transcript).
+- To retrieve individual full episode details or read the full text transcript, use [particle/podcasts-episode](podcasts-episode.md) or [particle/podcasts-transcript](podcasts-transcript.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

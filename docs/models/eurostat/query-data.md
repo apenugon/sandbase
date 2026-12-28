@@ -186,10 +186,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use [Eurostat Get Dataset](/apis/eurostat/get-dataset) to inspect available dimension IDs and codes before constructing the filters object.
+- Use [Eurostat Get Dataset](get-dataset.md) to inspect available dimension IDs and codes before constructing the filters object.
 - Time values must follow Eurostat period formatting: four-digit years (such as 2024), semesters (2025-S1), quarters (2026-Q1), or months (2026-07).
 - Unknown dimension IDs return a 400 validation error, unknown dimension codes return not found, and queries returning excessively large cubes fail with upstream 413 errors requiring narrower filters.
-- For specialized metrics, [Eurostat Price Level Indices](/apis/eurostat/price-level-indices) and [Eurostat City Price Parities](/apis/eurostat/city-price-parities) offer simpler typed interfaces.
+- For specialized metrics, [Eurostat Price Level Indices](price-level-indices.md) and [Eurostat City Price Parities](city-price-parities.md) offer simpler typed interfaces.
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

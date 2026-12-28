@@ -210,8 +210,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Dates must be provided as YYYY-MM-DD strings; `to` defaults to `from` and can span up to 366 days past `from`.
 - Results are paginated using `page` and `page_size`, with `next_page` showing the next page number or null when at the end.
-- To obtain valid values for `asset_class_id`, `sub_group_id`, and holiday date windows, query [cme-group/trading-hours-holidays](/apis/cme-group/trading-hours-holidays).
-- Once a `product_id` is discovered, you can pull detailed product-specific schedules via [cme-group/trading-hours-by-product](/apis/cme-group/trading-hours-by-product).
+- To obtain valid values for `asset_class_id`, `sub_group_id`, and holiday date windows, query [cme-group/trading-hours-holidays](trading-hours-holidays.md).
+- Once a `product_id` is discovered, you can pull detailed product-specific schedules via cme-group/trading-hours-by-product.
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The coin parameter accepts native perpetuals (e.g., BTC), HIP-3 dex-prefixed builder assets (e.g., xyz:TSLA), and spot tickers or indexes.
 - Settlement intervals vary by venue: Hyperliquid perps settle every 1 hour, while Binance and Bybit typically settle every 4 or 8 hours.
-- To analyze settled historical rates rather than predicted future rates, use [hyperliquid/funding-history](/apis/hyperliquid/funding-history).
+- To analyze settled historical rates rather than predicted future rates, use [hyperliquid/funding-history](funding-history.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

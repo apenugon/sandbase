@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The url parameter must match the exact Alibaba product detail format: https://www.alibaba.com/product-detail/<slug>_<numeric-id>.html without query strings or fragments.
 - Returned prices cover product baseline pricing only and do not include shipping costs, local taxes, or custom branding additions.
-- To extract complete catalog metadata, descriptions, or supplier details for a product, use [alibaba/b2b-product](/apis/alibaba/b2b-product) alongside this endpoint.
+- To extract complete catalog metadata, descriptions, or supplier details for a product, use [alibaba/b2b-product](b2b-product.md) alongside this endpoint.
 - Data comes from Alibaba and is returned as the source publishes it.
 
 ### Pricing

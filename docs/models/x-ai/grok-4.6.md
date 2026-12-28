@@ -183,8 +183,8 @@ Reasoning tokens are part of `completion_tokens` and are billed at the output pr
 
 ### Related models
 
-- [Grok 4.7](/models/x-ai/grok-4.7): the release that replaced 4.6.
-- [Grok 4.5](/models/x-ai/grok-4.5): the previous release.
+- [Grok 4.7](grok-4.7.md): the release that replaced 4.6.
+- [Grok 4.5](grok-4.5.md): the previous release.
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-4.6.json`](../../../catalog/models/x-ai/grok-4.6.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-4.6

@@ -156,8 +156,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `proportion` values add up to about `1`, and the `cnt` values add up to the number of videos counted.
 - Keep `platform_source` at `1` for Douyin and `platform_channel` at `1` for short video.
-- If you only have a Douyin ID or UID, call [Douyin XingTu kolId by Douyin ID](/apis/douyin/xingtu-v2/xingtu-kolid-by-unique-id) or [Douyin Xingtu Author ID by UID](/apis/douyin/xingtu-v2/xingtu-kolid-by-uid) first to get the creator ID.
-- For creator profile details, call [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info).
+- If you only have a Douyin ID or UID, call [Douyin XingTu kolId by Douyin ID](xingtu-kolid-by-unique-id.md) or [Douyin Xingtu Author ID by UID](xingtu-kolid-by-uid.md) first to get the creator ID.
+- For creator profile details, call [Douyin Xingtu Author Base Info](author-base-info.md).
 
 ### Pricing
 

@@ -231,7 +231,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The target repository can be supplied via repo_id or any of its aliases: id, model, model_id, name, repo, or url.
 - Input values can be an owner/name path, a legacy root name, or a full huggingface.co repository URL.
 - URL suffixes pointing to /tree, /blob, or /resolve paths are trimmed automatically and used only for card revision targeting.
-- To discover or query multiple repositories at once, use the [huggingface/models](/apis/huggingface/models) API.
+- To discover or query multiple repositories at once, use the [huggingface/models](models.md) API.
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

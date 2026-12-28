@@ -269,7 +269,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `app_ids` as an object such as `{"1": "com.openai.chatgpt", "2": "com.anthropic.claude"}`. The values are Google Play package names.
 - Use `limit` to set how many keyword rows come back. `total_count` shows how many shared keywords exist beyond that.
-- To find package names, search for apps with [DataForSEO Google Play App Listings Search](/apis/dataforseo/v3/app_data/google/app_listings/search/live).
+- To find package names, search for apps with [DataForSEO Google Play App Listings Search](../../../app_data/google/app_listings/search/live.md).
 
 ### Pricing
 

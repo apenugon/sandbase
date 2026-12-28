@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `id` parameter accepts a Particle ID, an Apple collection ID, or a podcast slug retrieved from endpoints like [podcasts-search](/apis/particle/podcasts-search); constructed slugs return a 404.
+- The `id` parameter accepts a Particle ID, an Apple collection ID, or a podcast slug retrieved from endpoints like [podcasts-search](podcasts-search.md); constructed slugs return a 404.
 - Network promotional spots are excluded from ad and episode counts.
 - Use `since` and `until` with ISO 8601 dates or date-times to constrain query volume on long-running podcasts.
 - Pagination is cursor-based; when `has_more` is true, pass the returned `cursor` value with identical filter parameters to fetch the next set of results.

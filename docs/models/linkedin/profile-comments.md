@@ -191,10 +191,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the full profile address as `url`, for example `https://www.linkedin.com/in/jeffweiner08`. You can find it with [LinkedIn Profile Search](/apis/linkedin/search-profiles).
+- Use the full profile address as `url`, for example `https://www.linkedin.com/in/jeffweiner08`. You can find it with [LinkedIn Profile Search](search-profiles.md).
 - `limit` accepts 1 to 100. Use `postedLimit` with `24h`, `week` or `month` to keep only recent comments.
 - `edited` and `isAuthor` came back as `null` in this response. Name them in `requireFields` if you need them, but the call may then cost more.
-- To read the replies under a comment, call [LinkedIn Comment Replies](/apis/linkedin/comment-replies). For the full post, call [LinkedIn Post](/apis/linkedin/post).
+- To read the replies under a comment, call [LinkedIn Comment Replies](comment-replies.md). For the full post, call [LinkedIn Post](post.md).
 
 ### Pricing
 

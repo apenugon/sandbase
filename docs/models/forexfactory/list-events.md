@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - When using custom ranges, both `start` and `end` must be provided in YYYY-MM-DD format and span at most 62 days inclusive.
 - The `date` parameter sets an anchor date for standard window presets specified in `view` (day, week, or month) and is ignored when custom start and end dates are provided.
 - Values that have not been published or estimated return as `null` rather than omitted keys.
-- Event identifiers (`event_id`) obtained from this endpoint can be passed to [forexfactory/event-detail](/apis/forexfactory/event-detail) or [forexfactory/event-history](/apis/forexfactory/event-history) for deeper data.
+- Event identifiers (`event_id`) obtained from this endpoint can be passed to [forexfactory/event-detail](event-detail.md) or [forexfactory/event-history](event-history.md) for deeper data.
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

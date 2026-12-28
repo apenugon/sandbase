@@ -242,7 +242,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send either `location` (for example `seattle washington united states`) or both `latitude` and `longitude` to set the search area.
 - Use `count` to set how many places come back. The default is 20 and the maximum is 100.
-- Pass the `id` values from `results[]` to [Brave POI Descriptions](/apis/brave/local-descriptions) or [Brave Local POIs](/apis/brave/local-pois) to get more detail on each place.
+- Pass the `id` values from `results[]` to [Brave POI Descriptions](local-descriptions.md) or [Brave Local POIs](local-pois.md) to get more detail on each place.
 - Empty lists such as `addresses`, `cities` and `streets` appear in the response when the query matches only places.
 
 ### Pricing

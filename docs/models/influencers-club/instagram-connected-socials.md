@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input url must be a full canonical Instagram profile URL; short URLs are not supported.
 - Optional attributes like gender may return null if the data cannot be determined for a specific platform.
-- For deeper metrics and audience analysis on an Instagram profile, use the [influencers-club/instagram-creator-enrich](/apis/influencers-club/instagram-creator-enrich) endpoint.
+- For deeper metrics and audience analysis on an Instagram profile, use the [influencers-club/instagram-creator-enrich](instagram-creator-enrich.md) endpoint.
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

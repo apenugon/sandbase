@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `category` accepts `TOP`, `MOVIE`, `TV` or `CELEBRITY`. `languageCountry` accepts values such as `en_US`, `fr_FR`, `de_DE` and `es_MX`, and defaults to `en_US`.
 - `news.pageInfo.endCursor` is a cursor for the next page, but this API lists no pagination parameter in its request schema.
 - Articles are ordered with the newest `date` first in this response.
-- To look up a title mentioned in a headline, try [IMDb Base Info](/apis/imdb/title-base-query) or [IMDb Top Cast and Crew](/apis/imdb/title-top-cast-and-crew).
+- To look up a title mentioned in a headline, try [IMDb Base Info](title-base-query.md) or [IMDb Top Cast and Crew](title-top-cast-and-crew.md).
 
 ### Pricing
 

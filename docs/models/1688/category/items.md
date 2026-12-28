@@ -200,8 +200,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `page` and `pageSize` to move through results. Use `has_next_page` to see if more pages exist. `total_count` gives the total number of matching items.
 - Each item has a `category_path` list of category IDs. The first value is the `catId` you requested and the next value is a subcategory ID.
-- Pass an `item_id` to [1688 Product Details](/apis/1688/item/detail) to get the full product record.
-- Look up category names with [1688 Category Info](/apis/1688/category/info).
+- Pass an `item_id` to [1688 Product Details](../item/detail.md) to get the full product record.
+- Look up category names with [1688 Category Info](info.md).
 
 ### Pricing
 

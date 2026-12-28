@@ -237,8 +237,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take the video ID from the number at the end of a Douyin video link, or from `aweme_id` in other Douyin API responses. The parameter accepts an `aweme_id` or `model_id`.
 - A `status_code` of `0` means the request succeeded. `extra.logid` holds a request log ID.
-- To get a video from a share link, use [Douyin Single Video by Share URL](/apis/douyin/app-v3/one-video-by-share-url).
-- For view and like counts, call [Douyin Video Statistics](/apis/douyin/app-v3/video-statistics). For comments, call [Douyin Video Comments](/apis/douyin/app-v3/video-comments).
+- To get a video from a share link, use [Douyin Single Video by Share URL](app-v3/one-video-by-share-url.md).
+- For view and like counts, call [Douyin Video Statistics](app-v3/video-statistics.md). For comments, call [Douyin Video Comments](app-v3/video-comments.md).
 
 ### Pricing
 

@@ -221,7 +221,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `user_id` is a numeric string such as `3795214411`. The same value comes back as `userProfile.profile.user_id`.
 - Some text fields are in Chinese and some in English, for example the shop title and `entrances[].detail`.
 - Fields like `debug_id`, `debug_info` and `host-name` are request diagnostics, not profile data.
-- To list the account's videos, call [Kuaishou User Video List (V2)](/apis/kuaishou/app/user-post-v2). To check for a live stream, call [Kuaishou User Broadcast Details](/apis/kuaishou/app/user-live-info).
+- To list the account's videos, call [Kuaishou User Video List (V2)](user-post-v2.md). To check for a live stream, call [Kuaishou User Broadcast Details](user-live-info.md).
 
 ### Pricing
 
@@ -229,9 +229,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/one-user-v2.json`](../../../../catalog/models/kuaishou/app/one-user-v2.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/one-user-v2

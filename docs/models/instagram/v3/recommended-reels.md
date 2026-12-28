@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Omit `after` on the first request. For later pages, send the `page_info.end_cursor` value from the previous response as `after`.
 - `first` sets the number of Reels per request. The default is 12 and the maximum is 50.
 - In the response the pagination object is at `page_info`. The `edges[].cursor` values were empty in the sample, so use `page_info.end_cursor`.
-- To get full details for a Reel you found, call [Instagram Post Details (V3)](/apis/instagram/v3/post-info).
+- To get full details for a Reel you found, call [Instagram Post Details (V3)](post-info.md).
 
 ### Pricing
 
@@ -178,9 +178,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/recommended-reels.json`](../../../../catalog/models/instagram/v3/recommended-reels.json) · Store page: https://www.sandbase.ai/model/instagram/v3/recommended-reels

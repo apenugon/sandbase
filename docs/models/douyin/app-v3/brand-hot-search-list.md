@@ -146,7 +146,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request takes no parameters. Send `{}` as the body.
-- To get the brand ranking for one category, pass a `category_list[].id` value to [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail).
+- To get the brand ranking for one category, pass a `category_list[].id` value to [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md).
 - Banner URLs are signed and include an `x-expires` query value, so download the image soon after you fetch it.
 
 ### Pricing
@@ -155,9 +155,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
-- [Douyin Video Share QR Code](/apis/douyin/app-v3/generate-video-share-qrcode): Returns a Douyin share QR code for a designated target.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Video Share QR Code](generate-video-share-qrcode.md): Returns a Douyin share QR code for a designated target.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/brand-hot-search-list.json`](../../../../catalog/models/douyin/app-v3/brand-hot-search-list.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/brand-hot-search-list

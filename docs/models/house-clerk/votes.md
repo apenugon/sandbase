@@ -103,7 +103,7 @@ This API lists U.S. House of Representatives roll call votes for a specified Con
 
 ### Use cases
 
-- Look up roll call numbers associated with a specific bill to fetch detailed breakdowns from [house-clerk/vote](/apis/house-clerk/vote).
+- Look up roll call numbers associated with a specific bill to fetch detailed breakdowns from [house-clerk/vote](vote.md).
 - Audit the voting history and floor activity for a specific Congress and session.
 - Track legislative passage rates by filtering votes by session and outcome result.
 - Retrieve vote counts and official XML source links for historic House roll call records.
@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results are paginated at 10 items per page; increment the `page` parameter to navigate through the total results.
 - The `bill` parameter performs a prefix match on the bill number (e.g., 'HR1' will also return 'HR1366' and 'HR1676'), requiring client-side filtering or exact `roll` numbers for specific legislation.
-- Roll call numbers obtained from this endpoint can be passed to [house-clerk/vote](/apis/house-clerk/vote) or [house-clerk/member-vote](/apis/house-clerk/member-vote) to retrieve individual member voting records.
+- Roll call numbers obtained from this endpoint can be passed to [house-clerk/vote](vote.md) or [house-clerk/member-vote](member-vote.md) to retrieve individual member voting records.
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

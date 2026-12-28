@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `label_type` values: `0` any, `1` low-follower hit, `2` high completion rate, `3` high follower growth, `4` high like rate.
 - `duration_type` values: `0` any, `1` 0-15s, `6` 15-60s, `7` 60-120s, `8` 120-180s, `9` over 180s.
 - The request has no pagination parameter. Each call returns one list under `data`.
-- For full details of one video, pass `itemId` to [Douyin Video Detail](/apis/douyin/app-v3/one-video-v3). Other search versions are [Douyin Video Search (V1)](/apis/douyin/search/video-search-v1) and [Douyin Video search V4](/apis/douyin/search/video-search-v4).
+- For full details of one video, pass `itemId` to [Douyin Video Detail](../app-v3/one-video-v3.md). Other search versions are [Douyin Video Search (V1)](video-search-v1.md) and [Douyin Video search V4](video-search-v4.md).
 
 ### Pricing
 

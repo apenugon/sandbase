@@ -154,8 +154,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Supply `shopUrl` or `memberId`. You only need one of them.
 - Category names are returned in Chinese, as set by the seller.
-- Use [1688 Category Products](/apis/1688/category/items) to list products in a category, and [1688 Category Info](/apis/1688/category/info) for category details.
-- Use [1688 Shop Info](/apis/1688/shop/info) to get details about the shop itself.
+- Use [1688 Category Products](../category/items.md) to list products in a category, and [1688 Category Info](../category/info.md) for category details.
+- Use [1688 Shop Info](info.md) to get details about the shop itself.
 
 ### Pricing
 

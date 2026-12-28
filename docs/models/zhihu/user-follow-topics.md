@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `userUrlToken` from the profile URL, as in `zhihu.com/people/excited-vczh`.
 - Page through results with `offset`, which starts at 0. The `paging.next` URL shows the next page uses `offset=20` with `limit=20`.
 - Stop paging when `paging.is_end` is `true`.
-- To look up the account itself, call [Zhihu User Info](/apis/zhihu/user-info).
+- To look up the account itself, call [Zhihu User Info](user-info.md).
 
 ### Pricing
 

@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Combine Code and Exchange into the format CODE.EXCHANGE (for example, AAPL.US) to query endpoints like [eodhd/prices-eod](/apis/eodhd/prices-eod) and [eodhd/fundamentals-company](/apis/eodhd/fundamentals-company).
+- Combine Code and Exchange into the format CODE.EXCHANGE (for example, AAPL.US) to query endpoints like [eodhd/prices-eod](prices-eod.md) and [eodhd/fundamentals-company](fundamentals-company.md).
 - Results only include active instruments; delisted securities are excluded.
 - The limit parameter accepts values from 1 to 50 and defaults to 15 when omitted.
 - If no symbols match the query criteria, the API returns an empty array.

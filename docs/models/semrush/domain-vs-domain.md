@@ -141,7 +141,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is plain text, not JSON objects. Split it on `\r\n` for lines and on `;` for columns. The paths above refer to the lines and columns after that split.
 - The `domains` value uses Semrush syntax. Each domain is written as `*|or|domain.com`, and the entries are joined with `|`. For example, `*|or|nike.com|*|or|adidas.com`.
-- To see all keywords for one domain, call [Semrush Domain Organic Keywords](/apis/semrush/domain-organic-keywords). To find rival domains first, call [Semrush Organic Competitors](/apis/semrush/domain-organic-competitors).
+- To see all keywords for one domain, call [Semrush Domain Organic Keywords](domain-organic-keywords.md). To find rival domains first, call [Semrush Organic Competitors](domain-organic-competitors.md).
 
 ### Pricing
 

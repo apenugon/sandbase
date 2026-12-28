@@ -154,8 +154,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `order` accepts `market_cap_desc` (default), `market_cap_asc`, `name_desc`, `name_asc`, `market_cap_change_24h_desc` and `market_cap_change_24h_asc`.
 - The response is a plain JSON array. The request has no pagination parameters.
-- Pass values from `top_3_coins_id` to [CoinGecko Coin Data by ID](/apis/coingecko/coins) to get full data for a coin.
-- Call [CoinGecko Coins Categories List (ID Map)](/apis/coingecko/coins-categories-list) if you only need category IDs and names without market data.
+- Pass values from `top_3_coins_id` to [CoinGecko Coin Data by ID](coins.md) to get full data for a coin.
+- Call [CoinGecko Coins Categories List (ID Map)](coins-categories-list.md) if you only need category IDs and names without market data.
 
 ### Pricing
 

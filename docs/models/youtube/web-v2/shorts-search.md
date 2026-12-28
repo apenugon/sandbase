@@ -952,7 +952,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `continuation_token` to request the next page of results.
 - Set `sort_by` to `relevance`, `upload_date`, `view_count` or `rating`. Set `upload_time` to `hour`, `today`, `week`, `month` or `year`.
 - The response is raw YouTube data with many tracking fields. The video ID is the most useful value to carry forward.
-- For a cleaner response, use [YouTube Shorts Search (V2)](/apis/youtube/web-v2/shorts-search-v2).
+- For a cleaner response, use [YouTube Shorts Search (V2)](shorts-search-v2.md).
 
 ### Pricing
 

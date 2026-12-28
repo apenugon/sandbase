@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide exactly one target parameter per call: either `author` (ID or URL) or `book` (ID, URL, or ISBN-10/13).
 - Pagination uses 1-based indexing via the `page` parameter; retrieve subsequent sets using the `next_page` value from the response.
 - If a book quote request is blocked, the response includes the author ID to query author quotes directly.
-- To look up book details or author metadata before fetching quotes, refer to [goodreads/book](/apis/goodreads/book) or [goodreads/author](/apis/goodreads/author).
+- To look up book details or author metadata before fetching quotes, refer to [goodreads/book](book.md) or [goodreads/author](author.md).
 - Data comes from Goodreads and is returned as the source publishes it.
 
 ### Pricing

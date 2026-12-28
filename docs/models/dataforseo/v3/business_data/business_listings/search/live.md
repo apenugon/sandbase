@@ -253,8 +253,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `limit` to control how many listings come back. The example request used `10`.
 - The response has `offset` set to `0` and an `offset_token`. Use the token to continue a long result list.
-- Pick category ids from the `category_ids` values in the response. [DataForSEO Business Listings Categories Aggregation](/apis/dataforseo/v3/business_data/business_listings/categories_aggregation/live) shows how categories are grouped.
-- Pass a `cid` or `check_url` to [DataForSEO Google Business Listing Info](/apis/dataforseo/v3/business_data/google/my_business_info/live/advanced) for more detail on one business.
+- Pick category ids from the `category_ids` values in the response. [DataForSEO Business Listings Categories Aggregation](../categories_aggregation/live.md) shows how categories are grouped.
+- Pass a `cid` or `check_url` to [DataForSEO Google Business Listing Info](../../google/my_business_info/live/advanced.md) for more detail on one business.
 
 ### Pricing
 

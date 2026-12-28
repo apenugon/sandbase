@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results return a default limit of 16 items unless overridden by the `limit` request parameter.
 - You can restrict search results using the `types` array parameter to target indices like `EVENT`, `CLUB`, or `ARTIST`.
-- Resolved IDs from results can be chained directly into [resident-advisor/artist](/apis/resident-advisor/artist), [resident-advisor/venue](/apis/resident-advisor/venue), or [resident-advisor/event](/apis/resident-advisor/event).
+- Resolved IDs from results can be chained directly into [resident-advisor/artist](artist.md), [resident-advisor/venue](venue.md), or [resident-advisor/event](event.md).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

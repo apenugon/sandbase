@@ -228,7 +228,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Up to 12 periods can be requested in a single call via comma-separated lists or ranges (such as '2012-2019'); each period is fetched individually and capped upstream at 500 records.
 - Setting partner_code to '0' returns the world total for the reporter, while omitting it returns a partner-by-partner breakdown.
-- Country and partner area codes can be validated using the [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes) API.
+- Country and partner area codes can be validated using the [un-comtrade/reference-codes](reference-codes.md) API.
 - Descriptive text labels (reporter_desc, partner_desc, cmd_desc) will be returned as null unless include_desc is set to true.
 - Data comes from UN Comtrade and is returned as the source publishes it.
 

@@ -264,7 +264,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The input requires a full Pinterest pin URL provided in the `url` parameter.
 - Set the optional `trim` parameter to `true` to remove extended metadata and return an abbreviated payload.
 - Use the `cache_max_age` parameter (such as `1d`) to serve cached responses when available instead of initiating a live scrape.
-- To look up pins via query keywords or explore boards, use [scrapecreators/pinterest-search-pins](/apis/scrapecreators/pinterest-search-pins) or [scrapecreators/pinterest-board](/apis/scrapecreators/pinterest-board).
+- To look up pins via query keywords or explore boards, use [scrapecreators/pinterest-search-pins](pinterest-search-pins.md) or [scrapecreators/pinterest-board](pinterest-board.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

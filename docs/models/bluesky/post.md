@@ -153,7 +153,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the `url` from the Bluesky web app. It has the form `https://bsky.app/profile/<handle>/post/<id>`.
 - The result is in `outputs[0].data`. Check `found` before reading the other fields.
-- To look up the author, call [Bluesky Profile](/apis/bluesky/profile) with `data.authorHandle`. To list more of their posts, use [Bluesky User Posts](/apis/bluesky/user-posts).
+- To look up the author, call [Bluesky Profile](profile.md) with `data.authorHandle`. To list more of their posts, use [Bluesky User Posts](user-posts.md).
 
 ### Pricing
 

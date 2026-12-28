@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Coverage is strictly limited to companies dissolved between January 1, 1989, and December 31, 2009; use [companies-house/search](/apis/companies-house/search) for active entities or more recent dissolutions.
+- Coverage is strictly limited to companies dissolved between January 1, 1989, and December 31, 2009; use [companies-house/search](search.md) for active entities or more recent dissolutions.
 - Pagination can be navigated using numerical page parameters or the cursor fields (search_before and search_after).
 - Report download links in `records[].report_url` may require an authenticated session on Companies House or may be completely unavailable for certain records.
 - Data comes from Companies House and is returned as the source publishes it.

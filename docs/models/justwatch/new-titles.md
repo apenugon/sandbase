@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Dates must be supplied in standard ISO YYYY-MM-DD format, and country codes must be two-letter uppercase ISO 3166-1 alpha-2 strings.
 - Paginate through results by passing the returned next_cursor string into the cursor request parameter.
-- Provider technical IDs and identifiers can be resolved against [justwatch/providers](/apis/justwatch/providers), while full media metadata can be fetched via [justwatch/title-detail](/apis/justwatch/title-detail).
+- Provider technical IDs and identifiers can be resolved against [justwatch/providers](providers.md), while full media metadata can be fetched via [justwatch/title-detail](title-detail.md).
 - Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing

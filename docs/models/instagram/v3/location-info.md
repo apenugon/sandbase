@@ -165,8 +165,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `show_nearby` to `false` if you do not need the `nearby_locations` list.
-- Find a `location_id` with [Instagram Location Search by Coordinates (V3)](/apis/instagram/v3/search-by-coordinates).
-- Call [Instagram Location Posts (V3)](/apis/instagram/v3/location-posts) next to get posts tagged at this location.
+- Find a `location_id` with [Instagram Location Search by Coordinates (V3)](search-by-coordinates.md).
+- Call [Instagram Location Posts (V3)](location-posts.md) next to get posts tagged at this location.
 
 ### Pricing
 
@@ -174,9 +174,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/location-info.json`](../../../../catalog/models/instagram/v3/location-info.json) · Store page: https://www.sandbase.ai/model/instagram/v3/location-info

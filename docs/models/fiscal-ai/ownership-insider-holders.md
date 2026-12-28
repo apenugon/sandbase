@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To track past buying and selling activity rather than current static holdings, query [fiscal-ai/ownership-insider-transactions](/apis/fiscal-ai/ownership-insider-transactions).
+- To track past buying and selling activity rather than current static holdings, query [fiscal-ai/ownership-insider-transactions](ownership-insider-transactions.md).
 - Company identification supports multiple standards; use `fscl` to track companies across renames and ticker migrations, or `companyKey` (format: `EXCHANGE_TICKER`) for exchange-specific lookups.
 - Results are paginated up to 250 records per page; increment `pageNumber` while `pagination.hasNextPage` is true.
 - Inactive holders are excluded by default and can be included by passing `includeInactive: true`.

@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses 'start' for the zero-based offset and 'count' for the page size (up to 50 items per request), with 'next_start' indicating the next offset.
 - The 'min_discount_percent' parameter only takes effect when 'filter' is set to 'discounted'.
-- To look up detailed regional pricing for specific games discovered here, use [steam/game-prices](/apis/steam/game-prices).
+- To look up detailed regional pricing for specific games discovered here, use [steam/game-prices](game-prices.md).
 - Data comes from Steam and is returned as the source publishes it.
 
 ### Pricing

@@ -248,8 +248,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests can retrieve either the latest N periods (default 12) via `latest_n` or a bounded date range using `start_period` and `end_period`.
 - Queries are limited to fetching a maximum of 50 series and 20,000 total data points per call.
-- Dimensions left unspecified automatically default to their first member (often Canada or an all-items total); inspect dimension names in advance with [statcan/table-metadata](/apis/statcan/table-metadata).
-- Individual series can also be queried directly by vector code using [statcan/vector-data](/apis/statcan/vector-data).
+- Dimensions left unspecified automatically default to their first member (often Canada or an all-items total); inspect dimension names in advance with [statcan/table-metadata](table-metadata.md).
+- Individual series can also be queried directly by vector code using [statcan/vector-data](vector-data.md).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

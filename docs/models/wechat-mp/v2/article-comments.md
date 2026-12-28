@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `buffer` to empty for the first page. For the next page, send the `buffer` value from the previous response with the same `url`.
 - Stop paging when `has_more` is `false`.
 - `raw` defaults to `true`, which returns full comment objects. The sample response used `raw` set to `false`.
-- To get replies to a single comment, call [WeChat MP Comment Replies](/apis/wechat-mp/v2/comment-replies).
+- To get replies to a single comment, call [WeChat MP Comment Replies](comment-replies.md).
 
 ### Pricing
 
@@ -189,9 +189,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat MP Account Articles](/apis/wechat-mp/v2/account-articles): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
-- [WeChat MP Article Detail](/apis/wechat-mp/v2/article-detail): Get a WeChat official account (MP) article from its URL: title, author, account, publish time, cover, full text and HTML content, and album info.
-- [WeChat MP Article Stats](/apis/wechat-mp/v2/article-stats): Get the engagement metrics of a WeChat official account article from its URL: reads, likes, "wow" count, shares, favorites and comments.
+- [WeChat MP Account Articles](account-articles.md): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
+- [WeChat MP Article Detail](article-detail.md): Get a WeChat official account (MP) article from its URL: title, author, account, publish time, cover, full text and HTML content, and album info.
+- [WeChat MP Article Stats](article-stats.md): Get the engagement metrics of a WeChat official account article from its URL: reads, likes, "wow" count, shares, favorites and comments.
 
 ---
 Machine-readable: [`catalog/models/wechat-mp/v2/article-comments.json`](../../../../catalog/models/wechat-mp/v2/article-comments.json) · Store page: https://www.sandbase.ai/model/wechat-mp/v2/article-comments

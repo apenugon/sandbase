@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Input listing identifiers can be retrieved using [etsy/listing](/apis/etsy/listing) or [etsy/similar-listings](/apis/etsy/similar-listings).
+- Input listing identifiers can be retrieved using [etsy/listing](listing.md) or [etsy/similar-listings](similar-listings.md).
 - An empty properties list and a property_count of 0 indicate the listing has no selectable buyer options.
 - Variation prices reflect undiscounted list prices; listing-level sale discounts must be applied manually.
 - Data comes from Etsy and is returned as the source publishes it.

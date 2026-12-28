@@ -207,8 +207,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `sec_user_id` exactly as given. It is a long string that starts with `MS4wLjABAAAA`.
 - Many fields, such as `city`, `country` and `birthday`, can be empty strings.
-- To list this user's videos, pass the same `sec_user_id` to [Douyin User Videos](/apis/douyin/app-v3/user-post-videos).
-- To list videos this user liked, use [Douyin User Liked Videos (App V3)](/apis/douyin/app-v3/user-like-videos).
+- To list this user's videos, pass the same `sec_user_id` to [Douyin User Videos](user-post-videos.md).
+- To list videos this user liked, use [Douyin User Liked Videos (App V3)](user-like-videos.md).
 
 ### Pricing
 
@@ -216,9 +216,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/user-profile.json`](../../../../catalog/models/douyin/app-v3/user-profile.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/user-profile

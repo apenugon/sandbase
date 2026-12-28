@@ -92,7 +92,7 @@ Same call via the path form: `POST /v1/api/npm/suggest-packages` with the body a
 
 ## Details
 
-The npm Suggest Packages API returns typeahead package suggestions for a given search query or prefix. It accepts a partial package name and returns matching packages alongside their latest version, publisher, download counts, and dependent metrics. For paginated full-text catalog search instead of autocomplete, use [npm/search-packages](/apis/npm/search-packages).
+The npm Suggest Packages API returns typeahead package suggestions for a given search query or prefix. It accepts a partial package name and returns matching packages alongside their latest version, publisher, download counts, and dependent metrics. For paginated full-text catalog search instead of autocomplete, use [npm/search-packages](search-packages.md).
 
 ### Use cases
 
@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass partial names, scopes, or full package names in the `query` parameter (e.g., `react-rout`).
 - Returns a fixed, limited set of top-ranked matches intended for typeahead displays; pagination is not supported.
-- For complete, paginated search results with custom filters and sorting, use [npm/search-packages](/apis/npm/search-packages).
+- For complete, paginated search results with custom filters and sorting, use [npm/search-packages](search-packages.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

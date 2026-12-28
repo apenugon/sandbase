@@ -108,7 +108,7 @@ This API searches trademarks active in France, covering French national marks (F
 - Check for conflicting brand names across French, EU, and WIPO trademark registers.
 - Monitor new trademark applications filed by specific applicants or competitors.
 - Find existing trademarks registered under specific Nice classes such as class 18 for leather goods.
-- Retrieve trademark IDs to fetch detailed registration records using [inpi/get-trademarks](/apis/inpi/get-trademarks).
+- Retrieve trademark IDs to fetch detailed registration records using [inpi/get-trademarks](get-trademarks.md).
 
 ### Request
 
@@ -226,7 +226,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide either `q` (searches mark names, applicants, and representatives) or `mark_name` (restricts to the word element).
 - Pagination is 1-based, and the offset calculated as `page * per_page` must not exceed 10,000 results.
 - Filter by Nice classes 1 through 45 using the `nice_classes` array, and restrict jurisdictions via the `offices` array (FR, EM, WO).
-- Individual trademark IDs from `items[].id` can be looked up for full details using [inpi/get-trademarks](/apis/inpi/get-trademarks).
+- Individual trademark IDs from `items[].id` can be looked up for full details using [inpi/get-trademarks](get-trademarks.md).
 - Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing

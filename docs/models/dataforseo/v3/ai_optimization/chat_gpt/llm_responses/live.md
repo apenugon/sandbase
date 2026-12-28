@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `max_output_tokens` high enough for a full answer. In the sample, `output_tokens` reached the `200` cap.
 - Read the answer at `tasks[].result[].items[]`. Each item has a `type` of `message` and a list of `sections`.
-- To ask other models the same prompt, use [DataForSEO Claude LLM Response](/apis/dataforseo/v3/ai_optimization/claude/llm_responses/live), [DataForSEO Gemini LLM Response](/apis/dataforseo/v3/ai_optimization/gemini/llm_responses/live) or [DataForSEO Perplexity LLM Response](/apis/dataforseo/v3/ai_optimization/perplexity/llm_responses/live).
+- To ask other models the same prompt, use [DataForSEO Claude LLM Response](../../claude/llm_responses/live.md), [DataForSEO Gemini LLM Response](../../gemini/llm_responses/live.md) or [DataForSEO Perplexity LLM Response](../../perplexity/llm_responses/live.md).
 
 ### Pricing
 

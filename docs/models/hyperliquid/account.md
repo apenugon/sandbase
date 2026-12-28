@@ -99,7 +99,7 @@ The Hyperliquid Account API returns the current perpetual trading state for a sp
 - Monitor active perpetual positions, leverage, and liquidation prices for a specific trader.
 - Track account margin utilization and remaining withdrawable balances in real time.
 - Assess portfolio liquidation risk across cross-margin and isolated-margin balances.
-- Inspect current open positions for a vault found via the [hyperliquid/vault](/apis/hyperliquid/vault) endpoint.
+- Inspect current open positions for a vault found via the [hyperliquid/vault](vault.md) endpoint.
 
 ### Request
 
@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The address parameter must be a valid 40-character hexadecimal string prefixed with 0x; inputs are case-insensitive and normalized to lowercase in responses.
 - Addresses that have never traded or interacted with the chain return a not_found error, whereas established accounts with zero open trades return successful responses with an empty positions array.
-- Historical execution records and trade details related to an account can be retrieved using [hyperliquid/account-fills](/apis/hyperliquid/account-fills).
+- Historical execution records and trade details related to an account can be retrieved using [hyperliquid/account-fills](account-fills.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

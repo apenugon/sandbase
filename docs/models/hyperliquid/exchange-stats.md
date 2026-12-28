@@ -135,7 +135,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body must be an empty JSON object `{}`.
 - The `at_open_interest_cap` field returns an empty list if no markets are restricted by position caps.
-- For detailed per-asset metadata and individual market states, refer to [hyperliquid/markets](/apis/hyperliquid/markets) or [hyperliquid/order-book](/apis/hyperliquid/order-book).
+- For detailed per-asset metadata and individual market states, refer to [hyperliquid/markets](markets.md) or [hyperliquid/order-book](order-book.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

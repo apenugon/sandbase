@@ -98,7 +98,7 @@ This API returns basic point of interest (POI) records, including place names, a
 
 ### Use cases
 
-- Resolving POI identifiers obtained from [amap/suggest-places](/apis/amap/suggest-places) into geographic coordinates.
+- Resolving POI identifiers obtained from [amap/suggest-places](suggest-places.md) into geographic coordinates.
 - Extracting and validating POI identifiers parsed from shared amap.com URLs.
 - Retrieving administrative division codes (adcode) for known place IDs.
 - Batch-verifying whether stored AMap place identifiers still exist.
@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - You can request up to 20 identifiers at once in the `poiids` array.
 - Returned coordinates are in the GCJ-02 coordinate system.
 - Extended details like opening hours, phone numbers, and user reviews are not provided by this endpoint.
-- POI identifiers can be obtained beforehand using [amap/suggest-places](/apis/amap/suggest-places) or [amap/reverse-geocode](/apis/amap/reverse-geocode).
+- POI identifiers can be obtained beforehand using [amap/suggest-places](suggest-places.md) or [amap/reverse-geocode](reverse-geocode.md).
 - Data comes from AMap and is returned as the source publishes it.
 
 ### Pricing

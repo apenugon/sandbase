@@ -301,10 +301,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `question_id` is the number at the end of a Zhihu question URL, such as `19550225`. [Zhihu Question Detail](/apis/zhihu/web/question-detail) returns details for the same question.
+- The `question_id` is the number at the end of a Zhihu question URL, such as `19550225`. [Zhihu Question Detail](question-detail.md) returns details for the same question.
 - To get the next page, send the `cursor` from `paging.next` (or from the last item in `data`) together with `session.id` as `session_id`. Stop when `paging.is_end` is `true`.
 - The response also carries an `ad_info` block with an ad entry. You can ignore it when you only need answers.
-- To read one answer in full, call [Zhihu Answer Details](/apis/zhihu/web/answer-detail).
+- To read one answer in full, call [Zhihu Answer Details](answer-detail.md).
 
 ### Pricing
 
@@ -312,9 +312,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/question-answers.json`](../../../../catalog/models/zhihu/web/question-answers.json) · Store page: https://www.sandbase.ai/model/zhihu/web/question-answers

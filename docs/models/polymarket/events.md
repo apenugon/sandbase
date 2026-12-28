@@ -212,9 +212,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Page through results with `limit` and `offset`. For cursor-based paging, use [Polymarket List events (keyset pagination)](/apis/polymarket/events-keyset).
+- Page through results with `limit` and `offset`. For cursor-based paging, use [Polymarket List events (keyset pagination)](events-keyset.md).
 - The response is a JSON array of events, not an object with a wrapper key.
-- To fetch one event, use [Polymarket Get event by slug](/apis/polymarket/events-slug) or [Polymarket Get event by id](/apis/polymarket/events-by-id).
+- To fetch one event, use [Polymarket Get event by slug](events-slug.md) or [Polymarket Get event by id](events-by-id.md).
 - Set `closed` to `any` to include both open and closed events.
 
 ### Pricing

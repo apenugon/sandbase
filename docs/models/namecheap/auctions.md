@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `tld` parameter accepts domain extensions without a leading dot (for example, `com` or `net`).
 - Results can be restricted using the `limit` parameter, with a default example of 50.
-- For detailed information on an individual domain auction, see [namecheap/auction-detail](/apis/namecheap/auction-detail).
+- For detailed information on an individual domain auction, see [namecheap/auction-detail](auction-detail.md).
 - Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing

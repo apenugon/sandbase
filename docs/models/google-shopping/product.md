@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `gpcid`, `headline_offer_docid` and `image_docid` from one result of the same shopping search, for example with [Google Shopping Search](/apis/google-shopping/search).
+- Get `gpcid`, `headline_offer_docid` and `image_docid` from one result of the same shopping search, for example with [Google Shopping Search](search.md).
 - Send `q` with every request. It is the only required parameter.
 - Use either `prds` or `gpcid` with its companion IDs, not both. `location` and `uule` are also mutually exclusive.
 - The data is in `outputs[0].data`. The `offers` key can be `null`, so check it before you read it.

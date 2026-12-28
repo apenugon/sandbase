@@ -239,10 +239,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Location IDs can be resolved by searching city and landmark names using the [agoda/suggest](/apis/agoda/suggest) API.
+- Location IDs can be resolved by searching city and landmark names using the [agoda/suggest](suggest.md) API.
 - Search results are paginated via `page` and `page_size`, though Agoda may append additional sponsored listings beyond the requested page size.
 - Dates must follow the `YYYY-MM-DD` format and default to 30 days from the current date if `check_in` is omitted.
-- Use retrieved `property_id` values to inspect room-level availability and rates via the [agoda/property-rooms](/apis/agoda/property-rooms) API.
+- Use retrieved `property_id` values to inspect room-level availability and rates via the [agoda/property-rooms](property-rooms.md) API.
 - Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing

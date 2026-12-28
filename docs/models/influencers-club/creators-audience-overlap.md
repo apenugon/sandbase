@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide creator handles as a list of strings along with the matching platform name, such as instagram.
 - Overlap and unique proportions are expressed as float values where 1.0 represents 100%.
-- To retrieve individual audience demographics and performance data for a single creator, query [influencers-club/creators-enrich-analytics](/apis/influencers-club/creators-enrich-analytics) or [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full).
+- To retrieve individual audience demographics and performance data for a single creator, query [influencers-club/creators-enrich-analytics](creators-enrich-analytics.md) or [influencers-club/creators-enrich-full](creators-enrich-full.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the `cursor` value from a response as the `cursor` parameter in the next request to get the following page.
 - `list_id` is the numeric ID of a Twitter List, such as `84839422`.
 - `media` is an object when a tweet has photos or video, but an empty list when it has none. Check the type before reading it.
-- To see who belongs to the list, call [Twitter List members](/apis/twitter/web/list-members). To get full details for one tweet, call [Twitter Tweet Detail](/apis/twitter/web/tweet-detail).
+- To see who belongs to the list, call [Twitter List members](list-members.md). To get full details for one tweet, call [Twitter Tweet Detail](tweet-detail.md).
 
 ### Pricing
 

@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `user_id` is a 24-character hex string, for example `60b137080000000001000301`.
 - `date_type` takes a value from 1 to 12. The documented values are `1` for 7 days, `2` for 30 days and `3` for 90 days.
 - `note_type` accepts `1` for image, `2` for video and `3` for all notes. `advertise_switch` accepts `1` for all traffic including ads and `0` for organic only.
-- To find a `user_id`, use [Xiaohongshu (RED) PGY Blogger Search](/apis/xiaohongshu/pgy/blogger-list). For profile data, call [Xiaohongshu (RED) PGY Blogger Details](/apis/xiaohongshu/pgy/blogger-detail).
+- To find a `user_id`, use [Xiaohongshu (RED) PGY Blogger Search](blogger-list.md). For profile data, call [Xiaohongshu (RED) PGY Blogger Details](blogger-detail.md).
 
 ### Pricing
 
@@ -187,9 +187,9 @@ $0.02 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Xiaohongshu (RED) PGY Blogger Data Summary](/apis/xiaohongshu/pgy/blogger-data-summary): Returns an account-level data summary for a Xiaohongshu blogger on the Pugongying (PGY) platform based on the specified blogger user ID.
-- [Xiaohongshu (RED) PGY Blogger Details](/apis/xiaohongshu/pgy/blogger-detail): Retrieves detailed profile information for a specific Xiaohongshu blogger on the PGY platform using their user ID.
-- [Xiaohongshu (RED) PGY Blogger Fan History](/apis/xiaohongshu/pgy/blogger-fans-history): Returns historical follower growth counts for a Xiaohongshu Pugongying blogger over time based on user ID and a selected date range.
+- [Xiaohongshu (RED) PGY Blogger Data Summary](blogger-data-summary.md): Returns an account-level data summary for a Xiaohongshu blogger on the Pugongying (PGY) platform based on the specified blogger user ID.
+- [Xiaohongshu (RED) PGY Blogger Details](blogger-detail.md): Retrieves detailed profile information for a specific Xiaohongshu blogger on the PGY platform using their user ID.
+- [Xiaohongshu (RED) PGY Blogger Fan History](blogger-fans-history.md): Returns historical follower growth counts for a Xiaohongshu Pugongying blogger over time based on user ID and a selected date range.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/pgy/blogger-core-data.json`](../../../../catalog/models/xiaohongshu/pgy/blogger-core-data.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/pgy/blogger-core-data

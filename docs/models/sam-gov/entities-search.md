@@ -101,7 +101,7 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-search` with the bod
 
 ## Details
 
-The SAM.gov Entities Search API retrieves official entity registration records from SAM.gov, including UEI, CAGE codes, business types, NAICS codes, and physical locations. It accepts queries based on business name, industry classification codes, location details, CAGE, or UEI. When an exact UEI or CAGE is already known, use [sam-gov/entities-get](/apis/sam-gov/entities-get) instead.
+The SAM.gov Entities Search API retrieves official entity registration records from SAM.gov, including UEI, CAGE codes, business types, NAICS codes, and physical locations. It accepts queries based on business name, industry classification codes, location details, CAGE, or UEI. When an exact UEI or CAGE is already known, use [sam-gov/entities-get](entities-get.md) instead.
 
 ### Use cases
 
@@ -286,7 +286,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results are paginated using 0-based indexing (`page`) with a maximum page `size` of 10 records.
 - Queries have a hard cap: `page * size` cannot exceed 10,000 records.
 - Public point-of-contact objects (`government_business_poc`, `electronic_business_poc`) include names and addresses, but exclude email addresses and phone numbers.
-- If you have an exact entity identifier, lookups can be run directly using [sam-gov/entities-get](/apis/sam-gov/entities-get).
+- If you have an exact entity identifier, lookups can be run directly using [sam-gov/entities-get](entities-get.md).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

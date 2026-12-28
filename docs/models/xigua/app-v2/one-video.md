@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `item_id` is the numeric video ID. It matches `data.group_id` in the response.
-- `data.video_play_info` is a JSON string. For a direct playback URL, call [Xigua Video Play URL](/apis/xigua/app-v2/one-video-play-url).
-- To read the comments on this video, use [Xigua Video Comment List](/apis/xigua/app-v2/video-comment-list).
+- `data.video_play_info` is a JSON string. For a direct playback URL, call [Xigua Video Play URL](one-video-play-url.md).
+- To read the comments on this video, use [Xigua Video Comment List](video-comment-list.md).
 - `data.related_video_toutiao[].behot_time` looks like a Unix timestamp in seconds.
 
 ### Pricing
@@ -169,9 +169,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Xigua Video Play URL](/apis/xigua/app-v2/one-video-play-url): Returns the direct playback URL for a specific Xigua video using its unique item identifier.
-- [Xigua Video Search](/apis/xigua/app-v2/search-video): Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and duration filters.
-- [Xigua User Profile Details](/apis/xigua/app-v2/user-info): Returns profile and personal information for a specified Xigua account.
+- [Xigua Video Play URL](one-video-play-url.md): Returns the direct playback URL for a specific Xigua video using its unique item identifier.
+- [Xigua Video Search](search-video.md): Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and duration filters.
+- [Xigua User Profile Details](user-info.md): Returns profile and personal information for a specified Xigua account.
 
 ---
 Machine-readable: [`catalog/models/xigua/app-v2/one-video.json`](../../../../catalog/models/xigua/app-v2/one-video.json) · Store page: https://www.sandbase.ai/model/xigua/app-v2/one-video

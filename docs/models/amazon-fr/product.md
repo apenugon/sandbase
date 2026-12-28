@@ -205,7 +205,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must include either `asin` (10 alphanumeric characters) or `url` (a valid amazon.fr product URL).
 - The `postcode` (5-digit French postal code) and `country` (2-letter ISO code for non-France destinations) parameters are mutually exclusive.
-- To find product ASINs by keyword before calling this endpoint, use [amazon-fr/search](/apis/amazon-fr/search).
+- To find product ASINs by keyword before calling this endpoint, use [amazon-fr/search](search.md).
 - Data comes from Amazon France and is returned as the source publishes it.
 
 ### Pricing

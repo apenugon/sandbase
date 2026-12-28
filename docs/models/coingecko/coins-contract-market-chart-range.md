@@ -94,12 +94,12 @@ Same call via the path form: `POST /v1/api/coingecko/coins-contract-market-chart
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Asset platform ID. *refers to [`/asset_platforms`](/reference/asset-platforms-list). default `"ethereum"` |
+| `id` | string | yes | Asset platform ID. *refers to `/asset_platforms`. default `"ethereum"` |
 | `to` | string | yes | Ending date in ISO date string (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`) or UNIX timestamp. Use ISO date string for best compatibility. default `"2025-12-31"` |
 | `from` | string | yes | Starting date in ISO date string (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`) or UNIX timestamp. Use ISO date string for best compatibility. default `"2025-12-22"` |
 | `interval` | string |  | Data interval, leave empty for auto granularity. one of: `1m`, `5m`, `hourly`, `daily` |
 | `precision` | string |  | Decimal place for currency price value. one of: `full`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` … |
-| `vs_currency` | string | yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). default `"usd"` |
+| `vs_currency` | string | yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). default `"usd"` |
 | `contract_address` | string | yes | The contract address of token. default `"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"` |
 
 ## Details
@@ -130,9 +130,9 @@ The result is returned in `outputs[0].data`.
 |---|---|---|---|
 | `contract_address` | string | Yes | The contract address of token. |
 | `from` | string | Yes | Starting date in ISO date string (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`) or UNIX timestamp. Use ISO date string for best compatibility. |
-| `id` | string | Yes | Asset platform ID. *refers to [`/asset_platforms`](/reference/asset-platforms-list). |
+| `id` | string | Yes | Asset platform ID. *refers to `/asset_platforms`. |
 | `to` | string | Yes | Ending date in ISO date string (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`) or UNIX timestamp. Use ISO date string for best compatibility. |
-| `vs_currency` | string | Yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). |
+| `vs_currency` | string | Yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). |
 | `interval` | string | No | Data interval, leave empty for auto granularity. |
 | `precision` | string | No | Decimal place for currency price value. |
 
@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `id` to an asset platform ID such as `ethereum`, and set `contract_address` to the token contract on that platform.
 - `from` and `to` accept `YYYY-MM-DD`, `YYYY-MM-DDTHH:MM` or a UNIX timestamp in seconds. The returned timestamps are in milliseconds.
 - Leave `interval` empty for automatic granularity, or set it to `1m`, `5m`, `hourly` or `daily`. Use `precision` to set the decimal places of the price.
-- To chart by coin ID instead of contract address, use [CoinGecko Coin Historical Chart Data within Time Range by ID](/apis/coingecko/coins-market-chart-range).
+- To chart by coin ID instead of contract address, use [CoinGecko Coin Historical Chart Data within Time Range by ID](coins-market-chart-range.md).
 
 ### Pricing
 

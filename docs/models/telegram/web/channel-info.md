@@ -153,8 +153,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `channel` as `durov`, `@durov` or `https://t.me/durov`. The API normalizes all three.
 - Counts are returned as strings and may be abbreviated, for example `9.2M`. Parse them before you do math.
-- To read the channel's messages, call [Telegram Channel Posts](/apis/telegram/web/channel-posts) next.
-- To look up many channels in one call, use [Telegram Batch Channel Info](/apis/telegram/web/batch-channel-info).
+- To read the channel's messages, call [Telegram Channel Posts](channel-posts.md) next.
+- To look up many channels in one call, use [Telegram Batch Channel Info](batch-channel-info.md).
 
 ### Pricing
 
@@ -162,9 +162,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Telegram Batch Channel Info](/apis/telegram/web/batch-channel-info): Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.
-- [Telegram Channel Posts](/apis/telegram/web/channel-posts): Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor pagination.
-- [Telegram Channel Post Search](/apis/telegram/web/channel-search): Returns messages matching a search keyword from a specific Telegram channel.
+- [Telegram Batch Channel Info](batch-channel-info.md): Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.
+- [Telegram Channel Posts](channel-posts.md): Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor pagination.
+- [Telegram Channel Post Search](channel-search.md): Returns messages matching a search keyword from a specific Telegram channel.
 
 ---
 Machine-readable: [`catalog/models/telegram/web/channel-info.json`](../../../../catalog/models/telegram/web/channel-info.json) · Store page: https://www.sandbase.ai/model/telegram/web/channel-info

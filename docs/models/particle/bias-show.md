@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `id` parameter accepts a Particle ID, a numeric Apple collection ID, or a system-generated slug; manually constructed slugs return a 404.
 - Requests for shows that have not yet undergone political analysis return a 404 status code.
-- For basic show metadata alongside the bias bucket, use [particle/podcasts-show](/apis/particle/podcasts-show), or check publisher-level political classifications using [particle/bias-publisher](/apis/particle/bias-publisher).
+- For basic show metadata alongside the bias bucket, use [particle/podcasts-show](podcasts-show.md), or check publisher-level political classifications using [particle/bias-publisher](bias-publisher.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

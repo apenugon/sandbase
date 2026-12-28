@@ -156,10 +156,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass `userId` as the creator's ID string, for example `64b898310000000014037b21`. Find it with [Xiaohongshu Pugongying Creator Search](/apis/xiaohongshu/pgy-v2/blogger-v2).
+- Pass `userId` as the creator's ID string, for example `64b898310000000014037b21`. Find it with [Xiaohongshu Pugongying Creator Search](blogger-v2.md).
 - `business` accepts `DAILY_NOTE` (default) or `COOPERATE_NOTE`. Call the API twice to compare both modes.
 - Cost and CPM fields such as `estimateVideoCpm` and `estimatePictureCpm` return `0` in the sample.
-- `dateKey` is a date in `YYYY-MM-DD` format. For more detail, call [Xiaohongshu Pugongying Follower Summary](/apis/xiaohongshu/pgy-v2/data-v3-fans-summary).
+- `dateKey` is a date in `YYYY-MM-DD` format. For more detail, call [Xiaohongshu Pugongying Follower Summary](data-v3-fans-summary.md).
 
 ### Pricing
 

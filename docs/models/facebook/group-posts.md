@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `data.nextCursor` as `cursor` in the next request to get the following page.
 - Use `sort` with `TOP_POSTS`, `RECENT_ACTIVITY`, `CHRONOLOGICAL`, or `CHRONOLOGICAL_LISTINGS` to change the order of posts.
 - Post `id` values are numeric strings. Author `authorId` values can be numeric or start with `pfbid`.
-- To read the comments on a post, call [Facebook Post Comments](/apis/facebook/post-comments). For full details on one post, call [Facebook Post](/apis/facebook/post).
+- To read the comments on a post, call [Facebook Post Comments](post-comments.md). For full details on one post, call [Facebook Post](post.md).
 
 ### Pricing
 

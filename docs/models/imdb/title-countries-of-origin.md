@@ -151,7 +151,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Find the `id` in the IMDb title URL or in other IMDb APIs. It starts with `tt` and is followed by digits, such as `tt0111161`.
 - Set `languageCountry` to one of `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US` or `es_MX`. The default is `en_US`.
-- For more title data, call [IMDb Details](/apis/imdb/title-details-query) or [IMDb Base Info](/apis/imdb/title-base-query).
+- For more title data, call [IMDb Details](title-details-query.md) or [IMDb Base Info](title-base-query.md).
 
 ### Pricing
 

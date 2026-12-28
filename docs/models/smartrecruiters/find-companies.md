@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The input query parameter accepts full or partial company names and returns up to 100 matching items.
-- Pass the retrieved items[].identifier to [smartrecruiters/list-company-jobs](/apis/smartrecruiters/list-company-jobs) to fetch current job openings for that employer.
+- Pass the retrieved items[].identifier to [smartrecruiters/list-company-jobs](list-company-jobs.md) to fetch current job openings for that employer.
 - If no companies match the submitted query string, the API returns a count of 0 with an empty items array.
 - Data comes from SmartRecruiters and is returned as the source publishes it.
 

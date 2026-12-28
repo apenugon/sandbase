@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass one or more creator IDs in `tt_uids`. You can get creator IDs (`creatorID`) from [TikTok Top contents list](/apis/tiktok/ads/top-contents-list).
+- Pass one or more creator IDs in `tt_uids`. You can get creator IDs (`creatorID`) from [TikTok Top contents list](top-contents-list.md).
 - Leave `need_loader_list` empty to request all data modules. The sample request used `101` to `107` and `125`.
 - Many objects and lists can come back empty, such as `ttBasicInfo`, `videoPerformance`, and the follower distribution lists. In this sample, the numeric performance values are `0`.
 - The `creatorType` in the response was `2` even though the request sent `creator_type` as `1`.

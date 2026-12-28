@@ -180,8 +180,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Each call returns one full page of jobs. The `limit` parameter is ignored, so follow `data.nextCursor` with `cursor` to get more.
 - Use `geoId` for an exact location. For example, `103644278` is the United States.
-- This API returns no description, salary, applicant counts, or seniority. Call [LinkedIn Jobs](/apis/linkedin/jobs) or [LinkedIn Job Details](/apis/linkedin/web-v2/job-detail) for those.
-- To look up the hiring company, call [LinkedIn Company](/apis/linkedin/company).
+- This API returns no description, salary, applicant counts, or seniority. Call [LinkedIn Jobs](jobs.md) or [LinkedIn Job Details](web-v2/job-detail.md) for those.
+- To look up the hiring company, call [LinkedIn Company](company.md).
 
 ### Pricing
 

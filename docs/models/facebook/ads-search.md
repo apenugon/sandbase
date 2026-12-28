@@ -187,8 +187,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `nextCursor` from the response as `cursor` in the next request to get the next page.
-- Ad IDs are numeric strings. Use them with [Facebook Ad Details](/apis/facebook/ad-details) to look up one ad.
-- To list ads for one advertiser instead of a keyword, use [Facebook Company Ads](/apis/facebook/company-ads).
+- Ad IDs are numeric strings. Use them with [Facebook Ad Details](ad-details.md) to look up one ad.
+- To list ads for one advertiser instead of a keyword, use [Facebook Company Ads](company-ads.md).
 - `adCount` is `null` for the ads in this sample.
 
 ### Pricing

@@ -147,9 +147,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `id` parameter is the event id. Get event ids from [Polymarket List events](/apis/polymarket/events) or [Polymarket Get event by slug](/apis/polymarket/events-slug).
+- The `id` parameter is the event id. Get event ids from [Polymarket List events](events.md) or [Polymarket Get event by slug](events-slug.md).
 - Tag `id` values are strings, while the request `id` is an integer.
-- Use [Polymarket Get tag by id](/apis/polymarket/tags-by-id) to fetch full details for a tag returned here.
+- Use [Polymarket Get tag by id](tags-by-id.md) to fetch full details for a tag returned here.
 
 ### Pricing
 

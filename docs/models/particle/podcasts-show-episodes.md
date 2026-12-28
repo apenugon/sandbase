@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The id parameter accepts a podcast slug, Particle ID, or Apple collection ID, but custom or guessed slugs return 404 errors; only use slugs obtained directly from API responses.
-- The q parameter only performs case-insensitive filtering on episode titles. To search spoken transcript content across an episode, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
+- The q parameter only performs case-insensitive filtering on episode titles. To search spoken transcript content across an episode, use [particle/podcasts-episodes-search](podcasts-episodes-search.md).
 - Pagination is handled via the cursor field; repeat the original query filters while supplying the returned cursor to fetch subsequent pages.
 - Date filters (published_after and published_before) require valid ISO 8601 date or date-time strings.
 - Data comes from Particle and is returned as the source publishes it.

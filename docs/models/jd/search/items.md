@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `keyword` is required. `page` is a string holding the page number, and `currentPage` in the response shows which page you got.
 - Many fields in each product, such as `coupons`, `discounts` and `gifts`, can be empty lists or empty strings.
 - In the sample response `pageSize` is `0`, so count the items in `products` to get the real page size.
-- To get titles, shop details and prices for an item ID, call [JD.com Product Details](/apis/jd/item/detail). For reviews, call [JD.com Product Comments](/apis/jd/item/comments).
+- To get titles, shop details and prices for an item ID, call [JD.com Product Details](../item/detail.md). For reviews, call [JD.com Product Comments](../item/comments.md).
 
 ### Pricing
 

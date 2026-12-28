@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `list` parameter accepts a numeric ID (e.g., `"1"`), an ID with slug (e.g., `"1.Best_Books_Ever"`), or a complete Goodreads list URL.
 - Pagination is 1-based and returns up to 100 books per page; supply the value of `next_page` as the `page` parameter to fetch subsequent results.
-- Fields such as `published_year`, `editions_count`, and `work_id` can be null; use [goodreads/book](/apis/goodreads/book) with `book_id` to retrieve complete book metadata.
+- Fields such as `published_year`, `editions_count`, and `work_id` can be null; use [goodreads/book](book.md) with `book_id` to retrieve complete book metadata.
 - Data comes from Goodreads and is returned as the source publishes it.
 
 ### Pricing

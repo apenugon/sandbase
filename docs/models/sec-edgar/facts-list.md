@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `cik` parameter accepts strings with or without leading zeros, and `page_size` defaults to 2000 facts per page.
 - Pagination is pinned using the `continuation` cursor; if the underlying document updates between calls, the request returns an `invalid_input` error with code `publication_changed`.
 - Restatements and multiple amendments are preserved without resolution, meaning identical periods and units can appear multiple times with different values.
-- To retrieve data for a single XBRL tag rather than all company facts at once, use [sec-edgar/concept](/apis/sec-edgar/concept).
+- To retrieve data for a single XBRL tag rather than all company facts at once, use [sec-edgar/concept](concept.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

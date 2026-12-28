@@ -150,7 +150,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request with no `ticker` returns market news, and each item has `ticker` set to `MARKET`.
 - `limit` is the total number of articles across all pages. The default is 5 and the maximum is 10.
 - To get the next page, send the `cursor` value taken from `next_page_url` in a previous response. When you send `cursor`, all other parameters are ignored.
-- Use [Financial Datasets Get Company Facts](/apis/financial-datasets/company-facts) to check company details for a ticker, or [Financial Datasets Get Stock Price Snapshot](/apis/financial-datasets/prices-snapshot) to see its current price.
+- Use [Financial Datasets Get Company Facts](company-facts.md) to check company details for a ticker, or [Financial Datasets Get Stock Price Snapshot](prices-snapshot.md) to see its current price.
 
 ### Pricing
 

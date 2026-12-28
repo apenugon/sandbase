@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You must pass exactly one identifier per request: place_id, universe_id, or url.
 - Page size is controlled by the limit parameter (defaults to 25, up to 100), and subsequent pages are fetched by passing next_cursor into cursor.
-- To retrieve general metadata for an experience or its monetization passes, use [roblox/experience](/apis/roblox/experience) or [roblox/game-passes](/apis/roblox/game-passes).
+- To retrieve general metadata for an experience or its monetization passes, use [roblox/experience](experience.md) or [roblox/game-passes](game-passes.md).
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

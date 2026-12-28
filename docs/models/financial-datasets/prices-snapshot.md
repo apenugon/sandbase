@@ -148,8 +148,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the ticker in the `ticker` parameter. Use the exchange symbol, such as `AAPL` or `MSFT`.
 - The `ticker` parameter is marked optional in the schema, but the request needs it to return a snapshot for a stock.
-- For past prices over a date range, use [Financial Datasets Get Historical Stock Prices](/apis/financial-datasets/prices).
-- For valuation and ratio data on the same ticker, use [Financial Datasets Get Financial Metrics Snapshot](/apis/financial-datasets/financial-metrics-snapshot).
+- For past prices over a date range, use [Financial Datasets Get Historical Stock Prices](prices.md).
+- For valuation and ratio data on the same ticker, use [Financial Datasets Get Financial Metrics Snapshot](financial-metrics-snapshot.md).
 
 ### Pricing
 

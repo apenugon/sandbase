@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the full tweet link in `url`, for example `https://x.com/SpaceX/status/1732824684683784516`. The ID in the link matches `data.id`.
 - Add `requireFields` with `videoUrl`, `width` or `height` if your code needs those fields. This can change which source serves the call and its price.
 - If the tweet is not found, the call still succeeds and `found` is `false`.
-- To fetch many tweets at once, use [Tweets by IDs](/apis/twitter/tweets-by-ids). To read the replies, use [Twitter Post Comments](/apis/twitter/post-comments).
+- To fetch many tweets at once, use [Tweets by IDs](tweets-by-ids.md). To read the replies, use [Twitter Post Comments](post-comments.md).
 
 ### Pricing
 

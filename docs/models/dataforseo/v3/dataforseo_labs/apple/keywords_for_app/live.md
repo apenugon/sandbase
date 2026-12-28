@@ -242,7 +242,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `limit` to control how many keyword rows come back. The sample request used `10`, and `total_count` showed 58333 keywords for this app.
 - `location_code` `2840` and `language_code` `en` were used in the sample request.
-- To find an `app_id`, search App Store listings with [DataForSEO App Store App Listings Search](/apis/dataforseo/v3/app_data/apple/app_listings/search/live).
+- To find an `app_id`, search App Store listings with [DataForSEO App Store App Listings Search](../../../app_data/apple/app_listings/search/live.md).
 
 ### Pricing
 

@@ -144,7 +144,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `country` as a full name without spaces, such as `UnitedStates`, `UnitedKingdom`, `SouthKorea` or `SaudiArabia`. An empty request returns `UnitedStates`.
 - The response has no pagination, tweet counts or rank field. The order of `trends` is the order returned.
-- To see posts about a trend, pass its `name` to [Twitter (X) Search](/apis/twitter/web/search-timeline).
+- To see posts about a trend, pass its `name` to [Twitter (X) Search](search-timeline.md).
 
 ### Pricing
 
@@ -152,9 +152,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Twitter (X) Search](/apis/twitter/web/search-timeline): Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets, replies, views).
-- [Twitter Tweet Detail](/apis/twitter/web/tweet-detail): Get a single tweet (X post) by ID: full text, author, media, and like, retweet, reply, quote, bookmark and view counts.
-- [Twitter (X) User Profile](/apis/twitter/web/user-profile): Get a Twitter / X user profile by screen name or user ID: name, bio, follower and following counts, post and media counts, verification and creation date.
+- [Twitter (X) Search](search-timeline.md): Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets, replies, views).
+- [Twitter Tweet Detail](tweet-detail.md): Get a single tweet (X post) by ID: full text, author, media, and like, retweet, reply, quote, bookmark and view counts.
+- [Twitter (X) User Profile](user-profile.md): Get a Twitter / X user profile by screen name or user ID: name, bio, follower and following counts, post and media counts, verification and creation date.
 
 ---
 Machine-readable: [`catalog/models/twitter/web/trending.json`](../../../../catalog/models/twitter/web/trending.json) · Store page: https://www.sandbase.ai/model/twitter/web/trending

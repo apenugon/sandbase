@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request accepts between 1 and 20 numeric IDs in the `appids` array.
 - If an app is free, unreleased, or unavailable in the target storefront, `found` remains true while `price` returns null.
 - The API fails with a `not_found` error only when none of the requested `appids` are valid.
-- You can discover application IDs to query using [steam/top-sellers](/apis/steam/top-sellers) or [steam/browse-games](/apis/steam/browse-games).
+- You can discover application IDs to query using [steam/top-sellers](top-sellers.md) or [steam/browse-games](browse-games.md).
 - Data comes from Steam and is returned as the source publishes it.
 
 ### Pricing

@@ -190,9 +190,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Provide either `slug` (matching regex `^[A-Za-z0-9_-]{1,120}$`) or a full clip `url`; `slug` values can be retrieved using [twitch/list-channel-clips](/apis/twitch/list-channel-clips).
+- Provide either `slug` (matching regex `^[A-Za-z0-9_-]{1,120}$`) or a full clip `url`; `slug` values can be retrieved using [twitch/list-channel-clips](list-channel-clips.md).
 - Each item in `clip.qualities` provides a `signed_url` that becomes invalid after `clip.token_expires_at`.
-- If the source broadcast is still available, `clip.video_id` can be used to query full recording details using [twitch/get-video](/apis/twitch/get-video).
+- If the source broadcast is still available, `clip.video_id` can be used to query full recording details using [twitch/get-video](get-video.md).
 - Data comes from Twitch and is returned as the source publishes it.
 
 ### Pricing

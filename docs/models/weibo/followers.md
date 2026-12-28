@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `page` starting at `1` to move through the list. Check `next_cursor` and `total_number` to see how much is left.
 - Some user fields, such as `gender` and `cover_image`, are not present on every account. Handle missing keys.
-- To list the accounts that follow this user instead, call [Weibo User Fans](/apis/weibo/fans).
-- For profile details of one followed account, call [Weibo User Profile](/apis/weibo/user-detail) with its UID.
+- To list the accounts that follow this user instead, call [Weibo User Fans](fans.md).
+- For profile details of one followed account, call [Weibo User Profile](user-detail.md) with its UID.
 
 ### Pricing
 

@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Only canonical profile URLs (e.g., https://www.tiktok.com/@nasa) are supported; short links and video post URLs will not return results.
 - The endpoint returns at most one profile match per request; empty search results do not trigger automatic ingestion.
 - Detail levels can be adjusted using the 'projection' parameter ('basic', 'default', or 'full'), where higher projections include fields like language and public emails.
-- To discover accounts across query filters instead of direct profile URLs, use [oriane/tiktok-profiles-search](/apis/oriane/tiktok-profiles-search).
+- To discover accounts across query filters instead of direct profile URLs, use [oriane/tiktok-profiles-search](tiktok-profiles-search.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

@@ -189,8 +189,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Queries accept either an advisory_id matching pattern `^[Aa][Aa][0-9]{2}-[0-9]{3}[A-Za-z]$` or a valid CISA webpage URL via the url parameter.
 - The text_chars parameter controls the length of advisory.text (defaults to 20,000 characters; set to 0 to omit body text).
-- This endpoint covers AA- advisories, alerts, and analysis reports; for industrial control systems advisories starting with ICSA- or ICSMA-, use [cisa-kev/ics-advisory](/apis/cisa-kev/ics-advisory).
-- To discover alert IDs for recent publications before requesting full details, use [cisa-kev/aa-latest](/apis/cisa-kev/aa-latest).
+- This endpoint covers AA- advisories, alerts, and analysis reports; for industrial control systems advisories starting with ICSA- or ICSMA-, use [cisa-kev/ics-advisory](ics-advisory.md).
+- To discover alert IDs for recent publications before requesting full details, use [cisa-kev/aa-latest](aa-latest.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

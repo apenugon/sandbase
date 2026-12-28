@@ -182,10 +182,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Input slugs must be retrieved from responses of discovery endpoints such as [particle/podcasts-search](/apis/particle/podcasts-search) or [particle/podcasts-lookup](/apis/particle/podcasts-lookup); manually constructing slugs will return a 404 error.
+- Input slugs must be retrieved from responses of discovery endpoints such as [particle/podcasts-search](podcasts-search.md) or [particle/podcasts-lookup](podcasts-lookup.md); manually constructing slugs will return a 404 error.
 - The endpoint accepts a string `id` parameter representing a valid slug, Particle ID, or Apple numeric collection ID.
 - The `sentiment` object is conditionally generated and will only appear when recent reviews are available within the specified analysis window.
-- For raw rating entries without sentiment summaries, see [particle/podcasts-show-ratings](/apis/particle/podcasts-show-ratings).
+- For raw rating entries without sentiment summaries, see [particle/podcasts-show-ratings](podcasts-show-ratings.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

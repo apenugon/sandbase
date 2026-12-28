@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Identify companies using their unique ID, web domain (e.g., nvidia.com), or slug (e.g., nvidia).
 - Pagination uses opaque cursor tokens returned in the `cursor` field; maintain identical filter parameters across paginated requests.
 - Set `current_only` to 'false' as a string parameter if you need to include people who previously worked at the company.
-- To look up companies before fetching staff lists, search using [particle/companies-search](/apis/particle/companies-search), or inspect individual profiles using [particle/people-profile](/apis/particle/people-profile).
+- To look up companies before fetching staff lists, search using [particle/companies-search](companies-search.md), or inspect individual profiles using [particle/people-profile](people-profile.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

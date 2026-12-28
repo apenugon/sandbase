@@ -205,8 +205,8 @@ Thinking tokens are part of the output count and are billed at the output price.
 
 ### Related models
 
-- [Claude Haiku 4.5](/models/anthropic/claude-haiku-4.5): the previous Haiku, with a 200K window and no effort setting
-- [Claude Sonnet 5.5](/models/anthropic/claude-sonnet-5.5): more capable on coding and reasoning, at 20 times the base input price
+- [Claude Haiku 4.5](claude-haiku-4.5.md): the previous Haiku, with a 200K window and no effort setting
+- [Claude Sonnet 5.5](claude-sonnet-5.5.md): more capable on coding and reasoning, at 20 times the base input price
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-haiku-5.5.json`](../../../catalog/models/anthropic/claude-haiku-5.5.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-haiku-5.5

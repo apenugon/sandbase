@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave out `since_id` on the first request. For the next page, pass the value from `moreInfo.params.since_id` as `since_id`.
 - Some fields in the response, such as `config`, `loadedInfo`, `navInfo`, `pageData` and `refreshInfo`, are JSON strings that hold `{}` in the sample.
 - Filter `items[]` on `category` equal to `feed` to skip the spacing entries.
-- To read the full content of one post, call [Weibo Post Detail (App)](/apis/weibo/app/status-detail). To get the account's profile, call [Weibo User Profile Information](/apis/weibo/app/user-info).
+- To read the full content of one post, call [Weibo Post Detail (App)](status-detail.md). To get the account's profile, call [Weibo User Profile Information](user-info.md).
 
 ### Pricing
 
@@ -185,9 +185,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/user-articles.json`](../../../../catalog/models/weibo/app/user-articles.json) · Store page: https://www.sandbase.ai/model/weibo/app/user-articles

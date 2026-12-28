@@ -291,8 +291,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - A valid 5-digit US ZIP code matching pattern `^[0-9]{5}$` is required; unresolvable ZIP codes return an invalid input error.
 - Search pagination is 1-based, returning 18 organic results on page 1 and up to 21 organic results on subsequent pages alongside sponsored listings.
-- Entity IDs for make, model, or trim filtering can be discovered using [cargurus/suggest-vehicles](/apis/cargurus/suggest-vehicles) or [cargurus/list-models](/apis/cargurus/list-models).
-- Full details for any individual vehicle can be retrieved by passing `listings[].listing_id` to [cargurus/get-listing](/apis/cargurus/get-listing).
+- Entity IDs for make, model, or trim filtering can be discovered using [cargurus/suggest-vehicles](suggest-vehicles.md) or [cargurus/list-models](list-models.md).
+- Full details for any individual vehicle can be retrieved by passing `listings[].listing_id` to [cargurus/get-listing](get-listing.md).
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

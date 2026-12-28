@@ -136,8 +136,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the token ID as `token_id`. It is a long decimal string, so send it as a string and keep every digit.
-- Use [Polymarket Get market by token](/apis/polymarket/markets-by-token) to find the market that a token ID belongs to.
-- Call [Polymarket Get order book](/apis/polymarket/book) next to see the live bids and asks for the same token.
+- Use [Polymarket Get market by token](markets-by-token.md) to find the market that a token ID belongs to.
+- Call [Polymarket Get order book](book.md) next to see the live bids and asks for the same token.
 
 ### Pricing
 

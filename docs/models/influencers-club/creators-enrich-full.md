@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require both handle and platform in the JSON body, with optional booleans for lookalikes and audience data.
 - Fields such as email, description, and splash return null when no data is present for the requested account.
-- This endpoint returns a single full upstream profile without automatic follow-up fetches; for lightweight lookups, use [influencers-club/creators-enrich-profile](/apis/influencers-club/creators-enrich-profile).
+- This endpoint returns a single full upstream profile without automatic follow-up fetches; for lightweight lookups, use [influencers-club/creators-enrich-profile](creators-enrich-profile.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

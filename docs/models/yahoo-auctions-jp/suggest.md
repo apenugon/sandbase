@@ -148,7 +148,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `query` parameter accepts both Latin text and Japanese characters (kanji, hiragana, and katakana).
 - Unrecognized prefixes or terms with no recorded auction traffic return an empty `keywords` array.
-- Output keywords can be passed directly as the query parameter to [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search) to fetch live items.
+- Output keywords can be passed directly as the query parameter to [yahoo-auctions-jp/search](search.md) to fetch live items.
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

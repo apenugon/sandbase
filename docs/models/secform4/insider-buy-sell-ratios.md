@@ -169,8 +169,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The call takes no parameters. Send an empty JSON object `{}`.
 - The data comes as parallel lists, not as one object per day. Match values across lists by position, or by `date`.
-- For the individual trades behind these totals, call [SECForm4 Insider Buys](/apis/secform4/insider-buys) or [SECForm4 Insider Sales](/apis/secform4/insider-sales).
-- To look at one company instead of the whole market, use [SECForm4 Company Insider Trading](/apis/secform4/company-insider-trading).
+- For the individual trades behind these totals, call [SECForm4 Insider Buys](insider-buys.md) or [SECForm4 Insider Sales](insider-sales.md).
+- To look at one company instead of the whole market, use [SECForm4 Company Insider Trading](company-insider-trading.md).
 
 ### Pricing
 

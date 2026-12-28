@@ -125,8 +125,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body is an empty object: send `{}`.
 - The `data` list can come back empty, so handle that case in your code.
-- To get full details for a post found in the feed, call [Lemon8 Post Details](/apis/lemon8/app/post-detail).
-- For promotional banners on the same page, use [Lemon8 Discover Page Banners](/apis/lemon8/app/discover-banners).
+- To get full details for a post found in the feed, call [Lemon8 Post Details](post-detail.md).
+- For promotional banners on the same page, use [Lemon8 Discover Page Banners](discover-banners.md).
 
 ### Pricing
 
@@ -134,9 +134,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Lemon8 Discover Page Banners](/apis/lemon8/app/discover-banners): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
-- [Lemon8 Discover Editor Picks](/apis/lemon8/app/discover-tab-information-tabs): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
-- [Lemon8 Hot Search Keywords](/apis/lemon8/app/hot-search-keywords): Returns trending search keywords and topics currently popular on Lemon8.
+- [Lemon8 Discover Page Banners](discover-banners.md): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
+- [Lemon8 Discover Editor Picks](discover-tab-information-tabs.md): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
+- [Lemon8 Hot Search Keywords](hot-search-keywords.md): Returns trending search keywords and topics currently popular on Lemon8.
 
 ---
 Machine-readable: [`catalog/models/lemon8/app/discover-tab.json`](../../../../catalog/models/lemon8/app/discover-tab.json) · Store page: https://www.sandbase.ai/model/lemon8/app/discover-tab

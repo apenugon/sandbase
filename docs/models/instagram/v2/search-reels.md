@@ -231,8 +231,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the `pagination_token` from a previous response to get the next page. Keep the same `keyword`.
-- The creator's user ID appears in `data.items[].clips_demotion_control.followup_options[].data` as `author_id:<id>`. Use it with [Instagram User Profile](/apis/instagram/v2/user-info) to look up the creator.
-- Use `code` with [Instagram Post Details (V2)](/apis/instagram/v2/post-info) for full details on one reel, or [Instagram Post Comments (V2)](/apis/instagram/v2/post-comments) to read its comments.
+- The creator's user ID appears in `data.items[].clips_demotion_control.followup_options[].data` as `author_id:<id>`. Use it with [Instagram User Profile](user-info.md) to look up the creator.
+- Use `code` with [Instagram Post Details (V2)](post-info.md) for full details on one reel, or [Instagram Post Comments (V2)](post-comments.md) to read its comments.
 
 ### Pricing
 
@@ -240,9 +240,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram User Profile](/apis/instagram/v2/user-info): Get an Instagram user profile by username or user ID: full name, bio, website, follower, following and post counts, verification and category.
-- [Get comment replies](/apis/instagram/v2/comment-replies): Get list of replies to a comment Need to get comment ID from fetch_post_comments first Support pagination.
-- [General search](/apis/instagram/v2/general-search): Perform general search on Instagram by keyword Support pagination.
+- [Instagram User Profile](user-info.md): Get an Instagram user profile by username or user ID: full name, bio, website, follower, following and post counts, verification and category.
+- [Get comment replies](comment-replies.md): Get list of replies to a comment Need to get comment ID from fetch_post_comments first Support pagination.
+- [General search](general-search.md): Perform general search on Instagram by keyword Support pagination.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/search-reels.json`](../../../../catalog/models/instagram/v2/search-reels.json) · Store page: https://www.sandbase.ai/model/instagram/v2/search-reels

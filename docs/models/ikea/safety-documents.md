@@ -165,8 +165,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input URL must be a valid IKEA product link matching the regex format without URL parameters or fragments.
 - Document files are linked as external PDFs; document bodies and binary contents are not returned.
-- For product material compositions and fabric cleaning instructions, use the [ikea/materials-care](/apis/ikea/materials-care) API.
-- To look up other color, size, or style configurations for an item, refer to the [ikea/variants](/apis/ikea/variants) API.
+- For product material compositions and fabric cleaning instructions, use the [ikea/materials-care](materials-care.md) API.
+- To look up other color, size, or style configurations for an item, refer to the [ikea/variants](variants.md) API.
 - Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing

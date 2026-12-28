@@ -100,7 +100,7 @@ Same call via the path form: `POST /v1/api/clinicaltrials/search` with the body 
 
 ## Details
 
-This endpoint searches the ClinicalTrials.gov registry and returns a paginated list of study summaries along with dates, sponsors, conditions, and trial statuses. It accepts filters for disease conditions, interventions, sponsors, locations, geographic coordinates, recruitment statuses, and advanced Essie query expressions. To fetch detailed protocol information for an individual result, use the returned identifier with [clinicaltrials/study](/apis/clinicaltrials/study).
+This endpoint searches the ClinicalTrials.gov registry and returns a paginated list of study summaries along with dates, sponsors, conditions, and trial statuses. It accepts filters for disease conditions, interventions, sponsors, locations, geographic coordinates, recruitment statuses, and advanced Essie query expressions. To fetch detailed protocol information for an individual result, use the returned identifier with [clinicaltrials/study](study.md).
 
 ### Use cases
 
@@ -226,7 +226,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination requires passing `page_token` with the exact value from `next_page_token` while repeating all other original query parameters.
 - Page sizes can be configured up to a maximum limit of 100 studies per request.
 - Dates are returned as structured objects containing a `date` string in YYYY-MM or YYYY-MM-DD format and a `type` string indicating whether the date is ACTUAL or ESTIMATED.
-- For specialized date timelines and history of a specific record, pass the trial ID to [clinicaltrials/study-dates](/apis/clinicaltrials/study-dates).
+- For specialized date timelines and history of a specific record, pass the trial ID to [clinicaltrials/study-dates](study-dates.md).
 - Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing

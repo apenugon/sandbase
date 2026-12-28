@@ -181,8 +181,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass domains such as `nike.com` or full page URLs in the `targets` array. Each target returns one row in `items`.
 - Match rows to your input by reading `target` in each item, not by position.
-- For counts instead of rank, call [DataForSEO Backlinks Bulk Backlink Counts](/apis/dataforseo/v3/backlinks/bulk_backlinks/live) or [DataForSEO Backlinks Bulk Referring Domain Counts](/apis/dataforseo/v3/backlinks/bulk_referring_domains/live).
-- For a full profile of one target, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live).
+- For counts instead of rank, call [DataForSEO Backlinks Bulk Backlink Counts](../bulk_backlinks/live.md) or [DataForSEO Backlinks Bulk Referring Domain Counts](../bulk_referring_domains/live.md).
+- For a full profile of one target, call [DataForSEO Backlinks Summary](../summary/live.md).
 
 ### Pricing
 
@@ -190,9 +190,9 @@ Billed at the actual cost of each call, about $0.024072 for the request above. F
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Competitors](/apis/dataforseo/v3/backlinks/competitors/live): Returns domains that compete for similar backlink profiles.
+- [DataForSEO Backlinks Anchors](../anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Competitors](../competitors/live.md): Returns domains that compete for similar backlink profiles.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/backlinks/bulk_ranks/live.json`](../../../../../../catalog/models/dataforseo/v3/backlinks/bulk_ranks/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/backlinks/bulk_ranks/live

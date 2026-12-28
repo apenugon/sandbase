@@ -181,8 +181,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - To get the next page, send the `mediaData.page_info.end_cursor` value as `end_cursor` along with the same `user_id`.
-- If you only have a username, look up the numeric ID with [Threads User Profile](/apis/threads/web/user-info) first.
-- Use [Threads Post Detail](/apis/threads/web/post-detail) to load a full post, and [Threads User Posts](/apis/threads/web/user-posts) for the user's own top-level posts.
+- If you only have a username, look up the numeric ID with [Threads User Profile](user-info.md) first.
+- Use [Threads Post Detail](post-detail.md) to load a full post, and [Threads User Posts](user-posts.md) for the user's own top-level posts.
 
 ### Pricing
 
@@ -190,9 +190,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Threads Post Detail](/apis/threads/web/post-detail): Returns detailed information for a specific Threads post using its numeric ID.
-- [Threads Post Detail (V2)](/apis/threads/web/post-detail-v2): Returns detailed information for a specific Threads post.
-- [Threads Profile Search](/apis/threads/web/search-profiles): Searches Threads user profiles based on a specified text query string.
+- [Threads Post Detail](post-detail.md): Returns detailed information for a specific Threads post using its numeric ID.
+- [Threads Post Detail (V2)](post-detail-v2.md): Returns detailed information for a specific Threads post.
+- [Threads Profile Search](search-profiles.md): Searches Threads user profiles based on a specified text query string.
 
 ---
 Machine-readable: [`catalog/models/threads/web/user-replies.json`](../../../../catalog/models/threads/web/user-replies.json) · Store page: https://www.sandbase.ai/model/threads/web/user-replies

@@ -209,8 +209,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Dates for `deadline_from`, `deadline_to`, `published_from`, and `published_to` must use the ISO `YYYY-MM-DD` format.
 - Results are paginated at 15 items per page; pass the incremented `page` number or check `has_next` and `next_page` to navigate.
-- To retrieve UNSPSC identifiers for the `unspsc_ids` array, use [ungm/search-unspsc](/apis/ungm/search-unspsc).
-- Pass a record's `notice_id` to [ungm/get-notice](/apis/ungm/get-notice) to fetch the full tender details, contact points, and documentation.
+- To retrieve UNSPSC identifiers for the `unspsc_ids` array, use [ungm/search-unspsc](search-unspsc.md).
+- Pass a record's `notice_id` to [ungm/get-notice](get-notice.md) to fetch the full tender details, contact points, and documentation.
 - Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing

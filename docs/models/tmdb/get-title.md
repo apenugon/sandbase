@@ -208,8 +208,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must provide either a valid `url` or both `media_type` and `tmdb_id`.
 - Fields specific to television shows, such as `first_air_date`, `last_air_date`, and `number_of_episodes`, return null for movies.
-- For full cast and crew listings beyond top-billed members, use [tmdb/get-credits](/apis/tmdb/get-credits).
-- To retrieve complete platform availability across regions beyond the summary, query [tmdb/get-watch-providers](/apis/tmdb/get-watch-providers).
+- For full cast and crew listings beyond top-billed members, use [tmdb/get-credits](get-credits.md).
+- To retrieve complete platform availability across regions beyond the summary, query [tmdb/get-watch-providers](get-watch-providers.md).
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

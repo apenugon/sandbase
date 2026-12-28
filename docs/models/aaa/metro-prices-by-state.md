@@ -194,8 +194,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the postal abbreviation, such as `WA`, in `state_code`. The response returns the full state name in `data.state`.
 - The `prices` object uses capitalized grade keys (`Regular`, `Mid-Grade`, `Premium`, `Diesel`). The top-level grade fields use lowercase keys with underscores.
-- For one state-wide summary instead of a metro list, try [AAA State Gas Prices](/apis/aaa/state-gas-prices) or [AAA State Price Details](/apis/aaa/state-price-details).
-- To rank metros by how much prices moved, see [AAA Price Change By Metro](/apis/aaa/price-change-by-metro).
+- For one state-wide summary instead of a metro list, try [AAA State Gas Prices](state-gas-prices.md) or [AAA State Price Details](state-price-details.md).
+- To rank metros by how much prices moved, see [AAA Price Change By Metro](price-change-by-metro.md).
 
 ### Pricing
 

@@ -194,8 +194,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `daily` parameter needs `timezone`. Use `auto` to resolve it from the coordinates.
 - Use `hourly` for hourly values. The response then has an `hourly` object and an `hourly_units` object instead of the `daily` ones.
-- To see how a forecast changed across several runs, call [Open-Meteo Previous Model Runs](/apis/open-meteo/previous-runs).
-- For measured past weather rather than forecasts, call [Open-Meteo Historical Weather](/apis/open-meteo/archive).
+- To see how a forecast changed across several runs, call [Open-Meteo Previous Model Runs](previous-runs.md).
+- For measured past weather rather than forecasts, call [Open-Meteo Historical Weather](archive.md).
 
 ### Pricing
 

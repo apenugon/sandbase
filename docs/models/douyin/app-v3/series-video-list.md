@@ -239,9 +239,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `cursor` as `0` for the first page. For later pages, the parameter description says to use the page size (for example `15`) as the next value.
-- `aweme_id` values are long numeric strings. Send them to [Douyin Single Video Details](/apis/douyin/app-v3/one-video) for full data on one video.
-- To read the series title and summary, call [Douyin Series Detail](/apis/douyin/app-v3/series-detail) with the same `series_id`.
-- Use [Douyin User Series List](/apis/douyin/app-v3/user-series-list) to find series IDs for a given creator.
+- `aweme_id` values are long numeric strings. Send them to [Douyin Single Video Details](one-video.md) for full data on one video.
+- To read the series title and summary, call [Douyin Series Detail](series-detail.md) with the same `series_id`.
+- Use [Douyin User Series List](user-series-list.md) to find series IDs for a given creator.
 
 ### Pricing
 
@@ -249,9 +249,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/series-video-list.json`](../../../../catalog/models/douyin/app-v3/series-video-list.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/series-video-list

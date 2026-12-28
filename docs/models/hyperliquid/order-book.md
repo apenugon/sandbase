@@ -165,9 +165,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The coin parameter accepts native perpetuals (e.g., BTC), HIP-3 builder perps (e.g., xyz:TSLA), and spot pairs (e.g., PURR/USDC or @107); available markets can be discovered via [hyperliquid/markets](/apis/hyperliquid/markets).
+- The coin parameter accepts native perpetuals (e.g., BTC), HIP-3 builder perps (e.g., xyz:TSLA), and spot pairs (e.g., PURR/USDC or @107); available markets can be discovered via [hyperliquid/markets](markets.md).
 - Setting n_sig_figs to an integer between 2 and 5 rounds and aggregates prices to the specified number of significant figures; omitting it returns unaggregated precision.
-- To analyze market activity against executed volume, pair this depth snapshot with [hyperliquid/recent-trades](/apis/hyperliquid/recent-trades).
+- To analyze market activity against executed volume, pair this depth snapshot with [hyperliquid/recent-trades](recent-trades.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

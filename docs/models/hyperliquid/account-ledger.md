@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To paginate, pass the value of next_cursor into the cursor parameter on the subsequent request instead of start_time.
 - Timestamps (start_time, end_time, and cursor) must be provided in unix milliseconds.
-- This endpoint excludes periodic funding fees; use [hyperliquid/account-funding](/apis/hyperliquid/account-funding) to track funding cash flows.
+- This endpoint excludes periodic funding fees; use [hyperliquid/account-funding](account-funding.md) to track funding cash flows.
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

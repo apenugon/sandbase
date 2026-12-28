@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - You can identify the target content by passing a combination of `media_type` and `tmdb_id`, or by providing a full `url` string pointing to the TMDB title page.
 - The `country` parameter defaults to 'US' if omitted and must follow the two-letter ISO 3166-1 alpha-2 format.
 - When no offers exist for a specified country, `offers` returns an empty array alongside a localized summary string explaining availability.
-- To retrieve core metadata such as runtime and overview before checking availability, query [tmdb/get-title](/apis/tmdb/get-title).
+- To retrieve core metadata such as runtime and overview before checking availability, query [tmdb/get-title](get-title.md).
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

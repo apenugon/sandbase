@@ -137,7 +137,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint accepts an empty JSON object with no required query parameters or body payloads.
 - The full list of agencies is returned in a single response without pagination.
-- To resolve a specific DOI or find which agency manages a given DOI prefix, use [doi/resolve](/apis/doi/resolve) or [doi/registration-agency](/apis/doi/registration-agency).
+- To resolve a specific DOI or find which agency manages a given DOI prefix, use [doi/resolve](resolve.md) or [doi/registration-agency](registration-agency.md).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

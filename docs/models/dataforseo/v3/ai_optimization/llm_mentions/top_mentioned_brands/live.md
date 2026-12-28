@@ -310,7 +310,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `limit` to control how many brands come back. The response also includes `offset`, which was `0` here.
 - Leave out `platform` to get both Google AI Overviews and ChatGPT. The sample response shows only `chat_gpt` in the platform breakdown.
 - `location_code` `2840` is the United States and `language_code` `en` is English. The response echoes both in `location[].key` and `language[].key`.
-- For a lighter version of this data, see [DataForSEO LLM Mentions Top Brands Lite](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brands_lite/live). For domains instead of brands, see [DataForSEO LLM Mentions Top Domains](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains/live).
+- For a lighter version of this data, see [DataForSEO LLM Mentions Top Brands Lite](../top_mentioned_brands_lite/live.md). For domains instead of brands, see [DataForSEO LLM Mentions Top Domains](../top_mentioned_domains/live.md).
 
 ### Pricing
 

@@ -88,7 +88,7 @@ Capabilities: `chat`, `vision`, `structured_output`, `function_calling`
 
 DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, the same thing DeepSeek's own API serves under `deepseek-chat`. On SandBase this ID runs DeepSeek V4.1 Flash with reasoning turned off: it answers directly, without reasoning tokens. It reads text and images and has a 1M-token context window.
 
-Until December 2026 this ID served DeepSeek V3 (December 2024). For V4.1 Flash with reasoning on by default, use [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash).
+Until December 2026 this ID served DeepSeek V3 (December 2024). For V4.1 Flash with reasoning on by default, use [DeepSeek V4.1 Flash](deepseek-v4.1-flash.md).
 
 ### When to use it
 
@@ -172,9 +172,9 @@ Real response to "In two sentences, explain what an API gateway does." through C
 
 ### Related models
 
-- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): the same model with reasoning on by default.
-- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): DeepSeek's larger V4 model.
-- [DeepSeek V3.2](/models/deepseek/deepseek-v3.2): an earlier V3 release.
+- [DeepSeek V4.1 Flash](deepseek-v4.1-flash.md): the same model with reasoning on by default.
+- [DeepSeek V4 Pro](deepseek-v4-pro.md): DeepSeek's larger V4 model.
+- [DeepSeek V3.2](deepseek-v3.2.md): an earlier V3 release.
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-chat.json`](../../../catalog/models/deepseek/deepseek-chat.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-chat

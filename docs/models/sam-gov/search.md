@@ -261,7 +261,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date parameters like published_from, published_to, response_deadline_from, and response_deadline_to require YYYY-MM-DD formatting.
 - Pagination uses the opaque next_cursor string from previous responses; cursors expire after 24 hours.
 - Enabling include_attachments requires include_details to be true and limits page_size to a maximum of 50 records.
-- To retrieve a single opportunity's complete history or attachments directly by ID, use [sam-gov/detail](/apis/sam-gov/detail).
+- To retrieve a single opportunity's complete history or attachments directly by ID, use [sam-gov/detail](detail.md).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

@@ -183,8 +183,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `limit` and `offset` to page through results. `count` gives the total number of matching tags.
-- Use [FRED Get Category Tags](/apis/fred/category-tags) to list all tags in a category before you pick `tag_names`.
-- Use [FRED Get Tags Series](/apis/fred/tags-series) to fetch the series that match a set of tags.
+- Use [FRED Get Category Tags](category-tags.md) to list all tags in a category before you pick `tag_names`.
+- Use [FRED Get Tags Series](tags-series.md) to fetch the series that match a set of tags.
 - Separate several tag names with a semicolon, for example `services;quarterly`.
 
 ### Pricing

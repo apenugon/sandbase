@@ -127,6 +127,20 @@ class ModelPathTests(unittest.TestCase):
                 resolved = page.parent.joinpath(*PurePosixPath(target).parts)
                 self.assertTrue(resolved.is_file(), f"{page.relative_to(ROOT)} -> {target}")
 
+    def test_store_references_resolve_to_published_model_pages(self):
+        from build_catalog import localize_catalog_links
+        stems = {"a/b/query": "a/b/query", "a/b/detail": "a/b/detail", "x/chat:free": "x/chat~3Afree"}
+        code = "```json\n[example](/apis/a/b/detail)\n```\n"
+        text = "[More](/apis/a/b/detail) [Chat](/models/x/chat:free) [Missing](/apis/not/published)\n"
+        expected = "[More](detail.md) [Chat](../../x/chat~3Afree.md) Missing\n"
+        self.assertEqual(localize_catalog_links(text + code, "a/b/query", stems), expected + code)
+        for page in (ROOT / "docs/models").rglob("*.md"):
+            content = page.read_text(encoding="utf-8")
+            prose = re.sub(r"^```[^\n]*\n.*?^```", "", content, flags=re.M | re.S)
+            self.assertNotRegex(prose, r"\]\(/(?:apis|models|reference|guides)/", str(page))
+            for target in re.findall(r"\]\(([^):# ]+\.md)(?:#[^)]*)?\)", prose):
+                self.assertTrue((page.parent / target).is_file(), f"{page} -> {target}")
+
     def test_import_example_shows_a_model_with_an_encoded_filename(self):
         model_id = "deepseek/deepseek-v4.1-flash:free"
         result = subprocess.run(

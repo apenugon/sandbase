@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `author` parameter accepts numeric IDs (e.g., `656983`), ID with name slugs (e.g., `656983.J_R_R_Tolkien`), or full Goodreads profile URLs.
 - If the main profile page cannot be retrieved, the response falls back to partial data where fields like `born`, `died`, `website`, `genres`, `influences`, and rating totals return as null.
-- To retrieve the author's complete catalog beyond the top ten works, use [goodreads/author-books](/apis/goodreads/author-books).
-- To find memorable lines written by the author, query [goodreads/quotes](/apis/goodreads/quotes) with their name.
+- To retrieve the author's complete catalog beyond the top ten works, use [goodreads/author-books](author-books.md).
+- To find memorable lines written by the author, query [goodreads/quotes](quotes.md) with their name.
 - Data comes from Goodreads and is returned as the source publishes it.
 
 ### Pricing

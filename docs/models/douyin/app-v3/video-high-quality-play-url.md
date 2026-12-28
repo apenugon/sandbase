@@ -151,8 +151,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `aweme_id` when you have it. Use `share_url` only when the ID is not available.
 - `aweme_id` is a long numeric string, for example `7512756548356492544`.
-- To fetch several videos in one call, use [Douyin Multi-Video High Quality Play URLs](/apis/douyin/app-v3/multi-video-high-quality-play-url).
-- For title, author and other video details, call [Douyin Single Video Details](/apis/douyin/app-v3/one-video).
+- To fetch several videos in one call, use [Douyin Multi-Video High Quality Play URLs](multi-video-high-quality-play-url.md).
+- For title, author and other video details, call [Douyin Single Video Details](one-video.md).
 
 ### Pricing
 
@@ -160,9 +160,9 @@ $0.005 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/video-high-quality-play-url.json`](../../../../catalog/models/douyin/app-v3/video-high-quality-play-url.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/video-high-quality-play-url

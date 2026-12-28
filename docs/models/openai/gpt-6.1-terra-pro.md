@@ -203,9 +203,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-6.1 Terra](/models/openai/gpt-6.1-terra): the same model in standard mode, faster and cheaper per request.
-- [GPT-6.1 Sol Pro](/models/openai/gpt-6.1-sol-pro): the GPT-6.1 Sol tier in pro mode, which OpenAI prefers for complex coding.
-- [GPT-5.6 Terra Pro](/models/openai/gpt-5.6-terra-pro): the previous Terra generation in pro mode.
+- [GPT-6.1 Terra](gpt-6.1-terra.md): the same model in standard mode, faster and cheaper per request.
+- GPT-6.1 Sol Pro: the GPT-6.1 Sol tier in pro mode, which OpenAI prefers for complex coding.
+- GPT-5.6 Terra Pro: the previous Terra generation in pro mode.
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-6.1-terra-pro.json`](../../../catalog/models/openai/gpt-6.1-terra-pro.json) · Store page: https://www.sandbase.ai/model/openai/gpt-6.1-terra-pro

@@ -454,7 +454,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Data reflects the latest figures on file rather than point-in-time snapshots; restated periods are flagged with `isRestated: true` and reference the update date via `lastSourceFilingDate`.
 - Specify period types with `periodType` (such as `annual`, `quarterly`, or `ltm`), which defaults to `annual` when omitted.
-- If unstandardized balance sheet disclosures are needed directly, refer to [fiscal-ai/financials-balance-sheet-as-reported](/apis/fiscal-ai/financials-balance-sheet-as-reported), or inspect income statements using [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement).
+- If unstandardized balance sheet disclosures are needed directly, refer to [fiscal-ai/financials-balance-sheet-as-reported](financials-balance-sheet-as-reported.md), or inspect income statements using [fiscal-ai/financials-income-statement](financials-income-statement.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

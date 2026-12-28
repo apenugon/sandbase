@@ -203,7 +203,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide exactly one of `board_token` or `url` to identify the target employer board.
 - Pagination delivers up to 50 results per page; pass the returned `next_page` value into `page` to advance.
-- Filter IDs for `department_id` and `office_id` can be retrieved from this endpoint's returned filter lists or from [greenhouse/departments](/apis/greenhouse/departments) and [greenhouse/offices](/apis/greenhouse/offices).
+- Filter IDs for `department_id` and `office_id` can be retrieved from this endpoint's returned filter lists or from [greenhouse/departments](departments.md) and [greenhouse/offices](offices.md).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

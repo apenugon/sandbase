@@ -178,9 +178,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The blog_id parameter must be an alphanumeric string (including underscores, dots, or hyphens) between 1 and 64 characters.
-- Set category_no to 0 to return posts from all categories, or retrieve specific category IDs using [naver/blog-get-blog](/apis/naver/blog-get-blog).
+- Set category_no to 0 to return posts from all categories, or retrieve specific category IDs using [naver/blog-get-blog](blog-get-blog.md).
 - Pagination is handled via page and item_count, with next_page reflecting the next available batch.
-- Pass the posts[].log_no value into [naver/blog-get-post](/apis/naver/blog-get-post) to fetch the complete article body.
+- Pass the posts[].log_no value into [naver/blog-get-post](blog-get-post.md) to fetch the complete article body.
 - Data comes from Naver Blog and is returned as the source publishes it.
 
 ### Pricing

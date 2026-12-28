@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `id` parameter accepts a sponsor ID, company slug, domain, or company ID, which aggregates reads across all associated sponsors.
 - Date filters `since` and `until` accept ISO 8601 timestamps or dates; a bare date covers the full UTC day.
 - Pagination is cursor-based: pass the returned `cursor` value with identical filter parameters into the next request.
-- To view full speech transcripts for an ad read, use the segment ID with [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript).
+- To view full speech transcripts for an ad read, use the segment ID with particle/podcasts-segment-transcript.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

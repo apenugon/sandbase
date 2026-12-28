@@ -185,8 +185,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `cursor` to `0` for the first page. For the next page, send the `cursor` value from the previous response.
 - Use `count` to set how many comments to request per page. The default is `20`.
-- To read the replies under a comment, call [TikTok Video Comment Replies](/apis/tiktok/app-v3/video-comment-replies).
-- To translate a comment into another language, use [TikTok Content Translation](/apis/tiktok/app-v3/content-translate).
+- To read the replies under a comment, call [TikTok Video Comment Replies](video-comment-replies.md).
+- To translate a comment into another language, use [TikTok Content Translation](content-translate.md).
 
 ### Pricing
 
@@ -194,9 +194,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/video-comments.json`](../../../../catalog/models/tiktok/app-v3/video-comments.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/video-comments

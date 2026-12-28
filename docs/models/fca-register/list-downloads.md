@@ -139,7 +139,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint accepts an empty request body `{}` and does not use pagination.
 - The returned download URLs point directly to raw files, primarily CSV exports and DOC format documentation.
-- If you need targeted queries for individual entities rather than bulk data dumps, use [fca-register/search-firms](/apis/fca-register/search-firms) or [fca-register/get-firm](/apis/fca-register/get-firm).
+- If you need targeted queries for individual entities rather than bulk data dumps, use [fca-register/search-firms](search-firms.md) or [fca-register/get-firm](get-firm.md).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

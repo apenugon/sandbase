@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find the `product_id` with [App Store Search](/apis/app-store/search) or in the app's App Store URL after `id`. [App Store Product](/apis/app-store/product) returns details for the same app.
+- Find the `product_id` with [App Store Search](search.md) or in the app's App Store URL after `id`. [App Store Product](product.md) returns details for the same app.
 - To read more reviews, raise `page` by one on each call. Exhausted pages return an empty `reviews` list.
 - `review_date` is a text string in the form `Nov 02, 2026`, not an ISO timestamp.
 - The response echoes the values used in `search_parameters`, so you can see the applied defaults for `country`, `page` and `sort`.

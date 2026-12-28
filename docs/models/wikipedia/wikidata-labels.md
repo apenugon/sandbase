@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The required `identifier` parameter accepts both Wikidata item identifiers (such as `Q42`) and property identifiers (such as `P31`).
 - Use the optional `fields` array with dot-notation paths to filter returned language keys down to specific language codes.
-- For complete item data including statements, claims, and site links instead of just labels, use the [wikipedia/wikidata-item](/apis/wikipedia/wikidata-item) endpoint.
+- For complete item data including statements, claims, and site links instead of just labels, use the [wikipedia/wikidata-item](wikidata-item.md) endpoint.
 - Data comes from Wikipedia and is returned as the source publishes it.
 
 ### Pricing

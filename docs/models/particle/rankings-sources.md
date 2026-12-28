@@ -149,7 +149,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled via the optional limit and cursor parameters; omit both to receive the initial set of records.
 - Timestamps are formatted as ISO 8601 strings in UTC.
-- Values found in source and chart_type can be passed as filter parameters into endpoints such as [particle/rankings-charts](/apis/particle/rankings-charts) and [particle/rankings-history](/apis/particle/rankings-history).
+- Values found in source and chart_type can be passed as filter parameters into endpoints such as [particle/rankings-charts](rankings-charts.md) and [particle/rankings-history](rankings-history.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -162,9 +162,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `query_id` from a billboard endpoint. It is the `topic_id` or `hot_id` of an entry. Try [Douyin Creator Material Center Billboard](/apis/douyin/creator/creator-material-center-billboard) or [Douyin Creator Hot Topic Billboard](/apis/douyin/creator/creator-hot-topic-billboard).
+- Get `query_id` from a billboard endpoint. It is the `topic_id` or `hot_id` of an entry. Try [Douyin Creator Material Center Billboard](creator-material-center-billboard.md) or [Douyin Creator Hot Topic Billboard](creator-hot-topic-billboard.md).
 - Page with `limit` (1 to 100, default 20) and `offset`. Keep requesting while `has_more` is `true`.
-- The response gives only IDs and covers. Call [Douyin Single Video Details](/apis/douyin/app-v3/one-video) with `item_id` to get more about a video.
+- The response gives only IDs and covers. Call [Douyin Single Video Details](../app-v3/one-video.md) with `item_id` to get more about a video.
 - `billboard_type` is an optional integer filter.
 
 ### Pricing
@@ -173,9 +173,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-material-center-related.json`](../../../../catalog/models/douyin/creator/creator-material-center-related.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-material-center-related

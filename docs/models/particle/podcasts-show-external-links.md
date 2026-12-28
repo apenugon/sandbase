@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'id' parameter accepts a verified slug, Particle ID, or numeric Apple collection ID; manually constructed slugs return a 404.
 - Pagination is handled via an opaque 'cursor' string along with an optional 'limit' integer.
-- To resolve a third-party directory ID back into a podcast record, use [particle/podcasts-lookup](/apis/particle/podcasts-lookup).
+- To resolve a third-party directory ID back into a podcast record, use [particle/podcasts-lookup](podcasts-lookup.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

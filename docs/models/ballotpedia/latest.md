@@ -153,7 +153,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The limit parameter accepts values from 1 to 100; in unfiltered requests, no single section contributes more than one-third of the limit (minimum 5).
 - Timestamps passed to since or publishedSince must be RFC 3339 strings; if no items exist after that instant, items returns an empty list.
-- For structured voter initiative and referendum data instead of news reports, use [ballotpedia/ballot-measure-details](/apis/ballotpedia/ballot-measure-details).
+- For structured voter initiative and referendum data instead of news reports, use [ballotpedia/ballot-measure-details](ballot-measure-details.md).
 - Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing

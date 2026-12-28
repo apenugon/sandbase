@@ -215,7 +215,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Project names are normalized according to PEP 503 rules, treating dashes, underscores, and dots as equivalent without case sensitivity.
 - Pass either 'project' or 'url'; input URLs accept standard project pages like 'https://pypi.org/project/{name}/' or JSON endpoint URLs.
 - Setting 'include_description' to true includes the full raw README content, which significantly increases payload size.
-- To look up distribution files or metadata for a specific non-latest version, use [pypi/release](/apis/pypi/release) or [pypi/files](/apis/pypi/files).
+- To look up distribution files or metadata for a specific non-latest version, use [pypi/release](release.md) or [pypi/files](files.md).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

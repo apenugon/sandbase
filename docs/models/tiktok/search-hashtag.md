@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - To get the next page, send the same `query` with `cursor` set to the `data.nextCursor` value from the previous response.
 - Use `requireFields` with `soundTitle`, `soundAuthor` or `locationName` if your request must be served by a source that returns those fields.
 - `videoUrl`, `image` and `authorImage` are direct media links and may be long, so store the video `id` and `url` as your stable reference.
-- For details on one video, call [TikTok Video Details](/apis/tiktok/app-v3/one-video). For hashtag-level data, use [TikTok Hashtag Detail](/apis/tiktok/app-v3/hashtag-detail).
+- For details on one video, call [TikTok Video Details](app-v3/one-video.md). For hashtag-level data, use [TikTok Hashtag Detail](app-v3/hashtag-detail.md).
 
 ### Pricing
 

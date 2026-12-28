@@ -173,8 +173,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the ID in `user_id`. It is a string such as `3xz63mn6fngqtiq`.
-- If you only have a user share link, call [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id) first to get the ID.
-- To list a user's favorites, call [Kuaishou User Favorites](/apis/kuaishou/web/user-collect). To see broadcast replays, call [Kuaishou User Broadcast Replay](/apis/kuaishou/web/user-live-replay).
+- If you only have a user share link, call [Kuaishou User ID Lookup](get-user-id.md) first to get the ID.
+- To list a user's favorites, call [Kuaishou User Favorites](user-collect.md). To see broadcast replays, call [Kuaishou User Broadcast Replay](user-live-replay.md).
 
 ### Pricing
 
@@ -182,9 +182,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Web Share Short URL](/apis/kuaishou/web/generate-share-short-url): Returns a shareable short URL for a specified Kuaishou video or photo post.
-- [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id): Resolves a Kuaishou user ID from a provided user share link.
-- [Kuaishou Web Hot List](/apis/kuaishou/web/hot-list-v1): Returns the current trending hot list from Kuaishou Web.
+- [Kuaishou Web Share Short URL](generate-share-short-url.md): Returns a shareable short URL for a specified Kuaishou video or photo post.
+- [Kuaishou User ID Lookup](get-user-id.md): Resolves a Kuaishou user ID from a provided user share link.
+- [Kuaishou Web Hot List](hot-list-v1.md): Returns the current trending hot list from Kuaishou Web.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/web/user-info.json`](../../../../catalog/models/kuaishou/web/user-info.json) · Store page: https://www.sandbase.ai/model/kuaishou/web/user-info

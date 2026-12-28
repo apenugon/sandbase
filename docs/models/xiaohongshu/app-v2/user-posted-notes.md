@@ -194,8 +194,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `user_id` or `share_text`. Leave `cursor` empty on the first request.
 - To get the next page, pass the `cursor` of the last note in `data.notes` while `data.has_more` is `true`.
-- Use the note `id` with [Xiaohongshu (RED) Video Note Detail](/apis/xiaohongshu/app-v2/video-note-detail) or [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail) to get the full note.
-- Call [Xiaohongshu (RED) Note Comments](/apis/xiaohongshu/app-v2/note-comments) to read the comments on a note.
+- Use the note `id` with [Xiaohongshu (RED) Video Note Detail](video-note-detail.md) or [Xiaohongshu (RED) Image Note Details](image-note-detail.md) to get the full note.
+- Call [Xiaohongshu (RED) Note Comments](note-comments.md) to read the comments on a note.
 
 ### Pricing
 
@@ -203,9 +203,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
-- [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
-- [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail): Returns detailed information for a Xiaohongshu image note.
+- [Xiaohongshu (RED) Creator Hot Inspiration Feed](creator-hot-inspiration-feed.md): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
+- [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Image Note Details](image-note-detail.md): Returns detailed information for a Xiaohongshu image note.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/user-posted-notes.json`](../../../../catalog/models/xiaohongshu/app-v2/user-posted-notes.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/user-posted-notes

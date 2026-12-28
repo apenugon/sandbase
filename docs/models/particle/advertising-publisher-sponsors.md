@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results can be sorted by 'ad_count', 'podcast_coverage', or 'episode_reach' using the sort parameter.
 - Use 'cursor' from the response to paginate through results, repeating the initial filter parameters alongside it.
-- To look up the publisher metadata prior to running this query, use [particle/podcasts-publisher](/apis/particle/podcasts-publisher).
+- To look up the publisher metadata prior to running this query, use [particle/podcasts-publisher](podcasts-publisher.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -142,9 +142,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Copy the `url` value from the post's address in LinkedIn, or from a post list API such as [LinkedIn Profile Posts (basic)](/apis/linkedin/profile-posts-thin) or [LinkedIn Company Posts](/apis/linkedin/company-posts).
+- Copy the `url` value from the post's address in LinkedIn, or from a post list API such as [LinkedIn Profile Posts (basic)](profile-posts-thin.md) or [LinkedIn Company Posts](company-posts.md).
 - The `url` must point to a post that contains a video. Check `data.transcriptNotAvailable` to see if a transcript was returned.
-- Call [LinkedIn Post](/apis/linkedin/post) to get the post text and other details for the same URL.
+- Call [LinkedIn Post](post.md) to get the post text and other details for the same URL.
 
 ### Pricing
 

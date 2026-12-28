@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - To page through results, send `nextCursor` from the response as `cursor`. Send `requireFields: ["nextCursor"]` on the first request so a source that returns `nextCursor` serves it.
 - `nextCursor` may be absent when the serving source does not return it.
 - `found` is `true` when the search returns results.
-- For more detail on a single video, pass its `id` to [YouTube Video Details](/apis/youtube/video-detail). To list a channel's uploads, use [YouTube Channel Videos](/apis/youtube/channel-videos) with the `authorId`.
+- For more detail on a single video, pass its `id` to [YouTube Video Details](video-detail.md). To list a channel's uploads, use [YouTube Channel Videos](channel-videos.md) with the `authorId`.
 
 ### Pricing
 

@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request identifier accepts a person slug (recommended), a knowledge-graph slug, or an internal entity ID.
 - Timestamps are formatted as ISO 8601 UTC strings, and aggregate speaking duration is reported as a floating-point number in seconds.
-- This endpoint provides aggregated stats and summary show rankings; use [particle/people-guest-appearances](/apis/particle/people-guest-appearances) to fetch individual episode records.
+- This endpoint provides aggregated stats and summary show rankings; use [particle/people-guest-appearances](people-guest-appearances.md) to fetch individual episode records.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

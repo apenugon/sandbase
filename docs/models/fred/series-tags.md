@@ -169,10 +169,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `series_id` is the FRED series ID. You can find one with [FRED Search Series](/apis/fred/series-search).
+- `series_id` is the FRED series ID. You can find one with [FRED Search Series](series-search.md).
 - Use `order_by` (`series_count`, `popularity`, `created`, `name`, `group_id`) and `sort_order` (`asc`, `desc`) to change the tag order.
-- To find other series that carry a tag, pass its `name` to [FRED Get Tags Series](/apis/fred/tags-series).
-- To see tags that often appear with a given tag, call [FRED Get Related Tags](/apis/fred/related-tags).
+- To find other series that carry a tag, pass its `name` to [FRED Get Tags Series](tags-series.md).
+- To see tags that often appear with a given tag, call [FRED Get Related Tags](related-tags.md).
 
 ### Pricing
 

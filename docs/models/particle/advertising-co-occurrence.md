@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `company_id` parameter accepts a domain (such as `betterhelp.com`), an internal entity ID, or an entity slug.
 - Pagination is handled using the opaque `cursor` parameter; pass the returned cursor value along with the original request filters to retrieve the next page.
-- To view the individual podcasts an advertiser sponsors, query [particle/advertising-sponsor-shows](/apis/particle/advertising-sponsor-shows) or [particle/advertising-company-shows](/apis/particle/advertising-company-shows).
+- To view the individual podcasts an advertiser sponsors, query [particle/advertising-sponsor-shows](advertising-sponsor-shows.md) or [particle/advertising-company-shows](advertising-company-shows.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

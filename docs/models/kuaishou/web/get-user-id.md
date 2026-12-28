@@ -136,8 +136,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the full user share URL in `share_link`. The sample uses the form `https://c.kuaishou.com/fw/user/<id>`.
-- The response holds only `user_id`. Use it as input to a profile API such as [Kuaishou Web User Info](/apis/kuaishou/web/user-info) or [Kuaishou Single User Data (V2)](/apis/kuaishou/app/one-user-v2).
-- To list a creator's posts after the lookup, try [Kuaishou User Video List (V2)](/apis/kuaishou/app/user-post-v2).
+- The response holds only `user_id`. Use it as input to a profile API such as [Kuaishou Web User Info](user-info.md) or [Kuaishou Single User Data (V2)](../app/one-user-v2.md).
+- To list a creator's posts after the lookup, try [Kuaishou User Video List (V2)](../app/user-post-v2.md).
 
 ### Pricing
 
@@ -145,9 +145,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Web Share Short URL](/apis/kuaishou/web/generate-share-short-url): Returns a shareable short URL for a specified Kuaishou video or photo post.
-- [Kuaishou Web Hot List](/apis/kuaishou/web/hot-list-v1): Returns the current trending hot list from Kuaishou Web.
-- [Kuaishou Web Hot List (V2)](/apis/kuaishou/web/hot-list-v2): Returns current trending search rankings and hot topics on Kuaishou web.
+- [Kuaishou Web Share Short URL](generate-share-short-url.md): Returns a shareable short URL for a specified Kuaishou video or photo post.
+- [Kuaishou Web Hot List](hot-list-v1.md): Returns the current trending hot list from Kuaishou Web.
+- [Kuaishou Web Hot List (V2)](hot-list-v2.md): Returns current trending search rankings and hot topics on Kuaishou web.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/web/get-user-id.json`](../../../../catalog/models/kuaishou/web/get-user-id.json) · Store page: https://www.sandbase.ai/model/kuaishou/web/get-user-id

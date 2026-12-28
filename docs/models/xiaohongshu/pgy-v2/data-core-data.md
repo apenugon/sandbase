@@ -174,9 +174,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `userId` is the creator's Pugongying ID, a 24-character hex string such as `5a73c5fa4eacab4c4ccc9778`. Find it with [Xiaohongshu Pugongying Creator Search](/apis/xiaohongshu/pgy-v2/blogger-v2).
+- `userId` is the creator's Pugongying ID, a 24-character hex string such as `5a73c5fa4eacab4c4ccc9778`. Find it with [Xiaohongshu Pugongying Creator Search](blogger-v2.md).
 - Defaults are `business` `DAILY_NOTE`, `noteType` `PHOTO_TEXT_AND_VIDEO`, `dateType` `DAY_30`, and `advertiseSwitch` `ALL`.
-- For a broader view of the same creator, call [Xiaohongshu Pugongying Data Summary](/apis/xiaohongshu/pgy-v2/data-v3-data-summary).
+- For a broader view of the same creator, call [Xiaohongshu Pugongying Data Summary](data-v3-data-summary.md).
 
 ### Pricing
 

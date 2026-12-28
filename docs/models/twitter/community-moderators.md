@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the `next_cursor` value as `cursor` in the next request to get the following page. Stop when `has_next` is `false`.
 - The response also repeats the pagination flag as `has_next_page`.
-- To find a `community_id`, try [X / Twitter Community Search](/apis/twitter/search-communities) or [X (Twitter) Twitter Community](/apis/twitter/community).
-- To read what the community posts, call [X (Twitter) Twitter Community Tweets](/apis/twitter/community-tweets).
+- To find a `community_id`, try [X / Twitter Community Search](search-communities.md) or [X (Twitter) Twitter Community](community.md).
+- To read what the community posts, call [X (Twitter) Twitter Community Tweets](community-tweets.md).
 
 ### Pricing
 

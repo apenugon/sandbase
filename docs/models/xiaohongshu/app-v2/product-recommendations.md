@@ -320,7 +320,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the last item's `track.cursor_score` as `cursor_score` to get the next page. Leave `cursor_score` empty on the first request.
 - `has_more` is `true` when another page exists.
 - `region` defaults to `US`. Prices in the sample response are in `$`.
-- Call [Xiaohongshu (RED) Product Detail](/apis/xiaohongshu/app-v2/product-detail) to look up a recommended product, or [Xiaohongshu (RED) Product Reviews](/apis/xiaohongshu/app-v2/product-reviews) for its reviews.
+- Call [Xiaohongshu (RED) Product Detail](product-detail.md) to look up a recommended product, or [Xiaohongshu (RED) Product Reviews](product-reviews.md) for its reviews.
 
 ### Pricing
 
@@ -328,9 +328,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
-- [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
-- [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail): Returns detailed information for a Xiaohongshu image note.
+- [Xiaohongshu (RED) Creator Hot Inspiration Feed](creator-hot-inspiration-feed.md): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
+- [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Image Note Details](image-note-detail.md): Returns detailed information for a Xiaohongshu image note.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/product-recommendations.json`](../../../../catalog/models/xiaohongshu/app-v2/product-recommendations.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/product-recommendations

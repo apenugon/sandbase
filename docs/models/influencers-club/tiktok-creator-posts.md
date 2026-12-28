@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The url parameter must be a canonical profile link like https://www.tiktok.com/@username; shortened URLs are not supported.
 - Pagination is manual: supply the string from result.next_token into pagination_token on subsequent calls while result.more_available is true.
-- To analyze a specific TikTok post in greater detail instead of listing a creator's feed, use [influencers-club/tiktok-video-details](/apis/influencers-club/tiktok-video-details).
+- To analyze a specific TikTok post in greater detail instead of listing a creator's feed, use [influencers-club/tiktok-video-details](tiktok-video-details.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'url' parameter requires a canonical LinkedIn profile URL (e.g., 'https://www.linkedin.com/in/username/'); shortened links are not supported.
 - Optional attributes like 'twitter_link' or 'youtube_link' can return null if the creator profile does not link external accounts.
-- To retrieve cross-platform profiles discovered in 'creator_has', query [influencers-club/creators-connected-socials](/apis/influencers-club/creators-connected-socials) or platform-specific endpoints like [influencers-club/x-creator-enrich](/apis/influencers-club/x-creator-enrich).
+- To retrieve cross-platform profiles discovered in 'creator_has', query [influencers-club/creators-connected-socials](creators-connected-socials.md) or platform-specific endpoints like [influencers-club/x-creator-enrich](x-creator-enrich.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

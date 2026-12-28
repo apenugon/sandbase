@@ -167,8 +167,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results return 40 experiences per page; pass next_page_token as page_token to fetch subsequent pages.
 - Roblox's ranking algorithm automatically pads weak or low-volume search queries with popular experiences, so searches do not return empty lists.
-- Use the returned universe_id with [Roblox Experience](/apis/roblox/experience) to retrieve detailed game settings, descriptions, and developer information.
-- To view top-ranked experiences across the platform without submitting search terms, use [Roblox Charts](/apis/roblox/charts).
+- Use the returned universe_id with [Roblox Experience](experience.md) to retrieve detailed game settings, descriptions, and developer information.
+- To view top-ranked experiences across the platform without submitting search terms, use [Roblox Charts](charts.md).
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

@@ -236,7 +236,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Requests require either `auction_id` matching pattern `^[a-z]?[0-9]{6,12}$` or a full `url` on auctions.yahoo.co.jp or page.auctions.yahoo.co.jp.
 - Yahoo! Flea Market items (search items with `is_fleamarket_item: true` or z-prefixed IDs) return an `invalid_input` error rather than auction details.
 - Passing a JIS prefecture code in `shipping_prefecture_code` populates the `shipping_fees` object with localized delivery costs.
-- To find auction IDs by keyword or filter, query [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search), or use [yahoo-auctions-jp/seller](/apis/yahoo-auctions-jp/seller) to browse other items by the same seller.
+- To find auction IDs by keyword or filter, query [yahoo-auctions-jp/search](search.md), or use [yahoo-auctions-jp/seller](seller.md) to browse other items by the same seller.
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

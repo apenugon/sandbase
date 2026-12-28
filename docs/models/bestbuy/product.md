@@ -189,8 +189,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The SKU must be formatted as a numeric string between 6 and 8 digits matching the regex pattern ^[0-9]{6,8}$.
 - Timestamps are provided as Unix epoch times in milliseconds.
-- To access individual written customer feedback and ratings, refer to [bestbuy/reviews](/apis/bestbuy/reviews).
-- To inspect local pickup and fulfillment stock for a product, use [bestbuy/availability](/apis/bestbuy/availability).
+- To access individual written customer feedback and ratings, refer to [bestbuy/reviews](reviews.md).
+- To inspect local pickup and fulfillment stock for a product, use [bestbuy/availability](availability.md).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

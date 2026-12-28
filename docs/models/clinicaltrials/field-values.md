@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request parameter fields accepts an array of up to 20 field piece names.
 - Supplying unlisted or mistyped field names will return an invalid_input error.
-- Returned enum names can be used directly as filter values when querying [clinicaltrials/search](/apis/clinicaltrials/search).
+- Returned enum names can be used directly as filter values when querying [clinicaltrials/search](search.md).
 - Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing

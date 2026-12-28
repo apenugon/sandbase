@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Some fields can be `null`. In this response `interest_coverage` is `null`.
 - Set `exchange` to `LSE` for London listings, or use `isin` for a non-US listing. `market` accepts `UK` or `US`.
-- For metrics over several periods, call [Financial Datasets Get Financial Metrics](/apis/financial-datasets/financial-metrics).
-- For the current share price, call [Financial Datasets Get Stock Price Snapshot](/apis/financial-datasets/prices-snapshot).
+- For metrics over several periods, call [Financial Datasets Get Financial Metrics](financial-metrics.md).
+- For the current share price, call [Financial Datasets Get Stock Price Snapshot](prices-snapshot.md).
 
 ### Pricing
 

@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `activity_id` from [Douyin Activity List](/apis/douyin/creator/creator-activity-list).
+- Get `activity_id` from [Douyin Activity List](creator-activity-list.md).
 - `activity_info.challenge_ids[]` holds large numbers, while `topics_ids[]` holds IDs as strings. Treat IDs as strings to avoid rounding.
 - `demo_videos`, `my_publish_videos` and `other_publish_videos` came back as `null` for this activity.
 - `status_code` is `0` in the sample response.
@@ -183,9 +183,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
-- [Douyin Creator Content Courses](/apis/douyin/creator/creator-content-course): Returns content development courses from the Douyin creator platform for a specified category.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
+- [Douyin Creator Content Courses](creator-content-course.md): Returns content development courses from the Douyin creator platform for a specified category.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-activity-detail.json`](../../../../catalog/models/douyin/creator/creator-activity-detail.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-activity-detail

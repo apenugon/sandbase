@@ -96,7 +96,7 @@ The Overture Maps Place API retrieves complete details for a single place record
 
 ### Use cases
 
-- Look up full details for places previously discovered using search endpoints like [overture-maps/places-nearby](/apis/overture-maps/places-nearby).
+- Look up full details for places previously discovered using search endpoints like [overture-maps/places-nearby](places-nearby.md).
 - Verify if an existing place record still exists in the most recent Overture Maps release.
 - Retrieve the geographic coordinates, address, and phone numbers for a specific GERS place ID.
 - Inspect data provenance, update timestamps, and underlying licensing for an individual place entity.
@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The required `id` parameter must be a valid GERS UUID, which can be acquired from spatial endpoints like [overture-maps/places-in-bbox](/apis/overture-maps/places-in-bbox).
+- The required `id` parameter must be a valid GERS UUID, which can be acquired from spatial endpoints like [overture-maps/places-in-bbox](places-in-bbox.md).
 - Attributes without available data, such as `category`, `operating_status`, or `websites`, return as empty arrays or `null`.
 - Each record lists specific attribution and licensing details inside the `sources` array corresponding to the datasets that contributed to the record.
 - Data comes from Overture Maps and is returned as the source publishes it.

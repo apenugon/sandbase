@@ -200,9 +200,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Gemini 4 Carbon](/models/google/gemini-4-carbon): the larger Gemini 4 model Neon is adapted from, for the hardest long-horizon work
-- [Gemini 4 Hydrogen](/models/google/gemini-4-hydrogen): the faster, cheaper Gemini 4 model Google pairs with Neon as a subagent
-- [Gemini 3.8 Flash](/models/google/gemini-3.8-flash): the previous-generation Flash model at a lower price
+- [Gemini 4 Carbon](gemini-4-carbon.md): the larger Gemini 4 model Neon is adapted from, for the hardest long-horizon work
+- [Gemini 4 Hydrogen](gemini-4-hydrogen.md): the faster, cheaper Gemini 4 model Google pairs with Neon as a subagent
+- [Gemini 3.8 Flash](gemini-3.8-flash.md): the previous-generation Flash model at a lower price
 
 ---
 Machine-readable: [`catalog/models/google/gemini-4-neon.json`](../../../catalog/models/google/gemini-4-neon.json) · Store page: https://www.sandbase.ai/model/google/gemini-4-neon

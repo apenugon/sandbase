@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass a product UUID or URL slug in id; to limit results to one size, supply variant_id retrieved from [stockx/get-product](/apis/stockx/get-product).
+- Pass a product UUID or URL slug in id; to limit results to one size, supply variant_id retrieved from [stockx/get-product](get-product.md).
 - Set transaction_type to ASK for listing/sell depth or BID for offer/buy depth.
 - Paginate using the page parameter and continue requesting while next_page is non-null.
 - The country parameter defaults to US (pricing in USD), with GB supported for GBP pricing.

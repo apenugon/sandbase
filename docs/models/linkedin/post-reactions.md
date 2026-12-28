@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy `url` from the post's share link. It can be a `/posts/...-activity-...` link or a `/feed/update/urn:li:activity:...` link.
 - Set `limit` between 1 and 100. The default is 100.
 - `postId` was `null` in this response. Pass `requireFields: ["postId"]` to be served only by a source that returns it. This can raise the price.
-- To read the comments on the same post, call [LinkedIn Post Comments](/apis/linkedin/post-comments).
+- To read the comments on the same post, call [LinkedIn Post Comments](post-comments.md).
 
 ### Pricing
 

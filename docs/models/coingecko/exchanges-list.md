@@ -136,8 +136,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a flat array of objects. This request has no pagination parameters.
 - Pass `status` as `active` or `inactive`. If you leave it out, the API returns `active` exchanges.
-- Pass an `id` to [CoinGecko Exchange Data by ID](/apis/coingecko/exchanges-by-id) for details on one exchange.
-- Call [CoinGecko Exchanges List with Data](/apis/coingecko/exchanges) when you need more than the ID and name.
+- Pass an `id` to [CoinGecko Exchange Data by ID](exchanges-by-id.md) for details on one exchange.
+- Call [CoinGecko Exchanges List with Data](exchanges.md) when you need more than the ID and name.
 
 ### Pricing
 

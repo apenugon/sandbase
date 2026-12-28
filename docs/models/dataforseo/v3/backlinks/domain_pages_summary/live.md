@@ -191,8 +191,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `target` to a bare domain or subdomain, for example `nike.com`.
 - Use `limit` to set how many pages come back. Check `total_count` to see how many pages exist for the target.
-- The response lists items without a page URL field in this sample, so match items to pages with [DataForSEO Backlinks Domain Pages](/apis/dataforseo/v3/backlinks/domain_pages/live) if you need page-level detail.
-- For domain-wide totals, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live).
+- The response lists items without a page URL field in this sample, so match items to pages with [DataForSEO Backlinks Domain Pages](../domain_pages/live.md) if you need page-level detail.
+- For domain-wide totals, call [DataForSEO Backlinks Summary](../summary/live.md).
 
 ### Pricing
 

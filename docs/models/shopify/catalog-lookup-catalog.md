@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Supply between 1 and 50 identifiers or URLs in the product_ids parameter.
-- To obtain valid product identifiers, query [shopify/catalog-search-catalog](/apis/shopify/catalog-search-catalog).
+- To obtain valid product identifiers, query [shopify/catalog-search-catalog](catalog-search-catalog.md).
 - Unmatched or missing items do not fail the request; verify unreturned items using the messages array.
 - Data comes from Shopify and is returned as the source publishes it.
 

@@ -86,11 +86,11 @@ Same call via the path form: `POST /v1/api/coingecko/simple-price` with the body
 
 | name | type | required | description |
 |---|---|---|---|
-| `ids` | string |  | Coins' IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](/reference/coins-list) default `"bitcoin"` |
+| `ids` | string |  | Coins' IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](coins-list.md) default `"bitcoin"` |
 | `names` | string |  | Coins' names, comma-separated if querying more than 1 coin. default `"Bitcoin"` |
 | `symbols` | string |  | Coins' symbols, comma-separated if querying more than 1 coin. default `"btc"` |
 | `precision` | string |  | Decimal places for currency price value one of: `full`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` … |
-| `vs_currencies` | string | yes | Target currency of coins, comma-separated if querying more than 1 currency. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies) default `"usd"` |
+| `vs_currencies` | string | yes | Target currency of coins, comma-separated if querying more than 1 currency. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md) default `"usd"` |
 | `include_tokens` | string |  | For `symbols` lookups, specify `all` to include all matching tokens. Default `top` returns top-ranked tokens by market cap or volume. one of: `top`, `all` |
 | `include_24hr_vol` | boolean |  | Include 24-hour trading volume. Default: false  |
 | `include_market_cap` | boolean |  | Include market capitalization. Default: false  |
@@ -123,8 +123,8 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `vs_currencies` | string | Yes | Target currency of coins, comma-separated if querying more than 1 currency. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies) |
-| `ids` | string | No | Coins' IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](/reference/coins-list) |
+| `vs_currencies` | string | Yes | Target currency of coins, comma-separated if querying more than 1 currency. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md) |
+| `ids` | string | No | Coins' IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](coins-list.md) |
 | `include_24hr_change` | boolean | No | Include 24-hour change percentage. Default: false |
 | `include_24hr_vol` | boolean | No | Include 24-hour trading volume. Default: false |
 | `include_last_updated_at` | boolean | No | Include last updated price time as a UNIX timestamp. Default: false |
@@ -155,10 +155,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get valid coin IDs from [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
-- Get valid `vs_currencies` values from [CoinGecko Supported Currencies List](/apis/coingecko/simple-supported-vs-currencies).
+- Get valid coin IDs from [CoinGecko Coins List (ID Map)](coins-list.md).
+- Get valid `vs_currencies` values from [CoinGecko Supported Currencies List](simple-supported-vs-currencies.md).
 - Set `include_24hr_change`, `include_24hr_vol`, `include_market_cap`, or `include_last_updated_at` to `true` to add extra keys next to each currency value. The sample request did not use them, so the sample response has only the currency value.
-- For contract addresses instead of coin IDs, use [CoinGecko Coin Data by Token Address](/apis/coingecko/coins-contract).
+- For contract addresses instead of coin IDs, use [CoinGecko Coin Data by Token Address](coins-contract.md).
 
 ### Pricing
 

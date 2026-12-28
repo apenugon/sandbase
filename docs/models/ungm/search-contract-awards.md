@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results are paginated at 15 records per page, controlled via the 1-based `page` request parameter.
 - Date filters `award_from` and `award_to` require strings matching the ISO `YYYY-MM-DD` format.
 - Agencies and countries accept either UNGM numeric IDs or standardized names and abbreviations.
-- Pass a record's `contract_award_id` to [ungm/get-contract-award](/apis/ungm/get-contract-award) to retrieve full contract values, UNSPSC codes, and contact details.
+- Pass a record's `contract_award_id` to [ungm/get-contract-award](get-contract-award.md) to retrieve full contract values, UNSPSC codes, and contact details.
 - Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing

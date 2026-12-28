@@ -392,8 +392,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `promotions[].base_info.price` field is `null` in this response. Read the price from `summary_promotions[].base_model.marketing_info.price_desc`.
 - For the next page, send the `extra.search_id` value from the last response as `searchId`, and set `page`. The `has_more` field shows whether more results exist.
-- Use `product_id` from the results with [Douyin Shop Item Details](/apis/douyin/ec/item-detail) or [Douyin Shop Item SKUs](/apis/douyin/ec/item-skus) to get more data on one product.
-- Use `shop_id` with [Douyin Shop Items](/apis/douyin/ec/shop-items) to list other products from the same shop.
+- Use `product_id` from the results with [Douyin Shop Item Details](item-detail.md) or [Douyin Shop Item SKUs](item-skus.md) to get more data on one product.
+- Use `shop_id` with [Douyin Shop Items](shop-items.md) to list other products from the same shop.
 
 ### Pricing
 

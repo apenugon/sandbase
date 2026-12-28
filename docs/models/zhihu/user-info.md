@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `userUrlToken` from a profile link, `zhihu.com/people/{userUrlToken}`, or from the `url_token` field in other Zhihu user results.
 - `gender` is `-1` in this response. Do not assume other values from this one example.
-- Next, call [Zhihu User Articles](/apis/zhihu/user-articles) for this user's articles, or [Zhihu User Followers](/apis/zhihu/user-followers) to list who follows them.
-- [Zhihu Web User Profile](/apis/zhihu/web/user-info) is a separate profile API in the same Zhihu family.
+- Next, call [Zhihu User Articles](user-articles.md) for this user's articles, or [Zhihu User Followers](user-followers.md) to list who follows them.
+- [Zhihu Web User Profile](web/user-info.md) is a separate profile API in the same Zhihu family.
 
 ### Pricing
 

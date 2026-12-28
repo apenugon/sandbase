@@ -188,8 +188,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Omit `end_cursor` on the first request. For the next page, send the `page_info.end_cursor` value from the last response and keep `has_next_page` as your stop check.
 - `count` sets the page size from 1 to 50. The default is 12.
-- `user_id` is the numeric Instagram ID, not the username. Use [Instagram User Info by Username](/apis/instagram/v1/user-info-by-username) to look up the ID from a username.
-- To read a single tagged post in full, use [Instagram Post Details by ID](/apis/instagram/v1/post-by-id).
+- `user_id` is the numeric Instagram ID, not the username. Use [Instagram User Info by Username](user-info-by-username.md) to look up the ID from a username.
+- To read a single tagged post in full, use [Instagram Post Details by ID](post-by-id.md).
 
 ### Pricing
 
@@ -197,9 +197,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/user-tagged-posts.json`](../../../../catalog/models/instagram/v1/user-tagged-posts.json) · Store page: https://www.sandbase.ai/model/instagram/v1/user-tagged-posts

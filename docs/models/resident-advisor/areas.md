@@ -98,7 +98,7 @@ This API resolves cities and regions into Resident Advisor geographic areas. It 
 
 ### Use cases
 
-- Retrieve the numeric area ID required to filter listings in the [resident-advisor/events](/apis/resident-advisor/events) API.
+- Retrieve the numeric area ID required to filter listings in the [resident-advisor/events](events.md) API.
 - Resolve Resident Advisor event URLs like `/events/de/berlin` into structured location metadata.
 - Identify the IANA time zone and currency code associated with a specific city or region.
 - Evaluate local music scene activity using total listed event and venue counts.
@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You can search flexibly using `query`, or perform an exact lookup by specifying both `country_code` and `url_name`.
 - `url_name` cannot be queried alone and requires an accompanying two-letter `country_code`.
-- Use the returned `areas[].id` string as the area filter when querying the [resident-advisor/events](/apis/resident-advisor/events) endpoint.
+- Use the returned `areas[].id` string as the area filter when querying the [resident-advisor/events](events.md) endpoint.
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

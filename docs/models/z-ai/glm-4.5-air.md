@@ -196,8 +196,8 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GLM 5.3 Flash](/models/z-ai/glm-5.3-flash): newer low-cost Z.ai model with vision and 1M context
-- [GLM 5.2](/models/z-ai/glm-5.2): much larger 1M-context flagship for long-horizon coding
+- [GLM 5.3 Flash](glm-5.3-flash.md): newer low-cost Z.ai model with vision and 1M context
+- [GLM 5.2](glm-5.2.md): much larger 1M-context flagship for long-horizon coding
 
 ---
 Machine-readable: [`catalog/models/z-ai/glm-4.5-air.json`](../../../catalog/models/z-ai/glm-4.5-air.json) · Store page: https://www.sandbase.ai/model/z-ai/glm-4.5-air

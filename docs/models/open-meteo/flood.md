@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get coordinates for a place name with [Open-Meteo Geocoding](/apis/open-meteo/geocoding).
+- Get coordinates for a place name with [Open-Meteo Geocoding](geocoding.md).
 - Use `start_date` and `end_date` for a fixed date range, or `past_days` and `forecast_days` for a window around today.
 - Other discharge variables for `daily` include `river_discharge_mean`, `river_discharge_median`, `river_discharge_max`, `river_discharge_min`, `river_discharge_p25` and `river_discharge_p75`.
 - Set `ensemble` to `true` to get all ensemble members instead of the aggregate.

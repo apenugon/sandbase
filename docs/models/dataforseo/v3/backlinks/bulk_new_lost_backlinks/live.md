@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the targets in one `targets` array. This is cheaper in calls than one request per domain.
 - Use `date_from` in `yyyy-mm-dd` format to set the start date. The request above left it out.
-- Each row holds only counts. To see the actual links, call [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live).
-- For new and lost referring domains instead of backlinks, use [DataForSEO Backlinks Bulk New and Lost Referring Domains](/apis/dataforseo/v3/backlinks/bulk_new_lost_referring_domains/live).
+- Each row holds only counts. To see the actual links, call [DataForSEO Backlinks List](../backlinks/live.md).
+- For new and lost referring domains instead of backlinks, use [DataForSEO Backlinks Bulk New and Lost Referring Domains](../bulk_new_lost_referring_domains/live.md).
 
 ### Pricing
 

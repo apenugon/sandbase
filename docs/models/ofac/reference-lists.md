@@ -133,7 +133,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - This endpoint accepts no request parameters and returns the entire reference vocabulary in a single payload without pagination.
-- The values in `programs` can be passed to the filter parameters of [ofac/search](/apis/ofac/search) or matched against program codes returned by [ofac/record](/apis/ofac/record).
+- The values in `programs` can be passed to the filter parameters of [ofac/search](search.md) or matched against program codes returned by [ofac/record](record.md).
 - Both `lists` and `programs` contain distinct string identifiers and are not sorted in a guaranteed order.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 

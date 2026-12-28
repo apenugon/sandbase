@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts 1 to 5 terms in `keywords`; values reflect relative proportion of searches within each location rather than absolute search counts.
 - Valid `resolution` options depend strictly on `geo`: `metro` breakdowns only exist in the US, and unsupported combinations return an `invalid_input` error.
 - If the requested resolution lacks data, the API automatically falls back to a coarser level (e.g., city to metro to region); if all levels lack data, `regions` is empty and `data_status` is `insufficient_volume`.
-- To analyze query trajectory over dates rather than geography, query [firecrawl/trends-interest-over-time](/apis/firecrawl/trends-interest-over-time).
+- To analyze query trajectory over dates rather than geography, query [firecrawl/trends-interest-over-time](trends-interest-over-time.md).
 - Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing

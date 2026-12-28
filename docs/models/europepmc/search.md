@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Malformed search queries do not return API error statuses; instead, Europe PMC returns zero hits, with the processed query reflected in `europepmc_query`.
 - To page through results, pass the string from `next_cursor` into the `cursor` request parameter alongside the original query parameters.
-- Articles flagged with `full_text: "available"` can be fetched in full text via [europepmc/full-text](/apis/europepmc/full-text), while detailed metadata and text-mined entities can be retrieved using [europepmc/get](/apis/europepmc/get) and [europepmc/annotations](/apis/europepmc/annotations).
+- Articles flagged with `full_text: "available"` can be fetched in full text via [europepmc/full-text](full-text.md), while detailed metadata and text-mined entities can be retrieved using [europepmc/get](get.md) and [europepmc/annotations](annotations.md).
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

@@ -142,8 +142,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `user` is a wallet address in `0x` hex format.
 - `condition` takes up to 20 distinct `condition_id` values separated by commas. Leave it out to value the full portfolio.
-- To see which positions make up the value, call [Polymarket Wallet Positions](/apis/polymarket/positions).
-- To find `condition_id` values for markets, call [Polymarket List markets](/apis/polymarket/markets).
+- To see which positions make up the value, call [Polymarket Wallet Positions](positions.md).
+- To find `condition_id` values for markets, call [Polymarket List markets](markets.md).
 
 ### Pricing
 

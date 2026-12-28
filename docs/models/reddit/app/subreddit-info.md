@@ -182,8 +182,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `subreddit_name` without the `r/` prefix. The default value is `pics`.
 - Set `need_format` to `true` to have the returned data cleaned and formatted.
-- The `id` value starts with `t5_`. Use it with APIs that take a subreddit ID, such as [Reddit Community Highlights](/apis/reddit/app/community-highlights) or [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted).
-- To read the posts in a subreddit, call [Reddit Subreddit Feed](/apis/reddit/app/subreddit-feed).
+- The `id` value starts with `t5_`. Use it with APIs that take a subreddit ID, such as [Reddit Community Highlights](community-highlights.md) or [Reddit Subreddit Mute Status](check-subreddit-muted.md).
+- To read the posts in a subreddit, call [Reddit Subreddit Feed](subreddit-feed.md).
 
 ### Pricing
 
@@ -191,9 +191,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/subreddit-info.json`](../../../../catalog/models/reddit/app/subreddit-info.json) · Store page: https://www.sandbase.ai/model/reddit/app/subreddit-info

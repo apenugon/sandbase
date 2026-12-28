@@ -186,8 +186,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `slug` from the `ycdc_url` of a search result, or from [Y Combinator Search Companies](/apis/ycombinator/search-companies). The slug is the last part of the URL, such as `airbnb`.
-- Each founder has a numeric `user_id`. Use it to look up more about that person with [Y Combinator Person Detail](/apis/ycombinator/person-detail).
+- Get the `slug` from the `ycdc_url` of a search result, or from [Y Combinator Search Companies](search-companies.md). The slug is the last part of the URL, such as `airbnb`.
+- Each founder has a numeric `user_id`. Use it to look up more about that person with [Y Combinator Person Detail](person-detail.md).
 - Image URLs for logos, avatars and photos are signed links, so they carry query parameters.
 
 ### Pricing

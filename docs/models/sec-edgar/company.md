@@ -197,7 +197,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require at least one identifier (`cik`, `ticker`, or `name`); when providing `cik`, leading zeros are optional.
 - The `ticker` parameter accepts standard punctuation formats, supporting both hyphenated and dotted variations like 'BRK-B' or 'BRK.B'.
-- Use the resolved `cik` from this endpoint to query downstream filing history via [sec-edgar/filings](/apis/sec-edgar/filings) or [sec-edgar/filing](/apis/sec-edgar/filing).
+- Use the resolved `cik` from this endpoint to query downstream filing history via [sec-edgar/filings](filings.md) or [sec-edgar/filing](filing.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

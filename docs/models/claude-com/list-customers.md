@@ -102,7 +102,7 @@ This API retrieves customer case studies published on claude.com, ordered from n
 - Find case studies detailing how financial services firms implement Claude.
 - Identify customers using specific tools like Claude Code or the Claude Platform.
 - Filter customer implementations by company size or geographic region.
-- Collect story URLs to fetch full case study articles using the [claude-com/get-page](/apis/claude-com/get-page) endpoint.
+- Collect story URLs to fetch full case study articles using the [claude-com/get-page](get-page.md) endpoint.
 
 ### Request
 
@@ -230,7 +230,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Filters such as `industry`, `product`, `partner`, and `region` accept either human-readable names or their canonical slugs as defined in the `facets` object.
 - Pagination uses `limit` (between 1 and 300, default 25) and `offset` (default 0).
-- Use the full story link found in `results[].url` with [claude-com/get-page](/apis/claude-com/get-page) to retrieve the complete case study text.
+- Use the full story link found in `results[].url` with [claude-com/get-page](get-page.md) to retrieve the complete case study text.
 - Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing

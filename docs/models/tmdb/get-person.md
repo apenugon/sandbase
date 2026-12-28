@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass either person_id as an integer or url as a string; only one parameter is required per request.
 - Fields such as deathday, homepage, or credits[].year return null when the data is absent or unavailable.
-- To look up a person's ID by name, use [tmdb/search](/apis/tmdb/search).
-- To retrieve full metadata for any credit listed in the response, query [tmdb/get-title](/apis/tmdb/get-title) using the credit's tmdb_id.
+- To look up a person's ID by name, use [tmdb/search](search.md).
+- To retrieve full metadata for any credit listed in the response, query [tmdb/get-title](get-title.md) using the credit's tmdb_id.
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

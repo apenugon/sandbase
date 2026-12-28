@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `chart_type` as `hot`, `trending` or `original`. The default is `hot`.
 - For the next page, send the returned `cursor` as the new `cursor` value while `has_more` is not `0`.
 - `aweme_list` and `material_list` were empty in this response. The track data is in `music_list`.
-- To get full details for one track, call [Douyin Music Details](/apis/douyin/app-v3/music-detail). To list videos that use a track, call [Douyin Music Video List](/apis/douyin/app-v3/music-video-list).
+- To get full details for one track, call [Douyin Music Details](music-detail.md). To list videos that use a track, call [Douyin Music Video List](music-video-list.md).
 
 ### Pricing
 
@@ -191,9 +191,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/music-hot-search-list.json`](../../../../catalog/models/douyin/app-v3/music-hot-search-list.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/music-hot-search-list

@@ -175,8 +175,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Unquoted search words match loosely against posting titles and descriptions; enclose multi-word roles in double quotes (e.g., "Data Engineer") for exact phrase matching.
 - The endpoint does not support pagination beyond the first 100 newest results; check `truncated` to determine if additional matches exist.
-- To resolve a company name into a valid identifier, use [smartrecruiters/find-companies](/apis/smartrecruiters/find-companies).
-- For the complete opening history of a single employer, use [smartrecruiters/list-company-jobs](/apis/smartrecruiters/list-company-jobs), or retrieve full job descriptions via [smartrecruiters/get-job](/apis/smartrecruiters/get-job).
+- To resolve a company name into a valid identifier, use [smartrecruiters/find-companies](find-companies.md).
+- For the complete opening history of a single employer, use [smartrecruiters/list-company-jobs](list-company-jobs.md), or retrieve full job descriptions via [smartrecruiters/get-job](get-job.md).
 - Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing

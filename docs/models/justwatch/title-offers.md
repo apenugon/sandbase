@@ -210,7 +210,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Direct lookup by `imdb_id` or `tmdb_id` requires providing the `query` parameter containing the title text to verify the match against search results.
 - Setting `all_variants` to `false` returns only the highest quality stream per provider and monetization type, while `true` lists every available resolution tier.
-- To resolve unknown title IDs before requesting offers, find titles using [justwatch/search-titles](/apis/justwatch/search-titles) or retrieve full catalog metadata using [justwatch/title-detail](/apis/justwatch/title-detail).
+- To resolve unknown title IDs before requesting offers, find titles using [justwatch/search-titles](search-titles.md) or retrieve full catalog metadata using [justwatch/title-detail](title-detail.md).
 - Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing

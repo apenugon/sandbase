@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `screen_name` from the profile URL. In `https://twitter.com/NASA`, it is `NASA`.
 - If you send `rest_id`, the API ignores `screen_name`. `rest_id` is an integer such as `44196397`.
 - To get the next page, pass the `next_cursor` value from the last response as `cursor`.
-- For the account's own posts, call [Twitter (X) User Posts](/apis/twitter/web/user-post-tweet). For one post, call [Twitter Tweet Detail](/apis/twitter/web/tweet-detail).
+- For the account's own posts, call [Twitter (X) User Posts](user-post-tweet.md). For one post, call [Twitter Tweet Detail](tweet-detail.md).
 
 ### Pricing
 
@@ -204,9 +204,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Twitter (X) Latest Tweet Comments](/apis/twitter/web/latest-post-comments): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
-- [Twitter (X) Tweet Comments](/apis/twitter/web/post-comments): Returns comment threads and replies under a specified tweet.
-- [Twitter (X) Retweet User List](/apis/twitter/web/retweet-user-list): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
+- [Twitter (X) Latest Tweet Comments](latest-post-comments.md): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
+- [Twitter (X) Tweet Comments](post-comments.md): Returns comment threads and replies under a specified tweet.
+- [Twitter (X) Retweet User List](retweet-user-list.md): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
 
 ---
 Machine-readable: [`catalog/models/twitter/web/user-media.json`](../../../../catalog/models/twitter/web/user-media.json) · Store page: https://www.sandbase.ai/model/twitter/web/user-media

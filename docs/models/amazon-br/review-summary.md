@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests accept either a 10-character 'asin' or a full 'url' pointing to an Amazon.com.br product page under /dp/ or /gp/product/.
 - This endpoint extracts only the top reviews present on the main product page sample; paginated review archives are not retrieved.
-- For broader catalog information or listing details beyond reviews, query [amazon-br/product](/apis/amazon-br/product).
+- For broader catalog information or listing details beyond reviews, query [amazon-br/product](product.md).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

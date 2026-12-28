@@ -179,8 +179,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `state_code` as a two-letter US state code such as `WA`. DC is also supported.
 - The changes are numeric differences, not percentages. Positive values mean prices rose and negative values mean they fell.
-- For the current price levels, call [AAA State Gas Prices](/apis/aaa/state-gas-prices).
-- For metro-level changes, call [AAA Price Change By Metro](/apis/aaa/price-change-by-metro).
+- For the current price levels, call [AAA State Gas Prices](state-gas-prices.md).
+- For metro-level changes, call [AAA Price Change By Metro](price-change-by-metro.md).
 
 ### Pricing
 

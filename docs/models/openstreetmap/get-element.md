@@ -100,10 +100,10 @@ The OpenStreetMap Get Element API returns metadata, coordinates, tags, and membe
 
 ### Use cases
 
-- Retrieve complete metadata and coordinate details for an element ID found using [openstreetmap/geocode](/apis/openstreetmap/geocode).
+- Retrieve complete metadata and coordinate details for an element ID found using [openstreetmap/geocode](geocode.md).
 - Fetch all member nodes of a way using the `full` flag to reconstruct its polyline geometry.
 - Inspect current key-value tags and user attribution for a known landmark or boundary relation.
-- Check the latest changeset and edit timestamp for a specific element retrieved from [openstreetmap/map-bbox](/apis/openstreetmap/map-bbox).
+- Check the latest changeset and edit timestamp for a specific element retrieved from [openstreetmap/map-bbox](map-bbox.md).
 
 ### Request
 
@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `full` parameter cannot be set to true when requesting `node` elements; it is only valid for `way` and `relation` types.
 - When `full` is set to true on a way or relation, member nodes and ways are returned in the `related` array instead of the main `element` object.
-- To inspect the complete edit log and previous versions of an element instead of just the latest state, use [openstreetmap/element-history](/apis/openstreetmap/element-history).
+- To inspect the complete edit log and previous versions of an element instead of just the latest state, use [openstreetmap/element-history](element-history.md).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

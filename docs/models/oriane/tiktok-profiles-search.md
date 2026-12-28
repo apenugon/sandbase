@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The handle search performs an exact, case-insensitive match returning at most one profile, and requires offset to be set to 0.
 - Results reflect pre-indexed data; searches that yield zero matches do not trigger background ingestion or index updates.
 - Pagination is controlled using limit (maximum of 100, default 10) and offset for displayName or bio queries.
-- For direct account fetches without keyword matching, use [oriane/tiktok-profile-lookup](/apis/oriane/tiktok-profile-lookup), or find content using [oriane/tiktok-posts-search](/apis/oriane/tiktok-posts-search).
+- For direct account fetches without keyword matching, use [oriane/tiktok-profile-lookup](tiktok-profile-lookup.md), or find content using [oriane/tiktok-posts-search](tiktok-posts-search.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

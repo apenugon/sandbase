@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Query an EU act using either a `celex` identifier (such as 32019L1937) or a combination of `type`, `year`, and `number`.
 - Directives produce transposition records, whereas querying EU regulations returns an explanatory notice in `warnings` as they are directly applicable without national transposition.
 - Results are paginated using `limit` and `offset` parameters, with `next_offset` indicating if more records are available.
-- To view the parent European act details or full text, use [eur-lex/law-act](/apis/eur-lex/law-act) or [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
+- To view the parent European act details or full text, use [eur-lex/law-act](law-act.md) or [eur-lex/law-act-text](law-act-text.md).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

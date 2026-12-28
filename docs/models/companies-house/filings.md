@@ -189,8 +189,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The company_number must be an eight-character string matching ^[A-Z0-9]{8}$, preserving any leading zeros and prefixes.
 - Pagination is controlled using the page parameter, and pagination details include next_page and next_url to fetch subsequent batches.
-- To retrieve raw filing metadata or alternate document formats by transaction, use [companies-house/filing-document](/apis/companies-house/filing-document).
-- Basic corporate profile details can be cross-referenced via [companies-house/company](/apis/companies-house/company).
+- To retrieve raw filing metadata or alternate document formats by transaction, use [companies-house/filing-document](filing-document.md).
+- Basic corporate profile details can be cross-referenced via [companies-house/company](company.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

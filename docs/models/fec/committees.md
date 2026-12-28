@@ -216,8 +216,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is 1-based using `page` and `per_page` (maximum 100); subsequent pages can be fetched using the value returned in `next_page`.
 - Election cycles are identified by their even-numbered ending year (e.g., 2024 covers the 2023–2024 cycle).
-- Candidate IDs passed in `candidate_id` must match standard FEC formats, such as those returned by the [fec/candidates](/apis/fec/candidates) API.
-- To view aggregate financial receipts and spending for a retrieved committee, query [fec/committee-totals](/apis/fec/committee-totals) using the `committee_id`.
+- Candidate IDs passed in `candidate_id` must match standard FEC formats, such as those returned by the [fec/candidates](candidates.md) API.
+- To view aggregate financial receipts and spending for a retrieved committee, query [fec/committee-totals](committee-totals.md) using the `committee_id`.
 - Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing

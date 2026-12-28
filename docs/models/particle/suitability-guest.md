@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The required `id` parameter accepts a human-readable person slug (for example, `ryan-day`), a knowledge-graph slug, or an encoded person identifier.
 - Data reflects the aggregate content profiles of the host shows rather than direct safety ratings of the individual guest.
-- To retrieve specific episodes or appearances by the guest, use [particle/people-guest-appearances](/apis/particle/people-guest-appearances) or inspect host shows via [particle/suitability-show](/apis/particle/suitability-show).
+- To retrieve specific episodes or appearances by the guest, use [particle/people-guest-appearances](people-guest-appearances.md) or inspect host shows via [particle/suitability-show](suitability-show.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

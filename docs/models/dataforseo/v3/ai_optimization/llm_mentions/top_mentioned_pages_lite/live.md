@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the keyword or domain in `target`, for example `[{"keyword": "running shoes"}]`. Use `limit` to cap the number of rows.
 - Set `platform` to `google` or `chat_gpt` to limit results to one platform. Omit it to get both.
 - `aggregated_metrics` is `null` in this response, so use `items[]` for the data.
-- For the version of this data with more detail per page, call [DataForSEO LLM Mentions Top Pages](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages/live). For domain-level counts, call [DataForSEO LLM Mentions Top Domains Lite](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains_lite/live).
+- For the version of this data with more detail per page, call [DataForSEO LLM Mentions Top Pages](../top_mentioned_pages/live.md). For domain-level counts, call [DataForSEO LLM Mentions Top Domains Lite](../top_mentioned_domains_lite/live.md).
 
 ### Pricing
 

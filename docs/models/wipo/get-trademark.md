@@ -247,7 +247,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Obtain ST.13 identifiers by querying [wipo/search-trademarks](/apis/wipo/search-trademarks).
+- Obtain ST.13 identifiers by querying [wipo/search-trademarks](search-trademarks.md).
 - The `st13` parameter requires an uppercase two-letter country or office code followed by 8 to 30 alphanumeric characters.
 - Addresses may return null values for text fields with `rasterized_only` set to true when the filing office stores them solely as images.
 - The `lang` parameter controls label localization, but original brand names and classification descriptions remain in their source languages.

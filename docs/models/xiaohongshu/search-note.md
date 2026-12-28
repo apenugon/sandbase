@@ -206,8 +206,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `page` starting at 1 and increase it by 1 while keeping `keyword`, `sort`, `noteType` and `noteTime` the same.
 - The `noteTime` filter can return notes published outside the chosen range, so check the `publish_time` tag in each item.
-- The note ID is the 24-character hex string inside `mix_track_id`, between `NOTE__` and the next `__`. Pass it to [Xiaohongshu Note Details](/apis/xiaohongshu/note-detail) or [Xiaohongshu Note Comments](/apis/xiaohongshu/note-comment).
-- For a similar search with a different response layout, see [Xiaohongshu (RED) Note Search](/apis/xiaohongshu/app-v2/search-notes).
+- The note ID is the 24-character hex string inside `mix_track_id`, between `NOTE__` and the next `__`. Pass it to [Xiaohongshu Note Details](note-detail.md) or [Xiaohongshu Note Comments](note-comment.md).
+- For a similar search with a different response layout, see [Xiaohongshu (RED) Note Search](app-v2/search-notes.md).
 
 ### Pricing
 

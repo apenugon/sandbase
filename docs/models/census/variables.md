@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is controlled using `page_size` and the opaque `cursor` parameter; `next_cursor` will be null when all records have been read.
 - When `group` is omitted, `query` searches against table group titles and descriptions, returning the first 5 matching groups.
-- Discover valid dataset paths and available survey years using the [census/datasets](/apis/census/datasets) API before looking up variables.
+- Discover valid dataset paths and available survey years using the [census/datasets](datasets.md) API before looking up variables.
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

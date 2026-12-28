@@ -278,7 +278,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The videos are in `data`. The top-level `aweme_list` is `null`.
 - For the first page, leave `cursor` at `0`. For the next page, send the response `cursor` and `backtrace`, and send `data[].log_data.search_id` as `search_id`.
 - `sort_type`, `content_type`, `publish_time` and `filter_duration` are strings and default to `"0"`.
-- To search other Douyin result types or compare video results, try [Douyin Video Search](/apis/douyin/search/video-search-v2) or [Douyin General Search](/apis/douyin/search/general-search-v1). To get keyword ideas first, call [Douyin Search Suggestions](/apis/douyin/search/search-suggest).
+- To search other Douyin result types or compare video results, try [Douyin Video Search](video-search-v2.md) or [Douyin General Search](general-search-v1.md). To get keyword ideas first, call [Douyin Search Suggestions](search-suggest.md).
 
 ### Pricing
 
@@ -286,9 +286,9 @@ $0.015 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin General Search](/apis/douyin/search/general-search-v1): Search Douyin (Chinese TikTok) from the app's general search tab and get videos with descriptions, authors and play, like, comment and share counts.
-- [Douyin Search Suggestions](/apis/douyin/search/search-suggest): Get Douyin search autocomplete suggestions for a keyword: the related queries users see while typing in the Douyin app.
-- [Douyin Video Search](/apis/douyin/search/video-search-v2): Search Douyin videos by keyword and get descriptions, authors and play, like, comment and share counts.
+- [Douyin General Search](general-search-v1.md): Search Douyin (Chinese TikTok) from the app's general search tab and get videos with descriptions, authors and play, like, comment and share counts.
+- [Douyin Search Suggestions](search-suggest.md): Get Douyin search autocomplete suggestions for a keyword: the related queries users see while typing in the Douyin app.
+- [Douyin Video Search](video-search-v2.md): Search Douyin videos by keyword and get descriptions, authors and play, like, comment and share counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/video-search-v1.json`](../../../../catalog/models/douyin/search/video-search-v1.json) · Store page: https://www.sandbase.ai/model/douyin/search/video-search-v1

@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Omitting the query parameter returns all provinces and cities without pagination.
 - The query parameter performs a case-insensitive prefix and substring match against Chinese names, pinyin, English names, and numeric adcode prefixes.
 - Coordinate pairs use the GCJ-02 datum standard for mainland China.
-- Obtained adcodes can be passed directly into [amap/weather](/apis/amap/weather) and [amap/suggest-places](/apis/amap/suggest-places) to restrict query boundaries.
+- Obtained adcodes can be passed directly into [amap/weather](weather.md) and [amap/suggest-places](suggest-places.md) to restrict query boundaries.
 - Data comes from AMap and is returned as the source publishes it.
 
 ### Pricing

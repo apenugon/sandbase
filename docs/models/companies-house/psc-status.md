@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint accepts an empty JSON request body and requires no path or query parameters.
 - The API supplies file URLs and HTTP validators for bulk files but does not stream the full multi-gigabyte archive files directly.
-- For live, company-specific ownership queries rather than bulk dumps, use the [companies-house/persons-with-significant-control](/apis/companies-house/persons-with-significant-control) API.
+- For live, company-specific ownership queries rather than bulk dumps, use the [companies-house/persons-with-significant-control](persons-with-significant-control.md) API.
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

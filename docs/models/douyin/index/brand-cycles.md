@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Write `start_date` and `end_date` as YYYYMMDD, for example `20260406`.
 - `app_name` accepts `aweme` or `toutiao`. It defaults to `aweme`.
 - The sample request for `华为` from `20260406` to `20260412` returned only `BaseResp` with `StatusCode` `-1`. Check this field before you read any data.
-- Use [Douyin Brand Search Suggestions](/apis/douyin/index/brand-suggest) to find a brand name to pass as `brand_name`.
+- Use [Douyin Brand Search Suggestions](brand-suggest.md) to find a brand name to pass as `brand_name`.
 
 ### Pricing
 
@@ -160,9 +160,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Hot Videos Time Scope](/apis/douyin/index/brand-hot-videos-time-scope): Returns the queryable time scope for Douyin brand hot videos.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Hot Videos Time Scope](brand-hot-videos-time-scope.md): Returns the queryable time scope for Douyin brand hot videos.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/brand-cycles.json`](../../../../catalog/models/douyin/index/brand-cycles.json) · Store page: https://www.sandbase.ai/model/douyin/index/brand-cycles

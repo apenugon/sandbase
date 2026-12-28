@@ -102,7 +102,7 @@ This API retrieves full study records from ClinicalTrials.gov by study identifie
 - Extract eligibility criteria and study arm interventions for clinical trial patient-matching algorithms.
 - Map trial site coordinates and institutional affiliations to analyze geographic study distribution.
 - Track regulatory submission timelines, DMC oversight, and completion dates for competitive pipeline intelligence.
-- Retrieve full study protocols and outcome measures from a previously obtained NCT ID discovered via [clinicaltrials/search](/apis/clinicaltrials/search).
+- Retrieve full study protocols and outcome measures from a previously obtained NCT ID discovered via [clinicaltrials/search](search.md).
 
 ### Request
 
@@ -382,7 +382,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The parameters `nct_id` (pattern `^[Nn][Cc][Tt][0-9]{8}$`) and `url` (pattern `^https?://`) are mutually exclusive; exactly one must be provided.
 - By default, `resultsSection` data is excluded to minimize payload size; set `include_results` to true or include `ResultsSection` in `fields` to retrieve posted trial outcomes.
 - Use the `fields` array to request specific modules (such as `StatusModule` or `EligibilityModule`) to reduce response latency and payload weight.
-- To look up valid section and module names for the `fields` filter, use [clinicaltrials/field-values](/apis/clinicaltrials/field-values).
+- To look up valid section and module names for the `fields` filter, use [clinicaltrials/field-values](field-values.md).
 - Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing

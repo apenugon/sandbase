@@ -220,7 +220,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Separate tweet IDs with commas and no extra text, for example `1585341984679469056,1846987139428634858`.
 - Tweet IDs are numeric strings. The ID is the last part of a tweet URL.
 - The response has no pagination parameters. Each call returns the tweets for the IDs you send.
-- To read replies or quotes of a tweet, call [Post Comments](/apis/twitter/post-comments) or [Tweet Quotes](/apis/twitter/tweet-quotes).
+- To read replies or quotes of a tweet, call [Post Comments](post-comments.md) or [Tweet Quotes](tweet-quotes.md).
 
 ### Pricing
 

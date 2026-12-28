@@ -181,9 +181,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Provide either a complete BBB profile `url` or pair the 4-digit `bbb_id` with `business_id`, which can be retrieved using [bbb/search](/apis/bbb/search).
+- Provide either a complete BBB profile `url` or pair the 4-digit `bbb_id` with `business_id`, which can be retrieved using [bbb/search](search.md).
 - Pagination is handled via the `page` parameter from 1 to 100, returning 10 reviews per page ordered by newest first.
-- To retrieve formal customer disputes rather than star-rated reviews, use [bbb/complaints](/apis/bbb/complaints).
+- To retrieve formal customer disputes rather than star-rated reviews, use [bbb/complaints](complaints.md).
 - Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing

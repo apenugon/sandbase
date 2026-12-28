@@ -201,7 +201,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, leave `offset` empty. For each next page, pass the `next_offset` value from the previous response as `offset`.
 - Set `itemShowType` to `ARTICLE`, `VIDEO`, `AUDIO`, or `IMAGE` to pick the content tab. It defaults to `ARTICLE`.
 - Keep paging until `is_end` is not `0`.
-- To read the full text of a post, pass its `contentUrl` to [WeChat MP Article Detail](/apis/wechat-mp/article-detail). For account details, use [WeChat MP Account Basic Info](/apis/wechat-mp/account-basic-info).
+- To read the full text of a post, pass its `contentUrl` to [WeChat MP Article Detail](article-detail.md). For account details, use [WeChat MP Account Basic Info](account-basic-info.md).
 
 ### Pricing
 

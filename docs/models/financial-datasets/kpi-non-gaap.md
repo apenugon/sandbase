@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `limit` is the total number of periods across all pages. Each page holds up to 10 records, linked by `next_page_url`.
 - To get the next page, pass the cursor from `next_page_url` as `cursor`. All other parameters are then ignored.
 - Use `metric_name` to filter to one metric, and `period` set to `quarterly` or `annual` to choose the period type. `period` defaults to `quarterly`.
-- For GAAP figures, call [Financial Datasets Get Income Statements](/apis/financial-datasets/financials-income-statements).
+- For GAAP figures, call [Financial Datasets Get Income Statements](financials-income-statements.md).
 
 ### Pricing
 

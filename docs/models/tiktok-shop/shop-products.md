@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the store URL from the TikTok Shop store page. It ends with the store name and a numeric ID, which matches `sellerId` in the products.
 - When `data.hasMore` is `true`, pass `data.nextCursor` as `cursor` in the next request to get the next page.
 - `sortBy` accepts `top` (default) or `new_releases`.
-- To get details for one product, pass its `productId` or `url` to [TikTok Shop Product](/apis/tiktok-shop/product), or read its reviews with [TikTok Shop Product Reviews](/apis/tiktok-shop/product-reviews).
+- To get details for one product, pass its `productId` or `url` to [TikTok Shop Product](product.md), or read its reviews with [TikTok Shop Product Reviews](product-reviews.md).
 
 ### Pricing
 

@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the returned `id` values with endpoints like [coinbase-exchange/get-ticker](/apis/coinbase-exchange/get-ticker) or [coinbase-exchange/get-order-book](/apis/coinbase-exchange/get-order-book).
+- Use the returned `id` values with endpoints like [coinbase-exchange/get-ticker](get-ticker.md) or [coinbase-exchange/get-order-book](get-order-book.md).
 - Pagination uses `limit` and `offset`; supply the `next_offset` value from the response to fetch subsequent pages.
 - Set the `status` filter parameter to `all` to include inactive and delisted markets in the output.
 - Data comes from Coinbase Exchange and is returned as the source publishes it.

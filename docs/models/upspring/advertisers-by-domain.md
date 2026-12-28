@@ -104,7 +104,7 @@ The Upspring Advertisers by Domain API resolves a company's web domain into an a
 - Look up competitive advertising scale tiers and metrics using only a target company's homepage URL.
 - Retrieve an advertiser's newest creative ad assets alongside domain-level performance ratings.
 - Evaluate country-specific advertiser grades and ranks by supplying an ISO country code.
-- Check whether an advertiser profile exists prior to requesting full analytics via [upspring/advertisers-brief](/apis/upspring/advertisers-brief).
+- Check whether an advertiser profile exists prior to requesting full analytics via [upspring/advertisers-brief](advertisers-brief.md).
 
 ### Request
 
@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The input `domain` is automatically normalized to the root domain, stripping subdirectories and protocol prefixes.
 - Domains not recognized by the system return a status of `unavailable` rather than a 404 HTTP error.
 - Setting `sync` to `false` causes immediate returns with a `pending` status and a `refetch_after` polling interval instead of waiting for live resolution.
-- Detailed advertiser metrics match the schema provided by [upspring/advertisers-brief](/apis/upspring/advertisers-brief).
+- Detailed advertiser metrics match the schema provided by [upspring/advertisers-brief](advertisers-brief.md).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

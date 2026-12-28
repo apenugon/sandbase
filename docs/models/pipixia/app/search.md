@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `search_type` to `1` (mixed results), `8` (hot), `9` (fresh), `2` (video), `3` (photo), `4` (user) or `5` (hashtag). The default is `1`.
 - For the next page, pass the `offset` value from the previous response. The first page uses `0`.
 - Many fields in each cell are `null`. Only the object that matches `cell_type` is filled.
-- To get full data for a result, call [Pipixia Post Detail](/apis/pipixia/app/post-detail), [Pipixia User Information](/apis/pipixia/app/user-info) or [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail).
+- To get full data for a result, call [Pipixia Post Detail](post-detail.md), [Pipixia User Information](user-info.md) or [Pipixia Hashtag Details](hashtag-detail.md).
 
 ### Pricing
 
@@ -192,9 +192,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hot Search](/apis/pipixia/app/hot-search-board-list): Get the Pipixia hot search boards: trending posts with daily likes and top comments.
-- [Get hashtag detail](/apis/pipixia/app/hashtag-detail): Get hashtag detail data.
-- [Get hashtag post list](/apis/pipixia/app/hashtag-post-list): Get hashtag post list data.
+- [Pipixia Hot Search](hot-search-board-list.md): Get the Pipixia hot search boards: trending posts with daily likes and top comments.
+- [Get hashtag detail](hashtag-detail.md): Get hashtag detail data.
+- [Get hashtag post list](hashtag-post-list.md): Get hashtag post list data.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/search.json`](../../../../catalog/models/pipixia/app/search.json) · Store page: https://www.sandbase.ai/model/pipixia/app/search

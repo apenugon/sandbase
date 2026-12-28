@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the handle from the profile URL, for example `DevinNunes` from `truthsocial.com/@DevinNunes`. Leave out the @.
 - Check `found` first. A handle that matches no account still returns a successful response with `found: false`.
-- To read what the account has posted, call [Truth Social User Posts](/apis/truth-social/user-posts). To look at a single post, call [Truth Social Post](/apis/truth-social/post).
+- To read what the account has posted, call [Truth Social User Posts](user-posts.md). To look at a single post, call [Truth Social Post](post.md).
 
 ### Pricing
 

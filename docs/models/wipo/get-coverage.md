@@ -141,7 +141,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body and query string must be empty.
 - Dates are formatted as ISO 8601 calendar dates (YYYY-MM-DD).
-- The two-letter office codes returned in offices[].office can be used to restrict searches in [wipo/search-trademarks](/apis/wipo/search-trademarks).
+- The two-letter office codes returned in offices[].office can be used to restrict searches in [wipo/search-trademarks](search-trademarks.md).
 - Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing

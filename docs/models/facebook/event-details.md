@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass either `id` or `url`. The `id` is the number at the end of an event URL, such as `4045709448982422` in `https://www.facebook.com/events/4045709448982422/`.
 - In the sample response, `startTime` and `endTime` are empty strings. Use `startTimestamp` for the start time.
-- Use `hosts[].id` or `creatorId` to look up the host with [Facebook Profile](/apis/facebook/profile).
-- To list more events from a host page, call [Facebook Page Events](/apis/facebook/profile-events).
+- Use `hosts[].id` or `creatorId` to look up the host with [Facebook Profile](profile.md).
+- To list more events from a host page, call [Facebook Page Events](profile-events.md).
 
 ### Pricing
 

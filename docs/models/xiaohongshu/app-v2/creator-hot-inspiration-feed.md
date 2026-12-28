@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `cursor` empty on the first call. For later pages, send the `data.cursor` value from the previous response, such as `1` or `2`.
 - Check `data.end_flag` to see whether the feed has ended.
 - `deeplink` values only work inside the Xiaohongshu app. Decode the `attach` parameter to read the topic text.
-- For a different set of suggested topics, call [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed).
+- For a different set of suggested topics, call [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md).
 
 ### Pricing
 
@@ -173,9 +173,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
-- [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail): Returns detailed information for a Xiaohongshu image note.
-- [Xiaohongshu (RED) Note Comments](/apis/xiaohongshu/app-v2/note-comments): Get the comments on a Xiaohongshu note: comment text, time, likes, reply counts and location, with sorting and cursor pagination.
+- [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Image Note Details](image-note-detail.md): Returns detailed information for a Xiaohongshu image note.
+- [Xiaohongshu (RED) Note Comments](note-comments.md): Get the comments on a Xiaohongshu note: comment text, time, likes, reply counts and location, with sorting and cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/creator-hot-inspiration-feed.json`](../../../../catalog/models/xiaohongshu/app-v2/creator-hot-inspiration-feed.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/creator-hot-inspiration-feed

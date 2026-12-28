@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The API accepts a prefix string in the term parameter and caps results to 20 items per request.
-- Use the returned locations[].id value as the location filter in [kickstarter/search-projects](/apis/kickstarter/search-projects).
+- Use the returned locations[].id value as the location filter in [kickstarter/search-projects](search-projects.md).
 - When no places match the queried term, locations returns an empty array and total_hits is 0.
 - Data comes from Kickstarter and is returned as the source publishes it.
 

@@ -214,7 +214,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results are paginated up to a hard maximum of 1,000 accessible records, calculated as page multiplied by per_page.
 - Queries accept GitHub search qualifiers like language:, stars:, org:, topic:, and created:.
 - Unauthenticated requests are limited to 10 requests per minute per IP address.
-- To search for GitHub user accounts instead of repositories, use [github/search-users](/apis/github/search-users).
+- To search for GitHub user accounts instead of repositories, use [github/search-users](search-users.md).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

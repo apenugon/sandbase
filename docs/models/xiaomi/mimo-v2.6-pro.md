@@ -198,9 +198,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [MiMo-V2.6-Flash](/models/xiaomi/mimo-v2.6-flash): the efficiency tier of the same series: 309B total and 15B active parameters, at a lower price
-- [Kimi K3](/models/moonshotai/kimi-k3): the open-weight model Xiaomi names as the one MiMo-V2.6-Pro overtakes on the Artificial Analysis index
-- [Qwen3.8 Max](/models/alibaba/qwen3.8-max): the other model Xiaomi compares against in its launch post
+- [MiMo-V2.6-Flash](mimo-v2.6-flash.md): the efficiency tier of the same series: 309B total and 15B active parameters, at a lower price
+- [Kimi K3](../moonshotai/kimi-k3.md): the open-weight model Xiaomi names as the one MiMo-V2.6-Pro overtakes on the Artificial Analysis index
+- [Qwen3.8 Max](../alibaba/qwen3.8-max.md): the other model Xiaomi compares against in its launch post
 
 ---
 Machine-readable: [`catalog/models/xiaomi/mimo-v2.6-pro.json`](../../../catalog/models/xiaomi/mimo-v2.6-pro.json) · Store page: https://www.sandbase.ai/model/xiaomi/mimo-v2.6-pro

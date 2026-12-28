@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - To paginate through results, pass the returned 'next_offset' as the 'offset' parameter in subsequent requests.
-- Print profiles referenced in 'items[].rating.print_profile_id' correspond to profiles returned by [makerworld/get-model](/apis/makerworld/get-model).
+- Print profiles referenced in 'items[].rating.print_profile_id' correspond to profiles returned by [makerworld/get-model](get-model.md).
 - General comments have a 'rating' value of null and a 'type' of 'comment', whereas print reviews set 'type' to 'rating'.
 - Data comes from MakerWorld and is returned as the source publishes it.
 

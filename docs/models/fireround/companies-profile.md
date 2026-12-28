@@ -243,7 +243,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The target company can be passed via the `id` parameter as a domain (`supabase.com`), Fireround ID (`supabase`), display name, or URL; the parameter aliases `company`, `domain`, `name`, and `url` are also accepted.
 - Coverage is focused on rounds announced from 2026 onward, meaning pre-2026 rounds and older startups without 2026 activity will generally return empty results.
-- If you only have a company name and need its verified domain or ID, locate it first using [fireround/companies-search](/apis/fireround/companies-search).
+- If you only have a company name and need its verified domain or ID, locate it first using [fireround/companies-search](companies-search.md).
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

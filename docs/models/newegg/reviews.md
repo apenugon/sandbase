@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Item numbers accept standard Newegg formats (e.g., 14-932-771R or N82E16819113793) as well as marketplace group IDs, which you can look up using the [newegg/product](/apis/newegg/product) API.
+- Item numbers accept standard Newegg formats (e.g., 14-932-771R or N82E16819113793) as well as marketplace group IDs, which you can look up using the [newegg/product](product.md) API.
 - Paginate by setting cursor to the previous response's next_cursor value while keeping the sort parameter consistent until next_cursor returns null.
 - For incremental syncs, set sort to newest and provide a since date (YYYY-MM-DD) to stop retrieval at the first older review.
 - Data comes from Newegg and is returned as the source publishes it.

@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The 'officer_id' parameter must be between 1 and 200 characters matching the regex pattern ^[A-Za-z0-9_-]{1,200}$, which can be retrieved using [companies-house/officers](/apis/companies-house/officers).
+- The 'officer_id' parameter must be between 1 and 200 characters matching the regex pattern ^[A-Za-z0-9_-]{1,200}$, which can be retrieved using [companies-house/officers](officers.md).
 - Pagination is handled page by page using the 'page' parameter, which accepts a maximum requested page number of 1000.
 - Setting the 'current_only' boolean parameter to true filters out resigned appointments and returns only active roles.
 - Data comes from Companies House and is returned as the source publishes it.

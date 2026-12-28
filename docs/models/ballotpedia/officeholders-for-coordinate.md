@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Requires decimal latitude (`lat`) and longitude (`long`) parameters within United States territory.
-- To look up election schedules and boundary boundaries without incumbent data, use [ballotpedia/districts-for-coordinate](/apis/ballotpedia/districts-for-coordinate).
-- If street address coordinates are needed prior to querying, use [ballotpedia/geocode-address](/apis/ballotpedia/geocode-address).
+- To look up election schedules and boundary boundaries without incumbent data, use [ballotpedia/districts-for-coordinate](districts-for-coordinate.md).
+- If street address coordinates are needed prior to querying, use [ballotpedia/geocode-address](geocode-address.md).
 - Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing

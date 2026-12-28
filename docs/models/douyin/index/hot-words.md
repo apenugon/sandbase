@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `app_name` to `aweme` for Douyin (the default) or `toutiao` for Toutiao.
 - `index` and `growth` come back as strings, while `growth_rate` is a number. Convert the strings before you sort or compare them.
-- To study one keyword further, pass it to [Douyin Hot Trend Words](/apis/douyin/index/hot-trend-word) or [Douyin Relation Word Analysis](/apis/douyin/index/relation-word).
+- To study one keyword further, pass it to [Douyin Hot Trend Words](hot-trend-word.md) or [Douyin Relation Word Analysis](relation-word.md).
 
 ### Pricing
 
@@ -160,9 +160,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/hot-words.json`](../../../../catalog/models/douyin/index/hot-words.json) · Store page: https://www.sandbase.ai/model/douyin/index/hot-words

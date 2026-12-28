@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send an empty JSON object `{}` as the request body. There are no parameters.
 - Grade keys are `Regular`, `Mid-Grade`, `Premium` and `Diesel`. `Mid-Grade` contains a hyphen, so use bracket access in code.
-- For prices by state, call [AAA State Gas Prices](/apis/aaa/state-gas-prices). For metro-level prices, call [AAA Metro Prices By State](/apis/aaa/metro-prices-by-state).
+- For prices by state, call [AAA State Gas Prices](state-gas-prices.md). For metro-level prices, call [AAA Metro Prices By State](metro-prices-by-state.md).
 
 ### Pricing
 

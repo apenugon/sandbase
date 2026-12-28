@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The country parameter expects an ISO 3166-1 alpha-2 code (case-insensitive, such as 'us' or 'gb'), and window_days accepts an integer count of days for the comparison baseline.
 - Filter movements using the change parameter with values 'up', 'down', 'new', 'exit', or 'all'.
 - Pagination is cursor-based; pass the returned cursor string in subsequent requests when has_more is true.
-- To look up the complete ranking trajectory for a specific show found in this endpoint, use [particle/rankings-show-history](/apis/particle/rankings-show-history).
+- To look up the complete ranking trajectory for a specific show found in this endpoint, use [particle/rankings-show-history](rankings-show-history.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

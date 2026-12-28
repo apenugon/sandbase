@@ -180,10 +180,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Get the `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - Use `page` to move through results, starting at 1. Each page returned `limit` 20 items in this sample.
 - Send `startDate` and `endDate` as `yyyyMMdd` strings. Check `base_resp.status_code`, where `0` means success.
-- For the creator's profile details, call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- For the creator's profile details, call [Douyin Xingtu Creator Profile](author-author-base-info.md).
 
 ### Pricing
 

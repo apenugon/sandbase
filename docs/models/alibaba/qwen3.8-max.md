@@ -200,9 +200,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen4 Max](/models/alibaba/qwen4-max): the newer flagship, 71B active parameters and about 60% lower cost per task by Alibaba's measure
-- [Qwen3.8 Max (0902)](/models/alibaba/qwen3.8-max-0902): the September 2, 2026 snapshot with stronger coding and agent orchestration, pinned to one version
-- [Qwen3.8 2.4T A95B](/models/alibaba/qwen3.8-2.4t-a95b): the open-weight, text-only base of this model with thinking always on
+- [Qwen4 Max](qwen4-max.md): the newer flagship, 71B active parameters and about 60% lower cost per task by Alibaba's measure
+- [Qwen3.8 Max (0902)](qwen3.8-max-0902.md): the September 2, 2026 snapshot with stronger coding and agent orchestration, pinned to one version
+- [Qwen3.8 2.4T A95B](qwen3.8-2.4t-a95b.md): the open-weight, text-only base of this model with thinking always on
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3.8-max.json`](../../../catalog/models/alibaba/qwen3.8-max.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3.8-max

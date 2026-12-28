@@ -160,8 +160,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request takes no parameters. Send `{}` as the body.
 - The `search_url` values are relative paths that start with `/weibo?q=`. Add the Weibo host yourself to build a full link.
-- For a longer ranking, try [Weibo Real-Time Hot Search](/apis/weibo/web-v2/hot-search) or [Weibo Hot Search List](/apis/weibo/web-v2/hot-search-summary).
-- To find posts about a topic, pass its `word` to [Weibo Topic Search](/apis/weibo/web-v2/topic-search).
+- For a longer ranking, try [Weibo Real-Time Hot Search](hot-search.md) or [Weibo Hot Search List](hot-search-summary.md).
+- To find posts about a topic, pass its `word` to [Weibo Topic Search](topic-search.md).
 
 ### Pricing
 
@@ -169,9 +169,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/hot-search-index.json`](../../../../catalog/models/weibo/web-v2/hot-search-index.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/hot-search-index

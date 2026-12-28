@@ -196,9 +196,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GLM 5.3](/models/z-ai/glm-5.3): previous text-only flagship on the same GLM-5 base, without the loop architecture
-- [GLM 5.3 Flash](/models/z-ai/glm-5.3-flash): smaller 320B multimodal model with a new base, much lower price
-- [GLM 5.2](/models/z-ai/glm-5.2): June 2026 long-horizon flagship that GLM-5.3 and GLM-5.4 build on
+- [GLM 5.3](glm-5.3.md): previous text-only flagship on the same GLM-5 base, without the loop architecture
+- [GLM 5.3 Flash](glm-5.3-flash.md): smaller 320B multimodal model with a new base, much lower price
+- [GLM 5.2](glm-5.2.md): June 2026 long-horizon flagship that GLM-5.3 and GLM-5.4 build on
 
 ---
 Machine-readable: [`catalog/models/z-ai/glm-5.4.json`](../../../catalog/models/z-ai/glm-5.4.json) · Store page: https://www.sandbase.ai/model/z-ai/glm-5.4

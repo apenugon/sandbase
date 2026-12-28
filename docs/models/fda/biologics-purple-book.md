@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - String query filters such as applicant, name, and reference_product match at the beginning of words.
 - Date parameters approved_from and approved_to strictly require YYYY-MM-DD formatting.
 - Pagination is controlled using limit and skip, with next_skip indicating the offset for the subsequent batch of results.
-- For small-molecule drug exclusivities and patents, query [fda/records-orange-book](/apis/fda/records-orange-book); for CBER-curated cell and gene therapies, use [fda/biologics-cell-gene-therapies](/apis/fda/biologics-cell-gene-therapies).
+- For small-molecule drug exclusivities and patents, query [fda/records-orange-book](records-orange-book.md); for CBER-curated cell and gene therapies, use [fda/biologics-cell-gene-therapies](biologics-cell-gene-therapies.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

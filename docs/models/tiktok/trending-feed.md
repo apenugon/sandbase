@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `region` is required. Use a 2-letter country code such as `US`.
 - The result is a rotating sample, so repeated calls can return different videos. It is not a ranked chart.
 - Set `trim` to `true` to get a simplified response.
-- To get more detail on a video from this feed, pass its `id` to [TikTok Video Details](/apis/tiktok/app-v3/one-video). To see trending tags, use [TikTok Trending Hashtags](/apis/tiktok/ads/trends-hashtag-list).
+- To get more detail on a video from this feed, pass its `id` to [TikTok Video Details](app-v3/one-video.md). To see trending tags, use [TikTok Trending Hashtags](ads/trends-hashtag-list.md).
 
 ### Pricing
 

@@ -86,11 +86,11 @@ Same call via the path form: `POST /v1/api/coingecko/exchanges-tickers` with the
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Exchange ID. *refers to [`/exchanges/list`](/reference/exchanges-list). default `"binance"` |
+| `id` | string | yes | Exchange ID. *refers to [`/exchanges/list`](exchanges-list.md). default `"binance"` |
 | `page` | number |  | Page through results.  |
 | `depth` | boolean |  | Include 2% orderbook depth (cost_to_move_up_usd and cost_to_move_down_usd). Default: false  |
 | `order` | string |  | Sort the order of responses. Default: `trust_score_desc` one of: `market_cap_asc`, `market_cap_desc`, `trust_score_desc`, `trust_score_asc`, `volume_desc`, `volume_asc`, `base_target` |
-| `coin_ids` | string |  | Filter tickers by coin IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](/reference/coins-list).  |
+| `coin_ids` | string |  | Filter tickers by coin IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](coins-list.md).  |
 | `dex_pair_format` | string |  | Set to `symbol` to display DEX pair base and target as symbols. Default: `contract_address` one of: `contract_address`, `symbol` |
 | `include_exchange_logo` | boolean |  | Include exchange logo. Default: false  |
 
@@ -120,8 +120,8 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `id` | string | Yes | Exchange ID. *refers to [`/exchanges/list`](/reference/exchanges-list). |
-| `coin_ids` | string | No | Filter tickers by coin IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](/reference/coins-list). |
+| `id` | string | Yes | Exchange ID. *refers to [`/exchanges/list`](exchanges-list.md). |
+| `coin_ids` | string | No | Filter tickers by coin IDs, comma-separated if querying more than 1 coin. *refers to [`/coins/list`](coins-list.md). |
 | `depth` | boolean | No | Include 2% orderbook depth (cost_to_move_up_usd and cost_to_move_down_usd). Default: false |
 | `dex_pair_format` | string | No | Set to `symbol` to display DEX pair base and target as symbols. Default: `contract_address` |
 | `include_exchange_logo` | boolean | No | Include exchange logo. Default: false |
@@ -185,10 +185,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get valid `id` values from [CoinGecko Exchanges List (ID Map)](/apis/coingecko/exchanges-list).
-- Get valid `coin_ids` values from [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
+- Get valid `id` values from [CoinGecko Exchanges List (ID Map)](exchanges-list.md).
+- Get valid `coin_ids` values from [CoinGecko Coins List (ID Map)](coins-list.md).
 - Use `page` to step through results, and `order` to sort them. For example, use `volume_desc` to put the highest volume first.
-- Set `depth` to `true` to add 2% orderbook depth (`cost_to_move_up_usd` and `cost_to_move_down_usd`). Call [CoinGecko Exchange Data by ID](/apis/coingecko/exchanges-by-id) for exchange-level details.
+- Set `depth` to `true` to add 2% orderbook depth (`cost_to_move_up_usd` and `cost_to_move_down_usd`). Call [CoinGecko Exchange Data by ID](exchanges-by-id.md) for exchange-level details.
 
 ### Pricing
 

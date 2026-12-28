@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Get valid `category_slug` values from the software categories API on SandBase. Examples are `accounting`, `project-management` and `human-resource`.
 - The response shows no pagination parameters. The request takes only `category_slug`.
-- Use the `id` and `slug` values with [Capterra Product Details](/apis/capterra/product-details) or [Capterra Product Reviews](/apis/capterra/product-reviews) to get more about a product.
+- Use the `id` and `slug` values with [Capterra Product Details](product-details.md) or [Capterra Product Reviews](product-reviews.md) to get more about a product.
 - This API runs asynchronously. Poll the run endpoint and read the result from `outputs[0].data`.
 
 ### Pricing

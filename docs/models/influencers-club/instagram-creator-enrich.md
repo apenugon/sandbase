@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The url parameter requires a full canonical Instagram profile URL; short links are not supported.
 - Associated platform links (such as tiktok_link or youtube_link) return null when an external profile is not linked or detected.
-- To retrieve individual media items and content metrics for an account, see [influencers-club/instagram-creator-posts](/apis/influencers-club/instagram-creator-posts).
+- To retrieve individual media items and content metrics for an account, see [influencers-club/instagram-creator-posts](instagram-creator-posts.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

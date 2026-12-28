@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `postcode` (5-digit French postal code) and `country` (ISO 3166-1 alpha-2 code) parameters are mutually exclusive.
 - Pagination is controlled via `page`, accepting integers from 1 to 20.
-- Retrieve complete product listings and specifications by passing the extracted `asin` to [amazon-fr/product](/apis/amazon-fr/product).
+- Retrieve complete product listings and specifications by passing the extracted `asin` to [amazon-fr/product](product.md).
 - Data comes from Amazon France and is returned as the source publishes it.
 
 ### Pricing

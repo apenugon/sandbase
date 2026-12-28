@@ -98,9 +98,9 @@ This API returns the vehicle models associated with a specific make on CarGurus,
 ### Use cases
 
 - Populating model selection dropdowns after a user selects a vehicle make.
-- Obtaining model ontology IDs to pass into [cargurus/search-listings](/apis/cargurus/search-listings).
+- Obtaining model ontology IDs to pass into [cargurus/search-listings](search-listings.md).
 - Filtering and displaying vehicle models flagged as popular for a brand.
-- Resolving model identifiers required to query [cargurus/model-owner-reviews](/apis/cargurus/model-owner-reviews).
+- Resolving model identifiers required to query [cargurus/model-owner-reviews](model-owner-reviews.md).
 
 ### Request
 
@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The make_id parameter accepts either the full ontology string (such as m7) or the numeric identifier alone (such as 7).
 - Passing an unmapped or nonexistent make_id returns a not found response.
-- Make identifiers can be obtained beforehand using [cargurus/list-makes](/apis/cargurus/list-makes) or [cargurus/suggest-vehicles](/apis/cargurus/suggest-vehicles).
+- Make identifiers can be obtained beforehand using [cargurus/list-makes](list-makes.md) or [cargurus/suggest-vehicles](suggest-vehicles.md).
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

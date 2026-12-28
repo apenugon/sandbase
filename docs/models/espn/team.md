@@ -269,9 +269,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Valid `sport` and `league` slugs can be discovered using [espn/leagues](/apis/espn/leagues).
+- Valid `sport` and `league` slugs can be discovered using [espn/leagues](leagues.md).
 - Providing a nonexistent or invalid `team_id` returns a `not_found` error response.
-- For the complete season fixture list beyond the next scheduled games, use [espn/team-schedule](/apis/espn/team-schedule).
+- For the complete season fixture list beyond the next scheduled games, use [espn/team-schedule](team-schedule.md).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

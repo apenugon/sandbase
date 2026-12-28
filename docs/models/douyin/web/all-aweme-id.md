@@ -134,7 +134,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the links as a JSON array in `body`.
-- For a single link use [Douyin Aweme ID](/apis/douyin/web/aweme-id).
+- For a single link use [Douyin Aweme ID](aweme-id.md).
 
 ### Pricing
 
@@ -142,9 +142,9 @@ $0.001 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
-- [Douyin Video ID Extractor](/apis/douyin/web/aweme-id): Extracts the internal video ID from a given Douyin video web URL.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Video ID Extractor](aweme-id.md): Extracts the internal video ID from a given Douyin video web URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/all-aweme-id.json`](../../../../catalog/models/douyin/web/all-aweme-id.json) · Store page: https://www.sandbase.ai/model/douyin/web/all-aweme-id

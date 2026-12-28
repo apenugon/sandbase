@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `date` parameter must be an 8-digit string formatted as YYYYMMDD.
 - The `limit` parameter sets the number of snapshots returned, defaulting to 5 and capped at 20.
 - Queries only evaluate the exact single page URL provided and do not crawl across subdomains or directories.
-- To extract raw text or HTML from a specific snapshot, use [wayback-machine/content](/apis/wayback-machine/content).
+- To extract raw text or HTML from a specific snapshot, use [wayback-machine/content](content.md).
 - Data comes from Wayback Machine and is returned as the source publishes it.
 
 ### Pricing

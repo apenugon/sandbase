@@ -349,7 +349,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - To paginate through search results, pass the integer value from 'cursor' into the 'cursor' parameter of your next request.
 - The 'date_posted' and 'sort_by' filters are not consistently enforced by the upstream platform; filter or sort by post creation timestamps locally if strict chronology is required.
 - Use two-letter country codes (such as 'US', 'GB', or 'FR') in the 'region' parameter to access search results restricted to or localized for specific countries.
-- To retrieve comment threads or full individual post metrics for discovered videos, use [TikTok Video Comments](/apis/scrapecreators/tiktok-video-comments) or [TikTok Video](/apis/scrapecreators/tiktok-video).
+- To retrieve comment threads or full individual post metrics for discovered videos, use [TikTok Video Comments](tiktok-video-comments.md) or [TikTok Video](tiktok-video.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The id parameter accepts a sponsor ID, company ID, slug, or root domain (such as betterhelp.com); company references automatically aggregate across all child sponsor entities.
 - Pagination is handled using cursor and limit; keep all original request parameters identical when passing a returned cursor.
-- For show-level breakdown for a sponsor, see [particle/advertising-sponsor-shows](/apis/particle/advertising-sponsor-shows), or inspect a network's overall sponsor roster with [particle/advertising-publisher-sponsors](/apis/particle/advertising-publisher-sponsors).
+- For show-level breakdown for a sponsor, see [particle/advertising-sponsor-shows](advertising-sponsor-shows.md), or inspect a network's overall sponsor roster with [particle/advertising-publisher-sponsors](advertising-publisher-sponsors.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

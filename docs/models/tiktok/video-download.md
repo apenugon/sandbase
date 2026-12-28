@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the full video URL in `url`. Share links and URLs with tracking query params work.
 - `data.authorFollowers`, `data.authorVerified`, `height` and `width` can come back as `null` or be absent. List them in `requireFields` to get a source that returns them. This can change the price.
 - Photo-mode posts have no video file. Use tiktok.photos for those.
-- For views, likes and other post details, call [TikTok Video Details](/apis/tiktok/app-v3/one-video).
+- For views, likes and other post details, call [TikTok Video Details](app-v3/one-video.md).
 
 ### Pricing
 

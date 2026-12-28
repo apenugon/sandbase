@@ -153,9 +153,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `community_id` from a Community search or from the Community info API. Try [Twitter Search communities](/apis/twitter/web/search-communities) or [Twitter Community info](/apis/twitter/web/community-info).
+- Get `community_id` from a Community search or from the Community info API. Try [Twitter Search communities](search-communities.md) or [Twitter Community info](community-info.md).
 - This API has no pagination. The `cursor` parameter has no effect, even though the response includes `next_cursor`.
-- Use `user_id` or `screen_name` from each member with [Twitter (X) User Profile](/apis/twitter/web/user-profile) to get full profile details.
+- Use `user_id` or `screen_name` from each member with [Twitter (X) User Profile](user-profile.md) to get full profile details.
 
 ### Pricing
 

@@ -433,8 +433,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `itemId` is a numeric string, such as `3734619545235751048`. The same value comes back in `id` and in `promotion_h5.basic_info_data.product_id`.
 - Text fields such as `name`, category names and comments are in Chinese.
-- The comments in this response are only a sample. Call [Douyin Shop Item Comments](/apis/douyin/ec/item-comments) for the full comment list.
-- Call [Douyin Shop Item Details](/apis/douyin/ec/item-detail) for other product page data. Use [Douyin Shop Product Search](/apis/douyin/ec/search-items) to look for item IDs.
+- The comments in this response are only a sample. Call [Douyin Shop Item Comments](item-comments.md) for the full comment list.
+- Call [Douyin Shop Item Details](item-detail.md) for other product page data. Use [Douyin Shop Product Search](search-items.md) to look for item IDs.
 
 ### Pricing
 

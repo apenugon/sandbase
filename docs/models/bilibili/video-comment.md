@@ -223,9 +223,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass `aid` as a string, for example `80433022`. If you only have a BV ID, convert it first with [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid).
+- Pass `aid` as a string, for example `80433022`. If you only have a BV ID, convert it first with [Bilibili BV to AID Converter](web/bv-to-aid.md).
 - For the next page, send the `cursor` parameter. The response shows `data.cursor.pagination_reply.next_offset` and a `cursor` string on each comment. Stop when `data.cursor.is_end` is `true`.
-- Each comment has `oid` equal to the video `aid`, `parent` and `root` set to `0` for top-level comments, and `rcount` for the number of replies. To read replies to a comment, use [Bilibili Comment Replies](/apis/bilibili/web/comment-reply).
+- Each comment has `oid` equal to the video `aid`, `parent` and `root` set to `0` for top-level comments, and `rcount` for the number of replies. To read replies to a comment, use [Bilibili Comment Replies](web/comment-reply.md).
 - `data.data.top_replies` is an empty list in this response, so pinned comments are not always present.
 
 ### Pricing

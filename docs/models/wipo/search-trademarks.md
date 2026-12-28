@@ -222,9 +222,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination is offset-based via the `cursor` parameter; pass the string returned in `next_cursor` to retrieve the next page, up to a maximum `rows` limit of 60 per request.
-- Full details of an individual mark can be retrieved by passing `results[].st13` to [wipo/get-trademark](/apis/wipo/get-trademark).
+- Full details of an individual mark can be retrieved by passing `results[].st13` to [wipo/get-trademark](get-trademark.md).
 - Setting `include_facets` to true calculates aggregate counts across owners, offices, and statuses for the entire query, but adds roughly 400 KB to the payload and should not be used on every page request.
-- Offices accept two-letter ISO country codes as well as regional authorities like EM (EUIPO) or WO (Madrid System); query [wipo/get-coverage](/apis/wipo/get-coverage) to inspect supported registers.
+- Offices accept two-letter ISO country codes as well as regional authorities like EM (EUIPO) or WO (Madrid System); query [wipo/get-coverage](get-coverage.md) to inspect supported registers.
 - Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing

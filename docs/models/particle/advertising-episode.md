@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request accepts either an episode slug or an episode ID in the `id` parameter.
 - Internal network promos are excluded from detection; only paid or commercial sponsorships are listed.
 - Pagination is indicated by the `has_more` boolean flag.
-- To look up the overarching episode details, use [particle/podcasts-episode](/apis/particle/podcasts-episode), or check [particle/advertising-sponsor](/apis/particle/advertising-sponsor) for broader sponsor metrics.
+- To look up the overarching episode details, use [particle/podcasts-episode](podcasts-episode.md), or check [particle/advertising-sponsor](advertising-sponsor.md) for broader sponsor metrics.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

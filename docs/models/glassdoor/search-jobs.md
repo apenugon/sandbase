@@ -216,8 +216,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To target a specific geography, resolve location identifiers first via [glassdoor/suggest-locations](/apis/glassdoor/suggest-locations) and pass both location_id and location_type; omitting them searches the entire United States.
-- To filter by a specific company, retrieve the numeric companyId using [glassdoor/suggest-employers](/apis/glassdoor/suggest-employers) and provide it in employer_id.
+- To target a specific geography, resolve location identifiers first via [glassdoor/suggest-locations](suggest-locations.md) and pass both location_id and location_type; omitting them searches the entire United States.
+- To filter by a specific company, retrieve the numeric companyId using [glassdoor/suggest-employers](suggest-employers.md) and provide it in employer_id.
 - Paginate sequentially by passing the next_cursor value into cursor along with identical query parameters and filters.
 - Data comes from Glassdoor and is returned as the source publishes it.
 

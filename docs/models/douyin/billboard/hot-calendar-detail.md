@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the activity ID as the string `calendar_id`, for example `1720`. The same value comes back as `data.id`.
 - Several fields can be empty or `null` for some events, such as `data.activity_reward`, `data.city_name`, `data.tags`, `data.example_videos` and `data.timeline`.
-- To find other calendar IDs, call [Douyin Billboard Hot Calendar List](/apis/douyin/billboard/hot-calendar-list).
+- To find other calendar IDs, call [Douyin Billboard Hot Calendar List](hot-calendar-list.md).
 
 ### Pricing
 
@@ -176,9 +176,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-calendar-detail.json`](../../../../catalog/models/douyin/billboard/hot-calendar-detail.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-calendar-detail

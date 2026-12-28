@@ -311,7 +311,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take `product_id` from a listing link in the form `https://www.ebay.com/itm/{product_id}`. Use [eBay Search](/apis/ebay/search) to find listings first.
+- Take `product_id` from a listing link in the form `https://www.ebay.com/itm/{product_id}`. Use [eBay Search](search.md) to find listings first.
 - Set `shipping_country` to calculate shipping data for another country. Set `ebay_domain` to use a different eBay site.
 - Use `json_restrictor` to return only the fields you need and shrink the payload.
 - Prices are objects with `amount` and `currency`. Each variation has its own `variation_id`.

@@ -92,7 +92,7 @@ Same call via the path form: `POST /v1/api/eur-lex/tenders-tender` with the body
 
 ## Details
 
-This API retrieves detailed metadata for a single Tenders Electronic Daily (TED) public procurement notice using its publication number. It returns the contract description, buyer organization details, submission deadlines, procedure types, CPV codes, lot breakdowns, financial values, and direct links to official documents. To search across multiple notices before fetching single records, use [eur-lex/tenders-tenders](/apis/eur-lex/tenders-tenders).
+This API retrieves detailed metadata for a single Tenders Electronic Daily (TED) public procurement notice using its publication number. It returns the contract description, buyer organization details, submission deadlines, procedure types, CPV codes, lot breakdowns, financial values, and direct links to official documents. To search across multiple notices before fetching single records, use [eur-lex/tenders-tenders](tenders-tenders.md).
 
 ### Use cases
 
@@ -242,7 +242,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'publication_number' parameter requires the format '^[0-9]{1,8}-[0-9]{4}$' (e.g., '533475-2026').
 - Fields such as 'winners' and 'contract_conclusion_date' are null or empty arrays for active competition notices and populate only on contract award notices.
-- To discover publication numbers or filter procurement notices by category and date, use [eur-lex/tenders-tenders](/apis/eur-lex/tenders-tenders).
+- To discover publication numbers or filter procurement notices by category and date, use [eur-lex/tenders-tenders](tenders-tenders.md).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

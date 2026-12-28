@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require a JSON body containing the `name` string to check.
 - Even when `records` is empty and `outcome` is 'no_exact_match', `registration_guaranteed` remains false because broader rules like sensitive words or similarity checks may still prevent registration.
-- To look up details on registered entities or perform partial string queries, use [companies-house/search](/apis/companies-house/search) or [companies-house/advanced-search](/apis/companies-house/advanced-search).
+- To look up details on registered entities or perform partial string queries, use [companies-house/search](search.md) or [companies-house/advanced-search](advanced-search.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

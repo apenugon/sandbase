@@ -296,7 +296,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The identifier parameter must be formatted as a standard Wikidata property ID, consisting of an uppercase 'P' followed by numbers (such as P31).
 - Pass dot-notation paths in the fields array, such as entity.labels.en, to return only specific subsections of the record.
-- To look up full entity records rather than property definitions, use [wikipedia/wikidata-item](/apis/wikipedia/wikidata-item).
+- To look up full entity records rather than property definitions, use [wikipedia/wikidata-item](wikidata-item.md).
 - Data comes from Wikipedia and is returned as the source publishes it.
 
 ### Pricing

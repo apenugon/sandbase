@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts up to 50 vector IDs per call, provided as strings either with or without the leading 'v' prefix.
 - Specify either 'latest_n' (defaults to 12) to get recent points, or provide 'start_period' and optional 'end_period' using YYYY, YYYY-MM, or YYYY-MM-DD strings.
-- If you need to discover vector IDs associated with a specific data set first, query [statcan/table-data](/apis/statcan/table-data) or [statcan/table-metadata](/apis/statcan/table-metadata).
+- If you need to discover vector IDs associated with a specific data set first, query [statcan/table-data](table-data.md) or [statcan/table-metadata](table-metadata.md).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

@@ -192,8 +192,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `idx` is the page index and starts at 1. Pass the `param` value of the last card on the previous page as `last_param` to get the next page.
-- Take `bvid` from `data[]` and pass it to [Bilibili Video Details](/apis/bilibili/web/one-video) for more data on one video.
-- To read the comments on a video, call [Bilibili Video Comments (App)](/apis/bilibili/app/video-comments).
+- Take `bvid` from `data[]` and pass it to [Bilibili Video Details](../web/one-video.md) for more data on one video.
+- To read the comments on a video, call [Bilibili Video Comments (App)](video-comments.md).
 
 ### Pricing
 
@@ -201,9 +201,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
-- [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
+- [Bilibili App Bangumi Tab](bangumi-tab.md): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
+- [Bilibili App Cinema Tab](cinema-tab.md): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
+- [Bilibili App Home Feed](home-feed.md): Returns recommended video items from the Bilibili app home feed.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/popular-feed.json`](../../../../catalog/models/bilibili/app/popular-feed.json) · Store page: https://www.sandbase.ai/model/bilibili/app/popular-feed

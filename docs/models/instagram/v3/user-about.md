@@ -304,7 +304,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a screen layout, not flat JSON. Search the text nodes under `payload.layout.bloks_payload.tree` for labels such as `Date joined` and read the value that follows.
 - Pass the profile name without the `@` sign in `username`, for example `instagram`.
-- To get profile data such as bio and counts, call [Instagram User Profile (V3)](/apis/instagram/v3/user-profile). To convert a username into a numeric ID, call [Instagram User ID Lookup](/apis/instagram/v3/user-id-by-username).
+- To get profile data such as bio and counts, call [Instagram User Profile (V3)](user-profile.md). To convert a username into a numeric ID, call [Instagram User ID Lookup](user-id-by-username.md).
 
 ### Pricing
 
@@ -312,9 +312,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/user-about.json`](../../../../catalog/models/instagram/v3/user-about.json) · Store page: https://www.sandbase.ai/model/instagram/v3/user-about

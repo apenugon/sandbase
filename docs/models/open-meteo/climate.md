@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each variable in `daily` returns one list per model. The key is the variable name plus the model name, for example `temperature_2m_max_MRI_AGCM3_2_S`.
 - Pass several models in `models` as a comma-separated list to compare them in one call.
 - Use `cell_selection` to choose between `land`, `sea` and `nearest` grid cells. Use `disable_bias_correction` to get raw model output.
-- To find coordinates from a place name, call [Open-Meteo Geocoding](/apis/open-meteo/geocoding). For past observed weather, use [Open-Meteo Historical Weather](/apis/open-meteo/archive).
+- To find coordinates from a place name, call [Open-Meteo Geocoding](geocoding.md). For past observed weather, use [Open-Meteo Historical Weather](archive.md).
 
 ### Pricing
 

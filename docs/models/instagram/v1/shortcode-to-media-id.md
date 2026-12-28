@@ -146,9 +146,9 @@ $0.001 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Get cities by country](/apis/instagram/v1/cities): Get cities/regions list of specified country.
-- [Get posts by hashtag](/apis/instagram/v1/hashtag-posts): Get posts under specific hashtag.
-- [Get location info](/apis/instagram/v1/location-info): Get detailed information of specified location.
+- [Get cities by country](cities.md): Get cities/regions list of specified country.
+- [Get posts by hashtag](hashtag-posts.md): Get posts under specific hashtag.
+- [Get location info](location-info.md): Get detailed information of specified location.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/shortcode-to-media-id.json`](../../../../catalog/models/instagram/v1/shortcode-to-media-id.json) · Store page: https://www.sandbase.ai/model/instagram/v1/shortcode-to-media-id

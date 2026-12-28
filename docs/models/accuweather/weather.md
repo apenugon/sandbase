@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass a plain city name in `city`, such as `Seattle`. To check which place a name resolves to, use [AccuWeather Search Locations](/apis/accuweather/search-locations).
+- Pass a plain city name in `city`, such as `Seattle`. To check which place a name resolves to, use [AccuWeather Search Locations](search-locations.md).
 - `data.alerts` is the string `none` when no alerts are active.
 - Daily `date` values are short labels like `Mon11/2`, and hourly `time` values are labels like `12 AM`. Neither includes a year or time zone.
 - The call runs asynchronously. Poll the run endpoint and read the result from `outputs[0].data`.

@@ -203,7 +203,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `cursor` as `0` for the first page. For the next page, send the `cursor` value from the response.
 - Pass the same `keyword` and filters on every page. Use `search_id` to keep the search session across pages.
 - Filter values come from `global_doodle_config.filter_settings[].items[].value`, for example `0_1k`, `1k_1w`, `common_user` and `enterprise_user`.
-- The `uid` inside `dynamic_patch.raw_data` is a numeric ID string. For a newer version of this search, see [Douyin User Search (V2)](/apis/douyin/search/user-search-v2).
+- The `uid` inside `dynamic_patch.raw_data` is a numeric ID string. For a newer version of this search, see [Douyin User Search (V2)](user-search-v2.md).
 
 ### Pricing
 
@@ -211,9 +211,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/user-search.json`](../../../../catalog/models/douyin/search/user-search.json) · Store page: https://www.sandbase.ai/model/douyin/search/user-search

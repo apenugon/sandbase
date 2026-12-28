@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Requests require a canonical YouTube profile URL (e.g., 'https://www.youtube.com/@NASA'); short links and specific video URLs are not supported.
 - The API only looks up channels already present in the index and does not trigger real-time ingestion when a profile is missing.
 - Responses return at most one matching record under `data.results[]`.
-- To discover channels by criteria rather than an exact URL, use [oriane/youtube-profiles-search](/apis/oriane/youtube-profiles-search).
+- To discover channels by criteria rather than an exact URL, use [oriane/youtube-profiles-search](youtube-profiles-search.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

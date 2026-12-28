@@ -230,7 +230,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The search query performs word-level matching; multi-word inputs match any included word, so narrowing results requires using the returned `facets` IDs in subsequent requests with `category`, `product_type`, or `problem_type`.
 - Pagination is managed via `page` and `page_size`, with the next target page indicated by `next_page` in the response.
-- To inspect a company's complaints without executing a keyword search, use [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
+- To inspect a company's complaints without executing a keyword search, use [reclame-aqui/company-complaints](company-complaints.md).
 - Zero matching records is a valid response condition returning an empty list for `complaints` with a `total` of 0.
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 

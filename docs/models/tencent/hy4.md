@@ -198,9 +198,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Hy4 flash](/models/tencent/hy4-flash): Tencent's cheaper Hy4 tier with 12B active parameters, for everyday office and agent tasks.
-- [Hy4 preview](/models/tencent/hy4-preview): The earlier text-only open preview of the same 770B backbone, scheduled to shut down on Tencent Cloud.
-- [Hy3](/models/tencent/hy3): The previous Hy generation, with a 256K context and a larger 128K output limit.
+- [Hy4 flash](hy4-flash.md): Tencent's cheaper Hy4 tier with 12B active parameters, for everyday office and agent tasks.
+- [Hy4 preview](hy4-preview.md): The earlier text-only open preview of the same 770B backbone, scheduled to shut down on Tencent Cloud.
+- Hy3: The previous Hy generation, with a 256K context and a larger 128K output limit.
 
 ---
 Machine-readable: [`catalog/models/tencent/hy4.json`](../../../catalog/models/tencent/hy4.json) · Store page: https://www.sandbase.ai/model/tencent/hy4
