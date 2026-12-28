@@ -202,7 +202,8 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(self.invoke("--search", command.replace("exa -l", "exa;echo -l")).returncode, 2)
 
     def test_inspection_paste(self):
-        for value in ("https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#pricing",
+        for value in ("https://sandbaseai.github.io/cli/zh/text-cost/?model=exa%2Fsearch&input=1000&output=0#filter=exa&catalog=2026-12-28T00%3A45%3A04Z",
+                      "https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#pricing",
                       "npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search --json",
                       "npx -y @sandbaseai/cli@latest inspect exa/search --json",
                       "https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch",
@@ -218,6 +219,12 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertEqual(self.invoke(option, value).stdout, self.invoke(option, "exa/search").stdout)
         self.assertNotIn("exa/search", self.invoke("--search", "sandbase inspect exa/search && echo test").stdout)
         self.assertEqual(self.invoke("--search", "https://other.example/cli/?model=exa/search").returncode, 2)
+
+    def test_skip_ambiguous_estimates(self):
+        base = "https://sandbaseai.github.io/cli/text-cost/?model=exa%2Fsearch&input=1000&output=0"
+        for suffix in ("#compare", "#filter=exa&compare", "&model=demo/chat", "&input=2"):
+            for option in ("--show", "--search"):
+                self.assertEqual(self.invoke(option, base + suffix).returncode, 2)
 
     def test_reject_non_model_links(self):
         base = "https://github.com/sandbaseai/sandbase/blob/main/docs/models/"

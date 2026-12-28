@@ -137,6 +137,13 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
+Use a shared single-model estimate in two ways. The first command extracts only the ID and shows the local catalog record. The second recalculates the estimate using the linked token counts and local prices. For a comparison link, go straight to `estimate_text.py`.
+
+```sh
+python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000" --json
+python3 examples/python/estimate_text.py "https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000"
+```
+
 Check the input and output token counts in the result. For `:free` models, a zero estimate reflects catalog prices only. Verify account eligibility and usage limits before calling.
 
 You can also paste an estimate or comparison link from the calculator. Quote the entire link. A model link with a matching filter still estimates only that model. Python reads the local snapshot and warns if the link specifies a different snapshot date.
