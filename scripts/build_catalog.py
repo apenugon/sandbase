@@ -1286,10 +1286,17 @@ def capability_links(rows):
             " · ".join(filters[0]), "", " · ".join(filters[1]), ""]
 
 
+def input_only_embedding(row: dict, kind: str = "") -> bool:
+    rates = row["price"].get("usd_per_million_tokens") or {}
+    return (kind or row["type"]) == "embedding" and rates.get("output") == 0 and rates.get("input") is not None
+
+
 def browse_row(r: dict, model_paths: dict, estimate_url=None) -> str:
     pr = r["price"]
     if "usd_per_call" in pr:
         ps = f"{pr['usd_per_call']} / call"
+    elif input_only_embedding(r):
+        ps = f"{pr['usd_per_million_tokens']['input']} per 1M input tokens"
     elif "usd_per_million_tokens" in pr:
         ps = f"{pr['usd_per_million_tokens'].get('input')} / {pr['usd_per_million_tokens'].get('output')} per 1M tok"
     elif "usd_from" in pr:
@@ -1334,11 +1341,15 @@ def browser_links(kind, rows):
         if unit == "call":
             rates = (row["price"].get("usd_per_call") for row in rows)
         elif kind in ("llm", "embedding"):
-            rates = ((row["price"].get("usd_per_million_tokens") or {}).get(unit) for row in rows)
+            rates = ((row["price"].get("usd_per_million_tokens") or {}).get(unit) for row in rows
+                     if unit != "output" or not input_only_embedding(row, kind))
         else:
             continue
         if len({rate for rate in rates if type(rate) in (float, int) and rate >= 0}) >= 2:
             links.append(f"[Compare USD {description}]({url}&sort={unit})")
+    if kind == "embedding":
+        links.append("[Text embedding examples](https://sandbaseai.github.io/cli/search/#embeddings)")
+        links.append("[文本向量示例](https://sandbaseai.github.io/cli/zh/search/#embeddings)")
     if kind == "api":
         links.append("[Check free API quota](https://sandbaseai.github.io/cli/api-quota/)")
         links.append("[查询免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)")
@@ -1440,7 +1451,9 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
             if t == "llm":
                 column = "selected capabilities"
                 legend.append("Calls are synchronous unless marked otherwise. A dash means no listed value.")
-            if any("usd_per_million_tokens" in row["price"] for row in page):
+            if all(input_only_embedding(row) for row in page):
+                legend.append("Only input tokens are billed. Send text in `input` to `POST /v1/embeddings`.")
+            elif any("usd_per_million_tokens" in row["price"] for row in page):
                 legend.append("Token prices show input / output per million tokens.")
             if any("usd_reference" in row["price"] for row in page):
                 legend.append("~ marks a reference price.")

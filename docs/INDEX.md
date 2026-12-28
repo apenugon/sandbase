@@ -65,7 +65,7 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 ## embedding
 
-[Search all embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding&sort=input)
+[Search all embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding&sort=input) · [Text embedding examples](https://sandbaseai.github.io/cli/search/#embeddings) · [文本向量示例](https://sandbaseai.github.io/cli/zh/search/#embeddings)
 
 - [`alibaba/text-embedding-v4` to `openai/text-embedding-3-large`](browse/embedding-1.md) (2)
 
