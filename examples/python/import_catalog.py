@@ -645,8 +645,14 @@ def main():
 
     text = (a.search or "").strip()
     exact_platform = re.match(r'platform:"([^"]+)"(?:\s+|$)', text, re.IGNORECASE)
-    words = (text[exact_platform.end():] if exact_platform else text).casefold().split()
-    if a.search is not None and not words and not exact_platform:
+    # Resolve only standalone aliases here so "谷歌地图 评论" stays a task query.
+    platform_name = exact_platform[1] if exact_platform else PLATFORM_ALIASES.get(text.casefold())
+    if exact_platform:
+        text = text[exact_platform.end():]
+    elif platform_name:
+        text = ""
+    words = text.casefold().split()
+    if a.search is not None and not words and not platform_name:
         ap.error("--search needs at least one word")
     amazon = re.fullmatch(r"(?:亚马逊|amazon)(商品搜索|商品详情|商品评论|商品评价|评论|评价)", "".join(words))
     if amazon:
@@ -716,9 +722,9 @@ def main():
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
     platform_tip = ""
-    if exact_platform:
+    if platform_name:
         names = {row["vendor"] for row in rows}
-        name = exact_platform[1]
+        name = platform_name
         if name not in names:
             name = " ".join(name.split())
         if name not in names:
@@ -814,6 +820,8 @@ def main():
             # Keep Exa distinct from "exact phrase" and "example".
             if match_exa and not re.search(r"(?<![a-z0-9])exa(?![a-z0-9])", text):
                 return None
+            if query == row["vendor"].casefold():
+                return 0
             if phrase.replace(" ", "-") in tags:
                 return 1
             matches = all(word in text or term in text or term.replace("-", " ") in text

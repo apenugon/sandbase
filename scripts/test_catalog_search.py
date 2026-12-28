@@ -190,6 +190,19 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(self.invoke("--search", "sandbase search " + args).returncode, 2)
         self.assertEqual(self.invoke("--search", "sandbase search -t embedding", "--type", "api").returncode, 2)
 
+    def test_plain_platform_names_prioritize_owners_over_mentions(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for term, vendor in [("谷歌", "Google"), ("亚马逊", "Amazon"), ("必应", "Bing"), ("苹果商店", "App Store")]:
+            data["models"][0]["tags"] = [vendor.lower()]
+            data["models"][1]["vendor"] = vendor
+            path.write_text(json.dumps(data))
+            exact = self.invoke("--search", term).stdout
+            self.assertIn("exa/search", exact)
+            self.assertNotIn("demo/tool", exact)
+            broad = self.invoke("--search", vendor).stdout
+            self.assertLess(broad.index("exa/search"), broad.index("demo/tool"))
+
     def test_exact_platform_search(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
