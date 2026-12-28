@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/weidian.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weidian%2Fproduct-detail#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve comprehensive product information from Weidian, including inventory, price ranges, variant specifications, and images, using an item ID or URL.
 

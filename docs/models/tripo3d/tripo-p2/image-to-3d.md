@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo-p2%2Fimage-to-3d#inspect)
 
-**Price:** from $1 to $1.3 per run, depending on parameters · **Modes:** async
+**Price:** $1–$1.3 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Tripo P2 is Tripo3D's latest flagship 3D generation model. It reconstructs a production-ready mesh with optional PBR textures from a single image.
 

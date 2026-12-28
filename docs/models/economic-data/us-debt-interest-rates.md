@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/economic-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=economic-data%2Fus-debt-interest-rates#inspect)
 
-**Price:** from $0.012 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012 per run in this example (actual price may vary) · **Modes:** sync
 
 List average monthly interest rates on outstanding US Treasury securities filtered by security type and start date.
 

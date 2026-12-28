@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sand-ai.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandai%2Fmagi-2#inspect)
 
-**Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.32–$2.4 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to 30 seconds with native audio. Call it from this page, through /v1/run, or with the Volcengine Ark compatible API that Sand AI documents for MAGI-2.
 

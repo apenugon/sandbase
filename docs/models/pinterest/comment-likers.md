@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fcomment-likers#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 List users who liked a specific Pinterest comment using its comment identifier. Returns profile details such as usernames, follower counts, and board statistics.
 

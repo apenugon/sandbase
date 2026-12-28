@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fevent-detail#inspect)
 
-**Price:** from $0.001188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001188 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve session details, venue information, and ticket tiers for a specific Bilibili event using its identifier or URL.
 

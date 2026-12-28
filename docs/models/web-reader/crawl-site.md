@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/web-reader.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=web-reader%2Fcrawl-site#inspect)
 
-**Price:** from $0.002937 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002937 per run in this example (actual price may vary) · **Modes:** sync
 
 Get Markdown content from multiple linked pages on a single domain starting from a base URL.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/ideogram.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ideogram%2F4.6%2Fedit#inspect)
 
-**Price:** from $0.008 to $0.22 per run, depending on parameters · **Modes:** async
+**Price:** $0.008–$0.22 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Ideogram 4.6 Edit changes an image from a text instruction, with optional mask and reference images, keeping text rendering sharp.
 

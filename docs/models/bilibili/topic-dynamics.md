@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Ftopic-dynamics#inspect)
 
-**Price:** from $0.036 per run, depending on parameters · **Modes:** sync
+**Price:** $0.036 per run in this example (actual price may vary) · **Modes:** sync
 
 List posts categorized under a specific Bilibili topic using its topic ID or URL. Returns post details, author profiles, engagement counts, and media URLs.
 

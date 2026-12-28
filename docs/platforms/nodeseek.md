@@ -4,11 +4,11 @@ Call 5 NodeSeek endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`nodeseek/category-posts`](../models/nodeseek/category-posts.md) | List posts from a specific NodeSeek category using its category slug or identifier. | from $0.001188 per run, depending on parameters |
-| [`nodeseek/comments`](../models/nodeseek/comments.md) | List replies from a NodeSeek post in chronological floor order using a post URL or post ID. | from $0.001188 per run, depending on parameters |
-| [`nodeseek/latest-posts`](../models/nodeseek/latest-posts.md) | List the newest posts across NodeSeek in reverse chronological order with optional pagination. Each entry includes metadata such as post… | from $0.001188 to $0.00594 per run, depending on parameters |
-| [`nodeseek/post-detail`](../models/nodeseek/post-detail.md) | Get detailed metadata and the full body text of a NodeSeek discussion thread using its URL or numerical ID. | from $0.001188 per run, depending on parameters |
-| [`nodeseek/profile`](../models/nodeseek/profile.md) | Look up public profile metrics and account attributes for a NodeSeek user using their user identifier or space link. | from $0.009 per run, depending on parameters |
+| [`nodeseek/category-posts`](../models/nodeseek/category-posts.md) | List posts from a specific NodeSeek category using its category slug or identifier. | $0.001188 per run in this example (actual price may vary) |
+| [`nodeseek/comments`](../models/nodeseek/comments.md) | List replies from a NodeSeek post in chronological floor order using a post URL or post ID. | $0.001188 per run in this example (actual price may vary) |
+| [`nodeseek/latest-posts`](../models/nodeseek/latest-posts.md) | List the newest posts across NodeSeek in reverse chronological order with optional pagination. Each entry includes metadata such as post… | $0.001188–$0.00594 per run in these examples (actual price may fall outside this range) |
+| [`nodeseek/post-detail`](../models/nodeseek/post-detail.md) | Get detailed metadata and the full body text of a NodeSeek discussion thread using its URL or numerical ID. | $0.001188 per run in this example (actual price may vary) |
+| [`nodeseek/profile`](../models/nodeseek/profile.md) | Look up public profile metrics and account attributes for a NodeSeek user using their user identifier or space link. | $0.009 per run in this example (actual price may vary) |
 
 ## Quick start
 

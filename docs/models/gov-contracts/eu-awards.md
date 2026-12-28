@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/government-contracts.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=gov-contracts%2Feu-awards#inspect)
 
-**Price:** from $0.019188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.019188 per run in this example (actual price may vary) · **Modes:** sync
 
 Search EU and EEA public contract award notices by country, CPV classification, date range, or keyword. Returns winning vendors, buyer names, and award amounts sorted newest first.
 

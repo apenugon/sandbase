@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/behance.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=behance%2Fsearch#inspect)
 
-**Price:** from $0.002084 to $0.01042 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search for Behance users and artist profiles using keywords matching names or design specialties. Returns profile summaries with follower counts, locations, and hiring availability.
 

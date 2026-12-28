@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/alibaba-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba-com%2Fshop-reviews#inspect)
 
-**Price:** from $0.028791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.028791 per run in this example (actual price may vary) · **Modes:** sync
 
 List customer reviews left for an Alibaba.com seller across all its products using a store domain, store link, or company and seller identifiers.
 

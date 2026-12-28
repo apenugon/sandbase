@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Ftoken-supply-history#inspect)
 
-**Price:** from $0.014395 per run, depending on parameters · **Modes:** sync
+**Price:** $0.014395 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up daily historical token supply metrics, circulating percentages, and market valuations for a specific cryptocurrency symbol.
 

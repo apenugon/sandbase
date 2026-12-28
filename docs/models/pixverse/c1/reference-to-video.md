@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fc1%2Freference-to-video#inspect)
 
-**Price:** from $0.03 to $1.8 per run, depending on parameters · **Modes:** async
+**Price:** $0.03–$1.8 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 PixVerse C1 reference-to-video generates a 1 to 15 second clip from up to 7 named reference images that you cite in the prompt with @name, at 360p to 1080p, with optional generated audio.
 

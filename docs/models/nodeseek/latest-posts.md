@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/nodeseek.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nodeseek%2Flatest-posts#inspect)
 
-**Price:** from $0.001188 to $0.00594 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001188–$0.00594 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List the newest posts across NodeSeek in reverse chronological order with optional pagination. Each entry includes metadata such as post titles, excerpts, categories, and author names.
 

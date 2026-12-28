@@ -87,7 +87,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`tiktok/top-ads-search`](../models/tiktok/top-ads-search.md) | ~0.0012 | sync | Search TikTok Creative Center top video ads by keyword, with campaign objective, performance percentile, and… |
 | [`tiktok/trending-feed`](../models/tiktok/trending-feed.md) | ~0.0008 | sync | Sample TikTok's For You feed as served to a viewer in one country (caption, views, likes, comments, author). Returns a… |
 | [`tiktok/trending-hashtags`](../models/tiktok/trending-hashtags.md) | ~0.0012 | sync | Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count,… |
-| [`tiktok/trending-hashtags-history`](../models/tiktok/trending-hashtags-history.md) | 0.001209 | sync | Retrieve historical snapshots of trending TikTok hashtags across countries, industries, and custom date ranges. |
+| [`tiktok/trending-hashtags-history`](../models/tiktok/trending-hashtags-history.md) | example: 0.001209 | sync | Retrieve historical snapshots of trending TikTok hashtags across countries, industries, and custom date ranges. |
 | [`tiktok/user-post`](../models/tiktok/user-post.md) | 0.014286 / call | sync | Get posts published by a TikTok user identified by secUid, with cursor pagination and latest or popular sorting. Use… |
 | [`tiktok/user-stories`](../models/tiktok/user-stories.md) | ~0.0011 | sync | Get active public stories and engagement metrics for a TikTok user by handle. |
 | [`tiktok/video`](../models/tiktok/video.md) | ~0.0004 | sync | Fetch a single TikTok video by URL with its caption and engagement counts (views, likes, comments, shares, saves). |
@@ -154,11 +154,11 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`tmdb/get-title`](../models/tmdb/get-title.md) | ~0.01 | sync | Details of a known movie or show: when it came out, what it is about, who is in it, how it is rated, and whether TMDB… |
 | [`tmdb/get-watch-providers`](../models/tmdb/get-watch-providers.md) | ~0.01 | sync | Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US). |
 | [`tmdb/search`](../models/tmdb/search.md) | ~0.01 | sync | Resolve a title or person name to a TMDB id and media type before calling get_title, get_credits, get_watch_providers,… |
-| [`tokopedia/categories`](../models/tokopedia/categories.md) | 0.0045 | sync | List Tokopedia top-level and second-level product categories, optionally filtered by keyword or parent category… |
-| [`tokopedia/category-products`](../models/tokopedia/category-products.md) | 0.007188 | sync | List products in a Tokopedia category with options to filter by price, condition, store tier, and rating. |
-| [`tokopedia/deals`](../models/tokopedia/deals.md) | 0.007188 | sync | List discounted products and active promotions from Tokopedia's daily deals showcase by category. |
-| [`tokopedia/product-detail`](../models/tokopedia/product-detail.md) | 0.001 | sync | Look up full product data from a Tokopedia product URL, including pricing, description text, stock, review metrics,… |
-| [`tokopedia/product-rating-summary`](../models/tokopedia/product-rating-summary.md) | 0.004041 | sync | Get aggregate rating scores and review distributions for a Tokopedia item using its product identifier. The response… |
-| [`tokopedia/related-products`](../models/tokopedia/related-products.md) | 0.004313 | sync | Retrieve recommended and similar items displayed on a Tokopedia product listing using a product ID. |
+| [`tokopedia/categories`](../models/tokopedia/categories.md) | example: 0.0045 | sync | List Tokopedia top-level and second-level product categories, optionally filtered by keyword or parent category… |
+| [`tokopedia/category-products`](../models/tokopedia/category-products.md) | example: 0.007188 | sync | List products in a Tokopedia category with options to filter by price, condition, store tier, and rating. |
+| [`tokopedia/deals`](../models/tokopedia/deals.md) | example: 0.007188 | sync | List discounted products and active promotions from Tokopedia's daily deals showcase by category. |
+| [`tokopedia/product-detail`](../models/tokopedia/product-detail.md) | example: 0.001 | sync | Look up full product data from a Tokopedia product URL, including pricing, description text, stock, review metrics,… |
+| [`tokopedia/product-rating-summary`](../models/tokopedia/product-rating-summary.md) | example: 0.004041 | sync | Get aggregate rating scores and review distributions for a Tokopedia item using its product identifier. The response… |
+| [`tokopedia/related-products`](../models/tokopedia/related-products.md) | example: 0.004313 | sync | Retrieve recommended and similar items displayed on a Tokopedia product listing using a product ID. |
 
 Page 24 of 30 · [All api ranges](../INDEX.md#api) · [Previous page](api-23.md) · [Next page](api-25.md)

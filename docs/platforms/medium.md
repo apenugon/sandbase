@@ -4,21 +4,21 @@ Call 15 Medium endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`medium/article-detail`](../models/medium/article-detail.md) | Retrieve full article text, metadata, author details, and engagement counts for a single Medium story using its URL or story ID. | from $0.002374 per run, depending on parameters |
-| [`medium/comments`](../models/medium/comments.md) | Get up to 25 reader responses and engagement metrics for a Medium story using its URL or story ID. | from $0.025001 per run, depending on parameters |
-| [`medium/followers`](../models/medium/followers.md) | List accounts that follow a specified Medium author or publication using their username or profile URL. | from $0.009291 per run, depending on parameters |
-| [`medium/following`](../models/medium/following.md) | List the accounts that a specific Medium author follows using their username or profile link. | from $0.009291 per run, depending on parameters |
-| [`medium/profile`](../models/medium/profile.md) | Look up public profile details for a Medium user using their username or profile link. | from $0.002374 per run, depending on parameters |
-| [`medium/publication`](../models/medium/publication.md) | Retrieve articles from a specified Medium publication using its slug or URL. | from $0.002084 to $0.006252 per run, depending on parameters |
-| [`medium/publication-info`](../models/medium/publication-info.md) | Get profile and metadata for a Medium publication using its slug, URL, or custom domain. Returns details such as subscriber counts,… | from $0.009 per run, depending on parameters |
-| [`medium/publication-search`](../models/medium/publication-search.md) | Search Medium publications by keyword and retrieve matching publication profiles, subscriber counts, and identifiers. | from $0.045 per run, depending on parameters |
-| [`medium/related-tags`](../models/medium/related-tags.md) | List topics related to a specific Medium tag along with follower counts and post totals. | from $0.0045 per run, depending on parameters |
-| [`medium/search`](../models/medium/search.md) | Search Medium stories matching a keyword and retrieve article metadata including titles, excerpts, authors, and engagement counts. | from $0.023876 per run, depending on parameters |
-| [`medium/tag`](../models/medium/tag.md) | List articles categorized under a specific Medium topic tag. Provide a tag slug to retrieve article titles, excerpts, author details, and… | from $0.002084 to $0.006252 per run, depending on parameters |
-| [`medium/tag-info`](../models/medium/tag-info.md) | Look up follower and post counts for a specific Medium topic using its tag slug or URL. | from $0.001 per run, depending on parameters |
-| [`medium/tag-search`](../models/medium/tag-search.md) | Search Medium topics and tags matching a keyword query. Returns matching topic records with their follower counts, post counts, and URL… | from $0.0045 per run, depending on parameters |
-| [`medium/user-posts`](../models/medium/user-posts.md) | List articles posted by a specific Medium user along with engagement counts and body text using their username or profile URL. | from $0.002084 to $0.006252 per run, depending on parameters |
-| [`medium/user-search`](../models/medium/user-search.md) | Search for Medium authors matching a query keyword. Returns author profiles with follower counts, biographies, and usernames. | from $0.003708 per run, depending on parameters |
+| [`medium/article-detail`](../models/medium/article-detail.md) | Retrieve full article text, metadata, author details, and engagement counts for a single Medium story using its URL or story ID. | $0.002374 per run in this example (actual price may vary) |
+| [`medium/comments`](../models/medium/comments.md) | Get up to 25 reader responses and engagement metrics for a Medium story using its URL or story ID. | $0.025001 per run in this example (actual price may vary) |
+| [`medium/followers`](../models/medium/followers.md) | List accounts that follow a specified Medium author or publication using their username or profile URL. | $0.009291 per run in this example (actual price may vary) |
+| [`medium/following`](../models/medium/following.md) | List the accounts that a specific Medium author follows using their username or profile link. | $0.009291 per run in this example (actual price may vary) |
+| [`medium/profile`](../models/medium/profile.md) | Look up public profile details for a Medium user using their username or profile link. | $0.002374 per run in this example (actual price may vary) |
+| [`medium/publication`](../models/medium/publication.md) | Retrieve articles from a specified Medium publication using its slug or URL. | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
+| [`medium/publication-info`](../models/medium/publication-info.md) | Get profile and metadata for a Medium publication using its slug, URL, or custom domain. Returns details such as subscriber counts,… | $0.009 per run in this example (actual price may vary) |
+| [`medium/publication-search`](../models/medium/publication-search.md) | Search Medium publications by keyword and retrieve matching publication profiles, subscriber counts, and identifiers. | $0.045 per run in this example (actual price may vary) |
+| [`medium/related-tags`](../models/medium/related-tags.md) | List topics related to a specific Medium tag along with follower counts and post totals. | $0.0045 per run in this example (actual price may vary) |
+| [`medium/search`](../models/medium/search.md) | Search Medium stories matching a keyword and retrieve article metadata including titles, excerpts, authors, and engagement counts. | $0.023876 per run in this example (actual price may vary) |
+| [`medium/tag`](../models/medium/tag.md) | List articles categorized under a specific Medium topic tag. Provide a tag slug to retrieve article titles, excerpts, author details, and… | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
+| [`medium/tag-info`](../models/medium/tag-info.md) | Look up follower and post counts for a specific Medium topic using its tag slug or URL. | $0.001 per run in this example (actual price may vary) |
+| [`medium/tag-search`](../models/medium/tag-search.md) | Search Medium topics and tags matching a keyword query. Returns matching topic records with their follower counts, post counts, and URL… | $0.0045 per run in this example (actual price may vary) |
+| [`medium/user-posts`](../models/medium/user-posts.md) | List articles posted by a specific Medium user along with engagement counts and body text using their username or profile URL. | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
+| [`medium/user-search`](../models/medium/user-search.md) | Search for Medium authors matching a query keyword. Returns author profiles with follower counts, biographies, and usernames. | $0.003708 per run in this example (actual price may vary) |
 
 ## Quick start
 

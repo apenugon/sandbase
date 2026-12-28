@@ -4,10 +4,10 @@ Call 4 Patreon endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`patreon/explore`](../models/patreon/explore.md) | List ranked creators within a specific Patreon directory category. Requires a category identifier such as podcasts or top-1000. | from $0.002084 to $0.006252 per run, depending on parameters |
-| [`patreon/profile`](../models/patreon/profile.md) | Look up public Patreon creator profile details using a creator handle, username slug, or profile URL. | from $0.002084 per run, depending on parameters |
-| [`patreon/search`](../models/patreon/search.md) | Search for Patreon profiles by keyword to retrieve public account metadata, patron totals, and post counts. | from $0.036 to $0.108 per run, depending on parameters |
-| [`patreon/user-posts`](../models/patreon/user-posts.md) | List public posts and engagement statistics for a Patreon creator using their profile handle or vanity URL. | from $0.002084 to $0.006252 per run, depending on parameters |
+| [`patreon/explore`](../models/patreon/explore.md) | List ranked creators within a specific Patreon directory category. Requires a category identifier such as podcasts or top-1000. | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
+| [`patreon/profile`](../models/patreon/profile.md) | Look up public Patreon creator profile details using a creator handle, username slug, or profile URL. | $0.002084 per run in this example (actual price may vary) |
+| [`patreon/search`](../models/patreon/search.md) | Search for Patreon profiles by keyword to retrieve public account metadata, patron totals, and post counts. | $0.036–$0.108 per run in these examples (actual price may fall outside this range) |
+| [`patreon/user-posts`](../models/patreon/user-posts.md) | List public posts and engagement statistics for a Patreon creator using their profile handle or vanity URL. | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

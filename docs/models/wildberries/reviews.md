@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wildberries.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wildberries%2Freviews#inspect)
 
-**Price:** from $0.007249 per run, depending on parameters · **Modes:** sync
+**Price:** $0.007249 per run in this example (actual price may vary) · **Modes:** sync
 
 List customer reviews for a Wildberries item using its product identifier or URL. Returns review scores, text feedback, pros and cons, variant selections, and helpfulness counts.
 

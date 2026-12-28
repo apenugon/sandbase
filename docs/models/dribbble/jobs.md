@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dribbble.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dribbble%2Fjobs#inspect)
 
-**Price:** from $0.088355 per run, depending on parameters · **Modes:** sync
+**Price:** $0.088355 per run in this example (actual price may vary) · **Modes:** sync
 
 List currently open design jobs on Dribbble with optional filtering by title, company, or location.
 

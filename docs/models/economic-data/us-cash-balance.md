@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/economic-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=economic-data%2Fus-cash-balance#inspect)
 
-**Price:** from $0.016791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.016791 per run in this example (actual price may vary) · **Modes:** sync
 
 Get daily cash account statements from the US Treasury, including opening balances, closing balances, deposits, and withdrawals.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/owler.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=owler%2Fcompany#inspect)
 
-**Price:** from $0.001791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001791 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve firmographic data, executive leadership, financial metrics, and competitor information using an Owler company profile URL.
 

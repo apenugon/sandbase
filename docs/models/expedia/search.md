@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/expedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=expedia%2Fsearch#inspect)
 
-**Price:** from $0.002084 to $0.018756 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.018756 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search for hotels and accommodation listings on Expedia by destination keyword. Returns property details, nightly rates, total rates, review scores, and direct listing links.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/flickr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=flickr%2Fsearch#inspect)
 
-**Price:** from $0.036 to $0.18 per run, depending on parameters · **Modes:** sync
+**Price:** $0.036–$0.18 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search Flickr photos and videos matching a query keyword. Returns media URLs, titles, author details, and timestamp metadata.
 

@@ -30,8 +30,8 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`meta/muse-image-2/edit`](../models/meta/muse-image-2/edit.md) | Edit or combine up to 10 reference images with a text prompt using Meta Muse Image 2. | from $0.01 to $0.1 per run, depending on parameters |
-| [`meta/muse-image-2/text-to-image`](../models/meta/muse-image-2/text-to-image.md) | Generate images from text prompts with Meta Muse Image 2, Meta's latest image model with strong prompt following and legible in-image text. | from $0.01 to $0.1 per run, depending on parameters |
+| [`meta/muse-image-2/edit`](../models/meta/muse-image-2/edit.md) | Edit or combine up to 10 reference images with a text prompt using Meta Muse Image 2. | $0.01–$0.1 per run in these examples (actual price may fall outside this range) |
+| [`meta/muse-image-2/text-to-image`](../models/meta/muse-image-2/text-to-image.md) | Generate images from text prompts with Meta Muse Image 2, Meta's latest image model with strong prompt following and legible in-image text. | $0.01–$0.1 per run in these examples (actual price may fall outside this range) |
 | [`meta/sam-3/3d-align`](../models/meta/sam-3/3d-align.md) | SAM 3D Align by Meta places a SAM 3D Body mesh into the scene of its source image, optionally combining it with a SAM 3D Objects mesh into… | $0.024 per call |
 | [`meta/sam-3/3d-body`](../models/meta/sam-3/3d-body.md) | SAM 3D Body by Meta reconstructs the 3D shape and pose of the people in a single image and returns them as a GLB mesh. | $0.024 per call |
 | [`meta/sam-3/3d-objects`](../models/meta/sam-3/3d-objects.md) | Sam 3 3d Objects by Meta - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for games, AR/VR,… | $0.024 per run |
@@ -42,9 +42,9 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`meta/muse-video-2/continue-video`](../models/meta/muse-video-2/continue-video.md) | Continue an existing clip with a new 4-30 second 720p shot with native audio that picks up from its last frame, using Meta Muse Video 2. | about $2.8 per call |
-| [`meta/muse-video-2/image-to-video`](../models/meta/muse-video-2/image-to-video.md) | Animate an image into a 4-30 second 720p video with synchronized native audio using Meta Muse Video 2. | from $0.32 to $2.4 per run, depending on parameters |
-| [`meta/muse-video-2/reference-to-video`](../models/meta/muse-video-2/reference-to-video.md) | Generate 4-30 second 720p videos with native audio that keep characters, products, places, and voices consistent with up to 20 reference… | from $0.32 to $2.4 per run, depending on parameters |
-| [`meta/muse-video-2/text-to-video`](../models/meta/muse-video-2/text-to-video.md) | Generate 4-30 second 720p videos with synchronized native audio from a text prompt using Meta Muse Video 2. | from $0.32 to $2.4 per run, depending on parameters |
+| [`meta/muse-video-2/image-to-video`](../models/meta/muse-video-2/image-to-video.md) | Animate an image into a 4-30 second 720p video with synchronized native audio using Meta Muse Video 2. | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
+| [`meta/muse-video-2/reference-to-video`](../models/meta/muse-video-2/reference-to-video.md) | Generate 4-30 second 720p videos with native audio that keep characters, products, places, and voices consistent with up to 20 reference… | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
+| [`meta/muse-video-2/text-to-video`](../models/meta/muse-video-2/text-to-video.md) | Generate 4-30 second 720p videos with synchronized native audio from a text prompt using Meta Muse Video 2. | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
 | [`meta/muse-video-2/video-to-video`](../models/meta/muse-video-2/video-to-video.md) | Edit or restyle up to 5 input videos with a text prompt, adding, removing, or replacing objects and characters or changing the camera,… | about $2.8 per call |
 
 ## Quick start

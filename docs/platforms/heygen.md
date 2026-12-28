@@ -20,9 +20,9 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 | [`heygen/avatar6/image-to-video`](../models/heygen/avatar6/image-to-video.md) | HeyGen Avatar 6 by HeyGen turns a photo of a person and a speech track into a lifelike talking video. | about $0.6 per call |
 | [`heygen/avatar6/ref-video-to-video`](../models/heygen/avatar6/ref-video-to-video.md) | HeyGen Avatar 6 by HeyGen animates an illustrated or animated character from a reference video, lip-synced to speech audio. | about $0.6 per call |
 | [`heygen/heygen-avatar4/image-to-video`](../models/heygen/heygen-avatar4/image-to-video.md) | HeyGen Avatar 4 Image to Video turns a photo with a clear face into a talking presenter that speaks a text script in a chosen voice or… | about $0.5 per call |
-| [`heygen/heygen-video/image-to-video`](../models/heygen/heygen-video/image-to-video.md) | HeyGen Video Image to Video animates a first-frame image into a 5-15 second video at up to 2K resolution. | from $0.1 to $1.5 per run, depending on parameters |
-| [`heygen/heygen-video/reference-to-video`](../models/heygen/heygen-video/reference-to-video.md) | HeyGen Video Reference to Video generates a 5-15 second video guided by reference images, videos and audio. | from $0.35 to $2.7 per run, depending on parameters |
-| [`heygen/heygen-video/text-to-video`](../models/heygen/heygen-video/text-to-video.md) | HeyGen Video Text to Video turns a text prompt into a 5-15 second video at up to 2K resolution. | from $0.1 to $0.9 per run, depending on parameters |
+| [`heygen/heygen-video/image-to-video`](../models/heygen/heygen-video/image-to-video.md) | HeyGen Video Image to Video animates a first-frame image into a 5-15 second video at up to 2K resolution. | $0.1–$1.5 per run in these examples (actual price may fall outside this range) |
+| [`heygen/heygen-video/reference-to-video`](../models/heygen/heygen-video/reference-to-video.md) | HeyGen Video Reference to Video generates a 5-15 second video guided by reference images, videos and audio. | $0.35–$2.7 per run in these examples (actual price may fall outside this range) |
+| [`heygen/heygen-video/text-to-video`](../models/heygen/heygen-video/text-to-video.md) | HeyGen Video Text to Video turns a text prompt into a 5-15 second video at up to 2K resolution. | $0.1–$0.9 per run in these examples (actual price may fall outside this range) |
 | [`heygen/lipsync/precision`](../models/heygen/lipsync/precision.md) | HeyGen v3 Lipsync (precision) replaces the speech in a video and re-syncs the speaker's lips to the new audio. | about $0.5 per call |
 | [`heygen/lipsync/speed`](../models/heygen/lipsync/speed.md) | HeyGen v3 Lipsync (speed) replaces the speech in a video and re-syncs the speaker's lips to the new audio. | about $0.25 per call |
 | [`heygen/video-agent/v3`](../models/heygen/video-agent/v3.md) | HeyGen Video Agent V3 turns one text prompt describing topic, audience, length, and tone into a complete presenter video, choosing the… | about $1.02 per call |
@@ -31,10 +31,10 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`heygen/heygen-voice`](../models/heygen/heygen-voice.md) | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference recording. | from $0.03 per run, depending on parameters |
-| [`heygen/heygen-voice/turbo`](../models/heygen/heygen-voice/turbo.md) | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice cloning. | from $0.004 per run, depending on parameters |
-| [`heygen/voice`](../models/heygen/voice.md) | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference… | from $0.00423 per run, depending on parameters |
-| [`heygen/voice/turbo`](../models/heygen/voice/turbo.md) | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a… | from $0.000544 per run, depending on parameters |
+| [`heygen/heygen-voice`](../models/heygen/heygen-voice.md) | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference recording. | $0.03 per run in this example (actual price may vary) |
+| [`heygen/heygen-voice/turbo`](../models/heygen/heygen-voice/turbo.md) | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice cloning. | $0.004 per run in this example (actual price may vary) |
+| [`heygen/voice`](../models/heygen/voice.md) | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference… | $0.00423 per run in this example (actual price may vary) |
+| [`heygen/voice/turbo`](../models/heygen/voice/turbo.md) | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a… | $0.000544 per run in this example (actual price may vary) |
 
 ## Quick start
 

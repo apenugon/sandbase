@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Ftrend-reports#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve curated Pinterest trend reports containing trending topics, descriptions, related search terms, and sample pin identifiers.
 

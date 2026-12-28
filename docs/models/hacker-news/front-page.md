@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hacker-news.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hacker-news%2Ffront-page#inspect)
 
-**Price:** from $0.008166 per run, depending on parameters · **Modes:** sync
+**Price:** $0.008166 per run in this example (actual price may vary) · **Modes:** sync
 
 List the stories currently ranked on the Hacker News front page along with their scores, submission URLs, and comment counts. Accepts an optional pagination token to fetch additional pages.
 

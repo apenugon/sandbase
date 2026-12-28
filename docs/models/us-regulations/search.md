@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/us-regulations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=us-regulations%2Fsearch#inspect)
 
-**Price:** from $0.033584 per run, depending on parameters · **Modes:** sync
+**Price:** $0.033584 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Federal Register documents across agencies, document categories, CFR titles, keywords, and publication dates. Returns matching entries with document numbers, excerpts, summaries, and official PDF URLs.
 

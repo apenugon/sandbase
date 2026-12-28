@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/coupang.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coupang%2Franking#inspect)
 
-**Price:** from $0.044646 per run, depending on parameters · **Modes:** sync
+**Price:** $0.044646 per run in this example (actual price may vary) · **Modes:** sync
 
 List popular items, recent price drops, or listings below their usual prices on Coupang Korea. Filter by list type and paginate through results using page tokens.
 

@@ -4,8 +4,8 @@ Call 2 Baidu Maps endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`baidu-maps/place-detail`](../models/baidu-maps/place-detail.md) | Get detailed information about a single place on Baidu Maps using its 24-character identifier or URL. | from $0.014125 per run, depending on parameters |
-| [`baidu-maps/search`](../models/baidu-maps/search.md) | Search Baidu Maps for businesses and locations by city and keyword. Returns names, addresses, phone numbers, categories, opening hours,… | from $0.007209 per run, depending on parameters |
+| [`baidu-maps/place-detail`](../models/baidu-maps/place-detail.md) | Get detailed information about a single place on Baidu Maps using its 24-character identifier or URL. | $0.014125 per run in this example (actual price may vary) |
+| [`baidu-maps/search`](../models/baidu-maps/search.md) | Search Baidu Maps for businesses and locations by city and keyword. Returns names, addresses, phone numbers, categories, opening hours,… | $0.007209 per run in this example (actual price may vary) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/google.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fnano-banana-3%2Fupscale#inspect)
 
-**Price:** from $0.0504 to $0.3402 per run, depending on parameters · **Modes:** async
+**Price:** $0.0504–$0.3402 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Banana 3, keeping the composition, colors and text while adding sharpness and fine detail.
 

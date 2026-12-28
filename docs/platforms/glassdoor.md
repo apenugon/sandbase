@@ -5,11 +5,11 @@ Call 10 Glassdoor endpoints through SandBase with one API key: no separate accou
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`glassdoor/companies`](../models/glassdoor/companies.md) | Search companies on Glassdoor by name and get company ID, rating, review and salary counts, size, industry and headquarters. | $0.01 per call |
-| [`glassdoor/interviews`](../models/glassdoor/interviews.md) | List candidate interview experiences, questions, and hiring outcomes for an employer using a Glassdoor company URL. Filter interview… | from $0.002084 to $0.02084 per run, depending on parameters |
+| [`glassdoor/interviews`](../models/glassdoor/interviews.md) | List candidate interview experiences, questions, and hiring outcomes for an employer using a Glassdoor company URL. Filter interview… | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
 | [`glassdoor/jobs`](../models/glassdoor/jobs.md) | Search Glassdoor job listings by keyword and location, with title, company, rating, salary estimate, location and posting age. | $0.01 per call |
-| [`glassdoor/profile`](../models/glassdoor/profile.md) | Look up company profiles, industry categories, competitor lists, and platform section links using a Glassdoor company overview or reviews… | from $0.002084 per run, depending on parameters |
+| [`glassdoor/profile`](../models/glassdoor/profile.md) | Look up company profiles, industry categories, competitor lists, and platform section links using a Glassdoor company overview or reviews… | $0.002084 per run in this example (actual price may vary) |
 | [`glassdoor/reviews`](../models/glassdoor/reviews.md) | Get employee reviews for a company on Glassdoor by company ID, with rating, pros, cons, job title, date and sub-ratings. | $0.01 per call |
-| [`glassdoor/salaries`](../models/glassdoor/salaries.md) | List role-based compensation statistics and salary ranges for an organization using its Glassdoor profile URL. | from $0.002084 to $0.02084 per run, depending on parameters |
+| [`glassdoor/salaries`](../models/glassdoor/salaries.md) | List role-based compensation statistics and salary ranges for an organization using its Glassdoor profile URL. | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
 | [`glassdoor/search-jobs`](../models/glassdoor/search-jobs.md) | Start here for job discovery and employer comparison by hiring activity. | about $0.01 per call |
 | [`glassdoor/suggest-employers`](../models/glassdoor/suggest-employers.md) | Resolve an employer name to its Glassdoor employer id, e.g. | about $0.01 per call |
 | [`glassdoor/suggest-keywords`](../models/glassdoor/suggest-keywords.md) | Normalize a free-text role to the job titles Glassdoor knows before search_jobs. | about $0.01 per call |

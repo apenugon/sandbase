@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Fcrawl#inspect)
 
-**Price:** from $0.0075 per run, depending on parameters · **Modes:** async
+**Price:** $0.0075 per run in this example (actual price may vary) · **Modes:** async
 
 Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for each. Runs asynchronously — submit the job, then poll for results.
 

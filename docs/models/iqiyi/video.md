@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/iqiyi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=iqiyi%2Fvideo#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 Get metadata, engagement metrics, cast listings, and series context for an iQIYI video using its playback URL.
 

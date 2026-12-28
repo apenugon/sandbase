@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fdropship-products#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Search and list dropshipping products on 1688 by keyword or category ID with recent sales volume, fulfillment rates, and supplier metrics.
 

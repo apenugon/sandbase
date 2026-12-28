@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fadvertiser-search#inspect)
 
-**Price:** from $0.002396 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002396 per run in this example (actual price may vary) · **Modes:** sync
 
 Search for Pinterest advertisers by name prefix and retrieve matching account names with their search ranks.
 

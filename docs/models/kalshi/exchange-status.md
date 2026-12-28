@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/kalshi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kalshi%2Fexchange-status#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 Get the operational status of the Kalshi platform, including overall trading availability and segment-specific states without passing any parameters.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedream%2F5.5%2Fedit#inspect)
 
-**Price:** from $0.028 to $0.043 per run, depending on parameters · **Modes:** async
+**Price:** $0.028–$0.043 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Seedream 5.5 Edit by ByteDance edits images with text instructions and up to 10 reference images. It keeps unedited regions stable across many rounds of editing and can return transparent-background (RGBA) PNGs.
 

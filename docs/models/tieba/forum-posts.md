@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/baidu-tieba.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tieba%2Fforum-posts#inspect)
 
-**Price:** from $0.063063 per run, depending on parameters · **Modes:** sync
+**Price:** $0.063063 per run in this example (actual price may vary) · **Modes:** sync
 
 List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status.
 

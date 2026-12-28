@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/netease-cloud-music.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=netease-music%2Fsong-facts#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve encyclopedia metadata, genre classifications, mood tags, and favorite counts for a track using its NetEase Cloud Music song ID or URL.
 

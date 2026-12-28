@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/product-hunt.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-hunt%2Fcomments#inspect)
 
-**Price:** from $0.002084 to $0.006252 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List discussion comments and threads from a Product Hunt post or product page. Supply a target Product Hunt URL and optional pagination parameters to inspect community feedback.
 

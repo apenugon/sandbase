@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hongguo-short-drama.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hongguo%2Ftoplist#inspect)
 
-**Price:** from $0.012 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012 per run in this example (actual price may vary) · **Modes:** sync
 
 List top-ranking short drama series across Hongguo leaderboard categories such as hot, prestige, new, and bookmarked dramas.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/vidu.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq2%2Fimage-to-video%2Fturbo#inspect)
 
-**Price:** from $0.1 to $0.55 per run, depending on parameters · **Modes:** async
+**Price:** $0.1–$0.55 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Vidu Q2 Turbo image-to-video is the faster, lower-cost Q2 tier: animate a first-frame image, optionally toward an end frame, into a 2 to 8 second clip at 720p or 1080p.
 

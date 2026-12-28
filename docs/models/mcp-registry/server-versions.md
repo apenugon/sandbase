@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mcp-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mcp-registry%2Fserver-versions#inspect)
 
-**Price:** from $0.007188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.007188 per run in this example (actual price may vary) · **Modes:** sync
 
 List all historical versions of a specified Model Context Protocol server in reverse chronological order using its full server name.
 

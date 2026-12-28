@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dongchedi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dongchedi%2Fseries-prices#inspect)
 
-**Price:** from $0.039521 per run, depending on parameters · **Modes:** sync
+**Price:** $0.039521 per run in this example (actual price may vary) · **Modes:** sync
 
 List trim-level vehicle pricing for a specific car model in a Chinese city, including official guide figures, local dealer quotes, and average reported owner costs. Provide a car series ID or model URL along with an optional city name.
 

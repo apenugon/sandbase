@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fveo3.1%2Ffast%2Ftext-to-video#inspect)
 
-**Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.32–$2.4 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Veo 3.1 Fast Text to Video by Google, the faster Veo 3.1 tier, generates a 4, 6, or 8 second clip from a text prompt at 720p, 1080p, or 4K, with optional native audio and a negative prompt.
 

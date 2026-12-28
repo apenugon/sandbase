@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dewu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dewu%2Fproduct-summary#inspect)
 
-**Price:** from $0.008334 per run, depending on parameters · **Modes:** sync
+**Price:** $0.008334 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up overall product price summaries for items on Dewu using an SPU identifier, product URL, or share link.
 

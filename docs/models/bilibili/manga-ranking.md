@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fmanga-ranking#inspect)
 
-**Price:** from $0.06 per run, depending on parameters · **Modes:** sync
+**Price:** $0.06 per run in this example (actual price may vary) · **Modes:** sync
 
 List top-ranked series from Bilibili Manga leaderboards using optional board category filters. Returns metadata, follower counts, and ranking positions for up to 50 titles.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/product-recalls.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-recalls%2Fidentifier-search#inspect)
 
-**Price:** from $0.002396 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002396 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up US, UK, and EU product safety recalls using an Amazon ASIN, UPC, EAN barcode, SKU, or model number.
 

@@ -4,9 +4,9 @@ Call 3 Booking endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`booking/prices`](../models/booking/prices.md) | Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates. | from $0.002084 per run, depending on parameters |
-| [`booking/profile`](../models/booking/profile.md) | Look up profile information, facilities, guest ratings, and location data for a single accommodation using its property URL. | from $0.002084 per run, depending on parameters |
-| [`booking/reviews`](../models/booking/reviews.md) | List guest reviews, scores, and stay details for a specific Booking.com property using its hotel page URL. | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`booking/prices`](../models/booking/prices.md) | Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates. | $0.002084 per run in this example (actual price may vary) |
+| [`booking/profile`](../models/booking/profile.md) | Look up profile information, facilities, guest ratings, and location data for a single accommodation using its property URL. | $0.002084 per run in this example (actual price may vary) |
+| [`booking/reviews`](../models/booking/reviews.md) | List guest reviews, scores, and stay details for a specific Booking.com property using its hotel page URL. | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

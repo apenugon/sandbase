@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wechat-mp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-mp%2Farticle-search#inspect)
 
-**Price:** from $0.012 to $0.06 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012–$0.06 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search WeChat Official Account articles by keyword with filters for category and date range. Returns article titles, links, summaries, and account names.
 

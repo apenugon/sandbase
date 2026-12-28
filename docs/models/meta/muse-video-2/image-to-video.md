@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fmuse-video-2%2Fimage-to-video#inspect)
 
-**Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.32–$2.4 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Animate an image into a 4-30 second 720p video with synchronized native audio using Meta Muse Video 2.
 

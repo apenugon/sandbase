@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Ffollowers-list#inspect)
 
-**Price:** from $0.008334 per run, depending on parameters · **Modes:** sync
+**Price:** $0.008334 per run in this example (actual price may vary) · **Modes:** sync
 
 List followers of a specified Xiaohongshu account using a user ID or profile URL. Returns follower profile information, note counts, and audience metrics.
 

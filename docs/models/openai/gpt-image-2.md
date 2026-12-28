@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-image-2#inspect)
 
-**Price:** from $0.01 to $0.72 per run, depending on parameters · **Modes:** async
+**Price:** $0.01–$0.72 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images.
 

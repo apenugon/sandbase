@@ -74,29 +74,29 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`polymarket/time`](../models/polymarket/time.md) | 0.012 / call | sync | Returns the current Unix timestamp of the server. This can be used to synchronize client time with server time. |
 | [`polymarket/traded`](../models/polymarket/traded.md) | 0.012 / call | sync | A wallet's profile stats: total trades, biggest win, profile views and join date. |
 | [`polymarket/value`](../models/polymarket/value.md) | 0.012 / call | sync | Current USD value of a wallet's open positions, optionally limited to given markets. |
-| [`product-hunt/category-posts`](../models/product-hunt/category-posts.md) | 0.045 | sync | List recent product launches for a specific Product Hunt category. Requires a valid category slug and accepts an… |
-| [`product-hunt/comments`](../models/product-hunt/comments.md) | 0.002084–0.006252 | sync | List discussion comments and threads from a Product Hunt post or product page. Supply a target Product Hunt URL and… |
-| [`product-hunt/leaderboard`](../models/product-hunt/leaderboard.md) | 0.037188 | sync | Get the top 50 Product Hunt launches for a specific week, month, or year. Accepts an optional date string and period… |
-| [`product-hunt/post-detail`](../models/product-hunt/post-detail.md) | 0.001 | sync | Get the current vote count, status, and metadata for an individual Product Hunt launch using its numeric post ID. |
-| [`product-hunt/profile`](../models/product-hunt/profile.md) | 0.004167 | sync | Get profile metadata, launch details, and community ratings for a Product Hunt listing using its page URL. |
-| [`product-hunt/reviews`](../models/product-hunt/reviews.md) | 0.002084–0.006252 | sync | Retrieve star ratings, user feedback, pros, and cons for products on Product Hunt using a product URL. |
-| [`product-hunt/trending`](../models/product-hunt/trending.md) | 0.002084–0.004168 | sync | List trending products from Product Hunt over a selectable lookback window up to 30 days. Results include product… |
-| [`product-recalls/eu-recall-detail`](../models/product-recalls/eu-recall-detail.md) | 0.001917 | sync | Get details for an individual EU Safety Gate product recall using its alert number. It returns product identifiers,… |
-| [`product-recalls/eu-recall-stats`](../models/product-recalls/eu-recall-stats.md) | 0.0045 | sync | List aggregate counts of European Union Safety Gate product safety alerts grouped by category, origin, country, or… |
-| [`product-recalls/eu-recalls`](../models/product-recalls/eu-recalls.md) | 0.004188 | sync | List safety alerts for non-food consumer products from the European Safety Gate system. Filter records by product… |
-| [`product-recalls/identifier-search`](../models/product-recalls/identifier-search.md) | 0.002396 | sync | Look up US, UK, and EU product safety recalls using an Amazon ASIN, UPC, EAN barcode, SKU, or model number. |
-| [`product-recalls/recall-totals`](../models/product-recalls/recall-totals.md) | 0.0045 | sync | Get total notice counts, recent recall numbers, and latest record dates across US, UK, and EU safety databases without… |
-| [`product-recalls/search`](../models/product-recalls/search.md) | 0.004188 | sync | Search consumer product safety recalls across the United States, United Kingdom, and European Union using keywords or… |
-| [`product-recalls/uk-recall-detail`](../models/product-recalls/uk-recall-detail.md) | 0.001917 | sync | Look up detailed safety recall records for a specific UK product notice using its official report link. |
-| [`product-recalls/uk-recalls`](../models/product-recalls/uk-recalls.md) | 0.004188 | sync | List UK product recalls, safety reports, and safety alerts from the Office for Product Safety and Standards with… |
-| [`product-recalls/us-recall-detail`](../models/product-recalls/us-recall-detail.md) | 0.001 | sync | Get detailed information about a United States Consumer Product Safety Commission recall using a recall number or… |
-| [`product-recalls/us-recalls`](../models/product-recalls/us-recalls.md) | 0.001 | sync | List US consumer product safety recalls with details on hazards, affected units, and remedies. Filter notices by… |
-| [`ptt/board-categories`](../models/ptt/board-categories.md) | 0.0045 | sync | List one level of PTT's board directory hierarchy, starting at the root level or inside a specified folder. Input an… |
-| [`ptt/board-posts`](../models/ptt/board-posts.md) | 0.019188 | sync | List posts from a specified PTT board in reverse chronological order. It takes a board name or link and returns post… |
-| [`ptt/comments`](../models/ptt/comments.md) | 0.001 | sync | List comments on a specific PTT post in floor order. Filter entries by sentiment category or specific author username. |
-| [`ptt/hot-boards`](../models/ptt/hot-boards.md) | 0.0045 | sync | List PTT boards with the highest current user activity, sorted by active online count. Filter results by category or… |
-| [`ptt/post-detail`](../models/ptt/post-detail.md) | 0.001 | sync | Get the full text, interaction scores, and complete comment thread for a specific PTT post using its URL. |
-| [`ptt/search`](../models/ptt/search.md) | 0.019188 | sync | Search for posts within a specified PTT board using title keywords or platform operators. |
+| [`product-hunt/category-posts`](../models/product-hunt/category-posts.md) | example: 0.045 | sync | List recent product launches for a specific Product Hunt category. Requires a valid category slug and accepts an… |
+| [`product-hunt/comments`](../models/product-hunt/comments.md) | examples: 0.002084–0.006252 | sync | List discussion comments and threads from a Product Hunt post or product page. Supply a target Product Hunt URL and… |
+| [`product-hunt/leaderboard`](../models/product-hunt/leaderboard.md) | example: 0.037188 | sync | Get the top 50 Product Hunt launches for a specific week, month, or year. Accepts an optional date string and period… |
+| [`product-hunt/post-detail`](../models/product-hunt/post-detail.md) | example: 0.001 | sync | Get the current vote count, status, and metadata for an individual Product Hunt launch using its numeric post ID. |
+| [`product-hunt/profile`](../models/product-hunt/profile.md) | example: 0.004167 | sync | Get profile metadata, launch details, and community ratings for a Product Hunt listing using its page URL. |
+| [`product-hunt/reviews`](../models/product-hunt/reviews.md) | examples: 0.002084–0.006252 | sync | Retrieve star ratings, user feedback, pros, and cons for products on Product Hunt using a product URL. |
+| [`product-hunt/trending`](../models/product-hunt/trending.md) | examples: 0.002084–0.004168 | sync | List trending products from Product Hunt over a selectable lookback window up to 30 days. Results include product… |
+| [`product-recalls/eu-recall-detail`](../models/product-recalls/eu-recall-detail.md) | example: 0.001917 | sync | Get details for an individual EU Safety Gate product recall using its alert number. It returns product identifiers,… |
+| [`product-recalls/eu-recall-stats`](../models/product-recalls/eu-recall-stats.md) | example: 0.0045 | sync | List aggregate counts of European Union Safety Gate product safety alerts grouped by category, origin, country, or… |
+| [`product-recalls/eu-recalls`](../models/product-recalls/eu-recalls.md) | example: 0.004188 | sync | List safety alerts for non-food consumer products from the European Safety Gate system. Filter records by product… |
+| [`product-recalls/identifier-search`](../models/product-recalls/identifier-search.md) | example: 0.002396 | sync | Look up US, UK, and EU product safety recalls using an Amazon ASIN, UPC, EAN barcode, SKU, or model number. |
+| [`product-recalls/recall-totals`](../models/product-recalls/recall-totals.md) | example: 0.0045 | sync | Get total notice counts, recent recall numbers, and latest record dates across US, UK, and EU safety databases without… |
+| [`product-recalls/search`](../models/product-recalls/search.md) | example: 0.004188 | sync | Search consumer product safety recalls across the United States, United Kingdom, and European Union using keywords or… |
+| [`product-recalls/uk-recall-detail`](../models/product-recalls/uk-recall-detail.md) | example: 0.001917 | sync | Look up detailed safety recall records for a specific UK product notice using its official report link. |
+| [`product-recalls/uk-recalls`](../models/product-recalls/uk-recalls.md) | example: 0.004188 | sync | List UK product recalls, safety reports, and safety alerts from the Office for Product Safety and Standards with… |
+| [`product-recalls/us-recall-detail`](../models/product-recalls/us-recall-detail.md) | example: 0.001 | sync | Get detailed information about a United States Consumer Product Safety Commission recall using a recall number or… |
+| [`product-recalls/us-recalls`](../models/product-recalls/us-recalls.md) | example: 0.001 | sync | List US consumer product safety recalls with details on hazards, affected units, and remedies. Filter notices by… |
+| [`ptt/board-categories`](../models/ptt/board-categories.md) | example: 0.0045 | sync | List one level of PTT's board directory hierarchy, starting at the root level or inside a specified folder. Input an… |
+| [`ptt/board-posts`](../models/ptt/board-posts.md) | example: 0.019188 | sync | List posts from a specified PTT board in reverse chronological order. It takes a board name or link and returns post… |
+| [`ptt/comments`](../models/ptt/comments.md) | example: 0.001 | sync | List comments on a specific PTT post in floor order. Filter entries by sentiment category or specific author username. |
+| [`ptt/hot-boards`](../models/ptt/hot-boards.md) | example: 0.0045 | sync | List PTT boards with the highest current user activity, sorted by active online count. Filter results by category or… |
+| [`ptt/post-detail`](../models/ptt/post-detail.md) | example: 0.001 | sync | Get the full text, interaction scores, and complete comment thread for a specific PTT post using its URL. |
+| [`ptt/search`](../models/ptt/search.md) | example: 0.019188 | sync | Search for posts within a specified PTT board using title keywords or platform operators. |
 | [`pubmed/article`](../models/pubmed/article.md) | ~0.01 | sync | After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliations, funding or references of one… |
 | [`pubmed/full-text`](../models/pubmed/full-text.md) | ~0.01 | sync | Read the body of an open-access paper once you have its PMCID (from `search` with `db=pmc`, `summaries`, `article`… |
 | [`pubmed/related`](../models/pubmed/related.md) | ~0.01 | sync | Expand from one paper to its neighbourhood: reviews on the same topic (`similar`), later work building on it… |
@@ -112,12 +112,12 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`pypi/stats`](../models/pypi/stats.md) | ~0.01 | sync | Size PyPI as a whole or see which projects dominate its storage. |
 | [`pypi/user-projects`](../models/pypi/user-projects.md) | ~0.01 | sync | Find every package published or maintained by a given PyPI username (from a project's ownership or maintainer links). |
 | [`querit/search`](../models/querit/search.md) | ~0.0048 | sync | Search the web with Querit and get ranked results with title, URL, snippet and optional page content chunks for AI… |
-| [`quora/answers`](../models/quora/answers.md) | 0.002084–0.02084 | sync | Search Quora answers matching specific keywords. Returns answer text, author profiles, question links, and engagement… |
-| [`quora/posts`](../models/quora/posts.md) | 0.002084–0.02084 | sync | Search Quora posts by keyword and retrieve matching posts with engagement metrics, author metadata, and content… |
-| [`quora/profiles`](../models/quora/profiles.md) | 0.002084–0.02084 | sync | Search Quora user profiles by keyword to retrieve account details, credentials, and follower counts. |
-| [`quora/questions`](../models/quora/questions.md) | 0.002084–0.02084 | sync | Search for Quora questions matching specific keywords and retrieve engagement metrics like answer counts and follower… |
-| [`quora/search`](../models/quora/search.md) | 0.002084–0.02084 | sync | Search Quora for questions, answers, posts, profiles, and spaces matching a target keyword. Retrieve engagement… |
-| [`quora/topics`](../models/quora/topics.md) | 0.002084–0.02084 | sync | Search for Quora topics by keyword to retrieve topic names, identifiers, URLs, and follower counts. |
+| [`quora/answers`](../models/quora/answers.md) | examples: 0.002084–0.02084 | sync | Search Quora answers matching specific keywords. Returns answer text, author profiles, question links, and engagement… |
+| [`quora/posts`](../models/quora/posts.md) | examples: 0.002084–0.02084 | sync | Search Quora posts by keyword and retrieve matching posts with engagement metrics, author metadata, and content… |
+| [`quora/profiles`](../models/quora/profiles.md) | examples: 0.002084–0.02084 | sync | Search Quora user profiles by keyword to retrieve account details, credentials, and follower counts. |
+| [`quora/questions`](../models/quora/questions.md) | examples: 0.002084–0.02084 | sync | Search for Quora questions matching specific keywords and retrieve engagement metrics like answer counts and follower… |
+| [`quora/search`](../models/quora/search.md) | examples: 0.002084–0.02084 | sync | Search Quora for questions, answers, posts, profiles, and spaces matching a target keyword. Retrieve engagement… |
+| [`quora/topics`](../models/quora/topics.md) | examples: 0.002084–0.02084 | sync | Search for Quora topics by keyword to retrieve topic names, identifiers, URLs, and follower counts. |
 | [`realtor/property`](../models/realtor/property.md) | 0.00015 / call | async | Get a Realtor.com property by listing URL with price, history, beds, baths, size, lot, year built, schools, agent and… |
 | [`realtor/search`](../models/realtor/search.md) | 0.00015 / call | async | Get Realtor.com listings from a search results URL with address, price, beds, baths, size, status and listing link. |
 | [`recherche-entreprises/get-company`](../models/recherche-entreprises/get-company.md) | ~0.01 | sync | Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call. |
@@ -154,7 +154,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`reddit/app/user-posts`](../models/reddit/app/user-posts.md) | 0.001 / call | sync | Returns a list of posts submitted by a specified Reddit user. Results can be sorted by new, top, hot, or controversial… |
 | [`reddit/app/user-profile`](../models/reddit/app/user-profile.md) | 0.001 / call | sync | Returns detailed profile information for a specified Reddit app user by username. Supports an optional flag to clean… |
 | [`reddit/app/user-trophies`](../models/reddit/app/user-trophies.md) | 0.001 / call | sync | Returns a list of public trophies and achievements for a specified Reddit account. Users can supply a username and… |
-| [`reddit/painpoint`](../models/reddit/painpoint.md) | 0.108–0.324 | sync | Get pain point keywords, sentiment counts, and source discussions for any topic or product keyword on Reddit. |
+| [`reddit/painpoint`](../models/reddit/painpoint.md) | examples: 0.108–0.324 | sync | Get pain point keywords, sentiment counts, and source discussions for any topic or product keyword on Reddit. |
 | [`reddit/post`](../models/reddit/post.md) | ~0.0005 | sync | Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as… |
 | [`reddit/post-comments`](../models/reddit/post-comments.md) | ~0.0006 | sync | List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment). Replies carry the parentId… |
 | [`reddit/post-transcript`](../models/reddit/post-transcript.md) | ~0.0012 | sync | Extract the spoken transcript from a Reddit video post by URL. |

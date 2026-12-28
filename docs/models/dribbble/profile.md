@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dribbble.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dribbble%2Fprofile#inspect)
 
-**Price:** from $0.005396 per run, depending on parameters · **Modes:** sync
+**Price:** $0.005396 per run in this example (actual price may vary) · **Modes:** sync
 
 Fetch public account details, professional status, and listed skills for a specific Dribbble user handle.
 

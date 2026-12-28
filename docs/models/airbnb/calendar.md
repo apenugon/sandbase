@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/airbnb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=airbnb%2Fcalendar#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 Get daily booking availability and stay restrictions for an Airbnb listing using its URL or property ID.
 

@@ -4,10 +4,10 @@ Call 4 Weidian endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`weidian/product-detail`](../models/weidian/product-detail.md) | Retrieve comprehensive product information from Weidian, including inventory, price ranges, variant specifications, and images, using an… | from $0.001 per run, depending on parameters |
-| [`weidian/reviews`](../models/weidian/reviews.md) | List customer reviews for a specific Weidian item using its product ID or product URL. Returns review text, star ratings, user photos,… | from $0.029646 per run, depending on parameters |
-| [`weidian/shop-info`](../models/weidian/shop-info.md) | Get public profile details for a Weidian shop using its numeric shop ID or store URL, including store metadata, notices, and buyer tags. | from $0.009 per run, depending on parameters |
-| [`weidian/shop-products`](../models/weidian/shop-products.md) | List items available in a specific Weidian storefront using a shop ID or store URL. | from $0.012063 per run, depending on parameters |
+| [`weidian/product-detail`](../models/weidian/product-detail.md) | Retrieve comprehensive product information from Weidian, including inventory, price ranges, variant specifications, and images, using an… | $0.001 per run in this example (actual price may vary) |
+| [`weidian/reviews`](../models/weidian/reviews.md) | List customer reviews for a specific Weidian item using its product ID or product URL. Returns review text, star ratings, user photos,… | $0.029646 per run in this example (actual price may vary) |
+| [`weidian/shop-info`](../models/weidian/shop-info.md) | Get public profile details for a Weidian shop using its numeric shop ID or store URL, including store metadata, notices, and buyer tags. | $0.009 per run in this example (actual price may vary) |
+| [`weidian/shop-products`](../models/weidian/shop-products.md) | List items available in a specific Weidian storefront using a shop ID or store URL. | $0.012063 per run in this example (actual price may vary) |
 
 ## Quick start
 

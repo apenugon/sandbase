@@ -4,7 +4,7 @@ Call 1 Keeta endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`keeta/restaurants`](../models/keeta/restaurants.md) | List restaurants and shops offering delivery on Keeta across supported regions by address coordinates or city center. | from $0.045 per run, depending on parameters |
+| [`keeta/restaurants`](../models/keeta/restaurants.md) | List restaurants and shops offering delivery on Keeta across supported regions by address coordinates or city center. | $0.045 per run in this example (actual price may vary) |
 
 ## Quick start
 

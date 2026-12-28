@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amazon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon%2Fseller-reviews#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 List customer feedback entries and ratings for an Amazon US merchant using a seller ID. Results return newest first with up to five entries per page.
 

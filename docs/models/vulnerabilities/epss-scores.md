@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vulnerabilities.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vulnerabilities%2Fepss-scores#inspect)
 
-**Price:** from $0.001249 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001249 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up Exploit Prediction Scoring System (EPSS) scores and percentiles for an array of up to 50 CVE identifiers.
 

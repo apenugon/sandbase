@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/zhihu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fcollection-contents#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List items saved within a public Zhihu collection using its web URL or numeric ID. The endpoint returns answers, articles, pins, and videos with engagement metrics and excerpts.
 

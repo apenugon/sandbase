@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/natural-hazards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=natural-hazards%2Fsignificant-earthquakes#inspect)
 
-**Price:** from $0.012 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012 per run in this example (actual price may vary) · **Modes:** sync
 
 List earthquakes classified as significant by the USGS across a designated timeframe such as the past hour, day, week, or month. Filter entries by period and specify the number of records returned.
 

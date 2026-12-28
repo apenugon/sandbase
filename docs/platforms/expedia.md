@@ -4,10 +4,10 @@ Call 4 Expedia endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`expedia/car-rental`](../models/expedia/car-rental.md) | Search car rental quotes, vehicle categories, and vendor rates on Expedia using location keywords or car search URLs. | from $0.002084 to $0.01042 per run, depending on parameters |
-| [`expedia/profile`](../models/expedia/profile.md) | Retrieve comprehensive hotel information, star classifications, guest review scores, and physical location data from an Expedia or… | from $0.002084 per run, depending on parameters |
-| [`expedia/reviews`](../models/expedia/reviews.md) | List guest reviews, ratings, and stay details for a specific property using an Expedia or Hotels.com hotel URL. | from $0.002084 to $0.02084 per run, depending on parameters |
-| [`expedia/search`](../models/expedia/search.md) | Search for hotels and accommodation listings on Expedia by destination keyword. Returns property details, nightly rates, total rates,… | from $0.002084 to $0.018756 per run, depending on parameters |
+| [`expedia/car-rental`](../models/expedia/car-rental.md) | Search car rental quotes, vehicle categories, and vendor rates on Expedia using location keywords or car search URLs. | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
+| [`expedia/profile`](../models/expedia/profile.md) | Retrieve comprehensive hotel information, star classifications, guest review scores, and physical location data from an Expedia or… | $0.002084 per run in this example (actual price may vary) |
+| [`expedia/reviews`](../models/expedia/reviews.md) | List guest reviews, ratings, and stay details for a specific property using an Expedia or Hotels.com hotel URL. | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
+| [`expedia/search`](../models/expedia/search.md) | Search for hotels and accommodation listings on Expedia by destination keyword. Returns property details, nightly rates, total rates,… | $0.002084–$0.018756 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

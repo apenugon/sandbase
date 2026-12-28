@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vehicle-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vehicle-data%2Frecall-stats#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Get aggregated safety recall statistics grouped by vehicle make, component, or model year for vehicles sold in the United States since 2010.
 

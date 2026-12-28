@@ -33,8 +33,8 @@ Snapshot prices in USD. [Check current pricing](https://sandbaseai.github.io/cli
 | [`douyin/index/topic-query`](../models/douyin/index/topic-query.md) | 0.001 / call | sync | Returns Douyin topic performance metrics matching a search term over a specific date range, including item counts,… |
 | [`douyin/index/topic-suggest`](../models/douyin/index/topic-suggest.md) | 0.001 / call | sync | Returns autocomplete topic suggestions based on a search query. Supports filtering by target platform such as Douyin… |
 | [`douyin/index/valid-date-for-relation`](../models/douyin/index/valid-date-for-relation.md) | 0.001 / call | sync | Returns the valid date range available for relation analysis on Douyin. Use this endpoint to discover supported… |
-| [`douyin/live-product-search`](../models/douyin/live-product-search.md) | 0.001 | sync | Search for products featured in active Douyin live broadcast rooms by keyword. |
-| [`douyin/resolve-links`](../models/douyin/resolve-links.md) | 0.001188 | sync | Extract and identify Douyin resource IDs, URLs, and entity types from raw text strings. |
+| [`douyin/live-product-search`](../models/douyin/live-product-search.md) | example: 0.001 | sync | Search for products featured in active Douyin live broadcast rooms by keyword. |
+| [`douyin/resolve-links`](../models/douyin/resolve-links.md) | example: 0.001188 | sync | Extract and identify Douyin resource IDs, URLs, and entity types from raw text strings. |
 | [`douyin/search-image`](../models/douyin/search-image.md) | 0.028571 / call | sync | Search Douyin (TikTok China) image posts by keyword with search-session pagination. Omit searchId for the first page,… |
 | [`douyin/search-user`](../models/douyin/search-user.md) | 0.014286 / call | sync | Search Douyin (TikTok China) users by keyword with page-based pagination and optional account-type filtering. Use it… |
 | [`douyin/search-video`](../models/douyin/search-video.md) | 0.014286 / call | sync | Search Douyin (TikTok China) videos by keyword with sort, publish-time, duration, and page filters; later pages… |
@@ -60,10 +60,10 @@ Snapshot prices in USD. [Check current pricing](https://sandbaseai.github.io/cli
 | [`douyin/search/video-search-v2`](../models/douyin/search/video-search-v2.md) | 0.015 / call | sync | Search Douyin videos by keyword and get descriptions, authors and play, like, comment and share counts. Filter by sort… |
 | [`douyin/search/video-search-v3`](../models/douyin/search/video-search-v3.md) | 0.01 / call | sync | Fetch video search V3 on Douyin. Returns the platform data as structured JSON. |
 | [`douyin/search/video-search-v4`](../models/douyin/search/video-search-v4.md) | 0.01 / call | sync | Fetch video search V4 on Douyin. Returns the platform data as structured JSON. |
-| [`douyin/transcript`](../models/douyin/transcript.md) | 0.001 | sync | Get spoken audio transcripts, timestamped segments, and engagement metrics for a Douyin video using its URL. |
-| [`douyin/trending-history`](../models/douyin/trending-history.md) | 0.001188 | sync | Retrieve historical trending topics, rankings, and popularity metrics from Douyin leaderboards over a specified… |
+| [`douyin/transcript`](../models/douyin/transcript.md) | example: 0.001 | sync | Get spoken audio transcripts, timestamped segments, and engagement metrics for a Douyin video using its URL. |
+| [`douyin/trending-history`](../models/douyin/trending-history.md) | example: 0.001188 | sync | Retrieve historical trending topics, rankings, and popularity metrics from Douyin leaderboards over a specified… |
 | [`douyin/user-detail`](../models/douyin/user-detail.md) | 0.014286 / call | sync | Get a Douyin (TikTok China) user profile by secUid. Use it to review a known creator or account before monitoring… |
-| [`douyin/user-mixes`](../models/douyin/user-mixes.md) | 0.001188 | sync | List video collections and mix series curated by a Douyin user using their account secUid or profile URL. |
+| [`douyin/user-mixes`](../models/douyin/user-mixes.md) | example: 0.001188 | sync | List video collections and mix series curated by a Douyin user using their account secUid or profile URL. |
 | [`douyin/user-video-list`](../models/douyin/user-video-list.md) | 0.014286 / call | sync | Get videos published by a Douyin (TikTok China) user, with cursor pagination and newest or most-popular sorting. Use… |
 | [`douyin/video-comment`](../models/douyin/video-comment.md) | 0.014286 / call | sync | Get top-level comments for a Douyin (TikTok China) video by aweme ID with page-based pagination. Use it to review… |
 | [`douyin/video-detail`](../models/douyin/video-detail.md) | 0.014286 / call | sync | Get details for a Douyin (TikTok China) video by video ID. Use it to look up a known video before content review,… |

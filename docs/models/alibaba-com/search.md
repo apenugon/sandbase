@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/alibaba-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba-com%2Fsearch#inspect)
 
-**Price:** from $0.002958 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002958 per run in this example (actual price may vary) · **Modes:** sync
 
 Search products on Alibaba.com using English keywords and optional attributes like price, minimum order quantity, or supplier verification. Returns 48 matching items per page with pricing tiers, supplier details, and product metrics.
 

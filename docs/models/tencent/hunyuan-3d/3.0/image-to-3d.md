@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-3d%2F3.0%2Fimage-to-3d#inspect)
 
-**Price:** from $0.45 to $0.9 per run, depending on parameters · **Modes:** async
+**Price:** $0.45–$0.9 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Hunyuan 3d V3 is Tencent's image-to-3D AI model. Transform photographs into production-ready 3D meshes with accurate geometry and texture mapping.
 

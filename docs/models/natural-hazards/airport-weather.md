@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/natural-hazards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=natural-hazards%2Fairport-weather#inspect)
 
-**Price:** from $0.010188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.010188 per run in this example (actual price may vary) · **Modes:** sync
 
 Get current METAR weather observations or TAF forecasts for up to 20 airport locations specified by ICAO code.
 

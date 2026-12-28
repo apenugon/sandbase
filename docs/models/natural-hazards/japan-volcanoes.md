@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/natural-hazards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=natural-hazards%2Fjapan-volcanoes#inspect)
 
-**Price:** from $0.018479 per run, depending on parameters · **Modes:** sync
+**Price:** $0.018479 per run in this example (actual price may vary) · **Modes:** sync
 
 List active volcanic eruption warnings across Japan with alert levels and affected municipalities using optional Japanese keywords and result limits.
 

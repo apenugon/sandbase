@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Fmeshy-v6%2Ftext-to-3d#inspect)
 
-**Price:** from $0.8 to $1.72 per run, depending on parameters · **Modes:** async
+**Price:** $0.8–$1.72 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Meshy 6 generates a 3D model from a text prompt, either as an untextured preview mesh or fully textured, with optional rigging and animation.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/government-contracts.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=gov-contracts%2Fus-grants#inspect)
 
-**Price:** from $0.019188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.019188 per run in this example (actual price may vary) · **Modes:** sync
 
 Search federal funding opportunities from Grants.gov using keywords, agency codes, funding categories, and opportunity status filters.
 

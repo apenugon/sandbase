@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fv6%2Fextend#inspect)
 
-**Price:** from $0.025 to $1.725 per run, depending on parameters · **Modes:** async
+**Price:** $0.025–$1.725 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 PixVerse V6 extend continues an existing video from its last frame for 1 to 15 seconds, guided by a text prompt, at 360p to 1080p, with optional generated audio.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Fhashtag#inspect)
 
-**Price:** from $0.002084 to $0.01042 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Get public posts tagged with a specific hashtag from a target Mastodon instance. Provide a hashtag without the hash symbol to return matching post contents, authors, and engagement statistics.
 

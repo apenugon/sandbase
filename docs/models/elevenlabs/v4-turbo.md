@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fv4-turbo#inspect)
 
-**Price:** from $0.04 per run, depending on parameters · **Modes:** async
+**Price:** $0.04 per run in this example (actual price may vary) · **Modes:** async
 
 Eleven v4 Turbo is the low-latency tier of ElevenLabs' v4 text-to-speech generation, for real-time and high-volume narration.
 

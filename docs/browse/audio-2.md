@@ -28,7 +28,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`stability-ai/stable-audio/3/small/sfx/text-to-audio`](../models/stability-ai/stable-audio/3/small/sfx/text-to-audio.md) | 0.0206 / call | async | Stable Audio 3 Small SFX by Stability AI generates sound effects and short sound design up to 2 minutes from a text… |
 | [`stability-ai/stable-audio/open`](../models/stability-ai/stable-audio/open.md) | 0.02 / call | async | Stable Audio Open by Stability AI is an open-weight model that generates short music loops, drum beats and sound… |
 | [`veed/clean-audio`](../models/veed/clean-audio.md) | ~0.0125 | async | VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness… |
-| [`x-ai/grok-tts`](../models/x-ai/grok-tts.md) | 0.015 | async | Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and… |
+| [`x-ai/grok-tts`](../models/x-ai/grok-tts.md) | example: 0.015 | async | Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and… |
 | [`x-ai/grok-voice`](../models/x-ai/grok-voice.md) | ~0.04 | async | Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its… |
 
 Page 2 of 2 · [All audio ranges](../INDEX.md#audio) · [Previous page](audio-1.md)

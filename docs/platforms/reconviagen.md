@@ -4,7 +4,7 @@ Call 1 reconviagen models through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`reconviagen/reconviagen-0.5`](../models/reconviagen/reconviagen-0.5.md) | ReconViaGen 0.5 reconstructs a textured 3D model (GLB with PBR materials) from one or more views of the same object; more views give a… | from $0.25 to $0.35 per run, depending on parameters |
+| [`reconviagen/reconviagen-0.5`](../models/reconviagen/reconviagen-0.5.md) | ReconViaGen 0.5 reconstructs a textured 3D model (GLB with PBR materials) from one or more views of the same object; more views give a… | $0.25–$0.35 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

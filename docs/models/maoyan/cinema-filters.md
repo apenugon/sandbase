@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/maoyan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=maoyan%2Fcinema-filters#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve cinema filter options for a specified city, including brands, administrative districts, subway stations, hall formats, and theater amenities.
 

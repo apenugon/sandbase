@@ -4,9 +4,9 @@ Call 3 Bangumi endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`bangumi/calendar`](../models/bangumi/calendar.md) | List the current season's anime broadcasting schedule across weekdays from Bangumi with an optional count limit. | from $0.045 per run, depending on parameters |
-| [`bangumi/search-subjects`](../models/bangumi/search-subjects.md) | Search Bangumi subjects across anime, books, games, music, and live-action media using text keywords. Returns matched titles, ratings,… | from $0.045 per run, depending on parameters |
-| [`bangumi/subject-detail`](../models/bangumi/subject-detail.md) | Look up comprehensive metadata for a Bangumi entry using a subject link or ID. Returns titles, categories, community scores, user tracking… | from $0.025001 per run, depending on parameters |
+| [`bangumi/calendar`](../models/bangumi/calendar.md) | List the current season's anime broadcasting schedule across weekdays from Bangumi with an optional count limit. | $0.045 per run in this example (actual price may vary) |
+| [`bangumi/search-subjects`](../models/bangumi/search-subjects.md) | Search Bangumi subjects across anime, books, games, music, and live-action media using text keywords. Returns matched titles, ratings,… | $0.045 per run in this example (actual price may vary) |
+| [`bangumi/subject-detail`](../models/bangumi/subject-detail.md) | Look up comprehensive metadata for a Bangumi entry using a subject link or ID. Returns titles, categories, community scores, user tracking… | $0.025001 per run in this example (actual price may vary) |
 
 ## Quick start
 

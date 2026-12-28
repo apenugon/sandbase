@@ -4,12 +4,12 @@ Call 7 Ideogram models through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`ideogram-ai/ideogram-v3`](../models/ideogram-ai/ideogram-v3.md) | 3.0 is Ideogram's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural language… | from $0.03 to $0.09 per run, depending on parameters |
-| [`ideogram-ai/ideogram-v3/edit`](../models/ideogram-ai/ideogram-v3/edit.md) | Ideogram V3 Edit by ideogram-ai - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | from $0.03 to $0.09 per run, depending on parameters |
-| [`ideogram/4.5`](../models/ideogram/4.5.md) | Ideogram 4.5 generates images from a text prompt, with reliable text rendering and polished graphic design output. | from $0.03 to $0.22 per run, depending on parameters |
-| [`ideogram/4.5/edit`](../models/ideogram/4.5/edit.md) | Ideogram 4.5 edits an image from a text instruction, with an optional mask and style references, with reliable text rendering and polished… | from $0.008 to $0.22 per run, depending on parameters |
-| [`ideogram/4.6`](../models/ideogram/4.6.md) | Ideogram 4.6 generates images with reliable text rendering and polished graphic design, with four quality levels from very_low to high. | from $0.008 to $0.1 per run, depending on parameters |
-| [`ideogram/4.6/edit`](../models/ideogram/4.6/edit.md) | Ideogram 4.6 Edit changes an image from a text instruction, with optional mask and reference images, keeping text rendering sharp. | from $0.008 to $0.22 per run, depending on parameters |
+| [`ideogram-ai/ideogram-v3`](../models/ideogram-ai/ideogram-v3.md) | 3.0 is Ideogram's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural language… | $0.03–$0.09 per run in these examples (actual price may fall outside this range) |
+| [`ideogram-ai/ideogram-v3/edit`](../models/ideogram-ai/ideogram-v3/edit.md) | Ideogram V3 Edit by ideogram-ai - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.03–$0.09 per run in these examples (actual price may fall outside this range) |
+| [`ideogram/4.5`](../models/ideogram/4.5.md) | Ideogram 4.5 generates images from a text prompt, with reliable text rendering and polished graphic design output. | $0.03–$0.22 per run in these examples (actual price may fall outside this range) |
+| [`ideogram/4.5/edit`](../models/ideogram/4.5/edit.md) | Ideogram 4.5 edits an image from a text instruction, with an optional mask and style references, with reliable text rendering and polished… | $0.008–$0.22 per run in these examples (actual price may fall outside this range) |
+| [`ideogram/4.6`](../models/ideogram/4.6.md) | Ideogram 4.6 generates images with reliable text rendering and polished graphic design, with four quality levels from very_low to high. | $0.008–$0.1 per run in these examples (actual price may fall outside this range) |
+| [`ideogram/4.6/edit`](../models/ideogram/4.6/edit.md) | Ideogram 4.6 Edit changes an image from a text instruction, with optional mask and reference images, keeping text rendering sharp. | $0.008–$0.22 per run in these examples (actual price may fall outside this range) |
 | [`ideogram/4.6/layerize`](../models/ideogram/4.6/layerize.md) | Ideogram 4.6 Layerize splits a flat image into a rebuilt background and separate transparent layers that line up with the original, so… | $0.94 per run |
 
 ## Quick start

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ats-job-boards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ats-jobs%2Fcompensation#inspect)
 
-**Price:** from $0.016791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.016791 per run in this example (actual price may vary) · **Modes:** sync
 
 List an employer's active job postings that include salary ranges, ordered by highest compensation first. Takes a company board name, direct career page link, or system identifier.
 

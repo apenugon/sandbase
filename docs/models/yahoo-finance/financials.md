@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/yahoo-finance.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-finance%2Ffinancials#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve comprehensive balance sheet and cash flow statements for a specified ticker symbol. The endpoint returns reporting periods alongside detailed line items such as assets, debt, liabilities, and operating cash flows.
 

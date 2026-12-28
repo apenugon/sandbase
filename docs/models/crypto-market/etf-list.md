@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fetf-list#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List Bitcoin and Ethereum exchange-traded funds with metrics including price, assets under management, trading volume, and fees. Filter funds by asset category.
 

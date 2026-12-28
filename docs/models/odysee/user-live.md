@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/odysee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=odysee%2Fuser-live#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 Check whether an Odysee channel is currently broadcasting live using its handle, URL, or channel ID. Returns playback links, start times, and viewer metrics for active streams or details from the previous stream.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Ftoken-history#inspect)
 
-**Price:** from $0.005105 per run, depending on parameters · **Modes:** sync
+**Price:** $0.005105 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve daily open, high, low, and close prices, trading volume, and market capitalization for a specific cryptocurrency token slug.
 

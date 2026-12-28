@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/github.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=github%2Fmcp-servers#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List Model Context Protocol (MCP) servers cataloged in the GitHub registry using cursor-based page tokens.
 

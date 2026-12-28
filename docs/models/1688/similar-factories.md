@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fsimilar-factories#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List alternative 1688 manufacturing suppliers matching a target factory's product domain and capabilities. Requires the seller member ID.
 

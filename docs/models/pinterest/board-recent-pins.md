@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fboard-recent-pins#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 List recent pins from a Pinterest board using a board URL or path.
 

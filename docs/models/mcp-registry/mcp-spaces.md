@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mcp-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mcp-registry%2Fmcp-spaces#inspect)
 
-**Price:** from $0.026979 per run, depending on parameters · **Modes:** sync
+**Price:** $0.026979 per run in this example (actual price may vary) · **Modes:** sync
 
 List public Hugging Face Spaces related to Model Context Protocol (MCP) filtered by keyword and ordered by popularity, trending status, or modification date.
 

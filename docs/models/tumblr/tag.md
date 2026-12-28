@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tumblr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tumblr%2Ftag#inspect)
 
-**Price:** from $0.019188 to $0.19188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.019188–$0.19188 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List public Tumblr posts associated with a specific tag or hashtag. Filter results by post format including text, photo, video, quote, link, or audio.
 

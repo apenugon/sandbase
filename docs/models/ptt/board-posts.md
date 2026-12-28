@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ptt.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ptt%2Fboard-posts#inspect)
 
-**Price:** from $0.019188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.019188 per run in this example (actual price may vary) · **Modes:** sync
 
 List posts from a specified PTT board in reverse chronological order. It takes a board name or link and returns post metadata including titles, authors, categories, and push scores.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tokopedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tokopedia%2Fshop-products#inspect)
 
-**Price:** from $0.013188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.013188 per run in this example (actual price may vary) · **Modes:** sync
 
 List products on sale from a Tokopedia merchant store with pricing, ratings, and platform sales counts. Filter by keyword or shelf identifier and order by criteria such as newest or best seller.
 

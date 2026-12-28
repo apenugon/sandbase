@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/douyu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyu%2Froom-detail#inspect)
 
-**Price:** from $0.001249 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001249 per run in this example (actual price may vary) · **Modes:** sync
 
 Get live stream information for a specific Douyu channel using a room ID or room link.
 

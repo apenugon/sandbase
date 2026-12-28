@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/odysee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=odysee%2Fchannel-search#inspect)
 
-**Price:** from $0.018 per run, depending on parameters · **Modes:** sync
+**Price:** $0.018 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Odysee channels matching a keyword to retrieve channel profiles, follower counts, and descriptions. Each query returns up to 20 ranked channels per page.
 

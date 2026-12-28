@@ -4,9 +4,9 @@ Call 3 Waveinflu endpoints through SandBase with one API key: no separate accoun
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`waveinflu/creator-search`](../models/waveinflu/creator-search.md) | Finds creators from a natural-language brief instead of a seed account. `platform` and `query` are required; add `limit` (1–100, default… | from $0.004977 to $0.4977 per run, depending on parameters |
+| [`waveinflu/creator-search`](../models/waveinflu/creator-search.md) | Finds creators from a natural-language brief instead of a seed account. `platform` and `query` are required; add `limit` (1–100, default… | $0.004977–$0.4977 per run in these examples (actual price may fall outside this range) |
 | [`waveinflu/email-lookup`](../models/waveinflu/email-lookup.md) | Looks up the contact email for one Instagram, TikTok, or YouTube creator from a profile URL. | $0.001991 per call |
-| [`waveinflu/similar-creators`](../models/waveinflu/similar-creators.md) | Finds creators similar to a seed account on Instagram, TikTok, or YouTube. | from $0.004977 to $0.4977 per run, depending on parameters |
+| [`waveinflu/similar-creators`](../models/waveinflu/similar-creators.md) | Finds creators similar to a seed account on Instagram, TikTok, or YouTube. | $0.004977–$0.4977 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

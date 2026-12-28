@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/coupang.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coupang%2Fsearch#inspect)
 
-**Price:** from $0.0375 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0375 per run in this example (actual price may vary) · **Modes:** sync
 
 Search product listings on Coupang Taiwan by keyword with pricing in New Taiwan dollars, product identifiers, images, and links.
 

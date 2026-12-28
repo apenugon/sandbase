@@ -11,7 +11,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | name | price (USD) | modes | description |
 |---|---|---|---|
 | [`sunbiz/search`](../models/sunbiz/search.md) | ~0.01 | sync | Browse the official alphabetical entity name list from a query. |
-| [`taobao/category-products`](../models/taobao/category-products.md) | 0.028791 | sync | List the top 20 items featured on a Taobao category page using a category identifier or page link. |
+| [`taobao/category-products`](../models/taobao/category-products.md) | example: 0.028791 | sync | List the top 20 items featured on a Taobao category page using a category identifier or page link. |
 | [`taobao/item/description-images`](../models/taobao/item/description-images.md) | 0.021429 / call | sync | Get the description HTML and the list of description images for a Taobao or Tmall product by item ID, for catalog… |
 | [`taobao/item/detail`](../models/taobao/item/detail.md) | 0.021429 / call | sync | Get a Taobao or Tmall product by item ID: title, images, price, SKU options, delivery and seller details. |
 | [`taobao/item/detail-v2`](../models/taobao/item/detail-v2.md) | 0.02 / call | sync | Get a Taobao or Tmall product by item ID: title, images, video, prices, attributes, SKU options with stock, shop and… |
@@ -21,20 +21,20 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`taobao/shop-item-list`](../models/taobao/shop-item-list.md) | 0.028571 / call | sync | Get products from a Taobao or Tmall shop using both seller or user ID and shop ID, with page-based pagination and… |
 | [`taobao/shop/detail`](../models/taobao/shop/detail.md) | 0.021429 / call | sync | Get a Taobao or Tmall shop's homepage info, shop categories and default product listing by seller ID and shop ID. Use… |
 | [`taobao/shop/items`](../models/taobao/shop/items.md) | 0.021429 / call | sync | List products in a Taobao or Tmall shop by seller ID and shop ID, with optional keyword search, shop-category filter,… |
-| [`taobao/trending-searches`](../models/taobao/trending-searches.md) | 0.0045 | sync | List trending search queries from the Taobao home page search box, with an optional limit parameter to cap the number… |
-| [`taptap/app-detail`](../models/taptap/app-detail.md) | 0.002313 | sync | Look up comprehensive metadata for a specific TapTap game listing using its numeric ID or page link. |
-| [`taptap/reviews`](../models/taptap/reviews.md) | 0.022563 | sync | Get player reviews for a TapTap game by providing a game ID or page link. Returns review text, scores, playtime,… |
-| [`taptap/top-chart`](../models/taptap/top-chart.md) | 0.012063 | sync | List top-ranking games from TapTap charts based on hot downloads, pre-registrations, player count, or new releases. |
+| [`taobao/trending-searches`](../models/taobao/trending-searches.md) | example: 0.0045 | sync | List trending search queries from the Taobao home page search box, with an optional limit parameter to cap the number… |
+| [`taptap/app-detail`](../models/taptap/app-detail.md) | example: 0.002313 | sync | Look up comprehensive metadata for a specific TapTap game listing using its numeric ID or page link. |
+| [`taptap/reviews`](../models/taptap/reviews.md) | example: 0.022563 | sync | Get player reviews for a TapTap game by providing a game ID or page link. Returns review text, scores, playtime,… |
+| [`taptap/top-chart`](../models/taptap/top-chart.md) | example: 0.012063 | sync | List top-ranking games from TapTap charts based on hot downloads, pre-registrations, player count, or new releases. |
 | [`target/product`](../models/target/product.md) | ~0.00085 | sync | Fetch a Target.com product by URL and get title, price, brand, rating, description, and images in one normalized… |
 | [`target/reviews`](../models/target/reviews.md) | ~0.00085 | sync | Pull a page of 10 customer reviews for any Target.com product by URL, newest first or by helpfulness or rating:… |
 | [`target/search`](../models/target/search.md) | 0.015 / call | async | Search Target products by keyword with TCIN, brand, price, sale price, rating, reviews and pickup, delivery and… |
 | [`tavily/extract`](../models/tavily/extract.md) | ~0.0016 | sync | Extracts clean text content from specified web pages using their URLs. Supports basic or advanced extraction depth and… |
 | [`tavily/map`](../models/tavily/map.md) | ~0.04 | sync | Discovers the URL structure of a target website without extracting full page content. Accepts a starting URL, maximum… |
-| [`tavily/search`](../models/tavily/search.md) | 0.008–0.016 | sync | AI-optimized web search for agents and RAG: ranked results with titles, URLs and relevant content, depth control, news… |
-| [`telegram/group`](../models/telegram/group.md) | 0.001 | sync | Look up public group metadata, member counts, and configured administrator bots for a specified Telegram group. |
-| [`telegram/members`](../models/telegram/members.md) | 0.001–0.05 | sync | List visible members of a public Telegram group using its username or link. |
-| [`telegram/search`](../models/telegram/search.md) | 0.001–0.005 | sync | Search public Telegram channel messages matching a keyword query. Returns matching posts along with channel metadata,… |
-| [`telegram/user-profile`](../models/telegram/user-profile.md) | 0.001 | sync | Get public profile details for a Telegram personal account or bot using a username or profile link. |
+| [`tavily/search`](../models/tavily/search.md) | examples: 0.008–0.016 | sync | AI-optimized web search for agents and RAG: ranked results with titles, URLs and relevant content, depth control, news… |
+| [`telegram/group`](../models/telegram/group.md) | example: 0.001 | sync | Look up public group metadata, member counts, and configured administrator bots for a specified Telegram group. |
+| [`telegram/members`](../models/telegram/members.md) | examples: 0.001–0.05 | sync | List visible members of a public Telegram group using its username or link. |
+| [`telegram/search`](../models/telegram/search.md) | examples: 0.001–0.005 | sync | Search public Telegram channel messages matching a keyword query. Returns matching posts along with channel metadata,… |
+| [`telegram/user-profile`](../models/telegram/user-profile.md) | example: 0.001 | sync | Get public profile details for a Telegram personal account or bot using a username or profile link. |
 | [`telegram/web/batch-channel-info`](../models/telegram/web/batch-channel-info.md) | 0.008 / call | sync | Returns basic channel profile details including title, description, and verified status for multiple public Telegram… |
 | [`telegram/web/channel-info`](../models/telegram/web/channel-info.md) | 0.001 / call | sync | Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the… |
 | [`telegram/web/channel-posts`](../models/telegram/web/channel-posts.md) | 0.001 / call (free quota) | sync | Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and… |
@@ -55,7 +55,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`tencent-huxuan/finder-publisher-rank-finder-content`](../models/tencent-huxuan/finder-publisher-rank-finder-content.md) | 0.042857 / call | sync | List QQ Huxuan hot Video Account content by month and creator category, with six descending sort metrics and… |
 | [`tencent-huxuan/finder-publisher-search`](../models/tencent-huxuan/finder-publisher-search.md) | 0.071429 / call | sync | Search or browses QQ Huxuan Video Account creators by optional nickname keyword with page-number pagination. Use it to… |
 | [`tencent-huxuan/mp-publisher-search`](../models/tencent-huxuan/mp-publisher-search.md) | 0.071429 / call | sync | Search or browses QQ Huxuan Official Account creators by optional nickname or account keyword with page-number… |
-| [`tendata/company/search`](../models/tendata/company/search.md) | 0 | async | Fuzzy-match a company name to trade company IDs, optionally filtered by ISO3 country code, for use in other customs… |
+| [`tendata/company/search`](../models/tendata/company/search.md) | example: 0 | async | Fuzzy-match a company name to trade company IDs, optionally filtered by ISO3 country code, for use in other customs… |
 | [`tendata/trade/destination-countries`](../models/tendata/trade/destination-countries.md) | ~0.016 | async | Break down the customs records that match a trade query by destination country, with weight, USD value and shipment… |
 | [`tendata/trade/exporter-names`](../models/tendata/trade/exporter-names.md) | ~0.0016 | async | List the names of exporters that match a customs trade query, without aggregates, as a low-cost way to build a… |
 | [`tendata/trade/exporters`](../models/tendata/trade/exporters.md) | ~0.019 | async | Rank exporters that match a customs trade query (HS code, product, countries, ports, date window), with aggregated… |
@@ -65,29 +65,29 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`tendata/trade/importers`](../models/tendata/trade/importers.md) | ~0.019 | async | Rank importers that match a customs trade query (HS code, product, countries, ports, date window), with aggregated… |
 | [`tendata/trade/importers-summary`](../models/tendata/trade/importers-summary.md) | ~0.064 | async | Get one aggregate summary of the importers that match a customs trade query: importer count, total weight, USD value… |
 | [`tendata/trade/origin-countries`](../models/tendata/trade/origin-countries.md) | ~0.016 | async | Break down the customs records that match a trade query by country of origin, with weight, USD value and shipment… |
-| [`tendata/trade/record-count`](../models/tendata/trade/record-count.md) | 0 | async | Count the customs records that match a trade query before paying for rows, to check that filters are narrow enough. |
+| [`tendata/trade/record-count`](../models/tendata/trade/record-count.md) | example: 0 | async | Count the customs records that match a trade query before paying for rows, to check that filters are narrow enough. |
 | [`tendata/trade/volume-trend`](../models/tendata/trade/volume-trend.md) | ~0.019 | async | Get the weight, USD value and shipment count of the customs records that match a trade query for each month or year in… |
 | [`tesco/product`](../models/tesco/product.md) | 0.01 / call | sync | Retrieve product specifications, pricing, nutrition facts, and customer reviews from Tesco stores using a product… |
 | [`tesco/search`](../models/tesco/search.md) | 0.01 / call | sync | Search Tesco grocery stores across multiple regions to retrieve product listings, current prices, promotional offers,… |
-| [`thomasnet/company`](../models/thomasnet/company.md) | 0.002084–0.04168 | sync | Search for industrial suppliers and manufacturers by company name on Thomasnet. Returns supplier profiles containing… |
-| [`thomasnet/search`](../models/thomasnet/search.md) | 0.002084–0.02084 | sync | Search North American industrial manufacturers, distributors, and service providers by keyword. Filter company… |
-| [`threads/communities`](../models/threads/communities.md) | 0.001 | sync | List ranked topic communities on Threads along with member counts, icons, and rankings using page-based navigation… |
-| [`threads/engagement`](../models/threads/engagement.md) | 0.001 | sync | Get aggregate interaction metrics, posting frequency, and top-performing posts for a Threads profile using their… |
-| [`threads/feed`](../models/threads/feed.md) | 0.001 | sync | Retrieve recommended posts from the Threads feed with engagement metrics, author details, and attached media assets. |
-| [`threads/followers`](../models/threads/followers.md) | 0.001 | sync | Retrieve aggregate follower counts, following numbers, and profile status metrics for a specified Threads handle. |
-| [`threads/followers-list`](../models/threads/followers-list.md) | 0.001188 | sync | List recent followers for a specified Threads profile using a username or profile URL. |
-| [`threads/following-list`](../models/threads/following-list.md) | 0.001188 | sync | List accounts followed by a specific Threads profile using their username or profile URL. |
-| [`threads/location-posts`](../models/threads/location-posts.md) | 0.001 | sync | List posts tagged with a specific location ID on Threads, with options to sort by popularity or recency. |
-| [`threads/post-activity`](../models/threads/post-activity.md) | 0.001896 | sync | List user interactions such as likes, reposts, and quotes for a given Threads post URL. |
-| [`threads/posts-batch`](../models/threads/posts-batch.md) | 0.001 | sync | Get post details, engagement counts, author metadata, and media links for multiple Threads posts using a list of post… |
-| [`threads/profiles-batch`](../models/threads/profiles-batch.md) | 0.001 | sync | Get profile metadata, follower metrics, and topic tags for multiple Threads accounts at once using an array of… |
-| [`threads/search-suggest`](../models/threads/search-suggest.md) | 0.001 | sync | Look up keyword suggestions, related topics, and matching user profiles for a search query on Threads. |
-| [`threads/suggested-profiles`](../models/threads/suggested-profiles.md) | 0.001 | sync | List suggested user profiles on Threads alongside their account metrics. Accepts an optional pagination token to fetch… |
-| [`threads/thread`](../models/threads/thread.md) | 0.001 | sync | Retrieve all connected posts in a conversation thread on Threads from a post URL. |
-| [`threads/topic-posts`](../models/threads/topic-posts.md) | 0.001 | sync | List posts tagged with a specific topic or community on Threads. Filter results by topic name and sort by popularity… |
-| [`threads/trend-posts`](../models/threads/trend-posts.md) | 0.001 | sync | List public Threads posts associated with a specific trending topic using its trend identifier and keyword. |
-| [`threads/trending`](../models/threads/trending.md) | 0.001 | sync | List active trending topics, keywords, and discussion summaries on Threads without requiring input parameters. |
-| [`threads/user-media`](../models/threads/user-media.md) | 0.001 | sync | List media-focused posts including images, carousels, and videos from a targeted Threads account. |
+| [`thomasnet/company`](../models/thomasnet/company.md) | examples: 0.002084–0.04168 | sync | Search for industrial suppliers and manufacturers by company name on Thomasnet. Returns supplier profiles containing… |
+| [`thomasnet/search`](../models/thomasnet/search.md) | examples: 0.002084–0.02084 | sync | Search North American industrial manufacturers, distributors, and service providers by keyword. Filter company… |
+| [`threads/communities`](../models/threads/communities.md) | example: 0.001 | sync | List ranked topic communities on Threads along with member counts, icons, and rankings using page-based navigation… |
+| [`threads/engagement`](../models/threads/engagement.md) | example: 0.001 | sync | Get aggregate interaction metrics, posting frequency, and top-performing posts for a Threads profile using their… |
+| [`threads/feed`](../models/threads/feed.md) | example: 0.001 | sync | Retrieve recommended posts from the Threads feed with engagement metrics, author details, and attached media assets. |
+| [`threads/followers`](../models/threads/followers.md) | example: 0.001 | sync | Retrieve aggregate follower counts, following numbers, and profile status metrics for a specified Threads handle. |
+| [`threads/followers-list`](../models/threads/followers-list.md) | example: 0.001188 | sync | List recent followers for a specified Threads profile using a username or profile URL. |
+| [`threads/following-list`](../models/threads/following-list.md) | example: 0.001188 | sync | List accounts followed by a specific Threads profile using their username or profile URL. |
+| [`threads/location-posts`](../models/threads/location-posts.md) | example: 0.001 | sync | List posts tagged with a specific location ID on Threads, with options to sort by popularity or recency. |
+| [`threads/post-activity`](../models/threads/post-activity.md) | example: 0.001896 | sync | List user interactions such as likes, reposts, and quotes for a given Threads post URL. |
+| [`threads/posts-batch`](../models/threads/posts-batch.md) | example: 0.001 | sync | Get post details, engagement counts, author metadata, and media links for multiple Threads posts using a list of post… |
+| [`threads/profiles-batch`](../models/threads/profiles-batch.md) | example: 0.001 | sync | Get profile metadata, follower metrics, and topic tags for multiple Threads accounts at once using an array of… |
+| [`threads/search-suggest`](../models/threads/search-suggest.md) | example: 0.001 | sync | Look up keyword suggestions, related topics, and matching user profiles for a search query on Threads. |
+| [`threads/suggested-profiles`](../models/threads/suggested-profiles.md) | example: 0.001 | sync | List suggested user profiles on Threads alongside their account metrics. Accepts an optional pagination token to fetch… |
+| [`threads/thread`](../models/threads/thread.md) | example: 0.001 | sync | Retrieve all connected posts in a conversation thread on Threads from a post URL. |
+| [`threads/topic-posts`](../models/threads/topic-posts.md) | example: 0.001 | sync | List posts tagged with a specific topic or community on Threads. Filter results by topic name and sort by popularity… |
+| [`threads/trend-posts`](../models/threads/trend-posts.md) | example: 0.001 | sync | List public Threads posts associated with a specific trending topic using its trend identifier and keyword. |
+| [`threads/trending`](../models/threads/trending.md) | example: 0.001 | sync | List active trending topics, keywords, and discussion summaries on Threads without requiring input parameters. |
+| [`threads/user-media`](../models/threads/user-media.md) | example: 0.001 | sync | List media-focused posts including images, carousels, and videos from a targeted Threads account. |
 | [`threads/web/post-detail`](../models/threads/web/post-detail.md) | 0.002 / call | sync | Returns detailed information for a specific Threads post using its numeric ID. Call this endpoint to inspect post… |
 | [`threads/web/post-detail-v2`](../models/threads/web/post-detail-v2.md) | 0.002 / call | sync | Returns detailed information for a specific Threads post. Queries can be performed using either a full post link or a… |
 | [`threads/web/post-detail-v3`](../models/threads/web/post-detail-v3.md) | 0.002 / call | sync | Get core text content and engagement metrics for a Threads post using its full URL. Returns flat fields including… |
@@ -105,9 +105,9 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`threads/web/user-reposts`](../models/threads/web/user-reposts.md) | 0.002 / call | sync | Returns a list of reposted threads for a specified Threads user account. Requires the user ID and supports pagination… |
 | [`thumbtack/reviews`](../models/thumbtack/reviews.md) | 0.01 / call | sync | List customer reviews for a specific professional service on Thumbtack using its service ID. Filter and sort feedback… |
 | [`thumbtack/search`](../models/thumbtack/search.md) | 0.01 / call | sync | Search for local service professionals and businesses on Thumbtack by service keyword and ZIP Code. Returns matching… |
-| [`tieba/comments`](../models/tieba/comments.md) | 0.024063 | sync | Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL. |
-| [`tieba/forum-posts`](../models/tieba/forum-posts.md) | 0.063063 | sync | List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status. |
-| [`tieba/search`](../models/tieba/search.md) | 0.042063 | sync | Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text… |
+| [`tieba/comments`](../models/tieba/comments.md) | example: 0.024063 | sync | Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL. |
+| [`tieba/forum-posts`](../models/tieba/forum-posts.md) | example: 0.063063 | sync | List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status. |
+| [`tieba/search`](../models/tieba/search.md) | example: 0.042063 | sync | Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text… |
 | [`tiktok-ads-library/ad-details`](../models/tiktok-ads-library/ad-details.md) | 0.03 / call | sync | Get detailed information about a specific ad including advertiser info, targeting (location, age, gender), and… |
 | [`tiktok-ads-library/search-ads`](../models/tiktok-ads-library/search-ads.md) | 0.06 / call | sync | Search the TikTok Ad Library for ads matching a query (advertiser name or keyword). |
 | [`tiktok-ads-library/supported-regions`](../models/tiktok-ads-library/supported-regions.md) | 0.03 / call | sync | Get the list of supported regions/countries available for filtering in the TikTok Ad Library. Returns European region… |

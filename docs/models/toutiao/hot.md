@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/toutiao.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=toutiao%2Fhot#inspect)
 
-**Price:** from $0.009959 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009959 per run in this example (actual price may vary) · **Modes:** sync
 
 List current trending topics and articles from Toutiao, including ranks, hot values, and category labels. Accepts an optional limit parameter to truncate the returned list.
 

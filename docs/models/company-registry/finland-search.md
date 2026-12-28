@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/company-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=company-registry%2Ffinland-search#inspect)
 
-**Price:** from $0.038395 per run, depending on parameters · **Modes:** sync
+**Price:** $0.038395 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Finnish companies by name, municipality, or industry classification. Returns company identifiers, operational status, addresses, and registration records.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fdefi-chains#inspect)
 
-**Price:** from $0.010854 per run, depending on parameters · **Modes:** sync
+**Price:** $0.010854 per run in this example (actual price may vary) · **Modes:** sync
 
 List blockchains ranked by total value locked in decentralized finance, including network identifiers and token symbols. Filter networks by name keyword or adjust the sorting order.
 

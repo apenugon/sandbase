@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vehicle-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vehicle-data%2Fsafety-ratings#inspect)
 
-**Price:** from $0.02302 per run, depending on parameters · **Modes:** sync
+**Price:** $0.02302 per run in this example (actual price may vary) · **Modes:** sync
 
 List NHTSA 5-Star Safety Ratings, driver-assistance evaluations, and curb weights for vehicles sold in the United States. Filter results by make, model, model year, body style, and minimum overall star score.
 

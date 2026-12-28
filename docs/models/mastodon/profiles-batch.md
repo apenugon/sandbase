@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Fprofiles-batch#inspect)
 
-**Price:** from $0.005021 per run, depending on parameters · **Modes:** sync
+**Price:** $0.005021 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up full profile details for up to 20 accounts on a given Mastodon server using their account IDs.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseed3d%2F3.0%2Fimage-to-3d#inspect)
 
-**Price:** from $0.168 to $2.616 per run, depending on parameters · **Modes:** async
+**Price:** $0.168–$2.616 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR textures. Five geometry tiers from about 300K to 2.5M faces, 4K or 8K textures, and GLB, OBJ, FBX, USD, USDZ, 3MF or STL output.
 

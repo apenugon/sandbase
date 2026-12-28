@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/jd-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=jd%2Fproduct-review-overview#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Get aggregate review metrics, rating scores, and feedback volume labels for a JD.com product using its item ID or page URL.
 

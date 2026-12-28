@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fvega-video%2F1.0-rtc%2Fimage-to-video#inspect)
 
-**Price:** from $0.12 to $1.2 per run, depending on parameters · **Modes:** async
+**Price:** $0.12–$1.2 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Vega Video 1.0 RTC by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 1080p video of 4 to 15 seconds.
 

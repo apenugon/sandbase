@@ -4,7 +4,7 @@ Call 8 Apollo endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`apollo/company-bulk-enrich`](../models/apollo/company-bulk-enrich.md) | Enrich up to 10 companies in one call. Body takes `domains`, an array of bare domains. | from $0.01975 per run, depending on parameters |
+| [`apollo/company-bulk-enrich`](../models/apollo/company-bulk-enrich.md) | Enrich up to 10 companies in one call. Body takes `domains`, an array of bare domains. | $0.01975 per run in this example (actual price may vary) |
 | [`apollo/company-enrich`](../models/apollo/company-enrich.md) | Enrich one company by domain. `domain` is the only parameter and it must be the bare domain (apple.com), not a full URL. | $0.01975 per call |
 | [`apollo/company-job-postings`](../models/apollo/company-job-postings.md) | Live job postings for one company, by Apollo organization id. Each posting carries its title, location, posted date and source URL. Useful… | $0.01975 per call |
 | [`apollo/company-news-search`](../models/apollo/company-news-search.md) | News Articles Search from Apollo. Returns the official Apollo API response unchanged. | $0.01975 per call |

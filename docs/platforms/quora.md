@@ -4,12 +4,12 @@ Call 6 Quora endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`quora/answers`](../models/quora/answers.md) | Search Quora answers matching specific keywords. Returns answer text, author profiles, question links, and engagement counts. | from $0.002084 to $0.02084 per run, depending on parameters |
-| [`quora/posts`](../models/quora/posts.md) | Search Quora posts by keyword and retrieve matching posts with engagement metrics, author metadata, and content snippets. | from $0.002084 to $0.02084 per run, depending on parameters |
-| [`quora/profiles`](../models/quora/profiles.md) | Search Quora user profiles by keyword to retrieve account details, credentials, and follower counts. | from $0.002084 to $0.02084 per run, depending on parameters |
-| [`quora/questions`](../models/quora/questions.md) | Search for Quora questions matching specific keywords and retrieve engagement metrics like answer counts and follower numbers. It takes a… | from $0.002084 to $0.02084 per run, depending on parameters |
-| [`quora/search`](../models/quora/search.md) | Search Quora for questions, answers, posts, profiles, and spaces matching a target keyword. Retrieve engagement metrics, text snippets,… | from $0.002084 to $0.02084 per run, depending on parameters |
-| [`quora/topics`](../models/quora/topics.md) | Search for Quora topics by keyword to retrieve topic names, identifiers, URLs, and follower counts. | from $0.002084 to $0.02084 per run, depending on parameters |
+| [`quora/answers`](../models/quora/answers.md) | Search Quora answers matching specific keywords. Returns answer text, author profiles, question links, and engagement counts. | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
+| [`quora/posts`](../models/quora/posts.md) | Search Quora posts by keyword and retrieve matching posts with engagement metrics, author metadata, and content snippets. | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
+| [`quora/profiles`](../models/quora/profiles.md) | Search Quora user profiles by keyword to retrieve account details, credentials, and follower counts. | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
+| [`quora/questions`](../models/quora/questions.md) | Search for Quora questions matching specific keywords and retrieve engagement metrics like answer counts and follower numbers. It takes a… | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
+| [`quora/search`](../models/quora/search.md) | Search Quora for questions, answers, posts, profiles, and spaces matching a target keyword. Retrieve engagement metrics, text snippets,… | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
+| [`quora/topics`](../models/quora/topics.md) | Search for Quora topics by keyword to retrieve topic names, identifiers, URLs, and follower counts. | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

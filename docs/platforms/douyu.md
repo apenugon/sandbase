@@ -4,9 +4,9 @@ Call 3 Douyu endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`douyu/live-categories`](../models/douyu/live-categories.md) | List Douyu live streaming categories or search for specific categories with a keyword. Returns category codes, display names, image links,… | from $0.0045 per run, depending on parameters |
-| [`douyu/live-rooms`](../models/douyu/live-rooms.md) | List active live streaming rooms within a specific Douyu category using its code, number, or name. | from $0.120063 per run, depending on parameters |
-| [`douyu/room-detail`](../models/douyu/room-detail.md) | Get live stream information for a specific Douyu channel using a room ID or room link. | from $0.001249 per run, depending on parameters |
+| [`douyu/live-categories`](../models/douyu/live-categories.md) | List Douyu live streaming categories or search for specific categories with a keyword. Returns category codes, display names, image links,… | $0.0045 per run in this example (actual price may vary) |
+| [`douyu/live-rooms`](../models/douyu/live-rooms.md) | List active live streaming rooms within a specific Douyu category using its code, number, or name. | $0.120063 per run in this example (actual price may vary) |
+| [`douyu/room-detail`](../models/douyu/room-detail.md) | Get live stream information for a specific Douyu channel using a room ID or room link. | $0.001249 per run in this example (actual price may vary) |
 
 ## Quick start
 

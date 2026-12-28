@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vulnerabilities.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vulnerabilities%2Fkev-weaknesses#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List Common Weakness Enumeration (CWE) categories ranked by the number of known exploited vulnerabilities linked to them. Filter by keyword and sort by vulnerability count, ransomware association, or identifier.
 

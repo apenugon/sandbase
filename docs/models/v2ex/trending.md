@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/v2ex.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=v2ex%2Ftrending#inspect)
 
-**Price:** from $0.010791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.010791 per run in this example (actual price may vary) · **Modes:** sync
 
 List current hot discussions on V2EX including titles, post text, node categories, author profiles, and comment counts. Accepts an optional limit parameter to constrain the total results returned.
 

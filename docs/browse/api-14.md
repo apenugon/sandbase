@@ -62,22 +62,22 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`instagram/basic-profile`](../models/instagram/basic-profile.md) | ~0.001 | sync | Fetch an Instagram account's core public profile fields (followers, posts, bio, verification) by user id. |
 | [`instagram/comment-replies`](../models/instagram/comment-replies.md) | ~0.0011 | sync | List the replies to an Instagram comment with cursor pagination (text, author, likes). |
 | [`instagram/embed`](../models/instagram/embed.md) | ~0.0012 | sync | Fetch the public embed HTML for an Instagram profile by handle. |
-| [`instagram/engagement`](../models/instagram/engagement.md) | 0.001 | sync | Look up engagement metrics, posting schedules, and top-performing content for an Instagram profile based on recent… |
+| [`instagram/engagement`](../models/instagram/engagement.md) | example: 0.001 | sync | Look up engagement metrics, posting schedules, and top-performing content for an Instagram profile based on recent… |
 | [`instagram/hashtag-analytics`](../models/instagram/hashtag-analytics.md) | ~0.0011 | sync | Get the total post count for any Instagram hashtag. |
 | [`instagram/hashtag-recent-posts`](../models/instagram/hashtag-recent-posts.md) | ~0.0012 | sync | Instagram posts published under a hashtag, newest first, read from its live chronological feed rather than a web… |
 | [`instagram/hashtag-top-posts`](../models/instagram/hashtag-top-posts.md) | ~0.0011 | sync | Instagram's own top-ranked posts for a hashtag, read from its live hashtag feed rather than a web search index, with… |
 | [`instagram/highlight-detail`](../models/instagram/highlight-detail.md) | ~0.0012 | sync | Fetch the details and media items of a single Instagram story highlight by id. |
 | [`instagram/location-posts`](../models/instagram/location-posts.md) | ~0.0012 | sync | List public Instagram posts tagged at a location, ranked or most recent, with cursor pagination. |
 | [`instagram/media-transcript`](../models/instagram/media-transcript.md) | ~0.0012 | sync | Get the spoken-audio transcript text for an Instagram post or reel by URL. Videos up to 120 seconds only; for longer… |
-| [`instagram/persona`](../models/instagram/persona.md) | 0.001 | sync | Retrieve profile details, audience metrics, persona classification, and recent posts for an Instagram account using a… |
+| [`instagram/persona`](../models/instagram/persona.md) | example: 0.001 | sync | Retrieve profile details, audience metrics, persona classification, and recent posts for an Instagram account using a… |
 | [`instagram/popular`](../models/instagram/popular.md) | 0.01 / call | sync | Search popular Instagram posts and reels for a specific keyword. Returns captions, media links, play counts, creator… |
 | [`instagram/post-comments`](../models/instagram/post-comments.md) | 0.014286 / call | sync | Get top-level comments for an Instagram post by shortcode, with cursor pagination and popular or newest sorting. Use… |
 | [`instagram/post-detail`](../models/instagram/post-detail.md) | 0.014286 / call | sync | Get an Instagram post by its shortcode. Use it to look up a known post before content review, archiving, comment… |
 | [`instagram/post-likers`](../models/instagram/post-likers.md) | ~0.0024 | sync | List the accounts that liked a public Instagram post, one page of likers per call, with each liker's handle, display… |
 | [`instagram/profile`](../models/instagram/profile.md) | ~0.001 | sync | Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle. |
-| [`instagram/profiles-batch`](../models/instagram/profiles-batch.md) | 0.001 | sync | Fetch profile details, audience counts, and recent posts for multiple Instagram accounts using a list of usernames or… |
+| [`instagram/profiles-batch`](../models/instagram/profiles-batch.md) | example: 0.001 | sync | Fetch profile details, audience counts, and recent posts for multiple Instagram accounts using a list of usernames or… |
 | [`instagram/reel-transcript`](../models/instagram/reel-transcript.md) | ~0.0083 | sync | Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level… |
-| [`instagram/resolve-links`](../models/instagram/resolve-links.md) | 0.001 | sync | Resolve an Instagram post URL, shortcode, or numeric media ID into standard platform identifiers. Returns the… |
+| [`instagram/resolve-links`](../models/instagram/resolve-links.md) | example: 0.001 | sync | Resolve an Instagram post URL, shortcode, or numeric media ID into standard platform identifiers. Returns the… |
 | [`instagram/search`](../models/instagram/search.md) | ~0.0036 | sync | Search Instagram for users, hashtags, or places by keyword and get matching results with names, counts, and links. |
 | [`instagram/search-locations`](../models/instagram/search-locations.md) | ~0.0011 | sync | Search Instagram locations by keyword and return each place's id, name, address and coordinates. |
 | [`instagram/search-profiles`](../models/instagram/search-profiles.md) | ~0.0012 | sync | Search public Instagram profiles by a bio or caption keyword. |

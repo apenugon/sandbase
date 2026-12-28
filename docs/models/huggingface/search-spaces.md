@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hugging-face.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=huggingface%2Fsearch-spaces#inspect)
 
-**Price:** from $0.010791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.010791 per run in this example (actual price may vary) · **Modes:** sync
 
 Search public Hugging Face Spaces by keyword or author handle. Returns hosted application details including running app URLs, like counts, SDK environments, and tags.
 

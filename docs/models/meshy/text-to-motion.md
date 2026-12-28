@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/meshy.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Ftext-to-motion#inspect)
 
-**Price:** from $0.12 to $0.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.12–$0.4 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Meshy Text to Motion generates a standalone character motion clip from a text prompt, as FBX (prime) or BVH (swift).
 

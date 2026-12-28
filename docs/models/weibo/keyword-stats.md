@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/weibo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fkeyword-stats#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Get mention volume, interaction counts, view totals, and video plays for a specific keyword on Weibo across 24-hour and 30-day windows.
 

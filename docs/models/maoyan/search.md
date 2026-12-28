@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/maoyan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=maoyan%2Fsearch#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Maoyan for movies, series, and shows matching a title keyword. Returns titles, ratings, cast, directors, release dates, and location-specific screening statuses.
 

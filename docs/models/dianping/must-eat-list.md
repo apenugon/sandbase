@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dianping.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dianping%2Fmust-eat-list#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List all restaurants featured on the Dianping Must-Eat List for a specified city and year. Requires a city identifier and accepts an optional historical list year.
 

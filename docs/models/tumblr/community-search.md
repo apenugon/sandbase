@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tumblr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tumblr%2Fcommunity-search#inspect)
 
-**Price:** from $0.002521 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002521 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Tumblr communities by keyword and retrieve matching groups alongside their member counts.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fpainpoint#inspect)
 
-**Price:** from $0.108 to $0.324 per run, depending on parameters · **Modes:** sync
+**Price:** $0.108–$0.324 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Get pain point keywords, sentiment counts, and source discussions for any topic or product keyword on Reddit.
 

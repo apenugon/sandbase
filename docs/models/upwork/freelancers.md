@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/upwork.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upwork%2Ffreelancers#inspect)
 
-**Price:** from $0.002084 to $0.04168 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.04168 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search Upwork freelancer profiles by keyword, continent, and rating status. Returns profile summaries, hourly rates, skills, earnings, and completed job metrics.
 

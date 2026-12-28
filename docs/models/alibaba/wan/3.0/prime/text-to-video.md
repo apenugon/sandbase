@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F3.0%2Fprime%2Ftext-to-video#inspect)
 
-**Price:** from $0.136 to $1.68 per run, depending on parameters · **Modes:** async
+**Price:** $0.136–$1.68 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Wan 3.0 Prime by Alibaba turns a text prompt into a video of up to 30 seconds at 30fps, with native dialogue, music, and sound effects.
 

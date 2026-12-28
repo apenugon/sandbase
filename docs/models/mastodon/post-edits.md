@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Fpost-edits#inspect)
 
-**Price:** from $0.005021 per run, depending on parameters · **Modes:** sync
+**Price:** $0.005021 per run in this example (actual price may vary) · **Modes:** sync
 
 Get the complete revision history for a Mastodon post, ordered from oldest to newest version. Accepts a numeric post ID or a direct post URL along with the server instance domain.
 

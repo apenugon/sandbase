@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fsearch-suggest#inspect)
 
-**Price:** from $0.011 per run, depending on parameters · **Modes:** sync
+**Price:** $0.011 per run in this example (actual price may vary) · **Modes:** sync
 
 Get autocomplete suggestions and search rankings from the Google Play search box for a partial query. Returns suggested search terms for apps, games, or books tailored to specific regional storefronts.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/substack.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=substack%2Fpost-search#inspect)
 
-**Price:** from $0.002876 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002876 per run in this example (actual price may vary) · **Modes:** sync
 
 Search public Substack posts across all publications by keyword. Returns matching articles with engagement metrics, excerpts, author details, and publication metadata.
 

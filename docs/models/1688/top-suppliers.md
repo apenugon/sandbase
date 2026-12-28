@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Ftop-suppliers#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List top-ranked 1688 sellers sitewide or filtered by category ID along with their seven-day sales volume, order counts, and key products. Filter by second-level category for targeted rankings or top-level category for segment leaders.
 

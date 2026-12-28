@@ -10,27 +10,27 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
-| [`tokopedia/reviews`](../models/tokopedia/reviews.md) | 0.007791 | sync | List buyer reviews, rating scores, review media, and variant tags for a Tokopedia listing using its product ID. |
-| [`tokopedia/search`](../models/tokopedia/search.md) | 0.013188 | sync | Search for products on Tokopedia by keyword with price filters and sorting options. |
-| [`tokopedia/search-suggestions`](../models/tokopedia/search-suggestions.md) | 0.0045 | sync | Get autocomplete search suggestions, categories, and store recommendations matching a partial search query on Tokopedia. |
-| [`tokopedia/shop-info`](../models/tokopedia/shop-info.md) | 0.002146 | sync | Retrieve profile details, follower counts, verification badges, and listing counts for a Tokopedia merchant using a… |
-| [`tokopedia/shop-products`](../models/tokopedia/shop-products.md) | 0.013188 | sync | List products on sale from a Tokopedia merchant store with pricing, ratings, and platform sales counts. Filter by… |
-| [`tokopedia/shop-rating-summary`](../models/tokopedia/shop-rating-summary.md) | 0.002146 | sync | Look up the rating score, total review counts, and star-level distribution for a Tokopedia store using its domain,… |
-| [`tokopedia/shop-reviews`](../models/tokopedia/shop-reviews.md) | 0.006478 | sync | List customer reviews across all products sold by a Tokopedia store, with optional filters for ratings, topics, and… |
-| [`tokopedia/shop-search`](../models/tokopedia/shop-search.md) | 0.003583 | sync | Search Tokopedia stores by keyword to retrieve merchant metadata, verification badges, locations, and catalog preview… |
-| [`tokopedia/shop-showcases`](../models/tokopedia/shop-showcases.md) | 0.0045 | sync | List product shelves and showcases configured by a Tokopedia store using its domain, URL, or store ID. |
-| [`tokopedia/trending-keywords`](../models/tokopedia/trending-keywords.md) | 0.0045 | sync | List current trending search terms on Tokopedia in rank order with associated search URLs and image links. Takes no… |
-| [`tokopedia/variants`](../models/tokopedia/variants.md) | 0.001 | sync | Get variant groups, SKU inventory levels, and pricing details for a specific Tokopedia item using its product ID. |
+| [`tokopedia/reviews`](../models/tokopedia/reviews.md) | example: 0.007791 | sync | List buyer reviews, rating scores, review media, and variant tags for a Tokopedia listing using its product ID. |
+| [`tokopedia/search`](../models/tokopedia/search.md) | example: 0.013188 | sync | Search for products on Tokopedia by keyword with price filters and sorting options. |
+| [`tokopedia/search-suggestions`](../models/tokopedia/search-suggestions.md) | example: 0.0045 | sync | Get autocomplete search suggestions, categories, and store recommendations matching a partial search query on Tokopedia. |
+| [`tokopedia/shop-info`](../models/tokopedia/shop-info.md) | example: 0.002146 | sync | Retrieve profile details, follower counts, verification badges, and listing counts for a Tokopedia merchant using a… |
+| [`tokopedia/shop-products`](../models/tokopedia/shop-products.md) | example: 0.013188 | sync | List products on sale from a Tokopedia merchant store with pricing, ratings, and platform sales counts. Filter by… |
+| [`tokopedia/shop-rating-summary`](../models/tokopedia/shop-rating-summary.md) | example: 0.002146 | sync | Look up the rating score, total review counts, and star-level distribution for a Tokopedia store using its domain,… |
+| [`tokopedia/shop-reviews`](../models/tokopedia/shop-reviews.md) | example: 0.006478 | sync | List customer reviews across all products sold by a Tokopedia store, with optional filters for ratings, topics, and… |
+| [`tokopedia/shop-search`](../models/tokopedia/shop-search.md) | example: 0.003583 | sync | Search Tokopedia stores by keyword to retrieve merchant metadata, verification badges, locations, and catalog preview… |
+| [`tokopedia/shop-showcases`](../models/tokopedia/shop-showcases.md) | example: 0.0045 | sync | List product shelves and showcases configured by a Tokopedia store using its domain, URL, or store ID. |
+| [`tokopedia/trending-keywords`](../models/tokopedia/trending-keywords.md) | example: 0.0045 | sync | List current trending search terms on Tokopedia in rank order with associated search URLs and image links. Takes no… |
+| [`tokopedia/variants`](../models/tokopedia/variants.md) | example: 0.001 | sync | Get variant groups, SKU inventory levels, and pricing details for a specific Tokopedia item using its product ID. |
 | [`toutiao/app/article-info`](../models/toutiao/app/article-info.md) | 0.001 / call | sync | Returns details and interface settings for a specified Toutiao post. Provide the post ID to inspect article properties… |
 | [`toutiao/app/comments`](../models/toutiao/app/comments.md) | 0.001 / call | sync | Returns user comments and interaction metrics for a specific Toutiao post. Results can be paginated through comment… |
 | [`toutiao/app/user-id`](../models/toutiao/app/user-id.md) | 0.001 / call | sync | Resolves a Toutiao user profile URL into numeric and secure user identifiers. Returns the user ID and sec_user_id… |
 | [`toutiao/app/user-info`](../models/toutiao/app/user-info.md) | 0.001 / call (free quota) | sync | Get a Toutiao (Jinri Toutiao) user profile by user ID: name, bio, avatar, follower, following and like counts, and… |
 | [`toutiao/app/video-info`](../models/toutiao/app/video-info.md) | 0.001 / call (free quota) | sync | Returns detailed information for a specified Toutiao video using its post identifier. Useful for retrieving metadata… |
-| [`toutiao/comment-replies`](../models/toutiao/comment-replies.md) | 0.025001 | sync | List nested replies under a specific top-level Toutiao comment using its comment ID. |
-| [`toutiao/hot`](../models/toutiao/hot.md) | 0.009959 | sync | List current trending topics and articles from Toutiao, including ranks, hot values, and category labels. Accepts an… |
-| [`toutiao/profile-search`](../models/toutiao/profile-search.md) | 0.001–0.005 | sync | Search and list posts from a specific Toutiao user profile using keywords and a profile identifier. |
+| [`toutiao/comment-replies`](../models/toutiao/comment-replies.md) | example: 0.025001 | sync | List nested replies under a specific top-level Toutiao comment using its comment ID. |
+| [`toutiao/hot`](../models/toutiao/hot.md) | example: 0.009959 | sync | List current trending topics and articles from Toutiao, including ranks, hot values, and category labels. Accepts an… |
+| [`toutiao/profile-search`](../models/toutiao/profile-search.md) | examples: 0.001–0.005 | sync | Search and list posts from a specific Toutiao user profile using keywords and a profile identifier. |
 | [`toutiao/search`](../models/toutiao/search.md) | 0.071429 / call | sync | Search Toutiao web articles by keyword. Use it to discover relevant articles for topic research, media monitoring, or… |
-| [`toutiao/user-posts`](../models/toutiao/user-posts.md) | 0.001–0.005 | sync | Retrieve posts, articles, and videos from a specific Toutiao user profile using their secUid token or profile URL.… |
+| [`toutiao/user-posts`](../models/toutiao/user-posts.md) | examples: 0.001–0.005 | sync | Retrieve posts, articles, and videos from a specific Toutiao user profile using their secUid token or profile URL.… |
 | [`toutiao/web/article-info`](../models/toutiao/web/article-info.md) | 0.001 / call | sync | Returns detailed post information and interface action settings for a specified Toutiao article based on its unique… |
 | [`toutiao/web/video-info`](../models/toutiao/web/video-info.md) | 0.001 / call | sync | Returns detailed information for a specified Toutiao video post. Retrieve post metadata and related video attributes… |
 | [`trader-joes/product`](../models/trader-joes/product.md) | 0.01 / call | sync | Get a Trader Joe's product by product ID with name, price, size, description, ingredients, nutrition and dietary tags. |
@@ -39,23 +39,23 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`tradingview/quote`](../models/tradingview/quote.md) | 0.03 / call | sync | Get a comprehensive real-time forex quote including current price, OHLC, bid/ask spread, volume, change, technical… |
 | [`tradingview/scan-forex`](../models/tradingview/scan-forex.md) | 0.03 / call | sync | Scan multiple forex pairs at once, returning price, change, bid/ask, volume, and key technical indicators for each… |
 | [`tradingview/technicals`](../models/tradingview/technicals.md) | 0.03 / call | sync | Get detailed technical analysis for a forex pair including all oscillators (RSI, MACD, CCI, ADX, Stochastic, etc.),… |
-| [`trendyol/bought-together`](../models/trendyol/bought-together.md) | 0.00575 | sync | List complementary products bought together with a target Trendyol item using its product URL or ID. |
-| [`trendyol/categories`](../models/trendyol/categories.md) | 0.0045 | sync | List Trendyol product categories, inspect subcategory hierarchies, or search category names across the catalog tree. |
-| [`trendyol/category-products`](../models/trendyol/category-products.md) | 0.015166 | sync | List products from a specific Trendyol category, brand, or both, sorted by best sellers by default. |
-| [`trendyol/category-rankings`](../models/trendyol/category-rankings.md) | 0.00575 | sync | List the top 100 products in a Trendyol category ranked by sales, views, saves, or reviews. |
-| [`trendyol/price-history`](../models/trendyol/price-history.md) | 0.025001 | sync | Get daily historical listed prices and discount window statistics for a Trendyol product by link or ID. |
-| [`trendyol/product-detail`](../models/trendyol/product-detail.md) | 0.001 | sync | Look up full Trendyol product specifications, pricing, seller information, and customer review metrics using a product… |
-| [`trendyol/product-offers`](../models/trendyol/product-offers.md) | 0.001 | sync | List all active seller offers for a single Trendyol product sorted from lowest to highest price. Provide a product URL… |
-| [`trendyol/questions`](../models/trendyol/questions.md) | 0.008396 | sync | List customer inquiries and merchant responses for a specified Trendyol product link or ID. |
-| [`trendyol/related-products`](../models/trendyol/related-products.md) | 0.00575 | sync | List similar products displayed on a Trendyol product page using a product URL or product ID. |
-| [`trendyol/reviews`](../models/trendyol/reviews.md) | 0.012646 | sync | Retrieve buyer reviews, star ratings, and aggregate feedback metrics for a given Trendyol product URL or ID. |
-| [`trendyol/search`](../models/trendyol/search.md) | 0.015166 | sync | Search products on Trendyol's Turkish store by keyword, price range, and sort preference. |
-| [`trendyol/search-facets`](../models/trendyol/search-facets.md) | 0.0045 | sync | Get available search filters and associated product counts for any search keyword on Trendyol. Filter options include… |
-| [`trendyol/shop-info`](../models/trendyol/shop-info.md) | 0.006583 | sync | Look up public profile information for a Trendyol merchant using a store ID or store URL. |
-| [`trendyol/shop-product-reviews`](../models/trendyol/shop-product-reviews.md) | 0.004791 | sync | List product reviews across all items sold by a Trendyol store using a shop ID or store URL. Returns review text,… |
-| [`trendyol/shop-products`](../models/trendyol/shop-products.md) | 0.015166 | sync | List products sold by a specific Trendyol merchant, with options to filter by keyword and price range. |
-| [`trendyol/shop-reviews`](../models/trendyol/shop-reviews.md) | 0.004791 | sync | Retrieve buyer ratings and reviews for a Trendyol store's customer service and delivery performance using a store ID… |
-| [`trendyol/trending-keywords`](../models/trendyol/trending-keywords.md) | 0.0045 | sync | List current trending search terms on Trendyol in Turkey in ranked order, with an optional limit parameter. |
+| [`trendyol/bought-together`](../models/trendyol/bought-together.md) | example: 0.00575 | sync | List complementary products bought together with a target Trendyol item using its product URL or ID. |
+| [`trendyol/categories`](../models/trendyol/categories.md) | example: 0.0045 | sync | List Trendyol product categories, inspect subcategory hierarchies, or search category names across the catalog tree. |
+| [`trendyol/category-products`](../models/trendyol/category-products.md) | example: 0.015166 | sync | List products from a specific Trendyol category, brand, or both, sorted by best sellers by default. |
+| [`trendyol/category-rankings`](../models/trendyol/category-rankings.md) | example: 0.00575 | sync | List the top 100 products in a Trendyol category ranked by sales, views, saves, or reviews. |
+| [`trendyol/price-history`](../models/trendyol/price-history.md) | example: 0.025001 | sync | Get daily historical listed prices and discount window statistics for a Trendyol product by link or ID. |
+| [`trendyol/product-detail`](../models/trendyol/product-detail.md) | example: 0.001 | sync | Look up full Trendyol product specifications, pricing, seller information, and customer review metrics using a product… |
+| [`trendyol/product-offers`](../models/trendyol/product-offers.md) | example: 0.001 | sync | List all active seller offers for a single Trendyol product sorted from lowest to highest price. Provide a product URL… |
+| [`trendyol/questions`](../models/trendyol/questions.md) | example: 0.008396 | sync | List customer inquiries and merchant responses for a specified Trendyol product link or ID. |
+| [`trendyol/related-products`](../models/trendyol/related-products.md) | example: 0.00575 | sync | List similar products displayed on a Trendyol product page using a product URL or product ID. |
+| [`trendyol/reviews`](../models/trendyol/reviews.md) | example: 0.012646 | sync | Retrieve buyer reviews, star ratings, and aggregate feedback metrics for a given Trendyol product URL or ID. |
+| [`trendyol/search`](../models/trendyol/search.md) | example: 0.015166 | sync | Search products on Trendyol's Turkish store by keyword, price range, and sort preference. |
+| [`trendyol/search-facets`](../models/trendyol/search-facets.md) | example: 0.0045 | sync | Get available search filters and associated product counts for any search keyword on Trendyol. Filter options include… |
+| [`trendyol/shop-info`](../models/trendyol/shop-info.md) | example: 0.006583 | sync | Look up public profile information for a Trendyol merchant using a store ID or store URL. |
+| [`trendyol/shop-product-reviews`](../models/trendyol/shop-product-reviews.md) | example: 0.004791 | sync | List product reviews across all items sold by a Trendyol store using a shop ID or store URL. Returns review text,… |
+| [`trendyol/shop-products`](../models/trendyol/shop-products.md) | example: 0.015166 | sync | List products sold by a specific Trendyol merchant, with options to filter by keyword and price range. |
+| [`trendyol/shop-reviews`](../models/trendyol/shop-reviews.md) | example: 0.004791 | sync | Retrieve buyer ratings and reviews for a Trendyol store's customer service and delivery performance using a store ID… |
+| [`trendyol/trending-keywords`](../models/trendyol/trending-keywords.md) | example: 0.0045 | sync | List current trending search terms on Trendyol in Turkey in ranked order, with an optional limit parameter. |
 | [`tripadvisor/place`](../models/tripadvisor/place.md) | 0.00015 / call | async | Get one Tripadvisor place with rating, ranking, contacts, amenities, and prices. |
 | [`tripadvisor/reviews`](../models/tripadvisor/reviews.md) | 0.00015 / call | sync | Public reviews of a Tripadvisor hotel, restaurant or attraction by place ID: rating, title, text, date and reviewer. |
 | [`tripadvisor/search`](../models/tripadvisor/search.md) | 0.00015 / call | sync | Search Tripadvisor hotels, restaurants, attractions and places by keyword. |
@@ -67,17 +67,17 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`trustpilot/search-companies`](../models/trustpilot/search-companies.md) | 0.03 / call | async | Search for companies by name or keyword. Returns basic company info including domain, trust score, star rating, and… |
 | [`truth-social/post`](../models/truth-social/post.md) | ~0.0011 | sync | Get a single Truth Social post by its URL - text, author, engagement (likes, comments, shares), and timestamp as clean… |
 | [`truth-social/profile`](../models/truth-social/profile.md) | ~0.0011 | sync | Get a Truth Social account's public profile by handle - display name, bio, follower/following counts, and post count… |
-| [`truth-social/replies`](../models/truth-social/replies.md) | 0.002084–0.01042 | sync | List replies posted by a specific Truth Social account. Provide a username to inspect their reply history along with… |
-| [`truth-social/trending`](../models/truth-social/trending.md) | 0.002084–0.01042 | sync | List currently trending posts on Truth Social along with author profiles, engagement metrics, and attached media using… |
+| [`truth-social/replies`](../models/truth-social/replies.md) | examples: 0.002084–0.01042 | sync | List replies posted by a specific Truth Social account. Provide a username to inspect their reply history along with… |
+| [`truth-social/trending`](../models/truth-social/trending.md) | examples: 0.002084–0.01042 | sync | List currently trending posts on Truth Social along with author profiles, engagement metrics, and attached media using… |
 | [`truth-social/user-posts`](../models/truth-social/user-posts.md) | ~0.0012 | sync | List a Truth Social account's recent posts by handle - text, engagement (likes, comments, shares), and timestamps as… |
-| [`tumblr/community-search`](../models/tumblr/community-search.md) | 0.002521 | sync | Search Tumblr communities by keyword and retrieve matching groups alongside their member counts. |
-| [`tumblr/post-detail`](../models/tumblr/post-detail.md) | 0.001 | sync | Get detailed content and engagement metrics for a single Tumblr post using its URL or identifier. Returns the full… |
-| [`tumblr/post-notes`](../models/tumblr/post-notes.md) | 0.06 | sync | List the most recent likes, reblogs, and replies for a specific Tumblr post using its URL or post identifier. |
-| [`tumblr/profile`](../models/tumblr/profile.md) | 0.002084 | sync | Look up public profile metadata and blog information for a Tumblr username. |
-| [`tumblr/search`](../models/tumblr/search.md) | 0.054–0.54 | sync | Search Tumblr posts by keyword with optional filtering by post format. Returns matching posts alongside a token for… |
-| [`tumblr/tag`](../models/tumblr/tag.md) | 0.019188–0.19188 | sync | List public Tumblr posts associated with a specific tag or hashtag. Filter results by post format including text,… |
-| [`tumblr/trending`](../models/tumblr/trending.md) | 0.010062 | sync | Get posts currently trending on Tumblr's Explore page with their like, reblog, and reply totals. Accepts an optional… |
-| [`tumblr/user-posts`](../models/tumblr/user-posts.md) | 0.019188–0.057564 | sync | List public posts from a specific Tumblr blog by username. Filter entries by post type and page through historical… |
+| [`tumblr/community-search`](../models/tumblr/community-search.md) | example: 0.002521 | sync | Search Tumblr communities by keyword and retrieve matching groups alongside their member counts. |
+| [`tumblr/post-detail`](../models/tumblr/post-detail.md) | example: 0.001 | sync | Get detailed content and engagement metrics for a single Tumblr post using its URL or identifier. Returns the full… |
+| [`tumblr/post-notes`](../models/tumblr/post-notes.md) | example: 0.06 | sync | List the most recent likes, reblogs, and replies for a specific Tumblr post using its URL or post identifier. |
+| [`tumblr/profile`](../models/tumblr/profile.md) | example: 0.002084 | sync | Look up public profile metadata and blog information for a Tumblr username. |
+| [`tumblr/search`](../models/tumblr/search.md) | examples: 0.054–0.54 | sync | Search Tumblr posts by keyword with optional filtering by post format. Returns matching posts alongside a token for… |
+| [`tumblr/tag`](../models/tumblr/tag.md) | examples: 0.019188–0.19188 | sync | List public Tumblr posts associated with a specific tag or hashtag. Filter results by post format including text,… |
+| [`tumblr/trending`](../models/tumblr/trending.md) | example: 0.010062 | sync | Get posts currently trending on Tumblr's Explore page with their like, reblog, and reply totals. Accepts an optional… |
+| [`tumblr/user-posts`](../models/tumblr/user-posts.md) | examples: 0.019188–0.057564 | sync | List public posts from a specific Tumblr blog by username. Filter entries by post type and page through historical… |
 | [`twitch/get-clip`](../models/twitch/get-clip.md) | ~0.01 | sync | When you have a clip slug from list_channel_clips or a pasted twitch.tv/<login>/clip/<slug> or clips.twitch.tv/<slug>… |
 | [`twitch/get-video`](../models/twitch/get-video.md) | ~0.01 | sync | When you have a video id or a twitch.tv/videos/<id> URL and need its metadata and timeline before fetching playback. |
 | [`twitch/get-video-chat`](../models/twitch/get-video-chat.md) | ~0.01 | sync | To read what chat said at a moment of an archived broadcast, or to walk the whole replay offset by offset. |
@@ -86,7 +86,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`twitch/live-streams`](../models/twitch/live-streams.md) | 0.03 / call | sync | Get currently live streams, optionally filtered by game/category. Returns streams sorted by relevance or viewer count… |
 | [`twitch/search-streamers`](../models/twitch/search-streamers.md) | 0.03 / call | sync | Search for Twitch channels/streamers by query. Returns matching channels with live status, follower counts, and… |
 | [`twitch/streamer-profile`](../models/twitch/streamer-profile.md) | 0.03 / call | sync | Get detailed profile information for a Twitch streamer including followers, description, partner status, social links,… |
-| [`twitch/top-games`](../models/twitch/top-games.md) | 0.002084–0.04168 | sync | List the top games and stream categories currently active on Twitch ranked by live viewership. Accepts an optional… |
+| [`twitch/top-games`](../models/twitch/top-games.md) | examples: 0.002084–0.04168 | sync | List the top games and stream categories currently active on Twitch ranked by live viewership. Accepts an optional… |
 | [`twitter/article`](../models/twitter/article.md) | ~0.00054 | sync | Get a public X long-form article from its wrapper post URL, including its author, engagement, cover image, and… |
 | [`twitter/bulk/tweet-search`](../models/twitter/bulk/tweet-search.md) | ~0.0006 | async | Scrape X (Twitter) tweets from search queries, profiles, lists, and tweet URLs at scale. |
 | [`twitter/community`](../models/twitter/community.md) | ~0.0001 | sync | Fetch a Twitter/X community's public details (name, description, member count, join policy) by URL. |

@@ -4,8 +4,8 @@ Call 2 Crexi endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`crexi/property-detail`](../models/crexi/property-detail.md) | Retrieve comprehensive listing details, pricing, location data, and property attributes for a specific commercial listing on Crexi using… | from $0.002084 per run, depending on parameters |
-| [`crexi/search`](../models/crexi/search.md) | Search Crexi commercial real estate listings by location, keyword, property type, or price range. Returns property details including… | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`crexi/property-detail`](../models/crexi/property-detail.md) | Retrieve comprehensive listing details, pricing, location data, and property attributes for a specific commercial listing on Crexi using… | $0.002084 per run in this example (actual price may vary) |
+| [`crexi/search`](../models/crexi/search.md) | Search Crexi commercial real estate listings by location, keyword, property type, or price range. Returns property details including… | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

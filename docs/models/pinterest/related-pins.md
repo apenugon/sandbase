@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Frelated-pins#inspect)
 
-**Price:** from $0.002876 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002876 per run in this example (actual price may vary) · **Modes:** sync
 
 Get Pins related to a target Pin using its URL or numeric ID.
 

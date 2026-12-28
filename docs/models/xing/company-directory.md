@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xing.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xing%2Fcompany-directory#inspect)
 
-**Price:** from $0.017084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.017084 per run in this example (actual price may vary) · **Modes:** sync
 
 List curated company directory entries or industries from XING based on the chosen section.
 

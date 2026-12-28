@@ -117,7 +117,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`dataforseo/v3/serp/google/maps/live/advanced`](../models/dataforseo/v3/serp/google/maps/live/advanced.md) | ~0.002 | sync | Returns real-time Google Maps search engine results pages and local business listings. Supports local SEO monitoring… |
 | [`dataforseo/v3/serp/google/news/live/advanced`](../models/dataforseo/v3/serp/google/news/live/advanced.md) | ~0.002 | sync | Get live Google News results for any keyword, location and language: headlines, sources, URLs, dates and rank. |
 | [`dataforseo/v3/serp/google/organic/live/advanced`](../models/dataforseo/v3/serp/google/organic/live/advanced.md) | ~0.002 | sync | Get live Google organic search results for any keyword, location and language, including AI Overviews, featured… |
-| [`dataforseo/v3/serp/google/organic/live/regular`](../models/dataforseo/v3/serp/google/organic/live/regular.md) | 0.002 | sync | Get live Google organic results for any keyword, location and language in a compact format: rank, title, URL, domain… |
+| [`dataforseo/v3/serp/google/organic/live/regular`](../models/dataforseo/v3/serp/google/organic/live/regular.md) | example: 0.002 | sync | Get live Google organic results for any keyword, location and language in a compact format: rank, title, URL, domain… |
 | [`dataforseo/v3/serp/yahoo/organic/live/advanced`](../models/dataforseo/v3/serp/yahoo/organic/live/advanced.md) | ~0.002 | sync | Returns real-time organic search engine results pages from Yahoo. Delivers detailed rank positions, titles, URLs, and… |
 | [`dataforseo/v3/serp/youtube/organic/live/advanced`](../models/dataforseo/v3/serp/youtube/organic/live/advanced.md) | ~0.002 | sync | YouTube search results for a keyword: videos, channels and playlists with titles, views, durations and upload dates. |
 | [`dataforseo/v3/serp/youtube/video_comments/live/advanced`](../models/dataforseo/v3/serp/youtube/video_comments/live/advanced.md) | ~0.002 | sync | Top-level comments on a YouTube video by video id, with author, text, likes, reply counts and timestamps. |
@@ -126,26 +126,26 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`delaware-corps/entity`](../models/delaware-corps/entity.md) | ~0.01 | sync | You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent. |
 | [`delaware-corps/registered-agents`](../models/delaware-corps/registered-agents.md) | ~0.01 | sync | You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the… |
 | [`delaware-corps/search`](../models/delaware-corps/search.md) | ~0.01 | sync | You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow… |
-| [`deviantart/artwork-detail`](../models/deviantart/artwork-detail.md) | 0.003605 | sync | Get detailed metadata, media links, artist information, and engagement counts for a DeviantArt artwork using its web… |
-| [`deviantart/gallery`](../models/deviantart/gallery.md) | 0.002084–0.008336 | sync | List gallery artworks from a DeviantArt profile with image URLs, metadata, and post dates using an artist username. |
-| [`deviantart/popular`](../models/deviantart/popular.md) | 0.002084–0.008336 | sync | List popular artwork and deviations from DeviantArt with optional category filtering. Returns deviation details,… |
-| [`deviantart/profile`](../models/deviantart/profile.md) | 0.002084 | sync | Get public profile details for a DeviantArt artist using their username. |
-| [`deviantart/search`](../models/deviantart/search.md) | 0.002084–0.008336 | sync | Search artwork on DeviantArt by keywords and optional medium categories. Returns matching deviation items with image… |
-| [`deviantart/search-artworks`](../models/deviantart/search-artworks.md) | 0.216 | sync | Search DeviantArt artworks by keyword to retrieve image links, metadata, and artist profiles. Returns up to 60 ranked… |
-| [`deviantart/user-gallery`](../models/deviantart/user-gallery.md) | 0.216 | sync | List artwork submissions from a DeviantArt creator's public gallery using a username or profile URL. Returns up to 60… |
-| [`deviantart/user-info`](../models/deviantart/user-info.md) | 0.003605 | sync | Look up public profile metrics and metadata for a DeviantArt creator using their username or profile URL. |
-| [`dewu/product-summary`](../models/dewu/product-summary.md) | 0.008334 | sync | Look up overall product price summaries for items on Dewu using an SPU identifier, product URL, or share link. |
-| [`dianping/hot-rank-areas`](../models/dianping/hot-rank-areas.md) | 0.0045 | sync | List geographic districts and neighborhoods available for a specific Dianping hot ranking using its ranking key. |
-| [`dianping/hot-rank-list`](../models/dianping/hot-rank-list.md) | 0.045 | sync | List ranked venues from a Dianping category hot ranking leaderboard using a ranking key or shared link. |
-| [`dianping/must-eat-cities`](../models/dianping/must-eat-cities.md) | 0.0045 | sync | List domestic and international cities featured on Dianping's Must-Eat List (必吃榜) for a selected year. Accepts an… |
-| [`dianping/must-eat-list`](../models/dianping/must-eat-list.md) | 0.045 | sync | List all restaurants featured on the Dianping Must-Eat List for a specified city and year. Requires a city identifier… |
-| [`dianping/must-play-cities`](../models/dianping/must-play-cities.md) | 0.0045 | sync | List destination cities included in Dianping's Must-Play List along with their city identifiers and featured venue… |
-| [`dianping/must-play-list`](../models/dianping/must-play-list.md) | 0.045 | sync | Get the complete Dianping Must-Play List for a target city and year, including venue ratings, categories,… |
-| [`dianping/must-stay-cities`](../models/dianping/must-stay-cities.md) | 0.0045 | sync | List all cities featured on Dianping's Must-Stay hotel list along with city identifiers, hotel counts, and platform… |
-| [`dianping/must-stay-list`](../models/dianping/must-stay-list.md) | 0.045 | sync | Retrieve the complete Must-Stay List of hotels for a specified city on Dianping using its city ID. |
-| [`dianping/note-detail`](../models/dianping/note-detail.md) | 0.025001 | sync | Get detailed data for a specific Dianping exploration note using its numeric ID or discovery URL. Returns note… |
-| [`dianping/shop-detail`](../models/dianping/shop-detail.md) | 0.004791 | sync | Retrieve comprehensive shop profile data, ratings, business hours, and popular dishes from Dianping using a shop URL… |
-| [`dice/search`](../models/dice/search.md) | 0.002084–0.01042 | sync | Search tech job postings on Dice by keyword, geographic location, and posting recency. Returns matching job listings… |
+| [`deviantart/artwork-detail`](../models/deviantart/artwork-detail.md) | example: 0.003605 | sync | Get detailed metadata, media links, artist information, and engagement counts for a DeviantArt artwork using its web… |
+| [`deviantart/gallery`](../models/deviantart/gallery.md) | examples: 0.002084–0.008336 | sync | List gallery artworks from a DeviantArt profile with image URLs, metadata, and post dates using an artist username. |
+| [`deviantart/popular`](../models/deviantart/popular.md) | examples: 0.002084–0.008336 | sync | List popular artwork and deviations from DeviantArt with optional category filtering. Returns deviation details,… |
+| [`deviantart/profile`](../models/deviantart/profile.md) | example: 0.002084 | sync | Get public profile details for a DeviantArt artist using their username. |
+| [`deviantart/search`](../models/deviantart/search.md) | examples: 0.002084–0.008336 | sync | Search artwork on DeviantArt by keywords and optional medium categories. Returns matching deviation items with image… |
+| [`deviantart/search-artworks`](../models/deviantart/search-artworks.md) | example: 0.216 | sync | Search DeviantArt artworks by keyword to retrieve image links, metadata, and artist profiles. Returns up to 60 ranked… |
+| [`deviantart/user-gallery`](../models/deviantart/user-gallery.md) | example: 0.216 | sync | List artwork submissions from a DeviantArt creator's public gallery using a username or profile URL. Returns up to 60… |
+| [`deviantart/user-info`](../models/deviantart/user-info.md) | example: 0.003605 | sync | Look up public profile metrics and metadata for a DeviantArt creator using their username or profile URL. |
+| [`dewu/product-summary`](../models/dewu/product-summary.md) | example: 0.008334 | sync | Look up overall product price summaries for items on Dewu using an SPU identifier, product URL, or share link. |
+| [`dianping/hot-rank-areas`](../models/dianping/hot-rank-areas.md) | example: 0.0045 | sync | List geographic districts and neighborhoods available for a specific Dianping hot ranking using its ranking key. |
+| [`dianping/hot-rank-list`](../models/dianping/hot-rank-list.md) | example: 0.045 | sync | List ranked venues from a Dianping category hot ranking leaderboard using a ranking key or shared link. |
+| [`dianping/must-eat-cities`](../models/dianping/must-eat-cities.md) | example: 0.0045 | sync | List domestic and international cities featured on Dianping's Must-Eat List (必吃榜) for a selected year. Accepts an… |
+| [`dianping/must-eat-list`](../models/dianping/must-eat-list.md) | example: 0.045 | sync | List all restaurants featured on the Dianping Must-Eat List for a specified city and year. Requires a city identifier… |
+| [`dianping/must-play-cities`](../models/dianping/must-play-cities.md) | example: 0.0045 | sync | List destination cities included in Dianping's Must-Play List along with their city identifiers and featured venue… |
+| [`dianping/must-play-list`](../models/dianping/must-play-list.md) | example: 0.045 | sync | Get the complete Dianping Must-Play List for a target city and year, including venue ratings, categories,… |
+| [`dianping/must-stay-cities`](../models/dianping/must-stay-cities.md) | example: 0.0045 | sync | List all cities featured on Dianping's Must-Stay hotel list along with city identifiers, hotel counts, and platform… |
+| [`dianping/must-stay-list`](../models/dianping/must-stay-list.md) | example: 0.045 | sync | Retrieve the complete Must-Stay List of hotels for a specified city on Dianping using its city ID. |
+| [`dianping/note-detail`](../models/dianping/note-detail.md) | example: 0.025001 | sync | Get detailed data for a specific Dianping exploration note using its numeric ID or discovery URL. Returns note… |
+| [`dianping/shop-detail`](../models/dianping/shop-detail.md) | example: 0.004791 | sync | Retrieve comprehensive shop profile data, ratings, business hours, and popular dishes from Dianping using a shop URL… |
+| [`dice/search`](../models/dice/search.md) | examples: 0.002084–0.01042 | sync | Search tech job postings on Dice by keyword, geographic location, and posting recency. Returns matching job listings… |
 | [`discogs/artist`](../models/discogs/artist.md) | ~0.01 | sync | One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for… |
 | [`discogs/artist-releases`](../models/discogs/artist-releases.md) | ~0.01 | sync | Releases by an artist (their discography as Discogs credits it), one page at a time: masters and standalone releases… |
 | [`discogs/label`](../models/discogs/label.md) | ~0.01 | sync | One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images. |
@@ -153,12 +153,12 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`discogs/master`](../models/discogs/master.md) | ~0.01 | sync | One Discogs master release (the grouping of all pressings of the same album or single) by master ID: title, artists,… |
 | [`discogs/release`](../models/discogs/release.md) | ~0.01 | sync | One Discogs release (a specific pressing or edition) by release ID: artists, labels with catalog numbers, companies… |
 | [`discogs/search`](../models/discogs/search.md) | ~0.01 | sync | Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track,… |
-| [`discord/directory`](../models/discord/directory.md) | 0.002084–0.01042 | sync | List discoverable public Discord servers filtered by category presets. Accepts an optional category filter, result… |
-| [`discord/search`](../models/discord/search.md) | 0.002084–0.01042 | sync | Search public Discord servers by keyword to retrieve server details, member counts, online activity levels, and… |
-| [`discord/search-users`](../models/discord/search-users.md) | 0.002084–0.01042 | sync | Search for public Discord accounts matching a query by username or display name. Returns matching user profiles,… |
-| [`discord/server`](../models/discord/server.md) | 0.002084 | sync | Retrieve public server metadata, member counts, and invite channel information using a Discord invite link or code. |
-| [`discord/server-info`](../models/discord/server-info.md) | 0.001 | sync | Look up public Discord server metadata and active member counts using an invite code, invite URL, or server ID. |
-| [`discord/server-widget`](../models/discord/server-widget.md) | 0.004791 | sync | Get public widget metadata for a Discord server using its numeric server ID. |
-| [`discourse/latest-topics`](../models/discourse/latest-topics.md) | 0.014395 | sync | List the latest active public topics from developer and AI Discourse forums with engagement metrics and category tags.… |
+| [`discord/directory`](../models/discord/directory.md) | examples: 0.002084–0.01042 | sync | List discoverable public Discord servers filtered by category presets. Accepts an optional category filter, result… |
+| [`discord/search`](../models/discord/search.md) | examples: 0.002084–0.01042 | sync | Search public Discord servers by keyword to retrieve server details, member counts, online activity levels, and… |
+| [`discord/search-users`](../models/discord/search-users.md) | examples: 0.002084–0.01042 | sync | Search for public Discord accounts matching a query by username or display name. Returns matching user profiles,… |
+| [`discord/server`](../models/discord/server.md) | example: 0.002084 | sync | Retrieve public server metadata, member counts, and invite channel information using a Discord invite link or code. |
+| [`discord/server-info`](../models/discord/server-info.md) | example: 0.001 | sync | Look up public Discord server metadata and active member counts using an invite code, invite URL, or server ID. |
+| [`discord/server-widget`](../models/discord/server-widget.md) | example: 0.004791 | sync | Get public widget metadata for a Discord server using its numeric server ID. |
+| [`discourse/latest-topics`](../models/discourse/latest-topics.md) | example: 0.014395 | sync | List the latest active public topics from developer and AI Discourse forums with engagement metrics and category tags.… |
 
 Page 6 of 30 · [All api ranges](../INDEX.md#api) · [Previous page](api-5.md) · [Next page](api-7.md)

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Ft2%2Fimage-to-3d#inspect)
 
-**Price:** from $0.2 to $1.12 per run, depending on parameters · **Modes:** async
+**Price:** $0.2–$1.12 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Meshy T2 turns a single image into a clean Smart Topology triangle mesh (up to 15,000 triangles), with optional textures, rigging and animation.
 

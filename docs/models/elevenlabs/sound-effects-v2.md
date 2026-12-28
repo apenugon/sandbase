@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fsound-effects-v2#inspect)
 
-**Price:** from $0.001 to $0.044 per run, depending on parameters · **Modes:** async
+**Price:** $0.001–$0.044 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Sound Effects V2 by ElevenLabs - generate music, sound effects, and audio from text descriptions with AI. Create original compositions, ambient sounds, and audio content for any creative project.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lobsters.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lobsters%2Factive-stories#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List active stories from Lobsters sorted by recent comments. Accepts an optional pagination token to retrieve subsequent pages.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fkeyword-intersection#inspect)
 
-**Price:** from $0.017271 per run, depending on parameters · **Modes:** sync
+**Price:** $0.017271 per run in this example (actual price may vary) · **Modes:** sync
 
 List search keywords that multiple Android apps rank for simultaneously in the US Google Play store. Provide between two and ten package names to view shared keywords and their respective rank positions.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crexi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crexi%2Fsearch#inspect)
 
-**Price:** from $0.002084 to $0.01042 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search Crexi commercial real estate listings by location, keyword, property type, or price range. Returns property details including addresses, asking prices, asset categories, and brokerage information.
 

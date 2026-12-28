@@ -4,12 +4,12 @@ Call 6 Rumble endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`rumble/comments`](../models/rumble/comments.md) | List comments and replies for a specific Rumble video URL. Returns author profiles, interaction counts, timestamps, and full comment text. | from $0.002084 per run, depending on parameters |
-| [`rumble/profile`](../models/rumble/profile.md) | Fetch channel metadata, user profile metrics, or video details using a direct Rumble URL. | from $0.002084 per run, depending on parameters |
-| [`rumble/search`](../models/rumble/search.md) | Search Rumble for videos matching a keyword query. Returns video metadata, author details, engagement counts, and media URLs. | from $0.002084 to $0.006252 per run, depending on parameters |
-| [`rumble/trending`](../models/rumble/trending.md) | List trending videos on Rumble filtered by time period and sorted by engagement metrics. | from $0.002084 to $0.006252 per run, depending on parameters |
-| [`rumble/user-posts`](../models/rumble/user-posts.md) | List video posts and engagement metrics from a specified Rumble channel URL. | from $0.002084 to $0.01042 per run, depending on parameters |
-| [`rumble/video`](../models/rumble/video.md) | Look up comprehensive metadata, engagement stats, and uploader details for a specific Rumble video using its web address. | from $0.002084 per run, depending on parameters |
+| [`rumble/comments`](../models/rumble/comments.md) | List comments and replies for a specific Rumble video URL. Returns author profiles, interaction counts, timestamps, and full comment text. | $0.002084 per run in this example (actual price may vary) |
+| [`rumble/profile`](../models/rumble/profile.md) | Fetch channel metadata, user profile metrics, or video details using a direct Rumble URL. | $0.002084 per run in this example (actual price may vary) |
+| [`rumble/search`](../models/rumble/search.md) | Search Rumble for videos matching a keyword query. Returns video metadata, author details, engagement counts, and media URLs. | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
+| [`rumble/trending`](../models/rumble/trending.md) | List trending videos on Rumble filtered by time period and sorted by engagement metrics. | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
+| [`rumble/user-posts`](../models/rumble/user-posts.md) | List video posts and engagement metrics from a specified Rumble channel URL. | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
+| [`rumble/video`](../models/rumble/video.md) | Look up comprehensive metadata, engagement stats, and uploader details for a specific Rumble video using its web address. | $0.002084 per run in this example (actual price may vary) |
 
 ## Quick start
 

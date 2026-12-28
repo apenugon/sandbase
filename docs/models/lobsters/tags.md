@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lobsters.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lobsters%2Ftags#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List all topic tags on Lobsters with metadata including descriptions, categories, and permission flags. An optional limit parameter truncates the number of returned records.
 

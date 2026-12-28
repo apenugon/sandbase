@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fboard-sections#inspect)
 
-**Price:** from $0.06 per run, depending on parameters · **Modes:** sync
+**Price:** $0.06 per run in this example (actual price may vary) · **Modes:** sync
 
 List the sections organized within a specific Pinterest board using its URL or path.
 

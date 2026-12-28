@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinduoduo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinduoduo%2Fhome-feed#inspect)
 
-**Price:** from $0.015 per run, depending on parameters · **Modes:** sync
+**Price:** $0.015 per run in this example (actual price may vary) · **Modes:** sync
 
 List products featured on the standard Pinduoduo mobile home page using page tokens for pagination.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.0%2Ffast%2Fimage-to-video#inspect)
 
-**Price:** from $0.4 to $1.6 per run, depending on parameters · **Modes:** async
+**Price:** $0.4–$1.6 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 ByteDance's most advanced image-to-video model in its fast tier  delivering lower latency and cost without compromising on cinematic output, native audio, multi-shot editing, and director-level camera control for professional-grade video creation.
 

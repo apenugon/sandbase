@@ -4,8 +4,8 @@ Call 2 Eastmoney Guba endpoints through SandBase with one API key: no separate a
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`guba/post-detail`](../models/guba/post-detail.md) | Get complete text and engagement statistics for a single Eastmoney Guba forum post using its web link. | from $0.025001 per run, depending on parameters |
-| [`guba/stock-posts`](../models/guba/stock-posts.md) | List user discussions and metrics from a specific Eastmoney Guba stock forum using a stock or index code. | from $0.045 per run, depending on parameters |
+| [`guba/post-detail`](../models/guba/post-detail.md) | Get complete text and engagement statistics for a single Eastmoney Guba forum post using its web link. | $0.025001 per run in this example (actual price may vary) |
+| [`guba/stock-posts`](../models/guba/stock-posts.md) | List user discussions and metrics from a specific Eastmoney Guba stock forum using a stock or index code. | $0.045 per run in this example (actual price may vary) |
 
 ## Quick start
 

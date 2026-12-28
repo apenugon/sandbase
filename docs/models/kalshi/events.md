@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/kalshi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kalshi%2Fevents#inspect)
 
-**Price:** from $0.010209 per run, depending on parameters · **Modes:** sync
+**Price:** $0.010209 per run in this example (actual price may vary) · **Modes:** sync
 
 List prediction market events from Kalshi with contract previews and metadata. Filter events by status or series ticker, and traverse results using pagination tokens.
 

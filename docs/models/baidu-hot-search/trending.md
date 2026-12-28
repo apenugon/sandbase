@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/baidu-hot-search.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu-hot-search%2Ftrending#inspect)
 
-**Price:** from $0.015895 per run, depending on parameters · **Modes:** sync
+**Price:** $0.015895 per run in this example (actual price may vary) · **Modes:** sync
 
 Get real-time search rankings, heat scores, brief summaries, and URLs from Baidu trending boards based on the selected category.
 

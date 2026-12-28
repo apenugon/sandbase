@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappy-horse%2F1.1%2Ftext-to-video#inspect)
 
-**Price:** from $0.21 to $1.44 per run, depending on parameters · **Modes:** async
+**Price:** $0.21–$1.44 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Happy Horse 1.1 Text to Video by Alibaba generates a 3 to 15 second clip from a text prompt at 480p, 720p, or 1080p, in 10 aspect ratios from 21:9 to 9:16, with an optional seed.
 

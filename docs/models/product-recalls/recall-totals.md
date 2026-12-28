@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/product-recalls.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-recalls%2Frecall-totals#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 Get total notice counts, recent recall numbers, and latest record dates across US, UK, and EU safety databases without providing any inputs.
 

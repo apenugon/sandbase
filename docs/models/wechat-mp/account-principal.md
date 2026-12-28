@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wechat-mp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-mp%2Faccount-principal#inspect)
 
-**Price:** from $0.008334 per run, depending on parameters · **Modes:** sync
+**Price:** $0.008334 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up official owner and verification details for a WeChat Official Account using its identifier or name.
 

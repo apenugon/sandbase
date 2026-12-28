@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bluesky.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bluesky%2Fpost-thread#inspect)
 
-**Price:** from $0.00225 per run, depending on parameters · **Modes:** sync
+**Price:** $0.00225 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve a Bluesky post along with its full public reply tree using a post link or AT URI. Supports limiting the total number of returned entries.
 

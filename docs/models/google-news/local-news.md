@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-news.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-news%2Flocal-news#inspect)
 
-**Price:** from $0.024 per run, depending on parameters · **Modes:** sync
+**Price:** $0.024 per run in this example (actual price may vary) · **Modes:** sync
 
 List local news stories from Google News for a specific city, state, or region. It takes a location name along with optional country and language edition codes.
 

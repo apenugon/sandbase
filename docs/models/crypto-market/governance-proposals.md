@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fgovernance-proposals#inspect)
 
-**Price:** from $0.048 per run, depending on parameters · **Modes:** sync
+**Price:** $0.048 per run in this example (actual price may vary) · **Modes:** sync
 
 List the latest 20 governance proposals from Snapshot, with filtering options for voting state and DAO space identifiers.
 

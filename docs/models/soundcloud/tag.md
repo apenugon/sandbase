@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/soundcloud.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=soundcloud%2Ftag#inspect)
 
-**Price:** from $0.00575 per run, depending on parameters · **Modes:** sync
+**Price:** $0.00575 per run in this example (actual price may vary) · **Modes:** sync
 
 List the newest public tracks on SoundCloud associated with a specific tag. Filter by tag name to retrieve track metadata, audio duration, engagement statistics, and artist profiles.
 

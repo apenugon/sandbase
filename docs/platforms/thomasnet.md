@@ -4,8 +4,8 @@ Call 2 Thomasnet endpoints through SandBase with one API key: no separate accoun
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`thomasnet/company`](../models/thomasnet/company.md) | Search for industrial suppliers and manufacturers by company name on Thomasnet. Returns supplier profiles containing location details,… | from $0.002084 to $0.04168 per run, depending on parameters |
-| [`thomasnet/search`](../models/thomasnet/search.md) | Search North American industrial manufacturers, distributors, and service providers by keyword. Filter company profiles by geographic… | from $0.002084 to $0.02084 per run, depending on parameters |
+| [`thomasnet/company`](../models/thomasnet/company.md) | Search for industrial suppliers and manufacturers by company name on Thomasnet. Returns supplier profiles containing location details,… | $0.002084–$0.04168 per run in these examples (actual price may fall outside this range) |
+| [`thomasnet/search`](../models/thomasnet/search.md) | Search North American industrial manufacturers, distributors, and service providers by keyword. Filter company profiles by geographic… | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

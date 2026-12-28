@@ -25,8 +25,8 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`finviz/news-sentiment`](../models/finviz/news-sentiment.md) | 0.01 / call | async | Get recent news headlines for a US ticker from Finviz with source, time and a sentiment score for each headline. |
 | [`finviz/screener`](../models/finviz/screener.md) | 0.01 / call | async | Screen US stocks on Finviz with filter codes for valuation, performance, technicals and fundamentals, returning… |
 | [`finviz/ticker-sectors`](../models/finviz/ticker-sectors.md) | 0.01 / call | async | Get the sector, industry and multi-period performance of a list of US tickers from Finviz. |
-| [`firecrawl/batch/scrape`](../models/firecrawl/batch/scrape.md) | 0.0075 | async | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. |
-| [`firecrawl/crawl`](../models/firecrawl/crawl.md) | 0.0075 | async | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for… |
+| [`firecrawl/batch/scrape`](../models/firecrawl/batch/scrape.md) | example: 0.0075 | async | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. |
+| [`firecrawl/crawl`](../models/firecrawl/crawl.md) | example: 0.0075 | async | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for… |
 | [`firecrawl/government-search`](../models/firecrawl/government-search.md) | ~0.001 | sync | Use first for any US government, legal, tax, court, permit, statute, regulation, grant or procurement question, before… |
 | [`firecrawl/map`](../models/firecrawl/map.md) | 0.0075 / call | sync | Discovers and returns URLs found across a target website. Provide an HTTPS target address and define the maximum link… |
 | [`firecrawl/maps-directions`](../models/firecrawl/maps-directions.md) | ~0.01 | sync | Routes between two addresses, place names, or coordinate pairs. |
@@ -84,16 +84,16 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`fiscal-ai/prices-splits`](../models/fiscal-ai/prices-splits.md) | ~0.03 | sync | Call to explain a discontinuity, or to reconcile against a price series from elsewhere that is not split-adjusted. |
 | [`fiscal-ai/ratios-series`](../models/fiscal-ai/ratios-series.md) | ~0.03 | sync | Call for valuation, margin and leverage ratios already computed against the reported statements, rather than… |
 | [`fiverr/search`](../models/fiverr/search.md) | ~0.036 | sync | Retrieve Fiverr gig listings from search or category URLs. Returns gig details including titles, pricing, delivery… |
-| [`flickr/contact-photos`](../models/flickr/contact-photos.md) | 0.013416 | sync | Get recent photos uploaded by accounts that a target Flickr user follows using their NSID. Results return image URLs,… |
-| [`flickr/group-discussions`](../models/flickr/group-discussions.md) | 0.024 | sync | List recent discussion posts from a specified Flickr group using its group NSID. |
-| [`flickr/group-photos`](../models/flickr/group-photos.md) | 0.014395 | sync | Get the newest photos added to a Flickr group pool using the group's NSID. |
-| [`flickr/multi-user-posts`](../models/flickr/multi-user-posts.md) | 0.013416 | sync | List recent photos from up to ten Flickr photographers in a single query. Filter results across the specified user IDs… |
-| [`flickr/photo-detail`](../models/flickr/photo-detail.md) | 0.001 | sync | Get metadata, dimensions, direct image links, and license information for a single Flickr photo using its web URL or… |
-| [`flickr/related-tags`](../models/flickr/related-tags.md) | 0.013416 | sync | List the most frequent co-occurring tags for a given Flickr tag based on the newest public photo uploads. Returns… |
-| [`flickr/search`](../models/flickr/search.md) | 0.036–0.18 | sync | Search Flickr photos and videos matching a query keyword. Returns media URLs, titles, author details, and timestamp… |
-| [`flickr/tag`](../models/flickr/tag.md) | 0.014395 | sync | Retrieve the latest public photos matching one or more tags on Flickr. Accepts up to ten comma-separated tags and an… |
-| [`flickr/user-favorites`](../models/flickr/user-favorites.md) | 0.014395 | sync | List up to 20 of the most recently favorited photos for a specified Flickr user account. |
-| [`flickr/user-posts`](../models/flickr/user-posts.md) | 0.036–0.18 | sync | List uploaded photos and videos for a target Flickr account using its internal NSID. |
+| [`flickr/contact-photos`](../models/flickr/contact-photos.md) | example: 0.013416 | sync | Get recent photos uploaded by accounts that a target Flickr user follows using their NSID. Results return image URLs,… |
+| [`flickr/group-discussions`](../models/flickr/group-discussions.md) | example: 0.024 | sync | List recent discussion posts from a specified Flickr group using its group NSID. |
+| [`flickr/group-photos`](../models/flickr/group-photos.md) | example: 0.014395 | sync | Get the newest photos added to a Flickr group pool using the group's NSID. |
+| [`flickr/multi-user-posts`](../models/flickr/multi-user-posts.md) | example: 0.013416 | sync | List recent photos from up to ten Flickr photographers in a single query. Filter results across the specified user IDs… |
+| [`flickr/photo-detail`](../models/flickr/photo-detail.md) | example: 0.001 | sync | Get metadata, dimensions, direct image links, and license information for a single Flickr photo using its web URL or… |
+| [`flickr/related-tags`](../models/flickr/related-tags.md) | example: 0.013416 | sync | List the most frequent co-occurring tags for a given Flickr tag based on the newest public photo uploads. Returns… |
+| [`flickr/search`](../models/flickr/search.md) | examples: 0.036–0.18 | sync | Search Flickr photos and videos matching a query keyword. Returns media URLs, titles, author details, and timestamp… |
+| [`flickr/tag`](../models/flickr/tag.md) | example: 0.014395 | sync | Retrieve the latest public photos matching one or more tags on Flickr. Accepts up to ten comma-separated tags and an… |
+| [`flickr/user-favorites`](../models/flickr/user-favorites.md) | example: 0.014395 | sync | List up to 20 of the most recently favorited photos for a specified Flickr user account. |
+| [`flickr/user-posts`](../models/flickr/user-posts.md) | examples: 0.036–0.18 | sync | List uploaded photos and videos for a target Flickr account using its internal NSID. |
 | [`flightradar24/flights`](../models/flightradar24/flights.md) | 0.01 / call | sync | Get live flights from Flightradar24 by airport, flight number, airline, aircraft type or map bounds, with position,… |
 | [`flipkart/product`](../models/flipkart/product.md) | 0.01 / call | sync | Get detailed product specifications, pricing, stock status, seller ratings, and bank offers from Flipkart using a… |
 | [`flipkart/search`](../models/flipkart/search.md) | 0.01 / call | sync | Search Flipkart product listings and retrieve prices, ratings, discounts, and item details. Accepts search keywords or… |
@@ -145,8 +145,8 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`fred/tags`](../models/fred/tags.md) | 1e-05 / call | sync | Get Tags from FRED. Returns the official FRED API response unchanged. |
 | [`fred/tags-series`](../models/fred/tags-series.md) | 1e-05 / call | sync | Get Tags Series from FRED. Returns the official FRED API response unchanged. |
 | [`fundable/deals`](../models/fundable/deals.md) | ~0.06 | async | Search and filter funding rounds by company, investor, and round details |
-| [`fundable/industry-search`](../models/fundable/industry-search.md) | 0 | async | Search industries and super categories by name |
-| [`fundable/location-search`](../models/fundable/location-search.md) | 0 | async | Search locations by name and optionally filter by type |
+| [`fundable/industry-search`](../models/fundable/industry-search.md) | example: 0 | async | Search industries and super categories by name |
+| [`fundable/location-search`](../models/fundable/location-search.md) | example: 0 | async | Search locations by name and optionally filter by type |
 | [`g2/alternatives`](../models/g2/alternatives.md) | ~0.00085 | sync | List alternative software products ranked by G2 for a specified product slug or URL. |
 | [`g2/categories`](../models/g2/categories.md) | 0.05 / call | async | Retrieve the full list of software categories and subcategories available on G2. Returns all categories with name,… |
 | [`g2/category-products`](../models/g2/category-products.md) | 0.05 / call | async | List software products within a given G2 category. Returns products with name, slug, rating, and review count. |
@@ -155,10 +155,10 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`g2/product-reviews`](../models/g2/product-reviews.md) | ~0.0025 | sync | Pull G2 software reviews for any product: star rating, what reviewers like and dislike, problems solved, market… |
 | [`g2/search-software`](../models/g2/search-software.md) | 0.02 / call | async | Full-text search over G2's software product catalog. Returns matching products with name, slug, rating, review count,… |
 | [`g2/vendor`](../models/g2/vendor.md) | ~0.00213 | sync | Look up G2 seller profile information, overall ratings, and listed products using a vendor slug or URL. |
-| [`gab/post`](../models/gab/post.md) | 0.002084 | sync | Get content, author information, media links, and engagement counts for an individual Gab post using its URL. |
-| [`gab/profile`](../models/gab/profile.md) | 0.002084 | sync | Get public profile information and account statistics for a Gab user using their handle or profile URL. |
-| [`gab/replies`](../models/gab/replies.md) | 0.002084–0.01042 | sync | List replies to a specific Gab post using its URL. |
-| [`gab/user-posts`](../models/gab/user-posts.md) | 0.002084–0.01042 | sync | List timeline posts from a specific Gab user profile by username. Returns post text, timestamps, engagement metrics,… |
+| [`gab/post`](../models/gab/post.md) | example: 0.002084 | sync | Get content, author information, media links, and engagement counts for an individual Gab post using its URL. |
+| [`gab/profile`](../models/gab/profile.md) | example: 0.002084 | sync | Get public profile information and account statistics for a Gab user using their handle or profile URL. |
+| [`gab/replies`](../models/gab/replies.md) | examples: 0.002084–0.01042 | sync | List replies to a specific Gab post using its URL. |
+| [`gab/user-posts`](../models/gab/user-posts.md) | examples: 0.002084–0.01042 | sync | List timeline posts from a specific Gab user profile by username. Returns post text, timestamps, engagement metrics,… |
 | [`georgia-sos/get-business`](../models/georgia-sos/get-business.md) | ~0.01 | sync | After search_businesses, with the business_id of a row, for the full registry record of one entity. |
 
 Page 11 of 30 · [All api ranges](../INDEX.md#api) · [Previous page](api-10.md) · [Next page](api-12.md)

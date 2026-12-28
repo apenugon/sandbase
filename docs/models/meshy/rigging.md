@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/meshy.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Frigging#inspect)
 
-**Price:** from $0.2 to $0.32 per run, depending on parameters · **Modes:** async
+**Price:** $0.2–$0.32 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Meshy Rigging adds a humanoid skeleton to an existing character model and can also apply one animation preset.
 

@@ -4,16 +4,16 @@ Call 10 Google News endpoints through SandBase with one API key: no separate acc
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`google-news/article-link`](../models/google-news/article-link.md) | Look up the original news website link and domain behind a Google News article URL. | from $0.001 per run, depending on parameters |
-| [`google-news/breaking-news`](../models/google-news/breaking-news.md) | List breaking news articles across multiple topics combined into a single chronological feed. Filter results by edition country, language,… | from $0.009584 per run, depending on parameters |
-| [`google-news/editions`](../models/google-news/editions.md) | List supported country and language edition pairs alongside available topics for Google News. | from $0.0045 per run, depending on parameters |
-| [`google-news/entity-news`](../models/google-news/entity-news.md) | List Google News articles about a specific person, company, or location using a Google entity ID. Filter stories by country edition and… | from $0.009584 per run, depending on parameters |
-| [`google-news/local-news`](../models/google-news/local-news.md) | List local news stories from Google News for a specific city, state, or region. It takes a location name along with optional country and… | from $0.024 per run, depending on parameters |
-| [`google-news/publication-news`](../models/google-news/publication-news.md) | List recent news articles from a specific media domain, filtered by keyword, edition, and time window. | from $0.009584 per run, depending on parameters |
-| [`google-news/story-coverage`](../models/google-news/story-coverage.md) | List news articles from multiple media outlets covering a specific story using its story identifier or link. | from $0.009584 per run, depending on parameters |
-| [`google-news/top-headlines`](../models/google-news/top-headlines.md) | List current top stories from the Google News home page for a designated country and language edition. | from $0.009584 per run, depending on parameters |
-| [`google-news/topic-sections`](../models/google-news/topic-sections.md) | List the sections available under a specific Google News topic. Provide either a standard topic name or a unique topic identifier along… | from $0.0045 per run, depending on parameters |
-| [`google-news/topics`](../models/google-news/topics.md) | Lists the active news sections, standard topic categories, and featured story identifiers from a specific Google News home page edition. | from $0.0045 per run, depending on parameters |
+| [`google-news/article-link`](../models/google-news/article-link.md) | Look up the original news website link and domain behind a Google News article URL. | $0.001 per run in this example (actual price may vary) |
+| [`google-news/breaking-news`](../models/google-news/breaking-news.md) | List breaking news articles across multiple topics combined into a single chronological feed. Filter results by edition country, language,… | $0.009584 per run in this example (actual price may vary) |
+| [`google-news/editions`](../models/google-news/editions.md) | List supported country and language edition pairs alongside available topics for Google News. | $0.0045 per run in this example (actual price may vary) |
+| [`google-news/entity-news`](../models/google-news/entity-news.md) | List Google News articles about a specific person, company, or location using a Google entity ID. Filter stories by country edition and… | $0.009584 per run in this example (actual price may vary) |
+| [`google-news/local-news`](../models/google-news/local-news.md) | List local news stories from Google News for a specific city, state, or region. It takes a location name along with optional country and… | $0.024 per run in this example (actual price may vary) |
+| [`google-news/publication-news`](../models/google-news/publication-news.md) | List recent news articles from a specific media domain, filtered by keyword, edition, and time window. | $0.009584 per run in this example (actual price may vary) |
+| [`google-news/story-coverage`](../models/google-news/story-coverage.md) | List news articles from multiple media outlets covering a specific story using its story identifier or link. | $0.009584 per run in this example (actual price may vary) |
+| [`google-news/top-headlines`](../models/google-news/top-headlines.md) | List current top stories from the Google News home page for a designated country and language edition. | $0.009584 per run in this example (actual price may vary) |
+| [`google-news/topic-sections`](../models/google-news/topic-sections.md) | List the sections available under a specific Google News topic. Provide either a standard topic name or a unique topic identifier along… | $0.0045 per run in this example (actual price may vary) |
+| [`google-news/topics`](../models/google-news/topics.md) | Lists the active news sections, standard topic categories, and featured story identifiers from a specific Google News home page edition. | $0.0045 per run in this example (actual price may vary) |
 
 ## Quick start
 

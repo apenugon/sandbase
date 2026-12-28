@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Ffollowing-list#inspect)
 
-**Price:** from $0.008334 per run, depending on parameters · **Modes:** sync
+**Price:** $0.008334 per run in this example (actual price may vary) · **Modes:** sync
 
 List the accounts followed by a specific Xiaohongshu user using their profile ID or profile URL.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2F8%2Fsong#inspect)
 
-**Price:** from $0.3 per run, depending on parameters · **Modes:** async
+**Price:** $0.3 per run in this example (actual price may vary) · **Modes:** async
 
 Mureka 8 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal gender, reference music, cloned voice and melody controls.
 

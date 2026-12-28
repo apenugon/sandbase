@@ -4,7 +4,7 @@ Call 1 Baidu Hot Search endpoints through SandBase with one API key: no separate
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`baidu-hot-search/trending`](../models/baidu-hot-search/trending.md) | Get real-time search rankings, heat scores, brief summaries, and URLs from Baidu trending boards based on the selected category. | from $0.015895 per run, depending on parameters |
+| [`baidu-hot-search/trending`](../models/baidu-hot-search/trending.md) | Get real-time search rankings, heat scores, brief summaries, and URLs from Baidu trending boards based on the selected category. | $0.015895 per run in this example (actual price may vary) |
 
 ## Quick start
 

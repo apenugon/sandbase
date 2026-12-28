@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/soundcloud.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=soundcloud%2Fplaylist-reposters#inspect)
 
-**Price:** from $0.00575 per run, depending on parameters · **Modes:** sync
+**Price:** $0.00575 per run in this example (actual price may vary) · **Modes:** sync
 
 List SoundCloud accounts that reposted a specific playlist or album, ordered from most recent to oldest. Takes a playlist identifier and an optional page token.
 

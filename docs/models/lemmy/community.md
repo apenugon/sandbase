@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lemmy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemmy%2Fcommunity#inspect)
 
-**Price:** from $0.002084 to $0.02084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List posts from a specified Lemmy community with sorting and pagination options. Accepts community names or cross-instance identifiers in name@instance format.
 

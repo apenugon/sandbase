@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Fheygen-video%2Freference-to-video#inspect)
 
-**Price:** from $0.35 to $2.7 per run, depending on parameters · **Modes:** async
+**Price:** $0.35–$2.7 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 HeyGen Video Reference to Video generates a 5-15 second video guided by reference images, videos and audio.
 

@@ -25,7 +25,7 @@ Call 29 Facebook endpoints through SandBase with one API key: no separate accoun
 | [`facebook/post`](../models/facebook/post.md) | Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views). | about $0.0012 per call |
 | [`facebook/post-comments`](../models/facebook/post-comments.md) | Get comments for a Facebook post ID with cursor pagination. Use it to review discussion associated with a known public post or continue… | $0.028571 per call |
 | [`facebook/post-transcript`](../models/facebook/post-transcript.md) | Get the spoken-word transcript of any public Facebook video post by URL as normalized JSON. | about $0.0012 per call |
-| [`facebook/posts-batch`](../models/facebook/posts-batch.md) | Retrieve content, author details, and engagement metrics for multiple Facebook posts using an array of post links. | from $0.002084 per run, depending on parameters |
+| [`facebook/posts-batch`](../models/facebook/posts-batch.md) | Retrieve content, author details, and engagement metrics for multiple Facebook posts using an array of post links. | $0.002084 per run in this example (actual price may vary) |
 | [`facebook/profile`](../models/facebook/profile.md) | Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle. | about $0.0012 per call |
 | [`facebook/profile-events`](../models/facebook/profile-events.md) | List upcoming and past events hosted by any public Facebook page by URL (name, schedule, venue, and host) as normalized JSON. | about $0.0012 per call |
 | [`facebook/profile-id`](../models/facebook/profile-id.md) | Resolve the numeric Facebook profile ID behind a profile path such as "zuck", for use with endpoints that need a profile ID. | $0.028571 per call |

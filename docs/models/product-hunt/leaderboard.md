@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/product-hunt.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-hunt%2Fleaderboard#inspect)
 
-**Price:** from $0.037188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.037188 per run in this example (actual price may vary) · **Modes:** sync
 
 Get the top 50 Product Hunt launches for a specific week, month, or year. Accepts an optional date string and period type, defaulting to the current week.
 

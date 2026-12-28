@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/alibaba-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba-com%2Fsupplier-search#inspect)
 
-**Price:** from $0.025917 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025917 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Alibaba.com sellers and suppliers by English product terms or company names. Returns shop profiles, ratings, verification badges, factory metrics, and sample products.
 

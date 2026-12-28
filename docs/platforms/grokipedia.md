@@ -4,7 +4,7 @@ Call 1 Grokipedia endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`grokipedia/article`](../models/grokipedia/article.md) | Retrieve full text, table of contents, internal links, and external references for a Grokipedia page using its URL. | from $0.001791 per run, depending on parameters |
+| [`grokipedia/article`](../models/grokipedia/article.md) | Retrieve full text, table of contents, internal links, and external references for a Grokipedia page using its URL. | $0.001791 per run in this example (actual price may vary) |
 
 ## Quick start
 

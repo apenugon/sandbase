@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/deviantart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=deviantart%2Fuser-gallery#inspect)
 
-**Price:** from $0.216 per run, depending on parameters · **Modes:** sync
+**Price:** $0.216 per run in this example (actual price may vary) · **Modes:** sync
 
 List artwork submissions from a DeviantArt creator's public gallery using a username or profile URL. Returns up to 60 items per page sorted in reverse chronological order with image URLs and dimensions.
 

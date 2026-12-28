@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hongguo-short-drama.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hongguo%2Fepisodes#inspect)
 
-**Price:** from $0.003583 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003583 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve episode counts, completion status, and initial episode identifiers for a Hongguo short drama series using its ID or URL.
 

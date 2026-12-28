@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sspai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sspai%2Fsearch#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Search SSPAI articles with titles matching a given keyword. Returns up to 20 article summaries per page along with author metadata and engagement counts.
 

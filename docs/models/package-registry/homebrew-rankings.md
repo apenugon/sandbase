@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/package-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=package-registry%2Fhomebrew-rankings#inspect)
 
-**Price:** from $0.06 per run, depending on parameters · **Modes:** sync
+**Price:** $0.06 per run in this example (actual price may vary) · **Modes:** sync
 
 List the top installed Homebrew formulae and their installation share over a specified time window.
 

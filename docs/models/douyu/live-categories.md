@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/douyu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyu%2Flive-categories#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List Douyu live streaming categories or search for specific categories with a keyword. Returns category codes, display names, image links, and web URLs.
 

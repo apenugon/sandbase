@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tokopedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tokopedia%2Fproduct-rating-summary#inspect)
 
-**Price:** from $0.004041 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004041 per run in this example (actual price may vary) · **Modes:** sync
 
 Get aggregate rating scores and review distributions for a Tokopedia item using its product identifier. The response includes star breakdowns, review media counts, and category topic scores.
 

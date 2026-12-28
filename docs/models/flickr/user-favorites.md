@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/flickr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=flickr%2Fuser-favorites#inspect)
 
-**Price:** from $0.014395 per run, depending on parameters · **Modes:** sync
+**Price:** $0.014395 per run in this example (actual price may vary) · **Modes:** sync
 
 List up to 20 of the most recently favorited photos for a specified Flickr user account.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/yandex.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yandex%2Freviews#inspect)
 
-**Price:** from $0.002084 to $0.02084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List customer reviews, star ratings, and author details for locations on Yandex Maps using a place URL or business ID.
 

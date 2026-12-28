@@ -12,7 +12,7 @@ Call 9 Twitch endpoints through SandBase with one API key: no separate account, 
 | [`twitch/live-streams`](../models/twitch/live-streams.md) | Get currently live streams, optionally filtered by game/category. Returns streams sorted by relevance or viewer count with broadcaster… | $0.03 per call |
 | [`twitch/search-streamers`](../models/twitch/search-streamers.md) | Search for Twitch channels/streamers by query. Returns matching channels with live status, follower counts, and current stream info.… | $0.03 per call |
 | [`twitch/streamer-profile`](../models/twitch/streamer-profile.md) | Get detailed profile information for a Twitch streamer including followers, description, partner status, social links, and current live… | $0.03 per call |
-| [`twitch/top-games`](../models/twitch/top-games.md) | List the top games and stream categories currently active on Twitch ranked by live viewership. Accepts an optional result limit and a page… | from $0.002084 to $0.04168 per run, depending on parameters |
+| [`twitch/top-games`](../models/twitch/top-games.md) | List the top games and stream categories currently active on Twitch ranked by live viewership. Accepts an optional result limit and a page… | $0.002084–$0.04168 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

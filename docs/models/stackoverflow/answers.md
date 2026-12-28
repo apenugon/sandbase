@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/stack-overflow.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stackoverflow%2Fanswers#inspect)
 
-**Price:** from $0.019188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.019188 per run in this example (actual price may vary) · **Modes:** sync
 
 List answers for a specific Stack Overflow or Stack Exchange question by providing its link or numeric ID. Each entry includes the plain-text answer body, vote score, accepted status, and author details.
 

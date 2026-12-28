@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/odysee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=odysee%2Fplaylists#inspect)
 
-**Price:** from $0.011749 per run, depending on parameters · **Modes:** sync
+**Price:** $0.011749 per run in this example (actual price may vary) · **Modes:** sync
 
 List video playlists on Odysee filtered by channel username or topic tag, with support for trending, newest, and support-based sort orders.
 

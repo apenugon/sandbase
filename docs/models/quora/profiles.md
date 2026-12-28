@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/quora.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=quora%2Fprofiles#inspect)
 
-**Price:** from $0.002084 to $0.02084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search Quora user profiles by keyword to retrieve account details, credentials, and follower counts.
 

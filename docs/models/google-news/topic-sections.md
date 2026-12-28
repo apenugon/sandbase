@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-news.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-news%2Ftopic-sections#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List the sections available under a specific Google News topic. Provide either a standard topic name or a unique topic identifier along with optional country and language settings.
 

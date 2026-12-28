@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Frigging%2Fmulti-animation#inspect)
 
-**Price:** from $0.56 per run, depending on parameters · **Modes:** async
+**Price:** $0.56 per run in this example (actual price may vary) · **Modes:** async
 
 Meshy Rigging Multi-Animation rigs an existing humanoid character model and generates up to 10 animation clips on the same rig.
 

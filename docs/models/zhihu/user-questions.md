@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/zhihu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fuser-questions#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List questions asked by a specific Zhihu user using their profile URL or profile ID. Returns question titles, identifiers, answer counts, follower counts, and timestamps.
 

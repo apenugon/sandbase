@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2F7.1%2Ftext-to-3d#inspect)
 
-**Price:** from $1.2 to $1.92 per run, depending on parameters · **Modes:** async
+**Price:** $1.2–$1.92 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Meshy 7.1 generates a textured, optionally rigged and animated 3D model from a text prompt.
 

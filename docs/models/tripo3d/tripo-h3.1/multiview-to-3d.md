@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo-h3.1%2Fmultiview-to-3d#inspect)
 
-**Price:** from $0.3 to $0.5 per run, depending on parameters · **Modes:** async
+**Price:** $0.3–$0.5 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Tripo H3.1 Multiview To 3d by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for games, AR/VR, e-commerce, and digital content creation.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/google.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fveo3.1%2Ftext-to-video#inspect)
 
-**Price:** from $0.8 to $4.8 per run, depending on parameters · **Modes:** async
+**Price:** $0.8–$4.8 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Veo3.1 by Google - generate cinematic videos from text descriptions with AI. Create high-quality video content with natural motion, camera control, and optional audio generation.
 

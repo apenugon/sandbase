@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eventbrite.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eventbrite%2Fevent-detail#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up full details for an individual Eventbrite event using its event ID or URL. Returns venue location, dates and times in UTC, ticket pricing ranges, refund rules, and organizer statistics.
 

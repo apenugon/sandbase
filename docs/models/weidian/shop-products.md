@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/weidian.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weidian%2Fshop-products#inspect)
 
-**Price:** from $0.012063 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012063 per run in this example (actual price may vary) · **Modes:** sync
 
 List items available in a specific Weidian storefront using a shop ID or store URL.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/arxiv.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=arxiv%2Fcategory-papers#inspect)
 
-**Price:** from $0.027604 per run, depending on parameters · **Modes:** sync
+**Price:** $0.027604 per run in this example (actual price may vary) · **Modes:** sync
 
 List newly submitted research papers from a specified arXiv subject category. Returns article titles, abstracts, authors, category classifications, and PDF links.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/weibo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fchannel-videos#inspect)
 
-**Price:** from $0.001188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001188 per run in this example (actual price may vary) · **Modes:** sync
 
 List videos from a specified Weibo video channel or sub-channel ordered by popularity or recency. Requires a numeric channel identifier and supports cursor-based pagination.
 

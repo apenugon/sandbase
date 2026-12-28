@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/china-government-procurement.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=china-gov-procurement%2Ftenders#inspect)
 
-**Price:** from $0.024 per run, depending on parameters · **Modes:** sync
+**Price:** $0.024 per run in this example (actual price may vary) · **Modes:** sync
 
 List government procurement notices across China sorted by newest first, filtered by category, province, and keyword.
 

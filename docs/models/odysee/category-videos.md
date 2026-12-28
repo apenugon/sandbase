@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/odysee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=odysee%2Fcategory-videos#inspect)
 
-**Price:** from $0.018 per run, depending on parameters · **Modes:** sync
+**Price:** $0.018 per run in this example (actual price may vary) · **Modes:** sync
 
 List featured videos from Odysee channels organized by category and language.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fnano-banana-pro#inspect)
 
-**Price:** from $0.134 to $0.24 per run, depending on parameters · **Modes:** async
+**Price:** $0.134–$0.24 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Nano Banana Pro is Google's new state-of-the-art image generation and editing model
 

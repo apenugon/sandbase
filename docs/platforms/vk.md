@@ -4,10 +4,10 @@ Call 4 VK endpoints through SandBase with one API key: no separate account, one 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`vk/community-info`](../models/vk/community-info.md) | Look up public profile data for a VK community using its numeric identifier or standard URL. | from $0.001791 per run, depending on parameters |
-| [`vk/community-posts`](../models/vk/community-posts.md) | List the latest posts from a public VK community wall using its numeric identifier or link. Returns up to 10 recent entries with text,… | from $0.018 per run, depending on parameters |
-| [`vk/user-posts`](../models/vk/user-posts.md) | Retrieve wall posts from a specific VK profile or community by handle, numeric ID, or page URL. Returns post content, attached media URLs,… | from $0.007645 to $0.038225 per run, depending on parameters |
-| [`vk/video-search`](../models/vk/video-search.md) | Search for videos on VK using text queries and retrieve video metadata, metrics, and owner details. | from $0.024 to $0.12 per run, depending on parameters |
+| [`vk/community-info`](../models/vk/community-info.md) | Look up public profile data for a VK community using its numeric identifier or standard URL. | $0.001791 per run in this example (actual price may vary) |
+| [`vk/community-posts`](../models/vk/community-posts.md) | List the latest posts from a public VK community wall using its numeric identifier or link. Returns up to 10 recent entries with text,… | $0.018 per run in this example (actual price may vary) |
+| [`vk/user-posts`](../models/vk/user-posts.md) | Retrieve wall posts from a specific VK profile or community by handle, numeric ID, or page URL. Returns post content, attached media URLs,… | $0.007645–$0.038225 per run in these examples (actual price may fall outside this range) |
+| [`vk/video-search`](../models/vk/video-search.md) | Search for videos on VK using text queries and retrieve video metadata, metrics, and owner details. | $0.024–$0.12 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

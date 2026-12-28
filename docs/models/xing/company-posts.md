@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xing.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xing%2Fcompany-posts#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List recent feed posts from a designated organization's XING profile page. Takes a company slug or page URL and returns post text, timestamps, and company identifiers.
 

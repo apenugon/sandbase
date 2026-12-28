@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eastmoney-guba.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=guba%2Fpost-detail#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Get complete text and engagement statistics for a single Eastmoney Guba forum post using its web link.
 

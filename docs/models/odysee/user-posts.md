@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/odysee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=odysee%2Fuser-posts#inspect)
 
-**Price:** from $0.048 to $0.48 per run, depending on parameters · **Modes:** sync
+**Price:** $0.048–$0.48 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List content posts from a specified Odysee channel identifier. Returns item details such as video titles, view metrics, duration, tags, and URLs.
 

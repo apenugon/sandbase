@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tokopedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tokopedia%2Fshop-info#inspect)
 
-**Price:** from $0.002146 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002146 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve profile details, follower counts, verification badges, and listing counts for a Tokopedia merchant using a store domain, URL, or shop number.
 

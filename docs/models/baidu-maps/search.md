@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/baidu-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu-maps%2Fsearch#inspect)
 
-**Price:** from $0.007209 per run, depending on parameters · **Modes:** sync
+**Price:** $0.007209 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Baidu Maps for businesses and locations by city and keyword. Returns names, addresses, phone numbers, categories, opening hours, and geographic coordinates.
 

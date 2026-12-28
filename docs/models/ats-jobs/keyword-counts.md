@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ats-job-boards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ats-jobs%2Fkeyword-counts#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Count open job listings across career boards matching specific keywords, sorted by highest frequency. Takes up to 15 keywords and optional company identifiers or industry categories.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bing.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bing%2Fmaps-search#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 Search for local businesses and venues on Bing Maps using a query keyword and optional coordinates. Returns location details including street address, geographical coordinates, ratings, and contact info.
 

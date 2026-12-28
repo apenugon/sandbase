@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vehicle-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vehicle-data%2Fvin-batch-decode#inspect)
 
-**Price:** from $0.018584 per run, depending on parameters · **Modes:** sync
+**Price:** $0.018584 per run in this example (actual price may vary) · **Modes:** sync
 
 Decode up to 25 vehicle identification numbers simultaneously to retrieve technical specifications, safety equipment, and manufacturing details. Accepts an array or comma-separated list of VINs with an optional model year filter.
 

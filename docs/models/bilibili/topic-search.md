@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Ftopic-search#inspect)
 
-**Price:** from $0.035979 per run, depending on parameters · **Modes:** sync
+**Price:** $0.035979 per run in this example (actual price may vary) · **Modes:** sync
 
 Search for Bilibili community topics using a keyword. Returns up to 20 matching topic records with their IDs, descriptions, view counts, and discussion counts.
 

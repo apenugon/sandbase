@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Fedit-multiview#inspect)
 
-**Price:** from $0.2 per run, depending on parameters · **Modes:** async
+**Price:** $0.2 per run in this example (actual price may vary) · **Modes:** async
 
 Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen views, keeping the views consistent.
 

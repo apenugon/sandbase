@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ai-models.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ai-models%2Fcloud-vendors#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List AI cloud platforms with model counts by capability and input token cost metrics. Filter by provider keyword and sort by model inventory or name.
 

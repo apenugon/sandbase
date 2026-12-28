@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fh3-max-turbo%2Fvideo-extend#inspect)
 
-**Price:** from $0.025 to $2.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.025–$2.4 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing video with 1-15 seconds of new footage with native audio.
 

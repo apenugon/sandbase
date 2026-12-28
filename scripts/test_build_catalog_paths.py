@@ -29,6 +29,16 @@ def assert_windows_safe(test: unittest.TestCase, relative_path: str) -> None:
 
 
 class CatalogPriceTests(unittest.TestCase):
+    def test_formula_examples_are_not_price_limits(self):
+        from build_catalog import price_line
+        price = dict(model="formula", formula="params.size * 0.18",
+                     price_examples=[{"usd": 10.92}, {"usd": 2.16}])
+        self.assertIn("$2.16–$10.92 per run in these examples", price_line(price))
+        self.assertIn("outside this range", price_line(price))
+        price["price_examples"].pop()
+        self.assertIn("$10.92 per run in this example", price_line(price))
+        self.assertEqual(price_line({"model": "per_call", "per_call": 0.1}), "$0.1 per call")
+
     def test_constant_media_fee_takes_precedence_over_token_placeholders(self):
         from build_catalog import pricing_of, price_summary, price_line
         card = dict(prompt_token_price="0", completion_token_price="0", price_formula="0.04", base_price="0.04")

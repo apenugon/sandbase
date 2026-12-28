@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lemmy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemmy%2Ffederated-instances#inspect)
 
-**Price:** from $0.012605 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012605 per run in this example (actual price may vary) · **Modes:** sync
 
 List the servers that a Lemmy instance links to or blocks, with filtering options for domain keywords.
 

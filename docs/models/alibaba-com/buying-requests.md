@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/alibaba-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba-com%2Fbuying-requests#inspect)
 
-**Price:** from $0.036 per run, depending on parameters · **Modes:** sync
+**Price:** $0.036 per run in this example (actual price may vary) · **Modes:** sync
 
 List buyer requests for quotation (RFQs) from Alibaba.com filtered by keyword, country, category, and date.
 

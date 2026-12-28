@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vehicle-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vehicle-data%2Fvin-safety-summary#inspect)
 
-**Price:** from $0.012 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up recall counts, owner complaints, defect investigations, and crash test ratings for a vehicle make, model, and year using a VIN.
 

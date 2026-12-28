@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/mirelo.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mirelo%2Fsfx2.0%2Ftext-to-audio#inspect)
 
-**Price:** from $0.0015 to $9 per run, depending on parameters · **Modes:** async
+**Price:** $0.0015–$9 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt keeps unwanted sounds such as music or voices out of the result.
 

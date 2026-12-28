@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fo3%2Fstandard%2Freference-to-video#inspect)
 
-**Price:** from $0.252 to $0.896 per run, depending on parameters · **Modes:** async
+**Price:** $0.252–$0.896 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Kling O3 Standard Reference to Video by Kuaishou generates a 3-15 second 720p video that keeps characters and objects from reference images consistent with optional native audio.
 

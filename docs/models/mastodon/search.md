@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Fsearch#inspect)
 
-**Price:** from $0.005021 per run, depending on parameters · **Modes:** sync
+**Price:** $0.005021 per run in this example (actual price may vary) · **Modes:** sync
 
 Search for Mastodon accounts or hashtags matching a specific keyword on a chosen server instance.
 

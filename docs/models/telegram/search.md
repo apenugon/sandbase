@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/telegram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=telegram%2Fsearch#inspect)
 
-**Price:** from $0.001 to $0.005 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001–$0.005 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search public Telegram channel messages matching a keyword query. Returns matching posts along with channel metadata, view counts, and post timestamps.
 

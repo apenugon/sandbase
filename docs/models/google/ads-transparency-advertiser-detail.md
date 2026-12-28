@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fads-transparency-advertiser-detail#inspect)
 
-**Price:** from $0.002396 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002396 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up full profile details, verification status, and annual ad volume estimates for an advertiser on Google's Ads Transparency Center using an advertiser ID or URL.
 

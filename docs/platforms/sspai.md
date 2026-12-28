@@ -4,10 +4,10 @@ Call 4 SSPAI endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`sspai/feed`](../models/sspai/feed.md) | List recommended articles from the SSPAI front page with metadata including title, author, summary, and engagement counts. Accepts an… | from $0.012 per run, depending on parameters |
-| [`sspai/post-detail`](../models/sspai/post-detail.md) | Retrieve full article text and metadata from SSPAI using an article link or post ID. | from $0.025001 per run, depending on parameters |
-| [`sspai/search`](../models/sspai/search.md) | Search SSPAI articles with titles matching a given keyword. Returns up to 20 article summaries per page along with author metadata and… | from $0.045 per run, depending on parameters |
-| [`sspai/tag-posts`](../models/sspai/tag-posts.md) | List SSPAI articles filed under a specific tag in reverse chronological order. Accepts a tag name and returns article metadata with… | from $0.045 per run, depending on parameters |
+| [`sspai/feed`](../models/sspai/feed.md) | List recommended articles from the SSPAI front page with metadata including title, author, summary, and engagement counts. Accepts an… | $0.012 per run in this example (actual price may vary) |
+| [`sspai/post-detail`](../models/sspai/post-detail.md) | Retrieve full article text and metadata from SSPAI using an article link or post ID. | $0.025001 per run in this example (actual price may vary) |
+| [`sspai/search`](../models/sspai/search.md) | Search SSPAI articles with titles matching a given keyword. Returns up to 20 article summaries per page along with author metadata and… | $0.045 per run in this example (actual price may vary) |
+| [`sspai/tag-posts`](../models/sspai/tag-posts.md) | List SSPAI articles filed under a specific tag in reverse chronological order. Accepts a tag name and returns article metadata with… | $0.045 per run in this example (actual price may vary) |
 
 ## Quick start
 

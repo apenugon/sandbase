@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/baidu-tieba.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tieba%2Fsearch#inspect)
 
-**Price:** from $0.042063 per run, depending on parameters · **Modes:** sync
+**Price:** $0.042063 per run in this example (actual price may vary) · **Modes:** sync
 
 Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text excerpts, author details, timestamps, and engagement metrics.
 

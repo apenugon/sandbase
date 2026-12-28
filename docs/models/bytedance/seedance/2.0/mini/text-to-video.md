@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.0%2Fmini%2Ftext-to-video#inspect)
 
-**Price:** from $0.24 to $0.96 per run, depending on parameters · **Modes:** async
+**Price:** $0.24–$0.96 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Seedance 2.0 Mini Text to Video by ByteDance, the Seedance 2.0 tier for drafts and volume, generates a 4 to 15 second clip (or auto length) from a text prompt at 480p or 720p, with optional native audio.
 

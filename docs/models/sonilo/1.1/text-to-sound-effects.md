@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/sonilo.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sonilo%2F1.1%2Ftext-to-sound-effects#inspect)
 
-**Price:** from $0.0018 to $0.324 per run, depending on parameters · **Modes:** async
+**Price:** $0.0018–$0.324 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Sonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds long from a text description, in AAC, MP3, WAV, or FLAC.
 

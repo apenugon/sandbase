@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/natural-hazards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=natural-hazards%2Faviation-hazards#inspect)
 
-**Price:** from $0.058791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.058791 per run in this example (actual price may vary) · **Modes:** sync
 
 List active SIGMET and AIRMET advisories or nearby pilot weather reports filtered by hazard type, bulletin scope, or airport station code.
 

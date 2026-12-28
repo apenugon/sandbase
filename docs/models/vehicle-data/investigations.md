@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vehicle-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vehicle-data%2Finvestigations#inspect)
 
-**Price:** from $0.072 per run, depending on parameters · **Modes:** sync
+**Price:** $0.072 per run in this example (actual price may vary) · **Modes:** sync
 
 List and search NHTSA vehicle defect investigations by investigation number, make, model, model year, or keyword.
 

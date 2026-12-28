@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vehicle-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vehicle-data%2Fmanufacturer-detail#inspect)
 
-**Price:** from $0.002876 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002876 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up registration records, headquarters location, and supported vehicle categories for an automotive manufacturer using its name or ID.
 

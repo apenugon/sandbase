@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fv4%2Ftext-to-video#inspect)
 
-**Price:** from $0.471 to $18.81 per run, depending on parameters · **Modes:** async
+**Price:** $0.471–$18.81 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Kling V4 Text to Video by Kuaishou turns a text prompt into a 3-30 second video at 720p, 1080p or 4K.
 

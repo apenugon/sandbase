@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/alibaba-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba-com%2Fcategory-products#inspect)
 
-**Price:** from $0.039729 per run, depending on parameters · **Modes:** sync
+**Price:** $0.039729 per run in this example (actual price may vary) · **Modes:** sync
 
 List products under a specific Alibaba.com category ID without using keyword queries. Filter results by price range, minimum order quantity, seller certifications, and delivery speed.
 

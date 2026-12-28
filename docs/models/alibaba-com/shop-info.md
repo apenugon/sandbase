@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/alibaba-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba-com%2Fshop-info#inspect)
 
-**Price:** from $0.001437 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001437 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up supplier profiles, factory verification badges, operational performance metrics, and product group trees for an Alibaba.com seller using a store identifier or link.
 

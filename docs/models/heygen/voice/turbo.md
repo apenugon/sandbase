@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Fvoice%2Fturbo#inspect)
 
-**Price:** from $0.000544 per run, depending on parameters · **Modes:** async
+**Price:** $0.000544 per run in this example (actual price may vary) · **Modes:** async
 
 HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording. Turbo is the faster, lower-cost tier.
 

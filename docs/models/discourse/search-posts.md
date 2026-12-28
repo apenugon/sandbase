@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/discourse.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=discourse%2Fsearch-posts#inspect)
 
-**Price:** from $0.013209 per run, depending on parameters · **Modes:** sync
+**Price:** $0.013209 per run in this example (actual price may vary) · **Modes:** sync
 
 Search public forum posts and replies across supported Discourse communities using full-text keywords.
 

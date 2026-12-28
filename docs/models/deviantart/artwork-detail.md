@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/deviantart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=deviantart%2Fartwork-detail#inspect)
 
-**Price:** from $0.003605 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003605 per run in this example (actual price may vary) · **Modes:** sync
 
 Get detailed metadata, media links, artist information, and engagement counts for a DeviantArt artwork using its web address.
 

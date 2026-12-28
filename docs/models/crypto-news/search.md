@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-news.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-news%2Fsearch#inspect)
 
-**Price:** from $0.007209 to $0.036045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.007209–$0.036045 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search cryptocurrency news articles by keyword, ordered from newest to oldest. Returns headlines, summaries, URLs, timestamps, and source outlets.
 

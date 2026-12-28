@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/naver.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=naver%2Fnews-rankings#inspect)
 
-**Price:** from $0.027 per run, depending on parameters · **Modes:** sync
+**Price:** $0.027 per run in this example (actual price may vary) · **Modes:** sync
 
 List top-ranked articles across Korean news outlets for the current day, with optional filtering by media organization.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/seek.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=seek%2Fcompany-reviews#inspect)
 
-**Price:** from $0.013437 per run, depending on parameters · **Modes:** sync
+**Price:** $0.013437 per run in this example (actual price may vary) · **Modes:** sync
 
 List employee reviews, overall ratings, pros, and cons for an employer using its SEEK profile identifier or company URL.
 

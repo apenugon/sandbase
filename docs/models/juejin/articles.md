@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/juejin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=juejin%2Farticles#inspect)
 
-**Price:** from $0.021584 per run, depending on parameters · **Modes:** sync
+**Price:** $0.021584 per run in this example (actual price may vary) · **Modes:** sync
 
 List recommended articles from Juejin's main feed with rank, engagement metrics, and author details using cursor-based pagination.
 

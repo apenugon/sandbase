@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amazon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon%2Franked-keywords#inspect)
 
-**Price:** from $0.42 to $2.1 per run, depending on parameters · **Modes:** sync
+**Price:** $0.42–$2.1 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List search keywords for which a specific Amazon product ranks using its ASIN.
 

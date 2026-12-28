@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/economic-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=economic-data%2Fus-debt-auctions#inspect)
 
-**Price:** from $0.015354 per run, depending on parameters · **Modes:** sync
+**Price:** $0.015354 per run in this example (actual price may vary) · **Modes:** sync
 
 List US Treasury auction results including security terms, issue dates, maturity dates, and coupon rates, with optional filters for security type and start date.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/bfl.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bfl%2Fflux-3%2Fedit#inspect)
 
-**Price:** from $0.041 to $0.607 per run, depending on parameters · **Modes:** async
+**Price:** $0.041–$0.607 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 FLUX 3 by Black Forest Labs edits up to 10 reference images from a text instruction, with strong prompt adherence and typography at 512px to 4K resolution tiers.
 

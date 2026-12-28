@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/minimax-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fvoice-clone#inspect)
 
-**Price:** from $1.8 per run, depending on parameters · **Modes:** async
+**Price:** $1.8 per run in this example (actual price may vary) · **Modes:** async
 
 MiniMax Voice Clone by MiniMax creates a reusable custom voice from a reference recording of at least 10 seconds and returns a short preview spoken in that voice.
 

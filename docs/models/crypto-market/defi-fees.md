@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fdefi-fees#inspect)
 
-**Price:** from $0.035812 per run, depending on parameters · **Modes:** sync
+**Price:** $0.035812 per run in this example (actual price may vary) · **Modes:** sync
 
 List crypto protocols ranked by user fee generation over various time horizons, with optional category and keyword filters.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fperp-funding#inspect)
 
-**Price:** from $0.006 per run, depending on parameters · **Modes:** sync
+**Price:** $0.006 per run in this example (actual price may vary) · **Modes:** sync
 
 List perpetual contract funding rates, open interest, and pricing across supported exchanges like Hyperliquid and OKX, filtered by optional coin symbol.
 

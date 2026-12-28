@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/juejin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=juejin%2Fsearch#inspect)
 
-**Price:** from $0.024 per run, depending on parameters · **Modes:** sync
+**Price:** $0.024 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Juejin articles by keyword with rankings, engagement metrics, and tag metadata. Supports sorting by relevance, latest, or popular.
 

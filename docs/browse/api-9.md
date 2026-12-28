@@ -65,17 +65,17 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`douyin/xingtu/xingtu-kolid-by-sec-user-id`](../models/douyin/xingtu/xingtu-kolid-by-sec-user-id.md) | 0.001 / call | sync | Convert a Douyin user's sec_user_id into the XingTu kolId used by the XingTu KOL profile, price, fan portrait and… |
 | [`douyin/xingtu/xingtu-kolid-by-uid`](../models/douyin/xingtu/xingtu-kolid-by-uid.md) | 0.001 / call | sync | Returns the XingTu creator identifier, nickname, tag, and performance metrics for a specific Douyin account using… |
 | [`douyin/xingtu/xingtu-kolid-by-unique-id`](../models/douyin/xingtu/xingtu-kolid-by-unique-id.md) | 0.001 / call | sync | Returns a Douyin XingTu KOL identifier and profile summary for a given account unique identifier. Useful for mapping… |
-| [`douyu/live-categories`](../models/douyu/live-categories.md) | 0.0045 | sync | List Douyu live streaming categories or search for specific categories with a keyword. Returns category codes, display… |
-| [`douyu/live-rooms`](../models/douyu/live-rooms.md) | 0.120063 | sync | List active live streaming rooms within a specific Douyu category using its code, number, or name. |
-| [`douyu/room-detail`](../models/douyu/room-detail.md) | 0.001249 | sync | Get live stream information for a specific Douyu channel using a room ID or room link. |
-| [`dribbble/jobs`](../models/dribbble/jobs.md) | 0.088355 | sync | List currently open design jobs on Dribbble with optional filtering by title, company, or location. |
-| [`dribbble/profile`](../models/dribbble/profile.md) | 0.005396 | sync | Fetch public account details, professional status, and listed skills for a specific Dribbble user handle. |
-| [`dribbble/search`](../models/dribbble/search.md) | 0.002084–0.008336 | sync | Search Dribbble for designers and creative agencies using keywords, locations, categories, and budget criteria. |
-| [`dribbble/services`](../models/dribbble/services.md) | 0.032688 | sync | List design and development services available on Dribbble with optional category filtering. |
-| [`dribbble/shots`](../models/dribbble/shots.md) | 0.002084–0.006252 | sync | Search design shots on Dribbble using keywords to retrieve project previews, designer information, and engagement… |
-| [`dribbble/showcase`](../models/dribbble/showcase.md) | 0.162 | sync | List featured design shots from the Dribbble designer directory, optionally filtered by designer location. |
-| [`dribbble/user-services`](../models/dribbble/user-services.md) | 0.008166 | sync | List all services offered by a specific Dribbble designer, including pricing text, turnaround times, and preview… |
-| [`dribbble/user-shots`](../models/dribbble/user-shots.md) | 0.028791 | sync | Get recent shots from a Dribbble designer profile using their username or profile link. |
+| [`douyu/live-categories`](../models/douyu/live-categories.md) | example: 0.0045 | sync | List Douyu live streaming categories or search for specific categories with a keyword. Returns category codes, display… |
+| [`douyu/live-rooms`](../models/douyu/live-rooms.md) | example: 0.120063 | sync | List active live streaming rooms within a specific Douyu category using its code, number, or name. |
+| [`douyu/room-detail`](../models/douyu/room-detail.md) | example: 0.001249 | sync | Get live stream information for a specific Douyu channel using a room ID or room link. |
+| [`dribbble/jobs`](../models/dribbble/jobs.md) | example: 0.088355 | sync | List currently open design jobs on Dribbble with optional filtering by title, company, or location. |
+| [`dribbble/profile`](../models/dribbble/profile.md) | example: 0.005396 | sync | Fetch public account details, professional status, and listed skills for a specific Dribbble user handle. |
+| [`dribbble/search`](../models/dribbble/search.md) | examples: 0.002084–0.008336 | sync | Search Dribbble for designers and creative agencies using keywords, locations, categories, and budget criteria. |
+| [`dribbble/services`](../models/dribbble/services.md) | example: 0.032688 | sync | List design and development services available on Dribbble with optional category filtering. |
+| [`dribbble/shots`](../models/dribbble/shots.md) | examples: 0.002084–0.006252 | sync | Search design shots on Dribbble using keywords to retrieve project previews, designer information, and engagement… |
+| [`dribbble/showcase`](../models/dribbble/showcase.md) | example: 0.162 | sync | List featured design shots from the Dribbble designer directory, optionally filtered by designer location. |
+| [`dribbble/user-services`](../models/dribbble/user-services.md) | example: 0.008166 | sync | List all services offered by a specific Dribbble designer, including pricing text, turnaround times, and preview… |
+| [`dribbble/user-shots`](../models/dribbble/user-shots.md) | example: 0.028791 | sync | Get recent shots from a Dribbble designer profile using their username or profile link. |
 | [`duckduckgo/ai-chat`](../models/duckduckgo/ai-chat.md) | 0.01 / call | sync | Get the answer DuckDuckGo's Duck.ai chat gives for a question with a chosen chat model, with answer text and a token… |
 | [`duckduckgo/images`](../models/duckduckgo/images.md) | 0.01 / call | sync | Search DuckDuckGo Images by keyword with size, color, type and layout filters, returning image URLs, thumbnails,… |
 | [`duckduckgo/maps`](../models/duckduckgo/maps.md) | 0.00015 / call (free quota) | async | Search DuckDuckGo Maps for places inside a viewport rectangle or around a center. |
@@ -94,29 +94,29 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`eastmoney/screen-stocks`](../models/eastmoney/screen-stocks.md) | 0.03 / call | sync | Search for stocks using natural language or filter conditions on EastMoney's AI stock screener. Accepts Chinese or… |
 | [`eastmoney/stock-detail`](../models/eastmoney/stock-detail.md) | 0.03 / call | sync | Get details for a specific stock by searching its code through the AI stock screener. Returns the stock's market data… |
 | [`ebay/accepted-offers`](../models/ebay/accepted-offers.md) | ~0.003 | sync | Retrieve completed eBay sales and accepted Best Offer amounts for a search keyword. |
-| [`ebay/categories`](../models/ebay/categories.md) | 0.0045 | sync | List eBay marketplace categories filtered by regional site, tree level, parent category, or keyword. |
+| [`ebay/categories`](../models/ebay/categories.md) | example: 0.0045 | sync | List eBay marketplace categories filtered by regional site, tree level, parent category, or keyword. |
 | [`ebay/product`](../models/ebay/product.md) | 0.015 / call | async | Get an eBay product by product ID: title, price, condition, quantity sold, item specifics, media, shipping, returns… |
 | [`ebay/product-reviews`](../models/ebay/product-reviews.md) | ~0.00085 | sync | List customer reviews, rating breakdowns, and aggregate scores for an eBay catalog item using its product identifier. |
-| [`ebay/reviews`](../models/ebay/reviews.md) | 0.002084–0.01042 | sync | Retrieve buyer feedback and review entries for specific eBay listings using a seller username and numeric item… |
+| [`ebay/reviews`](../models/ebay/reviews.md) | examples: 0.002084–0.01042 | sync | Retrieve buyer feedback and review entries for specific eBay listings using a seller username and numeric item… |
 | [`ebay/search`](../models/ebay/search.md) | 0.015 / call | async | Search eBay listings by keyword with price, condition, shipping, bids, time left and seller, plus condition, format,… |
-| [`ebay/search-suggest`](../models/ebay/search-suggest.md) | 0.0045 | sync | Get autocomplete search suggestions from eBay based on a partial or full search term. |
+| [`ebay/search-suggest`](../models/ebay/search-suggest.md) | example: 0.0045 | sync | Get autocomplete search suggestions from eBay based on a partial or full search term. |
 | [`ebay/seller-feedback`](../models/ebay/seller-feedback.md) | ~0.00085 | sync | Look up feedback comments, detailed seller ratings, and historical score metrics for an eBay seller by username. |
 | [`ebay/seller-listings`](../models/ebay/seller-listings.md) | ~0.00213 | sync | List active items offered by an eBay seller using their username, returning item details, prices, conditions, and… |
-| [`ebay/seller-sold`](../models/ebay/seller-sold.md) | 0.003583 | sync | List items sold by an eBay seller based on their received feedback records. Takes a seller username or store link with… |
+| [`ebay/seller-sold`](../models/ebay/seller-sold.md) | example: 0.003583 | sync | List items sold by an eBay seller based on their received feedback records. Takes a seller username or store link with… |
 | [`ebay/sold-listings`](../models/ebay/sold-listings.md) | ~0.003 | sync | Retrieve recently sold eBay listings for any keyword with optional price-range, condition, category, sold-date, and… |
-| [`ebay/store`](../models/ebay/store.md) | 0.002084–0.006252 | sync | List product listings from a specific eBay seller using their account username. Filter results by localized eBay… |
+| [`ebay/store`](../models/ebay/store.md) | examples: 0.002084–0.006252 | sync | List product listings from a specific eBay seller using their account username. Filter results by localized eBay… |
 | [`ecb/fx-rates`](../models/ecb/fx-rates.md) | ~0.01 | sync | Official ECB EUR exchange rates (e.g. |
 | [`ecb/search-dataflows`](../models/ecb/search-dataflows.md) | ~0.01 | sync | Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series. |
 | [`ecb/series`](../models/ecb/series.md) | ~0.01 | sync | Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV,… |
-| [`economic-data/country-snapshot`](../models/economic-data/country-snapshot.md) | 0.002396 | sync | Look up national economic indicators including GDP, CPI inflation, unemployment rates, and USD exchange rates for a… |
-| [`economic-data/currencies`](../models/economic-data/currencies.md) | 0.012 | sync | List supported fiat currencies, cryptocurrencies, and precious metals alongside their available historical date ranges… |
-| [`economic-data/eu-dataset`](../models/economic-data/eu-dataset.md) | 0.12 | sync | Retrieve country-level statistical figures from a Eurostat dataset table across specified countries and time periods.… |
-| [`economic-data/eu-inflation`](../models/economic-data/eu-inflation.md) | 0.027583 | sync | Retrieve monthly Harmonised Index of Consumer Prices (HICP) inflation rates across European countries and aggregates… |
-| [`economic-data/us-cash-balance`](../models/economic-data/us-cash-balance.md) | 0.016791 | sync | Get daily cash account statements from the US Treasury, including opening balances, closing balances, deposits, and… |
-| [`economic-data/us-debt`](../models/economic-data/us-debt.md) | 0.012 | sync | Get daily US federal debt totals and breakdowns by business day since April 1993. Filter records using optional start… |
-| [`economic-data/us-debt-auctions`](../models/economic-data/us-debt-auctions.md) | 0.015354 | sync | List US Treasury auction results including security terms, issue dates, maturity dates, and coupon rates, with… |
-| [`economic-data/us-debt-interest-rates`](../models/economic-data/us-debt-interest-rates.md) | 0.012 | sync | List average monthly interest rates on outstanding US Treasury securities filtered by security type and start date. |
-| [`economic-data/us-treasury-exchange-rates`](../models/economic-data/us-treasury-exchange-rates.md) | 0.016791 | sync | Look up quarterly exchange rates reported by the US Treasury by country, currency name, or start date. |
+| [`economic-data/country-snapshot`](../models/economic-data/country-snapshot.md) | example: 0.002396 | sync | Look up national economic indicators including GDP, CPI inflation, unemployment rates, and USD exchange rates for a… |
+| [`economic-data/currencies`](../models/economic-data/currencies.md) | example: 0.012 | sync | List supported fiat currencies, cryptocurrencies, and precious metals alongside their available historical date ranges… |
+| [`economic-data/eu-dataset`](../models/economic-data/eu-dataset.md) | example: 0.12 | sync | Retrieve country-level statistical figures from a Eurostat dataset table across specified countries and time periods.… |
+| [`economic-data/eu-inflation`](../models/economic-data/eu-inflation.md) | example: 0.027583 | sync | Retrieve monthly Harmonised Index of Consumer Prices (HICP) inflation rates across European countries and aggregates… |
+| [`economic-data/us-cash-balance`](../models/economic-data/us-cash-balance.md) | example: 0.016791 | sync | Get daily cash account statements from the US Treasury, including opening balances, closing balances, deposits, and… |
+| [`economic-data/us-debt`](../models/economic-data/us-debt.md) | example: 0.012 | sync | Get daily US federal debt totals and breakdowns by business day since April 1993. Filter records using optional start… |
+| [`economic-data/us-debt-auctions`](../models/economic-data/us-debt-auctions.md) | example: 0.015354 | sync | List US Treasury auction results including security terms, issue dates, maturity dates, and coupon rates, with… |
+| [`economic-data/us-debt-interest-rates`](../models/economic-data/us-debt-interest-rates.md) | example: 0.012 | sync | List average monthly interest rates on outstanding US Treasury securities filtered by security type and start date. |
+| [`economic-data/us-treasury-exchange-rates`](../models/economic-data/us-treasury-exchange-rates.md) | example: 0.016791 | sync | Look up quarterly exchange rates reported by the US Treasury by country, currency name, or start date. |
 | [`edinet/documents`](../models/edinet/documents.md) | ~1e-05 | sync | List the corporate disclosure documents filed with Japan's EDINET on a given date, with document ID, filer, document… |
 | [`eodhd/calendar-earnings`](../models/eodhd/calendar-earnings.md) | ~0.2 | sync | Find who reports earnings when, or one company's reported and upcoming earnings with actual EPS, consensus estimate,… |
 | [`eodhd/calendar-ipos`](../models/eodhd/calendar-ipos.md) | ~0.2 | sync | List IPO filings, expected listings, and priced deals in a date window worldwide, with price range, offer price,… |

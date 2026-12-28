@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/flickr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=flickr%2Frelated-tags#inspect)
 
-**Price:** from $0.013416 per run, depending on parameters · **Modes:** sync
+**Price:** $0.013416 per run in this example (actual price may vary) · **Modes:** sync
 
 List the most frequent co-occurring tags for a given Flickr tag based on the newest public photo uploads. Returns occurrence counts, percentages, and sample photo IDs for each related tag.
 

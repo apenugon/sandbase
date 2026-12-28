@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dianping.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dianping%2Fmust-eat-cities#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List domestic and international cities featured on Dianping's Must-Eat List (必吃榜) for a selected year. Accepts an optional list year and an optional result limit.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/kalshi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kalshi%2Fsearch#inspect)
 
-**Price:** from $0.010209 per run, depending on parameters · **Modes:** sync
+**Price:** $0.010209 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Kalshi events by keyword to inspect active markets, traded contract volumes, and series metadata.
 

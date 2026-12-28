@@ -4,7 +4,7 @@ Call 1 OLX endpoints through SandBase with one API key: no separate account, one
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`olx/product-detail`](../models/olx/product-detail.md) | Retrieve product attributes and availability status for a specific OLX Brazil classified listing using its page URL. | from $0.001791 per run, depending on parameters |
+| [`olx/product-detail`](../models/olx/product-detail.md) | Retrieve product attributes and availability status for a specific OLX Brazil classified listing using its page URL. | $0.001791 per run in this example (actual price may vary) |
 
 ## Quick start
 

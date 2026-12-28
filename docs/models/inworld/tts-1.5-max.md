@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/inworld.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=inworld%2Ftts-1.5-max#inspect)
 
-**Price:** from $0.00039 per run, depending on parameters · **Modes:** async
+**Price:** $0.00039 per run in this example (actual price may vary) · **Modes:** async
 
 Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages, including English, Chinese, Japanese, Korean, and major European languages.
 

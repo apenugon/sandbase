@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/product-recalls.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-recalls%2Feu-recall-detail#inspect)
 
-**Price:** from $0.001917 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001917 per run in this example (actual price may vary) · **Modes:** sync
 
 Get details for an individual EU Safety Gate product recall using its alert number. It returns product identifiers, risk assessments, notifying authorities, and required corrective actions.
 

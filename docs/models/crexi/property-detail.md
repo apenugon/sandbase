@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crexi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crexi%2Fproperty-detail#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve comprehensive listing details, pricing, location data, and property attributes for a specific commercial listing on Crexi using its listing URL or ID.
 

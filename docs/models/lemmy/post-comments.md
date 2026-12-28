@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lemmy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemmy%2Fpost-comments#inspect)
 
-**Price:** from $0.004188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004188 per run in this example (actual price may vary) · **Modes:** sync
 
 List comments on a specific Lemmy post, including replies, author profiles, and vote counts. Requires a post ID or full post link.
 

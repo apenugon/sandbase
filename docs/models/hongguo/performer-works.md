@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hongguo-short-drama.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hongguo%2Fperformer-works#inspect)
 
-**Price:** from $0.012 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012 per run in this example (actual price may vary) · **Modes:** sync
 
 List short drama series associated with a specific performer or director on Hongguo using their profile link or ID. Returns up to 70 series entries including titles, heat metrics, episode counts, completion status, and tags.
 

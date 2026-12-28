@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fnano-banana-3#inspect)
 
-**Price:** from $0.0336 to $0.3542 per run, depending on parameters · **Modes:** async
+**Price:** $0.0336–$0.3542 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Nano Banana 3 is Google's most precise fast image generation model, with native 1K to 8K output, extreme aspect ratios and optional web and image search grounding.
 

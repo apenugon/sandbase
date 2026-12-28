@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.5%2Ftext-to-video#inspect)
 
-**Price:** from $0.25 to $1.5 per run, depending on parameters · **Modes:** async
+**Price:** $0.25–$1.5 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Wan 2.5 Text to Video by Alibaba generates a 5 or 10 second clip from a Chinese or English text prompt at 480p, 720p, or 1080p, with an optional audio track as background music.
 

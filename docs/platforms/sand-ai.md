@@ -4,10 +4,10 @@ Call 4 Sand AI models through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`sandai/magi-2`](../models/sandai/magi-2.md) | MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to 30 seconds with… | from $0.32 to $2.4 per run, depending on parameters |
-| [`sandai/magi-2/image-to-video`](../models/sandai/magi-2/image-to-video.md) | MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native audio. | from $0.32 to $2.4 per run, depending on parameters |
-| [`sandai/magi-2/reference-to-video`](../models/sandai/magi-2/reference-to-video.md) | MAGI-2 by Sand AI creates a 1080p video of 4 to 30 seconds with native audio, guided by up to 10 reference images, 5 video clips and 5… | from $0.32 to $2.4 per run, depending on parameters |
-| [`sandai/magi-2/text-to-video`](../models/sandai/magi-2/text-to-video.md) | MAGI-2 by Sand AI turns a text prompt into a 1080p video of 4 to 30 seconds with native audio, with strong instruction following, complex… | from $0.32 to $2.4 per run, depending on parameters |
+| [`sandai/magi-2`](../models/sandai/magi-2.md) | MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to 30 seconds with… | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
+| [`sandai/magi-2/image-to-video`](../models/sandai/magi-2/image-to-video.md) | MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native audio. | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
+| [`sandai/magi-2/reference-to-video`](../models/sandai/magi-2/reference-to-video.md) | MAGI-2 by Sand AI creates a 1080p video of 4 to 30 seconds with native audio, guided by up to 10 reference images, 5 video clips and 5… | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
+| [`sandai/magi-2/text-to-video`](../models/sandai/magi-2/text-to-video.md) | MAGI-2 by Sand AI turns a text prompt into a 1080p video of 4 to 30 seconds with native audio, with strong instruction following, complex… | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

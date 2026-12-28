@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/booking.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=booking%2Fprices#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates.
 

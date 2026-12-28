@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vehicle-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vehicle-data%2Fmanufacturers#inspect)
 
-**Price:** from $0.288 per run, depending on parameters · **Modes:** sync
+**Price:** $0.288 per run in this example (actual price may vary) · **Modes:** sync
 
 List vehicle and equipment manufacturers registered with NHTSA for vehicles sold or registered in the United States. Filter results by manufacturer type or paginate through records using page tokens.
 

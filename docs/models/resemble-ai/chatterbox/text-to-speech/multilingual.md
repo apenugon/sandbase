@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/resemble-ai.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox%2Ftext-to-speech%2Fmultilingual#inspect)
 
-**Price:** from $0.002125 per run, depending on parameters · **Modes:** async
+**Price:** $0.002125 per run in this example (actual price may vary) · **Modes:** async
 
 Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned voice from a reference clip, plus an expressiveness control.
 

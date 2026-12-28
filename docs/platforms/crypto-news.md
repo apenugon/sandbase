@@ -4,8 +4,8 @@ Call 2 Crypto News endpoints through SandBase with one API key: no separate acco
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`crypto-news/feed`](../models/crypto-news/feed.md) | List cryptocurrency news articles filtered by specific crypto projects or media outlets. | from $0.007209 to $0.021627 per run, depending on parameters |
-| [`crypto-news/search`](../models/crypto-news/search.md) | Search cryptocurrency news articles by keyword, ordered from newest to oldest. Returns headlines, summaries, URLs, timestamps, and source… | from $0.007209 to $0.036045 per run, depending on parameters |
+| [`crypto-news/feed`](../models/crypto-news/feed.md) | List cryptocurrency news articles filtered by specific crypto projects or media outlets. | $0.007209–$0.021627 per run in these examples (actual price may fall outside this range) |
+| [`crypto-news/search`](../models/crypto-news/search.md) | Search cryptocurrency news articles by keyword, ordered from newest to oldest. Returns headlines, summaries, URLs, timestamps, and source… | $0.007209–$0.036045 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

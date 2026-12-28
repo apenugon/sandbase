@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/walmart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=walmart%2Fbestsellers#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 List ranked bestseller products for a specific Walmart US category. Provide a category ID and an optional page token to navigate up to 25 pages of ranked items.
 

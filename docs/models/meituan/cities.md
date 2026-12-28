@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/meituan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meituan%2Fcities#inspect)
 
-**Price:** from $0.006 per run, depending on parameters · **Modes:** sync
+**Price:** $0.006 per run in this example (actual price may vary) · **Modes:** sync
 
 List all cities available on Meituan along with their IDs, geographic coordinates, pinyin, and operational status. Accepts an optional limit parameter to cap the number of returned records.
 

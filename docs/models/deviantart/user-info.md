@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/deviantart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=deviantart%2Fuser-info#inspect)
 
-**Price:** from $0.003605 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003605 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up public profile metrics and metadata for a DeviantArt creator using their username or profile URL.
 

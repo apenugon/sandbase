@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fh3-max-turbo%2Ftext-to-video#inspect)
 
-**Price:** from $0.125 to $1.2 per run, depending on parameters · **Modes:** async
+**Price:** $0.125–$1.2 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 MiniMax H3 Max Turbo, the fastest tier of the H3 family, turns a text prompt into a 5-15 second video with native audio.
 

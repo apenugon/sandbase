@@ -4,9 +4,9 @@ Call 3 TapTap endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`taptap/app-detail`](../models/taptap/app-detail.md) | Look up comprehensive metadata for a specific TapTap game listing using its numeric ID or page link. | from $0.002313 per run, depending on parameters |
-| [`taptap/reviews`](../models/taptap/reviews.md) | Get player reviews for a TapTap game by providing a game ID or page link. Returns review text, scores, playtime, device details, and… | from $0.022563 per run, depending on parameters |
-| [`taptap/top-chart`](../models/taptap/top-chart.md) | List top-ranking games from TapTap charts based on hot downloads, pre-registrations, player count, or new releases. | from $0.012063 per run, depending on parameters |
+| [`taptap/app-detail`](../models/taptap/app-detail.md) | Look up comprehensive metadata for a specific TapTap game listing using its numeric ID or page link. | $0.002313 per run in this example (actual price may vary) |
+| [`taptap/reviews`](../models/taptap/reviews.md) | Get player reviews for a TapTap game by providing a game ID or page link. Returns review text, scores, playtime, device details, and… | $0.022563 per run in this example (actual price may vary) |
+| [`taptap/top-chart`](../models/taptap/top-chart.md) | List top-ranking games from TapTap charts based on hot downloads, pre-registrations, player count, or new releases. | $0.012063 per run in this example (actual price may vary) |
 
 ## Quick start
 

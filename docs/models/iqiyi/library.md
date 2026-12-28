@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/iqiyi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=iqiyi%2Flibrary#inspect)
 
-**Price:** from $0.061791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.061791 per run in this example (actual price may vary) · **Modes:** sync
 
 List titles from the iQIYI catalog filtered by category, release year, access tier, and sorting preference. Returns video metadata such as cast lists, episode counts, ratings, and streaming links.
 

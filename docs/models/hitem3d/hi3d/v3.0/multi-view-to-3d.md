@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/hitem3d.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hitem3d%2Fhi3d%2Fv3.0%2Fmulti-view-to-3d#inspect)
 
-**Price:** from $2.16 to $10.92 per run, depending on parameters · **Modes:** async
+**Price:** $2.16–$10.92 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Hi3D 3.0 by Hitem3D reconstructs a detailed 3D model at 2048³ resolution from a front view plus optional back, left and right views.
 

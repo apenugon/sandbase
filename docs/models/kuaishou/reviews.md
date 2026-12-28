@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/kuaishou.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Freviews#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 List customer reviews containing photos or videos for a specific Kuaishou shop item using its product ID or link. The endpoint provides media links, review text, variant details, and like counts.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fbangumi-index#inspect)
 
-**Price:** from $0.027 per run, depending on parameters · **Modes:** sync
+**Price:** $0.027 per run in this example (actual price may vary) · **Modes:** sync
 
 List anime, movies, series, and documentaries from the Bilibili library with category and ranking filters. Filter by media category and sort by views, ratings, or follower counts.
 

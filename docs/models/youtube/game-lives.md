@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fgame-lives#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List active live broadcasts for a specific video game on YouTube using its channel identifier. Filter streams by country and restrict the total number of returned entries.
 

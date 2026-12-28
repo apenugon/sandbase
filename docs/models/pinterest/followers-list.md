@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Ffollowers-list#inspect)
 
-**Price:** from $0.071749 per run, depending on parameters · **Modes:** sync
+**Price:** $0.071749 per run in this example (actual price may vary) · **Modes:** sync
 
 List followers of a specific Pinterest account using their username. Returns profile details, follower counts, and verification status for each follower.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eastmoney-guba.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=guba%2Fstock-posts#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List user discussions and metrics from a specific Eastmoney Guba stock forum using a stock or index code.
 

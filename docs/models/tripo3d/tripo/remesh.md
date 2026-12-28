@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Fremesh#inspect)
 
-**Price:** from $0.1 to $0.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.1–$0.4 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Tripo Remesh rebuilds an existing 3D model with clean triangle or quad topology at a target face count. Accepts GLB, OBJ, FBX or STL input.
 
