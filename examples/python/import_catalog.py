@@ -26,8 +26,13 @@ REPO = Path(__file__).resolve().parents[2]
 RAW_BASE = "https://raw.githubusercontent.com/sandbaseai/sandbase/main/"
 
 
-# Only map verified discovery pairs. Underscores alone cannot reconstruct IDs.
-TOOL_IDS = {"sandbase_exa_search": "exa/search"}
+TOOL_NAME = re.compile(r"sandbase_[a-z0-9]+(?:_[a-z0-9]+)*")
+
+
+def tool_name(model_id):
+    # Match the server's naming rule forwards. Reversing underscores loses punctuation.
+    return "sandbase_" + re.sub(r"[^a-z0-9]+", "_", model_id.lower()).rstrip("_")
+
 
 QUOTA_TERMS = ("免费api", "免费接口", "免费额度")
 PLATFORMS = {
@@ -262,6 +267,8 @@ def inspection_query(text):
         r"(?:[ \t]+(?:--json|-j))?", value)
     if command:
         model = command[2]
+        if TOOL_NAME.fullmatch(model):
+            return model
     elif value.startswith("https://sandbaseai.github.io/cli/"):
         url = urllib.parse.urlsplit(value)
         if url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/"):
@@ -376,7 +383,7 @@ def main():
                     help="lowest USD per call or per million input/output tokens first, matching units only")
     ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
-    ap.add_argument("--show", help="inspect an exact catalog ID (exa/search) or SandBase CLI pricing link")
+    ap.add_argument("--show", help="inspect a catalog ID, MCP tool name or SandBase CLI pricing link")
     ap.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
     ap.add_argument("--limit", type=int, help="maximum rows to display (default 20)")
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
@@ -439,7 +446,7 @@ def main():
         a.limit = 20
     if a.limit < 1:
         ap.error("--limit must be positive")
-    if a.free_only and a.show and not a.show.endswith(":free"):
+    if a.free_only and a.show and not a.show.endswith(":free") and not TOOL_NAME.fullmatch(a.show):
         ap.error("--free-only requires an exact --show ID ending in :free")
     if a.show:
         subset = remote_free_index() if a.remote and a.show.endswith(":free") else None
@@ -451,8 +458,13 @@ def main():
             # A partial snapshot may lack this ID or its record path.
             index = read_catalog("catalog/index.json", a.remote, ap)
             model = next((row for row in index["models"] if row["name"] == a.show), None)
-        if model is None and a.show in TOOL_IDS:
-            model = next((row for row in index["models"] if row["name"] == TOOL_IDS[a.show]), None)
+        if model is None and TOOL_NAME.fullmatch(a.show):
+            matches = [row for row in index["models"] if tool_name(row["name"]) == a.show]
+            if len(matches) > 1:
+                ap.error("Ambiguous MCP tool name. Use --search to list matching IDs, then --show with the exact ID.")
+            model = matches[0] if matches else None
+        if a.free_only and model and not model["name"].endswith(":free"):
+            ap.error("--free-only requires a model ID ending in :free")
         if model is None:
             if a.show.startswith("sandbase_"):
                 ap.error("Unknown MCP tool name. Use the model ID from sandbase discover with --show.")
@@ -606,15 +618,18 @@ def main():
         if quota_api and any(row["type"] == "api" and (row.get("vendor") or "").casefold() == query
                              for row in index["models"]):
             rows = [row for row in rows if (row.get("vendor") or "").casefold() == query]
-        terms = [TOOL_IDS.get(word, TASK_ALIASES.get(word, word)) for word in words]
+        terms = [TASK_ALIASES.get(word, word) for word in words]
         phrase = " ".join(terms)
 
+        by_tool = TOOL_NAME.fullmatch(query)
         match_exa = "exa" in words
 
         def rank(row):
             name = row["name"].casefold()
             title = (row.get("display_name") or "").casefold()
-            if query in (name, title) or TOOL_IDS.get(query) == name:
+            if by_tool:
+                return 0 if tool_name(name) == query else None
+            if query in (name, title):
                 return 0
             tags = [tag.casefold() for tag in row["tags"]]
             if name in IMAGE_LOOKUPS:

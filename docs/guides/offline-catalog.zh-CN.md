@@ -74,13 +74,15 @@ python3 examples/python/import_catalog.py --search "https://sandbaseai.github.io
 python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 ```
 
+也可以把完整的 MCP 工具名或 `sandbase inspect` 命令交给 `--search` 或 `--show`。例如，[在目录查询 sandbase_bing_reverse_image](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=sandbase_bing_reverse_image) 会找到 `bing/reverse-image`。不要直接把下划线替换成斜杠。如果工具名对应多个 ID，先用 `--search` 列出候选项，再把完整 ID 传给 `--show`。
+
 用 `--show` 查看必填字段的 JSON 类型。例如 `array<object>` 表示对象数组，`Each item requires url` 表示每个对象都要提供 `url`。
 
 快照提供限制时，命令还会列出长度、数量、数值范围和格式要求。允许值超过 6 个时，仅预览前 6 个。加上 `--json` 可查看完整列表。
 
 网页目录和 `catalog/index.json` 的 `required_inputs` 只列出明确声明的顶层必填字段。字段缺失不代表可以空参调用。遇到条件规则时，用 `--show` 配合 `--json` 检查完整的 `input_schema`。
 
-查看 `input_schema.required` 和 `input_schema.properties.query`。Exa Search 要求提供字符串类型的 `query`。在 `pricing` 中查看价格快照。其他工具请优先使用目录中的完整 ID，避免把名称中的下划线误改成斜杠。
+查看 `input_schema.required` 和 `input_schema.properties.query`。Exa Search 要求提供字符串类型的 `query`。在 `pricing` 中查看价格快照。
 
 ## 在自己的 Python 程序中读取记录
 

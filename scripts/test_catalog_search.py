@@ -480,6 +480,28 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("ending in :free", self.invoke("--show",
             "https://sandbaseai.github.io/cli/?model=exa/search#inspect", "--free-only").stderr)
 
+    def test_mcp_tool_names_match_forward_only(self):
+        root = self.script.parents[2]
+        path = root / "catalog/index.json"
+        data = json.loads(path.read_text())
+        name = "demo/v1.2/chat-test:free"
+        tool = "sandbase_demo_v1_2_chat_test_free"
+        data["models"][0]["name"] = name
+        path.write_text(json.dumps(data))
+        (root / "missing.json").write_text(json.dumps({"name": name}))
+        for value in (tool, "sandbase inspect -n " + tool + " -j"):
+            self.assertIn(name, self.invoke("--search", value).stdout)
+            result = self.invoke("--show", value, "--json", "--free-only")
+            self.assertEqual(json.loads(result.stdout)["name"], name)
+        data["models"][1]["name"] = "demo/v1_2/chat_test_free"
+        path.write_text(json.dumps(data))
+        rows = self.invoke("--search", tool).stdout
+        for row in data["models"]:
+            self.assertIn(row["name"], rows)
+        result = self.invoke("--show", tool)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Ambiguous MCP", result.stderr)
+
     def test_tool_lookup_and_machine_readable_record(self):
         record = {"name": "exa/search", "input_schema": {"required": ["query"]},
                   "pricing": {"currency": "USD"}, "description": "搜索"}
