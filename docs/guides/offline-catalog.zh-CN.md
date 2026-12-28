@@ -156,6 +156,13 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
+收到单个模型的估算链接后，可以用同一条链接做两件事。第一条命令只提取模型 ID，查看本地目录中的参数与价格。第二条命令按链接里的用量和本地价格复算费用。多模型比较链接请直接交给 `estimate_text.py`。
+
+```sh
+python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000" --json
+python3 examples/python/estimate_text.py "https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000"
+```
+
 请核对结果中的输入和输出 token 数。`:free` 模型的零元估价只反映目录价格。调用前请确认账号的免费资格和使用限额。
 
 也可以直接粘贴估算器复制的单个模型链接或比价链接。请用单引号包住完整链接。单个模型链接即使带有匹配的筛选词，也只计算该模型的费用。脚本只读取本地快照，若链接记录的快照时间不同，会提示你。

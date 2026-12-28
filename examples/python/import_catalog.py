@@ -326,16 +326,25 @@ def inspection_query(text):
         model = re.sub(r"~([\dA-F]{2})", lambda m: chr(int(m[1], 16)), urllib.parse.unquote(doc[1]))
     elif value.startswith("https://sandbaseai.github.io/cli/"):
         url = urllib.parse.urlsplit(value)
-        if url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/"):
+        allowed = {"model", "client", "shell", "python"}
+        estimate = url.path in ("/cli/text-cost/", "/cli/zh/text-cost/")
+        if estimate:
+            allowed.update(("input", "output"))
+        elif url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/") or url.fragment not in ("", "inspect"):
             return text
         try:
-            fields = urllib.parse.parse_qs(url.query, keep_blank_values=True, max_num_fields=4,
+            if estimate:
+                # Only extract an ID. Comparison links can carry a selected model too.
+                fragment = urllib.parse.parse_qs(url.fragment, keep_blank_values=True, max_num_fields=2, errors="strict")
+                if fragment.keys() - {"filter", "catalog"} or any(len(v) != 1 for v in fragment.values()):
+                    return text
+            fields = urllib.parse.parse_qs(url.query, keep_blank_values=True, max_num_fields=len(allowed),
                                            strict_parsing=True, errors="strict")
         except ValueError:
             return text
-        if (url.fragment not in ("", "inspect") or "model" not in fields
+        if ("model" not in fields
                 or any(len(values) != 1 for values in fields.values())
-                or fields.keys() - {"model", "client", "shell", "python"}
+                or fields.keys() - allowed
                 or ("shell" in fields and fields["shell"] != ["cmd"])
                 or ("python" in fields and fields["python"] != ["py"])
                 or ("client" in fields and not re.fullmatch(r"[\w-]+", fields["client"][0]))):
@@ -436,9 +445,9 @@ def main():
     ap.add_argument("--type", help="catalog type or multimodal for image, video and audio models")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
-    ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, GitHub model documentation, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, GitHub model documentation, single-model estimate, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
-    ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model documentation link or SandBase CLI pricing link")
+    ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model page, single-model estimate or CLI pricing link")
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
     output.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
@@ -516,7 +525,7 @@ def main():
         if not a.show:
             ap.error("--show needs a catalog ID or pricing link")
         if "://" in a.show:
-            ap.error("Expected a SandBase CLI pricing link or GitHub model documentation link with one model ID.")
+            ap.error("Use a GitHub model page, CLI pricing link or single-model estimate. For comparisons use estimate_text.py.")
     if a.tool_name and not a.show:
         ap.error("--tool-name requires --show, e.g. --show bing/reverse-image --tool-name")
     if a.json and not a.show:
