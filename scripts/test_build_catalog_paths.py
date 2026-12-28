@@ -508,7 +508,7 @@ class BrowseIndexTest(unittest.TestCase):
                         self.assertIn(guide, summary)
                 self.assertIn("Snapshot prices in USD", text)
                 tutorial = {"embedding": "semantic-search", "llm": "free-chat",
-                            "image": "media-selection", "video": "media-selection"}.get(kind)
+                            "audio": "media-selection", "image": "media-selection", "video": "media-selection"}.get(kind)
                 if tutorial:
                     section = summary.split(f"## {kind}\n", 1)[1].split("\n## ", 1)[0]
                     for suffix in (".md", ".zh-CN.md"):

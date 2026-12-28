@@ -388,6 +388,8 @@ class CatalogSearchTest(unittest.TestCase):
         for row, task in zip(data["models"], ("speech-to-text", "text-to-speech")):
             row.update(name="demo/" + task, type="audio", tags=[task])
         path.write_text(json.dumps(data))
+        for query in ("录音转文字", "录音转文本", "录音转写", "recording transcription", "transcribe recording"):
+            self.assertEqual(self.invoke("--search", query).stdout, self.invoke("--search", "speech-to-text").stdout)
         for query in ("speech to text", "audio transcription", "语音 转文本", "speech to text Example"):
             result = self.invoke("--search", query)
             self.assertIn("demo/speech-to-text", result.stdout)

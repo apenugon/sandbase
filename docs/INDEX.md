@@ -60,6 +60,8 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 [Search all audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=audio&sort=call)
 
+[Transcribe a recording or read text aloud](guides/media-selection.md) · [录音转文字与文字转语音](guides/media-selection.zh-CN.md)
+
 - [`ace/ace-step` to `stability-ai/stable-audio/3/small/music/audio-outpainting`](browse/audio-1.md) (150)
 - [`stability-ai/stable-audio/3/small/music/audio-to-audio` to `x-ai/grok-voice`](browse/audio-2.md) (18)
 

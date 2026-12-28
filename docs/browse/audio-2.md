@@ -4,6 +4,8 @@ Page 2 of 2 · [All audio ranges](../INDEX.md#audio) · [Previous page](audio-1.
 
 [Search all audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=audio&sort=call)
 
+[Transcribe a recording or read text aloud](../guides/media-selection.md) · [录音转文字与文字转语音](../guides/media-selection.zh-CN.md)
+
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 
 [Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
