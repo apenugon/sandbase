@@ -454,6 +454,19 @@ def input_limits(field):
         yield "Allowed values " + options
 
 
+def vendor_typo(left, right):
+    """One inserted, removed, replaced or transposed character."""
+    if abs(len(left) - len(right)) > 1:
+        return False
+    if len(left) > len(right):
+        left, right = right, left
+    i = next((i for i, c in enumerate(left) if c != right[i]), len(left))
+    if len(left) < len(right):
+        return left[i:] == right[i + 1:]
+    return left[i + 1:] == right[i + 1:] or (
+        left[i:i + 2] == right[i:i + 2][::-1] and left[i + 2:] == right[i + 2:])
+
+
 def suggest_ids(query, names, cutoff):
     """Match case-insensitively, but always suggest IDs exactly as published."""
     by_key = {}
@@ -883,6 +896,14 @@ def main():
             prefix = words[0].split("/", 1)[0] + "/"
             names = [row["name"] for row in candidates if row["name"].casefold().startswith(prefix)]
             similar = suggest_ids(words[0], names, cutoff=0.8)
+            vendor, _, suffix = words[0].partition("/")
+            if vendor and suffix and not any(row["name"].casefold().startswith(prefix)
+                                             for row in index["models"]):
+                alternatives = [row["name"] for row in candidates
+                                if row["name"].casefold().partition("/")[2] == suffix
+                                and vendor_typo(vendor, row["name"].casefold().partition("/")[0])]
+                if len(alternatives) == 1:
+                    similar = alternatives
             if similar:
                 tip = "Did you mean " + ", ".join(similar) + "?"
         if free_only and a.type == "api":
