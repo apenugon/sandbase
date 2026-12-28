@@ -61,9 +61,13 @@ Cherry Studio, LobeChat, Open WebUI, Dify, Cline and other tools that accept an 
 
 Tools that read the OpenRouter model format can use [`exports/openrouter-models.json`](../../exports/openrouter-models.json). It has per-token USD prices and context lengths.
 
+## Text embeddings
+
+Forward `POST /v1/embeddings` with the full model ID and the text in `input`. See [embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) and the [OpenAI Text Embedding 3 Large request](../models/openai/text-embedding-3-large.md#call-it).
+
 ## Image, video, audio and data APIs
 
-Relay platforms usually only proxy the OpenAI chat format. Every other SandBase capability uses one endpoint, `POST /v1/run`, documented per model in [`docs/models/`](../models/). To resell these capabilities, forward `/v1/run` and `/v1/run/{id}` as a generic HTTP passthrough. Use [`exports/pricing.csv`](../../exports/pricing.csv) for prices: it has a per-call price, a token price, or a from–to range for each capability.
+Relay platforms usually only proxy the OpenAI chat format. Image, video, audio and data APIs share one endpoint, `POST /v1/run`, documented per model in [`docs/models/`](../models/). To resell these capabilities, forward `/v1/run` and `/v1/run/{id}` as a generic HTTP passthrough. Use [`exports/pricing.csv`](../../exports/pricing.csv) for prices: it has a per-call price, a token price, or a from–to range for each capability.
 
 ## Notes
 

@@ -1,4 +1,5 @@
 """Exercise the first README snippets against loopback after building the JS SDK."""
+import json
 import os
 import shlex
 import subprocess
@@ -21,7 +22,13 @@ class Models(BaseHTTPRequestHandler):
         self.wfile.write(b'{"data":[{"id":"one"},{"id":"two"}]}' if self.server.status == 200
                          else b'{"error":"fixture-private-detail"}')
 
-    do_POST = do_GET
+    def do_POST(self):
+        payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        self.server.requests.append((self.command, self.path, self.headers.get("Authorization"), payload))
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(b'{"data":[{"embedding":[0.125,0.75]}]}')
 
     def log_message(self, *args):
         pass
@@ -45,6 +52,30 @@ def check_installation():
         output = subprocess.check_output(shlex.split(command), cwd=SDK / sdk, env=env, text=True, timeout=30)
         assert output.strip() == expected, output
         print(sdk, "installation OK")
+
+
+def check_embeddings(server, work, env):
+    for model in ("alibaba/text-embedding-v4", "openai/text-embedding-3-large"):
+        text = (SDK.parent / "docs/models" / (model + ".md")).read_text(encoding="utf-8")
+
+        def snippet(lang):
+            return text.split(f"```{lang}\n", 1)[1].split("\n```", 1)[0]
+
+        (work / "embed.go").write_text(snippet("go"))
+        (work / "embed.mjs").write_text(snippet("js"))
+        subprocess.run(["go", "build", "-o", str(work / "embed"), str(work / "embed.go")],
+                       cwd=SDK / "go", env=env, check=True)
+        for command in ([sys.executable, "-c", snippet("python")], ["node", "embed.mjs"], ["./embed"]):
+            server.requests = []
+            result = subprocess.run(command, cwd=work, env=env, text=True, capture_output=True,
+                                    check=True, timeout=15)
+            assert server.requests == [("POST", "/v1/embeddings", "Bearer " + KEY,
+                                        {"model": model, "input": "hello"})], command[0]
+            output = json.loads(result.stdout)
+            if isinstance(output, dict):
+                output = output["data"][0]["embedding"]
+            assert output == [0.125, 0.75], command[0]
+            print(command[0], model, "OK")
 
 
 def check():
@@ -84,6 +115,7 @@ def check():
                         assert result.returncode != 0 and "401" in result.stderr
                         assert "https://sandbaseai.github.io/cli/api-key/#http-401" in result.stderr, output
                     print(command[0], status, "OK")
+            check_embeddings(server, work, env)
         finally:
             server.shutdown()
 

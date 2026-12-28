@@ -91,7 +91,11 @@ class ModelPathTests(unittest.TestCase):
                 key_guide = "https://sandbaseai.github.io/cli/api-key/?model=" + quote(row["name"], safe="")
                 for section in ("format", "sdk"):
                     self.assertIn(f"]({key_guide}#{section})", example, expected_doc)
-                if row["type"] != "embedding":
+                if row["type"] == "embedding":
+                    self.assertEqual(example.count("/v1/embeddings"), 4)
+                    self.assertNotIn("/v1/run", example)
+                    self.assertIn('"input": "hello"', example)
+                else:
                     python = example.split("```python\n", 1)[1].split("\n```", 1)[0]
                     compile(python, expected_doc, "exec")
                     self.assertIn("```go\npackage main", example)
@@ -254,6 +258,16 @@ class RequiredInputsTest(unittest.TestCase):
 
 
 class AssistantIndexTest(unittest.TestCase):
+    def test_embedding_routes(self):
+        spec = json.loads((ROOT / "openapi/sandbase.openapi.json").read_text())
+        schema = spec["paths"]["/v1/embeddings"]["post"]["requestBody"]["content"]["application/json"]["schema"]
+        self.assertEqual(set(schema["required"]), {"model", "input"})
+        index = json.loads((ROOT / "catalog/index.json").read_text())
+        names = {r["name"] for r in index["models"] if r["type"] == "embedding" and r.get("status") != "coming_soon"}
+        self.assertEqual(set(schema["properties"]["model"]["examples"]), names)
+        self.assertTrue(names.isdisjoint(spec["components"]["schemas"]["RunRequest"]["discriminator"]["mapping"]))
+
+
     def test_record_lookup_in_assistant_index(self):
         import tempfile
         from unittest.mock import patch
@@ -263,6 +277,9 @@ class AssistantIndexTest(unittest.TestCase):
             build_catalog.write_llms_txt({"count": 1, "models": [{"vendor": "demo", "type": "llm"}]})
             guide = (Path(directory) / "llms.txt").read_text()
             self.assertIn("`record`", guide)
+            self.assertIn("POST /v1/embeddings", guide)
+            self.assertIn("--show bing/reverse-image --tool-name", guide)
+            self.assertNotIn("Every non-LLM", guide)
             for target in ("/cli/catalog/", "/cli/zh/catalog/", "free-chat.md", "free-chat.zh-CN.md"):
                 self.assertIn(target, guide)
             self.assertNotIn("catalog/models/<name>.json", guide)
