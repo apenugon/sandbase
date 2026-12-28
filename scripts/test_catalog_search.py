@@ -103,6 +103,9 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(self.invoke("--search", link).stdout, command.stdout)
             self.assertEqual([line.split()[0] for line in command.stdout.splitlines()[1:]],
                              ["media/" + name for name in (media if kind == "multimodal" else [kind])])
+        for term, kind in [("image super resolution", "image"), ("video super-resolution", "video"),
+                           ("图片超分", "image"), ("图像放大", "image"), ("视频超分辨率", "video")]:
+            self.assertEqual(self.invoke("--search", term).stdout, self.invoke("--type", kind).stdout)
         self.assertEqual(self.invoke("--search", "图片放大", "--type", "multimodal").stdout,
                          self.invoke("--type", "image").stdout)
         self.assertIn("requires --type llm", self.invoke("--search", "推理", "--type", "multimodal").stderr)

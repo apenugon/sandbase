@@ -8,7 +8,7 @@
 |---|---|---|
 | 文字描述 | 生成一张图 | [文生图](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=文生图) |
 | 商品照片 | 生成短片 | [图生视频](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=图生视频) |
-| 低分辨率图片 | 放大图片 | [图片放大](../models/bytedance/seedvr/upscale/image.md) |
+| 低分辨率图片 | 放大图片 | [图片放大](../models/bytedance/seedvr/upscale/image.md) · [对比图片超分模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=图片超分) |
 | 图片或视频 | 提取文字提示词 | [图片反推](../models/sandbase/image-to-prompt.md) · [视频反推](../models/sandbase/video-to-prompt.md) |
 
 ## 在本地检查输入
