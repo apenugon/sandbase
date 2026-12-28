@@ -16,14 +16,20 @@ Get Google Maps reviews for one place with sorting, filtering, and paging.
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/?model=google-maps%2Freviews#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=google-maps%2Freviews#sdk) first. Choose one example. Live calls may use quota or credits.
 
+**Input combinations**
+
+- Provide place_id or data_id to identify the place. A review keyword alone cannot identify it.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+Replace `<place_id>` with the Google place ID from a [Maps search result](search.md#call-it). If using a hexadecimal `data_id` instead, replace the entire `place_id` field.
 
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google-maps/reviews"}'
+  -d '{"model": "google-maps/reviews", "place_id": "<place_id>"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +37,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google-maps/reviews', {})
+result = SandBase().run('google-maps/reviews', {'place_id': '<place_id>'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +46,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("google-maps/reviews", {});
+const result = await new SandBase().run("google-maps/reviews", {
+  "place_id": "<place_id>"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +74,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "google-maps/reviews", sandbase.Params{})
+	result, err := c.Run(ctx, "google-maps/reviews", sandbase.Params{
+		"place_id": "<place_id>",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

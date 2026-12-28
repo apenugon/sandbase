@@ -479,6 +479,14 @@ def input_rules(schema: dict) -> list[dict]:
     def add(en, zh):
         rules.append({"en": en, "zh": zh})
 
+    props = schema.get("properties") or {}
+    if {"query", "image_url", "page_token"} <= props.keys() and "Provide query, image_url or page_token" in (props["query"].get("description") or ""):
+        add("Start with query or a public image_url. For the next page, pass next_page_token as page_token.",
+            "首次搜索请提供关键词 query 或公开图片网址 image_url。翻页时将返回的 next_page_token 填入 page_token。")
+    if {"place_id", "data_id"} <= props.keys() and "Required unless place_id is supplied" in (props["data_id"].get("description") or ""):
+        add("Provide place_id or data_id to identify the place. A review keyword alone cannot identify it.",
+            "用 place_id 或 data_id 指定地点。仅填写评论关键词无法确定地点。")
+
     groups = schema.get("anyOf") or []
     if groups and all(group.get("required") and set(group) == {"required"} for group in groups):
         choices = [" + ".join(group["required"]) for group in groups]
@@ -700,6 +708,11 @@ def sample_body(rec: dict) -> dict:
     if rec.get("type") == "api" and not schema.get("required") and documented:
         if all(usable_example(value, props.get(key) or {}) for key, value in documented.items()):
             return documented
+    if not schema.get("required"):
+        if rec.get("name") == "channel3/search" and props.get("query", {}).get("example"):
+            return {"query": props["query"]["example"]}
+        if rec.get("name") == "google-maps/reviews" and "place_id" in props:
+            return {"place_id": "<place_id>"}
     return {k: sample_value(k, props.get(k) or {}, rec, documented) for k in schema.get("required") or []}
 
 
@@ -756,6 +769,9 @@ def snippets_run(name: str, body: dict) -> list[str]:
     elif name == "google-maps/contributor-reviews" and "contributor_id" in placeholders:
         notes.extend(["Replace `<contributor_id>` with the 10–32 digits from the Google Maps contributor URL. "
                       "Keep the quotes and omit the rest of the URL.", ""])
+    elif name == "google-maps/reviews" and "place_id" in placeholders:
+        notes.extend(["Replace `<place_id>` with the Google place ID from a [Maps search result](search.md#call-it). "
+                      "If using a hexadecimal `data_id` instead, replace the entire `place_id` field.", ""])
     elif name == "tripadvisor/place" and "place_id" in placeholders:
         notes.extend(["Replace `<place_id>` with a positive place ID from a [Tripadvisor search result](search.md#call-it). "
                       "Keep the digits in quotes and omit any leading zeros.", ""])

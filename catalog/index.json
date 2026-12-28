@@ -12034,6 +12034,12 @@
     "model": "per_call",
     "usd_per_call": 0.007
    },
+   "input_rules": [
+    {
+     "en": "Start with query or a public image_url. For the next page, pass next_page_token as page_token.",
+     "zh": "首次搜索请提供关键词 query 或公开图片网址 image_url。翻页时将返回的 next_page_token 填入 page_token。"
+    }
+   ],
    "record": "catalog/models/channel3/search.json"
   },
   {
@@ -40046,6 +40052,12 @@
     "model": "per_call",
     "usd_per_call": 0.00015
    },
+   "input_rules": [
+    {
+     "en": "Provide place_id or data_id to identify the place. A review keyword alone cannot identify it.",
+     "zh": "用 place_id 或 data_id 指定地点。仅填写评论关键词无法确定地点。"
+    }
+   ],
    "record": "catalog/models/google-maps/reviews.json"
   },
   {
