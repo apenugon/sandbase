@@ -123,7 +123,7 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
-也可以直接粘贴估算器复制的单个模型链接或比价链接。请用单引号包住完整链接。脚本只读取本地快照，若链接记录的快照时间不同，会提示你。
+也可以直接粘贴估算器复制的单个模型链接或比价链接。请用单引号包住完整链接。单个模型链接即使带有匹配的筛选词，也只计算该模型的费用。脚本只读取本地快照，若链接记录的快照时间不同，会提示你。
 
 ```sh
 python3 examples/python/estimate_text.py 'https://sandbaseai.github.io/cli/zh/text-cost/?input=32000&output=1000#compare&filter=qwen'

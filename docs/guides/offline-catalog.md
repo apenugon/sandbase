@@ -108,7 +108,7 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
-You can also paste an estimate or comparison link from the calculator. Quote the entire link. Python reads the local snapshot and warns if the link specifies a different snapshot date.
+You can also paste an estimate or comparison link from the calculator. Quote the entire link. A model link with a matching filter still estimates only that model. Python reads the local snapshot and warns if the link specifies a different snapshot date.
 
 ```sh
 python3 examples/python/estimate_text.py 'https://sandbaseai.github.io/cli/text-cost/?input=32000&output=1000#compare&filter=qwen'

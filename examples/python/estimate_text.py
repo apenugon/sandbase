@@ -64,12 +64,14 @@ def parse_link(link):
     stamp = fragment.get("catalog")
     if stamp is not None:
         datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
+    term = fragment.get("filter", "")
+    if not re.fullmatch(r"[A-Za-z0-9._:/-]{0,160}", term):
+        raise ValueError
     if "compare" in fragment:
-        term = fragment.get("filter", "")
-        if fragment["compare"] or not re.fullmatch(r"[A-Za-z0-9._:/-]{0,160}", term):
+        if fragment["compare"]:
             raise ValueError
         return None, term, prompt, completion, stamp
-    if not query.get("model") or "filter" in fragment:
+    if not query.get("model") or term.lower() not in query["model"].lower():
         raise ValueError
     return query["model"], None, prompt, completion, stamp
 
