@@ -168,6 +168,22 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertEqual(actual.returncode, 0, actual.stderr)
                 self.assertEqual((actual.stdout, actual.stderr), (expected.stdout, expected.stderr))
 
+    def test_shared_links_match_the_web_first_page_without_changing_plain_search(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"] = [dict(data["models"][0], name=f"demo/{i}") for i in range(24)]
+        data["count"] = len(data["models"])
+        path.write_text(json.dumps(data))
+        plain = self.invoke("--type", "api")
+        self.assertEqual(len(plain.stdout.splitlines()[1:]), 20)
+        for lang in ("", "zh/"):
+            link = f"https://sandbaseai.github.io/cli/{lang}catalog/#filters=type=api"
+            for suffix, flags, expected in [("", [], 15), ("&limit=22", [], 22), ("", ["--limit", "21"], 21)]:
+                result = self.invoke("--search", link + suffix, *flags)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(result.stdout.splitlines()[1:]), expected)
+                self.assertEqual(result.stdout, self.invoke("--type", "api", "--limit", str(expected)).stdout)
+
     def test_explicit_limit_overrides_shared_limit(self):
         link = "https://sandbaseai.github.io/cli/catalog/#filters=type=api&limit=1"
         self.assertEqual(self.invoke("--search", link, "--limit", "2").stdout,

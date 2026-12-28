@@ -87,7 +87,7 @@ Open **Create filter link** in the [browser catalog](https://sandbaseai.github.i
 python3 examples/python/import_catalog.py --search "https://sandbaseai.github.io/cli/catalog/#filters=q=web-search&type=api"
 ```
 
-Keep the quotes around the link. Python reads the keywords, type and free filter locally without visiting the URL. Results may differ across snapshot dates. Add `--limit 50` to see more rows.
+Keep the quotes around the link. Python reads the keywords, type, free filter and price sort locally without visiting the URL. Shared links show the first 15 results unless the link specifies a different limit. Plain searches default to 20. Results may differ across snapshot dates. Add `--limit 50` to see more rows.
 
 ## Read a record in your own Python code
 
