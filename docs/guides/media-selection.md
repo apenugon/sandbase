@@ -8,7 +8,7 @@ Start with the asset you have and the output you need. For example, animate a pr
 |---|---|---|
 | Written description | Generate an image | [Text to image](https://sandbaseai.github.io/cli/catalog/#filters=q=text-to-image) |
 | Product photo | Generate a clip | [Image to video](https://sandbaseai.github.io/cli/catalog/#filters=q=image-to-video) |
-| Small image | Increase resolution | [Image upscaling](../models/bytedance/seedvr/upscale/image.md) |
+| Small image | Increase resolution | [Image upscaling](../models/bytedance/seedvr/upscale/image.md) · [Compare image super-resolution models](https://sandbaseai.github.io/cli/catalog/#filters=q=image%20super%20resolution) |
 | Picture or clip | Extract a written prompt | [Image to prompt](../models/sandbase/image-to-prompt.md) · [Video to prompt](../models/sandbase/video-to-prompt.md) |
 
 ## Inspect inputs locally

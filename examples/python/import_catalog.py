@@ -114,6 +114,13 @@ TASK_ALIASES = {
     "文本转语音": "text-to-speech",
     "语音转文本": "speech-to-text",
     "音频转文字": "speech-to-text",
+    "super resolution": "upscaling", "super-resolution": "upscaling",
+    "image super resolution": "upscaling", "image super-resolution": "upscaling",
+    "video super resolution": "upscaling", "video super-resolution": "upscaling",
+    "超分辨率": "upscaling", "超分": "upscaling",
+    "图像放大": "upscaling", "图片超分": "upscaling", "图像超分": "upscaling",
+    "图片超分辨率": "upscaling", "图像超分辨率": "upscaling",
+    "视频超分": "upscaling", "视频超分辨率": "upscaling",
     "图片放大": "upscaling",
     "视频放大": "upscaling",
     "图片去背景": "remove-background",
@@ -144,9 +151,15 @@ TASK_ALIASES = {
 OUTPUT_TYPES = {"text-to-image": "image", "image-to-image": "image", "text-to-video": "video",
                 "image-to-video": "video", "remove-background": "image"}
 
-TASK_TYPES = {**dict.fromkeys(EMBEDDING_TASKS, "embedding"),
-              **dict.fromkeys(LLM_CAPABILITIES, "llm"), "图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
-              "background removal": "image", "remove background": "image", "image upscaling": "image", "upscale image": "image", "video upscaling": "video", "upscale video": "video"}
+TASK_TYPES = {
+    **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
+    **dict.fromkeys(LLM_CAPABILITIES, "llm"), "image super resolution": "image", "image super-resolution": "image",
+    "video super resolution": "video", "video super-resolution": "video",
+    "图像放大": "image", "图片超分": "image", "图像超分": "image",
+    "图片超分辨率": "image", "图像超分辨率": "image", "视频超分": "video", "视频超分辨率": "video",
+    "图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
+    "background removal": "image", "remove background": "image", "image upscaling": "image", "upscale image": "image", "video upscaling": "video", "upscale video": "video",
+}
 
 
 def is_upcoming(row):
@@ -679,6 +692,8 @@ def main():
             tags = [tag.casefold() for tag in row["tags"]]
             if row["type"] == "embedding":
                 tags.append("embedding")
+            if row["type"] in {"image", "video"} and "upscale" in name.split("/") and "upscaling" not in tags:
+                tags.append("upscaling")
             if name in IMAGE_LOOKUPS:
                 tags.append("reverse-image-search")
             if "reverse-image-search" in terms and "reverse-image-search" not in tags:
