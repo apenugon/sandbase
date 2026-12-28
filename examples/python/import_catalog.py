@@ -67,6 +67,11 @@ TASK_ALIASES = {
     "必应反向搜图": "bing/reverse-image",
     "谷歌以图搜图": "google/lens",
     "谷歌识图": "google/lens",
+    "谷歌地图评论": "google-maps/reviews", "谷歌地图评价": "google-maps/reviews",
+    "地图评论": "google-maps/reviews", "地图评价": "google-maps/reviews",
+    "谷歌地图搜索": "google-maps/search", "谷歌地图": "google-maps/",
+    "商品搜索": "product-search", "搜索商品": "product-search",
+    "跨平台商品搜索": "channel3/search", "跨平台搜商品": "channel3/search",
     "谷歌反向搜图": "google/lens",
     "公众号文章搜索": "wechat-mp/article-search",
     "微信公众号文章搜索": "wechat-mp/article-search",
@@ -699,6 +704,13 @@ def main():
                 tags.append("embedding")
             if row["type"] in {"image", "video"} and "upscale" in name.split("/") and "upscaling" not in tags:
                 tags.append("upscaling")
+            if "google-maps/reviews" in terms and name != "google-maps/reviews":
+                return None
+            if "product-search" in terms:
+                if name == "channel3/search" or (name.endswith("/search") and "ecommerce" in tags):
+                    tags.append("product-search")
+                if "product-search" not in tags:
+                    return None
             if name in IMAGE_LOOKUPS:
                 tags.append("reverse-image-search")
             if "reverse-image-search" in terms and "reverse-image-search" not in tags:
