@@ -12,6 +12,18 @@ If `go get` times out at `proxy.golang.org`, [use the SDK from a release ZIP](#g
 
 Upgrading from v0.1.0? Use keyed `sandbase.Error` literals. HTTP error messages and JSON now omit the raw body. See [error handling](#diagnose-an-http-failure) for the new fields. A run with status `timeout` now returns an error.
 
+## Check a catalog example in a source checkout
+
+If you already have the full SandBase repository or extracted the main ZIP, save the Go block from [Exa Search](../../docs/models/exa/search.md#call-it) as `example.go` at the repository root. Keep it outside `sdk/go` because the example uses `package main` and the SDK uses `package sandbase`.
+
+From that root, check the example against the local SDK without an API key or network request:
+
+```sh
+go -C sdk/go vet ../../example.go
+```
+
+No output and exit code zero mean the checks passed. This does not run the example. For the other SDKs, see [offline example checks](https://sandbaseai.github.io/cli/sdk-offline/#examples).
+
 ## Go get timeout
 
 If GitHub is reachable, download the [Go v0.2.2 source ZIP](https://github.com/sandbaseai/sandbase/archive/refs/tags/sdk/go/v0.2.2.zip) and extract it. The archive contains the full repository (about 32 MB compressed). With Go 1.21+ installed, you can now test the SDK offline without an API key or changes to your global proxy settings.
