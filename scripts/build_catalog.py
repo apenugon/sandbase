@@ -894,7 +894,7 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     base = OUT / "docs" / "platforms"
     shutil.rmtree(base, ignore_errors=True)
     base.mkdir(parents=True)
-    index = ["# Platforms", "", f"{len(groups)} platforms and model makers, each reachable with one SandBase API key.", "",
+    index = ["# Platforms", "", f"{len(groups)} platforms and model makers in the SandBase catalog. Counts include upcoming listings.", "",
              "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", "",
              "| Platform | Capabilities | Types |", "|---|---|---|"]
     for vendor, recs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0].lower())):
@@ -902,29 +902,39 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
         types = sorted({TYPE_NOUN.get(r["type"], r["type"]) for r in recs})
         is_data = all(r["type"] == "api" for r in recs)
         heading = f"{vendor} API" if is_data else f"{vendor} models API"
-        lines = [f"# {heading}: {len(recs)} endpoints with pricing and code examples", "",
-                 f"Call {len(recs)} {vendor} {'endpoints' if is_data else 'models'} through SandBase with one API key: "
-                 "no separate account, one balance, the same request format for every endpoint. "
-                 "Each page has the input schema, the price and curl / Python / TypeScript / Go examples.", ""]
-        eligible = sum(r["type"] == "api" and bool(r["pricing"].get("free_quota")) for r in recs)
+        available = [r for r in recs if not planned_model(r)]
+        if len(available) < len(recs):
+            lines = [f"# {heading}: availability and pricing", "",
+                     f"{len(available)} available · {len(recs) - len(available)} coming soon", "",
+                     "Upcoming listings cannot be called yet. Open a listing to check its status.", ""]
+        else:
+            lines = [f"# {heading}: {len(recs)} endpoints with pricing and code examples", "",
+                     f"Call {len(recs)} {vendor} {'endpoints' if is_data else 'models'} through SandBase with one API key: "
+                     "no separate account, one balance, the same request format for every endpoint. "
+                     "Each page has the input schema, the price and curl / Python / TypeScript / Go examples.", ""]
+        eligible = sum(r["type"] == "api" and bool(r["pricing"].get("free_quota")) for r in available)
         if eligible:
             lines += [f"[View {eligible} {'endpoint' if eligible == 1 else 'endpoints'} with a shared daily allowance]"
                       f"(../browse/free-quota.md#quota-{stems[vendor]}) · "
                       "[Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)", ""]
         lines += ["| Endpoint | What it does | Price |", "|---|---|---|"]
         for r in recs:
+            price = "**Coming soon**" if planned_model(r) else md_escape(price_line(r["pricing"]))
             lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
-                         f"{md_escape(price_line(r['pricing']))} |")
-        route, payload = platform_request(recs[0])
-        example = recs[0]["name"]
-        preview = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(example, safe="")
-        lines += ["", "## Quick start", "",
-                  f"[Preview `{example}` and its catalog price]({preview}) without an API key or a model call.", "",
-                  "The curl command below sends a live request and may incur charges.", "",
-                  "```bash", f"curl https://api.sandbase.ai/v1/{route} \\",
-                  "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
-                  f"  -d {payload}", "```", "",
-                  "Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).", ""]
+                         f"{price} |")
+        if available:
+            route, payload = platform_request(available[0])
+            example = available[0]["name"]
+            preview = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(example, safe="")
+            lines += ["", "## Quick start", "",
+                      f"[Preview `{example}` and its catalog price]({preview}) without an API key or a model call.", "",
+                      "The curl command below sends a live request and may incur charges.", "",
+                      "```bash", f"curl https://api.sandbase.ai/v1/{route} \\",
+                      "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
+                      f"  -d {payload}", "```", "",
+                      "Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).", ""]
+        else:
+            lines += ["", "Back to [all platforms](README.md).", ""]
         (base / f"{stems[vendor]}.md").write_text("\n".join(lines))
         index.append(f"| [{md_escape(vendor)}]({stems[vendor]}.md) | {len(recs)} | {', '.join(types)} |")
     (base / "README.md").write_text("\n".join(index) + "\n")

@@ -306,22 +306,51 @@ class BrowseIndexTest(unittest.TestCase):
             if kind == "api":
                 self.assertEqual(payload[key], value)
 
+    def test_platform_examples_skip_planned_models(self):
+        import tempfile
+        from unittest.mock import patch
+        import build_catalog
+
+        base = dict(type="llm", vendor="Demo", pricing={}, description="")
+        rows = [dict(base, name="demo/a", status="coming_soon"),
+                dict(base, name="demo/b", tags=["coming-soon"]),
+                dict(base, name="demo/c")]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build_catalog, "OUT", Path(tmp)):
+            for count in (2, 3):
+                build_catalog.write_platform_pages({r["name"]: r for r in rows[:count]}, "test")
+                page = (Path(tmp) / "docs/platforms/demo.md").read_text()
+                self.assertEqual(page.count("**Coming soon**"), 2)
+                self.assertIn(f"{count - 2} available · 2 coming soon", page)
+                if count == 2:
+                    self.assertNotIn("```bash", page)
+                    self.assertNotIn("#filters=", page)
+                else:
+                    self.assertIn('"model": "demo/c"', page)
+                    self.assertIn("#filters=q=demo%2Fc", page)
+
     def test_platform_index_reaches_every_model_once(self):
         import shlex
         root = ROOT / "docs/platforms"
         pages = re.findall(r"\]\(([^/)]+\.md)\)", (root / "README.md").read_text())
         self.assertEqual(len(pages), len(set(pages)))
+        from build_catalog import planned_model
+        index = json.loads((ROOT / "catalog/index.json").read_text())
+        upcoming = {row["name"] for row in index["models"] if planned_model(row)}
         names = []
         for page in pages:
             content = (root / page).read_text()
             rows = re.findall(r"\[`([^`]+)`\]\(\.\./models/([^)]+)\)", content)
-            args = shlex.split(content.split("```bash\n", 1)[1].split("\n```", 1)[0])
-            body = json.loads(args[args.index("-d") + 1])
-            self.assertEqual(body["model"], rows[0][0], page)
-            intro = content.split("```bash", 1)[0]
-            preview = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(body["model"], safe="")
-            self.assertIn(f"]({preview})", intro, page)
-            self.assertIn("may incur charges", intro, page)
+            available = [name for name, _ in rows if name not in upcoming]
+            if available:
+                args = shlex.split(content.split("```bash\n", 1)[1].split("\n```", 1)[0])
+                body = json.loads(args[args.index("-d") + 1])
+                self.assertEqual(body["model"], available[0], page)
+                intro = content.split("```bash", 1)[0]
+                preview = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(body["model"], safe="")
+                self.assertIn(f"]({preview})", intro, page)
+                self.assertIn("may incur charges", intro, page)
+            else:
+                self.assertNotIn("```bash", content)
             for name, target in rows:
                 model = ROOT / "docs/models" / target
                 self.assertTrue(model.is_file(), target)
@@ -329,7 +358,6 @@ class BrowseIndexTest(unittest.TestCase):
                 self.assertIsNotNone(backlink, target)
                 self.assertEqual((model.parent / backlink.group(1)).resolve(), root / page)
                 names.append(name)
-        index = json.loads((ROOT / "catalog/index.json").read_text())
         self.assertCountEqual(names, [row["name"] for row in index["models"]])
 
     def test_llm_navigation_excludes_planned_entries(self):
