@@ -109,7 +109,7 @@ To use the same capability in an editor, [choose your MCP client](https://sandba
 
 ## Fetch the smaller free model index
 
-If you downloaded only the Python script, use `--remote` to read from GitHub. This search tries the small free index first and falls back to the full catalog if needed. Filtering runs locally.
+If you downloaded only the Python script, spell out `--remote` to read from GitHub. Abbreviations such as `--rem` stop before any download. No API key is needed. This search tries the small free index first and falls back to the full catalog if needed. Filtering runs locally.
 
 ```sh
 python3 examples/python/import_catalog.py --remote --free-only --type llm

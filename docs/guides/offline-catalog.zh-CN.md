@@ -115,7 +115,7 @@ print(row["name"], record["input_schema"], record["pricing"])
 
 ## 联网优先下载免费模型索引
 
-如果只下载了 Python 示例，可以加上 `--remote` 从 GitHub 查询。下列命令优先读取小型免费索引，文件不可用时会改读完整目录。筛选在本机执行。
+如果只下载了 Python 示例，请完整输入 `--remote` 从 GitHub 读取目录，无需 API 密钥。使用 `--rem` 等缩写会在下载前报错。下列命令优先读取小型免费索引，文件不可用时会改读完整目录。筛选在本机执行。
 
 ```sh
 python3 examples/python/import_catalog.py --remote --free-only --type llm

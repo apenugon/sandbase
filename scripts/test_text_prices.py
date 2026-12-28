@@ -42,6 +42,14 @@ class TextPrices(unittest.TestCase):
             self.assertEqual("verify free eligibility" in result, args != ["a/b"])
             self.assertEqual("context limit unknown" in result, args == ["a/b:free"])
 
+    def test_invalid_option_values_stay_private(self):
+        command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
+        for flag in ("--input", "--output", "--key", "--in"):
+            result = subprocess.run(command + [flag, "synthetic-private-value"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn("synthetic-private-value", result.stdout + result.stderr)
+            self.assertIn("--help", result.stderr)
+
     def test_shared_links(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"]))

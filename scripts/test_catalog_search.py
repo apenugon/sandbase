@@ -27,6 +27,27 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_remote_requires_full_flag_before_any_network_access(self):
+        import io
+        import runpy
+        from unittest.mock import patch
+
+        main = runpy.run_path(str(self.script))["main"]
+        for flag in ("--r", "--rem", "--remot"):
+            with patch.object(sys, "argv", [str(self.script), flag]), patch("urllib.request.urlopen") as fetch, \
+                    patch("sys.stderr", new_callable=io.StringIO) as error:
+                with self.assertRaises(SystemExit) as stopped:
+                    main()
+                self.assertEqual(stopped.exception.code, 2)
+                self.assertIn("--remote", error.getvalue())
+                fetch.assert_not_called()
+
+    def test_bad_options_and_missing_models_do_not_echo_input(self):
+        for flag in ("--show", "--key", "--price-sort", "--limit"):
+            result = self.invoke(flag, "synthetic-private-value")
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn("synthetic-private-value", result.stdout + result.stderr)
+
     def test_embedding_tasks(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
