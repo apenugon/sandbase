@@ -12,6 +12,10 @@ Run `python3 examples/python/import_catalog.py --free-only --type llm` to list c
 
 Choose **one** model. Preview offline without a key and check its exact ID, current terms and workspace eligibility. For a live test, set `SANDBASE_API_KEY` privately in your environment. Each command with `--send` sends a fixed arithmetic question once and can consume quota. The script never retries or switches models.
 
+### Check the key locally
+
+[Set the key in Bash or Zsh](https://sandbaseai.github.io/cli/api-key/#shell) or [use PowerShell](https://sandbaseai.github.io/cli/api-key/#powershell). Run `python3 examples/python/check_free_chat.py --check-key` in that terminal. On Windows with the Python launcher, replace `python3` with `py -3` throughout this guide. This checks formatting only. It cannot verify access or balance.
+
 ### Flash
 
 [Check current pricing](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free) · Offline preview

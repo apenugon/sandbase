@@ -27,6 +27,27 @@ class FreeChatTests(unittest.TestCase):
         self.assertIn("Preview only", preview.stdout)
         self.assertEqual(subprocess.run(command + ["--model", "other", "--send"], capture_output=True).returncode, 2)
 
+    def test_key_preflight_never_sends_or_prints_credentials(self):
+        for key in ("", "Bearer mock-secret", "mock-secret other", "mock-secret\nother",
+                    '"mock-secret"', "'mock-secret'", "mock-secret\u200b"):
+            for action in ("--send", "--check-key"):
+                with self.subTest(action=action), patch.dict(chat.os.environ, SANDBASE_API_KEY=key), \
+                        patch.object(sys, "argv", ["check", action]), patch.object(chat, "check") as request, \
+                        patch("sys.stderr", new_callable=io.StringIO) as output:
+                    with self.assertRaises(SystemExit) as error:
+                        chat.main()
+                    self.assertEqual(error.exception.code, 2)
+                    self.assertIn("No request sent", output.getvalue())
+                    self.assertNotIn("mock-secret", output.getvalue())
+                    request.assert_not_called()
+        with patch.dict(chat.os.environ, SANDBASE_API_KEY=" mock-secret "), \
+                patch.object(sys, "argv", ["check", "--check-key"]), patch.object(chat, "check") as request, \
+                patch("sys.stdout", new_callable=io.StringIO) as output:
+            self.assertEqual(chat.main(), 0)
+            self.assertIn("No request sent", output.getvalue())
+            self.assertNotIn("mock-secret", output.getvalue())
+            request.assert_not_called()
+
     def probe(self, status, body, stream=False, request_id="102f487c-e4a3-49d1-8087-eeb508c1cc59", retry=None):
         response = io.BytesIO(body)
         response.status = status
