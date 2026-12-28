@@ -972,6 +972,11 @@ def platform_request(rec: dict) -> tuple[str, str]:
     return route, shlex.quote(json.dumps(body, ensure_ascii=False))
 
 
+def platform_category(kind: str) -> str:
+    label = BROWSE_TYPES.get(kind, kind)
+    return label[:1].upper() + label[1:]
+
+
 def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     """One landing page per vendor/platform, e.g. docs/platforms/tiktok.md (long-tail search: "TikTok API")."""
     groups: dict[str, list[dict]] = defaultdict(list)
@@ -989,8 +994,35 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
         types = sorted({TYPE_NOUN.get(r["type"], r["type"]) for r in recs})
         is_data = all(r["type"] == "api" for r in recs)
         heading = f"{vendor} API" if is_data else f"{vendor} models API"
-        available = [r for r in recs if not planned_model(r)]
-        if len(available) < len(recs):
+        by_kind = defaultdict(list)
+        for rec in recs:
+            by_kind[rec["type"]].append(rec)
+        # Keep the quick start tied to the first callable row after grouping.
+        available = [r for group in by_kind.values() for r in group if not planned_model(r)]
+        if len(by_kind) > 1:
+            data_count = len(by_kind.get("api", []))
+            subject = "models and data APIs" if data_count else "models"
+            lines = [f"# {vendor} {subject} on SandBase · Pricing and examples", ""]
+            if data_count:
+                api_label = "data API" if data_count == 1 else "data APIs"
+                model_count = len(recs) - data_count
+                model_label = "model" if model_count == 1 else "models"
+                lines += [f"{model_count} {model_label} · {data_count} {api_label}", ""]
+            if len(available) < len(recs):
+                lines += [f"{len(available)} available · {len(recs) - len(available)} coming soon", "",
+                          "Upcoming listings cannot be called yet. Category counts include these listings.", ""]
+            lines += ["Choose a category, then open an ID for pricing, inputs and code examples.", ""]
+            types = []
+            for kind, group in by_kind.items():
+                label = platform_category(kind)
+                anchor = label.lower().replace(" ", "-")
+                title = f"{label} ({len(group)})"
+                lines.append(f"- [{title}](#{anchor})")
+                types.append(f"[{title}]({stems[vendor]}.md#{anchor})")
+            if available:
+                lines.append("- [Quick start](#quick-start)")
+            lines.append("")
+        elif len(available) < len(recs):
             lines = [f"# {heading}: availability and pricing", "",
                      f"{len(available)} available · {len(recs) - len(available)} coming soon", "",
                      "Upcoming listings cannot be called yet. Open a listing to check its status.", ""]
@@ -1004,11 +1036,17 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
             lines += [f"[View {eligible} {'endpoint' if eligible == 1 else 'endpoints'} with a shared daily allowance]"
                       f"(../browse/free-quota.md#quota-{stems[vendor]}) · "
                       "[Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)", ""]
-        lines += ["| Endpoint | What it does | Price |", "|---|---|---|"]
-        for r in recs:
-            price = "**Coming soon**" if planned_model(r) else md_escape(price_line(r["pricing"], r["type"]))
-            lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
-                         f"{price} |")
+        for kind, group in by_kind.items():
+            if len(by_kind) > 1:
+                label = platform_category(kind)
+                if lines[-1]:
+                    lines.append("")
+                lines += [f"## {label}", ""]
+            lines += ["| Endpoint | What it does | Price |", "|---|---|---|"]
+            for r in group:
+                price = "**Coming soon**" if planned_model(r) else md_escape(price_line(r["pricing"], r["type"]))
+                lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
+                             f"{price} |")
         if available:
             route, payload = platform_request(available[0])
             example = available[0]["name"]

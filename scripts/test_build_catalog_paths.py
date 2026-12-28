@@ -470,6 +470,30 @@ class BrowseIndexTest(unittest.TestCase):
                     self.assertIn('"model": "demo/c"', page)
                     self.assertIn("#filters=q=demo%2Fc", page)
 
+    def test_platform_category_shortcuts_match_snapshot(self):
+        from build_catalog import platform_category
+        root = ROOT / "docs/platforms"
+        directory = (root / "README.md").read_text(encoding="utf-8")
+        rows = json.loads((ROOT / "catalog/index.json").read_text())["models"]
+        kinds = {row["name"]: row["type"] for row in rows}
+        for page in root.glob("*.md"):
+            content = page.read_text(encoding="utf-8")
+            ids = re.findall(r"\[`([^`]+)`\]\(\.\./models/", content)
+            categories = {kinds[name] for name in ids}
+            if len(categories) < 2:
+                continue
+            for kind in categories:
+                label = platform_category(kind)
+                anchor = label.lower().replace(" ", "-")
+                expected = [name for name in ids if kinds[name] == kind]
+                title = f"{label} ({len(expected)})"
+                self.assertIn(f"[{title}]({page.name}#{anchor})", directory)
+                self.assertIn(f"[{title}](#{anchor})", content)
+                section = content.split(f"## {label}\n", 1)[1].split("\n## ", 1)[0]
+                self.assertEqual(re.findall(r"\[`([^`]+)`\]\(\.\./models/", section), sorted(expected))
+            if "api" in categories:
+                self.assertIn("models and data APIs", content.splitlines()[0])
+
     def test_platform_index_reaches_every_model_once(self):
         import shlex
         root = ROOT / "docs/platforms"

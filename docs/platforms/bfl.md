@@ -1,6 +1,12 @@
-# BFL models API: 14 endpoints with pricing and code examples
+# BFL models on SandBase · Pricing and examples
 
-Call 14 BFL models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Image models (12)](#image-models)
+- [Video models (2)](#video-models)
+- [Quick start](#quick-start)
+
+## Image models
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -15,8 +21,13 @@ Call 14 BFL models through SandBase with one API key: no separate account, one b
 | [`bfl/flux-3.1/fast/text-to-image`](../models/bfl/flux-3.1/fast/text-to-image.md) | FLUX 3.1 Fast by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K… | from $0.015 to $0.11 per run, depending on parameters |
 | [`bfl/flux-3.1/text-to-image`](../models/bfl/flux-3.1/text-to-image.md) | FLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K resolution… | from $0.03 to $0.28 per run, depending on parameters |
 | [`bfl/flux-3/edit`](../models/bfl/flux-3/edit.md) | FLUX 3 by Black Forest Labs edits up to 10 reference images from a text instruction, with strong prompt adherence and typography at 512px… | from $0.041 to $0.607 per run, depending on parameters |
-| [`bfl/flux-3/image-to-video`](../models/bfl/flux-3/image-to-video.md) | Flux 3 Image to Video by BFL animates a first-frame image into a 5 to 20 second clip from a text prompt, at 720p or 1080p in 7 aspect… | from $0.85 to $2.9 per run, depending on parameters |
 | [`bfl/flux-3/text-to-image`](../models/bfl/flux-3/text-to-image.md) | FLUX 3 by Black Forest Labs generates images from a text prompt, with strong prompt adherence and typography at 512px to 4K resolution… | from $0.041 to $0.607 per run, depending on parameters |
+
+## Video models
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`bfl/flux-3/image-to-video`](../models/bfl/flux-3/image-to-video.md) | Flux 3 Image to Video by BFL animates a first-frame image into a 5 to 20 second clip from a text prompt, at 720p or 1080p in 7 aspect… | from $0.85 to $2.9 per run, depending on parameters |
 | [`bfl/flux-3/text-to-video`](../models/bfl/flux-3/text-to-video.md) | Flux 3 by BFL - generate cinematic videos from text descriptions with AI. Create high-quality video content with natural motion, camera… | from $0.85 to $2.9 per run, depending on parameters |
 
 ## Quick start

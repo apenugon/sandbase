@@ -1,10 +1,21 @@
-# ClarityAI models API: 2 endpoints with pricing and code examples
+# ClarityAI models on SandBase · Pricing and examples
 
-Call 2 ClarityAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Image models (1)](#image-models)
+- [Video models (1)](#video-models)
+- [Quick start](#quick-start)
+
+## Image models
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`clarity-ai/clarity-upscaler`](../models/clarity-ai/clarity-upscaler.md) | Clarity Upscaler by ClarityAI - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.03 per call |
+
+## Video models
+
+| Endpoint | What it does | Price |
+|---|---|---|
 | [`clarityai/crystal-video-upscaler`](../models/clarityai/crystal-video-upscaler.md) | Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the upscaled result stays… | about $1.037 per call |
 
 ## Quick start

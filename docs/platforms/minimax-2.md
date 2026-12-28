@@ -1,6 +1,13 @@
-# MiniMax models API: 35 endpoints with pricing and code examples
+# MiniMax models on SandBase · Pricing and examples
 
-Call 35 MiniMax models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Image models (4)](#image-models)
+- [Video models (15)](#video-models)
+- [Audio models (16)](#audio-models)
+- [Quick start](#quick-start)
+
+## Image models
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -8,6 +15,11 @@ Call 35 MiniMax models through SandBase with one API key: no separate account, o
 | [`minimax/h3-image-highspeed`](../models/minimax/h3-image-highspeed.md) | MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt enhancement, aspect ratios… | from $0.039 to $0.13 per run, depending on parameters |
 | [`minimax/h3-image-highspeed/edit`](../models/minimax/h3-image-highspeed/edit.md) | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to 16 reference images… | from $0.051 to $0.142 per run, depending on parameters |
 | [`minimax/h3-image/edit`](../models/minimax/h3-image/edit.md) | MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following the instruction… | from $0.029 to $0.076 per run, depending on parameters |
+
+## Video models
+
+| Endpoint | What it does | Price |
+|---|---|---|
 | [`minimax/h3-max-turbo/image-to-video`](../models/minimax/h3-max-turbo/image-to-video.md) | MiniMax H3 Max Turbo, the fastest tier of the H3 family, animates a first frame (and optional last frame) into a 5-15 second video with… | from $0.125 to $1.2 per run, depending on parameters |
 | [`minimax/h3-max-turbo/text-to-video`](../models/minimax/h3-max-turbo/text-to-video.md) | MiniMax H3 Max Turbo, the fastest tier of the H3 family, turns a text prompt into a 5-15 second video with native audio. | from $0.125 to $1.2 per run, depending on parameters |
 | [`minimax/h3-max-turbo/video-extend`](../models/minimax/h3-max-turbo/video-extend.md) | MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing video with 1-15 seconds of new footage with native audio. | from $0.025 to $2.4 per run, depending on parameters |
@@ -23,6 +35,11 @@ Call 35 MiniMax models through SandBase with one API key: no separate account, o
 | [`minimax/hailuo/2.3/pro/text-to-video`](../models/minimax/hailuo/2.3/pro/text-to-video.md) | MiniMax Hailuo 2.3 Pro by MiniMax turns a text prompt into a 6-second 1080P video with realistic motion and strong prompt following. | $0.49 per call |
 | [`minimax/hailuo/2.3/standard/image-to-video`](../models/minimax/hailuo/2.3/standard/image-to-video.md) | MiniMax Hailuo 2.3 Standard by MiniMax animates a still image into a 6 or 10 second 768P video with realistic motion. | from $0.28 to $0.56 per run, depending on parameters |
 | [`minimax/hailuo/2.3/standard/text-to-video`](../models/minimax/hailuo/2.3/standard/text-to-video.md) | MiniMax Hailuo 2.3 Standard by MiniMax turns a text prompt into a 6 or 10 second 768P video with realistic motion. | from $0.28 to $0.56 per run, depending on parameters |
+
+## Audio models
+
+| Endpoint | What it does | Price |
+|---|---|---|
 | [`minimax/minimax-music`](../models/minimax/minimax-music.md) | MiniMax Music 01 generates a full song with vocals and accompaniment from your lyrics, following the style and voice of a reference song… | $0.035 per run |
 | [`minimax/music/2.5`](../models/minimax/music/2.5.md) | MiniMax Music 2.5 composes a full song with vocals and accompaniment from a style prompt and lyrics, or an instrumental track without… | $0.15 per run |
 | [`minimax/music/2.6`](../models/minimax/music/2.6.md) | MiniMax Music 2.6 by MiniMax composes a full song with vocals and accompaniment from a style prompt and lyrics, or an instrumental track… | $0.15 per run |

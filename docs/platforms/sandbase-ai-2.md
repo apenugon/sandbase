@@ -1,6 +1,12 @@
-# SandBase AI models API: 17 endpoints with pricing and code examples
+# SandBase AI models on SandBase · Pricing and examples
 
-Call 17 SandBase AI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Audio models (16)](#audio-models)
+- [Video models (1)](#video-models)
+- [Quick start](#quick-start)
+
+## Audio models
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -19,8 +25,13 @@ Call 17 SandBase AI models through SandBase with one API key: no separate accoun
 | [`sandbase-ai/mmaudio-v2/text-to-audio`](../models/sandbase-ai/mmaudio-v2/text-to-audio.md) | MMAudio V2 generates sound effects and ambient audio from a text prompt, up to 30 seconds long. A negative prompt steers the result away… | from $0.001 to $0.03 per run, depending on parameters |
 | [`sandbase-ai/speech-to-text`](../models/sandbase-ai/speech-to-text.md) | Transcribes long audio recordings with the NVIDIA Canary speech recognition model. It returns the transcript with built-in punctuation and… | about $0.048 per call |
 | [`sandbase-ai/speech-to-text/turbo`](../models/sandbase-ai/speech-to-text/turbo.md) | A faster variant of the NVIDIA Canary speech-to-text model for long recordings. It returns the transcript with built-in punctuation and… | about $0.048 per call |
-| [`sandbase-ai/video-upscaler`](../models/sandbase-ai/video-upscaler.md) | Video Upscaler by SandBase AI enlarges an input video by a scale factor from 1× to 8× (default 2×) and returns the higher-resolution clip. | about $0.249 per call |
 | [`sandbase-ai/zonos-2`](../models/sandbase-ai/zonos-2.md) | Zonos 2 by Zyphra clones a voice from a short reference clip and speaks new text in that voice across many languages, with a switch… | about $0.01 per call |
+
+## Video models
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`sandbase-ai/video-upscaler`](../models/sandbase-ai/video-upscaler.md) | Video Upscaler by SandBase AI enlarges an input video by a scale factor from 1× to 8× (default 2×) and returns the higher-resolution clip. | about $0.249 per call |
 
 ## Quick start
 

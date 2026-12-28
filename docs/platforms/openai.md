@@ -1,6 +1,17 @@
-# OpenAI models API: 37 endpoints with pricing and code examples
+# OpenAI models and data APIs on SandBase · Pricing and examples
 
-Call 37 OpenAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+36 models · 1 data API
+
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Language models (24)](#language-models)
+- [Image models (10)](#image-models)
+- [Data APIs (1)](#data-apis)
+- [Embedding models (1)](#embedding-models)
+- [Audio models (1)](#audio-models)
+- [Quick start](#quick-start)
+
+## Language models
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -27,6 +38,12 @@ Call 37 OpenAI models through SandBase with one API key: no separate account, on
 | [`openai/gpt-6.2-sol`](../models/openai/gpt-6.2-sol.md) | GPT-6.2 Sol is OpenAI's upgrade to GPT-6.1 Sol, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series, with text, image and… | $2 input / $10 output per 1M tokens |
 | [`openai/gpt-6.2-sol-pro`](../models/openai/gpt-6.2-sol-pro.md) | GPT-6.2 Sol Pro is the same GPT-6.2 Sol model served in OpenAI's pro reasoning mode rather than as different weights. Pro mode spends more… | $2 input / $10 output per 1M tokens |
 | [`openai/gpt-6.3-astra`](../models/openai/gpt-6.3-astra.md) | GPT-6.3 Astra is the flagship model of OpenAI's GPT-6.3 series, built for the most demanding work, with text, image, file and audio input… | $8 input / $40 output per 1M tokens |
+| [`openai/gpt-oss-120b`](../models/openai/gpt-oss-120b.md) | gpt-oss-120b is OpenAI's largest open-weight reasoning model, released in August 2025 under the Apache 2.0 license: a 117B-parameter… | $0.039 input / $0.18 output per 1M tokens |
+
+## Image models
+
+| Endpoint | What it does | Price |
+|---|---|---|
 | [`openai/gpt-image-2`](../models/openai/gpt-image-2.md) | GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images. | from $0.01 to $0.72 per run, depending on parameters |
 | [`openai/gpt-image-2.5-flare`](../models/openai/gpt-image-2.5-flare.md) | GPT Image 2.5 Flare is optimized for fast, high-quality image generation for everyday creative workflows. | from $0.01 to $1 per run, depending on parameters |
 | [`openai/gpt-image-2.5-flare/edit`](../models/openai/gpt-image-2.5-flare/edit.md) | GPT Image 2.5 Flare Edit is optimized for fast, high-quality image editing and multi-image composition. | from $0.025 to $1.015 per run, depending on parameters |
@@ -37,9 +54,23 @@ Call 37 OpenAI models through SandBase with one API key: no separate account, on
 | [`openai/gpt-image-2.6-sunburst`](../models/openai/gpt-image-2.6-sunburst.md) | GPT Image 2.6 Sunburst prioritizes detail and precision for complex image generation workflows. | from $0.01 to $0.27 per run, depending on parameters |
 | [`openai/gpt-image-2.6-sunburst/edit`](../models/openai/gpt-image-2.6-sunburst/edit.md) | GPT Image 2.6 Sunburst Edit prioritizes precision and consistency across successive edits for complex image editing workflows. | from $0.025 to $0.285 per run, depending on parameters |
 | [`openai/gpt-image-2/edit`](../models/openai/gpt-image-2/edit.md) | GPT Image 2 Editing supports image editing and multi-image synthesis with high-quality results. | from $0.02 to $0.73 per run, depending on parameters |
-| [`openai/gpt-oss-120b`](../models/openai/gpt-oss-120b.md) | gpt-oss-120b is OpenAI's largest open-weight reasoning model, released in August 2025 under the Apache 2.0 license: a 117B-parameter… | $0.039 input / $0.18 output per 1M tokens |
+
+## Data APIs
+
+| Endpoint | What it does | Price |
+|---|---|---|
 | [`openai/moderations`](../models/openai/moderations.md) | Classifies text and images for potentially harmful content with OpenAI's omni-moderation model. Returns a flag, per-category results and… | free |
+
+## Embedding models
+
+| Endpoint | What it does | Price |
+|---|---|---|
 | [`openai/text-embedding-3-large`](../models/openai/text-embedding-3-large.md) | OpenAI text-embedding-3-large creates embeddings for semantic search, retrieval, clustering, and classification. | $0.13 per 1M input tokens |
+
+## Audio models
+
+| Endpoint | What it does | Price |
+|---|---|---|
 | [`openai/wizper`](../models/openai/wizper.md) | Wizper is a fast Whisper v3 speech-to-text model. It transcribes audio or video in about 100 languages, or translates the speech into… | $0.006 per call |
 
 ## Quick start
