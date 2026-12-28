@@ -6,6 +6,16 @@
 
 搜索[免费大模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=免费大模型)时，运行 `python3 examples/python/import_catalog.py --search "免费大模型"`。只显示以 `:free` 结尾的语言模型。单独搜索 `free` 也会匹配付费项目的描述。数据接口的共享额度请用 `free API` 查询。
 
+## 在目录中复用 CLI 搜索命令
+
+将 `sandbase search "网页搜索" -t api -l 3` 粘贴到[网页目录](https://sandbaseai.github.io/cli/zh/catalog/)，或在仓库根目录运行下面的命令。
+
+```sh
+python3 examples/python/import_catalog.py --search 'sandbase search "网页搜索" -t api -l 3'
+```
+
+目录只解析文本，不执行命令。使用 `search` 或 `discover`，多词查询请加引号。关键词后可依次加 `-t`（api、llm、embedding）和 `-l`（1 到 100）。网页按条数显示首批结果。目录快照的排序可能与实时搜索不同。
+
 ## 从中文关键词找到 API
 
 在包含 `catalog/` 和 `examples/` 的仓库根目录打开终端。以下命令使用 Python 3.9 或更新版本，只读取本地文件，无需安装 SDK 或提供密钥。

@@ -302,14 +302,28 @@ def main():
     ap.add_argument("--type")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
-    ap.add_argument("--search", help="paste a sandbase inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Chinese task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Chinese task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect an exact catalog ID (exa/search) or SandBase CLI pricing link")
     ap.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
-    ap.add_argument("--limit", type=int, default=20)
+    ap.add_argument("--limit", type=int, help="maximum rows to display (default 20)")
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
 
+    prefix = re.match(r"^(?:sandbase|npx -y @sandbaseai/cli@latest)[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
+    if prefix:
+        command = a.search.strip()[prefix.end():]
+        match = re.fullmatch(r"""^(?:(?:-q|--query)[ \t]+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+))(?:[ \t]+(?:-t|--type)[ \t]+(api|llm|embedding))?(?:[ \t]+(?:-l|--limit)[ \t]+([1-9][0-9]?|100))?(?:[ \t]+(?:-j|--json))?$""", command)
+        query = (next((v for v in match.groups()[:3] if v), "") if match else "").strip()
+        if not query or query.startswith("-") or "://" in query:
+            ap.error('Paste just the keywords or use sandbase search "web search" -t api.')
+        kind, limit = match.group(4, 5)
+        if kind and a.type and kind != a.type:
+            ap.error("--type conflicts with the pasted search command.")
+        a.type = kind or a.type
+        if limit and a.limit is None:
+            a.limit = int(limit)
+        a.search = query
     if a.search:
         a.search = inspection_query(a.search)
     if a.search and "://" in a.search:
@@ -343,6 +357,8 @@ def main():
             a.show = ids[0]
     if a.json and not a.show:
         ap.error("--json requires --show, e.g. --show exa/search --json")
+    if a.limit is None:
+        a.limit = 20
     if a.limit < 1:
         ap.error("--limit must be positive")
     if a.free_only and a.show and not a.show.endswith(":free"):

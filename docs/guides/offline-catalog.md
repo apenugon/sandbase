@@ -46,6 +46,16 @@ python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/c
 
 To find [free LLMs](https://sandbaseai.github.io/cli/catalog/#filters=q=free+LLMs), run `python3 examples/python/import_catalog.py --search "free LLMs"`. This returns only language model IDs ending in `:free`. Searching for `free` alone also matches descriptions of paid services. Use `free API` for data APIs with a shared allowance.
 
+## Reuse a CLI search in the catalog
+
+Paste `sandbase search "web search" -t api -l 3` into the [browser catalog](https://sandbaseai.github.io/cli/catalog/) or run this from the repository root.
+
+```sh
+python3 examples/python/import_catalog.py --search 'sandbase search "web search" -t api -l 3'
+```
+
+The catalog reads the text without executing it. Use `search` or `discover`, quote multiword queries and optionally append `-t` (api, llm or embedding) followed by `-l` (1–100). The browser uses the limit for the first page. Snapshot rankings can differ from live search.
+
 ## Repeat a shared search offline
 
 Open **Create filter link** in the [browser catalog](https://sandbaseai.github.io/cli/catalog/) and copy the offline search command. Run it from the repository root.
