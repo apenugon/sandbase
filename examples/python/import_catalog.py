@@ -35,7 +35,14 @@ PLATFORMS = {
 }
 
 IMAGE_LOOKUPS = {"bing/reverse-image", "google/lens", "alibaba-com/image-search", "channel3/image-search"}
+LLM_CAPABILITIES = {
+    "推理": "reasoning", "推理模型": "reasoning", "深度推理": "reasoning",
+    "视觉": "vision", "视觉模型": "vision", "图片理解": "vision",
+    "函数调用": "function_calling", "工具调用": "function_calling",
+    "结构化输出": "structured_output", "音频输入": "audio_input",
+}
 TASK_ALIASES = {
+    **LLM_CAPABILITIES,
     "以图搜图": "reverse-image-search",
     "反向搜图": "reverse-image-search",
     "反向图片搜索": "reverse-image-search",
@@ -87,7 +94,7 @@ TASK_ALIASES = {
     "music generation": "text-to-music",
 }
 
-TASK_TYPES = {"图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
+TASK_TYPES = {**dict.fromkeys(LLM_CAPABILITIES, "llm"), "图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
               "background removal": "image", "remove background": "image", "image upscaling": "image", "upscale image": "image", "video upscaling": "video", "upscale video": "video"}
 
 
@@ -493,6 +500,9 @@ def main():
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
+    capabilities = {LLM_CAPABILITIES[word] for word in words if word in LLM_CAPABILITIES}
+    if capabilities:
+        rows = [row for row in rows if capabilities.issubset(row["tags"])]
     if free_llm:
         required_types.add("llm")
     if quota_api:
