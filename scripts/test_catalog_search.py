@@ -345,14 +345,18 @@ class CatalogSearchTest(unittest.TestCase):
         data["models"][1].update(name="demo/chat:free", type="llm")
         path.write_text(json.dumps(data))
         for query in ("免费模型", "免费", "免费模型 demo", "free models", ":free",
-                      "demo/chat:free", "免费聊天", "免费对话模型", "免费 聊天", "free chat", "demo free models"):
+                      "demo/chat:free", "免费聊天", "免费对话模型", "免费 聊天", "free chat", "demo free models",
+                      "free llm", "Free LLMs", "免费大模型", "免费 大模型", "免费语言模型", "免费LLM", "demo free LLMs", "free chat models", "free language model"):
             result = self.invoke("--search", query)
             self.assertEqual(result.returncode, 0)
             self.assertIn("demo/chat:free ", result.stdout)
             self.assertNotIn("preview", result.stdout)
             self.assertIn("eligibility", result.stderr)
         self.assertIn("--free-only", self.invoke("--search", "免费文生图").stderr)
-        self.assertIn("preview", self.invoke("--search", "free").stdout)
+        literal = self.invoke("--search", "free")
+        self.assertIn("preview", literal.stdout)
+        self.assertIn("may be paid", literal.stderr)
+        self.assertIn("0 of 2", self.invoke("--search", "free llm", "--type", "api").stdout)
         api = self.invoke("--free-only", "--type", "api")
         self.assertIn("0 of 2", api.stdout)
         self.assertIn("free_api_quota.remaining", api.stderr)
