@@ -253,7 +253,7 @@ def unit_price(row, unit):
 def inspection_query(text):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = text.strip()
-    command = re.fullmatch(r"(?:sandbase|npx -y @sandbaseai/cli@latest)[ \t]+inspect[ \t]+(?:--name[ \t]+)?(\S+)(?:[ \t]+(?:--json|-j))?", value)
+    command = re.fullmatch(r"(?:sandbase|npx (?:--registry=https://registry\.npmjs\.org )?-y @sandbaseai/cli@latest)[ \t]+inspect[ \t]+(?:--name[ \t]+)?(\S+)(?:[ \t]+(?:--json|-j))?", value)
     link = re.fullmatch(r"https://sandbaseai\.github\.io/cli/(?:zh/)?(?:api-quota/)?\?(?:client=[\w-]+&)?model=([^&#]+)(?:#inspect)?", value)
     if not command and not link:
         return text
@@ -359,20 +359,20 @@ def main():
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
 
-    prefix = re.match(r"^(?:sandbase|npx -y @sandbaseai/cli@latest)[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
+    prefix = re.match(r"^(?:sandbase|npx (?:--registry=https://registry\.npmjs\.org )?-y @sandbaseai/cli@latest)[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]
-        match = re.fullmatch(r"""^(?:(?:-q|--query)[ \t]+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+))(?:[ \t]+(?:-t|--type)[ \t]+(api|llm|embedding))?(?:[ \t]+(?:-l|--limit)[ \t]+([1-9][0-9]?|100))?(?:[ \t]+(?:-j|--json))?$""", command)
+        match = re.fullmatch(r"""^(?:(?:-q|--query)[ \t]+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+))(?:[ \t]+(?:-t|--type)[ \t]+(api|llm|embedding))?(?:[ \t]+--vendor[ \t]+([a-zA-Z0-9][a-zA-Z0-9._-]*))?(?:[ \t]+(?:-l|--limit)[ \t]+([1-9][0-9]?|100))?(?:[ \t]+(?:-j|--json))?$""", command)
         query = (next((v for v in match.groups()[:3] if v), "") if match else "").strip()
         if not query or query.startswith("-") or "://" in query:
             ap.error('Paste just the keywords or use sandbase search "web search" -t api.')
-        kind, limit = match.group(4, 5)
+        kind, vendor, limit = match.group(4, 5, 6)
         if kind and a.type and kind != a.type:
             ap.error("--type conflicts with the pasted search command.")
         a.type = kind or a.type
         if limit and a.limit is None:
             a.limit = int(limit)
-        a.search = query
+        a.search = f"{query} vendor:{vendor}" if vendor else query
     if a.search:
         a.search = inspection_query(a.search)
     if a.search and "://" in a.search:
@@ -485,6 +485,9 @@ def main():
     words = a.search.casefold().split() if a.search is not None else []
     if a.search is not None and not words:
         ap.error("--search needs at least one word")
+    vendor_slug = re.fullmatch(r"vendor:([a-z0-9][a-z0-9._-]*)", words[-1]) if words else None
+    if vendor_slug:
+        words.pop()
     # A shared API allowance is independent of :free model IDs.
     quota_api = False
     for i, token in enumerate(words):
@@ -545,6 +548,8 @@ def main():
     subset = remote_free_index() if free_only and a.remote else None
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
+    if vendor_slug:
+        rows = [row for row in rows if row["name"].casefold().startswith(vendor_slug[1] + "/")]
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
     capabilities = {LLM_CAPABILITIES[word] for word in words if word in LLM_CAPABILITIES}
     if capabilities:
