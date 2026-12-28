@@ -1,6 +1,8 @@
 # sandbase (Python)
 
-Standard library only, Python 3.9+. From a new directory, download just the SDK and install it in an isolated environment on macOS or Linux. If you already have a full checkout, start at the virtual environment step from the repository root.
+Python 3.9+ with the standard library. If pip cannot download build dependencies, [run the SDK without pip](#run-without-pip).
+
+From a new directory, download just the SDK and install it in an isolated environment on macOS or Linux. If you already have a full checkout, start at the virtual environment step from the repository root.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/sandbaseai/sandbase.git
@@ -42,6 +44,30 @@ Windows PowerShell:
 ```
 
 This check needs no API key. Continue with authentication only after it succeeds.
+
+## Run without pip
+
+If installation stalls at `Installing build dependencies` or reports `No matching distribution found for setuptools`, you can use the SDK source directly. Start in your repository root or extract the [SandBase ZIP](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip) and open a terminal in `sandbase-main`.
+
+On macOS or Linux, run these commands without network access or an API key.
+
+```bash
+cd sdk/python
+python3 -S -c "from sandbase import SandBase; print(SandBase.__name__)"
+python3 -S -m unittest discover -s tests
+```
+
+On Windows, use PowerShell with the Python launcher.
+
+```powershell
+cd sdk/python
+py -3 -S -c "from sandbase import SandBase; print(SandBase.__name__)"
+py -3 -S -m unittest discover -s tests
+```
+
+Expect `SandBase` and a test summary ending in `OK`. The `-S` flag skips site packages. Save a Python SDK example as `example.py` in `sdk/python` and check its syntax with `python3 -m py_compile example.py` or `py -3 -m py_compile example.py`. Keep the file beside the `sandbase` package. This method leaves other projects unchanged. Live requests require network access and may use credits.
+
+## Set your API key
 
 In Windows PowerShell, [set and verify the key at a masked prompt](https://sandbaseai.github.io/cli/api-key/#powershell). Keep this terminal open for the examples below.
 

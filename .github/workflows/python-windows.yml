@@ -14,6 +14,13 @@ jobs:
         with:
           sparse-checkout: sdk/python
           persist-credentials: false
+      - name: Check Python SDK without installed packages
+        working-directory: sdk/python
+        shell: pwsh
+        run: |
+          py -3 -S -c "from sandbase import SandBase; assert SandBase.__name__ == 'SandBase'"
+          if ($LASTEXITCODE) { throw 'Source import failed' }
+          py -3 -S -m unittest discover -s tests
       - name: Install from the PowerShell guide and check the installed module
         shell: pwsh
         run: |
