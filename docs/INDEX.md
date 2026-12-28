@@ -67,11 +67,15 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 [Search all embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding&sort=input) · [Text embedding examples](https://sandbaseai.github.io/cli/search/#embeddings) · [文本向量示例](https://sandbaseai.github.io/cli/zh/search/#embeddings)
 
+[Rank documents with embeddings](guides/semantic-search.md) · [用文本向量做语义检索](guides/semantic-search.zh-CN.md)
+
 - [`alibaba/text-embedding-v4` to `openai/text-embedding-3-large`](browse/embedding-1.md) (2)
 
 ## image
 
 [Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
+
+[Choose an image or video model](guides/media-selection.md) · [选择图片或视频模型](guides/media-selection.zh-CN.md)
 
 - [`alibaba/qwen-image-2` to `midjourney/midjourney-v8.1`](browse/image-1.md) (150)
 - [`midjourney/midjourney-v8.1/edit` to `z-image/turbo`](browse/image-2.md) (101)
@@ -80,11 +84,15 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 [Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
 
+[Test a free DeepSeek chat request](guides/free-chat.md) · [测试 DeepSeek 免费聊天请求](guides/free-chat.zh-CN.md)
+
 - [`alibaba/qwen3-32b` to `z-ai/glm-5.5`](browse/llm-1.md) (130)
 
 ## video
 
 [Search all video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=video&sort=call)
+
+[Choose an image or video model](guides/media-selection.md) · [选择图片或视频模型](guides/media-selection.zh-CN.md)
 
 - [`alibaba/flashvsr` to `kwaivgi/kling-video/o3/standard/reference-to-video`](browse/video-1.md) (150)
 - [`kwaivgi/kling-video/o3/standard/text-to-video` to `vidu/q3/image-to-video/turbo`](browse/video-2.md) (150)

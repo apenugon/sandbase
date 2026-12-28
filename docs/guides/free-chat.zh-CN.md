@@ -1,6 +1,6 @@
 # 用 Python 检查 DeepSeek 免费模型的聊天请求
 
-[English](free-chat.md)
+[English](free-chat.md) · [语言模型](../INDEX.md#llm)
 
 [在浏览器中查找 DeepSeek 免费聊天模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=deepseek&type=llm&free=1)，无需安装或登录。复制完整的模型 ID，保留 `:free` 后缀。去掉后缀可能会选中收费型号。
 

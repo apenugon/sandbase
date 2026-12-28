@@ -1,6 +1,6 @@
 # 用文本向量做文档语义检索
 
-[English](semantic-search.md) · [项目首页](../../README.zh-CN.md)
+[English](semantic-search.md) · [项目首页](../../README.zh-CN.md) · [向量模型](../INDEX.md#embedding)
 
 用户问“怎么装”，文档标题可能是“快速开始”。向量检索可以在没有相同关键词时找出相关段落。先离线验证排序，再决定是否调用模型。
 

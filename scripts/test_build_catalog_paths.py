@@ -507,6 +507,16 @@ class BrowseIndexTest(unittest.TestCase):
                     if kind == "api":
                         self.assertIn(guide, summary)
                 self.assertIn("Snapshot prices in USD", text)
+                tutorial = {"embedding": "semantic-search", "llm": "free-chat",
+                            "image": "media-selection", "video": "media-selection"}.get(kind)
+                if tutorial:
+                    section = summary.split(f"## {kind}\n", 1)[1].split("\n## ", 1)[0]
+                    for suffix in (".md", ".zh-CN.md"):
+                        target = f"guides/{tutorial}{suffix}"
+                        self.assertIn(f"]({target})", section)
+                        self.assertIn(f"](../{target})", text)
+                        body = (ROOT / "docs" / target).read_text(encoding="utf-8")
+                        self.assertIn(f"](../INDEX.md#{kind})", body)
                 if kind == "embedding":
                     for prefix in ("", "zh/"):
                         guide = f"https://sandbaseai.github.io/cli/{prefix}search/#embeddings"

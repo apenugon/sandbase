@@ -1,6 +1,6 @@
 # Build semantic document search with text embeddings
 
-[简体中文](semantic-search.zh-CN.md) · [Project home](../../README.md)
+[简体中文](semantic-search.zh-CN.md) · [Project home](../../README.md) · [Embedding models](../INDEX.md#embedding)
 
 A user might ask “How do I install it?” when the right section is called “Quick start”. Embeddings can help retrieve related passages even without matching words. Test the ranking logic locally before spending credits.
 
