@@ -5,7 +5,7 @@ No dependencies beyond the standard library. Go 1.21+.
 In a new project, run `go mod init example.com/my-sandbase-app` first.
 
 ```bash
-go get github.com/sandbaseai/sandbase/sdk/go@v0.2.0
+go get github.com/sandbaseai/sandbase/sdk/go@v0.2.1
 ```
 
 Upgrading from v0.1.0? Use keyed `sandbase.Error` literals. HTTP error messages and JSON now omit the raw body. See [error handling](#diagnose-an-http-failure) for the new fields. A run with status `timeout` now returns an error.
