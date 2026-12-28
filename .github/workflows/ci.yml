@@ -22,11 +22,9 @@ jobs:
         with:
           node-version: "22"
       - name: Go
-        working-directory: sdk/go
-        run: go vet ./... && go test ./...
+        run: go -C sdk/go vet ./... && go -C sdk/go test ./...
       - name: Build and test JavaScript without npm
-        working-directory: sdk/typescript
-        run: node build-offline.mjs && node --test test/client.test.mjs
+        run: node sdk/typescript/build-offline.mjs && node --test sdk/typescript/test/client.test.mjs
       - name: TypeScript
         working-directory: sdk/typescript
         run: npm ci --ignore-scripts --no-audit --no-fund && npm test
@@ -50,11 +48,12 @@ jobs:
         working-directory: sdk/python
         run: |
           python -S -c "from sandbase import SandBase; assert SandBase.__name__ == 'SandBase'"
-          python -S -m unittest discover -s tests
+      - name: Test Python source from the repository root
+        run: python -S -m unittest discover -s sdk/python/tests
       - name: Install package
         run: python -m pip install ./sdk/python
-      - name: Unit tests
-        run: python -m unittest discover -s sdk/python/tests -v
+      - name: Test the installed Python package in isolation
+        run: python -I -m unittest discover -s sdk/python/tests -v
       - name: Catalog path tests
         run: python -m unittest discover -s scripts -p "test_*.py" -v
       - name: Installed package smoke check

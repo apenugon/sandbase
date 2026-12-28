@@ -7,7 +7,9 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# CI uses python -I after installation. Keep the checkout off that import path.
+if not sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sandbase import SandBase, SandBaseError, _last_assistant_text
 
 

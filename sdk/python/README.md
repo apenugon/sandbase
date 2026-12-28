@@ -145,11 +145,13 @@ See [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart) for w
 
 The constructor `timeout` is the timeout for each HTTP request in seconds. `wait(..., timeout=900)` separately bounds polling between requests, not an in-flight request. A timeout does not cancel server-side work: check run history and resume the existing run rather than submitting it again.
 
-Run the offline regression suite from the repository root:
+From the repository root, test the source without pip or an API key:
 
 ```sh
-python -m unittest discover -s sdk/python/tests -v
+python3 -S -m unittest discover -s sdk/python/tests -v
 ```
+
+In PowerShell use `py -3` in place of `python3`. To check a package installed in your virtual environment, run `python -I -m unittest discover -s sdk/python/tests -v` with that environment active. Isolated mode keeps the repository source off the import path.
 
 ## Diagnose an HTTP failure
 
