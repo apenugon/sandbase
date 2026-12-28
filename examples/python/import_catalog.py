@@ -501,6 +501,11 @@ def main():
         if limit and a.limit is None:
             a.limit = int(limit)
         a.search = f"{query} vendor:{vendor}".strip() if vendor else (query or None)
+    for value in (a.search, a.show):
+        if value and re.match(r"https://sandbaseai\.github\.io/cli/(?:zh/)?text-cost/", value.strip()):
+            fragment = urllib.parse.urlsplit(value.strip()).fragment
+            if any(urllib.parse.unquote(field.partition("=")[0]) == "compare" for field in fragment.split("&")):
+                ap.error('This link compares models. Pass the full quoted link to python3 examples/python/estimate_text.py "LINK".')
     if a.search:
         a.search = inspection_query(a.search)
     if a.search and "://" in a.search:

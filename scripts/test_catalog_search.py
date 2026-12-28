@@ -224,7 +224,11 @@ class CatalogSearchTest(unittest.TestCase):
         base = "https://sandbaseai.github.io/cli/text-cost/?model=exa%2Fsearch&input=1000&output=0"
         for suffix in ("#compare", "#filter=exa&compare", "&model=demo/chat", "&input=2"):
             for option in ("--show", "--search"):
-                self.assertEqual(self.invoke(option, base + suffix).returncode, 2)
+                result = self.invoke(option, base + suffix)
+                self.assertEqual(result.returncode, 2)
+                if "compare" in suffix:
+                    self.assertIn("examples/python/estimate_text.py", result.stderr)
+                    self.assertNotIn(base, result.stderr)
 
     def test_reject_non_model_links(self):
         base = "https://github.com/sandbaseai/sandbase/blob/main/docs/models/"
