@@ -147,6 +147,8 @@ The script uses `catalog/text-prices.json`. Input length selects the tier for th
 ```sh
 python3 examples/python/import_catalog.py --search web-search --type api --price-sort call --limit 5
 python3 examples/python/import_catalog.py --type llm --price-sort output --limit 5
+# Compare embedding models by input token price
+python3 examples/python/import_catalog.py --type embedding --price-sort input
 ```
 
 Use `call` for USD per call, or `input` or `output` for USD per million tokens in that direction. Sorting runs before `--limit` and keeps the original order for ties. Rows missing that unit price are excluded. Examples, estimates and account quotas do not affect the order. Output price alone cannot predict total request cost.

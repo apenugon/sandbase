@@ -129,6 +129,8 @@ python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1
 ```sh
 python3 examples/python/import_catalog.py --search web-search --type api --price-sort call --limit 5
 python3 examples/python/import_catalog.py --type llm --price-sort output --limit 5
+# 向量模型按输入 token 计费
+python3 examples/python/import_catalog.py --type embedding --price-sort input
 ```
 
 用 `call` 比较每次调用单价，用 `input` 或 `output` 比较每百万输入或输出 token 的单价。先按单价升序排列，再应用 `--limit`。单价相同时保留原有顺序。缺少所选单价的记录会被排除，示例价格、参考估算和账户配额不参与排序。只比较输出价格无法确定整次请求的费用。

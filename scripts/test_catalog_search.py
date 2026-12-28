@@ -149,6 +149,18 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(self.invoke("--search", base + "type=api", "--type", "llm").returncode, 2)
         self.assertEqual(self.invoke("--search", "https://example.org/cli/catalog/#filters=q=x").returncode, 2)
 
+    def test_embedding_input_only(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for row, kind in zip(data["models"], ("embedding", "llm")):
+            row.update(type=kind, price={"usd_per_million_tokens": {"input": 1, "output": 0}})
+        path.write_text(json.dumps(data))
+        self.assertIn("demo/tool", self.invoke("--price-sort", "input").stdout)
+        out = self.invoke("--price-sort", "output").stdout
+        self.assertIn("exa/search", out)
+        self.assertNotIn("demo/tool", out)
+        self.assertIn("--price-sort input", self.invoke("--type", "embedding", "--price-sort", "output").stderr)
+
     def test_price_order_keeps_units_separate_and_preserves_zero_and_ties(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

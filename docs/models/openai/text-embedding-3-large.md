@@ -4,13 +4,13 @@
 
 [Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#embedding) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Ftext-embedding-3-large#inspect)
 
-**Price:** $0.13 input / $0 output per 1M tokens · **Modes:** sync
+**Price:** $0.13 per 1M input tokens · **Modes:** sync
 
 OpenAI text-embedding-3-large creates embeddings for semantic search, retrieval, clustering, and classification.
 
 ## Pricing
 
-- Input **$0.13** / output **$0** per 1M tokens (USD)
+- **$0.13** per 1M input tokens (USD). Only input tokens are billed.
 
 ## Call it
 
