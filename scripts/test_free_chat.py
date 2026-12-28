@@ -15,6 +15,23 @@ import check_free_chat as chat
 
 
 class FreeChatTests(unittest.TestCase):
+    def test_only_explicit_send_can_call_the_service(self):
+        with patch.dict(os.environ, {"SANDBASE_API_KEY": "mock-secret"}), patch.object(chat, "check") as check:
+            for args in (["--se"], ["--sen"], ["--key", "mock-secret"], ["--model", "mock-secret"],
+                         ["--send=mock-secret"], ["--send", "--check-key"]):
+                with self.subTest(args=args), patch.object(sys, "argv", [chat.__file__, *args]), \
+                        patch("sys.stderr", new_callable=io.StringIO) as error:
+                    with self.assertRaises(SystemExit) as stopped:
+                        chat.main()
+                    self.assertEqual(stopped.exception.code, 2)
+                    self.assertNotIn("mock-secret", error.getvalue())
+                    self.assertIn("No request sent", error.getvalue())
+                    check.assert_not_called()
+            check.return_value = {"result": "verified"}
+            with patch.object(sys, "argv", [chat.__file__, "--send"]), patch("sys.stdout", new_callable=io.StringIO):
+                self.assertEqual(chat.main(), 0)
+            check.assert_called_once_with(chat.MODELS[0], False, "mock-secret")
+
     def test_retry_timing_is_normalized_without_leaking_headers(self):
         self.assertEqual(self.probe(429, b"", retry="60")["retry_after_seconds"], 60)
         report = self.probe(503, b"", retry="Wed, 21 Oct 2015 07:28:00 GMT")
