@@ -37,6 +37,17 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("wechat-channels/v2/video-detail", result.stdout)
             self.assertNotIn("exa/search", result.stdout)
 
+    def test_chinese_image_search(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0]["name"] = "bing/reverse-image"
+        data["models"][1]["name"] = "google/lens"
+        path.write_text(json.dumps(data))
+        for term, expected in [("必应 以图搜图", "bing/reverse-image"), ("谷歌识图", "google/lens")]:
+            result = self.invoke("--search", term)
+            self.assertIn(expected, result.stdout)
+            self.assertIn("1 of 2", result.stdout)
+
     def test_exa_is_not_exact(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

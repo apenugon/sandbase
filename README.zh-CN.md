@@ -45,6 +45,8 @@
 
 试试[免费聊天模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=llm&free=1)或[网页搜索 API](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=web-search&type=api)。调整条件后，展开「生成筛选链接」即可分享。
 
+也可以把搜索词换成 [必应以图搜图](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E5%BF%85%E5%BA%94%E4%BB%A5%E5%9B%BE%E6%90%9C%E5%9B%BE)、[谷歌识图](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%B0%B7%E6%AD%8C%E8%AF%86%E5%9B%BE)、[公众号文章搜索](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0%E6%90%9C%E7%B4%A2)、[视频号账号搜索](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E9%A2%91%E5%8F%B7%E8%B4%A6%E5%8F%B7%E6%90%9C%E7%B4%A2)、[视频号评论](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E9%A2%91%E5%8F%B7%E8%AF%84%E8%AE%BA)。点击链接可在线查看，离线查询可用 `--search "视频号评论"`。
+
 首次使用可下载 [SandBase ZIP](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip)，解压后在 `sandbase-main` 文件夹打开终端。已有本地仓库可跳过下载。
 
 在仓库根目录用 Python 3.9 或更高版本运行以下命令。第一条查找 Exa 的网页搜索 API，第二条查看 exa/search 的参数与价格。两条命令都只读本地文件，无需联网，也不会产生费用。
