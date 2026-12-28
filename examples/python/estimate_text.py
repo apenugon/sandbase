@@ -48,7 +48,9 @@ def parse_link(link):
         raise ValueError
 
     def fields(value, allowed):
-        pairs = parse_qsl(value, keep_blank_values=True, max_num_fields=len(allowed))
+        if re.search(r"%(?![0-9A-Fa-f]{2})", value):
+            raise ValueError
+        pairs = parse_qsl(value, keep_blank_values=True, max_num_fields=len(allowed), errors="strict")
         if len(dict(pairs)) != len(pairs) or any(key not in allowed for key, _ in pairs):
             raise ValueError
         return dict(pairs)
@@ -89,7 +91,7 @@ def main():
         try:
             args.model, args.compare, args.input, args.output, stamp = parse_link(args.model)
         except ValueError:
-            parser.error("Use a quoted SandBase calculator link with valid input and output counts.")
+            parser.error("Copy the full calculator link in quotes. Include input and output once each, use whole token counts and remove duplicate filters.")
     counts = (args.model, args.input, args.output)
     if args.list is not None:
         if args.compare is not None or any(value is not None for value in counts):
