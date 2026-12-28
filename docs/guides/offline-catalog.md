@@ -13,7 +13,7 @@ python3 examples/python/import_catalog.py --show exa/search
 You can also pass a `sandbase inspect` command, the catalog’s **Inspect with CLI** link, or the inspection command from the [free API quota guide](https://sandbaseai.github.io/cli/api-quota/?model=baidu%2Fsearch) to `--search` or `--show`. The script extracts the ID, including any `:free` suffix. Quote the example so the shell passes it as one argument.
 
 ```sh
-python3 examples/python/import_catalog.py --search 'sandbase inspect exa/search'
+python3 examples/python/import_catalog.py --search 'sandbase inspect -n exa/search -j'
 python3 examples/python/import_catalog.py --show 'npx -y @sandbaseai/cli@latest inspect baidu/search --json'
 ```
 
