@@ -32,7 +32,7 @@ export interface WaitOptions {
 
 const httpHints: Partial<Record<number, string>> = {
   400: "Check the input schema.",
-  401: "Check your API key and workspace.",
+  401: "Check your API key and workspace. https://sandbaseai.github.io/cli/api-key/#http-401",
   402: "Check the exact model ID, pricing and workspace eligibility.",
   429: "Wait for the rate limit to reset.",
   503: "Service unavailable. Check run history before resubmitting.",
@@ -67,9 +67,9 @@ export class SandBase {
 
   constructor(opts: ClientOptions = {}) {
     const key = (opts.apiKey ?? env("SANDBASE_API_KEY"))?.trim();
-    if (!key) throw new SandBaseError("missing API key: pass apiKey or set SANDBASE_API_KEY");
+    if (!key) throw new SandBaseError("missing API key: pass apiKey or set SANDBASE_API_KEY. CLI sign-in alone does not set this variable. https://sandbaseai.github.io/cli/api-key/#format");
     if (!/^[!-~]+$/.test(key))
-      throw new SandBaseError("Invalid API key. Provide only the key on one line without spaces or a Bearer prefix.");
+      throw new SandBaseError("Invalid API key. Provide only the key on one line without spaces or a Bearer prefix. https://sandbaseai.github.io/cli/api-key/#format");
     this.apiKey = key;
     this.baseUrl = (opts.baseUrl ?? env("SANDBASE_BASE_URL") ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
     this.fetchImpl = opts.fetch ?? fetch;

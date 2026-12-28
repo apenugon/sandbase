@@ -49,7 +49,7 @@ func (r *RunResult) Done() bool {
 
 var httpHints = map[int]string{
 	400: "Check the input schema.",
-	401: "Check your API key and workspace.",
+	401: "Check your API key and workspace. https://sandbaseai.github.io/cli/api-key/#http-401",
 	402: "Check the exact model ID, pricing and workspace eligibility.",
 	429: "Wait for the rate limit to reset.",
 	503: "Service unavailable. Check run history before resubmitting.",
@@ -92,11 +92,11 @@ func NewClient(apiKey string) (*Client, error) {
 	}
 	apiKey = strings.TrimSpace(apiKey)
 	if apiKey == "" {
-		return nil, errors.New("sandbase: missing API key (pass one or set SANDBASE_API_KEY)")
+		return nil, errors.New("sandbase: missing API key (pass one or set SANDBASE_API_KEY). CLI sign-in alone does not set this variable. https://sandbaseai.github.io/cli/api-key/#format")
 	}
 	for _, ch := range apiKey {
 		if ch < '!' || ch > '~' {
-			return nil, errors.New("sandbase: invalid API key. Provide only the key on one line without spaces or a Bearer prefix")
+			return nil, errors.New("sandbase: invalid API key. Provide only the key on one line without spaces or a Bearer prefix. https://sandbaseai.github.io/cli/api-key/#format")
 		}
 	}
 	base := os.Getenv("SANDBASE_BASE_URL")
