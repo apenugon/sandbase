@@ -652,6 +652,22 @@ class CatalogSearchTest(unittest.TestCase):
         wrong_type = self.invoke("--search", "demo/cht:free", "--type", "video")
         self.assertNotIn("Did you mean", wrong_type.stderr)
 
+    def test_quota_tasks_keep_platform_and_ignore_metrics_in_descriptions(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        rows = data["models"]
+        rows[0].update(name="douyin/video-comments", vendor="Douyin", price={"free_quota": True})
+        rows[1].update(name="douyin/video-metrics", vendor="Douyin", price={"free_quota": True},
+                       description="Count video comments")
+        rows.extend([dict(rows[0], vendor="Other", name="other/video-comments", description="Douyin"),
+                     dict(rows[0], name="douyin/paid-comments", price={})])
+        data["count"] = len(rows)
+        path.write_text(json.dumps(data))
+        for q in ("抖音免费接口评论", "Douyin free API 视频评论", "抖音 免费 API 评论"):
+            result = self.invoke("--search", q)
+            self.assertIn("douyin/video-comments", result.stdout)
+            self.assertIn("1 of 4", result.stdout)
+
     def test_shared_api_quota_is_separate_from_free_models(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

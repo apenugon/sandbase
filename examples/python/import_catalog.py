@@ -34,6 +34,18 @@ def tool_name(model_id):
     return "sandbase_" + re.sub(r"[^a-z0-9]+", "_", model_id.lower()).rstrip("_")
 
 
+QUOTA_TASKS = {
+    "搜索": ["search"],
+    "评论": ["comment"],
+    "视频评论": ["video comment"],
+    "评论回复": ["comment replies", "sub comments"],
+    "用户资料": ["user profile", "user info"],
+    "用户信息": ["user profile", "user info"],
+    "视频详情": ["one video", "video detail", "video info", "single video"],
+    "热搜": ["hot search", "trending"],
+    "粉丝": ["follower", "fans"],
+    "用户作品": ["user post", "user videos"]
+}
 QUOTA_TERMS = ("免费api", "免费接口", "免费额度")
 PLATFORMS = {
     "今日头条": "toutiao", "头条": "toutiao", "皮皮虾": "pipixia", "西瓜视频": "xigua",
@@ -691,6 +703,13 @@ def main():
         words.pop()
     # A shared API allowance is independent of :free model IDs.
     quota_api = False
+    # Allow a task directly after the quota phrase, e.g. 抖音免费接口评论.
+    if len(words) == 1 and "免费" in words[0]:
+        for task in QUOTA_TASKS:
+            prefix = words[0][:-len(task)]
+            if words[0].endswith(task) and prefix.endswith(QUOTA_TERMS):
+                words = [prefix, task]
+                break
     for i, token in enumerate(words):
         if token in QUOTA_TERMS:
             del words[i]
@@ -707,7 +726,8 @@ def main():
             words[i] = platform
         quota_api = True
         break
-    words = [PLATFORMS.get(word, word) for word in words]
+    quota_tasks = [QUOTA_TASKS[word] for word in words if quota_api and word in QUOTA_TASKS]
+    words = [PLATFORMS.get(word, word) for word in words if not quota_api or word not in QUOTA_TASKS]
     # Split only known tasks so a literal ID containing "free" stays searchable.
     free_only = a.free_only or any(word.endswith(":free") for word in words)
     keywords = []
@@ -796,6 +816,12 @@ def main():
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
     if quota_api:
         rows = [row for row in rows if (row.get("price") or {}).get("free_quota") is True]
+        if quota_tasks:
+            # Descriptions can mention comments or followers as metrics on unrelated endpoints.
+            def matches_task(row):
+                label = (row["name"].rsplit("/", 1)[-1] + " " + row.get("display_name", "")).casefold().replace("-", " ")
+                return all(any(term in label for term in alternatives) for alternatives in quota_tasks)
+            rows = [row for row in rows if matches_task(row)]
         print("Shared data API allowance in this snapshot. Check sandbase balance before use. Extra calls may be billed.", file=sys.stderr)
     if not free_only and "free" in keywords:
         print("Keyword matches may be paid. Search for free LLMs or free API to filter by eligibility.", file=sys.stderr)
