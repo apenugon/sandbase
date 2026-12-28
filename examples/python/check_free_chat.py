@@ -27,7 +27,7 @@ def next_step(report):
         return "Expected 42. Check for an incomplete reply or an error inside the response."
     return {
         401: "Check that the API key is active and belongs to the intended workspace. Keep it private.",
-        402: "Verify the exact :free ID and workspace eligibility. No top-up is needed to report this issue.",
+        402: "Verify the exact :free ID and workspace eligibility. No top-up is needed to report this issue. Share only utc and request_id (if present).",
         429: "Wait for the rate limit to reset. Do not immediately repeat the request.",
         503: "Service unavailable. Try later with the same :free ID. This does not establish balance eligibility.",
     }.get(report["status"], "Check the HTTP status and share only UTC time and request ID with support.")
@@ -106,14 +106,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=MODELS, default=MODELS[0])
     parser.add_argument("--stream", action="store_true")
-    parser.add_argument("--send", action="store_true", help="send one live request with SANDBASE_API_KEY")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--check-key", action="store_true", help="check local key format without sending a request")
+    action.add_argument("--send", action="store_true", help="send one live request with SANDBASE_API_KEY")
     args = parser.parse_args()
-    if not args.send:
+    if not args.send and not args.check_key:
         print(f"Preview only: {args.model}, stream={args.stream}. Check current pricing before using --send.")
         return 0
     key = os.getenv("SANDBASE_API_KEY", "").strip()
-    if not key or not key.isascii() or not key.isprintable():
-        parser.error("Set SANDBASE_API_KEY locally. Do not paste it into an issue.")
+    if not re.fullmatch(r"[!-~]+", key) or key.startswith(("'", '"')) or key.endswith(("'", '"')):
+        parser.error("Set SANDBASE_API_KEY to the raw key without quotes, spaces or a Bearer prefix. "
+                     "No request sent. https://sandbaseai.github.io/cli/api-key/#format")
+    if args.check_key:
+        print("Local key format OK. No request sent. Authentication and workspace eligibility are unverified.")
+        return 0
     report = check(args.model, args.stream, key)
     print(json.dumps(report))
     return 0 if report["result"] == "verified" else 1
