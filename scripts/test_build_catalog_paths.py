@@ -571,13 +571,15 @@ class BrowseIndexTest(unittest.TestCase):
         self.assertNotIn("sort=call", links)
 
     def test_shared_quota_directory_matches_catalog(self):
-        from build_catalog import platform_stems, quota_directory
+        from build_catalog import md_escape, platform_stems, quota_directory
         index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         models = index["models"]
         stems = model_file_stems(row["name"] for row in models)
         vendors = platform_stems(row.get("vendor") or "Other" for row in models)
         text = (ROOT / "docs/browse/free-quota.md").read_text(encoding="utf-8")
         self.assertEqual(text, quota_directory(index, stems))
+        self.assertIn("sandbase balance", text)
+        self.assertIn(f"{index['free_quota']['daily_calls_per_org']} free calls per day", text)
         expected = [row for row in models if row["type"] == "api" and row["price"].get("free_quota") is True]
         self.assertCountEqual(re.findall(r"\[`([^`]+)`\]\(\.\./models/", text), [r["name"] for r in expected])
         for row in expected:
@@ -592,6 +594,9 @@ class BrowseIndexTest(unittest.TestCase):
             self.assertIn(f'<a name="quota-{stem}"></a>', text)
             self.assertIn(f"free-quota.md#quota-{stem}", (ROOT / f"docs/platforms/{stem}.md").read_text())
             line = next(line for line in text.splitlines() if line.startswith(f"| [`{name}`]"))
+            self.assertIn(md_escape(row["display_name"]), line)
+            query = quote(row["vendor"] + " free API", safe="")
+            self.assertIn(f"/cli/zh/catalog/#filters=q={query})", text)
             for field in row.get("required_inputs") or []:
                 self.assertIn(f"`{field}`", line)
 

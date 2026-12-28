@@ -1531,12 +1531,16 @@ def quota_directory(index: dict, model_paths: dict) -> str:
         if row["type"] == "api" and row["price"].get("free_quota") is True:
             groups[row.get("vendor") or "Other"].append(row)
     count = sum(map(len, groups.values()))
-    lines = ["# Data APIs with a shared daily allowance", "",
+    daily = (index.get("free_quota") or {}).get("daily_calls_per_org")
+    allowance = (f"Your organization shares {daily} free calls per day across all eligible APIs."
+                 if type(daily) is int and daily > 0 else "Your organization shares one daily allowance across eligible APIs.")
+    lines = ["# Data APIs with a shared free quota by platform", "",
              f"{count} endpoints across {len(groups)} platforms · snapshot {index['generated_at']}", "",
              "Choose a platform, then open an endpoint for its schema and code examples. "
              "Required inputs are top-level fields. A dash means no required fields are listed.", "",
-             "The allowance is shared across eligible APIs in your organization. "
-             "Calls beyond the allowance may be billed. Check current pricing and remaining calls before use.", "",
+             allowance + " Extra calls may be billed at the listed rate. "
+             "Check the current price with `sandbase inspect app-store/search` (replace the example ID) "
+             "and check remaining calls with `sandbase balance`.", "",
              "[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/) · "
              "[查询额度](https://sandbaseai.github.io/cli/zh/api-quota/) · "
              "[All platforms](../platforms/README.md)", ""]
@@ -1547,7 +1551,8 @@ def quota_directory(index: dict, model_paths: dict) -> str:
         query = quote(vendor + " free API", safe="")
         lines += [f'<a name="quota-{stem}"></a>', "", f"## {md_escape(vendor)}", "",
                   f"[All {md_escape(vendor)} endpoints](../platforms/{stem}.md) · "
-                  f"[Filter in browser](https://sandbaseai.github.io/cli/catalog/#filters=q={query})", "",
+                  f"[Filter in browser](https://sandbaseai.github.io/cli/catalog/#filters=q={query}) · "
+                  f"[中文目录](https://sandbaseai.github.io/cli/zh/catalog/#filters=q={query})", "",
                   "| Endpoint and code | Required inputs | Listed USD per call |", "|---|---|---|"]
         for row in sorted(groups[vendor], key=lambda item: item["name"]):
             name = row["name"]
@@ -1555,7 +1560,9 @@ def quota_directory(index: dict, model_paths: dict) -> str:
             price = row["price"].get("usd_per_call")
             rate = format(price, ".12g") if type(price) in (float, int) else "See pricing"
             quota_url = "https://sandbaseai.github.io/cli/api-quota/?model=" + quote(name, safe="")
-            lines.append(f"| [`{name}`](../models/{model_paths[name]}.md) | {required} | {rate} · [Check quota]({quota_url}) |")
+            title = row.get("display_name")
+            label = "<br>" + md_escape(title) if title and title != name else ""
+            lines.append(f"| [`{name}`](../models/{model_paths[name]}.md){label} | {required} | {rate} · [Check quota]({quota_url}) |")
         lines.append("")
     return "\n".join(lines)
 
