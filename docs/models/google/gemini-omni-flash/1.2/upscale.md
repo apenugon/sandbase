@@ -20,12 +20,14 @@ Formula: `(usage.duration ?? media_duration(params.video) ?? 5.0) * ((params.res
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<video>` with a video URL accessible to the service. Use a clip of at most 15 seconds. The default target is 1080p. Choose a target above the source resolution.
+
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/gemini-omni-flash/1.2/upscale"}'
+  -d '{"model": "google/gemini-omni-flash/1.2/upscale", "video": "<video>"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -33,7 +35,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/gemini-omni-flash/1.2/upscale', {})
+result = SandBase().run('google/gemini-omni-flash/1.2/upscale', {'video': '<video>'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +44,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("google/gemini-omni-flash/1.2/upscale", {});
+const result = await new SandBase().run("google/gemini-omni-flash/1.2/upscale", {
+  "video": "<video>"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -68,7 +72,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "google/gemini-omni-flash/1.2/upscale", sandbase.Params{})
+	result, err := c.Run(ctx, "google/gemini-omni-flash/1.2/upscale", sandbase.Params{
+		"video": "<video>",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

@@ -23,7 +23,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/cat-vton"}'
+  -d '{"model": "sandbase-ai/cat-vton", "human_image_url": "https://static.sandbase.ai/examples/bfl/flux-2/virtual-tryon/input_images_0.png", "garment_image_url": "https://static.sandbase.ai/examples/bfl/flux-2/virtual-tryon/input_images_1.png"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/cat-vton', {})
+result = SandBase().run('sandbase-ai/cat-vton', {'human_image_url': 'https://static.sandbase.ai/examples/bfl/flux-2/virtual-tryon/input_images_0.png', 'garment_image_url': 'https://static.sandbase.ai/examples/bfl/flux-2/virtual-tryon/input_images_1.png'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +40,10 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("sandbase-ai/cat-vton", {});
+const result = await new SandBase().run("sandbase-ai/cat-vton", {
+  "human_image_url": "https://static.sandbase.ai/examples/bfl/flux-2/virtual-tryon/input_images_0.png",
+  "garment_image_url": "https://static.sandbase.ai/examples/bfl/flux-2/virtual-tryon/input_images_1.png"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +69,10 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "sandbase-ai/cat-vton", sandbase.Params{})
+	result, err := c.Run(ctx, "sandbase-ai/cat-vton", sandbase.Params{
+		"human_image_url": "https://static.sandbase.ai/examples/bfl/flux-2/virtual-tryon/input_images_0.png",
+		"garment_image_url": "https://static.sandbase.ai/examples/bfl/flux-2/virtual-tryon/input_images_1.png",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

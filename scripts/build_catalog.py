@@ -678,6 +678,17 @@ def sample_body(rec: dict) -> dict:
             if rec.get("name") in {"alibaba/qwen-3-tts/0.6b", "alibaba/qwen-3-tts/1.7b"} and "text" in props:
                 body.setdefault("text", "Welcome to SandBase.")
             return body
+        # These schemas omit required even though the operation needs source media.
+        if not schema.get("required"):
+            name = rec.get("name")
+            if name == "google/gemini-omni-flash/1.2/upscale" and "video" in props:
+                return {"video": "<video>"}
+            if name == "mureka/song/transcribe" and "audio" in props:
+                return {"audio": "<audio>"}
+            if name == "sandbase-ai/cat-vton":
+                fields = ("human_image_url", "garment_image_url")
+                if all(key in props for key in fields):
+                    return {key: sample_value(key, props[key], rec, {}) for key in fields}
     elif examples and (examples[0]["input"] or rec.get("type") != "api"):
         return dict(examples[0]["input"])
     documented = documented_body(rec)
@@ -735,6 +746,13 @@ def snippets_run(name: str, body: dict) -> list[str]:
         notes.extend(["**Private session data required.** This request sends an account cookie to the API. "
                       "Keep real cookies out of saved examples, shell history, chats and issues. "
                       "Skip this call if you only want to inspect the schema.", ""])
+    elif name == "google/gemini-omni-flash/1.2/upscale" and "video" in placeholders:
+        notes.extend(["Replace `<video>` with a video URL accessible to the service. Use a clip of at most "
+                      "15 seconds. The default target is 1080p. Choose a target above the source resolution.", ""])
+    elif name == "mureka/song/transcribe" and "audio" in placeholders:
+        notes.extend(["Replace `<audio>` with a URL for an MP3, WAV or M4A recording you own or have permission "
+                      "to transcribe (10 seconds to 10 minutes, up to 100 MB). To use `song_id` or `upload_audio_id` "
+                      "instead, remove `audio`. Supply exactly one source.", ""])
     elif name == "google-maps/contributor-reviews" and "contributor_id" in placeholders:
         notes.extend(["Replace `<contributor_id>` with the 10–32 digits from the Google Maps contributor URL. "
                       "Keep the quotes and omit the rest of the URL.", ""])
