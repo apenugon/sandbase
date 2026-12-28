@@ -14,7 +14,7 @@
 python3 examples/python/import_catalog.py --search 'sandbase search "网页搜索" -t api -l 3'
 ```
 
-目录只解析文本，不执行命令。使用 `search` 或 `discover`，多词查询请加引号。关键词后可依次加 `-t`（api、llm、embedding）和 `-l`（1 到 100）。网页按条数显示首批结果。目录快照的排序可能与实时搜索不同。
+目录只解析文本，不执行命令。使用 `search` 或 `discover`，多词查询请加引号。关键词后可依次加 `-t`（api、llm、embedding）和 `-l`（1 到 100）。网页按条数显示首批结果。点击「显示更多」后，分享链接仍保留原始条数。离线搜索时可用 `--limit` 覆盖链接里的条数。目录快照的排序可能与实时搜索不同。
 
 ## 从中文关键词找到 API
 
