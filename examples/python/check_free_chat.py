@@ -137,8 +137,18 @@ def support_report(path):
     return trace
 
 
+class DiagnosticParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse may include pasted credentials in unknown arguments or invalid choices.
+        self.fail("Invalid arguments. See --help for supported options and model IDs. "
+                  "Only the full --send flag sends a request. Keep keys out of arguments. No request sent.")
+
+    def fail(self, advice):
+        super().error(advice)
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = DiagnosticParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--model", choices=MODELS, default=MODELS[0])
     parser.add_argument("--stream", action="store_true")
     action = parser.add_mutually_exclusive_group()
@@ -150,7 +160,7 @@ def main():
         try:
             trace = support_report(args.support_report)
         except (OSError, ValueError, RecursionError):
-            parser.error("Use the original check_free_chat.py JSON report. To paste it, use --support-report -. No request sent.")
+            parser.fail("Use the original check_free_chat.py JSON report. To paste it, use --support-report -. No request sent.")
         print(json.dumps(trace))
         return 0
     if not args.send and not args.check_key:
@@ -159,7 +169,7 @@ def main():
         return 0
     key = os.getenv("SANDBASE_API_KEY", "").strip()
     if not re.fullmatch(r"[!-~]+", key) or key.startswith(("'", '"')) or key.endswith(("'", '"')):
-        parser.error("Set SANDBASE_API_KEY to the raw key without quotes, spaces or a Bearer prefix. "
+        parser.fail("Set SANDBASE_API_KEY to the raw key without quotes, spaces or a Bearer prefix. "
                      "No request sent. https://sandbaseai.github.io/cli/api-key/#format")
     if args.check_key:
         print("Local key format OK. No request sent. Authentication and workspace eligibility are unverified.")

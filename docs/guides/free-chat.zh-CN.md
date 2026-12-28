@@ -10,6 +10,8 @@
 
 只选下方一个型号。先预览并核对完整 ID、当前价格和工作区资格。预览无需密钥，也不会联网。要实际测试，请在本地私下设置环境变量 `SANDBASE_API_KEY`。带 `--send` 的命令会发送一道固定算术题，可能消耗配额。脚本不会自动重试或切换型号。
 
+只有完整的 `--send` 才会发送请求。不要把密钥放在命令行参数中。
+
 ### 在本地检查密钥
 
 在 [Bash 或 Zsh](https://sandbaseai.github.io/cli/zh/api-key/#shell) 或 [PowerShell](https://sandbaseai.github.io/cli/zh/api-key/#powershell) 中设置密钥后，在同一终端运行 `python3 examples/python/check_free_chat.py --check-key`。Windows 安装了 Python 启动器时，本文的 `python3` 可换为 `py -3`。这一步只检查格式，不会联网，也无法验证权限或余额。
