@@ -2,7 +2,7 @@ name: Integrations
 
 on:
   pull_request:
-    paths: ["integrations/**", "scripts/validate_integrations.py"]
+    paths: ["integrations/**", "scripts/validate_integrations.py", ".github/workflows/integrations.yml"]
   push:
     branches: [main]
     paths: ["integrations/**"]
@@ -14,8 +14,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema
@@ -35,7 +35,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 2
       - name: Collect approved integrations
