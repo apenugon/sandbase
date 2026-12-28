@@ -323,6 +323,20 @@ class BrowseIndexTest(unittest.TestCase):
         index = json.loads((ROOT / "catalog/index.json").read_text())
         self.assertCountEqual(names, [row["name"] for row in index["models"]])
 
+    def test_llm_navigation_excludes_planned_entries(self):
+        from build_catalog import capability_links, browse_row
+        model = dict(name="demo/chat", type="llm", tags=["vision"], price={}, modes=["sync"], description="")
+        rows = [model, dict(model, status="coming_soon"), dict(model, tags=["vision", "coming-soon"])]
+        links = "\n".join(capability_links(rows))
+        self.assertIn("[Vision (1)](https://sandbaseai.github.io/cli/catalog/#filters=q=vision%20models)", links)
+        self.assertIn("[视觉 (1)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=" + quote("视觉"), links)
+        self.assertNotIn("Reasoning", links)
+        paths = {"demo/chat": "demo/chat"}
+        self.assertIn("| Vision |", browse_row(model, paths))
+        for row in rows[1:]:
+            self.assertIn("**Coming soon**", browse_row(row, paths))
+            self.assertNotIn("Vision", browse_row(row, paths))
+
     def test_comparison_links_require_distinct_rates_in_one_unit(self):
         from build_catalog import browser_links
         rows = [{"name": "demo/a:free", "price": {"usd_per_million_tokens": {"input": 0, "output": 0}}},
