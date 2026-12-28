@@ -36,7 +36,7 @@ Formula: see the JSON record.
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=hitem3d%2Fhi3d%2Fmulti-view-to-3d#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=hitem3d%2Fhi3d%2Fmulti-view-to-3d#sdk) first. Choose one example. Live calls may use quota or credits.
 
 **Input combinations**
 

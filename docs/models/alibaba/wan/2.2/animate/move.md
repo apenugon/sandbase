@@ -16,7 +16,7 @@ Formula: `((usage.duration ?? media_duration(params.video) ?? 5.0) * (usage.fps 
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Fwan%2F2.2%2Fanimate%2Fmove#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Fwan%2F2.2%2Fanimate%2Fmove#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

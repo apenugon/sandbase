@@ -14,7 +14,7 @@ Returns the list of super topics that a specified Weibo user has joined or parti
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=weibo%2Fapp%2Fuser-super-topics#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=weibo%2Fapp%2Fuser-super-topics#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

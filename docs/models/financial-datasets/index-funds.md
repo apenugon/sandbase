@@ -14,7 +14,7 @@ Holdings of an ETF or index fund by ticker, with fund name, asset class, net ass
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=financial-datasets%2Findex-funds#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=financial-datasets%2Findex-funds#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

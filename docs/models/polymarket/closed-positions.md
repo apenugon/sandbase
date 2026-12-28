@@ -14,7 +14,7 @@ A wallet's closed positions with realized PnL, newest first, from the Data API v
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=polymarket%2Fclosed-positions#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=polymarket%2Fclosed-positions#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

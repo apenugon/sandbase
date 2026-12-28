@@ -16,7 +16,7 @@ Formula: `Math.ceil(usage.duration ?? ((output.duration_ms ?? -1.0) >= 0.0 ? out
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=microsoft%2Fmai-transcribe-2.5#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=microsoft%2Fmai-transcribe-2.5#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

@@ -15,7 +15,7 @@ Mureka File Upload stores an audio, image or video file with Mureka and returns 
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=mureka%2Ffiles%2Fupload#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=mureka%2Ffiles%2Fupload#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

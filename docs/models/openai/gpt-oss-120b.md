@@ -16,7 +16,7 @@ gpt-oss-120b is OpenAI's largest open-weight reasoning model, released in August
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=openai%2Fgpt-oss-120b#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=openai%2Fgpt-oss-120b#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

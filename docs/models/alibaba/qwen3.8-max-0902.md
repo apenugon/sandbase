@@ -18,7 +18,7 @@ Qwen3.8 Max (0902) is the pinned snapshot of Alibaba's Qwen3.8 Max dated Septemb
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Fqwen3.8-max-0902#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Fqwen3.8-max-0902#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

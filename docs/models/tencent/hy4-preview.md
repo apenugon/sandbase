@@ -17,7 +17,7 @@ Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mi
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=tencent%2Fhy4-preview#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=tencent%2Fhy4-preview#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

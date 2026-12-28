@@ -17,7 +17,7 @@ MiniMax-M2.7 is a MiniMax M2-series language model that MiniMax describes as its
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=minimax%2Fminimax-m2.7#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=minimax%2Fminimax-m2.7#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

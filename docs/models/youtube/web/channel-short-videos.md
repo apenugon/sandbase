@@ -14,7 +14,7 @@ Returns a list of YouTube Shorts from a specified channel. Supports pagination t
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=youtube%2Fweb%2Fchannel-short-videos#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=youtube%2Fweb%2Fchannel-short-videos#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

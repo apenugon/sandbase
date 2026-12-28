@@ -14,7 +14,7 @@ Get the OHLC chart (Open, High, Low, Close) of a coin based on particular coin I
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=coingecko%2Fcoins-ohlc#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=coingecko%2Fcoins-ohlc#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

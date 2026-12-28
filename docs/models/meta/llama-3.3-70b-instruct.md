@@ -16,7 +16,7 @@ Llama 3.3 70B Instruct is Meta's instruction-tuned, text-only multilingual model
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=meta%2Fllama-3.3-70b-instruct#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=meta%2Fllama-3.3-70b-instruct#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

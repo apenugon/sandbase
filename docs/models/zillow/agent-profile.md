@@ -17,7 +17,7 @@ Fetch one Zillow real estate agent's profile by URL: name, phone, email, brokera
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=zillow%2Fagent-profile#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=zillow%2Fagent-profile#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

@@ -18,7 +18,7 @@ Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-wei
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Fqwen3.8-27b#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Fqwen3.8-27b#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

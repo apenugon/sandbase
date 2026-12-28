@@ -14,7 +14,7 @@ Hidream O1 Dev by hidream-ai - generate stunning images from text prompts with s
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=hidream-ai%2Fhidream-o1%2Fdev#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=hidream-ai%2Fhidream-o1%2Fdev#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

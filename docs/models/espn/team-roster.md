@@ -14,7 +14,7 @@ Get full roster for a team including player profiles, injuries, and contract det
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=espn%2Fteam-roster#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=espn%2Fteam-roster#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

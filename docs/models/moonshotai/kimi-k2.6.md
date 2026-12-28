@@ -17,7 +17,7 @@ Kimi K2.6 is Moonshot AI's general-purpose multimodal model, taking text, image 
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=moonshotai%2Fkimi-k2.6#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=moonshotai%2Fkimi-k2.6#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

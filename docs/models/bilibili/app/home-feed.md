@@ -14,7 +14,7 @@ Returns recommended video items from the Bilibili app home feed. Supports pagina
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=bilibili%2Fapp%2Fhome-feed#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=bilibili%2Fapp%2Fhome-feed#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

@@ -15,7 +15,7 @@ Ideogram 4.6 Layerize splits a flat image into a rebuilt background and separate
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=ideogram%2F4.6%2Flayerize#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=ideogram%2F4.6%2Flayerize#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

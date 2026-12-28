@@ -14,7 +14,7 @@ Look up a single Meta Ad Library ad by ID or URL and get the advertiser, creativ
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=facebook%2Fad-details#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=facebook%2Fad-details#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

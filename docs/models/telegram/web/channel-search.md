@@ -14,7 +14,7 @@ Returns messages matching a search keyword from a specific Telegram channel. Fil
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=telegram%2Fweb%2Fchannel-search#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=telegram%2Fweb%2Fchannel-search#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

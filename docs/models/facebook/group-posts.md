@@ -14,7 +14,7 @@ Fetch recent posts from any public Facebook group by URL: text, author, reaction
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=facebook%2Fgroup-posts#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=facebook%2Fgroup-posts#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

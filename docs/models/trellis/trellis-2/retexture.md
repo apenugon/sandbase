@@ -21,7 +21,7 @@ Formula: `(params.resolution ?? 1024) == 512 ? 0.2 : 0.24`
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=trellis%2Ftrellis-2%2Fretexture#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=trellis%2Ftrellis-2%2Fretexture#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

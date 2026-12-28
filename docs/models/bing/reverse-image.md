@@ -14,7 +14,7 @@ Search Bing Visual Search with an image URL and get visually similar images, pag
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=bing%2Freverse-image#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=bing%2Freverse-image#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

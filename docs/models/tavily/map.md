@@ -16,7 +16,7 @@ Formula: `0.0008 * (((params.instructions ?? "") != "") ? 2.0 : 1.0) * ((output.
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=tavily%2Fmap#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=tavily%2Fmap#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

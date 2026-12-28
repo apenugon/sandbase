@@ -14,7 +14,7 @@ Rank the fastest-growing AI apps, models, dev tools, software or companies in on
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=velabreakout%2Fbreakouts#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=velabreakout%2Fbreakouts#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

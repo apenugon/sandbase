@@ -16,7 +16,7 @@ Formula: `(usage.duration ?? media_duration(params.audio) ?? 240.0) * 0.0002`
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=ace%2Face-step%2Faudio-inpaint#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=ace%2Face-step%2Faudio-inpaint#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

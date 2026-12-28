@@ -14,7 +14,7 @@ Fetch a GitHub user's contribution graph for a year (total contributions plus pe
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=github%2Fuser-contributions#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=github%2Fuser-contributions#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

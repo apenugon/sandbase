@@ -16,7 +16,7 @@ Formula: `Math.ceil(media_duration(params.audio) ?? 600.0) * 0.25 / 3600.0`
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=cohere%2Ftranscribe#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=cohere%2Ftranscribe#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

@@ -22,7 +22,7 @@ Formula: `((params.stem_model ?? "audio-separation-3") == "audio-separation-1" ?
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=mureka%2Fsong%2Fstem#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=mureka%2Fsong%2Fstem#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

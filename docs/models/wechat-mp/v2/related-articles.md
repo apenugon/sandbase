@@ -14,7 +14,7 @@ Retrieves the list of related articles displayed at the bottom of a WeChat MP po
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=wechat-mp%2Fv2%2Frelated-articles#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=wechat-mp%2Fv2%2Frelated-articles#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

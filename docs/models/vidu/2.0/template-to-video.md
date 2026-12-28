@@ -25,7 +25,7 @@ Formula: `(params.template ?? "hug") == "live_photo" ? 0.50 : (params.template ?
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=vidu%2F2.0%2Ftemplate-to-video#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=vidu%2F2.0%2Ftemplate-to-video#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

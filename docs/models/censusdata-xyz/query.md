@@ -14,7 +14,7 @@ Ask any US Census question in plain English for a state, county, city, metro are
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=censusdata-xyz%2Fquery#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=censusdata-xyz%2Fquery#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

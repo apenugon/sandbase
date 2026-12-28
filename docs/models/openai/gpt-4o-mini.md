@@ -17,7 +17,7 @@ GPT-4o mini is OpenAI's small, fast model from the GPT-4o family, released in Ju
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=openai%2Fgpt-4o-mini#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=openai%2Fgpt-4o-mini#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

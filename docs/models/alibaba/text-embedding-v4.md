@@ -14,7 +14,7 @@ Alibaba Cloud Model Studio text-embedding-v4 is a Qwen3-Embedding series text em
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Ftext-embedding-v4#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Ftext-embedding-v4#sdk) first. Choose one example. Live calls may use quota or credits.
 
 ```bash
 curl https://api.sandbase.ai/v1/embeddings \

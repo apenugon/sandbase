@@ -15,7 +15,7 @@ Sam 3 3d Objects by Meta - convert 2D images into 3D models with AI. Generate te
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=meta%2Fsam-3%2F3d-objects#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=meta%2Fsam-3%2F3d-objects#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

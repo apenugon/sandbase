@@ -14,7 +14,7 @@ Get a 1688 category and its child categories by category ID, or the root categor
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=1688%2Fcategory%2Finfo#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=1688%2Fcategory%2Finfo#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

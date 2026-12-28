@@ -18,7 +18,7 @@ Kimi K3 is Moonshot AI's flagship model, a 2.8-trillion-parameter open-weight mi
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=moonshotai%2Fkimi-k3#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=moonshotai%2Fkimi-k3#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

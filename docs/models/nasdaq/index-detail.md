@@ -14,7 +14,7 @@ Detailed quote data for a specific market index including price, net change, per
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=nasdaq%2Findex-detail#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=nasdaq%2Findex-detail#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

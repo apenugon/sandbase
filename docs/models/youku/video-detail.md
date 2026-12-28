@@ -14,7 +14,7 @@ Get details for a Youku video identified by video ID. Use it to look up a known 
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=youku%2Fvideo-detail#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=youku%2Fvideo-detail#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

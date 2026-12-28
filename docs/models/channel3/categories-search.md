@@ -15,7 +15,7 @@ Find product categories by keyword or meaning, to filter product searches by slu
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=channel3%2Fcategories-search#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=channel3%2Fcategories-search#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

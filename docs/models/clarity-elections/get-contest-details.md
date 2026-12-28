@@ -14,7 +14,7 @@ Where a candidate or ballot question is winning or losing inside a county or sta
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=clarity-elections%2Fget-contest-details#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=clarity-elections%2Fget-contest-details#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

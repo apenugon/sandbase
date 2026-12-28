@@ -14,7 +14,7 @@ Quote and details for a mutual fund including NAV and daily change. Mutual funds
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=nasdaq%2Fmutual-fund-quote#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=nasdaq%2Fmutual-fund-quote#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

@@ -14,7 +14,7 @@ Registers an increment for a Pipixia post view count using the specified cell ID
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=pipixia%2Fapp%2Fincrease-post-view-count#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=pipixia%2Fapp%2Fincrease-post-view-count#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
