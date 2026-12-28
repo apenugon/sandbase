@@ -175,6 +175,17 @@ class RequiredInputsTest(unittest.TestCase):
         self.assertEqual(sample_body({"type": "image", "name": "sandbase-ai/cat-vton",
                                      "input_schema": {"properties": props}}), images)
 
+    def test_search_and_review_quickstarts_supply_an_alternative(self):
+        from build_catalog import sample_body, required_summary
+        for name, expected in [("channel3/search", {"query": "running shoes"}),
+                               ("google-maps/reviews", {"place_id": "<place_id>"})]:
+            rec = json.loads((ROOT / "catalog/models" / (name + ".json")).read_text())
+            self.assertEqual(sample_body(rec), expected)
+            summary = required_summary(rec)
+            self.assertNotIn("required_inputs", summary)
+            for lang in ("en", "zh"):
+                self.assertIn(next(iter(expected)), summary["input_rules"][0][lang])
+
     def test_documented_alternatives_are_not_individually_required(self):
         from build_catalog import sample_body
         props = {"image_url": {"type": "string"}, "url": {"type": "string"},
