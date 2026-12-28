@@ -37,13 +37,16 @@ class TextPrices(unittest.TestCase):
         old = subprocess.run(command + [url + "#compare&catalog=2020-01-01T00%3A00%3A00Z"], capture_output=True, text=True)
         self.assertEqual(old.returncode, 0)
         self.assertIn("Snapshot changed", old.stderr)
-        for bad in [url + "&input=20#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b",
+        for bad in [url + "&input=20#compare", url + "&model=private%E7%BD", url + "&model=private%2",
+                    url.replace("&output=0", "") + "#compare", url.replace("10", "1e2") + "#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b",
                     url.replace("github.io", "example.org") + "#compare", url + "#compare&filter=%0Asecret",
                     url + "#compare&catalog=bad", "https://[broken"]:
             result = subprocess.run(command + [bad], capture_output=True, text=True)
             self.assertEqual(result.returncode, 2)
             self.assertFalse(result.stdout)
             self.assertNotIn("secret", result.stderr)
+            self.assertNotIn("private", result.stderr)
+            self.assertIn("once each", result.stderr)
 
     def test_list_prices(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py"), "--list"]
