@@ -2,10 +2,12 @@
 
 > One API key to build your personal agent: AI models, data APIs, sandboxes and agents, pay as you go. 5,200+ capabilities (4,300+ data APIs, 850+ AI models), 100 free data-API calls a day, free sandboxes (E2B-compatible) and free Agents (OpenAI Agents API-compatible).
 
-Base URL: https://api.sandbase.ai. Auth: `Authorization: Bearer $SANDBASE_API_KEY`. Every non-LLM capability: `POST /v1/run` with `{"model": "<name>", ...fields}`; async runs return an id to poll with `GET /v1/run/{id}`. LLMs: OpenAI-compatible `/v1/chat/completions` and `/v1/responses`, Anthropic `/v1/messages`.
+Base URL: https://api.sandbase.ai. Auth: `Authorization: Bearer $SANDBASE_API_KEY`. Embeddings: `POST /v1/embeddings` with `model` and `input`. Image, video, audio and data APIs: `POST /v1/run` with `{"model": "<name>", ...fields}`; async runs return an id to poll with `GET /v1/run/{id}`. LLMs: OpenAI-compatible `/v1/chat/completions` and `/v1/responses`, Anthropic `/v1/messages`.
 
 ## Catalog
-- [Search by task, vendor or ID](https://sandbaseai.github.io/cli/catalog/) · [中文目录](https://sandbaseai.github.io/cli/zh/catalog/)
+- [Search by task, vendor, MCP tool name or ID](https://sandbaseai.github.io/cli/catalog/) · [中文目录](https://sandbaseai.github.io/cli/zh/catalog/)
+- [Look up an MCP tool name](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase_bing_reverse_image). In a checkout, `python3 examples/python/import_catalog.py --show bing/reverse-image --tool-name` prints `sandbase_bing_reverse_image`. Use the original ID for HTTP requests.
+- [Text embeddings](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · [向量模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=embedding)
 - [Preview a free chat request](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/free-chat.md) · [免费模型排错](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/free-chat.zh-CN.md). Preserve the exact `:free` suffix. Live requests can consume quota.
 - [Free model IDs](https://raw.githubusercontent.com/sandbaseai/sandbase/main/catalog/free.json): only exact `:free` IDs. Check current terms and workspace eligibility.
 - [catalog/index.json](https://raw.githubusercontent.com/sandbaseai/sandbase/main/catalog/index.json): every capability with type, modes, endpoint and price summary

@@ -691,14 +691,15 @@ def go_literal(v, indent: int = 1) -> str:
     return json.dumps(v, ensure_ascii=False)
 
 
-def go_example(call: str) -> list[str]:
+def go_example(call: str, *, decode_into_result: bool = False) -> list[str]:
     return [
         "**Go** · [Set up the Go module](../../sdk/go) and save as `main.go`. Run with `go run .`.", "", "```go",
         "package main", "", "import (", '\t"context"', '\t"encoding/json"', '\t"log"', '\t"os"', '\t"time"', "",
         '\tsandbase "github.com/sandbaseai/sandbase/sdk/go"', ")", "", "func main() {",
         '\tc, err := sandbase.NewClient("")', "\tif err != nil {", "\t\tlog.Fatal(err)", "\t}",
         "\tctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)", "\tdefer cancel()",
-        "\tresult, err := " + call.replace("\n", "\n\t"),
+        *(["\tvar result map[string]any", "\terr = " + call] if decode_into_result else
+          ["\tresult, err := " + call.replace("\n", "\n\t")]),
         "\tif err != nil {", "\t\tlog.Fatal(err)", "\t}",
         "\tif err := json.NewEncoder(os.Stdout).Encode(result); err != nil {", "\t\tlog.Fatal(err)", "\t}", "}", "```", "",
     ]
@@ -1045,9 +1046,21 @@ def render_md(rec: dict, platform: str) -> str:
         if rec.get("capabilities"):
             lines += ["", "Capabilities: " + ", ".join(f"`{c}`" for c in rec["capabilities"])]
     elif rec["type"] == "embedding":
-        lines += ["```bash", "curl https://api.sandbase.ai/v1/embeddings \\",
+        payload = {"model": n, "input": "hello"}
+        lines += ["Send text in `input`. Read the first vector at `data[0].embedding`.", "",
+                  "**curl**", "", "```bash", "curl https://api.sandbase.ai/v1/embeddings \\",
                   "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
-                  f"  -d '{json.dumps({'model': n, 'input': 'hello'})}'", "```"]
+                  f"  -d '{json.dumps(payload)}'", "```", "",
+                  "**Python** ([sdk/python](../../sdk/python))", "", "```python",
+                  "from sandbase import SandBase", "",
+                  f'result = SandBase().request("POST", "/v1/embeddings", {payload!r})',
+                  'print(result["data"][0]["embedding"])', "```", "",
+                  "**TypeScript / JavaScript** · [Build the SDK](../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.",
+                  "", "```js", 'import { SandBase } from "./dist/index.js";', "",
+                  f'const result = await new SandBase().request("POST", "/v1/embeddings", {json.dumps(payload)});',
+                  "console.log(result.data[0].embedding);", "```", "",
+                  *go_example(f'c.Do(ctx, "POST", "/v1/embeddings", sandbase.Params{{"model": {json.dumps(n)}, "input": "hello"}}, &result)',
+                              decode_into_result=True)]
     else:
         body = {"model": n, **sample_body(rec)}
         lines += [f"Modes: {', '.join(rec['modes'])} (default `{rec['default_mode']}`). Only pass `mode` values listed here. "
@@ -1125,7 +1138,7 @@ def build_openapi(records: dict[str, dict], generated_at: str) -> dict:
     schemas["RunRequest"] = {"oneOf": one_of, "discriminator": {"propertyName": "model", "mapping": mapping}}
     paths = {
         "/v1/run": {"post": {
-            "operationId": "run", "summary": "Run any model or API capability", "tags": ["run"],
+            "operationId": "run", "summary": "Run an image, video, audio or data API request", "tags": ["run"],
             "description": "Body fields depend on `model`; see each RunRequest variant. Sync capabilities return 200 with the result; async ones return 202 with an id to poll.",
             "requestBody": {"required": True, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/RunRequest"}}}},
             "responses": {"200": {"description": "Completed", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/RunResponse"}}}},
@@ -1140,10 +1153,23 @@ def build_openapi(records: dict[str, dict], generated_at: str) -> dict:
         }},
         **paths,
     }
+    embeddings = sorted(name for name, rec in records.items()
+                        if rec["type"] == "embedding" and rec.get("status") != "coming_soon")
+    if embeddings:
+        paths["/v1/embeddings"] = {"post": {
+            "operationId": "createEmbedding", "summary": "Create text embeddings",
+            "requestBody": {"required": True, "content": {"application/json": {"schema": {
+                "type": "object", "required": ["model", "input"], "properties": {
+                    "model": {"type": "string", "examples": embeddings},
+                    "input": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+                },
+            }}}},
+            "responses": {"200": {"description": "Embedding vectors in data[].embedding"}},
+        }}
     return {
         "openapi": "3.1.0",
         "info": {"title": "SandBase API catalog", "version": generated_at[:10],
-                 "description": "Every enabled SandBase model and API capability. LLMs use the OpenAI-compatible /v1/chat/completions; see catalog/index.json."},
+                 "description": "Media, data APIs and text embeddings. For chat models see catalog/index.json and /v1/chat/completions."},
         "servers": [{"url": BASE_URL}],
         "security": [{"bearer": []}],
         "components": {"securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}}, "schemas": schemas},
@@ -1507,11 +1533,14 @@ def write_llms_txt(index: dict) -> None:
         "free sandboxes (E2B-compatible) and free Agents (OpenAI Agents API-compatible).",
         "",
         "Base URL: https://api.sandbase.ai. Auth: `Authorization: Bearer $SANDBASE_API_KEY`. "
-        "Every non-LLM capability: `POST /v1/run` with `{\"model\": \"<name>\", ...fields}`; async runs return an id to poll "
+        "Embeddings: `POST /v1/embeddings` with `model` and `input`. Image, video, audio and data APIs: `POST /v1/run` with `{\"model\": \"<name>\", ...fields}`; async runs return an id to poll "
         "with `GET /v1/run/{id}`. LLMs: OpenAI-compatible `/v1/chat/completions` and `/v1/responses`, Anthropic `/v1/messages`.",
         "",
         "## Catalog",
-        "- [Search by task, vendor or ID](https://sandbaseai.github.io/cli/catalog/) · [中文目录](https://sandbaseai.github.io/cli/zh/catalog/)",
+        "- [Search by task, vendor, MCP tool name or ID](https://sandbaseai.github.io/cli/catalog/) · [中文目录](https://sandbaseai.github.io/cli/zh/catalog/)",
+        "- [Look up an MCP tool name](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase_bing_reverse_image). "
+        "In a checkout, `python3 examples/python/import_catalog.py --show bing/reverse-image --tool-name` prints `sandbase_bing_reverse_image`. Use the original ID for HTTP requests.",
+        "- [Text embeddings](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · [向量模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=embedding)",
         f"- [Preview a free chat request]({raw}/docs/guides/free-chat.md) · [免费模型排错]({raw}/docs/guides/free-chat.zh-CN.md). Preserve the exact `:free` suffix. Live requests can consume quota.",
         f"- [Free model IDs]({raw}/catalog/free.json): only exact `:free` IDs. Check current terms and workspace eligibility.",
         f"- [catalog/index.json]({raw}/catalog/index.json): every capability with type, modes, endpoint and price summary",
