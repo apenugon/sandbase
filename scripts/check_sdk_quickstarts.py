@@ -1,5 +1,6 @@
 """Exercise the first README snippets against loopback after building the JS SDK."""
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -31,6 +32,19 @@ def example(sdk, syntax):
     first = text.split(f"```{syntax}\n", 1)[1].split("\n```", 1)[0]
     assert '"/v1/models"' in first and '"GET"' in first
     return first
+
+
+def check_installation():
+    env = dict(os.environ, PYTHONPATH=str(SDK / "python"), GOPROXY="off")
+    env.pop("SANDBASE_API_KEY", None)
+    for sdk in ("python", "typescript", "go"):
+        readme = (SDK / sdk / "README.md").read_text(encoding="utf-8")
+        section = readme.split("## Check your installation", 1)[1]
+        command = section.split("```bash\n", 1)[1].split("\n```", 1)[0]
+        expected = "github.com/sandbaseai/sandbase/sdk/go" if sdk == "go" else "SandBase"
+        output = subprocess.check_output(shlex.split(command), cwd=SDK / sdk, env=env, text=True, timeout=30)
+        assert output.strip() == expected, output
+        print(sdk, "installation OK")
 
 
 def check():
@@ -65,4 +79,5 @@ def check():
 
 
 if __name__ == "__main__":
+    check_installation()
     check()

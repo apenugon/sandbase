@@ -15,7 +15,17 @@ npm ci
 npm run build
 ```
 
-In Windows PowerShell, [set and verify the key at a masked prompt](https://sandbaseai.github.io/cli/api-key/#powershell). Keep this terminal open for the examples below. If PowerShell blocks `npm.ps1`, use `npm.cmd ci` and `npm.cmd run build` for the build steps above.
+## Check your installation
+
+From `sdk/typescript`, check the built JavaScript export. Expect `SandBase`. If Node reports `ERR_MODULE_NOT_FOUND`, check the working directory and rerun the build. If PowerShell blocks `npm.ps1`, use `npm.cmd ci` and `npm.cmd run build`.
+
+```bash
+node --input-type=module -e "import { SandBase } from './dist/index.js'; console.log(SandBase.name)"
+```
+
+This check needs no API key. Continue with authentication only after it succeeds.
+
+In Windows PowerShell, [set and verify the key at a masked prompt](https://sandbaseai.github.io/cli/api-key/#powershell). Keep this terminal open for the examples below.
 
 In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Start your program from this terminal.
 

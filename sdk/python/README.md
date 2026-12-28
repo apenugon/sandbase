@@ -21,6 +21,24 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install ./sdk/python
 ```
 
+## Check your installation
+
+From the repository root, check that Python can import the client. Expect `SandBase`. If the module is missing, repeat the install with the same virtual environment.
+
+macOS or Linux with the virtual environment active:
+
+```bash
+python3 -c "from sandbase import SandBase; print(SandBase.__name__)"
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -c "from sandbase import SandBase; print(SandBase.__name__)"
+```
+
+This check needs no API key. Continue with authentication only after it succeeds.
+
 In Windows PowerShell, [set and verify the key at a masked prompt](https://sandbaseai.github.io/cli/api-key/#powershell). Keep this terminal open for the examples below.
 
 In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Start your program from this terminal.

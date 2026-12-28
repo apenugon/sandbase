@@ -25,4 +25,6 @@ jobs:
             & ([scriptblock]::Create($line))
             if ($LASTEXITCODE) { throw 'Installation failed' }
           }
-          .\.venv\Scripts\python.exe -I -c "from sandbase import SandBase; assert callable(SandBase)"
+          $verify = ($doc -split '```powershell\r?\n')[2] -split '```' | Select-Object -First 1
+          $output = & ([scriptblock]::Create($verify))
+          if ($LASTEXITCODE -or $output -cne 'SandBase') { throw 'Import check failed' }
