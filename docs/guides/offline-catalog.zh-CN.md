@@ -17,6 +17,7 @@
 将 `sandbase search "网页搜索" -t api -l 3` 粘贴到[网页目录](https://sandbaseai.github.io/cli/zh/catalog/)，或在仓库根目录运行下面的命令。
 
 ```sh
+python3 examples/python/import_catalog.py --search 'sandbase search -t embedding'
 python3 examples/python/import_catalog.py --search 'sandbase search "网页搜索" -t api -l 3'
 ```
 

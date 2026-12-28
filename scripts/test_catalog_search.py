@@ -88,6 +88,20 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertNotIn("private", result.stderr)
 
+    def test_type_only_search_paste(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0]["type"] = "embedding"
+        path.write_text(json.dumps(data))
+        for query in ("npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest search -t embedding",
+                      "sandbase.cmd discover --type=embedding -j", "sandbase search -tembedding --limit=1"):
+            result = self.invoke("--search", query)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, self.invoke("--type", "embedding").stdout)
+        for args in ("--json", "-l 1", "-t api --type=embedding", "--type=unknown", "-t api && echo private"):
+            self.assertEqual(self.invoke("--search", "sandbase search " + args).returncode, 2)
+        self.assertEqual(self.invoke("--search", "sandbase search -t embedding", "--type", "api").returncode, 2)
+
     def test_registry_and_vendor_paste(self):
         command = 'npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest search "Exa Search" -t api --vendor exa -l 3'
         for query in (command, "Exa Search vendor:exa", "sandbase discover --vendor exa --json",
