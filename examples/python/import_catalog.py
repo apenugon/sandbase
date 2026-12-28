@@ -362,17 +362,30 @@ def main():
     prefix = re.match(r"^(?:sandbase|npx (?:--registry=https://registry\.npmjs\.org )?-y @sandbaseai/cli@latest)[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]
-        match = re.fullmatch(r"""^(?:(?:-q|--query)[ \t]+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+))(?:[ \t]+(?:-t|--type)[ \t]+(api|llm|embedding))?(?:[ \t]+--vendor[ \t]+([a-zA-Z0-9][a-zA-Z0-9._-]*))?(?:[ \t]+(?:-l|--limit)[ \t]+([1-9][0-9]?|100))?(?:[ \t]+(?:-j|--json))?$""", command)
-        query = (next((v for v in match.groups()[:3] if v), "") if match else "").strip()
-        if not query or query.startswith("-") or "://" in query:
-            ap.error('Paste just the keywords or use sandbase search "web search" -t api.')
-        kind, vendor, limit = match.group(4, 5, 6)
+        arg = re.compile(r"""(?:(?:-t|--type)[ \t]+(api|llm|embedding)|--vendor[ \t]+([a-zA-Z0-9][a-zA-Z0-9._-]*)|(?:-l|--limit)[ \t]+([1-9][0-9]?|100)|(-j|--json)|(?:(?:-q|--query)[ \t]+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+)))(?:[ \t]+|$)""")
+        error = 'Paste just the keywords or use sandbase search "web search" -t api.'
+        options = {}
+        pos = 0
+        while pos < len(command):
+            match = arg.match(command, pos)
+            if not match:
+                ap.error(error)
+            key = ("type", "vendor", "limit", "json", "query", "query", "query")[match.lastindex - 1]
+            text = match[match.lastindex].strip()
+            if not text or (text.startswith("-") and key != "json") or "://" in text or key in options:
+                ap.error(error)
+            options[key] = text
+            pos = match.end()
+        query = options.get("query", "")
+        kind, vendor, limit = options.get("type"), options.get("vendor"), options.get("limit")
+        if not query and not vendor:
+            ap.error(error)
         if kind and a.type and kind != a.type:
             ap.error("--type conflicts with the pasted search command.")
         a.type = kind or a.type
         if limit and a.limit is None:
             a.limit = int(limit)
-        a.search = f"{query} vendor:{vendor}" if vendor else query
+        a.search = f"{query} vendor:{vendor}".strip() if vendor else query
     if a.search:
         a.search = inspection_query(a.search)
     if a.search and "://" in a.search:
