@@ -72,11 +72,13 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_invalid_shared_links_fail_without_echoing_private_fields(self):
         base = "https://sandbaseai.github.io/cli/catalog/#filters="
-        for fragment in ("q=a&limit=0", "limit=3", "q=a&limit=101", "q=a&limit=1&limit=2",
+        for fragment in ("q=%E7%BD", "q=private%2", "q=private&", "q=%ff", "q=private&type",
+                         "q=a&limit=0", "limit=3", "q=a&limit=101", "q=a&limit=1&limit=2",
                          "q=a&limit=1.2", "", "q=", "free=0", "type=unknown", "q=x&q=y", "extra=private", "q=" + "😀" * 129):
             result = self.invoke("--search", base + fragment)
             self.assertEqual(result.returncode, 2)
             self.assertNotIn("private", result.stderr)
+            self.assertIn("Copy the full", result.stderr)
         self.assertEqual(self.invoke("--search", base + "type=api", "--type", "llm").returncode, 2)
         self.assertEqual(self.invoke("--search", "https://example.org/cli/catalog/#filters=q=x").returncode, 2)
 

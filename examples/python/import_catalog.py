@@ -223,14 +223,18 @@ def inspection_query(text):
 
 def shared_filters(link, parser):
     """Read the fragment produced by the public catalog without fetching the URL."""
-    error = "Expected a SandBase catalog filter link with valid search conditions."
+    error = "Invalid or incomplete catalog link. Copy the full SandBase filter link or use --search with keywords."
     try:
         url = urllib.parse.urlsplit(link.strip())
         if (url.scheme != "https" or url.netloc != "sandbaseai.github.io"
                 or url.path not in ("/cli/catalog/", "/cli/zh/catalog/")
                 or not url.fragment.startswith("filters=")):
             parser.error(error)
-        fields = urllib.parse.parse_qs(url.fragment[8:], keep_blank_values=True, max_num_fields=5)
+        raw = url.fragment[8:]
+        if re.search(r"%(?![0-9A-Fa-f]{2})", raw):
+            parser.error(error)
+        fields = urllib.parse.parse_qs(raw, keep_blank_values=True, max_num_fields=5,
+                                       strict_parsing=True, errors="strict")
     except ValueError:
         parser.error(error)
     if any(key not in {"q", "type", "free", "sort", "limit"} or len(values) != 1 for key, values in fields.items()):
