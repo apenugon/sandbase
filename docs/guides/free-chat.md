@@ -2,6 +2,8 @@
 
 [简体中文](free-chat.zh-CN.md)
 
+[Browse free DeepSeek chat models](https://sandbaseai.github.io/cli/catalog/#filters=q=deepseek&type=llm&free=1) without installing anything or signing in. Copy the full model ID including `:free`. Removing the suffix may select a paid model.
+
 Use [check_free_chat.py](../../examples/python/check_free_chat.py) to distinguish an HTTP 402 response from a busy upstream service or an incomplete stream. Python 3.9+ is sufficient. Run from the repository root.
 
 ## Find free model IDs offline

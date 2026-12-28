@@ -2,6 +2,8 @@
 
 [English](free-chat.md)
 
+[在浏览器中查找 DeepSeek 免费聊天模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=deepseek&type=llm&free=1)，无需安装或登录。复制完整的模型 ID，保留 `:free` 后缀。去掉后缀可能会选中收费型号。
+
 在 SandBase 仓库根目录打开终端，使用 Python 3.9 或更高版本。运行 `python3 examples/python/import_catalog.py --free-only --type llm --search deepseek` 查看本地目录。目录快照无法确认账户资格。
 
 ## 发送一次请求
