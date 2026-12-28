@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/kuaishou.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Ftranscript#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve spoken dialogue transcripts with timestamps and segment breakdowns from a Kuaishou video link. Optional parameters extract structured attributes or generate summaries, quotes, selling points, or chapters.
 

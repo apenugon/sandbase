@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ebay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ebay%2Fstore#inspect)
 
-**Price:** from $0.002084 to $0.006252 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List product listings from a specific eBay seller using their account username. Filter results by localized eBay domains and navigate through catalog pages.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/coupang.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coupang%2Fproduct-detail#inspect)
 
-**Price:** from $0.003666 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003666 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up listing details, stock status, seller data, and historical price records for a Coupang Korea item using a URL or item identifiers.
 

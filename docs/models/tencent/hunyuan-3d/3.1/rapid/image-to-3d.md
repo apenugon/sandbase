@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-3d%2F3.1%2Frapid%2Fimage-to-3d#inspect)
 
-**Price:** from $0.3 to $0.5 per run, depending on parameters · **Modes:** async
+**Price:** $0.3–$0.5 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Hunyuan 3D 3.1 Rapid by Tencent quickly turns a single image into a textured or geometry-only 3D model.
 

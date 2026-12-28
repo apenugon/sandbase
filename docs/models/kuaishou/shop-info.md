@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/kuaishou.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fshop-info#inspect)
 
-**Price:** from $0.009 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up performance metrics, review tags, total sales, and search trends for a specific Kuaishou shop using a seller ID or shop URL.
 

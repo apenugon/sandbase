@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/kalshi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kalshi%2Fcombo-collections#inspect)
 
-**Price:** from $0.009584 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009584 per run in this example (actual price may vary) · **Modes:** sync
 
 List rule sets for Kalshi combos, including leg limits and eligible events. Supply an optional page token to browse multi-page results.
 

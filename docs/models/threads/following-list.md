@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/threads.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=threads%2Ffollowing-list#inspect)
 
-**Price:** from $0.001188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001188 per run in this example (actual price may vary) · **Modes:** sync
 
 List accounts followed by a specific Threads profile using their username or profile URL.
 

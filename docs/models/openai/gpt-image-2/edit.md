@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/openai.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-image-2%2Fedit#inspect)
 
-**Price:** from $0.02 to $0.73 per run, depending on parameters · **Modes:** async
+**Price:** $0.02–$0.73 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 GPT Image 2 Editing supports image editing and multi-image synthesis with high-quality results.
 

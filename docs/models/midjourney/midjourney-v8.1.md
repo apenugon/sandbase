@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/midjourney.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v8.1#inspect)
 
-**Price:** from $0.089 to $0.133 per run, depending on parameters · **Modes:** async
+**Price:** $0.089–$0.133 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Midjourney V8.1 text-to-image generation.
 

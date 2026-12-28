@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Fanimate#inspect)
 
-**Price:** from $0.35 per run, depending on parameters · **Modes:** async
+**Price:** $0.35 per run in this example (actual price may vary) · **Modes:** async
 
 Tripo Animate rigs a 3D character or creature and applies preset animations to it in one call (Tripo Rig + Animation Retarget).
 

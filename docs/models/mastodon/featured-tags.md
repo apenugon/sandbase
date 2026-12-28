@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Ffeatured-tags#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List the featured hashtags pinned to a Mastodon user profile along with post counts for each tag. Provide a username, handle, or profile URL to view an account's featured topics.
 

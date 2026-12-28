@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fmuse-image-2%2Ftext-to-image#inspect)
 
-**Price:** from $0.01 to $0.1 per run, depending on parameters · **Modes:** async
+**Price:** $0.01–$0.1 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Generate images from text prompts with Meta Muse Image 2, Meta's latest image model with strong prompt following and legible in-image text.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lowendtalk.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lowendtalk%2Flatest-posts#inspect)
 
-**Price:** from $0.001188 to $0.00594 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001188–$0.00594 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List recent discussions from LowEndTalk with opening post text, categories, and author details using optional pagination tokens.
 

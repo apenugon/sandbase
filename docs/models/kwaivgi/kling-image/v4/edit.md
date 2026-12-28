@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-image%2Fv4%2Fedit#inspect)
 
-**Price:** from $0.066 to $1.416 per run, depending on parameters · **Modes:** async
+**Price:** $0.066–$1.416 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Kling Image V4 Edit by Kuaishou edits or recomposes 1 to 10 reference images from a text instruction at native 2K, 4K or 8K resolution.
 

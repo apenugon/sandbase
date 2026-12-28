@@ -6,9 +6,9 @@ Call 5 hyper3d models through SandBase with one API key: no separate account, on
 |---|---|---|
 | [`hyper3d/rodin/2.5/fast/image-to-3d`](../models/hyper3d/rodin/2.5/fast/image-to-3d.md) | Rodin Gen-2.5 by Hyper3D (Deemos) generates game- and production-ready 3D assets from one to five reference images, tuned for speed with… | $0.1 per call |
 | [`hyper3d/rodin/2.5/fast/text-to-3d`](../models/hyper3d/rodin/2.5/fast/text-to-3d.md) | Rodin Gen-2.5 by Hyper3D (Deemos) generates game- and production-ready 3D assets from a text prompt, tuned for speed with the low tiers. | $0.1 per call |
-| [`hyper3d/rodin/2.5/image-to-3d`](../models/hyper3d/rodin/2.5/image-to-3d.md) | Rodin Gen-2.5 by Hyper3D (Deemos) generates game- and production-ready 3D assets from one to five reference images. | from $1.44 to $1.92 per run, depending on parameters |
-| [`hyper3d/rodin/2.5/text-to-3d`](../models/hyper3d/rodin/2.5/text-to-3d.md) | Rodin Gen-2.5 by Hyper3D (Deemos) generates game- and production-ready 3D assets from a text prompt. | from $1.44 to $1.92 per run, depending on parameters |
-| [`hyper3d/rodin/v2`](../models/hyper3d/rodin/v2.md) | Rodin Gen-2 by Hyper3D (Deemos) generates production-ready 3D assets from one to five reference images. | from $1.2 per run, depending on parameters |
+| [`hyper3d/rodin/2.5/image-to-3d`](../models/hyper3d/rodin/2.5/image-to-3d.md) | Rodin Gen-2.5 by Hyper3D (Deemos) generates game- and production-ready 3D assets from one to five reference images. | $1.44–$1.92 per run in these examples (actual price may fall outside this range) |
+| [`hyper3d/rodin/2.5/text-to-3d`](../models/hyper3d/rodin/2.5/text-to-3d.md) | Rodin Gen-2.5 by Hyper3D (Deemos) generates game- and production-ready 3D assets from a text prompt. | $1.44–$1.92 per run in these examples (actual price may fall outside this range) |
+| [`hyper3d/rodin/v2`](../models/hyper3d/rodin/v2.md) | Rodin Gen-2 by Hyper3D (Deemos) generates production-ready 3D assets from one to five reference images. | $1.2 per run in this example (actual price may vary) |
 
 ## Quick start
 

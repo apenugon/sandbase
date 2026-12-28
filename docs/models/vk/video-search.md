@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vk.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vk%2Fvideo-search#inspect)
 
-**Price:** from $0.024 to $0.12 per run, depending on parameters · **Modes:** sync
+**Price:** $0.024–$0.12 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search for videos on VK using text queries and retrieve video metadata, metrics, and owner details.
 

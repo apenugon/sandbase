@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/hyper3d.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hyper3d%2Frodin%2F2.5%2Ftext-to-3d#inspect)
 
-**Price:** from $1.44 to $1.92 per run, depending on parameters · **Modes:** async
+**Price:** $1.44–$1.92 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Rodin Gen-2.5 by Hyper3D (Deemos) generates game- and production-ready 3D assets from a text prompt.
 

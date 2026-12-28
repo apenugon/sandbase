@@ -4,10 +4,10 @@ Call 4 Web Reader endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`web-reader/check-robots`](../models/web-reader/check-robots.md) | Look up crawler access permissions for a public web address based on the host site's robots.txt directives. | from $0.001 per run, depending on parameters |
-| [`web-reader/crawl-site`](../models/web-reader/crawl-site.md) | Get Markdown content from multiple linked pages on a single domain starting from a base URL. | from $0.002937 per run, depending on parameters |
-| [`web-reader/read-url`](../models/web-reader/read-url.md) | Get clean Markdown text and metadata from a public web page by providing its URL. | from $0.001 per run, depending on parameters |
-| [`web-reader/read-urls`](../models/web-reader/read-urls.md) | Get parsed Markdown content and metadata for up to 20 public web addresses in a single call. | from $0.001791 per run, depending on parameters |
+| [`web-reader/check-robots`](../models/web-reader/check-robots.md) | Look up crawler access permissions for a public web address based on the host site's robots.txt directives. | $0.001 per run in this example (actual price may vary) |
+| [`web-reader/crawl-site`](../models/web-reader/crawl-site.md) | Get Markdown content from multiple linked pages on a single domain starting from a base URL. | $0.002937 per run in this example (actual price may vary) |
+| [`web-reader/read-url`](../models/web-reader/read-url.md) | Get clean Markdown text and metadata from a public web page by providing its URL. | $0.001 per run in this example (actual price may vary) |
+| [`web-reader/read-urls`](../models/web-reader/read-urls.md) | Get parsed Markdown content and metadata for up to 20 public web addresses in a single call. | $0.001791 per run in this example (actual price may vary) |
 
 ## Quick start
 

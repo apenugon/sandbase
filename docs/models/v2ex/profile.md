@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/v2ex.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=v2ex%2Fprofile#inspect)
 
-**Price:** from $0.009 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up public profile information for a V2EX member using their username or profile URL.
 

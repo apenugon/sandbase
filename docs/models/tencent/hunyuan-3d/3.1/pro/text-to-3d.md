@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-3d%2F3.1%2Fpro%2Ftext-to-3d#inspect)
 
-**Price:** from $0.5 to $0.8 per run, depending on parameters · **Modes:** async
+**Price:** $0.5–$0.8 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Hunyuan 3d 3.1 Pro is Tencent's text-to-3D AI model. Turn written descriptions into textured 3D objects with realistic geometry and materials.
 

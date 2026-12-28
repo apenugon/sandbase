@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/airbnb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=airbnb%2Freviews#inspect)
 
-**Price:** from $0.002084 to $0.01042 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List guest reviews, ratings, reviewer names, and timestamps for an Airbnb listing URL or property ID.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/government-contracts.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=gov-contracts%2Fua-tenders#inspect)
 
-**Price:** from $0.028791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.028791 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Ukrainian public tenders on Prozorro by keyword, buyer name, or notice ID. Returns procurement details including buyer organization, status, currency, and total amount.
 

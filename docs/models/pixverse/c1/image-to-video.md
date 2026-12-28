@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fc1%2Fimage-to-video#inspect)
 
-**Price:** from $0.03 to $1.8 per run, depending on parameters · **Modes:** async
+**Price:** $0.03–$1.8 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p, 720p, or 1080p, with optional generated music, sound effects, and dialogue.
 

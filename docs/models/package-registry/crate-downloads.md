@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/package-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=package-registry%2Fcrate-downloads#inspect)
 
-**Price:** from $0.001667 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001667 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve daily download counts for a specified Rust crate over the past 90 days across all versions.
 

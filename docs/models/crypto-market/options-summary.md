@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Foptions-summary#inspect)
 
-**Price:** from $0.012 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012 per run in this example (actual price may vary) · **Modes:** sync
 
 List the top 100 active cryptocurrency option contracts ranked by open interest, trading volume, or implied volatility for a specified settlement currency.
 

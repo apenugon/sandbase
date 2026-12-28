@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Ftimeline#inspect)
 
-**Price:** from $0.002084 to $0.01042 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List recent public posts from a specified Mastodon instance timeline. Accepts an instance domain, a result limit, and pagination tokens.
 

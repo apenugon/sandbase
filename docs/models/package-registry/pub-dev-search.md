@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/package-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=package-registry%2Fpub-dev-search#inspect)
 
-**Price:** from $0.006 per run, depending on parameters · **Modes:** sync
+**Price:** $0.006 per run in this example (actual price may vary) · **Modes:** sync
 
 Search for Dart and Flutter packages matching a keyword query. Returns package names, direct links, and registry rankings.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/trendyol.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trendyol%2Fprice-history#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Get daily historical listed prices and discount window statistics for a Trendyol product by link or ID.
 

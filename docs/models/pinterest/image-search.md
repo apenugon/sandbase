@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fimage-search#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Pinterest pins that visually match an input image or cropped region. Returns pin details including image links, external source URLs, engagement counts, and dimensions.
 

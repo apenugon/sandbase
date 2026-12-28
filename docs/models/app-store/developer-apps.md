@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/app-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=app-store%2Fdeveloper-apps#inspect)
 
-**Price:** from $0.004791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004791 per run in this example (actual price may vary) · **Modes:** sync
 
 List all iOS applications associated with a specific developer in a chosen App Store country storefront.
 

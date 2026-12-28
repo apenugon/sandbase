@@ -36,12 +36,12 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`roblox/marketplace-item`](../models/roblox/marketplace-item.md) | ~0.002 | sync | Price and details of a specific Roblox avatar item or bundle, including what a limited item resells for. |
 | [`roblox/marketplace-search`](../models/roblox/marketplace-search.md) | ~0.002 | sync | Find Roblox avatar items or bundles and their Robux prices, popularity and limited status. |
 | [`roblox/search`](../models/roblox/search.md) | ~0.002 | sync | Find Roblox games about a topic or by name (tower defense, obby, Adopt Me) and see how many are playing each. |
-| [`rumble/comments`](../models/rumble/comments.md) | 0.002084 | sync | List comments and replies for a specific Rumble video URL. Returns author profiles, interaction counts, timestamps,… |
-| [`rumble/profile`](../models/rumble/profile.md) | 0.002084 | sync | Fetch channel metadata, user profile metrics, or video details using a direct Rumble URL. |
-| [`rumble/search`](../models/rumble/search.md) | 0.002084–0.006252 | sync | Search Rumble for videos matching a keyword query. Returns video metadata, author details, engagement counts, and… |
-| [`rumble/trending`](../models/rumble/trending.md) | 0.002084–0.006252 | sync | List trending videos on Rumble filtered by time period and sorted by engagement metrics. |
-| [`rumble/user-posts`](../models/rumble/user-posts.md) | 0.002084–0.01042 | sync | List video posts and engagement metrics from a specified Rumble channel URL. |
-| [`rumble/video`](../models/rumble/video.md) | 0.002084 | sync | Look up comprehensive metadata, engagement stats, and uploader details for a specific Rumble video using its web… |
+| [`rumble/comments`](../models/rumble/comments.md) | example: 0.002084 | sync | List comments and replies for a specific Rumble video URL. Returns author profiles, interaction counts, timestamps,… |
+| [`rumble/profile`](../models/rumble/profile.md) | example: 0.002084 | sync | Fetch channel metadata, user profile metrics, or video details using a direct Rumble URL. |
+| [`rumble/search`](../models/rumble/search.md) | examples: 0.002084–0.006252 | sync | Search Rumble for videos matching a keyword query. Returns video metadata, author details, engagement counts, and… |
+| [`rumble/trending`](../models/rumble/trending.md) | examples: 0.002084–0.006252 | sync | List trending videos on Rumble filtered by time period and sorted by engagement metrics. |
+| [`rumble/user-posts`](../models/rumble/user-posts.md) | examples: 0.002084–0.01042 | sync | List video posts and engagement metrics from a specified Rumble channel URL. |
+| [`rumble/video`](../models/rumble/video.md) | example: 0.002084 | sync | Look up comprehensive metadata, engagement stats, and uploader details for a specific Rumble video using its web… |
 | [`sam-gov/detail`](../models/sam-gov/detail.md) | ~0.01 | sync | Fetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in… |
 | [`sam-gov/entities-changes`](../models/sam-gov/entities-changes.md) | ~0.01 | sync | Collect registrations updated since the last run. |
 | [`sam-gov/entities-get`](../models/sam-gov/entities-get.md) | ~0.01 | sync | You have UEIs or CAGE codes and want the registration records. |
@@ -53,8 +53,8 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`sam-gov/search`](../models/sam-gov/search.md) | ~0.01 | sync | Search US federal procurement tenders on SAM.gov: open solicitations, RFPs, RFQs, sources sought, presolicitations,… |
 | [`sams-club/product`](../models/sams-club/product.md) | ~0.00319 | sync | Fetch a SamsClub.com product by URL and get title, member price, stock, brand, model, UPC, rating, description, and… |
 | [`sams-club/search`](../models/sams-club/search.md) | ~0.00319 | sync | Search SamsClub.com by keyword with optional sort, price-range, and page filters and get title, member price, stock,… |
-| [`sandbase/image-to-prompt`](../models/sandbase/image-to-prompt.md) | 0.003 | sync | Turn a picture into a text-to-image prompt and a negative prompt, written for Midjourney, Stable Diffusion or plain… |
-| [`sandbase/video-to-prompt`](../models/sandbase/video-to-prompt.md) | 0.01 | sync | Watch a clip and write a text-to-video prompt for Sora, Veo, Kling or any model, with a negative prompt and a shot list. |
+| [`sandbase/image-to-prompt`](../models/sandbase/image-to-prompt.md) | example: 0.003 | sync | Turn a picture into a text-to-image prompt and a negative prompt, written for Midjourney, Stable Diffusion or plain… |
+| [`sandbase/video-to-prompt`](../models/sandbase/video-to-prompt.md) | example: 0.01 | sync | Watch a clip and write a text-to-video prompt for Sora, Veo, Kling or any model, with a negative prompt and a shot list. |
 | [`scholar/search-mixed`](../models/scholar/search-mixed.md) | 0.0036 / call | sync | Returns scholarly and academic search results matching a query. Supports filtering by publication year range and… |
 | [`scholar/search-scholar`](../models/scholar/search-scholar.md) | 0.0036 / call | sync | Search academic papers on Google Scholar: titles, authors, links, citation counts and snippets, with publication-year… |
 | [`scholar/search-web`](../models/scholar/search-web.md) | 0.0036 / call | sync | Returns web search results tailored to academic and research topics. Supports filtering by publication year ranges and… |
@@ -130,11 +130,11 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`secform4/search`](../models/secform4/search.md) | 0.01 / call | async | Searches for insider trading activity by company ticker symbol, CIK number, or company name. Returns all matching… |
 | [`secform4/significant-insider-buys`](../models/secform4/significant-insider-buys.md) | 0.01 / call | async | Returns insider purchase transactions filtered to significant buys only (larger dollar amounts). Same fields as… |
 | [`secform4/stock-options`](../models/secform4/stock-options.md) | 0.01 / call | async | Returns recent stock option transactions including exercises, awards, grants, conversions, and tax withholdings from… |
-| [`seek/company`](../models/seek/company.md) | 0.001 | sync | Look up an employer profile on SEEK using a company identifier or page URL to retrieve company size, industry, review… |
-| [`seek/company-jobs`](../models/seek/company-jobs.md) | 0.00575 | sync | List active job openings for a specific employer on SEEK using their numeric advertiser ID. Retrieve position details,… |
-| [`seek/company-reviews`](../models/seek/company-reviews.md) | 0.013437 | sync | List employee reviews, overall ratings, pros, and cons for an employer using its SEEK profile identifier or company URL. |
-| [`seek/job-detail`](../models/seek/job-detail.md) | 0.001 | sync | Look up detailed information for a single job posting on SEEK, Jobstreet, or JobsDB using its URL or job ID. |
-| [`seek/search`](../models/seek/search.md) | 0.002084–0.02084 | sync | Search job listings across supported SEEK regional markets using keywords and location filters. Returns posting… |
+| [`seek/company`](../models/seek/company.md) | example: 0.001 | sync | Look up an employer profile on SEEK using a company identifier or page URL to retrieve company size, industry, review… |
+| [`seek/company-jobs`](../models/seek/company-jobs.md) | example: 0.00575 | sync | List active job openings for a specific employer on SEEK using their numeric advertiser ID. Retrieve position details,… |
+| [`seek/company-reviews`](../models/seek/company-reviews.md) | example: 0.013437 | sync | List employee reviews, overall ratings, pros, and cons for an employer using its SEEK profile identifier or company URL. |
+| [`seek/job-detail`](../models/seek/job-detail.md) | example: 0.001 | sync | Look up detailed information for a single job posting on SEEK, Jobstreet, or JobsDB using its URL or job ID. |
+| [`seek/search`](../models/seek/search.md) | examples: 0.002084–0.02084 | sync | Search job listings across supported SEEK regional markets using keywords and location filters. Returns posting… |
 | [`segari/scrape/product`](../models/segari/scrape/product.md) | 0.024 / call | async | Extract structured data from a Segari product page URL: price, availability and product details. |
 | [`semrush/backlink-anchors`](../models/semrush/backlink-anchors.md) | ~0.08 | sync | Anchor texts used in backlinks to a domain or URL, with backlink counts per anchor. |
 | [`semrush/backlink-competitors`](../models/semrush/backlink-competitors.md) | ~0.08 | sync | Domains with a backlink profile similar to the target, ranked by similarity. |

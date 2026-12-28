@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/threads.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=threads%2Fprofiles-batch#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 Get profile metadata, follower metrics, and topic tags for multiple Threads accounts at once using an array of usernames or profile URLs.
 

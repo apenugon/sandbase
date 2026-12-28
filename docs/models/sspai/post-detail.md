@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sspai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sspai%2Fpost-detail#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve full article text and metadata from SSPAI using an article link or post ID.
 

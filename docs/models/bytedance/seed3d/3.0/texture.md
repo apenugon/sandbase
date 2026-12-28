@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseed3d%2F3.0%2Ftexture#inspect)
 
-**Price:** from $0.288 to $0.432 per run, depending on parameters · **Modes:** async
+**Price:** $0.288–$0.432 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Seed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh from a front image and up to five optional extra views, at 4K or 8K, with the option to keep the mesh's UV layout.
 

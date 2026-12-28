@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fsection-pins#inspect)
 
-**Price:** from $0.024 per run, depending on parameters · **Modes:** sync
+**Price:** $0.024 per run in this example (actual price may vary) · **Modes:** sync
 
 List pins located within a specific Pinterest board section using its section ID.
 

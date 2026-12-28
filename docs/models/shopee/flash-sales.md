@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/shopee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shopee%2Fflash-sales#inspect)
 
-**Price:** from $0.025397 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025397 per run in this example (actual price may vary) · **Modes:** sync
 
 List flash sale products displayed on the home page of a regional Shopee store. Takes an optional country code and an optional session identifier.
 

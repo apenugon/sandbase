@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fdeveloper-apps#inspect)
 
-**Price:** from $0.003583 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003583 per run in this example (actual price may vary) · **Modes:** sync
 
 List all Google Play applications released by a specific developer using their numeric developer ID or exact store name.
 

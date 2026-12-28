@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinduoduo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinduoduo%2Fcategories#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List Pinduoduo product categories arranged in a flattened three-level hierarchy. Filter by a top-level category identifier to inspect a single branch or omit it to retrieve the full tree.
 

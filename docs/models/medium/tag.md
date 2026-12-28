@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/medium.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=medium%2Ftag#inspect)
 
-**Price:** from $0.002084 to $0.006252 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List articles categorized under a specific Medium topic tag. Provide a tag slug to retrieve article titles, excerpts, author details, and engagement metrics.
 

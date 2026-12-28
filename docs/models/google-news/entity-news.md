@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-news.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-news%2Fentity-news#inspect)
 
-**Price:** from $0.009584 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009584 per run in this example (actual price may vary) · **Modes:** sync
 
 List Google News articles about a specific person, company, or location using a Google entity ID. Filter stories by country edition and language code.
 

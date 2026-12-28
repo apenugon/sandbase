@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/weibo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Ftopic-trend#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Get time-series engagement metrics for a Weibo topic, including reads, discussions, interactions, and original posts broken down into periodic intervals.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/iqiyi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=iqiyi%2Fvideo-heat#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up iQIYI popularity heat scores for specified video and album identifiers.
 

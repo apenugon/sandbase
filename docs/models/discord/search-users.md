@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/discord.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=discord%2Fsearch-users#inspect)
 
-**Price:** from $0.002084 to $0.01042 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search for public Discord accounts matching a query by username or display name. Returns matching user profiles, identifiers, avatars, and associated server counts.
 

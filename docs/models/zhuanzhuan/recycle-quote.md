@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/zhuanzhuan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhuanzhuan%2Frecycle-quote#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up trade-in valuation, price trends, configuration options, and recent completed transactions for a specific device model on Zhuanzhuan.
 

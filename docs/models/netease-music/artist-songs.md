@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/netease-cloud-music.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=netease-music%2Fartist-songs#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List songs by a NetEase Cloud Music artist ordered by popularity or release time using an artist ID or profile URL.
 

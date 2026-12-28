@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/us-regulations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=us-regulations%2Fpresidential-documents#inspect)
 
-**Price:** from $0.033584 per run, depending on parameters · **Modes:** sync
+**Price:** $0.033584 per run in this example (actual price may vary) · **Modes:** sync
 
 List presidential executive orders, proclamations, determinations, and memoranda with optional filters for president, date range, subtype, and keywords.
 

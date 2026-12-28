@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fresolve-links#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 Resolve an Instagram post URL, shortcode, or numeric media ID into standard platform identifiers. Returns the canonical URL, shortcode, and numeric media ID.
 

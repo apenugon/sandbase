@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-3d%2F3.6%2Ftext-to-3d#inspect)
 
-**Price:** from $0.8 to $2 per run, depending on parameters · **Modes:** async
+**Price:** $0.8–$2 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Hunyuan 3D 3.6 (Hy3D 3.6) is Tencent's newest native 3D generation model. Turn a text prompt into a detailed high-poly 3D model with PBR materials, up to 2,000,000 faces, for games, film and 3D printing.
 

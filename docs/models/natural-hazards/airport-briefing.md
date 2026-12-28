@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/natural-hazards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=natural-hazards%2Fairport-briefing#inspect)
 
-**Price:** from $0.001249 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001249 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up current weather observations and terminal forecasts for an airport using its IATA or ICAO code. Returns raw and parsed METAR and TAF data along with airfield location details.
 

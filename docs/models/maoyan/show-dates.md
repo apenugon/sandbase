@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/maoyan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=maoyan%2Fshow-dates#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List upcoming showtime dates for a specific film in a selected city using Maoyan movie and city identifiers.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/iqiyi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=iqiyi%2Fhot-lists#inspect)
 
-**Price:** from $0.011749 per run, depending on parameters · **Modes:** sync
+**Price:** $0.011749 per run in this example (actual price may vary) · **Modes:** sync
 
 List trending titles across iQIYI search categories, including TV series, movies, and animations. Filter by category name and specify the number of results up to 20.
 

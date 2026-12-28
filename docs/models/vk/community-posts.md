@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vk.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vk%2Fcommunity-posts#inspect)
 
-**Price:** from $0.018 per run, depending on parameters · **Modes:** sync
+**Price:** $0.018 per run in this example (actual price may vary) · **Modes:** sync
 
 List the latest posts from a public VK community wall using its numeric identifier or link. Returns up to 10 recent entries with text, media classifications, and image links.
 

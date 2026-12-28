@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/vidu.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq3%2Fimage-to-video%2Fturbo#inspect)
 
-**Price:** from $0.04 to $1.28 per run, depending on parameters · **Modes:** async
+**Price:** $0.04–$1.28 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Vidu Q3 Turbo by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 

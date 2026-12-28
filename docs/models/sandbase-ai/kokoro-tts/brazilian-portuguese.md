@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fkokoro-tts%2Fbrazilian-portuguese#inspect)
 
-**Price:** from $0.00138 per run, depending on parameters · **Modes:** async
+**Price:** $0.00138 per run in this example (actual price may vary) · **Modes:** async
 
 Kokoro TTS Brazilian Portuguese is a lightweight, fast text-to-speech model that reads Brazilian Portuguese text with natural intonation using 3 preset voices and adjustable speed.
 

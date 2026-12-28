@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Fservers#inspect)
 
-**Price:** from $0.012605 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012605 per run in this example (actual price may vary) · **Modes:** sync
 
 List Mastodon instances listed in the project directory filtered by category, language, or search terms.
 

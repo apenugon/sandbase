@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amazon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon%2Fkeyword-intersections#inspect)
 
-**Price:** from $0.017271 per run, depending on parameters · **Modes:** sync
+**Price:** $0.017271 per run in this example (actual price may vary) · **Modes:** sync
 
 Get shared search keywords and rank positions for 2 to 10 Amazon ASINs. Evaluates overlapping keywords from each product's 200 highest-volume search queries in the US store.
 

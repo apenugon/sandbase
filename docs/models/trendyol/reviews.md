@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/trendyol.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trendyol%2Freviews#inspect)
 
-**Price:** from $0.012646 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012646 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve buyer reviews, star ratings, and aggregate feedback metrics for a given Trendyol product URL or ID.
 

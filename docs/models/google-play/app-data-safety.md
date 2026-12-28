@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fapp-data-safety#inspect)
 
-**Price:** from $0.004791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004791 per run in this example (actual price may vary) · **Modes:** sync
 
 Get the declared data safety disclosures, privacy policies, and developer contact details for an Android application using its package name.
 

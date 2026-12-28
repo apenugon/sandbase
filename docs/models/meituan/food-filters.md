@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/meituan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meituan%2Ffood-filters#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up restaurant and food venue counts for a Meituan city broken down by district, business area, metro line, and station.
 

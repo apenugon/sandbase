@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/company-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=company-registry%2Ffilings#inspect)
 
-**Price:** from $0.03 per run, depending on parameters · **Modes:** sync
+**Price:** $0.03 per run in this example (actual price may vary) · **Modes:** sync
 
 List historical filings for a United Kingdom company using its official company number. Results include submission dates, form categories, descriptions, and direct links to official document files.
 

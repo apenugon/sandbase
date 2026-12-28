@@ -53,7 +53,7 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`x-ai/grok-tts`](../models/x-ai/grok-tts.md) | Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and speaking styles for… | from $0.015 per run, depending on parameters |
+| [`x-ai/grok-tts`](../models/x-ai/grok-tts.md) | Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and speaking styles for… | $0.015 per run in this example (actual price may vary) |
 | [`x-ai/grok-voice`](../models/x-ai/grok-voice.md) | Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its transcript. Optional… | about $0.04 per call |
 
 ## Quick start

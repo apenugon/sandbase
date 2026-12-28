@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/zhuanzhuan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhuanzhuan%2Fseller-info#inspect)
 
-**Price:** from $0.009 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up public profile metrics and account metadata for a Zhuanzhuan seller using a numeric seller ID or profile URL. Returns verification tags, trade volume, review counts, and recent activity status.
 

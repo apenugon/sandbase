@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fpopular-weekly#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve the curated list of weekly must-watch videos from Bilibili by issue number, or access the latest issue by default.
 

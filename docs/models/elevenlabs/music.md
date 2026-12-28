@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fmusic#inspect)
 
-**Price:** from $0.6 to $6 per run, depending on parameters · **Modes:** async
+**Price:** $0.6–$6 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Music is ElevenLabs's AI audio generation model. Produce high-quality music tracks, sound effects, and audio landscapes from natural language prompts.
 

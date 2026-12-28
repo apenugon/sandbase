@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lobsters.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lobsters%2Ftag-posts#inspect)
 
-**Price:** from $0.001188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001188 per run in this example (actual price may vary) · **Modes:** sync
 
 List stories from Lobsters assigned to a specific tag in site display order. Requires a tag name and supports pagination tokens for additional pages.
 

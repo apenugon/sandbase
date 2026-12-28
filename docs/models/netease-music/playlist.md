@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/netease-cloud-music.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=netease-music%2Fplaylist#inspect)
 
-**Price:** from $0.001 to $0.005 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001–$0.005 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Retrieve tracks, rankings, and metadata from a NetEase Cloud Music playlist using its numeric ID or URL.
 

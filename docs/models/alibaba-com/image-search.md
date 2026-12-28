@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/alibaba-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba-com%2Fimage-search#inspect)
 
-**Price:** from $0.003834 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003834 per run in this example (actual price may vary) · **Modes:** sync
 
 Search for visually similar Alibaba.com products using an image link or an existing product URL.
 

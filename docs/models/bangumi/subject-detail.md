@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bangumi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bangumi%2Fsubject-detail#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up comprehensive metadata for a Bangumi entry using a subject link or ID. Returns titles, categories, community scores, user tracking numbers, and release information.
 

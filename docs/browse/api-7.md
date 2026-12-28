@@ -10,8 +10,8 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
-| [`discourse/search-posts`](../models/discourse/search-posts.md) | 0.013209 | sync | Search public forum posts and replies across supported Discourse communities using full-text keywords. |
-| [`discourse/topic-detail`](../models/discourse/topic-detail.md) | 0.005041 | sync | Get posts and thread metrics from a forum topic using a topic URL or numeric topic identifier. |
+| [`discourse/search-posts`](../models/discourse/search-posts.md) | example: 0.013209 | sync | Search public forum posts and replies across supported Discourse communities using full-text keywords. |
+| [`discourse/topic-detail`](../models/discourse/topic-detail.md) | example: 0.005041 | sync | Get posts and thread metrics from a forum topic using a topic URL or numeric topic identifier. |
 | [`doi/metadata`](../models/doi/metadata.md) | ~0.01 | sync | You need the title, authors, venue, year or a citation for a DOI, or the full CSL/DataCite record. |
 | [`doi/monthly-statistics`](../models/doi/monthly-statistics.md) | ~0.01 | sync | Chart DOI system growth or resolution volume over time. |
 | [`doi/prefix`](../models/doi/prefix.md) | ~0.01 | sync | Learn which agency and which metadata endpoint serve every DOI under a prefix. |
@@ -19,25 +19,25 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`doi/registration-agency`](../models/doi/registration-agency.md) | ~0.01 | sync | Triage a list of DOIs before fetching metadata: which are real, and which agency's metadata service will answer. |
 | [`doi/resolution-statistics`](../models/doi/resolution-statistics.md) | ~0.01 | sync | Size the DOI system or see where resolutions come from. |
 | [`doi/resolve`](../models/doi/resolve.md) | ~0.01 | sync | You hold a DOI (or a doi.org link) and want its canonical landing URL, its registration agency and the raw handle… |
-| [`dongchedi/new-cars`](../models/dongchedi/new-cars.md) | 0.068042 | sync | List newly launched or upcoming car models in China by month, including launch dates, series identifiers, and pricing… |
-| [`dongchedi/series-prices`](../models/dongchedi/series-prices.md) | 0.039521 | sync | List trim-level vehicle pricing for a specific car model in a Chinese city, including official guide figures, local… |
-| [`dongchedi/video-categories`](../models/dongchedi/video-categories.md) | 0.0045 | sync | List the standard video categories on Dongchedi along with their default display ranks. |
-| [`dongchedi/videos`](../models/dongchedi/videos.md) | 0.076312 | sync | List car videos from Dongchedi filtered by category or vehicle model series ID. Each response returns approximately 24… |
+| [`dongchedi/new-cars`](../models/dongchedi/new-cars.md) | example: 0.068042 | sync | List newly launched or upcoming car models in China by month, including launch dates, series identifiers, and pricing… |
+| [`dongchedi/series-prices`](../models/dongchedi/series-prices.md) | example: 0.039521 | sync | List trim-level vehicle pricing for a specific car model in a Chinese city, including official guide figures, local… |
+| [`dongchedi/video-categories`](../models/dongchedi/video-categories.md) | example: 0.0045 | sync | List the standard video categories on Dongchedi along with their default display ranks. |
+| [`dongchedi/videos`](../models/dongchedi/videos.md) | example: 0.076312 | sync | List car videos from Dongchedi filtered by category or vehicle model series ID. Each response returns approximately 24… |
 | [`doordash/search`](../models/doordash/search.md) | 0.01 / call | sync | Search DoorDash stores and dishes by keyword and delivery address, with store name, rating, delivery fee, ETA and menu… |
 | [`doordash/store`](../models/doordash/store.md) | 0.01 / call | sync | Retrieve store profiles, operating hours, full menus, item pricing, and customer reviews from DoorDash using a store ID. |
-| [`douban/celebrity-detail`](../models/douban/celebrity-detail.md) | 0.005396 | sync | Get profile details for a Douban film celebrity using their numeric ID or profile URL. |
-| [`douban/group-info`](../models/douban/group-info.md) | 0.001 | sync | Retrieve public profile information, community metrics, and metadata for a Douban group using its numeric ID or web URL. |
-| [`douban/group-topic`](../models/douban/group-topic.md) | 0.002084–0.01042 | sync | Fetch content, metadata, and reader replies for a specific Douban group topic using its webpage URL. |
-| [`douban/group-topics`](../models/douban/group-topics.md) | 0.043188 | sync | List topics from a Douban group sorted by newest activity, with pinned topics at the top of the first page. |
+| [`douban/celebrity-detail`](../models/douban/celebrity-detail.md) | example: 0.005396 | sync | Get profile details for a Douban film celebrity using their numeric ID or profile URL. |
+| [`douban/group-info`](../models/douban/group-info.md) | example: 0.001 | sync | Retrieve public profile information, community metrics, and metadata for a Douban group using its numeric ID or web URL. |
+| [`douban/group-topic`](../models/douban/group-topic.md) | examples: 0.002084–0.01042 | sync | Fetch content, metadata, and reader replies for a specific Douban group topic using its webpage URL. |
+| [`douban/group-topics`](../models/douban/group-topics.md) | example: 0.043188 | sync | List topics from a Douban group sorted by newest activity, with pinned topics at the top of the first page. |
 | [`douban/movie-comments`](../models/douban/movie-comments.md) | 0.014286 / call | sync | Short comments (one-line reviews) on a Douban movie or TV subject with rating, user and location, sorted by time or… |
 | [`douban/movie-review-detail`](../models/douban/movie-review-detail.md) | 0.014286 / call | sync | Get a single Douban long-form review by its review ID. Use it to inspect a known review after discovering it in a… |
 | [`douban/movie-reviews`](../models/douban/movie-reviews.md) | 0.014286 / call | sync | Get paginated Douban long-form reviews for a movie or TV subject, ordered by time or popularity. Use it to browse… |
 | [`douban/recent-hot-movie`](../models/douban/recent-hot-movie.md) | 0.014286 / call | sync | Get a paginated list of movies currently featured in Douban's recent-hot collection. Use it to discover popular movie… |
 | [`douban/recent-hot-tv`](../models/douban/recent-hot-tv.md) | 0.014286 / call | sync | Get a paginated list of TV titles currently featured in Douban's recent-hot collection. Use it to discover popular… |
-| [`douban/search`](../models/douban/search.md) | 0.002084–0.006252 | sync | Search for Douban media items including movies, books, and music by keyword and category filters. |
-| [`douban/subject-collection`](../models/douban/subject-collection.md) | 0.012 | sync | Retrieve ranked entries from official Douban charts and collections using a collection identifier. |
+| [`douban/search`](../models/douban/search.md) | examples: 0.002084–0.006252 | sync | Search for Douban media items including movies, books, and music by keyword and category filters. |
+| [`douban/subject-collection`](../models/douban/subject-collection.md) | example: 0.012 | sync | Retrieve ranked entries from official Douban charts and collections using a collection identifier. |
 | [`douban/subject-detail`](../models/douban/subject-detail.md) | 0.014286 / call | sync | Get the public detail page data for a Douban movie or TV subject by subject ID. Use it to inspect a known title before… |
-| [`douban/user-info`](../models/douban/user-info.md) | 0.009 | sync | Look up public profile information for a Douban account using a profile URL, custom username, or numeric user ID. |
+| [`douban/user-info`](../models/douban/user-info.md) | example: 0.009 | sync | Look up public profile information for a Douban account using a profile URL, custom username, or numeric user ID. |
 | [`douyin/app-v3/brand-hot-search-list`](../models/douyin/app-v3/brand-hot-search-list.md) | 0.001 / call | sync | Returns the current Douyin brand hot search list and category data. Use it to track trending brand searches and… |
 | [`douyin/app-v3/brand-hot-search-list-detail`](../models/douyin/app-v3/brand-hot-search-list-detail.md) | 0.001 / call (free quota) | sync | Returns detailed brand hot search list data from Douyin for a specific category. Requires a category identifier to… |
 | [`douyin/app-v3/generate-short-url`](../models/douyin/app-v3/generate-short-url.md) | 0.001 / call | sync | Converts a standard Douyin web link into a shortened Douyin URL. Returns the shortened link string and operation… |

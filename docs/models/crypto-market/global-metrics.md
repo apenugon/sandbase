@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fglobal-metrics#inspect)
 
-**Price:** from $0.002396 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002396 per run in this example (actual price may vary) · **Modes:** sync
 
 Get aggregate cryptocurrency market statistics, including total market capitalization, 24-hour trading volume, asset dominance percentages, and sector-level metrics. Requires no input parameters.
 

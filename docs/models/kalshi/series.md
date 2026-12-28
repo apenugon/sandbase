@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/kalshi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kalshi%2Fseries#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List Kalshi market series with their recurrence frequencies, tags, and resolution sources. Filter by category and adjust the maximum number of items returned.
 

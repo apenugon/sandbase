@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/taobao.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=taobao%2Ftrending-searches#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List trending search queries from the Taobao home page search box, with an optional limit parameter to cap the number of returned results.
 

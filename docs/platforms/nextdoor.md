@@ -5,7 +5,7 @@ Call 3 Nextdoor endpoints through SandBase with one API key: no separate account
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`nextdoor/business`](../models/nextdoor/business.md) | Fetch one Nextdoor business page by its slug, with phone, email, website, and street address. | about $0.00242 per call |
-| [`nextdoor/directory`](../models/nextdoor/directory.md) | List public directory entries including neighborhoods and areas from a specified Nextdoor city or directory URL. | from $0.002084 to $0.004168 per run, depending on parameters |
+| [`nextdoor/directory`](../models/nextdoor/directory.md) | List public directory entries including neighborhoods and areas from a specified Nextdoor city or directory URL. | $0.002084–$0.004168 per run in these examples (actual price may fall outside this range) |
 | [`nextdoor/search`](../models/nextdoor/search.md) | Search local businesses on Nextdoor by city and category to retrieve contact details, physical addresses, and profile links. | about $0.0648 per call |
 
 ## Quick start

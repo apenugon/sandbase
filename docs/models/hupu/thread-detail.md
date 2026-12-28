@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hupu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hupu%2Fthread-detail#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Get content, author information, and engagement statistics for a single Hupu forum thread using its URL or thread ID.
 

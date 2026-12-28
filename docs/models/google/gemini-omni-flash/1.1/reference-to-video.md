@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-omni-flash%2F1.1%2Freference-to-video#inspect)
 
-**Price:** from $0.09 to $3 per run, depending on parameters · **Modes:** async
+**Price:** $0.09–$3 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Gemini Omni Flash 1.1 Reference to Video by Google generates a short video with synchronized audio guided by up to ten reference images and up to three short reference videos.
 

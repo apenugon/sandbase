@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Fconvert#inspect)
 
-**Price:** from $0.1 per run, depending on parameters · **Modes:** async
+**Price:** $0.1 per run in this example (actual price may vary) · **Modes:** async
 
 Tripo Convert exports a 3D model to GLTF, FBX, USDZ, OBJ, STL or 3MF, with optional quad remesh, scaling and texture settings.
 

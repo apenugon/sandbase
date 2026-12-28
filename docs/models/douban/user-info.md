@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/douban.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douban%2Fuser-info#inspect)
 
-**Price:** from $0.009 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up public profile information for a Douban account using a profile URL, custom username, or numeric user ID.
 

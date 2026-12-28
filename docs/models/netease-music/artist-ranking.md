@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/netease-cloud-music.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=netease-music%2Fartist-ranking#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List the top 100 artists on NetEase Cloud Music for a selected geographic region. Accepts a target region parameter to view Chinese, Western, Korean, or Japanese music rankings.
 

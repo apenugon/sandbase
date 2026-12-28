@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vk.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vk%2Fuser-posts#inspect)
 
-**Price:** from $0.007645 to $0.038225 per run, depending on parameters · **Modes:** sync
+**Price:** $0.007645–$0.038225 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Retrieve wall posts from a specific VK profile or community by handle, numeric ID, or page URL. Returns post content, attached media URLs, and engagement metrics including likes, reposts, and views.
 

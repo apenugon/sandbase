@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/minimax-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fvoice-design#inspect)
 
-**Price:** from $3.03 per run, depending on parameters · **Modes:** async
+**Price:** $3.03 per run in this example (actual price may vary) · **Modes:** async
 
 MiniMax Voice Design by MiniMax creates a new reusable voice from a text description of its timbre, age, and style, and returns a spoken preview.
 

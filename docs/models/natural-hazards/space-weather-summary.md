@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/natural-hazards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=natural-hazards%2Fspace-weather-summary#inspect)
 
-**Price:** from $0.009 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009 per run in this example (actual price may vary) · **Modes:** sync
 
 Get current space weather conditions including solar storm scales, solar wind speed, the planetary Kp index, and recent alert summaries without passing input parameters.
 

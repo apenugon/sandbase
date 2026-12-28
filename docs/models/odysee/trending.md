@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/odysee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=odysee%2Ftrending#inspect)
 
-**Price:** from $0.002084 to $0.006252 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List currently trending videos on Odysee along with titles, channel information, durations, and tags.
 

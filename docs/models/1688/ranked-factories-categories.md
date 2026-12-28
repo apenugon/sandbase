@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Franked-factories-categories#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List available factory leaderboard rankings on 1688 for a specified leaf category or retrieve platform-recommended rankings when no category is supplied.
 

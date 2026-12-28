@@ -4,10 +4,10 @@ Call 4 LowEndTalk endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`lowendtalk/category-posts`](../models/lowendtalk/category-posts.md) | List recent discussions from a specific LowEndTalk category slug. Returns opening post contents, author usernames, timestamps, and… | from $0.001188 to $0.00594 per run, depending on parameters |
-| [`lowendtalk/comments`](../models/lowendtalk/comments.md) | List comments from a LowEndTalk discussion using a thread link or discussion ID. | from $0.001188 per run, depending on parameters |
-| [`lowendtalk/latest-posts`](../models/lowendtalk/latest-posts.md) | List recent discussions from LowEndTalk with opening post text, categories, and author details using optional pagination tokens. | from $0.001188 to $0.00594 per run, depending on parameters |
-| [`lowendtalk/post-detail`](../models/lowendtalk/post-detail.md) | Get the title, opening post content, author, and timestamp of a LowEndTalk discussion by URL or discussion ID. | from $0.001188 per run, depending on parameters |
+| [`lowendtalk/category-posts`](../models/lowendtalk/category-posts.md) | List recent discussions from a specific LowEndTalk category slug. Returns opening post contents, author usernames, timestamps, and… | $0.001188–$0.00594 per run in these examples (actual price may fall outside this range) |
+| [`lowendtalk/comments`](../models/lowendtalk/comments.md) | List comments from a LowEndTalk discussion using a thread link or discussion ID. | $0.001188 per run in this example (actual price may vary) |
+| [`lowendtalk/latest-posts`](../models/lowendtalk/latest-posts.md) | List recent discussions from LowEndTalk with opening post text, categories, and author details using optional pagination tokens. | $0.001188–$0.00594 per run in these examples (actual price may fall outside this range) |
+| [`lowendtalk/post-detail`](../models/lowendtalk/post-detail.md) | Get the title, opening post content, author, and timestamp of a LowEndTalk discussion by URL or discussion ID. | $0.001188 per run in this example (actual price may vary) |
 
 ## Quick start
 

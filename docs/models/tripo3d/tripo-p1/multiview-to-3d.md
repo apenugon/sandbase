@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo-p1%2Fmultiview-to-3d#inspect)
 
-**Price:** from $0.4 to $0.7 per run, depending on parameters · **Modes:** async
+**Price:** $0.4–$0.7 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Tripo P1 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object.
 

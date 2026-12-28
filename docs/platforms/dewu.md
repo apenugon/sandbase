@@ -4,7 +4,7 @@ Call 1 Dewu endpoints through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`dewu/product-summary`](../models/dewu/product-summary.md) | Look up overall product price summaries for items on Dewu using an SPU identifier, product URL, or share link. | from $0.008334 per run, depending on parameters |
+| [`dewu/product-summary`](../models/dewu/product-summary.md) | Look up overall product price summaries for items on Dewu using an SPU identifier, product URL, or share link. | $0.008334 per run in this example (actual price may vary) |
 
 ## Quick start
 

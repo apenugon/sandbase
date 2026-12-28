@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lemmy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemmy%2Fcomment-replies#inspect)
 
-**Price:** from $0.004791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004791 per run in this example (actual price may vary) · **Modes:** sync
 
 Get a Lemmy comment and its nested replies up to eight levels deep using a comment ID or link.
 

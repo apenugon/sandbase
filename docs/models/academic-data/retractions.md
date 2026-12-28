@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/academic-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=academic-data%2Fretractions#inspect)
 
-**Price:** from $0.014395 per run, depending on parameters · **Modes:** sync
+**Price:** $0.014395 per run in this example (actual price may vary) · **Modes:** sync
 
 List retracted academic papers and retraction notices filtered by keyword or retraction recording dates.
 

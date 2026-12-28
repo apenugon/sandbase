@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-image-2.6-flare#inspect)
 
-**Price:** from $0.01 to $0.27 per run, depending on parameters · **Modes:** sync, async
+**Price:** $0.01–$0.27 per run in these examples (actual price may fall outside this range) · **Modes:** sync, async
 
 GPT Image 2.6 Flare is optimized for fast, high-quality image generation, with improved layout quality for posters, product imagery, and other professional visuals.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wechat-mp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-mp%2Faccount-search#inspect)
 
-**Price:** from $0.024 to $0.48 per run, depending on parameters · **Modes:** sync
+**Price:** $0.024–$0.48 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search for WeChat Official Accounts and Mini Programs by keyword. Returns matching entity details including names, aliases, IDs, and profile descriptions.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/telegram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=telegram%2Fmembers#inspect)
 
-**Price:** from $0.001 to $0.05 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001–$0.05 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List visible members of a public Telegram group using its username or link.
 

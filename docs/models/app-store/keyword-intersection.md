@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/app-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=app-store%2Fkeyword-intersection#inspect)
 
-**Price:** from $0.017271 per run, depending on parameters · **Modes:** sync
+**Price:** $0.017271 per run in this example (actual price may vary) · **Modes:** sync
 
 Get shared search keywords and rank positions across multiple iOS apps in the US App Store. Takes 2 to 10 Apple app IDs to find overlapping rankings.
 

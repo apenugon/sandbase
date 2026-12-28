@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/resemble-ai.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox%2Ftext-to-speech#inspect)
 
-**Price:** from $0.001525 per run, depending on parameters · **Modes:** async
+**Price:** $0.001525 per run in this example (actual price may vary) · **Modes:** async
 
 Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration control, and zero-shot voice cloning from a reference clip.
 

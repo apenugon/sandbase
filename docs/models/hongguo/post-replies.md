@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hongguo-short-drama.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hongguo%2Fpost-replies#inspect)
 
-**Price:** from $0.025001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025001 per run in this example (actual price may vary) · **Modes:** sync
 
 Fetch threaded replies under a specific comment on a Hongguo Short Drama post or fan-made video. Requires a comment ID and optionally accepts the post URL and type.
 

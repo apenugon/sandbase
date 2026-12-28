@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/product-recalls.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-recalls%2Feu-recalls#inspect)
 
-**Price:** from $0.004188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004188 per run in this example (actual price may vary) · **Modes:** sync
 
 List safety alerts for non-food consumer products from the European Safety Gate system. Filter records by product category, notifying country, country of origin, risk type, or date range.
 

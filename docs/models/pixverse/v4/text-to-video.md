@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fv4%2Ftext-to-video#inspect)
 
-**Price:** from $0.15 to $0.8 per run, depending on parameters · **Modes:** async
+**Price:** $0.15–$0.8 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 PixVerse V4 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets.
 

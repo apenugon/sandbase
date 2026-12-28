@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/naver.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=naver%2Fnews-comments#inspect)
 
-**Price:** from $0.001791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001791 per run in this example (actual price may vary) · **Modes:** sync
 
 Get reader comments and reaction metrics for a specific Naver News article URL. Returns up to 50 comments sorted by popularity, date, or reply count.
 

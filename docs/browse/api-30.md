@@ -10,24 +10,24 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
-| [`zhuanzhuan/model-deals`](../models/zhuanzhuan/model-deals.md) | 0.045 | sync | List recent completed buyer transactions for a specific device model using its model identifier. Returns transaction… |
-| [`zhuanzhuan/model-reviews`](../models/zhuanzhuan/model-reviews.md) | 0.025001 | sync | Get buyer reviews and satisfaction ratings for a specific product model on Zhuanzhuan by model ID. |
-| [`zhuanzhuan/new-arrivals`](../models/zhuanzhuan/new-arrivals.md) | 0.045 | sync | List newly listed secondhand merchandise across Zhuanzhuan or within a specific category, returning item details,… |
-| [`zhuanzhuan/product-offers`](../models/zhuanzhuan/product-offers.md) | 0.045 | sync | Look up and compare active listings of the same model on Zhuanzhuan using an item identifier or link. Returns up to… |
-| [`zhuanzhuan/qc-records`](../models/zhuanzhuan/qc-records.md) | 0.045 | sync | List recent quality check records and inspection outcomes for a specific device model using its model ID. |
-| [`zhuanzhuan/recycle-deals`](../models/zhuanzhuan/recycle-deals.md) | 0.045 | sync | List recent trade-in transactions and seller reviews across Zhuanzhuan using pagination tokens. |
-| [`zhuanzhuan/recycle-market`](../models/zhuanzhuan/recycle-market.md) | 0.045 | sync | List trade-in market valuations and demand metrics for device models ordered by popularity. Filter listings by… |
-| [`zhuanzhuan/recycle-models`](../models/zhuanzhuan/recycle-models.md) | 0.045 | sync | Search Zhuanzhuan's trade-in device catalog by keyword to retrieve matching device models, identifiers, and maximum… |
-| [`zhuanzhuan/recycle-price-table`](../models/zhuanzhuan/recycle-price-table.md) | 0.045 | sync | List trade-in valuation records for device models within a Zhuanzhuan product category. Filter by category ID or brand… |
-| [`zhuanzhuan/recycle-quote`](../models/zhuanzhuan/recycle-quote.md) | 0.025001 | sync | Look up trade-in valuation, price trends, configuration options, and recent completed transactions for a specific… |
-| [`zhuanzhuan/recycle-rankings`](../models/zhuanzhuan/recycle-rankings.md) | 0.045 | sync | List popular trade-in device models and price-reducing defect rankings on Zhuanzhuan by board category. |
-| [`zhuanzhuan/reviews`](../models/zhuanzhuan/reviews.md) | 0.045 | sync | List buyer reviews for a specific Zhuanzhuan item listing using an item URL or ID. Includes review text, ratings,… |
-| [`zhuanzhuan/search`](../models/zhuanzhuan/search.md) | 0.045 | sync | Search Zhuanzhuan's officially inspected listings by keyword, category, price range, and item condition. |
-| [`zhuanzhuan/seller-info`](../models/zhuanzhuan/seller-info.md) | 0.009 | sync | Look up public profile metrics and account metadata for a Zhuanzhuan seller using a numeric seller ID or profile URL.… |
-| [`zhuanzhuan/seller-items`](../models/zhuanzhuan/seller-items.md) | 0.045 | sync | List inspected items currently listed for sale by a specific Zhuanzhuan seller. Accepts a seller ID or profile URL… |
-| [`zhuanzhuan/trending-searches`](../models/zhuanzhuan/trending-searches.md) | 0.0045 | sync | List ranked search box keywords and suggested terms for a specific Zhuanzhuan category. |
+| [`zhuanzhuan/model-deals`](../models/zhuanzhuan/model-deals.md) | example: 0.045 | sync | List recent completed buyer transactions for a specific device model using its model identifier. Returns transaction… |
+| [`zhuanzhuan/model-reviews`](../models/zhuanzhuan/model-reviews.md) | example: 0.025001 | sync | Get buyer reviews and satisfaction ratings for a specific product model on Zhuanzhuan by model ID. |
+| [`zhuanzhuan/new-arrivals`](../models/zhuanzhuan/new-arrivals.md) | example: 0.045 | sync | List newly listed secondhand merchandise across Zhuanzhuan or within a specific category, returning item details,… |
+| [`zhuanzhuan/product-offers`](../models/zhuanzhuan/product-offers.md) | example: 0.045 | sync | Look up and compare active listings of the same model on Zhuanzhuan using an item identifier or link. Returns up to… |
+| [`zhuanzhuan/qc-records`](../models/zhuanzhuan/qc-records.md) | example: 0.045 | sync | List recent quality check records and inspection outcomes for a specific device model using its model ID. |
+| [`zhuanzhuan/recycle-deals`](../models/zhuanzhuan/recycle-deals.md) | example: 0.045 | sync | List recent trade-in transactions and seller reviews across Zhuanzhuan using pagination tokens. |
+| [`zhuanzhuan/recycle-market`](../models/zhuanzhuan/recycle-market.md) | example: 0.045 | sync | List trade-in market valuations and demand metrics for device models ordered by popularity. Filter listings by… |
+| [`zhuanzhuan/recycle-models`](../models/zhuanzhuan/recycle-models.md) | example: 0.045 | sync | Search Zhuanzhuan's trade-in device catalog by keyword to retrieve matching device models, identifiers, and maximum… |
+| [`zhuanzhuan/recycle-price-table`](../models/zhuanzhuan/recycle-price-table.md) | example: 0.045 | sync | List trade-in valuation records for device models within a Zhuanzhuan product category. Filter by category ID or brand… |
+| [`zhuanzhuan/recycle-quote`](../models/zhuanzhuan/recycle-quote.md) | example: 0.025001 | sync | Look up trade-in valuation, price trends, configuration options, and recent completed transactions for a specific… |
+| [`zhuanzhuan/recycle-rankings`](../models/zhuanzhuan/recycle-rankings.md) | example: 0.045 | sync | List popular trade-in device models and price-reducing defect rankings on Zhuanzhuan by board category. |
+| [`zhuanzhuan/reviews`](../models/zhuanzhuan/reviews.md) | example: 0.045 | sync | List buyer reviews for a specific Zhuanzhuan item listing using an item URL or ID. Includes review text, ratings,… |
+| [`zhuanzhuan/search`](../models/zhuanzhuan/search.md) | example: 0.045 | sync | Search Zhuanzhuan's officially inspected listings by keyword, category, price range, and item condition. |
+| [`zhuanzhuan/seller-info`](../models/zhuanzhuan/seller-info.md) | example: 0.009 | sync | Look up public profile metrics and account metadata for a Zhuanzhuan seller using a numeric seller ID or profile URL.… |
+| [`zhuanzhuan/seller-items`](../models/zhuanzhuan/seller-items.md) | example: 0.045 | sync | List inspected items currently listed for sale by a specific Zhuanzhuan seller. Accepts a seller ID or profile URL… |
+| [`zhuanzhuan/trending-searches`](../models/zhuanzhuan/trending-searches.md) | example: 0.0045 | sync | List ranked search box keywords and suggested terms for a specific Zhuanzhuan category. |
 | [`zillow/agent-profile`](../models/zillow/agent-profile.md) | 0.0008 / call (free quota) | sync | Fetch one Zillow real estate agent's profile by URL: name, phone, email, brokerage, rating, review count, sales, and… |
-| [`zillow/agents`](../models/zillow/agents.md) | 0.002084–0.02084 | sync | Search real estate agents on Zillow by state abbreviation, with optional filters for city, brokerage, and rating.… |
+| [`zillow/agents`](../models/zillow/agents.md) | examples: 0.002084–0.02084 | sync | Search real estate agents on Zillow by state abbreviation, with optional filters for city, brokerage, and rating.… |
 | [`zillow/mortgage-rates`](../models/zillow/mortgage-rates.md) | 0.05 / call | async | Retrieve current mortgage interest rates from Zillow Home Loans. Returns rates for various loan types including… |
 | [`zillow/open-houses`](../models/zillow/open-houses.md) | 0.03 / call | async | Retrieve the scheduled open houses for a property listing by its Zillow property ID (zpid), together with the… |
 | [`zillow/property-details`](../models/zillow/property-details.md) | 0.0008 / call (free quota) | sync | Fetch full details for a single Zillow property listing by URL (price, facts and features, photos, and price/tax… |

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/aliexpress.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=aliexpress%2Fratings#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve aggregate star ratings, score counts, and positive feedback percentages for an AliExpress item using its product URL.
 

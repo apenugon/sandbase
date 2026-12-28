@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.7%2Fimage-to-video#inspect)
 
-**Price:** from $0.2 to $1.05 per run, depending on parameters · **Modes:** async
+**Price:** $0.2–$1.05 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Alibaba Wan 2.7 image-to-video model transforming still images into video with native audio generation.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/government-contracts.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=gov-contracts%2Fuk-tenders#inspect)
 
-**Price:** from $0.024 per run, depending on parameters · **Modes:** sync
+**Price:** $0.024 per run in this example (actual price may vary) · **Modes:** sync
 
 Search UK public procurement notices from Contracts Finder by keyword, date range, or procurement stage.
 

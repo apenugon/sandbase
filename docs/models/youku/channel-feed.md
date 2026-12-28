@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/youku.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youku%2Fchannel-feed#inspect)
 
-**Price:** from $0.096 per run, depending on parameters · **Modes:** sync
+**Price:** $0.096 per run in this example (actual price may vary) · **Modes:** sync
 
 List titles from a selected Youku channel category along with ranking positions, summaries, and artwork links.
 

@@ -14,14 +14,14 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`wechat-channels/video-title`](../models/wechat-channels/video-title.md) | 0.021429 / call | sync | Get lightweight title information for a WeChat Channels video by object ID and optional nonce ID. Use it to identify… |
 | [`wechat-mp/account-basic-info`](../models/wechat-mp/account-basic-info.md) | 0.142857 / call | sync | Get basic profile information for a WeChat Official Account by account name. Use it to identify or enrich a known… |
 | [`wechat-mp/account-history-articles`](../models/wechat-mp/account-history-articles.md) | 0.042857 / call | sync | Get historical posts for a WeChat Official Account by username, with cursor pagination and article, video, audio, or… |
-| [`wechat-mp/account-principal`](../models/wechat-mp/account-principal.md) | 0.008334 | sync | Look up official owner and verification details for a WeChat Official Account using its identifier or name. |
-| [`wechat-mp/account-search`](../models/wechat-mp/account-search.md) | 0.024–0.48 | sync | Search for WeChat Official Accounts and Mini Programs by keyword. Returns matching entity details including names,… |
+| [`wechat-mp/account-principal`](../models/wechat-mp/account-principal.md) | example: 0.008334 | sync | Look up official owner and verification details for a WeChat Official Account using its identifier or name. |
+| [`wechat-mp/account-search`](../models/wechat-mp/account-search.md) | examples: 0.024–0.48 | sync | Search for WeChat Official Accounts and Mini Programs by keyword. Returns matching entity details including names,… |
 | [`wechat-mp/article-comment`](../models/wechat-mp/article-comment.md) | 0.028571 / call | sync | Get top-level comments for a WeChat Official Account article by URL, with an optional buffer cursor for pagination.… |
 | [`wechat-mp/article-detail`](../models/wechat-mp/article-detail.md) | 0.021429 / call | sync | Get a WeChat Official Account article by URL with selectable plain-text or rich-text content mode. Use it to collect a… |
 | [`wechat-mp/article-metrics`](../models/wechat-mp/article-metrics.md) | 0.021429 / call | sync | Get basic interaction metrics for a WeChat Official Account article URL that ends with #rd or #wechat_redirect. Use it… |
-| [`wechat-mp/article-search`](../models/wechat-mp/article-search.md) | 0.012–0.06 | sync | Search WeChat Official Account articles by keyword with filters for category and date range. Returns article titles,… |
+| [`wechat-mp/article-search`](../models/wechat-mp/article-search.md) | examples: 0.012–0.06 | sync | Search WeChat Official Account articles by keyword with filters for category and date range. Returns article titles,… |
 | [`wechat-mp/convert-article-link`](../models/wechat-mp/convert-article-link.md) | 0.014286 / call | sync | Expands a WeChat Official Account article link to its resolved long-form destination. Use it to normalize a short or… |
-| [`wechat-mp/mini-program-search`](../models/wechat-mp/mini-program-search.md) | 0.008334 | sync | Search for WeChat Mini Programs matching a given keyword query. Returns mini program listings up to a specified limit. |
+| [`wechat-mp/mini-program-search`](../models/wechat-mp/mini-program-search.md) | example: 0.008334 | sync | Search for WeChat Mini Programs matching a given keyword query. Returns mini program listings up to a specified limit. |
 | [`wechat-mp/search-suggestions`](../models/wechat-mp/search-suggestions.md) | 0.114286 / call | sync | Get WeChat search suggestions for a keyword, optionally scoped by a supported business type. Use it to expand or… |
 | [`wechat-mp/search-wechat-index`](../models/wechat-mp/search-wechat-index.md) | 0.114286 / call | sync | Query WeChat Index for a keyword. Use it to examine trend interest within WeChat before planning content, campaigns,… |
 | [`wechat-mp/v2/account-articles`](../models/wechat-mp/v2/account-articles.md) | 0.01 / call | sync | Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one… |
@@ -39,7 +39,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`wechat-search/search-miniprogram`](../models/wechat-search/search-miniprogram.md) | 0.114286 / call | sync | Search WeChat Mini Programs by keyword with page, offset, and continuation-state pagination. Use it to discover mini… |
 | [`wechat-search/v2/search`](../models/wechat-search/v2/search.md) | 0.01 / call | sync | Search WeChat with one endpoint: official account articles, accounts, Channels videos, live streams, news and more.… |
 | [`wechat-search/v2/search-videos`](../models/wechat-search/v2/search-videos.md) | 0.01 / call | sync | Search WeChat Channels videos by keyword with duration, sort (relevance, newest, most liked) and publish-time filters.… |
-| [`weibo/ai-search-index`](../models/weibo/ai-search-index.md) | 0.009 | sync | Look up the Weibo AI search index for a public figure using their Chinese name. |
+| [`weibo/ai-search-index`](../models/weibo/ai-search-index.md) | example: 0.009 | sync | Look up the Weibo AI search index for a public figure using their Chinese name. |
 | [`weibo/app/ai-smart-search`](../models/weibo/app/ai-smart-search.md) | 0.001 / call | sync | Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional… |
 | [`weibo/app/home-recommend-feed`](../models/weibo/app/home-recommend-feed.md) | 0.001 / call | sync | Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items… |
 | [`weibo/app/hot-search`](../models/weibo/app/hot-search.md) | 0.001 / call (free quota) | sync | Returns current Weibo hot search rankings across various categories. Supports filtering by category such as realtime… |
@@ -61,28 +61,28 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`weibo/app/user-videos`](../models/weibo/app/user-videos.md) | 0.001 / call | sync | Returns the video feed for a specified Weibo user in a waterfall layout. Accepts a user identifier and an optional… |
 | [`weibo/app/video-detail`](../models/weibo/app/video-detail.md) | 0.001 / call (free quota) | sync | Retrieves detailed information for a single Weibo video, including playback URLs and metadata, based on a specified… |
 | [`weibo/app/video-featured-feed`](../models/weibo/app/video-featured-feed.md) | 0.001 / call | sync | Returns featured video feed cards from the Weibo video section. Supports pagination using page numbers to browse… |
-| [`weibo/article-detail`](../models/weibo/article-detail.md) | 0.025001 | sync | Get the text, media, reader counts, and author information of a single Weibo article using its URL or article ID. |
-| [`weibo/channel-videos`](../models/weibo/channel-videos.md) | 0.001188 | sync | List videos from a specified Weibo video channel or sub-channel ordered by popularity or recency. Requires a numeric… |
+| [`weibo/article-detail`](../models/weibo/article-detail.md) | example: 0.025001 | sync | Get the text, media, reader counts, and author information of a single Weibo article using its URL or article ID. |
+| [`weibo/channel-videos`](../models/weibo/channel-videos.md) | example: 0.001188 | sync | List videos from a specified Weibo video channel or sub-channel ordered by popularity or recency. Requires a numeric… |
 | [`weibo/fans`](../models/weibo/fans.md) | 0.014286 / call | sync | Get a page of fan accounts that follow a Weibo user identified by UID. Use it to browse the account's follower… |
 | [`weibo/followers`](../models/weibo/followers.md) | 0.014286 / call | sync | Get a page of accounts followed by a Weibo user identified by UID. Use it to examine the account's outgoing follow… |
 | [`weibo/hot-search`](../models/weibo/hot-search.md) | 0.014286 / call | sync | Get the current Weibo hot-search ranking. Use it to identify trending topics for newsroom monitoring, content… |
-| [`weibo/keyword-stats`](../models/weibo/keyword-stats.md) | 0.025001 | sync | Get mention volume, interaction counts, view totals, and video plays for a specific keyword on Weibo across 24-hour… |
-| [`weibo/keyword-trend`](../models/weibo/keyword-trend.md) | 0.045 | sync | Get metric trends for a specific keyword on Weibo across custom time intervals. Requires a keyword and accepts an… |
-| [`weibo/live-room`](../models/weibo/live-room.md) | 0.025001 | sync | Look up metadata and metrics for a single Weibo live broadcast using its room link or identifier. |
-| [`weibo/live-rooms`](../models/weibo/live-rooms.md) | 0.045 | sync | List active live broadcast rooms currently recommended by Weibo without providing any request parameters. |
+| [`weibo/keyword-stats`](../models/weibo/keyword-stats.md) | example: 0.025001 | sync | Get mention volume, interaction counts, view totals, and video plays for a specific keyword on Weibo across 24-hour… |
+| [`weibo/keyword-trend`](../models/weibo/keyword-trend.md) | example: 0.045 | sync | Get metric trends for a specific keyword on Weibo across custom time intervals. Requires a keyword and accepts an… |
+| [`weibo/live-room`](../models/weibo/live-room.md) | example: 0.025001 | sync | Look up metadata and metrics for a single Weibo live broadcast using its room link or identifier. |
+| [`weibo/live-rooms`](../models/weibo/live-rooms.md) | example: 0.045 | sync | List active live broadcast rooms currently recommended by Weibo without providing any request parameters. |
 | [`weibo/post-comments`](../models/weibo/post-comments.md) | 0.014286 / call | sync | Get comments for a Weibo post identified by MID, with optional maxId cursor pagination and time or hot sorting. |
 | [`weibo/search-all`](../models/weibo/search-all.md) | 0.014286 / call | sync | Search Weibo posts by keyword within a required day-and-hour time range, with page-based pagination, hot or time… |
-| [`weibo/topic-info`](../models/weibo/topic-info.md) | 0.025001 | sync | Get overall engagement metrics, author counts, and 30-day trending records for a specific Weibo topic. |
-| [`weibo/topic-trend`](../models/weibo/topic-trend.md) | 0.045 | sync | Get time-series engagement metrics for a Weibo topic, including reads, discussions, interactions, and original posts… |
-| [`weibo/trending-detail`](../models/weibo/trending-detail.md) | 0.025001 | sync | Look up lifecycle metrics, ranking records, and duration for a specific Weibo trending topic using its exact search… |
-| [`weibo/trending-today`](../models/weibo/trending-today.md) | 0.001188 | sync | List the top 50 search queries recorded on Weibo's daily trending page without requiring any input parameters. |
+| [`weibo/topic-info`](../models/weibo/topic-info.md) | example: 0.025001 | sync | Get overall engagement metrics, author counts, and 30-day trending records for a specific Weibo topic. |
+| [`weibo/topic-trend`](../models/weibo/topic-trend.md) | example: 0.045 | sync | Get time-series engagement metrics for a Weibo topic, including reads, discussions, interactions, and original posts… |
+| [`weibo/trending-detail`](../models/weibo/trending-detail.md) | example: 0.025001 | sync | Look up lifecycle metrics, ranking records, and duration for a specific Weibo trending topic using its exact search… |
+| [`weibo/trending-today`](../models/weibo/trending-today.md) | example: 0.001188 | sync | List the top 50 search queries recorded on Weibo's daily trending page without requiring any input parameters. |
 | [`weibo/tv-component`](../models/weibo/tv-component.md) | 0.014286 / call | sync | Get Weibo TV video details for a colon-delimited object ID (OID). Use it to look up a known TV video for content… |
-| [`weibo/user-about`](../models/weibo/user-about.md) | 0.001188 | sync | Get biographical, background, and verification details for a Weibo user using their unique ID or profile link. |
+| [`weibo/user-about`](../models/weibo/user-about.md) | example: 0.001188 | sync | Get biographical, background, and verification details for a Weibo user using their unique ID or profile link. |
 | [`weibo/user-detail`](../models/weibo/user-detail.md) | 0.014286 / call | sync | Get a Weibo user profile identified by UID. Use it to look up a known account for creator research, profile review, or… |
 | [`weibo/user-post`](../models/weibo/user-post.md) | 0.014286 / call | sync | Get posts published by a Weibo user identified by UID, using page numbers and a required sinceId cursor after the… |
-| [`weibo/user-super-topics`](../models/weibo/user-super-topics.md) | 0.001188 | sync | Get the dedicated super topic fan community for a Weibo account using its user ID. |
+| [`weibo/user-super-topics`](../models/weibo/user-super-topics.md) | example: 0.001188 | sync | Get the dedicated super topic fan community for a Weibo account using its user ID. |
 | [`weibo/user-video-list`](../models/weibo/user-video-list.md) | 0.014286 / call | sync | Get a Weibo user's video waterfall feed by UID, with an optional cursor from a prior response. Use it to browse videos… |
-| [`weibo/video-channels`](../models/weibo/video-channels.md) | 0.0045 | sync | List all video categories and sub-channels on Weibo along with their unique identifiers. |
+| [`weibo/video-channels`](../models/weibo/video-channels.md) | example: 0.0045 | sync | List all video categories and sub-channels on Weibo along with their unique identifiers. |
 | [`weibo/web-v2/advanced-search`](../models/weibo/web-v2/advanced-search.md) | 0.001 / call (free quota) | sync | Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type… |
 | [`weibo/web-v2/ai-related-search`](../models/weibo/web-v2/ai-related-search.md) | 0.001 / call | sync | Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and… |
 | [`weibo/web-v2/ai-search`](../models/weibo/web-v2/ai-search.md) | 0.001 / call | sync | Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic… |
@@ -118,10 +118,10 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`weibo/web-v2/video-comments`](../models/weibo/web-v2/video-comments.md) | 0.001 / call | sync | Get top-level comments for a Weibo video post using its video object ID. Returns comment text, engagement statistics,… |
 | [`weibo/web-v2/video-detail`](../models/weibo/web-v2/video-detail.md) | 0.001 / call | sync | Retrieve metadata, author information, and direct stream links for a Weibo video using its object ID. |
 | [`weibo/web-v2/video-search`](../models/weibo/web-v2/video-search.md) | 0.001 / call | sync | Searches Weibo video posts by keyword with sorting options for popular or all results, returning matching posts, user… |
-| [`weidian/product-detail`](../models/weidian/product-detail.md) | 0.001 | sync | Retrieve comprehensive product information from Weidian, including inventory, price ranges, variant specifications,… |
-| [`weidian/reviews`](../models/weidian/reviews.md) | 0.029646 | sync | List customer reviews for a specific Weidian item using its product ID or product URL. Returns review text, star… |
-| [`weidian/shop-info`](../models/weidian/shop-info.md) | 0.009 | sync | Get public profile details for a Weidian shop using its numeric shop ID or store URL, including store metadata,… |
-| [`weidian/shop-products`](../models/weidian/shop-products.md) | 0.012063 | sync | List items available in a specific Weidian storefront using a shop ID or store URL. |
+| [`weidian/product-detail`](../models/weidian/product-detail.md) | example: 0.001 | sync | Retrieve comprehensive product information from Weidian, including inventory, price ranges, variant specifications,… |
+| [`weidian/reviews`](../models/weidian/reviews.md) | example: 0.029646 | sync | List customer reviews for a specific Weidian item using its product ID or product URL. Returns review text, star… |
+| [`weidian/shop-info`](../models/weidian/shop-info.md) | example: 0.009 | sync | Get public profile details for a Weidian shop using its numeric shop ID or store URL, including store metadata,… |
+| [`weidian/shop-products`](../models/weidian/shop-products.md) | example: 0.012063 | sync | List items available in a specific Weidian storefront using a shop ID or store URL. |
 | [`wellfound/company-jobs`](../models/wellfound/company-jobs.md) | 0.02 / call | async | List all open job positions at a specific company. Returns job listings with title, compensation, location, and job… |
 | [`wellfound/company-profile`](../models/wellfound/company-profile.md) | 0.02 / call | async | Retrieve a company profile by slug, including description, size, badges, and basic info. Returns stale_input if the… |
 | [`wellfound/job-autocomplete-roles`](../models/wellfound/job-autocomplete-roles.md) | 0.01 / call | async | Get a list of common job role slugs available on Wellfound. These slugs can be used to construct Wellfound role search… |
@@ -129,20 +129,20 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`wellfound/trending-startups`](../models/wellfound/trending-startups.md) | 0.02 / call | async | Fetch trending startups currently hiring from the Wellfound homepage. Returns a curated list of startups that… |
 | [`whole-foods/product`](../models/whole-foods/product.md) | 0.00015 / call | async | Get a Whole Foods Market product by URL with name, brand, price, size, ingredients, nutrition and dietary labels. |
 | [`whole-foods/search`](../models/whole-foods/search.md) | 0.00015 / call | async | Search Whole Foods Market grocery products by keyword with name, brand, price, size and product URL, optionally for a… |
-| [`wikipedia/article`](../models/wikipedia/article.md) | 0.001791 | sync | Look up full content, metadata, sections, categories, and references for a Wikipedia article using its page link. |
-| [`wikipedia/article-search`](../models/wikipedia/article-search.md) | 0.11975 | sync | Search Wikipedia articles matching a keyword across language editions and get snippets, URLs, word counts, and… |
-| [`wikipedia/category-members`](../models/wikipedia/category-members.md) | 0.129583 | sync | List articles and subcategories belonging to a specified Wikipedia category. |
-| [`wikipedia/langlinks`](../models/wikipedia/langlinks.md) | 0.001062 | sync | List all alternate language editions of a given Wikipedia article along with their localized titles, URLs, and… |
+| [`wikipedia/article`](../models/wikipedia/article.md) | example: 0.001791 | sync | Look up full content, metadata, sections, categories, and references for a Wikipedia article using its page link. |
+| [`wikipedia/article-search`](../models/wikipedia/article-search.md) | example: 0.11975 | sync | Search Wikipedia articles matching a keyword across language editions and get snippets, URLs, word counts, and… |
+| [`wikipedia/category-members`](../models/wikipedia/category-members.md) | example: 0.129583 | sync | List articles and subcategories belonging to a specified Wikipedia category. |
+| [`wikipedia/langlinks`](../models/wikipedia/langlinks.md) | example: 0.001062 | sync | List all alternate language editions of a given Wikipedia article along with their localized titles, URLs, and… |
 | [`wikipedia/reference-languages`](../models/wikipedia/reference-languages.md) | ~0.001 | sync | List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or… |
 | [`wikipedia/reference-projects`](../models/wikipedia/reference-projects.md) | ~0.001 | sync | List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such… |
-| [`wikipedia/summary`](../models/wikipedia/summary.md) | 0.001 | sync | Get the opening summary, descriptive metadata, coordinates, and preview images for a Wikipedia article using its URL. |
+| [`wikipedia/summary`](../models/wikipedia/summary.md) | example: 0.001 | sync | Get the opening summary, descriptive metadata, coordinates, and preview images for a Wikipedia article using its URL. |
 | [`wikipedia/wikidata-item`](../models/wikipedia/wikidata-item.md) | ~0.002 | sync | Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with… |
 | [`wikipedia/wikidata-labels`](../models/wikipedia/wikidata-labels.md) | ~0.002 | sync | Get the name of a Wikidata item or property in every language, keyed by language code. |
 | [`wikipedia/wikidata-property`](../models/wikipedia/wikidata-property.md) | ~0.002 | sync | Read a Wikidata property by PID: its labels, descriptions, datatype and statements. |
-| [`wildberries/product-detail`](../models/wildberries/product-detail.md) | 0.001249 | sync | Look up listing information, specifications, image URLs, and sizing tables for a Wildberries product using its numeric… |
-| [`wildberries/questions`](../models/wildberries/questions.md) | 0.007249 | sync | List customer questions and seller answers for a specific Wildberries item using its product ID or URL. |
-| [`wildberries/reviews`](../models/wildberries/reviews.md) | 0.007249 | sync | List customer reviews for a Wildberries item using its product identifier or URL. Returns review scores, text… |
-| [`wildberries/seller-info`](../models/wildberries/seller-info.md) | 0.00275 | sync | Look up a Wildberries merchant's legal name, trademark, and store link using their seller ID or storefront URL. |
+| [`wildberries/product-detail`](../models/wildberries/product-detail.md) | example: 0.001249 | sync | Look up listing information, specifications, image URLs, and sizing tables for a Wildberries product using its numeric… |
+| [`wildberries/questions`](../models/wildberries/questions.md) | example: 0.007249 | sync | List customer questions and seller answers for a specific Wildberries item using its product ID or URL. |
+| [`wildberries/reviews`](../models/wildberries/reviews.md) | example: 0.007249 | sync | List customer reviews for a Wildberries item using its product identifier or URL. Returns review scores, text… |
+| [`wildberries/seller-info`](../models/wildberries/seller-info.md) | example: 0.00275 | sync | Look up a Wildberries merchant's legal name, trademark, and store link using their seller ID or storefront URL. |
 | [`wipo/get-coverage`](../models/wipo/get-coverage.md) | ~0.01 | sync | To list the office codes accepted by search_trademarks and see how fresh each collection is. |
 | [`wipo/get-database-stats`](../models/wipo/get-database-stats.md) | ~0.01 | sync | For the size of the database and the distribution of records by office or country. |
 | [`wipo/get-trademark`](../models/wipo/get-trademark.md) | ~0.01 | sync | After search_trademarks, with a result's st13. |

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fselected-shops#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve ranked lists of top-performing 1688 shops within a specific leaf category based on sales, repurchases, new arrivals, or quality metrics. Access shop performance statistics, operational ratings, and leading product offerings.
 

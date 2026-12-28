@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Ff5-tts#inspect)
 
-**Price:** from $0.0081 per run, depending on parameters · **Modes:** async
+**Price:** $0.0081 per run in this example (actual price may vary) · **Modes:** async
 
 F5 TTS clones a voice from a reference clip and speaks new text in it, using the F5-TTS or E2-TTS flow-matching model, with optional silence removal.
 

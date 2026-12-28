@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/minimax-2.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fh3-image-highspeed#inspect)
 
-**Price:** from $0.039 to $0.13 per run, depending on parameters · **Modes:** async
+**Price:** $0.039–$0.13 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt enhancement, aspect ratios from 1:3 to 3:1 and 1K, 2K or 4K output at lower latency.
 

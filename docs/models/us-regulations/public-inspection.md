@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/us-regulations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=us-regulations%2Fpublic-inspection#inspect)
 
-**Price:** from $0.033584 per run, depending on parameters · **Modes:** sync
+**Price:** $0.033584 per run in this example (actual price may vary) · **Modes:** sync
 
 List documents filed for public inspection ahead of printing in the Federal Register, with optional filters for agency, document type, and keyword.
 

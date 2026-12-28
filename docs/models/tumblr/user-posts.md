@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tumblr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tumblr%2Fuser-posts#inspect)
 
-**Price:** from $0.019188 to $0.057564 per run, depending on parameters · **Modes:** sync
+**Price:** $0.019188–$0.057564 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List public posts from a specific Tumblr blog by username. Filter entries by post type and page through historical content.
 

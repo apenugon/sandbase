@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/company-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=company-registry%2Fcorporate-hierarchy#inspect)
 
-**Price:** from $0.048 per run, depending on parameters · **Modes:** sync
+**Price:** $0.048 per run in this example (actual price may vary) · **Modes:** sync
 
 List direct or ultimate parent companies or subsidiaries for an organization using its 20-character Legal Entity Identifier (LEI).
 

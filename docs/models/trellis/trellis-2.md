@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/trellis.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trellis%2Ftrellis-2#inspect)
 
-**Price:** from $0.1 to $0.45 per run, depending on parameters · **Modes:** async
+**Price:** $0.1–$0.45 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) from a single image.
 

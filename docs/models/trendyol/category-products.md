@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/trendyol.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trendyol%2Fcategory-products#inspect)
 
-**Price:** from $0.015166 per run, depending on parameters · **Modes:** sync
+**Price:** $0.015166 per run in this example (actual price may vary) · **Modes:** sync
 
 List products from a specific Trendyol category, brand, or both, sorted by best sellers by default.
 

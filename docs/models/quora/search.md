@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/quora.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=quora%2Fsearch#inspect)
 
-**Price:** from $0.002084 to $0.02084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search Quora for questions, answers, posts, profiles, and spaces matching a target keyword. Retrieve engagement metrics, text snippets, author details, and direct links.
 

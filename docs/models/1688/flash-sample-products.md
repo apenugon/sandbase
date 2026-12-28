@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fflash-sample-products#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List 1688 flash sample product deals with pricing, inventory levels, sale timeframes, and factory rankings using an optional pagination token.
 

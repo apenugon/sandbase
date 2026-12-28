@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fserp%2Fgoogle%2Forganic%2Flive%2Fregular#inspect)
 
-**Price:** from $0.002 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002 per run in this example (actual price may vary) · **Modes:** sync
 
 Get live Google organic results for any keyword, location and language in a compact format: rank, title, URL, domain and description for each organic result.
 

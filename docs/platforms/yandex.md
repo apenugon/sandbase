@@ -5,8 +5,8 @@ Call 5 Yandex endpoints through SandBase with one API key: no separate account, 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`yandex/images`](../models/yandex/images.md) | Yandex Images results for a keyword: image URLs, thumbnails, sizes and source pages. | $0.015 per call |
-| [`yandex/market`](../models/yandex/market.md) | Search e-commerce product listings on Yandex Market using keywords, price thresholds, and location parameters. Returns item titles,… | from $0.033584 to $0.16792 per run, depending on parameters |
-| [`yandex/reviews`](../models/yandex/reviews.md) | List customer reviews, star ratings, and author details for locations on Yandex Maps using a place URL or business ID. | from $0.002084 to $0.02084 per run, depending on parameters |
+| [`yandex/market`](../models/yandex/market.md) | Search e-commerce product listings on Yandex Market using keywords, price thresholds, and location parameters. Returns item titles,… | $0.033584–$0.16792 per run in these examples (actual price may fall outside this range) |
+| [`yandex/reviews`](../models/yandex/reviews.md) | List customer reviews, star ratings, and author details for locations on Yandex Maps using a place URL or business ID. | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
 | [`yandex/search`](../models/yandex/search.md) | Get Yandex web results for a query with organic results and pagination, localized by Yandex domain, region and language. | $0.01 per call |
 | [`yandex/videos`](../models/yandex/videos.md) | Yandex Videos results for a keyword: titles, thumbnails, durations and source sites. | $0.015 per call |
 

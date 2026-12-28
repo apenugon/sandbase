@@ -4,13 +4,13 @@ Call 7 Product Hunt endpoints through SandBase with one API key: no separate acc
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`product-hunt/category-posts`](../models/product-hunt/category-posts.md) | List recent product launches for a specific Product Hunt category. Requires a valid category slug and accepts an optional result count… | from $0.045 per run, depending on parameters |
-| [`product-hunt/comments`](../models/product-hunt/comments.md) | List discussion comments and threads from a Product Hunt post or product page. Supply a target Product Hunt URL and optional pagination… | from $0.002084 to $0.006252 per run, depending on parameters |
-| [`product-hunt/leaderboard`](../models/product-hunt/leaderboard.md) | Get the top 50 Product Hunt launches for a specific week, month, or year. Accepts an optional date string and period type, defaulting to… | from $0.037188 per run, depending on parameters |
-| [`product-hunt/post-detail`](../models/product-hunt/post-detail.md) | Get the current vote count, status, and metadata for an individual Product Hunt launch using its numeric post ID. | from $0.001 per run, depending on parameters |
-| [`product-hunt/profile`](../models/product-hunt/profile.md) | Get profile metadata, launch details, and community ratings for a Product Hunt listing using its page URL. | from $0.004167 per run, depending on parameters |
-| [`product-hunt/reviews`](../models/product-hunt/reviews.md) | Retrieve star ratings, user feedback, pros, and cons for products on Product Hunt using a product URL. | from $0.002084 to $0.006252 per run, depending on parameters |
-| [`product-hunt/trending`](../models/product-hunt/trending.md) | List trending products from Product Hunt over a selectable lookback window up to 30 days. Results include product names, taglines, URLs,… | from $0.002084 to $0.004168 per run, depending on parameters |
+| [`product-hunt/category-posts`](../models/product-hunt/category-posts.md) | List recent product launches for a specific Product Hunt category. Requires a valid category slug and accepts an optional result count… | $0.045 per run in this example (actual price may vary) |
+| [`product-hunt/comments`](../models/product-hunt/comments.md) | List discussion comments and threads from a Product Hunt post or product page. Supply a target Product Hunt URL and optional pagination… | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
+| [`product-hunt/leaderboard`](../models/product-hunt/leaderboard.md) | Get the top 50 Product Hunt launches for a specific week, month, or year. Accepts an optional date string and period type, defaulting to… | $0.037188 per run in this example (actual price may vary) |
+| [`product-hunt/post-detail`](../models/product-hunt/post-detail.md) | Get the current vote count, status, and metadata for an individual Product Hunt launch using its numeric post ID. | $0.001 per run in this example (actual price may vary) |
+| [`product-hunt/profile`](../models/product-hunt/profile.md) | Get profile metadata, launch details, and community ratings for a Product Hunt listing using its page URL. | $0.004167 per run in this example (actual price may vary) |
+| [`product-hunt/reviews`](../models/product-hunt/reviews.md) | Retrieve star ratings, user feedback, pros, and cons for products on Product Hunt using a product URL. | $0.002084–$0.006252 per run in these examples (actual price may fall outside this range) |
+| [`product-hunt/trending`](../models/product-hunt/trending.md) | List trending products from Product Hunt over a selectable lookback window up to 30 days. Results include product names, taglines, URLs,… | $0.002084–$0.004168 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fsimilar-apps#inspect)
 
-**Price:** from $0.004791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004791 per run in this example (actual price may vary) · **Modes:** sync
 
 List applications that Google Play suggests as similar to a given Android app package.
 

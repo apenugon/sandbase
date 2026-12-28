@@ -32,39 +32,39 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`iqair/live-city-ranking`](../models/iqair/live-city-ranking.md) | 0.01 / call | async | Real-time global city air quality rankings sorted by AQI descending. Returns up to 122 major cities with current AQI… |
 | [`iqair/map-data`](../models/iqair/map-data.md) | 0.01 / call | async | Air quality station clusters for map visualization. Returns geographic clusters with aggregated AQI values and station… |
 | [`iqair/world-air-quality`](../models/iqair/world-air-quality.md) | 0.01 / call | async | Global air quality overview returning the top 15 most polluted and top 15 cleanest major cities worldwide. Each city… |
-| [`iqiyi/album`](../models/iqiyi/album.md) | 0.002084–0.01042 | sync | Search for iQIYI movies, series, and variety show albums using keywords, titles, or cast names. Returns localized… |
-| [`iqiyi/album-episodes`](../models/iqiyi/album-episodes.md) | 0.002146 | sync | List episodes for an iQIYI show album, including episode titles, descriptions, durations, and streaming URLs. |
-| [`iqiyi/hot-lists`](../models/iqiyi/hot-lists.md) | 0.011749 | sync | List trending titles across iQIYI search categories, including TV series, movies, and animations. Filter by category… |
-| [`iqiyi/library`](../models/iqiyi/library.md) | 0.061791 | sync | List titles from the iQIYI catalog filtered by category, release year, access tier, and sorting preference. Returns… |
-| [`iqiyi/search`](../models/iqiyi/search.md) | 0.002084–0.006252 | sync | Search iQIYI for videos matching keyword queries with optional filters for category, upload date, quality, and source… |
-| [`iqiyi/search-suggest`](../models/iqiyi/search-suggest.md) | 0.0045 | sync | Search iQIYI for autocomplete suggestions and recommended video titles using a text query. |
-| [`iqiyi/toplist`](../models/iqiyi/toplist.md) | 0.054 | sync | List ranked video titles from the iQIYI live popularity chart based on category and row count. |
-| [`iqiyi/trending-searches`](../models/iqiyi/trending-searches.md) | 0.0045 | sync | List current trending search queries on iQIYI along with their ranks and click counts. An optional limit parameter… |
-| [`iqiyi/video`](../models/iqiyi/video.md) | 0.002084 | sync | Get metadata, engagement metrics, cast listings, and series context for an iQIYI video using its playback URL. |
-| [`iqiyi/video-heat`](../models/iqiyi/video-heat.md) | 0.001 | sync | Look up iQIYI popularity heat scores for specified video and album identifiers. |
-| [`jd/answers`](../models/jd/answers.md) | 0.003666 | sync | List all user and seller answers for a specific question on JD.com using its question ID. |
-| [`jd/hot-search-words`](../models/jd/hot-search-words.md) | 0.0045 | sync | Get real-time trending search keywords on JD.com, either platform-wide or filtered by a specific seed term. |
+| [`iqiyi/album`](../models/iqiyi/album.md) | examples: 0.002084–0.01042 | sync | Search for iQIYI movies, series, and variety show albums using keywords, titles, or cast names. Returns localized… |
+| [`iqiyi/album-episodes`](../models/iqiyi/album-episodes.md) | example: 0.002146 | sync | List episodes for an iQIYI show album, including episode titles, descriptions, durations, and streaming URLs. |
+| [`iqiyi/hot-lists`](../models/iqiyi/hot-lists.md) | example: 0.011749 | sync | List trending titles across iQIYI search categories, including TV series, movies, and animations. Filter by category… |
+| [`iqiyi/library`](../models/iqiyi/library.md) | example: 0.061791 | sync | List titles from the iQIYI catalog filtered by category, release year, access tier, and sorting preference. Returns… |
+| [`iqiyi/search`](../models/iqiyi/search.md) | examples: 0.002084–0.006252 | sync | Search iQIYI for videos matching keyword queries with optional filters for category, upload date, quality, and source… |
+| [`iqiyi/search-suggest`](../models/iqiyi/search-suggest.md) | example: 0.0045 | sync | Search iQIYI for autocomplete suggestions and recommended video titles using a text query. |
+| [`iqiyi/toplist`](../models/iqiyi/toplist.md) | example: 0.054 | sync | List ranked video titles from the iQIYI live popularity chart based on category and row count. |
+| [`iqiyi/trending-searches`](../models/iqiyi/trending-searches.md) | example: 0.0045 | sync | List current trending search queries on iQIYI along with their ranks and click counts. An optional limit parameter… |
+| [`iqiyi/video`](../models/iqiyi/video.md) | example: 0.002084 | sync | Get metadata, engagement metrics, cast listings, and series context for an iQIYI video using its playback URL. |
+| [`iqiyi/video-heat`](../models/iqiyi/video-heat.md) | example: 0.001 | sync | Look up iQIYI popularity heat scores for specified video and album identifiers. |
+| [`jd/answers`](../models/jd/answers.md) | example: 0.003666 | sync | List all user and seller answers for a specific question on JD.com using its question ID. |
+| [`jd/hot-search-words`](../models/jd/hot-search-words.md) | example: 0.0045 | sync | Get real-time trending search keywords on JD.com, either platform-wide or filtered by a specific seed term. |
 | [`jd/item/comments`](../models/jd/item/comments.md) | 0.028571 / call | sync | Get paginated customer comments for a JD.com product by item ID, for buyer feedback and product quality research. |
 | [`jd/item/description-images`](../models/jd/item/description-images.md) | 0.021429 / call | sync | Get the description images and product attributes of a JD.com product by item ID. |
 | [`jd/item/detail`](../models/jd/item/detail.md) | 0.028571 / call | sync | Get a JD.com product by item ID: title, price, promotion price, brand, shop and images. |
 | [`jd/item/price`](../models/jd/item/price.md) | 0.021429 / call | sync | Get current JD.com prices for up to 10 product IDs in one call; pass the IDs comma-separated. One call costs the same… |
-| [`jd/product-review-overview`](../models/jd/product-review-overview.md) | 0.025001 | sync | Get aggregate review metrics, rating scores, and feedback volume labels for a JD.com product using its item ID or page… |
-| [`jd/products-category`](../models/jd/products-category.md) | 0.0045 | sync | List the public three-level product category hierarchy from JD.com. Accepts an optional parameter to restrict the… |
-| [`jd/question-answers`](../models/jd/question-answers.md) | 0.003666 | sync | Get seller answers submitted for a specific question on a JD.com product using the item ID and question ID. |
-| [`jd/questions`](../models/jd/questions.md) | 0.003666 | sync | Get user-submitted questions and community or seller answers for a specific JD.com product using its item ID. Retrieve… |
-| [`jd/search-suggest`](../models/jd/search-suggest.md) | 0.0045 | sync | Get keyword autocomplete suggestions from the JD.com search box based on a text prompt. Returns recommended search… |
+| [`jd/product-review-overview`](../models/jd/product-review-overview.md) | example: 0.025001 | sync | Get aggregate review metrics, rating scores, and feedback volume labels for a JD.com product using its item ID or page… |
+| [`jd/products-category`](../models/jd/products-category.md) | example: 0.0045 | sync | List the public three-level product category hierarchy from JD.com. Accepts an optional parameter to restrict the… |
+| [`jd/question-answers`](../models/jd/question-answers.md) | example: 0.003666 | sync | Get seller answers submitted for a specific question on a JD.com product using the item ID and question ID. |
+| [`jd/questions`](../models/jd/questions.md) | example: 0.003666 | sync | Get user-submitted questions and community or seller answers for a specific JD.com product using its item ID. Retrieve… |
+| [`jd/search-suggest`](../models/jd/search-suggest.md) | example: 0.0045 | sync | Get keyword autocomplete suggestions from the JD.com search box based on a text prompt. Returns recommended search… |
 | [`jd/search/items`](../models/jd/search/items.md) | 0.021429 / call | sync | Search JD.com products by keyword with item IDs, titles, images, categories and shop names, with page-based pagination. |
-| [`jd/shop-info`](../models/jd/shop-info.md) | 0.003666 | sync | Retrieve store metadata, follower metrics, and operational status for a JD.com merchant using a shop ID or storefront… |
+| [`jd/shop-info`](../models/jd/shop-info.md) | example: 0.003666 | sync | Retrieve store metadata, follower metrics, and operational status for a JD.com merchant using a shop ID or storefront… |
 | [`jd/shop/items`](../models/jd/shop/items.md) | 0.028571 / call | sync | List products from a JD.com shop by shop ID, page by page, to collect item IDs for follow-up lookups. |
-| [`jd/skus`](../models/jd/skus.md) | 0.003666–0.3666 | sync | List all SKU variants, inventory levels, and prices for a JD.com product using an item ID or product link. |
+| [`jd/skus`](../models/jd/skus.md) | examples: 0.003666–0.3666 | sync | List all SKU variants, inventory levels, and prices for a JD.com product using an item ID or product link. |
 | [`jlcpcb/get-part`](../models/jlcpcb/get-part.md) | ~0.01 | sync | After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL. |
 | [`jlcpcb/list-categories`](../models/jlcpcb/list-categories.md) | ~0.01 | sync | Discover category names and ids before a category search. |
 | [`jlcpcb/search-parts`](../models/jlcpcb/search-parts.md) | ~0.01 | sync | Find candidate parts for a keyword, part number or category; page through a category; then call get_part with a… |
 | [`jlcpcb/suggest-parts`](../models/jlcpcb/suggest-parts.md) | ~0.01 | sync | Expand a partial part number or keyword before a search. |
-| [`juejin/article-detail`](../models/juejin/article-detail.md) | 0.025001 | sync | Get full article content, metadata, and author information from Juejin using an article URL or ID. |
-| [`juejin/articles`](../models/juejin/articles.md) | 0.021584 | sync | List recommended articles from Juejin's main feed with rank, engagement metrics, and author details using cursor-based… |
-| [`juejin/comments`](../models/juejin/comments.md) | 0.025001 | sync | List comments from a Juejin article by providing the article URL or article ID. |
-| [`juejin/search`](../models/juejin/search.md) | 0.024 | sync | Search Juejin articles by keyword with rankings, engagement metrics, and tag metadata. Supports sorting by relevance,… |
+| [`juejin/article-detail`](../models/juejin/article-detail.md) | example: 0.025001 | sync | Get full article content, metadata, and author information from Juejin using an article URL or ID. |
+| [`juejin/articles`](../models/juejin/articles.md) | example: 0.021584 | sync | List recommended articles from Juejin's main feed with rank, engagement metrics, and author details using cursor-based… |
+| [`juejin/comments`](../models/juejin/comments.md) | example: 0.025001 | sync | List comments from a Juejin article by providing the article URL or article ID. |
+| [`juejin/search`](../models/juejin/search.md) | example: 0.024 | sync | Search Juejin articles by keyword with rankings, engagement metrics, and tag metadata. Supports sorting by relevance,… |
 | [`justwatch/browse-titles`](../models/justwatch/browse-titles.md) | ~0.01 | sync | Catalog questions such as 'top Netflix movies in Germany' or 'what is streaming free in the UK'. |
 | [`justwatch/new-titles`](../models/justwatch/new-titles.md) | ~0.01 | sync | 'What came to Netflix in the US today', 'what arrives on Apple TV next week'. |
 | [`justwatch/providers`](../models/justwatch/providers.md) | ~0.01 | sync | To pick provider short names for browse_titles and new_titles, or to list a country's streaming services. |
@@ -72,44 +72,44 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`justwatch/season-episodes`](../models/justwatch/season-episodes.md) | ~0.01 | sync | With a tss… season id from title_detail `seasons`. |
 | [`justwatch/title-detail`](../models/justwatch/title-detail.md) | ~0.01 | sync | After search_titles, or with a pasted justwatch.com URL. |
 | [`justwatch/title-offers`](../models/justwatch/title-offers.md) | ~0.01 | sync | The issue's core question: where can this movie or show be watched, per country. |
-| [`kalshi/candlesticks`](../models/kalshi/candlesticks.md) | 0.010209 | sync | Get historical price candlesticks and trade volume for a specific Kalshi market ticker over time. |
-| [`kalshi/category-tags`](../models/kalshi/category-tags.md) | 0.0045 | sync | List all Kalshi market tags organized by category without requiring any request parameters. |
-| [`kalshi/combo-collections`](../models/kalshi/combo-collections.md) | 0.009584 | sync | List rule sets for Kalshi combos, including leg limits and eligible events. Supply an optional page token to browse… |
-| [`kalshi/combo-events`](../models/kalshi/combo-events.md) | 0.009584 | sync | List combo events from Kalshi with pagination support. Accepts an optional page token to browse sequential pages of… |
-| [`kalshi/event-detail`](../models/kalshi/event-detail.md) | 0.001 | sync | Retrieve comprehensive details for a specific Kalshi event along with all of its underlying contract markets using an… |
-| [`kalshi/events`](../models/kalshi/events.md) | 0.010209 | sync | List prediction market events from Kalshi with contract previews and metadata. Filter events by status or series… |
-| [`kalshi/exchange-schedule`](../models/kalshi/exchange-schedule.md) | 0.0045 | sync | Retrieve the weekly operating schedule, standard trading sessions, and planned maintenance windows for the Kalshi… |
-| [`kalshi/exchange-status`](../models/kalshi/exchange-status.md) | 0.0045 | sync | Get the operational status of the Kalshi platform, including overall trading availability and segment-specific states… |
-| [`kalshi/fee-changes`](../models/kalshi/fee-changes.md) | 0.045 | sync | List historical and scheduled fee adjustments across Kalshi market series, ordered from newest to oldest, with an… |
-| [`kalshi/incentive-programs`](../models/kalshi/incentive-programs.md) | 0.045 | sync | List liquidity and volume reward programs on Kalshi filtered by program status and result limit. |
-| [`kalshi/incentive-schedules`](../models/kalshi/incentive-schedules.md) | 0.045 | sync | List active recurring trading reward schedules on Kalshi, including eligible market series, reward amounts, and… |
-| [`kalshi/leaderboard`](../models/kalshi/leaderboard.md) | 0.045 | sync | Get rankings for top Kalshi traders sorted by projected profit and loss, trading volume, or count of markets traded. |
-| [`kalshi/live-prices`](../models/kalshi/live-prices.md) | 0.001 | sync | Look up the underlying asset price history tracked by a Kalshi event using its ticker or URL. Returns up to 300… |
-| [`kalshi/live-score`](../models/kalshi/live-score.md) | 0.001 | sync | Get the current or final score and game status for an athletic event using a milestone identifier. |
+| [`kalshi/candlesticks`](../models/kalshi/candlesticks.md) | example: 0.010209 | sync | Get historical price candlesticks and trade volume for a specific Kalshi market ticker over time. |
+| [`kalshi/category-tags`](../models/kalshi/category-tags.md) | example: 0.0045 | sync | List all Kalshi market tags organized by category without requiring any request parameters. |
+| [`kalshi/combo-collections`](../models/kalshi/combo-collections.md) | example: 0.009584 | sync | List rule sets for Kalshi combos, including leg limits and eligible events. Supply an optional page token to browse… |
+| [`kalshi/combo-events`](../models/kalshi/combo-events.md) | example: 0.009584 | sync | List combo events from Kalshi with pagination support. Accepts an optional page token to browse sequential pages of… |
+| [`kalshi/event-detail`](../models/kalshi/event-detail.md) | example: 0.001 | sync | Retrieve comprehensive details for a specific Kalshi event along with all of its underlying contract markets using an… |
+| [`kalshi/events`](../models/kalshi/events.md) | example: 0.010209 | sync | List prediction market events from Kalshi with contract previews and metadata. Filter events by status or series… |
+| [`kalshi/exchange-schedule`](../models/kalshi/exchange-schedule.md) | example: 0.0045 | sync | Retrieve the weekly operating schedule, standard trading sessions, and planned maintenance windows for the Kalshi… |
+| [`kalshi/exchange-status`](../models/kalshi/exchange-status.md) | example: 0.0045 | sync | Get the operational status of the Kalshi platform, including overall trading availability and segment-specific states… |
+| [`kalshi/fee-changes`](../models/kalshi/fee-changes.md) | example: 0.045 | sync | List historical and scheduled fee adjustments across Kalshi market series, ordered from newest to oldest, with an… |
+| [`kalshi/incentive-programs`](../models/kalshi/incentive-programs.md) | example: 0.045 | sync | List liquidity and volume reward programs on Kalshi filtered by program status and result limit. |
+| [`kalshi/incentive-schedules`](../models/kalshi/incentive-schedules.md) | example: 0.045 | sync | List active recurring trading reward schedules on Kalshi, including eligible market series, reward amounts, and… |
+| [`kalshi/leaderboard`](../models/kalshi/leaderboard.md) | example: 0.045 | sync | Get rankings for top Kalshi traders sorted by projected profit and loss, trading volume, or count of markets traded. |
+| [`kalshi/live-prices`](../models/kalshi/live-prices.md) | example: 0.001 | sync | Look up the underlying asset price history tracked by a Kalshi event using its ticker or URL. Returns up to 300… |
+| [`kalshi/live-score`](../models/kalshi/live-score.md) | example: 0.001 | sync | Get the current or final score and game status for an athletic event using a milestone identifier. |
 | [`kalshi/markets`](../models/kalshi/markets.md) | 0.02 / call | sync | Get Kalshi Markets from Kalshi. Returns the official Kalshi API response unchanged. |
 | [`kalshi/markets-by-ticker`](../models/kalshi/markets-by-ticker.md) | 0.02 / call | sync | Get Market Price from Kalshi. Returns the official Kalshi API response unchanged. |
 | [`kalshi/markets-orderbook`](../models/kalshi/markets-orderbook.md) | 0.02 / call | sync | Get Kalshi Market OrderBook from Kalshi. Returns the official Kalshi API response unchanged. |
-| [`kalshi/milestones`](../models/kalshi/milestones.md) | 0.009584 | sync | List scheduled games, elections, earnings reports, and other milestones starting from a specific date. Filter results… |
-| [`kalshi/play-by-play`](../models/kalshi/play-by-play.md) | 0.001 | sync | Get chronological play-by-play events and period scores for a specific sports game. Requires a milestone ID… |
-| [`kalshi/search`](../models/kalshi/search.md) | 0.010209 | sync | Search Kalshi events by keyword to inspect active markets, traded contract volumes, and series metadata. |
-| [`kalshi/series`](../models/kalshi/series.md) | 0.0045 | sync | List Kalshi market series with their recurrence frequencies, tags, and resolution sources. Filter by category and… |
-| [`kalshi/series-detail`](../models/kalshi/series-detail.md) | 0.001 | sync | Get regulatory terms, settlement sources, and trading prohibitions for a specific Kalshi market series using its ticker. |
-| [`kalshi/sport-filters`](../models/kalshi/sport-filters.md) | 0.0045 | sync | List all sports, competitions, leagues, and available market types offered on Kalshi without requiring any input… |
-| [`kalshi/structured-targets`](../models/kalshi/structured-targets.md) | 0.009584 | sync | List teams, players, performers, companies, and other named entities tied to Kalshi prediction markets, with optional… |
-| [`kalshi/trader-profile`](../models/kalshi/trader-profile.md) | 0.025001 | sync | Get public profile information, social metrics, and trading activity for a specific Kalshi user by their username or… |
+| [`kalshi/milestones`](../models/kalshi/milestones.md) | example: 0.009584 | sync | List scheduled games, elections, earnings reports, and other milestones starting from a specific date. Filter results… |
+| [`kalshi/play-by-play`](../models/kalshi/play-by-play.md) | example: 0.001 | sync | Get chronological play-by-play events and period scores for a specific sports game. Requires a milestone ID… |
+| [`kalshi/search`](../models/kalshi/search.md) | example: 0.010209 | sync | Search Kalshi events by keyword to inspect active markets, traded contract volumes, and series metadata. |
+| [`kalshi/series`](../models/kalshi/series.md) | example: 0.0045 | sync | List Kalshi market series with their recurrence frequencies, tags, and resolution sources. Filter by category and… |
+| [`kalshi/series-detail`](../models/kalshi/series-detail.md) | example: 0.001 | sync | Get regulatory terms, settlement sources, and trading prohibitions for a specific Kalshi market series using its ticker. |
+| [`kalshi/sport-filters`](../models/kalshi/sport-filters.md) | example: 0.0045 | sync | List all sports, competitions, leagues, and available market types offered on Kalshi without requiring any input… |
+| [`kalshi/structured-targets`](../models/kalshi/structured-targets.md) | example: 0.009584 | sync | List teams, players, performers, companies, and other named entities tied to Kalshi prediction markets, with optional… |
+| [`kalshi/trader-profile`](../models/kalshi/trader-profile.md) | example: 0.025001 | sync | Get public profile information, social metrics, and trading activity for a specific Kalshi user by their username or… |
 | [`kalshi/trades`](../models/kalshi/trades.md) | 0.02 / call | sync | Get Kalshi Trades from Kalshi. Returns the official Kalshi API response unchanged. |
-| [`kalshi/weather-index`](../models/kalshi/weather-index.md) | 0.001 | sync | Get minute-by-minute temperature index readings for a specified city over a selected lookback window. |
+| [`kalshi/weather-index`](../models/kalshi/weather-index.md) | example: 0.001 | sync | Get minute-by-minute temperature index readings for a specified city over a selected lookback window. |
 | [`kbb/lease-deals`](../models/kbb/lease-deals.md) | 0.01 / call | async | Retrieve the current '10 Best Lease Deals Around $200' editorial list from Kelley Blue Book in one round trip. Each… |
 | [`kbb/obd-codes`](../models/kbb/obd-codes.md) | 0.01 / call | async | Retrieve OBD-II diagnostic trouble code descriptions from KBB. Currently supports powertrain (P) codes only. |
 | [`kbb/years`](../models/kbb/years.md) | 0.01 / call | async | Retrieve all available vehicle model years from Kelley Blue Book in one round trip. Returns an array of integer years… |
-| [`keeta/restaurants`](../models/keeta/restaurants.md) | 0.045 | sync | List restaurants and shops offering delivery on Keeta across supported regions by address coordinates or city center. |
+| [`keeta/restaurants`](../models/keeta/restaurants.md) | example: 0.045 | sync | List restaurants and shops offering delivery on Keeta across supported regions by address coordinates or city center. |
 | [`kickstarter/get-project`](../models/kickstarter/get-project.md) | ~0.01 | sync | Full detail, reward tiers and add-ons for a project found with search_projects or suggest_projects, or from a pasted… |
 | [`kickstarter/get-project-stats`](../models/kickstarter/get-project-stats.md) | ~0.01 | sync | Refresh backers and pledged totals for a known project without re-reading the full page. |
 | [`kickstarter/list-categories`](../models/kickstarter/list-categories.md) | ~0.01 | sync | Find category ids and tag slugs for search_projects. |
 | [`kickstarter/search-locations`](../models/kickstarter/search-locations.md) | ~0.01 | sync | Turn a city or region name into a `woe_id` before filtering search_projects by location. |
 | [`kickstarter/search-projects`](../models/kickstarter/search-projects.md) | ~0.01 | sync | Discover projects before fetching one with get_project. |
 | [`kickstarter/suggest-projects`](../models/kickstarter/suggest-projects.md) | ~0.01 | sync | Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery. |
-| [`kleinanzeigen/search`](../models/kleinanzeigen/search.md) | 0.012687 | sync | Search classified advertisements on Kleinanzeigen using keywords, categories, locations, and price ranges. Returns… |
+| [`kleinanzeigen/search`](../models/kleinanzeigen/search.md) | example: 0.012687 | sync | Search classified advertisements on Kleinanzeigen using keywords, categories, locations, and price ranges. Returns… |
 | [`korea-law/law`](../models/korea-law/law.md) | ~0.004 | sync | Quoting or checking what a Korean law says, now or on a past date. |
 | [`korea-law/search`](../models/korea-law/search.md) | ~0.002 | sync | Finding a Korean law's exact title or id from a keyword, or browsing laws on a topic. |
 | [`korea-law/versions`](../models/korea-law/versions.md) | ~0.002 | sync | Tracing how a Korean law changed, or getting the id of an older or upcoming version. |
@@ -139,12 +139,12 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`kuaishou/app/video-comment`](../models/kuaishou/app/video-comment.md) | 0.001 / call (free quota) | sync | Returns comment records for a specified Kuaishou video, including author metadata and like counts. Supports pagination… |
 | [`kuaishou/app/video-sub-comments`](../models/kuaishou/app/video-sub-comments.md) | 0.001 / call | sync | Returns sub comments and replies under a root comment for a Kuaishou video. Supports pagination using a cursor and… |
 | [`kuaishou/app/videos-batch`](../models/kuaishou/app/videos-batch.md) | 0.04 / call | sync | Retrieves video details for multiple Kuaishou posts in a single request. Specify comma-separated photo IDs to look up… |
-| [`kuaishou/product-detail`](../models/kuaishou/product-detail.md) | 0.025001 | sync | Get product details from a Kuaishou shop using a product ID or product page link. |
-| [`kuaishou/reviews`](../models/kuaishou/reviews.md) | 0.025001 | sync | List customer reviews containing photos or videos for a specific Kuaishou shop item using its product ID or link. The… |
+| [`kuaishou/product-detail`](../models/kuaishou/product-detail.md) | example: 0.025001 | sync | Get product details from a Kuaishou shop using a product ID or product page link. |
+| [`kuaishou/reviews`](../models/kuaishou/reviews.md) | example: 0.025001 | sync | List customer reviews containing photos or videos for a specific Kuaishou shop item using its product ID or link. The… |
 | [`kuaishou/search-user`](../models/kuaishou/search-user.md) | 0.014286 / call | sync | Search public Kuaishou user accounts by keyword with page-number pagination. Use it to discover relevant creators or… |
 | [`kuaishou/search-video`](../models/kuaishou/search-video.md) | 0.014286 / call | sync | Search public Kuaishou videos by keyword with cursor-based pagination. Use it to discover relevant videos and continue… |
-| [`kuaishou/shop-info`](../models/kuaishou/shop-info.md) | 0.009 | sync | Look up performance metrics, review tags, total sales, and search trends for a specific Kuaishou shop using a seller… |
-| [`kuaishou/transcript`](../models/kuaishou/transcript.md) | 0.025001 | sync | Retrieve spoken dialogue transcripts with timestamps and segment breakdowns from a Kuaishou video link. Optional… |
+| [`kuaishou/shop-info`](../models/kuaishou/shop-info.md) | example: 0.009 | sync | Look up performance metrics, review tags, total sales, and search trends for a specific Kuaishou shop using a seller… |
+| [`kuaishou/transcript`](../models/kuaishou/transcript.md) | example: 0.025001 | sync | Retrieve spoken dialogue transcripts with timestamps and segment breakdowns from a Kuaishou video link. Optional… |
 | [`kuaishou/user-detail`](../models/kuaishou/user-detail.md) | 0.014286 / call | sync | Get the public profile for a Kuaishou user identified by user ID. Use it to inspect an account found through user or… |
 | [`kuaishou/user-video-list`](../models/kuaishou/user-video-list.md) | 0.014286 / call | sync | Get public videos published by a Kuaishou user, with optional cursor-based pagination. Use it to review a creator's… |
 | [`kuaishou/web/generate-share-short-url`](../models/kuaishou/web/generate-share-short-url.md) | 0.001 / call | sync | Returns a shareable short URL for a specified Kuaishou video or photo post. Supply the target post identifier using… |

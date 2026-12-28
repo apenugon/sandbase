@@ -4,14 +4,14 @@ Call 9 Walmart endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`walmart/bestsellers`](../models/walmart/bestsellers.md) | List ranked bestseller products for a specific Walmart US category. Provide a category ID and an optional page token to navigate up to 25… | from $0.001 per run, depending on parameters |
-| [`walmart/categories`](../models/walmart/categories.md) | List categories from the Walmart US store taxonomy one level at a time using an optional category identifier. | from $0.001 per run, depending on parameters |
-| [`walmart/category-products`](../models/walmart/category-products.md) | List product listings from a Walmart US category by category identifier, with options to sort and paginate through results. | from $0.001 per run, depending on parameters |
+| [`walmart/bestsellers`](../models/walmart/bestsellers.md) | List ranked bestseller products for a specific Walmart US category. Provide a category ID and an optional page token to navigate up to 25… | $0.001 per run in this example (actual price may vary) |
+| [`walmart/categories`](../models/walmart/categories.md) | List categories from the Walmart US store taxonomy one level at a time using an optional category identifier. | $0.001 per run in this example (actual price may vary) |
+| [`walmart/category-products`](../models/walmart/category-products.md) | List product listings from a Walmart US category by category identifier, with options to sort and paginate through results. | $0.001 per run in this example (actual price may vary) |
 | [`walmart/product`](../models/walmart/product.md) | Fetch a Walmart product page by URL and get full product details (title, price, availability, ratings, images, and specs) in one… | about $0.001 per call |
 | [`walmart/product-reviews`](../models/walmart/product-reviews.md) | Get Walmart product reviews by product ID: overall rating, ratings histogram, top positive and negative reviews, and paginated review text… | $0.015 per call |
 | [`walmart/scrape/product`](../models/walmart/scrape/product.md) | Extract structured data from a Walmart product page URL: name, current and list price, stock, delivery estimate, ratings and seller details. | $0.01 per call |
 | [`walmart/search`](../models/walmart/search.md) | Search Walmart products by keyword with price, rating, reviews, seller and fulfillment badges, plus sorting, price filters and pagination. | $0.015 per call |
-| [`walmart/search-suggest`](../models/walmart/search-suggest.md) | Get search autocomplete suggestions and their rankings from the Walmart US store based on a partial keyword query. | from $0.001 per run, depending on parameters |
+| [`walmart/search-suggest`](../models/walmart/search-suggest.md) | Get search autocomplete suggestions and their rankings from the Walmart US store based on a partial keyword query. | $0.001 per run in this example (actual price may vary) |
 | [`walmart/seller`](../models/walmart/seller.md) | Get a Walmart marketplace seller page by seller ID, with seller profile, rating, review count and the seller's product listings. | $0.01 per call |
 
 ## Quick start

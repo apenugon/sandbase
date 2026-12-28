@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Ffactory-profile#inspect)
 
-**Price:** from $0.001917 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001917 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve comprehensive factory information for a 1688 seller using their member ID. Returns business registration, facilities, production capacity, ratings, rankings, and media assets.
 

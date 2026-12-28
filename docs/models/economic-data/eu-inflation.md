@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/economic-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=economic-data%2Feu-inflation#inspect)
 
-**Price:** from $0.027583 per run, depending on parameters · **Modes:** sync
+**Price:** $0.027583 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve monthly Harmonised Index of Consumer Prices (HICP) inflation rates across European countries and aggregates by country code, category, and date.
 

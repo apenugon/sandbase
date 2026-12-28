@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fv4.5%2Fimage-to-video%2Ffast#inspect)
 
-**Price:** from $0.5 to $0.7 per run, depending on parameters · **Modes:** async
+**Price:** $0.5–$0.7 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 PixVerse V4.5 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p, with style presets. Fast tier: quicker turnaround at a higher price.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/medium.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=medium%2Ffollowing#inspect)
 
-**Price:** from $0.009291 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009291 per run in this example (actual price may vary) · **Modes:** sync
 
 List the accounts that a specific Medium author follows using their username or profile link.
 

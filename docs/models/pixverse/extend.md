@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pixverse.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fextend#inspect)
 
-**Price:** from $0.15 to $0.8 per run, depending on parameters · **Modes:** async
+**Price:** $0.15–$0.8 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 PixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse model version at 360p to 1080p.
 

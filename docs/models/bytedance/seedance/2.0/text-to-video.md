@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.0%2Ftext-to-video#inspect)
 
-**Price:** from $0.48 to $9.6 per run, depending on parameters · **Modes:** async
+**Price:** $0.48–$9.6 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 ByteDance's most advanced text-to-video model  delivering cinematic output, native audio, multi-shot editing, and director-level camera control for professional-grade video creation.
 

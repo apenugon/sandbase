@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mcp-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mcp-registry%2Fsearch#inspect)
 
-**Price:** from $0.006958 per run, depending on parameters · **Modes:** sync
+**Price:** $0.006958 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Model Context Protocol servers by matching a keyword against server names, titles, and descriptions. Returns server metadata, versions, repository links, package install identifiers, and remote endpoints.
 

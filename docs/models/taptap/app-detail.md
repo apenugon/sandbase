@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/taptap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=taptap%2Fapp-detail#inspect)
 
-**Price:** from $0.002313 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002313 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up comprehensive metadata for a specific TapTap game listing using its numeric ID or page link.
 

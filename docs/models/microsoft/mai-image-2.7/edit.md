@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/microsoft.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fmai-image-2.7%2Fedit#inspect)
 
-**Price:** from $0.0435 per run, depending on parameters · **Modes:** async
+**Price:** $0.0435 per run in this example (actual price may vary) · **Modes:** async
 
 MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vehicle-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vehicle-data%2Fvehicle-types#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List all registered vehicle classifications associated with a specified make name. Provide a manufacturer make to view categories such as passenger cars, trucks, and motorcycles.
 

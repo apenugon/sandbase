@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/natural-hazards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=natural-hazards%2Fairports#inspect)
 
-**Price:** from $0.016791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.016791 per run in this example (actual price may vary) · **Modes:** sync
 
 Search worldwide airports, heliports, and landing strips by name, code, country, or facility type. Returns geographic coordinates, standard identification codes, municipality details, and elevation metrics.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xai.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-tts#inspect)
 
-**Price:** from $0.015 per run, depending on parameters · **Modes:** async
+**Price:** $0.015 per run in this example (actual price may vary) · **Modes:** async
 
 Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and speaking styles for content creation and accessibility.
 

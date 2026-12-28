@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fo3%2F4k%2Fimage-to-video#inspect)
 
-**Price:** from $1.26 to $3.36 per run, depending on parameters · **Modes:** async
+**Price:** $1.26–$3.36 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Kling O3 4K Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-15 second native 4K video with optional native audio.
 

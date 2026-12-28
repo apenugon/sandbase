@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/flickr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=flickr%2Fmulti-user-posts#inspect)
 
-**Price:** from $0.013416 per run, depending on parameters · **Modes:** sync
+**Price:** $0.013416 per run in this example (actual price may vary) · **Modes:** sync
 
 List recent photos from up to ten Flickr photographers in a single query. Filter results across the specified user IDs by an optional tag.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/yandex.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yandex%2Fmarket#inspect)
 
-**Price:** from $0.033584 to $0.16792 per run, depending on parameters · **Modes:** sync
+**Price:** $0.033584–$0.16792 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search e-commerce product listings on Yandex Market using keywords, price thresholds, and location parameters. Returns item titles, pricing, ratings, stock status, and product URLs.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fboard-recommendations#inspect)
 
-**Price:** from $0.026396 per run, depending on parameters · **Modes:** sync
+**Price:** $0.026396 per run in this example (actual price may vary) · **Modes:** sync
 
 List recommended pins suggested for a specific Pinterest board using its URL. Returns image URLs, engagement metrics, author profiles, and source links.
 

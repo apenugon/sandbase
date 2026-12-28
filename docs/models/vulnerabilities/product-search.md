@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vulnerabilities.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vulnerabilities%2Fproduct-search#inspect)
 
-**Price:** from $0.038395 per run, depending on parameters · **Modes:** sync
+**Price:** $0.038395 per run in this example (actual price may vary) · **Modes:** sync
 
 Search the NVD Common Platform Enumeration dictionary for software and hardware records matching a vendor or product name. Returns official CPE names, version numbers, and metadata.
 

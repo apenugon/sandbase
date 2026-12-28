@@ -46,16 +46,16 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`openai/gpt-image-2`](../models/openai/gpt-image-2.md) | GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images. | from $0.01 to $0.72 per run, depending on parameters |
-| [`openai/gpt-image-2.5-flare`](../models/openai/gpt-image-2.5-flare.md) | GPT Image 2.5 Flare is optimized for fast, high-quality image generation for everyday creative workflows. | from $0.01 to $1 per run, depending on parameters |
-| [`openai/gpt-image-2.5-flare/edit`](../models/openai/gpt-image-2.5-flare/edit.md) | GPT Image 2.5 Flare Edit is optimized for fast, high-quality image editing and multi-image composition. | from $0.025 to $1.015 per run, depending on parameters |
-| [`openai/gpt-image-2.5-sunburst`](../models/openai/gpt-image-2.5-sunburst.md) | GPT Image 2.5 Sunburst prioritizes visual fidelity and precision for complex image generation workflows. | from $0.01 to $1 per run, depending on parameters |
-| [`openai/gpt-image-2.5-sunburst/edit`](../models/openai/gpt-image-2.5-sunburst/edit.md) | GPT Image 2.5 Sunburst Edit prioritizes precision and visual fidelity for complex image editing workflows. | from $0.025 to $1.015 per run, depending on parameters |
-| [`openai/gpt-image-2.6-flare`](../models/openai/gpt-image-2.6-flare.md) | GPT Image 2.6 Flare is optimized for fast, high-quality image generation, with improved layout quality for posters, product imagery, and… | from $0.01 to $0.27 per run, depending on parameters |
-| [`openai/gpt-image-2.6-flare/edit`](../models/openai/gpt-image-2.6-flare/edit.md) | GPT Image 2.6 Flare Edit is optimized for fast, high-quality image editing and multi-image composition. | from $0.025 to $0.285 per run, depending on parameters |
-| [`openai/gpt-image-2.6-sunburst`](../models/openai/gpt-image-2.6-sunburst.md) | GPT Image 2.6 Sunburst prioritizes detail and precision for complex image generation workflows. | from $0.01 to $0.27 per run, depending on parameters |
-| [`openai/gpt-image-2.6-sunburst/edit`](../models/openai/gpt-image-2.6-sunburst/edit.md) | GPT Image 2.6 Sunburst Edit prioritizes precision and consistency across successive edits for complex image editing workflows. | from $0.025 to $0.285 per run, depending on parameters |
-| [`openai/gpt-image-2/edit`](../models/openai/gpt-image-2/edit.md) | GPT Image 2 Editing supports image editing and multi-image synthesis with high-quality results. | from $0.02 to $0.73 per run, depending on parameters |
+| [`openai/gpt-image-2`](../models/openai/gpt-image-2.md) | GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images. | $0.01–$0.72 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2.5-flare`](../models/openai/gpt-image-2.5-flare.md) | GPT Image 2.5 Flare is optimized for fast, high-quality image generation for everyday creative workflows. | $0.01–$1 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2.5-flare/edit`](../models/openai/gpt-image-2.5-flare/edit.md) | GPT Image 2.5 Flare Edit is optimized for fast, high-quality image editing and multi-image composition. | $0.025–$1.015 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2.5-sunburst`](../models/openai/gpt-image-2.5-sunburst.md) | GPT Image 2.5 Sunburst prioritizes visual fidelity and precision for complex image generation workflows. | $0.01–$1 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2.5-sunburst/edit`](../models/openai/gpt-image-2.5-sunburst/edit.md) | GPT Image 2.5 Sunburst Edit prioritizes precision and visual fidelity for complex image editing workflows. | $0.025–$1.015 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2.6-flare`](../models/openai/gpt-image-2.6-flare.md) | GPT Image 2.6 Flare is optimized for fast, high-quality image generation, with improved layout quality for posters, product imagery, and… | $0.01–$0.27 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2.6-flare/edit`](../models/openai/gpt-image-2.6-flare/edit.md) | GPT Image 2.6 Flare Edit is optimized for fast, high-quality image editing and multi-image composition. | $0.025–$0.285 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2.6-sunburst`](../models/openai/gpt-image-2.6-sunburst.md) | GPT Image 2.6 Sunburst prioritizes detail and precision for complex image generation workflows. | $0.01–$0.27 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2.6-sunburst/edit`](../models/openai/gpt-image-2.6-sunburst/edit.md) | GPT Image 2.6 Sunburst Edit prioritizes precision and consistency across successive edits for complex image editing workflows. | $0.025–$0.285 per run in these examples (actual price may fall outside this range) |
+| [`openai/gpt-image-2/edit`](../models/openai/gpt-image-2/edit.md) | GPT Image 2 Editing supports image editing and multi-image synthesis with high-quality results. | $0.02–$0.73 per run in these examples (actual price may fall outside this range) |
 
 ## Data APIs
 

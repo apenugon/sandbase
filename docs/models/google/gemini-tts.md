@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-tts#inspect)
 
-**Price:** from $0.01 per run, depending on parameters · **Modes:** async
+**Price:** $0.01 per run in this example (actual price may vary) · **Modes:** async
 
 Gemini 2.5 TTS by Google turns text into expressive speech with 30 voices, single- or multi-speaker dialogue, and natural-language style control in 80+ languages, using the Flash or Pro TTS model.
 

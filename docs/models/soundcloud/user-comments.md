@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/soundcloud.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=soundcloud%2Fuser-comments#inspect)
 
-**Price:** from $0.00575 per run, depending on parameters · **Modes:** sync
+**Price:** $0.00575 per run in this example (actual price may vary) · **Modes:** sync
 
 List public comments posted by a specific SoundCloud account across any track. Provide an artist profile URL, numeric user ID, or track link.
 

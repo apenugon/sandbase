@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/sand-ai.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandai%2Fmagi-2%2Freference-to-video#inspect)
 
-**Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.32–$2.4 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 MAGI-2 by Sand AI creates a 1080p video of 4 to 30 seconds with native audio, guided by up to 10 reference images, 5 video clips and 5 audio clips.
 

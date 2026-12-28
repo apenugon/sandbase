@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Ffactory-products#inspect)
 
-**Price:** from $0.007603 per run, depending on parameters · **Modes:** sync
+**Price:** $0.007603 per run in this example (actual price may vary) · **Modes:** sync
 
 List product catalog items for a specific 1688 factory or seller using their member ID. Returns prices in CNY, wholesale tiers, order minimums, lead times, and annual sales metrics.
 

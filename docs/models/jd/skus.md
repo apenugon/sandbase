@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/jd-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=jd%2Fskus#inspect)
 
-**Price:** from $0.003666 to $0.3666 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003666–$0.3666 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List all SKU variants, inventory levels, and prices for a JD.com product using an item ID or product link.
 

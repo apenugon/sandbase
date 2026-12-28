@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/us-regulations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=us-regulations%2Fsanctions-vessels#inspect)
 
-**Price:** from $0.002501 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002501 per run in this example (actual price may vary) · **Modes:** sync
 
 List and search OFAC-sanctioned vessels and aircraft by name, flag country, call sign, or sanctions program.
 

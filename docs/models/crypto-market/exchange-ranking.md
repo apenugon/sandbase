@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fexchange-ranking#inspect)
 
-**Price:** from $0.018479 per run, depending on parameters · **Modes:** sync
+**Price:** $0.018479 per run in this example (actual price may vary) · **Modes:** sync
 
 List cryptocurrency exchanges ranked by score, 24-hour trading volume, or web traffic. Accepts an optional sort parameter and a page token for pagination.
 

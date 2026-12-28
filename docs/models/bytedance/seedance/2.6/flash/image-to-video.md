@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.6%2Fflash%2Fimage-to-video#inspect)
 
-**Price:** from $0.64 to $2.56 per run, depending on parameters · **Modes:** async
+**Price:** $0.64–$2.56 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, image-to-video model animates a first frame, with an optional last frame, into a native clip of 4 to 30 seconds at 720p or 1080p with native audio.
 

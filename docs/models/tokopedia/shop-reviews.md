@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tokopedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tokopedia%2Fshop-reviews#inspect)
 
-**Price:** from $0.006478 per run, depending on parameters · **Modes:** sync
+**Price:** $0.006478 per run in this example (actual price may vary) · **Modes:** sync
 
 List customer reviews across all products sold by a Tokopedia store, with optional filters for ratings, topics, and media.
 

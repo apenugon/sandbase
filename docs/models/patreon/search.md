@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/patreon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=patreon%2Fsearch#inspect)
 
-**Price:** from $0.036 to $0.108 per run, depending on parameters · **Modes:** sync
+**Price:** $0.036–$0.108 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search for Patreon profiles by keyword to retrieve public account metadata, patron totals, and post counts.
 

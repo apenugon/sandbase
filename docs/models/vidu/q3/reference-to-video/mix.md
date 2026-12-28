@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/vidu.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq3%2Freference-to-video%2Fmix#inspect)
 
-**Price:** from $0.07 to $2.464 per run, depending on parameters · **Modes:** async
+**Price:** $0.07–$2.464 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Vidu Q3 Mix by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 

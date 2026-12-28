@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/medium.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=medium%2Farticle-detail#inspect)
 
-**Price:** from $0.002374 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002374 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve full article text, metadata, author details, and engagement counts for a single Medium story using its URL or story ID.
 

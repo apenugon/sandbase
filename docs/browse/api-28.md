@@ -36,15 +36,15 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`xe/live-rates`](../models/xe/live-rates.md) | ~0.01 | sync | Many rates against one base in one call. |
 | [`xe/popular-currency-pairings`](../models/xe/popular-currency-pairings.md) | 0.03 / call | sync | Get popular currency pairings for a base currency with real-time rates and trend data including rate change,… |
 | [`xe/rate-history`](../models/xe/rate-history.md) | ~0.01 | sync | Charting or trend analysis of one pair. |
-| [`xianyu/channel-feed`](../models/xianyu/channel-feed.md) | 0.045 | sync | List items featured in specific Xianyu home-page category channels such as digital goods, fashion, or anime… |
-| [`xianyu/home-feed`](../models/xianyu/home-feed.md) | 0.002979 | sync | List current recommended items from the Xianyu home feed, with an optional count limit. |
+| [`xianyu/channel-feed`](../models/xianyu/channel-feed.md) | example: 0.045 | sync | List items featured in specific Xianyu home-page category channels such as digital goods, fashion, or anime… |
+| [`xianyu/home-feed`](../models/xianyu/home-feed.md) | example: 0.002979 | sync | List current recommended items from the Xianyu home feed, with an optional count limit. |
 | [`xianyu/item/detail`](../models/xianyu/item/detail.md) | 0.028571 / call | sync | Get a Xianyu (Goofish) second-hand listing by item ID: title, price, description, images, seller and location. |
-| [`xianyu/search-suggest`](../models/xianyu/search-suggest.md) | 0.0045 | sync | Get autocomplete suggestions displayed in the Xianyu search box for a specified keyword. |
+| [`xianyu/search-suggest`](../models/xianyu/search-suggest.md) | example: 0.0045 | sync | Get autocomplete suggestions displayed in the Xianyu search box for a specified keyword. |
 | [`xianyu/search/items`](../models/xianyu/search/items.md) | 0.028571 / call | sync | Search Xianyu (Goofish) second-hand listings by keyword, sorted by activity, recency, seller credit or price. |
-| [`xianyu/seller-info`](../models/xianyu/seller-info.md) | 0.004791 | sync | Get public profile details, reputation scores, and listing metrics for a specific Xianyu seller using their seller ID… |
-| [`xianyu/seller-items`](../models/xianyu/seller-items.md) | 0.002979 | sync | List active items currently on sale for a specific Xianyu seller using their seller ID or profile URL. |
-| [`xianyu/seller-reviews`](../models/xianyu/seller-reviews.md) | 0.024 | sync | List reviews received by a Xianyu seller along with author details, impression tags, and review tab counts using a… |
-| [`xianyu/trending-searches`](../models/xianyu/trending-searches.md) | 0.001209 | sync | List current rotating suggested search keywords from the Xianyu search box alongside their rank order using an… |
+| [`xianyu/seller-info`](../models/xianyu/seller-info.md) | example: 0.004791 | sync | Get public profile details, reputation scores, and listing metrics for a specific Xianyu seller using their seller ID… |
+| [`xianyu/seller-items`](../models/xianyu/seller-items.md) | example: 0.002979 | sync | List active items currently on sale for a specific Xianyu seller using their seller ID or profile URL. |
+| [`xianyu/seller-reviews`](../models/xianyu/seller-reviews.md) | example: 0.024 | sync | List reviews received by a Xianyu seller along with author details, impression tags, and review tab counts using a… |
+| [`xianyu/trending-searches`](../models/xianyu/trending-searches.md) | example: 0.001209 | sync | List current rotating suggested search keywords from the Xianyu search box alongside their rank order using an… |
 | [`xiaohongshu/app-v2/creator-hot-inspiration-feed`](../models/xiaohongshu/app-v2/creator-hot-inspiration-feed.md) | 0.01 / call | sync | Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks. Supports… |
 | [`xiaohongshu/app-v2/creator-inspiration-feed`](../models/xiaohongshu/app-v2/creator-inspiration-feed.md) | 0.01 / call | sync | Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED). Supports cursor-based… |
 | [`xiaohongshu/app-v2/image-note-detail`](../models/xiaohongshu/app-v2/image-note-detail.md) | 0.01 / call | sync | Returns detailed information for a Xiaohongshu image note. Queries accept a specific note identifier or a post sharing… |
@@ -67,12 +67,12 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`xiaohongshu/creator-hot-inspiration-feed`](../models/xiaohongshu/creator-hot-inspiration-feed.md) | 0.021429 / call | sync | Get the Xiaohongshu (RedNote) creator center hot inspiration feed with cursor pagination. Use it to discover… |
 | [`xiaohongshu/ec/product-detail`](../models/xiaohongshu/ec/product-detail.md) | 0.028571 / call | sync | Get a Xiaohongshu (RedNote) shop product by SKU ID, with title, price, images, specifications, seller and sales… |
 | [`xiaohongshu/ec/search-products`](../models/xiaohongshu/ec/search-products.md) | 0.028571 / call | sync | Search products sold in Xiaohongshu (RedNote) shops by keyword, with price, sales and shop info. |
-| [`xiaohongshu/followers-list`](../models/xiaohongshu/followers-list.md) | 0.008334 | sync | List followers of a specified Xiaohongshu account using a user ID or profile URL. Returns follower profile… |
-| [`xiaohongshu/following-list`](../models/xiaohongshu/following-list.md) | 0.008334 | sync | List the accounts followed by a specific Xiaohongshu user using their profile ID or profile URL. |
+| [`xiaohongshu/followers-list`](../models/xiaohongshu/followers-list.md) | example: 0.008334 | sync | List followers of a specified Xiaohongshu account using a user ID or profile URL. Returns follower profile… |
+| [`xiaohongshu/following-list`](../models/xiaohongshu/following-list.md) | example: 0.008334 | sync | List the accounts followed by a specific Xiaohongshu user using their profile ID or profile URL. |
 | [`xiaohongshu/hot-search`](../models/xiaohongshu/hot-search.md) | 0.021429 / call | sync | Search Xiaohongshu (RedNote) hot-content entries with optional keyword, content-category path, pagination, ranking… |
 | [`xiaohongshu/note-comment`](../models/xiaohongshu/note-comment.md) | 0.021429 / call | sync | Get comments for a Xiaohongshu (RedNote) note with cursor pagination and normal, latest, or like-count sorting. Use it… |
 | [`xiaohongshu/note-detail`](../models/xiaohongshu/note-detail.md) | 0.021429 / call | sync | Get Xiaohongshu (RedNote) details for a note identified by a note ID or supported explore URL. Use it to perform… |
-| [`xiaohongshu/note-location`](../models/xiaohongshu/note-location.md) | 0.008334 | sync | Look up the geographical location details tagged on a specific Xiaohongshu note using its URL. |
+| [`xiaohongshu/note-location`](../models/xiaohongshu/note-location.md) | example: 0.008334 | sync | Look up the geographical location details tagged on a specific Xiaohongshu note using its URL. |
 | [`xiaohongshu/pgy-v2/blogger-user-id`](../models/xiaohongshu/pgy-v2/blogger-user-id.md) | 0.021429 / call | sync | Get a Xiaohongshu Pugongying creator profile and cooperation quote information for a known user ID. Use it to review a… |
 | [`xiaohongshu/pgy-v2/blogger-v2`](../models/xiaohongshu/pgy-v2/blogger-v2.md) | 0.071429 / call | sync | Search Xiaohongshu Pugongying creators with campaign filters and sorting by followers, daily-note median reads or… |
 | [`xiaohongshu/pgy-v2/content-square-search-note-v2`](../models/xiaohongshu/pgy-v2/content-square-search-note-v2.md) | 0.021429 / call | sync | Search Xiaohongshu Pugongying Content Square notes by keyword or browse all notes, with business-category, ranking,… |
@@ -109,7 +109,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`xiaohongshu/search-note`](../models/xiaohongshu/search-note.md) | 0.021429 / call | sync | Search Xiaohongshu (RedNote) notes by keyword with page-based pagination, sorting and note-type filters. The V2… |
 | [`xiaohongshu/search-recommend`](../models/xiaohongshu/search-recommend.md) | 0.021429 / call | sync | Get Xiaohongshu (RedNote) search keyword suggestions for a submitted seed term. Use it to expand query sets, refine… |
 | [`xiaohongshu/search-user`](../models/xiaohongshu/search-user.md) | 0.021429 / call | sync | Search Xiaohongshu (RedNote) users by keyword with page-based pagination. Use it to support creator discovery, account… |
-| [`xiaohongshu/transcript`](../models/xiaohongshu/transcript.md) | 0.025001 | sync | Get transcripts and structured text analysis from Xiaohongshu video notes using a note link or identifier. |
+| [`xiaohongshu/transcript`](../models/xiaohongshu/transcript.md) | example: 0.025001 | sync | Get transcripts and structured text analysis from Xiaohongshu video notes using a note link or identifier. |
 | [`xiaohongshu/user`](../models/xiaohongshu/user.md) | 0.021429 / call | sync | Get a Xiaohongshu (RedNote) user profile from a user ID or supported profile URL. Use it to support creator discovery,… |
 | [`xiaohongshu/user-note-list`](../models/xiaohongshu/user-note-list.md) | 0.021429 / call | sync | Get a user's published public Xiaohongshu (RedNote) notes by user ID or supported profile URL, with lastCursor… |
 | [`xiaohongshu/web-v3/homefeed`](../models/xiaohongshu/web-v3/homefeed.md) | 0.01 / call | sync | Retrieves recommended notes from the Xiaohongshu homepage feed. Supports filtering by category channel, restricting… |
@@ -130,12 +130,12 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`ximalaya/category-albums`](../models/ximalaya/category-albums.md) | 0.03 / call | sync | List albums within a category, sorted by popularity. Category is identified by its pinyin name (from get_categories).… |
 | [`ximalaya/search-albums`](../models/ximalaya/search-albums.md) | 0.03 / call | sync | Full-text search for albums by keyword. Supports Chinese and English queries. Returns paginated results with album… |
 | [`ximalaya/user-info`](../models/ximalaya/user-info.md) | 0.03 / call | sync | Retrieve public profile information for a user or anchor by numeric UID. Returns nickname, avatar, fan count,… |
-| [`xing/company`](../models/xing/company.md) | 0.002084 | sync | Look up company profile information on XING using a company slug or URL. Returns organization metadata such as… |
-| [`xing/company-directory`](../models/xing/company-directory.md) | 0.017084 | sync | List curated company directory entries or industries from XING based on the chosen section. |
-| [`xing/company-posts`](../models/xing/company-posts.md) | 0.045 | sync | List recent feed posts from a designated organization's XING profile page. Takes a company slug or page URL and… |
-| [`xing/job-detail`](../models/xing/job-detail.md) | 0.002084 | sync | Retrieves comprehensive information about a specific XING job posting using its URL. |
-| [`xing/jobs`](../models/xing/jobs.md) | 0.002084–0.01042 | sync | Search job openings on XING by keywords, location, employment type, discipline, and salary thresholds. Returns… |
-| [`xing/profile`](../models/xing/profile.md) | 0.002084 | sync | Retrieve profile information or job posting details from XING using a target page link. |
+| [`xing/company`](../models/xing/company.md) | example: 0.002084 | sync | Look up company profile information on XING using a company slug or URL. Returns organization metadata such as… |
+| [`xing/company-directory`](../models/xing/company-directory.md) | example: 0.017084 | sync | List curated company directory entries or industries from XING based on the chosen section. |
+| [`xing/company-posts`](../models/xing/company-posts.md) | example: 0.045 | sync | List recent feed posts from a designated organization's XING profile page. Takes a company slug or page URL and… |
+| [`xing/job-detail`](../models/xing/job-detail.md) | example: 0.002084 | sync | Retrieves comprehensive information about a specific XING job posting using its URL. |
+| [`xing/jobs`](../models/xing/jobs.md) | examples: 0.002084–0.01042 | sync | Search job openings on XING by keywords, location, employment type, discipline, and salary thresholds. Returns… |
+| [`xing/profile`](../models/xing/profile.md) | example: 0.002084 | sync | Retrieve profile information or job posting details from XING using a target page link. |
 | [`yahoo-auctions-jp/category-facets`](../models/yahoo-auctions-jp/category-facets.md) | ~0.01 | sync | To discover category ids to pass to search, or to see brand and price distribution for a category or keyword. |
 | [`yahoo-auctions-jp/compare-market-price`](../models/yahoo-auctions-jp/compare-market-price.md) | 0.03 / call | sync | Compound endpoint that identifies active listings priced significantly below the 180-day market average (less than 80%… |
 | [`yahoo-auctions-jp/completed-listing-evidence`](../models/yahoo-auctions-jp/completed-listing-evidence.md) | 0.03 / call | sync | Read the public Yahoo Auctions item page for one listing and return the price, timing and status facts exactly as the… |
@@ -145,19 +145,19 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`yahoo-auctions-jp/search-listings`](../models/yahoo-auctions-jp/search-listings.md) | 0.03 / call | sync | Search active auction and fixed-price listings by keyword and category. |
 | [`yahoo-auctions-jp/seller`](../models/yahoo-auctions-jp/seller.md) | ~0.01 | sync | After search or item returned a seller user_id and you need the seller's rating or profile. |
 | [`yahoo-auctions-jp/suggest`](../models/yahoo-auctions-jp/suggest.md) | ~0.01 | sync | Before search when the exact Japanese term is unknown; an unknown prefix legitimately returns no keywords. |
-| [`yahoo-finance/analyst`](../models/yahoo-finance/analyst.md) | 0.002084 | sync | Get consensus analyst recommendations and recent rating changes for a specific stock ticker symbol. |
+| [`yahoo-finance/analyst`](../models/yahoo-finance/analyst.md) | example: 0.002084 | sync | Get consensus analyst recommendations and recent rating changes for a specific stock ticker symbol. |
 | [`yahoo-finance/closing-price`](../models/yahoo-finance/closing-price.md) | ~0.00099 | sync | Get a stock or ETF's latest price and previous closing price from Yahoo Finance by ticker symbol, with day high/low,… |
 | [`yahoo-finance/company-profile`](../models/yahoo-finance/company-profile.md) | 0.05 / call | async | Obtain a detailed company profile including business summary, key executives, sector, industry, and financial metrics… |
-| [`yahoo-finance/earnings`](../models/yahoo-finance/earnings.md) | 0.012 | sync | Get upcoming earnings announcement dates, analyst coverage counts, and historical quarterly EPS data for a US-listed… |
-| [`yahoo-finance/financials`](../models/yahoo-finance/financials.md) | 0.002084 | sync | Retrieve comprehensive balance sheet and cash flow statements for a specified ticker symbol. The endpoint returns… |
+| [`yahoo-finance/earnings`](../models/yahoo-finance/earnings.md) | example: 0.012 | sync | Get upcoming earnings announcement dates, analyst coverage counts, and historical quarterly EPS data for a US-listed… |
+| [`yahoo-finance/financials`](../models/yahoo-finance/financials.md) | example: 0.002084 | sync | Retrieve comprehensive balance sheet and cash flow statements for a specified ticker symbol. The endpoint returns… |
 | [`yahoo-finance/historical-data`](../models/yahoo-finance/historical-data.md) | 0.05 / call | async | Extract historical OHLCV price data for a single ticker over a configurable date range and interval. Returns… |
-| [`yahoo-finance/institutional-holdings`](../models/yahoo-finance/institutional-holdings.md) | 0.012 | sync | Get institutional ownership metrics, position changes, and top institutional holders for a US-listed stock ticker. |
-| [`yahoo-finance/options`](../models/yahoo-finance/options.md) | 0.002084 | sync | Fetch options chain data, including call and put contracts, strike prices, and expiration dates, for a specified stock… |
+| [`yahoo-finance/institutional-holdings`](../models/yahoo-finance/institutional-holdings.md) | example: 0.012 | sync | Get institutional ownership metrics, position changes, and top institutional holders for a US-listed stock ticker. |
+| [`yahoo-finance/options`](../models/yahoo-finance/options.md) | example: 0.002084 | sync | Fetch options chain data, including call and put contracts, strike prices, and expiration dates, for a specified stock… |
 | [`yahoo-finance/quote`](../models/yahoo-finance/quote.md) | ~0.00099 | sync | Look up a stock or ETF by ticker symbol and get its Yahoo Finance quote (price, market cap, volume, and key stats) as… |
 | [`yahoo-finance/search-tickers`](../models/yahoo-finance/search-tickers.md) | 0.05 / call | async | Search for stock tickers and companies by name or keyword. Returns matching equities, ETFs, and other instruments… |
-| [`yahoo-finance/statistics`](../models/yahoo-finance/statistics.md) | 0.012 | sync | Look up key financial statistics, valuation metrics, and share information for a single US-listed stock ticker. |
+| [`yahoo-finance/statistics`](../models/yahoo-finance/statistics.md) | example: 0.012 | sync | Look up key financial statistics, valuation metrics, and share information for a single US-listed stock ticker. |
 | [`yahoo-finance/stock-news`](../models/yahoo-finance/stock-news.md) | 0.05 / call | async | Gather the latest financial news articles related to a specified stock ticker. Returns headlines, publishers, links,… |
-| [`yahoo-finance/trending`](../models/yahoo-finance/trending.md) | 0.002084–0.04168 | sync | List trending financial assets from Yahoo Finance using curated screener categories like top gainers, most active… |
+| [`yahoo-finance/trending`](../models/yahoo-finance/trending.md) | examples: 0.002084–0.04168 | sync | List trending financial assets from Yahoo Finance using curated screener categories like top gainers, most active… |
 | [`yahoo/images`](../models/yahoo/images.md) | 0.015 / call | sync | Yahoo Images results for a keyword: image URLs, thumbnails, sizes and source pages. |
 | [`yahoo/search`](../models/yahoo/search.md) | 0.01 / call | sync | Get Yahoo web results for a query with organic results, related searches and pagination, localized by domain and… |
 

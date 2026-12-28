@@ -21,7 +21,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`etsy/listing`](../models/etsy/listing.md) | ~0.01 | sync | You have a listing id or an etsy.com/listing/{id}/ URL. |
 | [`etsy/listing-variations`](../models/etsy/listing-variations.md) | ~0.01 | sync | A listing shows has_variation_pricing or you need the option values a buyer can pick. |
 | [`etsy/product`](../models/etsy/product.md) | ~0.00187 | sync | Look up one Etsy listing by id and get its price, images, description, rating, reviews count, shop, category,… |
-| [`etsy/reviews`](../models/etsy/reviews.md) | 0.002084–0.01042 | sync | List customer feedback and ratings for a specific Etsy storefront using its shop name or URL. |
+| [`etsy/reviews`](../models/etsy/reviews.md) | examples: 0.002084–0.01042 | sync | List customer feedback and ratings for a specific Etsy storefront using its shop name or URL. |
 | [`etsy/search`](../models/etsy/search.md) | ~0.0009 | sync | Search Etsy listings by keyword, the same results an Etsy search or /market page shows, with optional sort, price… |
 | [`etsy/search-suggestions`](../models/etsy/search-suggestions.md) | ~0.01 | sync | Expand or normalize a shopping query before looking for listings elsewhere. |
 | [`etsy/shop`](../models/etsy/shop.md) | ~0.0009 | sync | Look up one Etsy shop by name and get its id, location, sales, active listings, rating, reviews count, followers,… |
@@ -47,30 +47,30 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`eurostat/price-level-indices`](../models/eurostat/price-level-indices.md) | ~0.01 | sync | The 'how expensive is country X relative to the EU' question. |
 | [`eurostat/query-data`](../models/eurostat/query-data.md) | ~0.01 | sync | Any dataset code from search_datasets once get_dataset has shown its dimensions and codes. |
 | [`eurostat/search-datasets`](../models/eurostat/search-datasets.md) | ~0.01 | sync | Start here to find a dataset code (for example 'price level indices' -> prc_ppp_ind_1, tec00120) before calling… |
-| [`eventbrite/city-events`](../models/eventbrite/city-events.md) | 0.002459 | sync | List public events in an Eventbrite city by location slug, with optional filtering by category and search keyword. |
-| [`eventbrite/city-featured-events`](../models/eventbrite/city-featured-events.md) | 0.002459 | sync | List featured events from specific city page sections on Eventbrite, including top, nearby, free, or nightlife listings. |
-| [`eventbrite/city-venues`](../models/eventbrite/city-venues.md) | 0.045 | sync | List venues hosting events in a specified city, including addresses, geographic coordinates, and associated event… |
-| [`eventbrite/event-categories`](../models/eventbrite/event-categories.md) | 0.0045 | sync | List the predefined event categories used by Eventbrite, including their internal slugs, display names, and rankings. |
-| [`eventbrite/event-detail`](../models/eventbrite/event-detail.md) | 0.001 | sync | Look up full details for an individual Eventbrite event using its event ID or URL. Returns venue location, dates and… |
-| [`eventbrite/events-by-date`](../models/eventbrite/events-by-date.md) | 0.002459 | sync | List Eventbrite events happening within relative timeframes such as today, this weekend, or this month. Filter… |
-| [`eventbrite/free-events`](../models/eventbrite/free-events.md) | 0.002459 | sync | List free events on Eventbrite by location, category, and keyword. Returns event schedules, venue names, street… |
-| [`eventbrite/free-events-by-date`](../models/eventbrite/free-events-by-date.md) | 0.002459 | sync | List free Eventbrite events filtered by date range, location, category, or keyword. Returns venue addresses,… |
-| [`eventbrite/nearby-cities`](../models/eventbrite/nearby-cities.md) | 0.0045 | sync | List neighboring cities with active Eventbrite events based on a specified city location slug. |
-| [`eventbrite/online-events`](../models/eventbrite/online-events.md) | 0.002459 | sync | List public virtual events on Eventbrite with options to filter by category and search keywords. |
-| [`eventbrite/organizer-collections`](../models/eventbrite/organizer-collections.md) | 0.002459 | sync | List public event collections curated by an Eventbrite organizer using their organizer ID or profile URL. |
-| [`eventbrite/organizer-detail`](../models/eventbrite/organizer-detail.md) | 0.002876 | sync | Get profile information, audience metrics, and event counts for an Eventbrite organizer using their organizer ID or… |
-| [`eventbrite/organizer-events`](../models/eventbrite/organizer-events.md) | 0.002459 | sync | List events hosted by an Eventbrite organizer using their profile ID or URL. |
-| [`eventbrite/popular-cities`](../models/eventbrite/popular-cities.md) | 0.0045 | sync | List featured Eventbrite cities along with their location slugs and rankings. Accepts an optional limit parameter to… |
+| [`eventbrite/city-events`](../models/eventbrite/city-events.md) | example: 0.002459 | sync | List public events in an Eventbrite city by location slug, with optional filtering by category and search keyword. |
+| [`eventbrite/city-featured-events`](../models/eventbrite/city-featured-events.md) | example: 0.002459 | sync | List featured events from specific city page sections on Eventbrite, including top, nearby, free, or nightlife listings. |
+| [`eventbrite/city-venues`](../models/eventbrite/city-venues.md) | example: 0.045 | sync | List venues hosting events in a specified city, including addresses, geographic coordinates, and associated event… |
+| [`eventbrite/event-categories`](../models/eventbrite/event-categories.md) | example: 0.0045 | sync | List the predefined event categories used by Eventbrite, including their internal slugs, display names, and rankings. |
+| [`eventbrite/event-detail`](../models/eventbrite/event-detail.md) | example: 0.001 | sync | Look up full details for an individual Eventbrite event using its event ID or URL. Returns venue location, dates and… |
+| [`eventbrite/events-by-date`](../models/eventbrite/events-by-date.md) | example: 0.002459 | sync | List Eventbrite events happening within relative timeframes such as today, this weekend, or this month. Filter… |
+| [`eventbrite/free-events`](../models/eventbrite/free-events.md) | example: 0.002459 | sync | List free events on Eventbrite by location, category, and keyword. Returns event schedules, venue names, street… |
+| [`eventbrite/free-events-by-date`](../models/eventbrite/free-events-by-date.md) | example: 0.002459 | sync | List free Eventbrite events filtered by date range, location, category, or keyword. Returns venue addresses,… |
+| [`eventbrite/nearby-cities`](../models/eventbrite/nearby-cities.md) | example: 0.0045 | sync | List neighboring cities with active Eventbrite events based on a specified city location slug. |
+| [`eventbrite/online-events`](../models/eventbrite/online-events.md) | example: 0.002459 | sync | List public virtual events on Eventbrite with options to filter by category and search keywords. |
+| [`eventbrite/organizer-collections`](../models/eventbrite/organizer-collections.md) | example: 0.002459 | sync | List public event collections curated by an Eventbrite organizer using their organizer ID or profile URL. |
+| [`eventbrite/organizer-detail`](../models/eventbrite/organizer-detail.md) | example: 0.002876 | sync | Get profile information, audience metrics, and event counts for an Eventbrite organizer using their organizer ID or… |
+| [`eventbrite/organizer-events`](../models/eventbrite/organizer-events.md) | example: 0.002459 | sync | List events hosted by an Eventbrite organizer using their profile ID or URL. |
+| [`eventbrite/popular-cities`](../models/eventbrite/popular-cities.md) | example: 0.0045 | sync | List featured Eventbrite cities along with their location slugs and rankings. Accepts an optional limit parameter to… |
 | [`eventbrite/search`](../models/eventbrite/search.md) | 0.01 / call | sync | Search Eventbrite events by keyword and location, with title, date, venue, price, organizer and event link. |
-| [`eventbrite/top-organizers`](../models/eventbrite/top-organizers.md) | 0.023041 | sync | List popular event organizers and their follower counts for a specified city. Provide a formatted city slug to… |
-| [`eventbrite/trending-searches`](../models/eventbrite/trending-searches.md) | 0.0045 | sync | List popular search queries and ranking scores for a specific city on Eventbrite using a localized city slug. |
+| [`eventbrite/top-organizers`](../models/eventbrite/top-organizers.md) | example: 0.023041 | sync | List popular event organizers and their follower counts for a specified city. Provide a formatted city slug to… |
+| [`eventbrite/trending-searches`](../models/eventbrite/trending-searches.md) | example: 0.0045 | sync | List popular search queries and ranking scores for a specific city on Eventbrite using a localized city slug. |
 | [`exa/answer`](../models/exa/answer.md) | 0.0075 / call | sync | Returns direct answers and cited web sources for a given query. Supports custom retrieval modes, optional full page… |
 | [`exa/contents`](../models/exa/contents.md) | 0.0045 / call | sync | Extract clean page contents for a list of URLs: full text, highlights, AI summaries and metadata, from cache or with a… |
 | [`exa/search`](../models/exa/search.md) | 0.0105 / call | sync | Neural web search for AI apps and agents. Ask in natural language and get the most relevant pages, with optional… |
-| [`expedia/car-rental`](../models/expedia/car-rental.md) | 0.002084–0.01042 | sync | Search car rental quotes, vehicle categories, and vendor rates on Expedia using location keywords or car search URLs. |
-| [`expedia/profile`](../models/expedia/profile.md) | 0.002084 | sync | Retrieve comprehensive hotel information, star classifications, guest review scores, and physical location data from… |
-| [`expedia/reviews`](../models/expedia/reviews.md) | 0.002084–0.02084 | sync | List guest reviews, ratings, and stay details for a specific property using an Expedia or Hotels.com hotel URL. |
-| [`expedia/search`](../models/expedia/search.md) | 0.002084–0.018756 | sync | Search for hotels and accommodation listings on Expedia by destination keyword. Returns property details, nightly… |
+| [`expedia/car-rental`](../models/expedia/car-rental.md) | examples: 0.002084–0.01042 | sync | Search car rental quotes, vehicle categories, and vendor rates on Expedia using location keywords or car search URLs. |
+| [`expedia/profile`](../models/expedia/profile.md) | example: 0.002084 | sync | Retrieve comprehensive hotel information, star classifications, guest review scores, and physical location data from… |
+| [`expedia/reviews`](../models/expedia/reviews.md) | examples: 0.002084–0.02084 | sync | List guest reviews, ratings, and stay details for a specific property using an Expedia or Hotels.com hotel URL. |
+| [`expedia/search`](../models/expedia/search.md) | examples: 0.002084–0.018756 | sync | Search for hotels and accommodation listings on Expedia by destination keyword. Returns property details, nightly… |
 | [`facebook/ad-details`](../models/facebook/ad-details.md) | ~0.0012 | sync | Look up a single Meta Ad Library ad by ID or URL and get the advertiser, creative text, call-to-action, platforms, and… |
 | [`facebook/ad-details-full`](../models/facebook/ad-details-full.md) | ~0.00462 | sync | Pull one Meta Ad Library ad with its creative: every carousel variant, image and video URL, headline, body, and call… |
 | [`facebook/ad-transcript`](../models/facebook/ad-transcript.md) | ~0.0012 | sync | Get the spoken-word transcript of a Meta Ad Library video ad by ad ID or URL. |
@@ -90,7 +90,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`facebook/post`](../models/facebook/post.md) | ~0.0012 | sync | Fetch a single Facebook post by URL with its text and engagement counts (likes, comments, shares, views). |
 | [`facebook/post-comments`](../models/facebook/post-comments.md) | 0.028571 / call | sync | Get comments for a Facebook post ID with cursor pagination. Use it to review discussion associated with a known public… |
 | [`facebook/post-transcript`](../models/facebook/post-transcript.md) | ~0.0012 | sync | Get the spoken-word transcript of any public Facebook video post by URL as normalized JSON. |
-| [`facebook/posts-batch`](../models/facebook/posts-batch.md) | 0.002084 | sync | Retrieve content, author details, and engagement metrics for multiple Facebook posts using an array of post links. |
+| [`facebook/posts-batch`](../models/facebook/posts-batch.md) | example: 0.002084 | sync | Retrieve content, author details, and engagement metrics for multiple Facebook posts using an array of post links. |
 | [`facebook/profile`](../models/facebook/profile.md) | ~0.0012 | sync | Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle. |
 | [`facebook/profile-events`](../models/facebook/profile-events.md) | ~0.0012 | sync | List upcoming and past events hosted by any public Facebook page by URL (name, schedule, venue, and host) as… |
 | [`facebook/profile-id`](../models/facebook/profile-id.md) | 0.028571 / call | sync | Resolve the numeric Facebook profile ID behind a profile path such as "zuck", for use with endpoints that need a… |
@@ -100,9 +100,9 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`facebook/search-pages`](../models/facebook/search-pages.md) | ~0.123 | sync | Search Facebook Pages by keyword, optionally narrowed to a location, and get structured page profiles (name, category,… |
 | [`facebook/search-post`](../models/facebook/search-post.md) | 0.028571 / call | sync | Search public Facebook posts by keyword with optional inclusive date-range filters and cursor pagination. Use it to… |
 | [`facebook/search-posts`](../models/facebook/search-posts.md) | ~0.03 | sync | Search public Facebook posts by keyword, optionally filtered by location, and get structured post records (text,… |
-| [`fanqie/book-detail`](../models/fanqie/book-detail.md) | 0.025001 | sync | Get detailed metadata for a Fanqie Novel book using its book identifier or page link. Returns author information,… |
-| [`fanqie/categories`](../models/fanqie/categories.md) | 0.0045 | sync | List ranking categories on Fanqie Novel along with their category identifiers and target reader demographics. Accepts… |
-| [`fanqie/ranking`](../models/fanqie/ranking.md) | 0.045 | sync | List top-ranked novels across Fanqie categories, segmented by reader audience and chart type. |
+| [`fanqie/book-detail`](../models/fanqie/book-detail.md) | example: 0.025001 | sync | Get detailed metadata for a Fanqie Novel book using its book identifier or page link. Returns author information,… |
+| [`fanqie/categories`](../models/fanqie/categories.md) | example: 0.0045 | sync | List ranking categories on Fanqie Novel along with their category identifiers and target reader demographics. Accepts… |
+| [`fanqie/ranking`](../models/fanqie/ranking.md) | example: 0.045 | sync | List top-ranked novels across Fanqie categories, segmented by reader audience and chart type. |
 | [`fca-register/get-firm`](../models/fca-register/get-firm.md) | ~0.01 | sync | You have a firm_id or FRN (from search_firms, a controlled function or a register URL) and need the full regulatory… |
 | [`fca-register/get-fund`](../models/fca-register/get-fund.md) | ~0.01 | sync | You have a fund_id (from search_funds, a sub-fund list or a register URL) and need the full record. |
 | [`fca-register/get-individual`](../models/fca-register/get-individual.md) | ~0.01 | sync | You have an individual_id (from search_individuals, a firm's individuals or a register URL) and need the full record. |
@@ -120,7 +120,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`fda/devices-device-udi`](../models/fda/devices-device-udi.md) | ~0.01 | sync | Identify a device from a UDI barcode or DI, list a brand's or company's GUDID versions and models, or link a marketed… |
 | [`fda/devices-pma-approvals`](../models/fda/devices-pma-approvals.md) | ~0.01 | sync | Class III device approvals: a PMA's supplement history (pma_number P160048), PMA approvals for a device, applicant or… |
 | [`fda/patent-challenges-paragraph-iv-certifications`](../models/fda/patent-challenges-paragraph-iv-certifications.md) | ~0.01 | sync | Small-molecule loss of exclusivity: whether generic makers have challenged a brand's patents and when, whether 180-day… |
-| [`fda/recall-stats`](../models/fda/recall-stats.md) | 0.027583 | sync | Retrieve aggregated recall totals for drugs and food products grouped by risk classification, firm name, or release… |
+| [`fda/recall-stats`](../models/fda/recall-stats.md) | example: 0.027583 | sync | Retrieve aggregated recall totals for drugs and food products grouped by risk classification, firm name, or release… |
 | [`fda/records-complete-response-letter`](../models/fda/records-complete-response-letter.md) | ~0.01 | sync | Read the deficiencies FDA cited and the steps it asked for in a CRL, after complete_response_letters or straight from… |
 | [`fda/records-complete-response-letters`](../models/fda/records-complete-response-letters.md) | ~0.01 | sync | Find CRLs issued in a time window, to a company, for an application or citing a deficiency such as "Form 483" or… |
 | [`fda/records-device-clearances`](../models/fda/records-device-clearances.md) | ~0.01 | sync | Search device 510(k) submission decision records and resolve a k_number. |

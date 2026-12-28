@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fevents#inspect)
 
-**Price:** from $0.019188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.019188 per run in this example (actual price may vary) · **Modes:** sync
 
 List upcoming shows, conventions, exhibitions, and themed venues from Bilibili's ticket shop. Filter listings across China by city code and event category.
 

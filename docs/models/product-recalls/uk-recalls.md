@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/product-recalls.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-recalls%2Fuk-recalls#inspect)
 
-**Price:** from $0.004188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004188 per run in this example (actual price may vary) · **Modes:** sync
 
 List UK product recalls, safety reports, and safety alerts from the Office for Product Safety and Standards with optional keyword, category, date, and risk level filters.
 

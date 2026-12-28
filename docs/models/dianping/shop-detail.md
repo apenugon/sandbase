@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dianping.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dianping%2Fshop-detail#inspect)
 
-**Price:** from $0.004791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004791 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve comprehensive shop profile data, ratings, business hours, and popular dishes from Dianping using a shop URL or identifier.
 

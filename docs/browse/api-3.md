@@ -11,8 +11,8 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | name | price (USD) | modes | description |
 |---|---|---|---|
 | [`bbb/search`](../models/bbb/search.md) | ~0.002 | sync | Find BBB business profiles by business name or category near a place (US or Canada). |
-| [`behance/profile`](../models/behance/profile.md) | 0.002084 | sync | Look up Behance user profile information using an account handle. Returns public account metadata and profile… |
-| [`behance/search`](../models/behance/search.md) | 0.002084–0.01042 | sync | Search for Behance users and artist profiles using keywords matching names or design specialties. Returns profile… |
+| [`behance/profile`](../models/behance/profile.md) | example: 0.002084 | sync | Look up Behance user profile information using an account handle. Returns public account metadata and profile… |
+| [`behance/search`](../models/behance/search.md) | examples: 0.002084–0.01042 | sync | Search for Behance users and artist profiles using keywords matching names or design specialties. Returns profile… |
 | [`benzinga/calendar-consensus-ratings`](../models/benzinga/calendar-consensus-ratings.md) | ~0.06 | sync | Use for where analysts stand in aggregate right now on one company. |
 | [`benzinga/calendar-mergers-acquisitions`](../models/benzinga/calendar-mergers-acquisitions.md) | ~0.03 | sync | Use for who is buying whom, at what price, and whether the deal is pending or closed. |
 | [`benzinga/calendar-ratings`](../models/benzinga/calendar-ratings.md) | ~0.06 | sync | Use for how analysts have moved on a stock: upgrades, downgrades, initiations and target changes. |
@@ -51,22 +51,22 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`bilibili/app/user-info`](../models/bilibili/app/user-info.md) | 0.001 / call | sync | Returns account profile details and uploaded video archives for a specified Bilibili creator using their unique user… |
 | [`bilibili/app/user-videos`](../models/bilibili/app/user-videos.md) | 0.001 / call | sync | Returns uploaded video listings for a specified Bilibili creator account. Supports pagination controls and filtering… |
 | [`bilibili/app/video-comments`](../models/bilibili/app/video-comments.md) | 0.001 / call | sync | Returns user comments for a specified Bilibili video by AV or BV identifier. Supports sorting comments by popularity… |
-| [`bilibili/bangumi-detail`](../models/bilibili/bangumi-detail.md) | 0.001188 | sync | Retrieve metadata, viewership statistics, ratings, and related seasons for a Bilibili anime, film, or series by season… |
-| [`bilibili/bangumi-episodes`](../models/bilibili/bangumi-episodes.md) | 0.018896 | sync | List all episodes of a Bilibili bangumi season by its season identifier or URL. |
-| [`bilibili/bangumi-index`](../models/bilibili/bangumi-index.md) | 0.027 | sync | List anime, movies, series, and documentaries from the Bilibili library with category and ranking filters. Filter by… |
-| [`bilibili/bangumi-ranking`](../models/bilibili/bangumi-ranking.md) | 0.0675 | sync | List top-ranking anime, movies, documentaries, and TV series on Bilibili based on popularity over the past 3 or 7 days. |
-| [`bilibili/bangumi-review-list`](../models/bilibili/bangumi-review-list.md) | 0.015272 | sync | List short or long user reviews for a specific Bilibili media title using its media identifier. |
-| [`bilibili/bangumi-reviews`](../models/bilibili/bangumi-reviews.md) | 0.003605 | sync | Get featured short and long reviews for a Bilibili anime or film title using its media ID. |
-| [`bilibili/bangumi-timeline`](../models/bilibili/bangumi-timeline.md) | 0.06 | sync | List anime airing schedules across a 13-day window or for the current day using the optional day parameter. |
-| [`bilibili/category-videos`](../models/bilibili/category-videos.md) | 0.020562 | sync | List videos from a specified Bilibili sub-category filtered by date range and sort order. |
-| [`bilibili/dynamic-comment-replies`](../models/bilibili/dynamic-comment-replies.md) | 0.025001 | sync | List replies to a specific top-level comment on a Bilibili dynamic post using the post identifier and comment ID. |
-| [`bilibili/dynamic-comments`](../models/bilibili/dynamic-comments.md) | 0.001 | sync | List top-level comments on a Bilibili dynamic post using its URL or numeric ID. |
-| [`bilibili/event-detail`](../models/bilibili/event-detail.md) | 0.001188 | sync | Retrieve session details, venue information, and ticket tiers for a specific Bilibili event using its identifier or URL. |
-| [`bilibili/events`](../models/bilibili/events.md) | 0.019188 | sync | List upcoming shows, conventions, exhibitions, and themed venues from Bilibili's ticket shop. Filter listings across… |
-| [`bilibili/followers`](../models/bilibili/followers.md) | 0.001 | sync | Get follower and following totals for any Bilibili account using its numeric member ID. |
-| [`bilibili/game-comment-replies`](../models/bilibili/game-comment-replies.md) | 0.001188 | sync | List threaded replies to a specific game review on Bilibili using the game identifier and comment identifier. |
-| [`bilibili/game-reviews`](../models/bilibili/game-reviews.md) | 0.001188 | sync | Retrieve user reviews, ratings, and author details for specific titles listed in Bilibili Game Center using a game… |
-| [`bilibili/game-score`](../models/bilibili/game-score.md) | 0.001188 | sync | Get review metrics, rating distributions, and aggregate scores for titles on Bilibili Game Center using a game ID or… |
+| [`bilibili/bangumi-detail`](../models/bilibili/bangumi-detail.md) | example: 0.001188 | sync | Retrieve metadata, viewership statistics, ratings, and related seasons for a Bilibili anime, film, or series by season… |
+| [`bilibili/bangumi-episodes`](../models/bilibili/bangumi-episodes.md) | example: 0.018896 | sync | List all episodes of a Bilibili bangumi season by its season identifier or URL. |
+| [`bilibili/bangumi-index`](../models/bilibili/bangumi-index.md) | example: 0.027 | sync | List anime, movies, series, and documentaries from the Bilibili library with category and ranking filters. Filter by… |
+| [`bilibili/bangumi-ranking`](../models/bilibili/bangumi-ranking.md) | example: 0.0675 | sync | List top-ranking anime, movies, documentaries, and TV series on Bilibili based on popularity over the past 3 or 7 days. |
+| [`bilibili/bangumi-review-list`](../models/bilibili/bangumi-review-list.md) | example: 0.015272 | sync | List short or long user reviews for a specific Bilibili media title using its media identifier. |
+| [`bilibili/bangumi-reviews`](../models/bilibili/bangumi-reviews.md) | example: 0.003605 | sync | Get featured short and long reviews for a Bilibili anime or film title using its media ID. |
+| [`bilibili/bangumi-timeline`](../models/bilibili/bangumi-timeline.md) | example: 0.06 | sync | List anime airing schedules across a 13-day window or for the current day using the optional day parameter. |
+| [`bilibili/category-videos`](../models/bilibili/category-videos.md) | example: 0.020562 | sync | List videos from a specified Bilibili sub-category filtered by date range and sort order. |
+| [`bilibili/dynamic-comment-replies`](../models/bilibili/dynamic-comment-replies.md) | example: 0.025001 | sync | List replies to a specific top-level comment on a Bilibili dynamic post using the post identifier and comment ID. |
+| [`bilibili/dynamic-comments`](../models/bilibili/dynamic-comments.md) | example: 0.001 | sync | List top-level comments on a Bilibili dynamic post using its URL or numeric ID. |
+| [`bilibili/event-detail`](../models/bilibili/event-detail.md) | example: 0.001188 | sync | Retrieve session details, venue information, and ticket tiers for a specific Bilibili event using its identifier or URL. |
+| [`bilibili/events`](../models/bilibili/events.md) | example: 0.019188 | sync | List upcoming shows, conventions, exhibitions, and themed venues from Bilibili's ticket shop. Filter listings across… |
+| [`bilibili/followers`](../models/bilibili/followers.md) | example: 0.001 | sync | Get follower and following totals for any Bilibili account using its numeric member ID. |
+| [`bilibili/game-comment-replies`](../models/bilibili/game-comment-replies.md) | example: 0.001188 | sync | List threaded replies to a specific game review on Bilibili using the game identifier and comment identifier. |
+| [`bilibili/game-reviews`](../models/bilibili/game-reviews.md) | example: 0.001188 | sync | Retrieve user reviews, ratings, and author details for specific titles listed in Bilibili Game Center using a game… |
+| [`bilibili/game-score`](../models/bilibili/game-score.md) | example: 0.001188 | sync | Get review metrics, rating distributions, and aggregate scores for titles on Bilibili Game Center using a game ID or… |
 | [`bilibili/huahuo/live-upper-portrait`](../models/bilibili/huahuo/live-upper-portrait.md) | 0.006 / call | sync | Retrieve live-streaming performance metrics, audience demographics, and commercial collaboration details for a… |
 | [`bilibili/huahuo/popular-avid-list`](../models/bilibili/huahuo/popular-avid-list.md) | 0.006 / call | sync | Get Huahuo commercial video rankings and engagement metrics filtered by industry category. |
 | [`bilibili/huahuo/popular-goods-industry-up-list`](../models/bilibili/huahuo/popular-goods-industry-up-list.md) | 0.006 / call | sync | List Bilibili creators with strong commerce performance ranked by product industry. Retrieves performance metrics and… |
@@ -85,25 +85,25 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`bilibili/huahuo/upper-representative`](../models/bilibili/huahuo/upper-representative.md) | 0.006 / call | sync | List representative personal or commercial showcase videos for a specified Bilibili creator using their member ID. |
 | [`bilibili/huahuo/upper-seek-info`](../models/bilibili/huahuo/upper-seek-info.md) | 0.006 / call | sync | Look up collaboration inquiry configurations and display preferences for a specific Bilibili creator using their… |
 | [`bilibili/huahuo/upper-similar`](../models/bilibili/huahuo/upper-similar.md) | 0.006 / call | sync | Retrieve a list of Bilibili creators who produce content similar to a specified creator UID. |
-| [`bilibili/manga-ranking`](../models/bilibili/manga-ranking.md) | 0.06 | sync | List top-ranked series from Bilibili Manga leaderboards using optional board category filters. Returns metadata,… |
-| [`bilibili/popular-precious`](../models/bilibili/popular-precious.md) | 0.045 | sync | Retrieve the curated list of Bilibili must-see classic videos along with viewer engagement metrics and author… |
-| [`bilibili/popular-weekly`](../models/bilibili/popular-weekly.md) | 0.045 | sync | Retrieve the curated list of weekly must-watch videos from Bilibili by issue number, or access the latest issue by… |
-| [`bilibili/ranking`](../models/bilibili/ranking.md) | 0.009959 | sync | Retrieve ranked lists of top-performing videos across Bilibili by category and board type. |
-| [`bilibili/resolve-links`](../models/bilibili/resolve-links.md) | 0.001 | sync | Resolve Bilibili video URLs, b23.tv short links, BV IDs, or AV numbers into canonical video identifiers and web… |
-| [`bilibili/search-suggest`](../models/bilibili/search-suggest.md) | 0.001 | sync | Get autocomplete search suggestions from Bilibili based on a partial or full search keyword. |
+| [`bilibili/manga-ranking`](../models/bilibili/manga-ranking.md) | example: 0.06 | sync | List top-ranked series from Bilibili Manga leaderboards using optional board category filters. Returns metadata,… |
+| [`bilibili/popular-precious`](../models/bilibili/popular-precious.md) | example: 0.045 | sync | Retrieve the curated list of Bilibili must-see classic videos along with viewer engagement metrics and author… |
+| [`bilibili/popular-weekly`](../models/bilibili/popular-weekly.md) | example: 0.045 | sync | Retrieve the curated list of weekly must-watch videos from Bilibili by issue number, or access the latest issue by… |
+| [`bilibili/ranking`](../models/bilibili/ranking.md) | example: 0.009959 | sync | Retrieve ranked lists of top-performing videos across Bilibili by category and board type. |
+| [`bilibili/resolve-links`](../models/bilibili/resolve-links.md) | example: 0.001 | sync | Resolve Bilibili video URLs, b23.tv short links, BV IDs, or AV numbers into canonical video identifiers and web… |
+| [`bilibili/search-suggest`](../models/bilibili/search-suggest.md) | example: 0.001 | sync | Get autocomplete search suggestions from Bilibili based on a partial or full search keyword. |
 | [`bilibili/search-video`](../models/bilibili/search-video.md) | 0.014286 / call | sync | Search Bilibili videos by keyword with page-based pagination and sorting by general ranking, play count, publish time,… |
-| [`bilibili/topic-dynamics`](../models/bilibili/topic-dynamics.md) | 0.036 | sync | List posts categorized under a specific Bilibili topic using its topic ID or URL. Returns post details, author… |
-| [`bilibili/topic-info`](../models/bilibili/topic-info.md) | 0.001791 | sync | Retrieve metadata and engagement metrics for a Bilibili topic using its topic identifier or URL. |
-| [`bilibili/topic-search`](../models/bilibili/topic-search.md) | 0.035979 | sync | Search for Bilibili community topics using a keyword. Returns up to 20 matching topic records with their IDs,… |
-| [`bilibili/transcript`](../models/bilibili/transcript.md) | 0.036 | sync | Get speech-to-text transcripts and timestamped segments for Bilibili videos using a video link or BV ID. |
+| [`bilibili/topic-dynamics`](../models/bilibili/topic-dynamics.md) | example: 0.036 | sync | List posts categorized under a specific Bilibili topic using its topic ID or URL. Returns post details, author… |
+| [`bilibili/topic-info`](../models/bilibili/topic-info.md) | example: 0.001791 | sync | Retrieve metadata and engagement metrics for a Bilibili topic using its topic identifier or URL. |
+| [`bilibili/topic-search`](../models/bilibili/topic-search.md) | example: 0.035979 | sync | Search for Bilibili community topics using a keyword. Returns up to 20 matching topic records with their IDs,… |
+| [`bilibili/transcript`](../models/bilibili/transcript.md) | example: 0.036 | sync | Get speech-to-text transcripts and timestamped segments for Bilibili videos using a video link or BV ID. |
 | [`bilibili/user-detail`](../models/bilibili/user-detail.md) | 0.014286 / call | sync | Get a Bilibili user profile identified by UID. Use it to look up a known account for creator research, profile review,… |
-| [`bilibili/user-search`](../models/bilibili/user-search.md) | 0.001 | sync | Search Bilibili accounts by nickname or keyword to retrieve profile identifiers, follower counts, verification… |
+| [`bilibili/user-search`](../models/bilibili/user-search.md) | example: 0.001 | sync | Search Bilibili accounts by nickname or keyword to retrieve profile identifiers, follower counts, verification… |
 | [`bilibili/user-video-list`](../models/bilibili/user-video-list.md) | 0.014286 / call | sync | Get videos published by a Bilibili user identified by UID, with an optional continuation parameter from a prior… |
 | [`bilibili/video-caption`](../models/bilibili/video-caption.md) | 0.014286 / call | sync | Get caption data for a Bilibili video segment identified by BVID, AID, and CID. Use it to obtain subtitles for… |
 | [`bilibili/video-comment`](../models/bilibili/video-comment.md) | 0.014286 / call | sync | Get comments for a Bilibili video identified by AID, with optional cursor pagination. Use it to review audience… |
 | [`bilibili/video-danmu`](../models/bilibili/video-danmu.md) | 0.014286 / call | sync | Get one page of danmaku comments for a Bilibili video segment identified by AID and CID. Use it to review… |
 | [`bilibili/video-detail`](../models/bilibili/video-detail.md) | 0.014286 / call | sync | Get details for a Bilibili video identified by its BVID. Use it to look up a known video for content review,… |
-| [`bilibili/video-related`](../models/bilibili/video-related.md) | 0.045 | sync | Retrieve recommended and related videos for a given Bilibili video URL or BV ID. |
+| [`bilibili/video-related`](../models/bilibili/video-related.md) | example: 0.045 | sync | Retrieve recommended and related videos for a given Bilibili video URL or BV ID. |
 | [`bilibili/web/all-live-areas`](../models/bilibili/web/all-live-areas.md) | 0.001 / call | sync | Returns the complete list of streaming broadcast areas and categories on Bilibili. This endpoint provides category… |
 | [`bilibili/web/bangumi-comments`](../models/bilibili/web/bangumi-comments.md) | 0.001 / call | sync | Get public comments and replies for a Bilibili bangumi episode using its numeric episode ID. |
 | [`bilibili/web/bangumi-detail`](../models/bilibili/web/bangumi-detail.md) | 0.001 / call | sync | Retrieve season metadata, episode lists, extra clips, and play statistics for an anime or bangumi release using an… |
@@ -151,8 +151,8 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`bing-shopping/search`](../models/bing-shopping/search.md) | 0.015 / call | async | Search Bing Shopping by keyword: product title, price, old price, seller, rating, reviews and shipping, with market… |
 | [`bing/copilot`](../models/bing/copilot.md) | 0.015 / call | sync | Bing Copilot's conversational answer to a prompt, with the text blocks and cited references. |
 | [`bing/images`](../models/bing/images.md) | 0.015 / call | sync | Bing Images results for a keyword: image URLs, thumbnails, titles, sizes and source pages. |
-| [`bing/maps-place-detail`](../models/bing/maps-place-detail.md) | 0.001 | sync | Get location profiles, contact details, operating hours, and third-party ratings from Bing Maps using a business place… |
-| [`bing/maps-search`](../models/bing/maps-search.md) | 0.001 | sync | Search for local businesses and venues on Bing Maps using a query keyword and optional coordinates. Returns location… |
+| [`bing/maps-place-detail`](../models/bing/maps-place-detail.md) | example: 0.001 | sync | Get location profiles, contact details, operating hours, and third-party ratings from Bing Maps using a business place… |
+| [`bing/maps-search`](../models/bing/maps-search.md) | example: 0.001 | sync | Search for local businesses and venues on Bing Maps using a query keyword and optional coordinates. Returns location… |
 | [`bing/news`](../models/bing/news.md) | 0.01 / call | sync | Search Bing News by keyword and get headlines with source, date, snippet and thumbnail, filtered by freshness and… |
 | [`bing/reverse-image`](../models/bing/reverse-image.md) | 0.01 / call | sync | Search Bing Visual Search with an image URL and get visually similar images, pages that contain the image and related… |
 | [`bing/search`](../models/bing/search.md) | 0.01 / call | sync | Get Bing web results for a query with organic results, answer boxes, related searches and pagination, localized by… |

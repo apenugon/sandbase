@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ats-job-boards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ats-jobs%2Frecent-jobs#inspect)
 
-**Price:** from $0.016791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.016791 per run in this example (actual price may vary) · **Modes:** sync
 
 List recently added or modified job listings across public career boards for specified companies or industry categories. Accepts company handles, industry categories, search keywords, and lookback timeframes.
 

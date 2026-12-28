@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sspai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sspai%2Ftag-posts#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List SSPAI articles filed under a specific tag in reverse chronological order. Accepts a tag name and returns article metadata with pagination support.
 

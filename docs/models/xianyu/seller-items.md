@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xianyu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xianyu%2Fseller-items#inspect)
 
-**Price:** from $0.002979 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002979 per run in this example (actual price may vary) · **Modes:** sync
 
 List active items currently on sale for a specific Xianyu seller using their seller ID or profile URL.
 

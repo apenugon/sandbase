@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wikipedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wikipedia%2Flanglinks#inspect)
 
-**Price:** from $0.001062 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001062 per run in this example (actual price may vary) · **Modes:** sync
 
 List all alternate language editions of a given Wikipedia article along with their localized titles, URLs, and language names.
 

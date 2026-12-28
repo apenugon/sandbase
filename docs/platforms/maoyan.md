@@ -6,22 +6,22 @@ Call 16 Maoyan endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`maoyan/box-office-daily`](../models/maoyan/box-office-daily.md) | List the daily mainland China theatrical box office rankings, revenue shares, and market totals for a specified date. Accepts a date… | from $0.159583 per run, depending on parameters |
-| [`maoyan/box-office-realtime`](../models/maoyan/box-office-realtime.md) | Get current real-time mainland China theatrical box office charts and market totals from Maoyan Pro. | from $0.111584 per run, depending on parameters |
-| [`maoyan/cinema-detail`](../models/maoyan/cinema-detail.md) | Look up showtimes, ticket rates, movie schedules, and snack deals for a specified Maoyan cinema. | from $0.025001 per run, depending on parameters |
-| [`maoyan/cinema-filters`](../models/maoyan/cinema-filters.md) | Retrieve cinema filter options for a specified city, including brands, administrative districts, subway stations, hall formats, and… | from $0.0045 per run, depending on parameters |
-| [`maoyan/cinemas`](../models/maoyan/cinemas.md) | List cinemas in a specific city with ticketing policies, minimum prices, and location details using a city ID. Filter results by brand,… | from $0.045 per run, depending on parameters |
-| [`maoyan/cities`](../models/maoyan/cities.md) | List all cities with cinema listings on Maoyan ordered by popularity, with an optional result limit. | from $0.0045 per run, depending on parameters |
-| [`maoyan/coming-soon`](../models/maoyan/coming-soon.md) | List all upcoming movies scheduled for release in a specific city on Maoyan, ordered by release date. | from $0.304791 per run, depending on parameters |
-| [`maoyan/comments`](../models/maoyan/comments.md) | List short reviews and ratings for a film on Maoyan using a movie identifier or film URL. Filter by latest entries or top reviews. | from $0.025001 per run, depending on parameters |
-| [`maoyan/most-expected`](../models/maoyan/most-expected.md) | List upcoming theatrical releases ranked by user wish counts for a specified city on Maoyan. | from $0.024 per run, depending on parameters |
-| [`maoyan/movie-box-office`](../models/maoyan/movie-box-office.md) | Get daily mainland China box office revenue and performance figures for a movie using its Maoyan ID or web link. | from $0.045 per run, depending on parameters |
-| [`maoyan/movie-cinema-filters`](../models/maoyan/movie-cinema-filters.md) | Get available cinema search filters for a specific film in a selected city and date. It returns counts and identifiers for cinema brands,… | from $0.0045 per run, depending on parameters |
-| [`maoyan/movie-cinemas`](../models/maoyan/movie-cinemas.md) | List cinemas screening a specific film within a selected city for a given date. Filter by format, hall type, brand, district, and metro… | from $0.045 per run, depending on parameters |
-| [`maoyan/movie-detail`](../models/maoyan/movie-detail.md) | Get detailed metadata, ratings, cast lists, and box office performance for a specific film on Maoyan using its identifier or web URL. | from $0.025001 per run, depending on parameters |
-| [`maoyan/now-showing`](../models/maoyan/now-showing.md) | List movies currently screening, on presale, or in preview screenings in a given city using its Maoyan city identifier. | from $0.045 per run, depending on parameters |
-| [`maoyan/search`](../models/maoyan/search.md) | Search Maoyan for movies, series, and shows matching a title keyword. Returns titles, ratings, cast, directors, release dates, and… | from $0.045 per run, depending on parameters |
-| [`maoyan/show-dates`](../models/maoyan/show-dates.md) | List upcoming showtime dates for a specific film in a selected city using Maoyan movie and city identifiers. | from $0.0045 per run, depending on parameters |
+| [`maoyan/box-office-daily`](../models/maoyan/box-office-daily.md) | List the daily mainland China theatrical box office rankings, revenue shares, and market totals for a specified date. Accepts a date… | $0.159583 per run in this example (actual price may vary) |
+| [`maoyan/box-office-realtime`](../models/maoyan/box-office-realtime.md) | Get current real-time mainland China theatrical box office charts and market totals from Maoyan Pro. | $0.111584 per run in this example (actual price may vary) |
+| [`maoyan/cinema-detail`](../models/maoyan/cinema-detail.md) | Look up showtimes, ticket rates, movie schedules, and snack deals for a specified Maoyan cinema. | $0.025001 per run in this example (actual price may vary) |
+| [`maoyan/cinema-filters`](../models/maoyan/cinema-filters.md) | Retrieve cinema filter options for a specified city, including brands, administrative districts, subway stations, hall formats, and… | $0.0045 per run in this example (actual price may vary) |
+| [`maoyan/cinemas`](../models/maoyan/cinemas.md) | List cinemas in a specific city with ticketing policies, minimum prices, and location details using a city ID. Filter results by brand,… | $0.045 per run in this example (actual price may vary) |
+| [`maoyan/cities`](../models/maoyan/cities.md) | List all cities with cinema listings on Maoyan ordered by popularity, with an optional result limit. | $0.0045 per run in this example (actual price may vary) |
+| [`maoyan/coming-soon`](../models/maoyan/coming-soon.md) | List all upcoming movies scheduled for release in a specific city on Maoyan, ordered by release date. | $0.304791 per run in this example (actual price may vary) |
+| [`maoyan/comments`](../models/maoyan/comments.md) | List short reviews and ratings for a film on Maoyan using a movie identifier or film URL. Filter by latest entries or top reviews. | $0.025001 per run in this example (actual price may vary) |
+| [`maoyan/most-expected`](../models/maoyan/most-expected.md) | List upcoming theatrical releases ranked by user wish counts for a specified city on Maoyan. | $0.024 per run in this example (actual price may vary) |
+| [`maoyan/movie-box-office`](../models/maoyan/movie-box-office.md) | Get daily mainland China box office revenue and performance figures for a movie using its Maoyan ID or web link. | $0.045 per run in this example (actual price may vary) |
+| [`maoyan/movie-cinema-filters`](../models/maoyan/movie-cinema-filters.md) | Get available cinema search filters for a specific film in a selected city and date. It returns counts and identifiers for cinema brands,… | $0.0045 per run in this example (actual price may vary) |
+| [`maoyan/movie-cinemas`](../models/maoyan/movie-cinemas.md) | List cinemas screening a specific film within a selected city for a given date. Filter by format, hall type, brand, district, and metro… | $0.045 per run in this example (actual price may vary) |
+| [`maoyan/movie-detail`](../models/maoyan/movie-detail.md) | Get detailed metadata, ratings, cast lists, and box office performance for a specific film on Maoyan using its identifier or web URL. | $0.025001 per run in this example (actual price may vary) |
+| [`maoyan/now-showing`](../models/maoyan/now-showing.md) | List movies currently screening, on presale, or in preview screenings in a given city using its Maoyan city identifier. | $0.045 per run in this example (actual price may vary) |
+| [`maoyan/search`](../models/maoyan/search.md) | Search Maoyan for movies, series, and shows matching a title keyword. Returns titles, ratings, cast, directors, release dates, and… | $0.045 per run in this example (actual price may vary) |
+| [`maoyan/show-dates`](../models/maoyan/show-dates.md) | List upcoming showtime dates for a specific film in a selected city using Maoyan movie and city identifiers. | $0.0045 per run in this example (actual price may vary) |
 
 ## Quick start
 

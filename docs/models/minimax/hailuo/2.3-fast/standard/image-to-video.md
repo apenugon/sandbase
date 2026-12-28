@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fhailuo%2F2.3-fast%2Fstandard%2Fimage-to-video#inspect)
 
-**Price:** from $0.19 to $0.32 per run, depending on parameters · **Modes:** async
+**Price:** $0.19–$0.32 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 MiniMax Hailuo 2.3 Fast Standard by MiniMax animates a still image into a 6 or 10 second 768P video at lower cost and latency than Hailuo 2.3 Standard.
 

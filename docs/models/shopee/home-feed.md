@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/shopee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shopee%2Fhome-feed#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.045 per run in this example (actual price may vary) · **Modes:** sync
 
 List products featured in the Daily Discover home page feed across supported Shopee country stores. Returns platform metrics including price, discount percentage, sales numbers, and ratings.
 

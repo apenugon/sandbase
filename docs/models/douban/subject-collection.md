@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/douban.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douban%2Fsubject-collection#inspect)
 
-**Price:** from $0.012 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve ranked entries from official Douban charts and collections using a collection identifier.
 

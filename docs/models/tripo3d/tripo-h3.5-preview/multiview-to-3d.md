@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo-h3.5-preview%2Fmultiview-to-3d#inspect)
 
-**Price:** from $0.3 to $0.75 per run, depending on parameters · **Modes:** async
+**Price:** $0.3–$0.75 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Tripo H3.5 Preview is Tripo3D's newest high-fidelity multiview-to-3D model. Turn 2 to 4 views of the same object into a detailed, textured 3D model for 3D printing and game assets.
 

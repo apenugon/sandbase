@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/luma.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=luma%2Fray%2F3.2%2Fimage-to-video#inspect)
 
-**Price:** from $0.5 to $12 per run, depending on parameters · **Modes:** async
+**Price:** $0.5–$12 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Agent Ray 3.2 by Luma - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 

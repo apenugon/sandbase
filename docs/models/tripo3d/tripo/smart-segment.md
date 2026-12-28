@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Fsmart-segment#inspect)
 
-**Price:** from $0.55 to $0.85 per run, depending on parameters · **Modes:** async
+**Price:** $0.55–$0.85 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Tripo Smart Segment splits an image or a 3D model into named semantic parts, returning a segmented 3D model and a part mask.
 

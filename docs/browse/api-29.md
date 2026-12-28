@@ -13,8 +13,8 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`yahoo/trends`](../models/yahoo/trends.md) | 0.01 / call | sync | List trending searches on Yahoo right now, with topic, related links and videos. |
 | [`yahoo/videos`](../models/yahoo/videos.md) | 0.015 / call | sync | Yahoo Videos results for a keyword: titles, thumbnails, durations and source sites. |
 | [`yandex/images`](../models/yandex/images.md) | 0.015 / call | sync | Yandex Images results for a keyword: image URLs, thumbnails, sizes and source pages. |
-| [`yandex/market`](../models/yandex/market.md) | 0.033584–0.16792 | sync | Search e-commerce product listings on Yandex Market using keywords, price thresholds, and location parameters. Returns… |
-| [`yandex/reviews`](../models/yandex/reviews.md) | 0.002084–0.02084 | sync | List customer reviews, star ratings, and author details for locations on Yandex Maps using a place URL or business ID. |
+| [`yandex/market`](../models/yandex/market.md) | examples: 0.033584–0.16792 | sync | Search e-commerce product listings on Yandex Market using keywords, price thresholds, and location parameters. Returns… |
+| [`yandex/reviews`](../models/yandex/reviews.md) | examples: 0.002084–0.02084 | sync | List customer reviews, star ratings, and author details for locations on Yandex Maps using a place URL or business ID. |
 | [`yandex/search`](../models/yandex/search.md) | 0.01 / call | sync | Get Yandex web results for a query with organic results and pagination, localized by Yandex domain, region and language. |
 | [`yandex/videos`](../models/yandex/videos.md) | 0.015 / call | sync | Yandex Videos results for a keyword: titles, thumbnails, durations and source sites. |
 | [`ycombinator/company`](../models/ycombinator/company.md) | 0.01 / call | async | Retrieve full details for a YC company by its slug. Returns comprehensive company profile including founders with… |
@@ -33,9 +33,9 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`yelp/place`](../models/yelp/place.md) | 0.01 / call | sync | Get a Yelp business by place ID or alias with rating, review count, categories, hours, address, phone, website,… |
 | [`yelp/reviews`](../models/yelp/reviews.md) | 0.00015 / call | sync | Public reviews of a Yelp business by place ID: rating, text, date and reviewer, with paging and sorting. |
 | [`yelp/search`](../models/yelp/search.md) | 0.00015 / call (free quota) | sync | Search Yelp businesses by keyword and location: name, rating, review count, price level, categories and address. |
-| [`youku/channel-feed`](../models/youku/channel-feed.md) | 0.096 | sync | List titles from a selected Youku channel category along with ranking positions, summaries, and artwork links. |
-| [`youku/episodes`](../models/youku/episodes.md) | 0.036 | sync | Search for episodes of a show on Youku using a title keyword and retrieve episode titles, durations, and playback URLs. |
-| [`youku/search-suggest`](../models/youku/search-suggest.md) | 0.0045 | sync | Get autocomplete search queries suggested by Youku for a specific keyword. |
+| [`youku/channel-feed`](../models/youku/channel-feed.md) | example: 0.096 | sync | List titles from a selected Youku channel category along with ranking positions, summaries, and artwork links. |
+| [`youku/episodes`](../models/youku/episodes.md) | example: 0.036 | sync | Search for episodes of a show on Youku using a title keyword and retrieve episode titles, durations, and playback URLs. |
+| [`youku/search-suggest`](../models/youku/search-suggest.md) | example: 0.0045 | sync | Get autocomplete search queries suggested by Youku for a specific keyword. |
 | [`youku/search-video`](../models/youku/search-video.md) | 0.014286 / call | sync | Search Youku videos by keyword with page-based pagination. Use it to discover videos related to a topic, title,… |
 | [`youku/user-detail`](../models/youku/user-detail.md) | 0.014286 / call | sync | Get a Youku user profile identified by UID. Use it to look up a known account for creator research, profile review, or… |
 | [`youku/video-detail`](../models/youku/video-detail.md) | 0.014286 / call | sync | Get details for a Youku video identified by video ID. Use it to look up a known video for content review, cataloging,… |
@@ -47,16 +47,16 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`youtube/channel-videos`](../models/youtube/channel-videos.md) | 0.014286 / call | sync | Get public videos from a YouTube channel, with optional cursor-based pagination. Use it to browse a channel's uploads… |
 | [`youtube/comment-replies`](../models/youtube/comment-replies.md) | ~0.0012 | sync | List replies to a YouTube comment using a continuation token with cursor pagination (text, author, likes, publish time). |
 | [`youtube/community-post`](../models/youtube/community-post.md) | ~0.0012 | sync | Fetch a single YouTube community post by URL (text, images, channel, publish time). |
-| [`youtube/followers`](../models/youtube/followers.md) | 0.001 | sync | Look up aggregate subscriber numbers and profile identifiers for a YouTube channel by handle, channel ID, or channel… |
-| [`youtube/game-lives`](../models/youtube/game-lives.md) | 0.045 | sync | List active live broadcasts for a specific video game on YouTube using its channel identifier. Filter streams by… |
-| [`youtube/music-charts`](../models/youtube/music-charts.md) | 0.045 | sync | List official YouTube Music chart playlists by country code. Retrieve curated playlists for top tracks, music videos,… |
-| [`youtube/music-new-releases`](../models/youtube/music-new-releases.md) | 0.045 | sync | List recent music albums, singles, and curated playlists from YouTube Music with an optional result limit. |
+| [`youtube/followers`](../models/youtube/followers.md) | example: 0.001 | sync | Look up aggregate subscriber numbers and profile identifiers for a YouTube channel by handle, channel ID, or channel… |
+| [`youtube/game-lives`](../models/youtube/game-lives.md) | example: 0.045 | sync | List active live broadcasts for a specific video game on YouTube using its channel identifier. Filter streams by… |
+| [`youtube/music-charts`](../models/youtube/music-charts.md) | example: 0.045 | sync | List official YouTube Music chart playlists by country code. Retrieve curated playlists for top tracks, music videos,… |
+| [`youtube/music-new-releases`](../models/youtube/music-new-releases.md) | example: 0.045 | sync | List recent music albums, singles, and curated playlists from YouTube Music with an optional result limit. |
 | [`youtube/playlist`](../models/youtube/playlist.md) | ~0.0012 | sync | List every video in a YouTube playlist (title, length, and channel per video plus playlist owner and totals). |
-| [`youtube/recommended-shorts`](../models/youtube/recommended-shorts.md) | 0.001188 | sync | List recommended YouTube Shorts along with video titles, runtimes, URLs, and creator details using optional pagination… |
+| [`youtube/recommended-shorts`](../models/youtube/recommended-shorts.md) | example: 0.001188 | sync | List recommended YouTube Shorts along with video titles, runtimes, URLs, and creator details using optional pagination… |
 | [`youtube/search`](../models/youtube/search.md) | ~0.0005 | sync | Search YouTube and get matching videos (title, channel, views, length, publish time) as normalized JSON. |
 | [`youtube/search-hashtag`](../models/youtube/search-hashtag.md) | ~0.0012 | sync | Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time). |
 | [`youtube/search-shorts`](../models/youtube/search-shorts.md) | ~0.0012 | sync | Search YouTube Shorts by keyword and get matching Shorts (title, views, URL) with cursor pagination as normalized JSON. |
-| [`youtube/top-games`](../models/youtube/top-games.md) | 0.045 | sync | List the most popular video games currently streamed on YouTube along with live viewer metrics. Accepts an optional… |
+| [`youtube/top-games`](../models/youtube/top-games.md) | example: 0.045 | sync | List the most popular video games currently streamed on YouTube along with live viewer metrics. Accepts an optional… |
 | [`youtube/trending-shorts`](../models/youtube/trending-shorts.md) | ~0.0012 | sync | List currently trending YouTube Shorts (title, channel, views, likes, duration). |
 | [`youtube/video`](../models/youtube/video.md) | ~0.0008 | sync | Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID. |
 | [`youtube/video-captions`](../models/youtube/video-captions.md) | 0.014286 / call | sync | Get available caption tracks for a YouTube video or request captions in SRT, XML, JSON3, or plain-text format. Use it… |
@@ -100,12 +100,12 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`youtube/web/search-channel`](../models/youtube/web/search-channel.md) | 0.001 / call | sync | Searches videos within a specific YouTube channel using a keyword query. Returns matching video details including… |
 | [`youtube/web/search-video`](../models/youtube/web/search-video.md) | 0.001 / call (free quota) | sync | Search YouTube videos by keyword and get video ID, title, channel, views, length and publish time, with country,… |
 | [`zhihu/answer-list`](../models/zhihu/answer-list.md) | 0.014286 / call | sync | Get answers for a Zhihu question with sorting and pagination controls. Use it to browse responses to a known question… |
-| [`zhihu/collection-contents`](../models/zhihu/collection-contents.md) | 0.045 | sync | List items saved within a public Zhihu collection using its web URL or numeric ID. The endpoint returns answers,… |
-| [`zhihu/question-comments`](../models/zhihu/question-comments.md) | 0.001 | sync | List top-level comments posted on a Zhihu question using a question URL, answer URL, or numeric question ID. |
-| [`zhihu/related-questions`](../models/zhihu/related-questions.md) | 0.001 | sync | List up to five related questions for a given Zhihu question URL or numeric identifier. |
+| [`zhihu/collection-contents`](../models/zhihu/collection-contents.md) | example: 0.045 | sync | List items saved within a public Zhihu collection using its web URL or numeric ID. The endpoint returns answers,… |
+| [`zhihu/question-comments`](../models/zhihu/question-comments.md) | example: 0.001 | sync | List top-level comments posted on a Zhihu question using a question URL, answer URL, or numeric question ID. |
+| [`zhihu/related-questions`](../models/zhihu/related-questions.md) | example: 0.001 | sync | List up to five related questions for a given Zhihu question URL or numeric identifier. |
 | [`zhihu/search`](../models/zhihu/search.md) | 0.028571 / call | sync | Search Zhihu by keyword with optional result-type, sort, time-interval, topic-display, and offset controls. Use it to… |
 | [`zhihu/user-articles`](../models/zhihu/user-articles.md) | 0.014286 / call | sync | Get articles published by a Zhihu user with offset pagination and publish-time or upvote sorting. Use it to browse a… |
-| [`zhihu/user-columns`](../models/zhihu/user-columns.md) | 0.045 | sync | List the Zhihu columns associated with a user account using their profile link or user identifier. |
+| [`zhihu/user-columns`](../models/zhihu/user-columns.md) | example: 0.045 | sync | List the Zhihu columns associated with a user account using their profile link or user identifier. |
 | [`zhihu/user-follow-collections`](../models/zhihu/user-follow-collections.md) | 0.014286 / call | sync | Get Zhihu collections followed by a user, with offset pagination. Use it to browse the collections associated with a… |
 | [`zhihu/user-follow-columns`](../models/zhihu/user-follow-columns.md) | 0.014286 / call | sync | Get Zhihu columns followed by a user, with offset pagination. Use it to browse the columns associated with a known… |
 | [`zhihu/user-follow-topics`](../models/zhihu/user-follow-topics.md) | 0.014286 / call | sync | Get Zhihu topics followed by a user, with offset pagination. Use it to browse the topics associated with a known… |
@@ -113,7 +113,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`zhihu/user-followers`](../models/zhihu/user-followers.md) | 0.014286 / call | sync | Get accounts that follow a Zhihu user, with offset pagination. Use it to explore the audience connections of a known… |
 | [`zhihu/user-included-articles`](../models/zhihu/user-included-articles.md) | 0.014286 / call | sync | Get the included-article records exposed for a Zhihu user, with offset pagination. Use it to browse that account's… |
 | [`zhihu/user-info`](../models/zhihu/user-info.md) | 0.014286 / call | sync | Get the public profile for a Zhihu user identified by URL token. Use it to inspect an account found through Zhihu… |
-| [`zhihu/user-questions`](../models/zhihu/user-questions.md) | 0.045 | sync | List questions asked by a specific Zhihu user using their profile URL or profile ID. Returns question titles,… |
+| [`zhihu/user-questions`](../models/zhihu/user-questions.md) | example: 0.045 | sync | List questions asked by a specific Zhihu user using their profile URL or profile ID. Returns question titles,… |
 | [`zhihu/web/ai-search-stream`](../models/zhihu/web/ai-search-stream.md) | 0.005 / call | sync | Returns streaming AI search results from Zhihu based on a query prompt. Supports conversational multi-turn sessions… |
 | [`zhihu/web/answer-detail`](../models/zhihu/web/answer-detail.md) | 0.001 / call (free quota) | sync | Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps,… |
 | [`zhihu/web/article-search-v3`](../models/zhihu/web/article-search-v3.md) | 0.001 / call (free quota) | sync | Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting,… |
@@ -155,10 +155,10 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`zhihu/web/user-segments`](../models/zhihu/web/user-segments.md) | 0.001 / call | sync | Returns highlighted text segments and line comments for a specified Zhihu member. Supports filtering by content type… |
 | [`zhihu/web/video-list`](../models/zhihu/web/video-list.md) | 0.001 / call | sync | Retrieves a paginated list of videos from the Zhihu web platform. Supports pagination controls through page size and… |
 | [`zhihu/web/video-search-v3`](../models/zhihu/web/video-search-v3.md) | 0.001 / call | sync | Returns Zhihu video search results matching a specified keyword. Supports pagination using offset and limit… |
-| [`zhuanzhuan/bestsellers`](../models/zhuanzhuan/bestsellers.md) | 0.045 | sync | Retrieve the top-selling product models over the trailing 30 days across categories on Zhuanzhuan, along with sub-rank… |
-| [`zhuanzhuan/categories`](../models/zhuanzhuan/categories.md) | 0.0045 | sync | List categories, brands, or device models across the Zhuanzhuan catalog based on the selected hierarchy level. |
-| [`zhuanzhuan/gold-price`](../models/zhuanzhuan/gold-price.md) | 0.025001 | sync | Get the current gold trade-in valuation and approximately 30 days of daily historical rates from Zhuanzhuan. This… |
-| [`zhuanzhuan/item-detail`](../models/zhuanzhuan/item-detail.md) | 0.025001 | sync | Look up complete product specifications, pricing, seller statistics, and quality inspection reports for a Zhuanzhuan… |
-| [`zhuanzhuan/market-price`](../models/zhuanzhuan/market-price.md) | 0.025001 | sync | Look up second-hand market valuations, active listing ranges, and weekly pricing trends for a specific product model ID. |
+| [`zhuanzhuan/bestsellers`](../models/zhuanzhuan/bestsellers.md) | example: 0.045 | sync | Retrieve the top-selling product models over the trailing 30 days across categories on Zhuanzhuan, along with sub-rank… |
+| [`zhuanzhuan/categories`](../models/zhuanzhuan/categories.md) | example: 0.0045 | sync | List categories, brands, or device models across the Zhuanzhuan catalog based on the selected hierarchy level. |
+| [`zhuanzhuan/gold-price`](../models/zhuanzhuan/gold-price.md) | example: 0.025001 | sync | Get the current gold trade-in valuation and approximately 30 days of daily historical rates from Zhuanzhuan. This… |
+| [`zhuanzhuan/item-detail`](../models/zhuanzhuan/item-detail.md) | example: 0.025001 | sync | Look up complete product specifications, pricing, seller statistics, and quality inspection reports for a Zhuanzhuan… |
+| [`zhuanzhuan/market-price`](../models/zhuanzhuan/market-price.md) | example: 0.025001 | sync | Look up second-hand market valuations, active listing ranges, and weekly pricing trends for a specific product model ID. |
 
 Page 29 of 30 · [All api ranges](../INDEX.md#api) · [Previous page](api-28.md) · [Next page](api-30.md)

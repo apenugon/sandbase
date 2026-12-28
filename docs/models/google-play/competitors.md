@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fcompetitors#inspect)
 
-**Price:** from $0.017271 per run, depending on parameters · **Modes:** sync
+**Price:** $0.017271 per run in this example (actual price may vary) · **Modes:** sync
 
 List competitor application package IDs and keyword overlap metrics for a specified Android app in the US Google Play store.
 

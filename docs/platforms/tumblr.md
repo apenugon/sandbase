@@ -4,14 +4,14 @@ Call 8 Tumblr endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`tumblr/community-search`](../models/tumblr/community-search.md) | Search Tumblr communities by keyword and retrieve matching groups alongside their member counts. | from $0.002521 per run, depending on parameters |
-| [`tumblr/post-detail`](../models/tumblr/post-detail.md) | Get detailed content and engagement metrics for a single Tumblr post using its URL or identifier. Returns the full text, media links,… | from $0.001 per run, depending on parameters |
-| [`tumblr/post-notes`](../models/tumblr/post-notes.md) | List the most recent likes, reblogs, and replies for a specific Tumblr post using its URL or post identifier. | from $0.06 per run, depending on parameters |
-| [`tumblr/profile`](../models/tumblr/profile.md) | Look up public profile metadata and blog information for a Tumblr username. | from $0.002084 per run, depending on parameters |
-| [`tumblr/search`](../models/tumblr/search.md) | Search Tumblr posts by keyword with optional filtering by post format. Returns matching posts alongside a token for retrieving subsequent… | from $0.054 to $0.54 per run, depending on parameters |
-| [`tumblr/tag`](../models/tumblr/tag.md) | List public Tumblr posts associated with a specific tag or hashtag. Filter results by post format including text, photo, video, quote,… | from $0.019188 to $0.19188 per run, depending on parameters |
-| [`tumblr/trending`](../models/tumblr/trending.md) | Get posts currently trending on Tumblr's Explore page with their like, reblog, and reply totals. Accepts an optional limit parameter to… | from $0.010062 per run, depending on parameters |
-| [`tumblr/user-posts`](../models/tumblr/user-posts.md) | List public posts from a specific Tumblr blog by username. Filter entries by post type and page through historical content. | from $0.019188 to $0.057564 per run, depending on parameters |
+| [`tumblr/community-search`](../models/tumblr/community-search.md) | Search Tumblr communities by keyword and retrieve matching groups alongside their member counts. | $0.002521 per run in this example (actual price may vary) |
+| [`tumblr/post-detail`](../models/tumblr/post-detail.md) | Get detailed content and engagement metrics for a single Tumblr post using its URL or identifier. Returns the full text, media links,… | $0.001 per run in this example (actual price may vary) |
+| [`tumblr/post-notes`](../models/tumblr/post-notes.md) | List the most recent likes, reblogs, and replies for a specific Tumblr post using its URL or post identifier. | $0.06 per run in this example (actual price may vary) |
+| [`tumblr/profile`](../models/tumblr/profile.md) | Look up public profile metadata and blog information for a Tumblr username. | $0.002084 per run in this example (actual price may vary) |
+| [`tumblr/search`](../models/tumblr/search.md) | Search Tumblr posts by keyword with optional filtering by post format. Returns matching posts alongside a token for retrieving subsequent… | $0.054–$0.54 per run in these examples (actual price may fall outside this range) |
+| [`tumblr/tag`](../models/tumblr/tag.md) | List public Tumblr posts associated with a specific tag or hashtag. Filter results by post format including text, photo, video, quote,… | $0.019188–$0.19188 per run in these examples (actual price may fall outside this range) |
+| [`tumblr/trending`](../models/tumblr/trending.md) | Get posts currently trending on Tumblr's Explore page with their like, reblog, and reply totals. Accepts an optional limit parameter to… | $0.010062 per run in this example (actual price may vary) |
+| [`tumblr/user-posts`](../models/tumblr/user-posts.md) | List public posts from a specific Tumblr blog by username. Filter entries by post type and page through historical content. | $0.019188–$0.057564 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

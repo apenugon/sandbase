@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/rumble.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=rumble%2Fcomments#inspect)
 
-**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084 per run in this example (actual price may vary) · **Modes:** sync
 
 List comments and replies for a specific Rumble video URL. Returns author profiles, interaction counts, timestamps, and full comment text.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/douyu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyu%2Flive-rooms#inspect)
 
-**Price:** from $0.120063 per run, depending on parameters · **Modes:** sync
+**Price:** $0.120063 per run in this example (actual price may vary) · **Modes:** sync
 
 List active live streaming rooms within a specific Douyu category using its code, number, or name.
 

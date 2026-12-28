@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tumblr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tumblr%2Fpost-notes#inspect)
 
-**Price:** from $0.06 per run, depending on parameters · **Modes:** sync
+**Price:** $0.06 per run in this example (actual price may vary) · **Modes:** sync
 
 List the most recent likes, reblogs, and replies for a specific Tumblr post using its URL or post identifier.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fcustom-made-products#inspect)
 
-**Price:** from $0.006708 per run, depending on parameters · **Modes:** sync
+**Price:** $0.006708 per run in this example (actual price may vary) · **Modes:** sync
 
 List made-to-order factory items from 1688 by tab and category. Returns pricing in CNY, minimum order quantities, production lead times, and available customization options.
 

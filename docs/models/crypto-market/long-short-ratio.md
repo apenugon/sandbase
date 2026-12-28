@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Flong-short-ratio#inspect)
 
-**Price:** from $0.003605 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003605 per run in this example (actual price may vary) · **Modes:** sync
 
 Get the ratio of long versus short accounts for cryptocurrency perpetual contracts over time. Provide a coin symbol and an optional time interval to retrieve the latest 100 data points.
 

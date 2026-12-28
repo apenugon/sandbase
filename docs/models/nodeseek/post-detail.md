@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/nodeseek.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nodeseek%2Fpost-detail#inspect)
 
-**Price:** from $0.001188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001188 per run in this example (actual price may vary) · **Modes:** sync
 
 Get detailed metadata and the full body text of a NodeSeek discussion thread using its URL or numerical ID.
 

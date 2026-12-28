@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fmuse-image-2%2Fedit#inspect)
 
-**Price:** from $0.01 to $0.1 per run, depending on parameters · **Modes:** async
+**Price:** $0.01–$0.1 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Edit or combine up to 10 reference images with a text prompt using Meta Muse Image 2.
 

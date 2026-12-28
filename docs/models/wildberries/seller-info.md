@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wildberries.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wildberries%2Fseller-info#inspect)
 
-**Price:** from $0.00275 per run, depending on parameters · **Modes:** sync
+**Price:** $0.00275 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up a Wildberries merchant's legal name, trademark, and store link using their seller ID or storefront URL.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fmmaudio-v2%2Ftext-to-audio#inspect)
 
-**Price:** from $0.001 to $0.03 per run, depending on parameters · **Modes:** async
+**Price:** $0.001–$0.03 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 MMAudio V2 generates sound effects and ambient audio from a text prompt, up to 30 seconds long. A negative prompt steers the result away from unwanted sounds.
 

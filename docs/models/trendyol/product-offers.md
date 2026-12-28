@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/trendyol.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trendyol%2Fproduct-offers#inspect)
 
-**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001 per run in this example (actual price may vary) · **Modes:** sync
 
 List all active seller offers for a single Trendyol product sorted from lowest to highest price. Provide a product URL or product ID to retrieve store names, prices, ratings, and buybox status.
 

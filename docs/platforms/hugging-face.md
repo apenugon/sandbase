@@ -5,13 +5,13 @@ Call 8 Hugging Face endpoints through SandBase with one API key: no separate acc
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`huggingface/card`](../models/huggingface/card.md) | The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and… | about $0.01 per call |
-| [`huggingface/daily-papers`](../models/huggingface/daily-papers.md) | List ranked daily academic papers from Hugging Face for a specified date or the latest issue. | from $0.045 per run, depending on parameters |
+| [`huggingface/daily-papers`](../models/huggingface/daily-papers.md) | List ranked daily academic papers from Hugging Face for a specified date or the latest issue. | $0.045 per run in this example (actual price may vary) |
 | [`huggingface/dataset`](../models/huggingface/dataset.md) | One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads,… | about $0.01 per call |
 | [`huggingface/datasets`](../models/huggingface/datasets.md) | Search and list datasets by free text, author, task category, language, license, size category and tags, sorted by downloads, likes,… | about $0.01 per call |
 | [`huggingface/model`](../models/huggingface/model.md) | One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score,… | about $0.01 per call |
 | [`huggingface/models`](../models/huggingface/models.md) | Search and list models by free text, author, task (pipeline tag), library, language, license and tags, sorted by downloads, likes,… | about $0.01 per call |
-| [`huggingface/search-spaces`](../models/huggingface/search-spaces.md) | Search public Hugging Face Spaces by keyword or author handle. Returns hosted application details including running app URLs, like counts,… | from $0.010791 per run, depending on parameters |
-| [`huggingface/user-info`](../models/huggingface/user-info.md) | Look up profile metadata and asset statistics for a Hugging Face user or organization using an account handle or profile link. | from $0.025001 per run, depending on parameters |
+| [`huggingface/search-spaces`](../models/huggingface/search-spaces.md) | Search public Hugging Face Spaces by keyword or author handle. Returns hosted application details including running app URLs, like counts,… | $0.010791 per run in this example (actual price may vary) |
+| [`huggingface/user-info`](../models/huggingface/user-info.md) | Look up profile metadata and asset statistics for a Hugging Face user or organization using an account handle or profile link. | $0.025001 per run in this example (actual price may vary) |
 
 ## Quick start
 

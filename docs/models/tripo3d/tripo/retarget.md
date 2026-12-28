@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Fretarget#inspect)
 
-**Price:** from $0.1 per run, depending on parameters · **Modes:** async
+**Price:** $0.1 per run in this example (actual price may vary) · **Modes:** async
 
 Tripo Retarget applies preset animations to an already-rigged 3D model, such as a Tripo Rig output, without rigging it again.
 

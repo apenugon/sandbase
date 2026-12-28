@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fcomment-replies#inspect)
 
-**Price:** from $0.048 per run, depending on parameters · **Modes:** sync
+**Price:** $0.048 per run in this example (actual price may vary) · **Modes:** sync
 
 List replies to a specific Pinterest comment using its comment ID. Returns reply message text, author profile metadata, posting dates, and engagement counts.
 

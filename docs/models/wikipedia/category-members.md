@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wikipedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wikipedia%2Fcategory-members#inspect)
 
-**Price:** from $0.129583 per run, depending on parameters · **Modes:** sync
+**Price:** $0.129583 per run in this example (actual price may vary) · **Modes:** sync
 
 List articles and subcategories belonging to a specified Wikipedia category.
 

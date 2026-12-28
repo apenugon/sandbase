@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/discourse.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=discourse%2Flatest-topics#inspect)
 
-**Price:** from $0.014395 per run, depending on parameters · **Modes:** sync
+**Price:** $0.014395 per run in this example (actual price may vary) · **Modes:** sync
 
 List the latest active public topics from developer and AI Discourse forums with engagement metrics and category tags. Accepts an optional forum identifier and pagination token.
 

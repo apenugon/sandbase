@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/google.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fveo3.1%2Fvideo-extend#inspect)
 
-**Price:** from $1.4 to $2.8 per run, depending on parameters · **Modes:** async
+**Price:** $1.4–$2.8 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Veo 3.1 Video Extend by Google adds 7 seconds to an existing 720p clip from a text prompt on the full Veo 3.1 model, keeping subject, motion, and audio consistent; repeat calls extend it further.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/soundcloud.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=soundcloud%2Frelated-tracks#inspect)
 
-**Price:** from $0.00575 per run, depending on parameters · **Modes:** sync
+**Price:** $0.00575 per run in this example (actual price may vary) · **Modes:** sync
 
 List recommended and related tracks for a given SoundCloud track ID. Returns track metadata, artist details, and engagement statistics for up to 20 tracks.
 

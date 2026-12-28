@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/apple-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apple-maps%2Fsearch-suggest#inspect)
 
-**Price:** from $0.0015 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0015 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up query completions and place recommendations for search terms on Apple Maps.
 

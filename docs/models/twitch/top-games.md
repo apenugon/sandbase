@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/twitch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitch%2Ftop-games#inspect)
 
-**Price:** from $0.002084 to $0.04168 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.04168 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List the top games and stream categories currently active on Twitch ranked by live viewership. Accepts an optional result limit and a page token for pagination.
 

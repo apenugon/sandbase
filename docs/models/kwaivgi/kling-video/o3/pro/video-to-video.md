@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fo3%2Fpro%2Fvideo-to-video#inspect)
 
-**Price:** from $0.504 to $1.344 per run, depending on parameters · **Modes:** async
+**Price:** $0.504–$1.344 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Kling O3 Pro Video Reference by Kuaishou generates a new 1080p shot that follows the style and camera motion of a reference video, optionally guided by reference images.
 

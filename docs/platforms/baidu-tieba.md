@@ -4,9 +4,9 @@ Call 3 Baidu Tieba endpoints through SandBase with one API key: no separate acco
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`tieba/comments`](../models/tieba/comments.md) | Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL. | from $0.024063 per run, depending on parameters |
-| [`tieba/forum-posts`](../models/tieba/forum-posts.md) | List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status. | from $0.063063 per run, depending on parameters |
-| [`tieba/search`](../models/tieba/search.md) | Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text excerpts, author details,… | from $0.042063 per run, depending on parameters |
+| [`tieba/comments`](../models/tieba/comments.md) | Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL. | $0.024063 per run in this example (actual price may vary) |
+| [`tieba/forum-posts`](../models/tieba/forum-posts.md) | List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status. | $0.063063 per run in this example (actual price may vary) |
+| [`tieba/search`](../models/tieba/search.md) | Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text excerpts, author details,… | $0.042063 per run in this example (actual price may vary) |
 
 ## Quick start
 

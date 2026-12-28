@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vk.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vk%2Fcommunity-info#inspect)
 
-**Price:** from $0.001791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001791 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up public profile data for a VK community using its numeric identifier or standard URL.
 

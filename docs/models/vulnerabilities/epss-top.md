@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vulnerabilities.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vulnerabilities%2Fepss-top#inspect)
 
-**Price:** from $0.025188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.025188 per run in this example (actual price may vary) · **Modes:** sync
 
 List Common Vulnerabilities and Exposures (CVEs) with the highest Exploit Prediction Scoring System (EPSS) scores for a given calendar date or the most recent day.
 

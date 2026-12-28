@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dribbble.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dribbble%2Fsearch#inspect)
 
-**Price:** from $0.002084 to $0.008336 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002084–$0.008336 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search Dribbble for designers and creative agencies using keywords, locations, categories, and budget criteria.
 

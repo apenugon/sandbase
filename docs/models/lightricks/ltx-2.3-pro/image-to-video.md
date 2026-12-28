@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/lightricks.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lightricks%2Fltx-2.3-pro%2Fimage-to-video#inspect)
 
-**Price:** from $0.48 to $3.2 per run, depending on parameters · **Modes:** async
+**Price:** $0.48–$3.2 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Ltx 2.3 Pro by Lightricks - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 

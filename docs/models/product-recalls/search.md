@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/product-recalls.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-recalls%2Fsearch#inspect)
 
-**Price:** from $0.004188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004188 per run in this example (actual price may vary) · **Modes:** sync
 
 Search consumer product safety recalls across the United States, United Kingdom, and European Union using keywords or product identifiers. Returns product titles, hazard descriptions, risk levels, and regulatory reference links.
 

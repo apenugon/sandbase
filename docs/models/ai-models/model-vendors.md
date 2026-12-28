@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ai-models.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ai-models%2Fmodel-vendors#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List AI model providers, their API endpoints, SDK configurations, and hosted model counts using optional search terms and sorting parameters.
 

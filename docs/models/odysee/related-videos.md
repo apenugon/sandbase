@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/odysee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=odysee%2Frelated-videos#inspect)
 
-**Price:** from $0.027 per run, depending on parameters · **Modes:** sync
+**Price:** $0.027 per run in this example (actual price may vary) · **Modes:** sync
 
 Get a list of up to 30 videos related to a target video using its ID and title. Results include video metadata, channel information, and view counts.
 

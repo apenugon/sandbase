@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappywan%2Fprime%2Ftext-to-video#inspect)
 
-**Price:** from $0.28 to $2.33199 per run, depending on parameters · **Modes:** async
+**Price:** $0.28–$2.33199 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 HappyWan Prime turns a text prompt into a video of up to 45 seconds at 24fps, with native dialogue, music, and sound effects.
 

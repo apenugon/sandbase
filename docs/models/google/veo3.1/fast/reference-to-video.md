@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fveo3.1%2Ffast%2Freference-to-video#inspect)
 
-**Price:** from $0.64 to $2.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.64–$2.4 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Veo3.1 Fast by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 

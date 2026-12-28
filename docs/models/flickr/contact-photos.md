@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/flickr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=flickr%2Fcontact-photos#inspect)
 
-**Price:** from $0.013416 per run, depending on parameters · **Modes:** sync
+**Price:** $0.013416 per run in this example (actual price may vary) · **Modes:** sync
 
 Get recent photos uploaded by accounts that a target Flickr user follows using their NSID. Results return image URLs, titles, author details, and upload timestamps.
 

@@ -4,10 +4,10 @@ Call 5 Airbnb endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`airbnb/calendar`](../models/airbnb/calendar.md) | Get daily booking availability and stay restrictions for an Airbnb listing using its URL or property ID. | from $0.002084 per run, depending on parameters |
-| [`airbnb/host`](../models/airbnb/host.md) | Look up public host profile details, ratings, and listing references using an Airbnb host ID or user profile URL. | from $0.002084 per run, depending on parameters |
-| [`airbnb/property-detail`](../models/airbnb/property-detail.md) | Look up detailed listing information for an Airbnb property using its room URL or listing ID. | from $0.002084 per run, depending on parameters |
-| [`airbnb/reviews`](../models/airbnb/reviews.md) | List guest reviews, ratings, reviewer names, and timestamps for an Airbnb listing URL or property ID. | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`airbnb/calendar`](../models/airbnb/calendar.md) | Get daily booking availability and stay restrictions for an Airbnb listing using its URL or property ID. | $0.002084 per run in this example (actual price may vary) |
+| [`airbnb/host`](../models/airbnb/host.md) | Look up public host profile details, ratings, and listing references using an Airbnb host ID or user profile URL. | $0.002084 per run in this example (actual price may vary) |
+| [`airbnb/property-detail`](../models/airbnb/property-detail.md) | Look up detailed listing information for an Airbnb property using its room URL or listing ID. | $0.002084 per run in this example (actual price may vary) |
+| [`airbnb/reviews`](../models/airbnb/reviews.md) | List guest reviews, ratings, reviewer names, and timestamps for an Airbnb listing URL or property ID. | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
 | [`airbnb/search`](../models/airbnb/search.md) | Search Airbnb stays by location and dates, with listing name, price, rating, reviews, room type, photos and coordinates. | $0.01 per call |
 
 ## Quick start

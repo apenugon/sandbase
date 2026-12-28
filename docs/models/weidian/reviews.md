@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/weidian.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weidian%2Freviews#inspect)
 
-**Price:** from $0.029646 per run, depending on parameters · **Modes:** sync
+**Price:** $0.029646 per run in this example (actual price may vary) · **Modes:** sync
 
 List customer reviews for a specific Weidian item using its product ID or product URL. Returns review text, star ratings, user photos, buyer details, and chosen item variants.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.5%2Fimage-to-video#inspect)
 
-**Price:** from $0.25 to $1.5 per run, depending on parameters · **Modes:** async
+**Price:** $0.25–$1.5 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Wan 2.5 by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 

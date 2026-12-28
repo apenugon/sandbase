@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sspai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sspai%2Ffeed#inspect)
 
-**Price:** from $0.012 per run, depending on parameters · **Modes:** sync
+**Price:** $0.012 per run in this example (actual price may vary) · **Modes:** sync
 
 List recommended articles from the SSPAI front page with metadata including title, author, summary, and engagement counts. Accepts an optional pagination token to browse through older entries.
 

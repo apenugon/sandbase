@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wildberries.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wildberries%2Fproduct-detail#inspect)
 
-**Price:** from $0.001249 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001249 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up listing information, specifications, image URLs, and sizing tables for a Wildberries product using its numeric identifier or link.
 

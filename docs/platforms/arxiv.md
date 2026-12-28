@@ -4,7 +4,7 @@ Call 1 Arxiv endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`arxiv/category-papers`](../models/arxiv/category-papers.md) | List newly submitted research papers from a specified arXiv subject category. Returns article titles, abstracts, authors, category… | from $0.027604 per run, depending on parameters |
+| [`arxiv/category-papers`](../models/arxiv/category-papers.md) | List newly submitted research papers from a specified arXiv subject category. Returns article titles, abstracts, authors, category… | $0.027604 per run in this example (actual price may vary) |
 
 ## Quick start
 

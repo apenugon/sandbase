@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/stepstone.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stepstone%2Fcompany-jobs#inspect)
 
-**Price:** from $0.0075 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0075 per run in this example (actual price may vary) · **Modes:** sync
 
 List active job postings for a specific company on StepStone using a company URL, slug, or ID. Returns up to 25 job listings per page with job titles, locations, summaries, and dates.
 

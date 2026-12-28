@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fbulk-metrics#inspect)
 
-**Price:** from $0.017271 per run, depending on parameters · **Modes:** sync
+**Price:** $0.017271 per run in this example (actual price may vary) · **Modes:** sync
 
 Get keyword performance metrics and shared ranking keywords for multiple Google Play apps using package names.
 

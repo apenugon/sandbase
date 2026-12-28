@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/economic-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=economic-data%2Feu-dataset#inspect)
 
-**Price:** from $0.12 per run, depending on parameters · **Modes:** sync
+**Price:** $0.12 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve country-level statistical figures from a Eurostat dataset table across specified countries and time periods. Filter observations by table dimensions such as age, sex, or measurement unit.
 

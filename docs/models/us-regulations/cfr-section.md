@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/us-regulations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=us-regulations%2Fcfr-section#inspect)
 
-**Price:** from $0.002876 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002876 per run in this example (actual price may vary) · **Modes:** sync
 
 Get the text and heading of a specific Code of Federal Regulations section using its title number and section identifier.
 

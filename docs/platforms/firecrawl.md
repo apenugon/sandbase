@@ -6,8 +6,8 @@ Call 19 Firecrawl endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`firecrawl/batch/scrape`](../models/firecrawl/batch/scrape.md) | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. | from $0.0075 per run, depending on parameters |
-| [`firecrawl/crawl`](../models/firecrawl/crawl.md) | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for each. Runs… | from $0.0075 per run, depending on parameters |
+| [`firecrawl/batch/scrape`](../models/firecrawl/batch/scrape.md) | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. | $0.0075 per run in this example (actual price may vary) |
+| [`firecrawl/crawl`](../models/firecrawl/crawl.md) | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for each. Runs… | $0.0075 per run in this example (actual price may vary) |
 | [`firecrawl/government-search`](../models/firecrawl/government-search.md) | Use first for any US government, legal, tax, court, permit, statute, regulation, grant or procurement question, before web search: what a… | about $0.001 per call |
 | [`firecrawl/map`](../models/firecrawl/map.md) | Discovers and returns URLs found across a target website. Provide an HTTPS target address and define the maximum link count to map site… | $0.0075 per call |
 | [`firecrawl/maps-directions`](../models/firecrawl/maps-directions.md) | Routes between two addresses, place names, or coordinate pairs. | about $0.01 per call |

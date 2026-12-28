@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fsearch-suggest#inspect)
 
-**Price:** from $0.003583 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003583 per run in this example (actual price may vary) · **Modes:** sync
 
 Get autocomplete search queries and account suggestions for a specified keyword on Pinterest.
 

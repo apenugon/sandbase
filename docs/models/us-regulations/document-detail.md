@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/us-regulations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=us-regulations%2Fdocument-detail#inspect)
 
-**Price:** from $0.001667 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001667 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up metadata, regulatory citations, and full-text links for a single Federal Register filing using its document number.
 

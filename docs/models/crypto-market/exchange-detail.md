@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fexchange-detail#inspect)
 
-**Price:** from $0.002063 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002063 per run in this example (actual price may vary) · **Modes:** sync
 
 Get detailed profile information, fee structures, launch dates, and official URLs for a specific cryptocurrency exchange using its slug.
 

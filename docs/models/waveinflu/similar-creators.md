@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/waveinflu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=waveinflu%2Fsimilar-creators#inspect)
 
-**Price:** from $0.004977 to $0.4977 per run, depending on parameters · **Modes:** sync
+**Price:** $0.004977–$0.4977 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Finds creators similar to a seed account on Instagram, TikTok, or YouTube.
 

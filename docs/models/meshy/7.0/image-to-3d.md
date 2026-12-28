@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2F7.0%2Fimage-to-3d#inspect)
 
-**Price:** from $0.8 to $1.92 per run, depending on parameters · **Modes:** async
+**Price:** $0.8–$1.92 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Meshy 7 turns a single image into a 3D model, with optional textures, PBR maps, 2K geometry, humanoid auto-rigging and animation.
 

@@ -4,9 +4,9 @@ Call 3 Fanqie Novel endpoints through SandBase with one API key: no separate acc
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`fanqie/book-detail`](../models/fanqie/book-detail.md) | Get detailed metadata for a Fanqie Novel book using its book identifier or page link. Returns author information, chapter counts, reading… | from $0.025001 per run, depending on parameters |
-| [`fanqie/categories`](../models/fanqie/categories.md) | List ranking categories on Fanqie Novel along with their category identifiers and target reader demographics. Accepts an optional limit… | from $0.0045 per run, depending on parameters |
-| [`fanqie/ranking`](../models/fanqie/ranking.md) | List top-ranked novels across Fanqie categories, segmented by reader audience and chart type. | from $0.045 per run, depending on parameters |
+| [`fanqie/book-detail`](../models/fanqie/book-detail.md) | Get detailed metadata for a Fanqie Novel book using its book identifier or page link. Returns author information, chapter counts, reading… | $0.025001 per run in this example (actual price may vary) |
+| [`fanqie/categories`](../models/fanqie/categories.md) | List ranking categories on Fanqie Novel along with their category identifiers and target reader demographics. Accepts an optional limit… | $0.0045 per run in this example (actual price may vary) |
+| [`fanqie/ranking`](../models/fanqie/ranking.md) | List top-ranked novels across Fanqie categories, segmented by reader audience and chart type. | $0.045 per run in this example (actual price may vary) |
 
 ## Quick start
 

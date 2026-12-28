@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-image%2Fv4%2Flong-image#inspect)
 
-**Price:** from $0.235 to $0.862 per run, depending on parameters · **Modes:** async
+**Price:** $0.235–$0.862 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Kling Image V4 Long Image by Kuaishou designs one complete ultra-tall image, such as an ecommerce product detail page from 1 to 3 product photos or a full webpage visual.
 

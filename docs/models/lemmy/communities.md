@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/lemmy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemmy%2Fcommunities#inspect)
 
-**Price:** from $0.006 per run, depending on parameters · **Modes:** sync
+**Price:** $0.006 per run in this example (actual price may vary) · **Modes:** sync
 
 List communities discovered or hosted by a Lemmy instance with engagement statistics and metadata. Filter by scope and sort by activity levels, subscriber counts, or submission dates.
 

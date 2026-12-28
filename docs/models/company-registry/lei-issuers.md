@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/company-registry.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=company-registry%2Flei-issuers#inspect)
 
-**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0045 per run in this example (actual price may vary) · **Modes:** sync
 
 List accredited Legal Entity Identifier (LEI) issuers along with their identification codes, accreditation dates, and official portals. Requests accept an optional pagination token to browse through multiple pages.
 

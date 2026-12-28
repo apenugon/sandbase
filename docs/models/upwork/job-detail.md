@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/upwork.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upwork%2Fjob-detail#inspect)
 
-**Price:** from $0.001188 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001188 per run in this example (actual price may vary) · **Modes:** sync
 
 Get detailed information about a single public Upwork job posting using its URL or job ID.
 

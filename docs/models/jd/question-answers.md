@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/jd-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=jd%2Fquestion-answers#inspect)
 
-**Price:** from $0.003666 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003666 per run in this example (actual price may vary) · **Modes:** sync
 
 Get seller answers submitted for a specific question on a JD.com product using the item ID and question ID.
 

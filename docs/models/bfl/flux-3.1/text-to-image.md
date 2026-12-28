@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/bfl.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bfl%2Fflux-3.1%2Ftext-to-image#inspect)
 
-**Price:** from $0.03 to $0.28 per run, depending on parameters · **Modes:** async
+**Price:** $0.03–$0.28 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 FLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Quality mode is best for typography and fine detail.
 

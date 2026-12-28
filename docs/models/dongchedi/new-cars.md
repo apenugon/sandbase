@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/dongchedi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dongchedi%2Fnew-cars#inspect)
 
-**Price:** from $0.068042 per run, depending on parameters · **Modes:** sync
+**Price:** $0.068042 per run in this example (actual price may vary) · **Modes:** sync
 
 List newly launched or upcoming car models in China by month, including launch dates, series identifiers, and pricing ranges.
 

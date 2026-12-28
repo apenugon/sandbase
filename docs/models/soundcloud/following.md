@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/soundcloud.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=soundcloud%2Ffollowing#inspect)
 
-**Price:** from $0.00575 per run, depending on parameters · **Modes:** sync
+**Price:** $0.00575 per run in this example (actual price may vary) · **Modes:** sync
 
 List the accounts that a specific SoundCloud user follows using a profile link, track link, or numeric user ID.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fdefi-yields#inspect)
 
-**Price:** from $0.010854 per run, depending on parameters · **Modes:** sync
+**Price:** $0.010854 per run in this example (actual price may vary) · **Modes:** sync
 
 List DeFi yield pools sorted by total value locked or APY, with options to filter by chain, project, or stablecoin assets.
 

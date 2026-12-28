@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fnote-location#inspect)
 
-**Price:** from $0.008334 per run, depending on parameters · **Modes:** sync
+**Price:** $0.008334 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up the geographical location details tagged on a specific Xiaohongshu note using its URL.
 

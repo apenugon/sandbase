@@ -4,15 +4,15 @@ Call 9 Economic Data endpoints through SandBase with one API key: no separate ac
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`economic-data/country-snapshot`](../models/economic-data/country-snapshot.md) | Look up national economic indicators including GDP, CPI inflation, unemployment rates, and USD exchange rates for a specific country code. | from $0.002396 per run, depending on parameters |
-| [`economic-data/currencies`](../models/economic-data/currencies.md) | List supported fiat currencies, cryptocurrencies, and precious metals alongside their available historical date ranges based on optional… | from $0.012 per run, depending on parameters |
-| [`economic-data/eu-dataset`](../models/economic-data/eu-dataset.md) | Retrieve country-level statistical figures from a Eurostat dataset table across specified countries and time periods. Filter observations… | from $0.12 per run, depending on parameters |
-| [`economic-data/eu-inflation`](../models/economic-data/eu-inflation.md) | Retrieve monthly Harmonised Index of Consumer Prices (HICP) inflation rates across European countries and aggregates by country code,… | from $0.027583 per run, depending on parameters |
-| [`economic-data/us-cash-balance`](../models/economic-data/us-cash-balance.md) | Get daily cash account statements from the US Treasury, including opening balances, closing balances, deposits, and withdrawals. | from $0.016791 per run, depending on parameters |
-| [`economic-data/us-debt`](../models/economic-data/us-debt.md) | Get daily US federal debt totals and breakdowns by business day since April 1993. Filter records using optional start and end date… | from $0.012 per run, depending on parameters |
-| [`economic-data/us-debt-auctions`](../models/economic-data/us-debt-auctions.md) | List US Treasury auction results including security terms, issue dates, maturity dates, and coupon rates, with optional filters for… | from $0.015354 per run, depending on parameters |
-| [`economic-data/us-debt-interest-rates`](../models/economic-data/us-debt-interest-rates.md) | List average monthly interest rates on outstanding US Treasury securities filtered by security type and start date. | from $0.012 per run, depending on parameters |
-| [`economic-data/us-treasury-exchange-rates`](../models/economic-data/us-treasury-exchange-rates.md) | Look up quarterly exchange rates reported by the US Treasury by country, currency name, or start date. | from $0.016791 per run, depending on parameters |
+| [`economic-data/country-snapshot`](../models/economic-data/country-snapshot.md) | Look up national economic indicators including GDP, CPI inflation, unemployment rates, and USD exchange rates for a specific country code. | $0.002396 per run in this example (actual price may vary) |
+| [`economic-data/currencies`](../models/economic-data/currencies.md) | List supported fiat currencies, cryptocurrencies, and precious metals alongside their available historical date ranges based on optional… | $0.012 per run in this example (actual price may vary) |
+| [`economic-data/eu-dataset`](../models/economic-data/eu-dataset.md) | Retrieve country-level statistical figures from a Eurostat dataset table across specified countries and time periods. Filter observations… | $0.12 per run in this example (actual price may vary) |
+| [`economic-data/eu-inflation`](../models/economic-data/eu-inflation.md) | Retrieve monthly Harmonised Index of Consumer Prices (HICP) inflation rates across European countries and aggregates by country code,… | $0.027583 per run in this example (actual price may vary) |
+| [`economic-data/us-cash-balance`](../models/economic-data/us-cash-balance.md) | Get daily cash account statements from the US Treasury, including opening balances, closing balances, deposits, and withdrawals. | $0.016791 per run in this example (actual price may vary) |
+| [`economic-data/us-debt`](../models/economic-data/us-debt.md) | Get daily US federal debt totals and breakdowns by business day since April 1993. Filter records using optional start and end date… | $0.012 per run in this example (actual price may vary) |
+| [`economic-data/us-debt-auctions`](../models/economic-data/us-debt-auctions.md) | List US Treasury auction results including security terms, issue dates, maturity dates, and coupon rates, with optional filters for… | $0.015354 per run in this example (actual price may vary) |
+| [`economic-data/us-debt-interest-rates`](../models/economic-data/us-debt-interest-rates.md) | List average monthly interest rates on outstanding US Treasury securities filtered by security type and start date. | $0.012 per run in this example (actual price may vary) |
+| [`economic-data/us-treasury-exchange-rates`](../models/economic-data/us-treasury-exchange-rates.md) | Look up quarterly exchange rates reported by the US Treasury by country, currency name, or start date. | $0.016791 per run in this example (actual price may vary) |
 
 ## Quick start
 

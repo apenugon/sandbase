@@ -15,17 +15,17 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`bluesky/post-quotes`](../models/bluesky/post-quotes.md) | ~0.00085 | sync | List posts that quote a specific Bluesky post using its web URL or AT Protocol URI. |
 | [`bluesky/post-replies`](../models/bluesky/post-replies.md) | ~0.00085 | sync | List direct replies to a Bluesky post using its URL or AT URI. Returns reply text, author details, and engagement… |
 | [`bluesky/post-reposts`](../models/bluesky/post-reposts.md) | ~0.00085 | sync | List accounts that reposted a specific Bluesky post using the post URL or URI. Returns profile details including… |
-| [`bluesky/post-thread`](../models/bluesky/post-thread.md) | 0.00225 | sync | Retrieve a Bluesky post along with its full public reply tree using a post link or AT URI. Supports limiting the total… |
+| [`bluesky/post-thread`](../models/bluesky/post-thread.md) | example: 0.00225 | sync | Retrieve a Bluesky post along with its full public reply tree using a post link or AT URI. Supports limiting the total… |
 | [`bluesky/profile`](../models/bluesky/profile.md) | ~0.0011 | sync | Get a Bluesky user's public profile by handle - display name, bio, follower and post counts as clean JSON. |
 | [`bluesky/search`](../models/bluesky/search.md) | ~0.00282 | sync | Search public Bluesky posts by keyword, sorted by recency or engagement rank. Returns post content, author details,… |
-| [`bluesky/search-people`](../models/bluesky/search-people.md) | 0.002084–0.02084 | sync | Search for Bluesky user accounts matching a query term. Returns profile records with usernames, display names, bios,… |
+| [`bluesky/search-people`](../models/bluesky/search-people.md) | examples: 0.002084–0.02084 | sync | Search for Bluesky user accounts matching a query term. Returns profile records with usernames, display names, bios,… |
 | [`bluesky/search-users`](../models/bluesky/search-users.md) | ~0.00197 | sync | Search Bluesky user accounts by matching query terms against display names, handles, and profile bios. |
 | [`bluesky/user-posts`](../models/bluesky/user-posts.md) | ~0.0011 | sync | List a Bluesky account's recent posts (text, author handle, like, reply, and repost counts) by handle as clean JSON. |
 | [`bol/product`](../models/bol/product.md) | ~0.01 | sync | Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price,… |
 | [`bol/search`](../models/bol/search.md) | ~0.01 | sync | Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand,… |
-| [`booking/prices`](../models/booking/prices.md) | 0.002084 | sync | Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates. |
-| [`booking/profile`](../models/booking/profile.md) | 0.002084 | sync | Look up profile information, facilities, guest ratings, and location data for a single accommodation using its… |
-| [`booking/reviews`](../models/booking/reviews.md) | 0.002084–0.01042 | sync | List guest reviews, scores, and stay details for a specific Booking.com property using its hotel page URL. |
+| [`booking/prices`](../models/booking/prices.md) | example: 0.002084 | sync | Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates. |
+| [`booking/profile`](../models/booking/profile.md) | example: 0.002084 | sync | Look up profile information, facilities, guest ratings, and location data for a single accommodation using its… |
+| [`booking/reviews`](../models/booking/reviews.md) | examples: 0.002084–0.01042 | sync | List guest reviews, scores, and stay details for a specific Booking.com property using its hotel page URL. |
 | [`booking/search`](../models/booking/search.md) | 0.01 / call | sync | Search Booking.com properties by destination and dates, with property name, price, rating, review score, address and… |
 | [`boss-zhipin/recommend-jobs`](../models/boss-zhipin/recommend-jobs.md) | 0.03 / call | sync | Retrieve recommended and trending job listings from the BOSS直聘 homepage. |
 | [`brave/ai-mode`](../models/brave/ai-mode.md) | 0.01 / call | sync | Get the AI-generated answer Brave Search shows for a query, with answer text, cited sources and location and language… |
@@ -61,24 +61,24 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`census/saipe-list`](../models/census/saipe-list.md) | ~0.01 | sync | Full collection of county poverty counts/rates and median household income for a year, optionally for one state. |
 | [`census/saipe-status`](../models/census/saipe-status.md) | ~0.01 | sync | Before a collection run, to learn the current SAIPE year and whether the files changed. |
 | [`census/variables`](../models/census/variables.md) | ~0.01 | sync | List variables of one dataset vintage. |
-| [`censusdata-xyz/explore-variables`](../models/censusdata-xyz/explore-variables.md) | 0 | async | Discover which US Census variables exist for a topic keyword. |
+| [`censusdata-xyz/explore-variables`](../models/censusdata-xyz/explore-variables.md) | example: 0 | async | Discover which US Census variables exist for a topic keyword. |
 | [`censusdata-xyz/query`](../models/censusdata-xyz/query.md) | 0.01 / call | async | Ask any US Census question in plain English for a state, county, city, metro area, or ZIP code. |
-| [`channel3/brands`](../models/channel3/brands.md) | 0 | async | List top brands, optionally only those selling given categories, with cursor paging. |
-| [`channel3/brands-search`](../models/channel3/brands-search.md) | 0 | async | Find brands by name or keyword, optionally within categories, to filter product searches. |
+| [`channel3/brands`](../models/channel3/brands.md) | example: 0 | async | List top brands, optionally only those selling given categories, with cursor paging. |
+| [`channel3/brands-search`](../models/channel3/brands-search.md) | example: 0 | async | Find brands by name or keyword, optionally within categories, to filter product searches. |
 | [`channel3/browse`](../models/channel3/browse.md) | 0.007 / call | async | Page through products for a set of brands, retailers or categories, with offers. |
-| [`channel3/categories`](../models/channel3/categories.md) | 0 | async | List product categories page by page, optionally only the top-level ones. |
-| [`channel3/categories-search`](../models/channel3/categories-search.md) | 0 | async | Find product categories by keyword or meaning, to filter product searches by slug. |
+| [`channel3/categories`](../models/channel3/categories.md) | example: 0 | async | List product categories page by page, optionally only the top-level ones. |
+| [`channel3/categories-search`](../models/channel3/categories-search.md) | example: 0 | async | Find product categories by keyword or meaning, to filter product searches by slug. |
 | [`channel3/image-search`](../models/channel3/image-search.md) | 0.007 / call | async | Find products across retailers that match an image URL, with offers. |
 | [`channel3/lookup`](../models/channel3/lookup.md) | 0.007 / call | async | Resolve a retailer product-page URL to a canonical product with offers and variants. |
 | [`channel3/search`](../models/channel3/search.md) | 0.007 / call | async | Search products across retailers by text or image URL, with offers and pagination. |
 | [`channel3/similar`](../models/channel3/similar.md) | 0.007 / call | async | Find products similar to a given product, in the same category, with offers. |
-| [`channel3/websites`](../models/channel3/websites.md) | 0 | async | List top retailers, optionally only those selling given categories, with cursor paging. |
-| [`channel3/websites-search`](../models/channel3/websites-search.md) | 0 | async | Find retailers by name or domain, optionally within categories, to filter product search. |
+| [`channel3/websites`](../models/channel3/websites.md) | example: 0 | async | List top retailers, optionally only those selling given categories, with cursor paging. |
+| [`channel3/websites-search`](../models/channel3/websites-search.md) | example: 0 | async | Find retailers by name or domain, optionally within categories, to filter product search. |
 | [`chatgpt/search`](../models/chatgpt/search.md) | ~0.0018 | sync | Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per… |
-| [`china-gov-procurement/latest-tenders`](../models/china-gov-procurement/latest-tenders.md) | 0.048 | sync | List recent public procurement notices across multiple categories with optional keyword, region, and government scope… |
-| [`china-gov-procurement/tender-categories`](../models/china-gov-procurement/tender-categories.md) | 0.0045 | sync | List the procurement notice categories from China Government Procurement, including category codes and paging limits,… |
-| [`china-gov-procurement/tender-detail`](../models/china-gov-procurement/tender-detail.md) | 0.001188 | sync | Look up Chinese government procurement notice details, including buyer information, budget amounts, and full text,… |
-| [`china-gov-procurement/tenders`](../models/china-gov-procurement/tenders.md) | 0.024 | sync | List government procurement notices across China sorted by newest first, filtered by category, province, and keyword. |
+| [`china-gov-procurement/latest-tenders`](../models/china-gov-procurement/latest-tenders.md) | example: 0.048 | sync | List recent public procurement notices across multiple categories with optional keyword, region, and government scope… |
+| [`china-gov-procurement/tender-categories`](../models/china-gov-procurement/tender-categories.md) | example: 0.0045 | sync | List the procurement notice categories from China Government Procurement, including category codes and paging limits,… |
+| [`china-gov-procurement/tender-detail`](../models/china-gov-procurement/tender-detail.md) | example: 0.001188 | sync | Look up Chinese government procurement notice details, including buyer information, budget amounts, and full text,… |
+| [`china-gov-procurement/tenders`](../models/china-gov-procurement/tenders.md) | example: 0.024 | sync | List government procurement notices across China sorted by newest first, filtered by category, province, and keyword. |
 | [`chrome-web-store/search`](../models/chrome-web-store/search.md) | 0.01 / call | sync | Search extensions and themes on the Chrome Web Store using keywords and filter parameters. Returns item metadata… |
 | [`cisa-kev/aa-advisory`](../models/cisa-kev/aa-advisory.md) | ~0.01 | sync | You have an AA- alert code or a cisa.gov advisory or alert URL and need what CISA says: who is behind it, which CVEs… |
 | [`cisa-kev/aa-indicators`](../models/cisa-kev/aa-indicators.md) | ~0.01 | sync | You need the IOCs (IPs, hashes, domains) or the malware and techniques of a CISA advisory for detection or enrichment. |

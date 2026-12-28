@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/baidu-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu-maps%2Fplace-detail#inspect)
 
-**Price:** from $0.014125 per run, depending on parameters · **Modes:** sync
+**Price:** $0.014125 per run in this example (actual price may vary) · **Modes:** sync
 
 Get detailed information about a single place on Baidu Maps using its 24-character identifier or URL.
 

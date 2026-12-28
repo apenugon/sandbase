@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/1688.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fwholesale-products#inspect)
 
-**Price:** from $0.007603 per run, depending on parameters · **Modes:** sync
+**Price:** $0.007603 per run in this example (actual price may vary) · **Modes:** sync
 
 Search and list wholesale product picks on 1688 by keyword or category ID with sales volumes, quality scores, and seller rankings. Filter results by price range, dropship sales volume, and specific tags.
 

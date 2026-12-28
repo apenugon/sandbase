@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/sonilo.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sonilo%2F1.1%2Ftext-to-music#inspect)
 
-**Price:** from $0.0025 to $1.5 per run, depending on parameters · **Modes:** async
+**Price:** $0.0025–$1.5 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes long from a text description of style, mood, and instruments.
 

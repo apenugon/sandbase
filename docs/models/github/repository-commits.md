@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/github.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=github%2Frepository-commits#inspect)
 
-**Price:** from $0.036 to $0.144 per run, depending on parameters · **Modes:** sync
+**Price:** $0.036–$0.144 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List commit history for a GitHub repository URL or owner/repo string, ordered newest first.
 

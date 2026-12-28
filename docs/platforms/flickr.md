@@ -4,16 +4,16 @@ Call 10 Flickr endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`flickr/contact-photos`](../models/flickr/contact-photos.md) | Get recent photos uploaded by accounts that a target Flickr user follows using their NSID. Results return image URLs, titles, author… | from $0.013416 per run, depending on parameters |
-| [`flickr/group-discussions`](../models/flickr/group-discussions.md) | List recent discussion posts from a specified Flickr group using its group NSID. | from $0.024 per run, depending on parameters |
-| [`flickr/group-photos`](../models/flickr/group-photos.md) | Get the newest photos added to a Flickr group pool using the group's NSID. | from $0.014395 per run, depending on parameters |
-| [`flickr/multi-user-posts`](../models/flickr/multi-user-posts.md) | List recent photos from up to ten Flickr photographers in a single query. Filter results across the specified user IDs by an optional tag. | from $0.013416 per run, depending on parameters |
-| [`flickr/photo-detail`](../models/flickr/photo-detail.md) | Get metadata, dimensions, direct image links, and license information for a single Flickr photo using its web URL or short link. | from $0.001 per run, depending on parameters |
-| [`flickr/related-tags`](../models/flickr/related-tags.md) | List the most frequent co-occurring tags for a given Flickr tag based on the newest public photo uploads. Returns occurrence counts,… | from $0.013416 per run, depending on parameters |
-| [`flickr/search`](../models/flickr/search.md) | Search Flickr photos and videos matching a query keyword. Returns media URLs, titles, author details, and timestamp metadata. | from $0.036 to $0.18 per run, depending on parameters |
-| [`flickr/tag`](../models/flickr/tag.md) | Retrieve the latest public photos matching one or more tags on Flickr. Accepts up to ten comma-separated tags and an optional match mode. | from $0.014395 per run, depending on parameters |
-| [`flickr/user-favorites`](../models/flickr/user-favorites.md) | List up to 20 of the most recently favorited photos for a specified Flickr user account. | from $0.014395 per run, depending on parameters |
-| [`flickr/user-posts`](../models/flickr/user-posts.md) | List uploaded photos and videos for a target Flickr account using its internal NSID. | from $0.036 to $0.18 per run, depending on parameters |
+| [`flickr/contact-photos`](../models/flickr/contact-photos.md) | Get recent photos uploaded by accounts that a target Flickr user follows using their NSID. Results return image URLs, titles, author… | $0.013416 per run in this example (actual price may vary) |
+| [`flickr/group-discussions`](../models/flickr/group-discussions.md) | List recent discussion posts from a specified Flickr group using its group NSID. | $0.024 per run in this example (actual price may vary) |
+| [`flickr/group-photos`](../models/flickr/group-photos.md) | Get the newest photos added to a Flickr group pool using the group's NSID. | $0.014395 per run in this example (actual price may vary) |
+| [`flickr/multi-user-posts`](../models/flickr/multi-user-posts.md) | List recent photos from up to ten Flickr photographers in a single query. Filter results across the specified user IDs by an optional tag. | $0.013416 per run in this example (actual price may vary) |
+| [`flickr/photo-detail`](../models/flickr/photo-detail.md) | Get metadata, dimensions, direct image links, and license information for a single Flickr photo using its web URL or short link. | $0.001 per run in this example (actual price may vary) |
+| [`flickr/related-tags`](../models/flickr/related-tags.md) | List the most frequent co-occurring tags for a given Flickr tag based on the newest public photo uploads. Returns occurrence counts,… | $0.013416 per run in this example (actual price may vary) |
+| [`flickr/search`](../models/flickr/search.md) | Search Flickr photos and videos matching a query keyword. Returns media URLs, titles, author details, and timestamp metadata. | $0.036–$0.18 per run in these examples (actual price may fall outside this range) |
+| [`flickr/tag`](../models/flickr/tag.md) | Retrieve the latest public photos matching one or more tags on Flickr. Accepts up to ten comma-separated tags and an optional match mode. | $0.014395 per run in this example (actual price may vary) |
+| [`flickr/user-favorites`](../models/flickr/user-favorites.md) | List up to 20 of the most recently favorited photos for a specified Flickr user account. | $0.014395 per run in this example (actual price may vary) |
+| [`flickr/user-posts`](../models/flickr/user-posts.md) | List uploaded photos and videos for a target Flickr account using its internal NSID. | $0.036–$0.18 per run in these examples (actual price may fall outside this range) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/toutiao.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=toutiao%2Fprofile-search#inspect)
 
-**Price:** from $0.001 to $0.005 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001–$0.005 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 Search and list posts from a specific Toutiao user profile using keywords and a profile identifier.
 

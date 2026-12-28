@@ -4,7 +4,7 @@ Call 1 Owler endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`owler/company`](../models/owler/company.md) | Retrieve firmographic data, executive leadership, financial metrics, and competitor information using an Owler company profile URL. | from $0.001791 per run, depending on parameters |
+| [`owler/company`](../models/owler/company.md) | Retrieve firmographic data, executive leadership, financial metrics, and competitor information using an Owler company profile URL. | $0.001791 per run in this example (actual price may vary) |
 
 ## Quick start
 

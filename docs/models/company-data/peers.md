@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/company-data.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=company-data%2Fpeers#inspect)
 
-**Price:** from $0.03 per run, depending on parameters · **Modes:** sync
+**Price:** $0.03 per run in this example (actual price may vary) · **Modes:** sync
 
 List peer companies and market competitors for a target company domain.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Franking#inspect)
 
-**Price:** from $0.009959 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009959 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve ranked lists of top-performing videos across Bilibili by category and board type.
 

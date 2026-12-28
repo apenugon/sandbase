@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/deviantart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=deviantart%2Fsearch-artworks#inspect)
 
-**Price:** from $0.216 per run, depending on parameters · **Modes:** sync
+**Price:** $0.216 per run in this example (actual price may vary) · **Modes:** sync
 
 Search DeviantArt artworks by keyword to retrieve image links, metadata, and artist profiles. Returns up to 60 ranked results per page.
 

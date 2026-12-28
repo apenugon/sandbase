@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tokopedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tokopedia%2Fshop-rating-summary#inspect)
 
-**Price:** from $0.002146 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002146 per run in this example (actual price may vary) · **Modes:** sync
 
 Look up the rating score, total review counts, and star-level distribution for a Tokopedia store using its domain, URL, or ID.
 

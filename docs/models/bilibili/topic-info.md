@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Ftopic-info#inspect)
 
-**Price:** from $0.001791 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001791 per run in this example (actual price may vary) · **Modes:** sync
 
 Retrieve metadata and engagement metrics for a Bilibili topic using its topic identifier or URL.
 

@@ -4,9 +4,9 @@ Call 3 Discourse endpoints through SandBase with one API key: no separate accoun
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`discourse/latest-topics`](../models/discourse/latest-topics.md) | List the latest active public topics from developer and AI Discourse forums with engagement metrics and category tags. Accepts an optional… | from $0.014395 per run, depending on parameters |
-| [`discourse/search-posts`](../models/discourse/search-posts.md) | Search public forum posts and replies across supported Discourse communities using full-text keywords. | from $0.013209 per run, depending on parameters |
-| [`discourse/topic-detail`](../models/discourse/topic-detail.md) | Get posts and thread metrics from a forum topic using a topic URL or numeric topic identifier. | from $0.005041 per run, depending on parameters |
+| [`discourse/latest-topics`](../models/discourse/latest-topics.md) | List the latest active public topics from developer and AI Discourse forums with engagement metrics and category tags. Accepts an optional… | $0.014395 per run in this example (actual price may vary) |
+| [`discourse/search-posts`](../models/discourse/search-posts.md) | Search public forum posts and replies across supported Discourse communities using full-text keywords. | $0.013209 per run in this example (actual price may vary) |
+| [`discourse/topic-detail`](../models/discourse/topic-detail.md) | Get posts and thread metrics from a forum topic using a topic URL or numeric topic identifier. | $0.005041 per run in this example (actual price may vary) |
 
 ## Quick start
 

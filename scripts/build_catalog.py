@@ -879,7 +879,9 @@ def price_line(p: dict, kind: str = "") -> str:
     rows = [r["usd"] for r in p.get("price_examples", []) if r.get("usd") is not None]
     if rows:
         lo, hi = min(rows), max(rows)
-        return f"from ${lo}" + (f" to ${hi}" if hi != lo else "") + " per run, depending on parameters"
+        if lo == hi:
+            return f"${lo} per run in this example (actual price may vary)"
+        return f"${lo}–${hi} per run in these examples (actual price may fall outside this range)"
     if p.get("reference_price") is not None:
         return f"about ${p['reference_price']} per call"
     return ""
@@ -1465,7 +1467,7 @@ def browse_row(r: dict, model_paths: dict, estimate_url=None) -> str:
     elif "usd_per_million_tokens" in pr:
         ps = f"{pr['usd_per_million_tokens'].get('input')} / {pr['usd_per_million_tokens'].get('output')} per 1M tok"
     elif "usd_from" in pr:
-        ps = f"{pr['usd_from']}–{pr['usd_to']}" if pr["usd_from"] != pr["usd_to"] else f"{pr['usd_from']}"
+        ps = f"examples: {pr['usd_from']}–{pr['usd_to']}" if pr["usd_from"] != pr["usd_to"] else f"example: {pr['usd_from']}"
     elif "usd_reference" in pr:
         ps = f"~{pr['usd_reference']}"
     else:

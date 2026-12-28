@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fv6%2Fmax%2Fimage-to-video#inspect)
 
-**Price:** from $0.054 to $3.78 per run, depending on parameters · **Modes:** async
+**Price:** $0.054–$3.78 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 PixVerse V6 Max image-to-video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to 1080p, with style presets and optional generated audio.
 

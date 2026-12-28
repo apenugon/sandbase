@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fuser-created-pins#inspect)
 
-**Price:** from $0.003583 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003583 per run in this example (actual price may vary) · **Modes:** sync
 
 List original Pins attributed to a specific Pinterest profile using an account username. Returns media links, engagement counts, product details, and board information.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crypto-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crypto-market%2Fchain-tvl-history#inspect)
 
-**Price:** from $0.015647 per run, depending on parameters · **Modes:** sync
+**Price:** $0.015647 per run in this example (actual price may vary) · **Modes:** sync
 
 Get daily historical total value locked metrics in USD for specific blockchains or across all chains combined. Provide an optional chain name and select a lookback duration between 1 and 90 days.
 

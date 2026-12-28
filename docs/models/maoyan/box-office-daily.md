@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/maoyan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=maoyan%2Fbox-office-daily#inspect)
 
-**Price:** from $0.159583 per run, depending on parameters · **Modes:** sync
+**Price:** $0.159583 per run in this example (actual price may vary) · **Modes:** sync
 
 List the daily mainland China theatrical box office rankings, revenue shares, and market totals for a specified date. Accepts a date parameter ranging from one year past to 60 days ahead.
 

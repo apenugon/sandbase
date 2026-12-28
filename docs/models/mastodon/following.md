@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Ffollowing#inspect)
 
-**Price:** from $0.005 per run, depending on parameters · **Modes:** sync
+**Price:** $0.005 per run in this example (actual price may vary) · **Modes:** sync
 
 List the accounts that a target Mastodon user follows, along with their profile details and engagement metrics. Accepts an account username, full handle, or profile URL.
 

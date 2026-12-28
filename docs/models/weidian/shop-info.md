@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/weidian.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weidian%2Fshop-info#inspect)
 
-**Price:** from $0.009 per run, depending on parameters · **Modes:** sync
+**Price:** $0.009 per run in this example (actual price may vary) · **Modes:** sync
 
 Get public profile details for a Weidian shop using its numeric shop ID or store URL, including store metadata, notices, and buyer tags.
 

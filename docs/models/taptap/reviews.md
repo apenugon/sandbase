@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/taptap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=taptap%2Freviews#inspect)
 
-**Price:** from $0.022563 per run, depending on parameters · **Modes:** sync
+**Price:** $0.022563 per run in this example (actual price may vary) · **Modes:** sync
 
 Get player reviews for a TapTap game by providing a game ID or page link. Returns review text, scores, playtime, device details, and attached images.
 

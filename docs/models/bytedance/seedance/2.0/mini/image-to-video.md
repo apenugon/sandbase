@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.0%2Fmini%2Fimage-to-video#inspect)
 
-**Price:** from $0.24 to $0.96 per run, depending on parameters · **Modes:** async
+**Price:** $0.24–$0.96 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Seedance 2.0 Mini by Bytedance - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 

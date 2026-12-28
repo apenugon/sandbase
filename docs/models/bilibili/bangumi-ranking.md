@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fbangumi-ranking#inspect)
 
-**Price:** from $0.0675 per run, depending on parameters · **Modes:** sync
+**Price:** $0.0675 per run in this example (actual price may vary) · **Modes:** sync
 
 List top-ranking anime, movies, documentaries, and TV series on Bilibili based on popularity over the past 3 or 7 days.
 

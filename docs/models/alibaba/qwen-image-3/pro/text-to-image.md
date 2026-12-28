@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen-image-3%2Fpro%2Ftext-to-image#inspect)
 
-**Price:** from $0.04 to $0.45 per run, depending on parameters · **Modes:** async
+**Price:** $0.04–$0.45 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 Qwen Image 3 Pro by Alibaba - the highest-fidelity Qwen Image 3 tier for photorealistic images and dense, text-heavy layouts, with 1K and 2K output.
 

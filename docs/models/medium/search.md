@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/medium.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=medium%2Fsearch#inspect)
 
-**Price:** from $0.023876 per run, depending on parameters · **Modes:** sync
+**Price:** $0.023876 per run in this example (actual price may vary) · **Modes:** sync
 
 Search Medium stories matching a keyword and retrieve article metadata including titles, excerpts, authors, and engagement counts.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pinduoduo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinduoduo%2Fsearch#inspect)
 
-**Price:** from $0.008334 per run, depending on parameters · **Modes:** sync
+**Price:** $0.008334 per run in this example (actual price may vary) · **Modes:** sync
 
 Search for products on Pinduoduo by keyword and retrieve product listings with pricing, sales estimates, and shop identifiers. Supports sorting by relevance, popularity, or price.
 

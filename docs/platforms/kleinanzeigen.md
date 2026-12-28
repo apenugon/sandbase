@@ -4,7 +4,7 @@ Call 1 Kleinanzeigen endpoints through SandBase with one API key: no separate ac
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`kleinanzeigen/search`](../models/kleinanzeigen/search.md) | Search classified advertisements on Kleinanzeigen using keywords, categories, locations, and price ranges. Returns listing details… | from $0.012687 per run, depending on parameters |
+| [`kleinanzeigen/search`](../models/kleinanzeigen/search.md) | Search classified advertisements on Kleinanzeigen using keywords, categories, locations, and price ranges. Returns listing details… | $0.012687 per run in this example (actual price may vary) |
 
 ## Quick start
 

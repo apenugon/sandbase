@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eventbrite.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eventbrite%2Fcity-featured-events#inspect)
 
-**Price:** from $0.002459 per run, depending on parameters · **Modes:** sync
+**Price:** $0.002459 per run in this example (actual price may vary) · **Modes:** sync
 
 List featured events from specific city page sections on Eventbrite, including top, nearby, free, or nightlife listings.
 

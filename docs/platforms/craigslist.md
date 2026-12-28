@@ -4,11 +4,11 @@ Call 5 Craigslist endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`craigslist/areas`](../models/craigslist/areas.md) | List Craigslist regional site locations, host subdomains, coordinates, and subarea divisions, with an optional limit parameter. | from $0.001 per run, depending on parameters |
-| [`craigslist/categories`](../models/craigslist/categories.md) | List all Craigslist subcategories at their lowest level alongside their three-letter codes and parent section names. Accepts an optional… | from $0.001 per run, depending on parameters |
-| [`craigslist/posting-detail`](../models/craigslist/posting-detail.md) | Look up comprehensive data for an individual Craigslist listing using its post URL or 22-character listing ID. | from $0.001 per run, depending on parameters |
-| [`craigslist/search`](../models/craigslist/search.md) | Search Craigslist classified ads by keyword, category, and regional city subdomain. Retrieve matching listings with prices, geographic… | from $0.002084 to $0.02084 per run, depending on parameters |
-| [`craigslist/search-suggest`](../models/craigslist/search-suggest.md) | Get autocomplete query suggestions for partial terms entered into the Craigslist search box. Accepts a search prefix string and an… | from $0.001 per run, depending on parameters |
+| [`craigslist/areas`](../models/craigslist/areas.md) | List Craigslist regional site locations, host subdomains, coordinates, and subarea divisions, with an optional limit parameter. | $0.001 per run in this example (actual price may vary) |
+| [`craigslist/categories`](../models/craigslist/categories.md) | List all Craigslist subcategories at their lowest level alongside their three-letter codes and parent section names. Accepts an optional… | $0.001 per run in this example (actual price may vary) |
+| [`craigslist/posting-detail`](../models/craigslist/posting-detail.md) | Look up comprehensive data for an individual Craigslist listing using its post URL or 22-character listing ID. | $0.001 per run in this example (actual price may vary) |
+| [`craigslist/search`](../models/craigslist/search.md) | Search Craigslist classified ads by keyword, category, and regional city subdomain. Retrieve matching listings with prices, geographic… | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
+| [`craigslist/search-suggest`](../models/craigslist/search-suggest.md) | Get autocomplete query suggestions for partial terms entered into the Craigslist search box. Accepts a search prefix string and an… | $0.001 per run in this example (actual price may vary) |
 
 ## Quick start
 

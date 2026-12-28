@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/netease-cloud-music.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=netease-music%2Fcomments#inspect)
 
-**Price:** from $0.001 to $0.02 per run, depending on parameters · **Modes:** sync
+**Price:** $0.001–$0.02 per run in these examples (actual price may fall outside this range) · **Modes:** sync
 
 List comments, likes, and user details for any NetEase Cloud Music track using its song ID or URL.
 
