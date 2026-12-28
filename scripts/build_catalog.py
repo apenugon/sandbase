@@ -666,9 +666,20 @@ def sample_body(rec: dict) -> dict:
     """Request body for the code samples: a published example, else the required fields
     filled from the schema (example / examples / default / enum) and the documented curl body."""
     schema = rec.get("input_schema") or {}
-    if rec.get("examples") and (rec["examples"][0]["input"] or rec.get("type") != "api"):
-        return dict(rec["examples"][0]["input"])
     props = schema.get("properties") or {}
+    examples = rec.get("examples") or []
+    if rec.get("type") in {"audio", "image", "video"}:
+        # A defaults-only preview may precede the first real media request.
+        for example in examples:
+            if not example["input"]:
+                continue
+            body = dict(example["input"])
+            # These Qwen examples supply delivery style without the words to speak.
+            if rec.get("name") in {"alibaba/qwen-3-tts/0.6b", "alibaba/qwen-3-tts/1.7b"} and "text" in props:
+                body.setdefault("text", "Welcome to SandBase.")
+            return body
+    elif examples and (examples[0]["input"] or rec.get("type") != "api"):
+        return dict(examples[0]["input"])
     documented = documented_body(rec)
     # The markets docs also show a response-only "active" flag. Use a bounded list request.
     if rec.get("name") == "polymarket/markets" and documented == {"limit": 1, "active": True} and "active" not in props:

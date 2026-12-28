@@ -29,7 +29,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "elevenlabs/turbo-v2.5"}'
+  -d '{"model": "elevenlabs/turbo-v2.5", "language_code": "de", "speed": 1.2, "stability": 0.3, "text": "Das gibt'\''s doch nicht! Drei gegen eins, die Uhr läuft ab, und sie holt sich den letzten Punkt! Was für ein Comeback! Die Halle bebt, das ist das Finale, das wir alle sehen wollten!", "voice": "Liam"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -37,7 +37,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('elevenlabs/turbo-v2.5', {})
+result = SandBase().run('elevenlabs/turbo-v2.5', {'language_code': 'de', 'speed': 1.2, 'stability': 0.3, 'text': "Das gibt's doch nicht! Drei gegen eins, die Uhr läuft ab, und sie holt sich den letzten Punkt! Was für ein Comeback! Die Halle bebt, das ist das Finale, das wir alle sehen wollten!", 'voice': 'Liam'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -46,7 +46,13 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("elevenlabs/turbo-v2.5", {});
+const result = await new SandBase().run("elevenlabs/turbo-v2.5", {
+  "language_code": "de",
+  "speed": 1.2,
+  "stability": 0.3,
+  "text": "Das gibt's doch nicht! Drei gegen eins, die Uhr läuft ab, und sie holt sich den letzten Punkt! Was für ein Comeback! Die Halle bebt, das ist das Finale, das wir alle sehen wollten!",
+  "voice": "Liam"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -72,7 +78,13 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "elevenlabs/turbo-v2.5", sandbase.Params{})
+	result, err := c.Run(ctx, "elevenlabs/turbo-v2.5", sandbase.Params{
+		"language_code": "de",
+		"speed": 1.2,
+		"stability": 0.3,
+		"text": "Das gibt's doch nicht! Drei gegen eins, die Uhr läuft ab, und sie holt sich den letzten Punkt! Was für ein Comeback! Die Halle bebt, das ist das Finale, das wir alle sehen wollten!",
+		"voice": "Liam",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

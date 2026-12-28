@@ -29,7 +29,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "elevenlabs/multilingual-v2"}'
+  -d '{"model": "elevenlabs/multilingual-v2", "language_code": "pt", "speed": 1, "stability": 0.5, "text": "Olá, ouvintes! Bem-vindos ao Estação Órbita, o podcast de ficção científica em que cada episódio é uma nova história. Hoje: uma cidade inteira que vive dentro de um asteroide. Coloque os fones e venha com a gente.", "voice": "Will"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -37,7 +37,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('elevenlabs/multilingual-v2', {})
+result = SandBase().run('elevenlabs/multilingual-v2', {'language_code': 'pt', 'speed': 1, 'stability': 0.5, 'text': 'Olá, ouvintes! Bem-vindos ao Estação Órbita, o podcast de ficção científica em que cada episódio é uma nova história. Hoje: uma cidade inteira que vive dentro de um asteroide. Coloque os fones e venha com a gente.', 'voice': 'Will'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -46,7 +46,13 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("elevenlabs/multilingual-v2", {});
+const result = await new SandBase().run("elevenlabs/multilingual-v2", {
+  "language_code": "pt",
+  "speed": 1,
+  "stability": 0.5,
+  "text": "Olá, ouvintes! Bem-vindos ao Estação Órbita, o podcast de ficção científica em que cada episódio é uma nova história. Hoje: uma cidade inteira que vive dentro de um asteroide. Coloque os fones e venha com a gente.",
+  "voice": "Will"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -72,7 +78,13 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "elevenlabs/multilingual-v2", sandbase.Params{})
+	result, err := c.Run(ctx, "elevenlabs/multilingual-v2", sandbase.Params{
+		"language_code": "pt",
+		"speed": 1,
+		"stability": 0.5,
+		"text": "Olá, ouvintes! Bem-vindos ao Estação Órbita, o podcast de ficção científica em que cada episódio é uma nova história. Hoje: uma cidade inteira que vive dentro de um asteroide. Coloque os fones e venha com a gente.",
+		"voice": "Will",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}
