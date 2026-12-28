@@ -76,6 +76,12 @@ python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 
 也可以把完整的 MCP 工具名或 `sandbase inspect` 命令交给 `--search` 或 `--show`。例如，[在目录查询 sandbase_bing_reverse_image](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=sandbase_bing_reverse_image) 会找到 `bing/reverse-image`。不要直接把下划线替换成斜杠。如果工具名对应多个 ID，先用 `--search` 列出候选项，再把完整 ID 传给 `--show`。
 
+反过来，已知模型 ID 时，运行下面的命令即可得到 MCP 工具名。此例只输出一行 `sandbase_bing_reverse_image`。条目尚未上线或工具名有重名时，脚本会报错。
+
+```sh
+python3 examples/python/import_catalog.py --show bing/reverse-image --tool-name
+```
+
 用 `--show` 查看必填字段的 JSON 类型。例如 `array<object>` 表示对象数组，`Each item requires url` 表示每个对象都要提供 `url`。
 
 快照提供限制时，命令还会列出长度、数量、数值范围和格式要求。允许值超过 6 个时，仅预览前 6 个。加上 `--json` 可查看完整列表。

@@ -38,6 +38,12 @@ python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 
 Pass an MCP tool name or a complete `sandbase inspect` command to `--search` or `--show`. For example, [look up sandbase_bing_reverse_image](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase_bing_reverse_image) to find `bing/reverse-image`. Underscores can represent different punctuation. If several IDs match, list them with `--search` and pass the exact ID to `--show`.
 
+To get the MCP tool name from a model ID, use the command below. It prints just `sandbase_bing_reverse_image` for this example. Upcoming or ambiguous entries return an error instead of a tool name.
+
+```sh
+python3 examples/python/import_catalog.py --show bing/reverse-image --tool-name
+```
+
 Search for [data APIs with a shared daily allowance](https://sandbaseai.github.io/cli/catalog/#filters=q=free+API) with `python3 examples/python/import_catalog.py --search "free API"`. Put the platform before or after the phrase. For example, [TikTok free API](https://sandbaseai.github.io/cli/catalog/#filters=q=TikTok+free+API) and `free API TikTok` select the same entries. Try `抖音免费API` for Douyin or `B站 免费 API` for Bilibili. The snapshot records eligibility only. Check the current terms and remaining calls before use. The separate `--free-only` filter matches IDs ending in `:free`.
 
 Use `--show` to see JSON types. For example, `array<object>` with `Each item requires url` means each entry must be an object with a `url` field.

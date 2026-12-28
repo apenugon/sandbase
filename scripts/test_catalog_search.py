@@ -438,6 +438,9 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("0 of 2", self.invoke("--search", query).stdout)
         for name in ("demo/tool", "exa/search"):
             self.assertIn("Coming soon", self.invoke("--search", name).stdout)
+            upcoming = self.invoke("--show", name, "--tool-name")
+            self.assertIn("Coming soon", upcoming.stderr)
+            self.assertEqual(upcoming.stdout, "")
 
     def test_free_suffix_excludes_paid_lookalikes(self):
         path = self.script.parents[2] / "catalog/index.json"
@@ -489,6 +492,11 @@ class CatalogSearchTest(unittest.TestCase):
         data["models"][0]["name"] = name
         path.write_text(json.dumps(data))
         (root / "missing.json").write_text(json.dumps({"name": name}))
+        printed = self.invoke("--show", name, "--tool-name", "--free-only")
+        self.assertEqual(printed.stdout, tool + "\n")
+        self.assertEqual(printed.stderr, "")
+        self.assertEqual(self.invoke("--tool-name").returncode, 2)
+        self.assertEqual(self.invoke("--show", name, "--tool-name", "--json").returncode, 2)
         for value in (tool, "sandbase inspect -n " + tool + " -j"):
             self.assertIn(name, self.invoke("--search", value).stdout)
             result = self.invoke("--show", value, "--json", "--free-only")
@@ -498,6 +506,9 @@ class CatalogSearchTest(unittest.TestCase):
         rows = self.invoke("--search", tool).stdout
         for row in data["models"]:
             self.assertIn(row["name"], rows)
+        ambiguous = self.invoke("--show", name, "--tool-name")
+        self.assertEqual(ambiguous.stdout, "")
+        self.assertIn("Ambiguous MCP", ambiguous.stderr)
         result = self.invoke("--show", tool)
         self.assertEqual(result.returncode, 2)
         self.assertIn("Ambiguous MCP", result.stderr)
