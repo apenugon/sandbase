@@ -80,20 +80,26 @@ class ModelPathTests(unittest.TestCase):
             self.assertTrue(doc_file.is_file(), expected_doc)
             relative_record = "../" * (row["name"].count("/") + 2) + record_path
             content = doc_file.read_text(encoding="utf-8")
-            example = content.split("## Call it\n", 1)[1].split("## Details", 1)[0]
-            self.assertIn("api-key/#sdk", example)
-            if row["type"] != "embedding":
-                python = example.split("```python\n", 1)[1].split("\n```", 1)[0]
-                compile(python, expected_doc, "exec")
-                self.assertIn("```go\npackage main", example)
-                self.assertIn("func main()", example)
-                self.assertNotIn("c, _ :=", example)
-                if row["type"] == "llm":
-                    self.assertIn("import os", python)
-                else:
-                    self.assertIn('from "./dist/index.js"', example)
-                    self.assertIn("result.output ?? result.outputs", example)
-                    self.assertIn('result.get("output")', python)
+            if row.get("status") == "coming_soon":
+                self.assertIn("**Coming soon.**", content)
+                self.assertNotIn("## Call it", content)
+                self.assertNotIn("callable with", content)
+                self.assertNotIn("```", content)
+            else:
+                example = content.split("## Call it\n", 1)[1].split("## Details", 1)[0]
+                self.assertIn("api-key/#sdk", example)
+                if row["type"] != "embedding":
+                    python = example.split("```python\n", 1)[1].split("\n```", 1)[0]
+                    compile(python, expected_doc, "exec")
+                    self.assertIn("```go\npackage main", example)
+                    self.assertIn("func main()", example)
+                    self.assertNotIn("c, _ :=", example)
+                    if row["type"] == "llm":
+                        self.assertIn("import os", python)
+                    else:
+                        self.assertIn('from "./dist/index.js"', example)
+                        self.assertIn("result.output ?? result.outputs", example)
+                        self.assertIn('result.get("output")', python)
             self.assertIn(f"]({relative_record})", content)
             self.assertIn(f"?model={quote(row['name'], safe='')}#inspect", content)
             self.assertIn(f"docs/INDEX.md#{row['type']})", content)

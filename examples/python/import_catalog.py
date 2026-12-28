@@ -412,7 +412,10 @@ def main():
         if a.json:
             print(json.dumps(rec, indent=2, ensure_ascii=False))
             return
-        print(json.dumps({k: rec[k] for k in ("name", "type", "modes", "endpoints", "pricing") if k in rec}, indent=2))
+        print(json.dumps({k: rec[k] for k in ("name", "type", "status", "modes", "endpoints", "pricing") if k in rec}, indent=2))
+        if rec.get("status") == "coming_soon":
+            print("Coming soon. Not callable in this snapshot.")
+            return
         if model.get("price", {}).get("text_tiers"):
             print("Uncached text, one tier for the whole request (USD per million tokens):")
             for start, incoming, outgoing in model["price"]["text_tiers"]:
@@ -606,7 +609,8 @@ def main():
     label = "free IDs" if subset else "capabilities"
     print(f"{len(rows)} of {index['count']} {label} (catalog {index['generated_at']})")
     for r in rows[: a.limit]:
-        print(f"  {r['name']:<60} {r['type']:<6} {json.dumps(comparable_price(r))}")
+        detail = "Coming soon (not callable)" if r.get("status") == "coming_soon" else json.dumps(comparable_price(r))
+        print(f"  {r['name']:<60} {r['type']:<6} {detail}")
 
 
 if __name__ == "__main__":
