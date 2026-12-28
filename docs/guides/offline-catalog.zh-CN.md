@@ -63,6 +63,12 @@ python3 examples/python/import_catalog.py --search "speech to text" --limit 3
 python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect" --json
 ```
 
+从 GitHub 打开模型文档时，也可以直接复制地址栏中的链接，粘贴到在线目录、`--show` 或 `--search`。脚本从路径还原 ID（例如 `~3Afree` 对应 `:free`），只查询本地快照。
+
+```sh
+python3 examples/python/import_catalog.py --show "https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#pricing" --json
+```
+
 ## 在本地重现网页筛选
 
 在[中文目录](https://sandbaseai.github.io/cli/zh/catalog/)展开「生成筛选链接」，复制离线搜索命令，在仓库根目录运行。

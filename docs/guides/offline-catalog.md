@@ -66,6 +66,12 @@ You can also copy an “Inspect with CLI” link from the [catalog](https://sand
 python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect" --json
 ```
 
+When reading a model page on GitHub, paste its address into the online catalog, `--show` or `--search`. The script decodes the ID from the path (including `~3Afree` for `:free`) and looks it up in the local snapshot.
+
+```sh
+python3 examples/python/import_catalog.py --show "https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#pricing" --json
+```
+
 To find [free LLMs](https://sandbaseai.github.io/cli/catalog/#filters=q=free+LLMs), run `python3 examples/python/import_catalog.py --search "free LLMs"`. This returns only language model IDs ending in `:free`. Searching for `free` alone also matches descriptions of paid services. Use `free API` for data APIs with a shared allowance.
 
 ## Reuse a CLI search in the catalog
