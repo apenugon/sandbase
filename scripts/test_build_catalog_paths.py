@@ -361,6 +361,11 @@ class BrowseIndexTest(unittest.TestCase):
         for row in expected:
             name = row["name"]
             self.assertIn(f"](../models/{stems[name]}.md)", text)
+            suffix = "api-quota/?model=" + quote(name, safe="")
+            self.assertIn("/cli/" + suffix + ")", text)
+            doc = (ROOT / f"docs/models/{stems[name]}.md").read_text(encoding="utf-8")
+            for prefix in ("", "zh/"):
+                self.assertIn("/cli/" + prefix + suffix + ")", doc)
             stem = vendors[row.get("vendor") or "Other"]
             self.assertIn(f'<a name="quota-{stem}"></a>', text)
             self.assertIn(f"free-quota.md#quota-{stem}", (ROOT / f"docs/platforms/{stem}.md").read_text())

@@ -13,6 +13,8 @@ Returns detailed information for a specified Toutiao video using its post identi
 - **$0.001 per call** (USD)
 - Free quota: 100 calls/day per organization (shared across free-quota APIs).
 
+[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/?model=toutiao%2Fapp%2Fvideo-info) · [查询适用条件和剩余额度](https://sandbaseai.github.io/cli/zh/api-quota/?model=toutiao%2Fapp%2Fvideo-info)
+
 ## Call it
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
