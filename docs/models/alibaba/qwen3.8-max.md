@@ -10,6 +10,8 @@ Qwen3.8 Max is Alibaba's flagship Qwen3.8 model, a 2.4-trillion-parameter Mixtur
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.8-max&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.8-max&input=1000&output=200)
+
 - Input **$2** / output **$6** per 1M tokens (USD)
 - cache read multiplier: 0.125
 - cache write multiplier: 1.25

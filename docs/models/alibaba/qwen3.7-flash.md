@@ -10,8 +10,9 @@ Qwen3.7 Flash is the Flash tier of Alibaba's Qwen3.7 series, a native vision-lan
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-flash&input=1000&output=200)
+
 For uncached text, the input length selects one rate for the entire request.
-[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash)
 
 | Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
 |---:|---:|---:|

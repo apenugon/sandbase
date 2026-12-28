@@ -10,6 +10,8 @@ Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-omni-1.2-flash&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-omni-1.2-flash&input=1000&output=200)
+
 - Input **$1.5** / output **$9** per 1M tokens (USD)
 - reasoning: 9
 

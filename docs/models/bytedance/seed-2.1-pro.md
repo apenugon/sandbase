@@ -10,6 +10,8 @@ Seed 2.1 Pro is the larger of the two models in ByteDance Seed's Seed2.1 family,
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=bytedance%2Fseed-2.1-pro&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=bytedance%2Fseed-2.1-pro&input=1000&output=200)
+
 - Input **$0.890208** / output **$4.451039** per 1M tokens (USD)
 - cache read multiplier: 0.2
 

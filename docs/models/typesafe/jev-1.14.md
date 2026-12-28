@@ -10,6 +10,8 @@ Jev 1.14 is the latest version of Jev, TypeSafe AI's flagship and first public S
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=typesafe%2Fjev-1.14&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=typesafe%2Fjev-1.14&input=1000&output=200)
+
 - Input **$0.042** / output **$0** per 1M tokens (USD)
 
 ## Call it

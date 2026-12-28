@@ -10,6 +10,8 @@ Gemini 3.5 Flash-Lite is the low-latency, high-throughput tier of Google's Gemin
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-3.5-flash-lite&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-3.5-flash-lite&input=1000&output=200)
+
 - Input **$0.3** / output **$2.5** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

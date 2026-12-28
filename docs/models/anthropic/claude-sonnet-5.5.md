@@ -10,6 +10,8 @@ Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday wor
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-sonnet-5.5&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=anthropic%2Fclaude-sonnet-5.5&input=1000&output=200)
+
 - Input **$2** / output **$10** per 1M tokens (USD)
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25

@@ -10,6 +10,8 @@ GPT-5.4 mini is the smaller, faster tier of OpenAI's GPT-5.4 family, released in
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-5.4-mini&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=openai%2Fgpt-5.4-mini&input=1000&output=200)
+
 - Input **$0.75** / output **$4.5** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

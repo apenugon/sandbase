@@ -12,6 +12,8 @@ It is particularly strong on multi-step reasoning, complex coding, and end-to-en
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-opus-4.8&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=anthropic%2Fclaude-opus-4.8&input=1000&output=200)
+
 - Input **$5** / output **$25** per 1M tokens (USD)
 - cache read multiplier: 0.1
 - cache write multiplier: 1.25

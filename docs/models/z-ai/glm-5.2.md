@@ -10,6 +10,8 @@ GLM-5.2 is Z.ai's open-weight flagship text model released in June 2026 for long
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=z-ai%2Fglm-5.2&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=z-ai%2Fglm-5.2&input=1000&output=200)
+
 - Input **$1.4** / output **$4.4** per 1M tokens (USD)
 - cache read multiplier: 0.1857
 

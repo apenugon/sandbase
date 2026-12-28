@@ -10,6 +10,8 @@ GPT-4o mini is OpenAI's small, fast model from the GPT-4o family, released in Ju
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-4o-mini&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=openai%2Fgpt-4o-mini&input=1000&output=200)
+
 - Input **$0.15** / output **$0.6** per 1M tokens (USD)
 - cache read multiplier: 0.5
 

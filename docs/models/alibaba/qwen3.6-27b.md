@@ -10,6 +10,8 @@ Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model i
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.6-27b&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.6-27b&input=1000&output=200)
+
 - Input **$0.6** / output **$3.6** per 1M tokens (USD)
 
 ## Call it

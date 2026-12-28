@@ -10,8 +10,9 @@ Grok 4.5 is an xAI reasoning model for coding, agentic tasks and knowledge work,
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=x-ai%2Fgrok-4.5&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=x-ai%2Fgrok-4.5&input=1000&output=200)
+
 For uncached text, the input length selects one rate for the entire request.
-[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=x-ai%2Fgrok-4.5)
 
 | Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
 |---:|---:|---:|

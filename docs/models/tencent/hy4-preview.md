@@ -10,6 +10,8 @@ Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mi
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=tencent%2Fhy4-preview&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=tencent%2Fhy4-preview&input=1000&output=200)
+
 - Input **$0.834** / output **$2.501** per 1M tokens (USD)
 - cache read multiplier: 0.0504
 

@@ -10,6 +10,8 @@ Gemini 4 Neon is a fast, mid-priced model in Google's Gemini 4 family, released 
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-4-neon&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-4-neon&input=1000&output=200)
+
 - Input **$3** / output **$15** per 1M tokens (USD)
 - cache read multiplier: 0.05
 

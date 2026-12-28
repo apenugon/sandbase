@@ -10,6 +10,8 @@ gpt-oss-120b is OpenAI's largest open-weight reasoning model, released in August
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-oss-120b&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=openai%2Fgpt-oss-120b&input=1000&output=200)
+
 - Input **$0.039** / output **$0.18** per 1M tokens (USD)
 
 ## Call it

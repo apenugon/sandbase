@@ -10,8 +10,9 @@ Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitiv
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-haiku-5.5&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=anthropic%2Fclaude-haiku-5.5&input=1000&output=200)
+
 For uncached text, the input length selects one rate for the entire request.
-[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-haiku-5.5)
 
 | Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
 |---:|---:|---:|

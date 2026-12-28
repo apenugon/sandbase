@@ -10,6 +10,8 @@ Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-nano-banana-2.1&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-nano-banana-2.1&input=1000&output=200)
+
 - Input **$1.5** / output **$7.5** per 1M tokens (USD)
 - cache read multiplier: 1
 

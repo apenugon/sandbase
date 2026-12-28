@@ -10,6 +10,8 @@ Gemini 4 Carbon is Google's most capable Gemini 4 model, released on November 10
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-4-carbon&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-4-carbon&input=1000&output=200)
+
 - Input **$4** / output **$20** per 1M tokens (USD)
 - cache read multiplier: 0.05
 

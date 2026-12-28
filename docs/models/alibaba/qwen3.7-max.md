@@ -10,6 +10,8 @@ Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-max&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-max&input=1000&output=200)
+
 - Input **$2.5** / output **$7.5** per 1M tokens (USD)
 - cache read multiplier: 0.2
 - cache write multiplier: 1.25

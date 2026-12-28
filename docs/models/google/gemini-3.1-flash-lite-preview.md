@@ -10,6 +10,8 @@ Gemini 3.1 Flash Lite Preview is Google's high-efficiency model optimized for hi
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-3.1-flash-lite-preview&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-3.1-flash-lite-preview&input=1000&output=200)
+
 - Input **$0.25** / output **$1.5** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

@@ -10,6 +10,8 @@ Claude Opus 5 is the most powerful model in the Claude 5 family from Anthropic. 
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-opus-5&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=anthropic%2Fclaude-opus-5&input=1000&output=200)
+
 - Input **$5** / output **$25** per 1M tokens (USD)
 - cache read multiplier: 0.1
 - cache write multiplier: 1.25

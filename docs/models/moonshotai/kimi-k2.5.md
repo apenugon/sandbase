@@ -10,6 +10,8 @@ Kimi K2.5 is Moonshot AI's open-source native multimodal agentic model, built by
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=moonshotai%2Fkimi-k2.5&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=moonshotai%2Fkimi-k2.5&input=1000&output=200)
+
 - Input **$0.6** / output **$3** per 1M tokens (USD)
 - cache read multiplier: 0.1667
 

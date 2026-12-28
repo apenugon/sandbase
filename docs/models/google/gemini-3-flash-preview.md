@@ -10,6 +10,8 @@ Gemini 3 Flash Preview is the preview release of the Flash tier in Google's Gemi
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-3-flash-preview&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-3-flash-preview&input=1000&output=200)
+
 - Input **$0.5** / output **$3** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

@@ -10,6 +10,8 @@ Qwen3 32B is the largest dense model in Alibaba's open-weight Qwen3 family, rele
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3-32b&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3-32b&input=1000&output=200)
+
 - Input **$0.16** / output **$0.64** per 1M tokens (USD)
 
 ## Call it

@@ -10,6 +10,8 @@ Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation a
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-nano-banana-3&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-nano-banana-3&input=1000&output=200)
+
 - Input **$1.5** / output **$7.5** per 1M tokens (USD)
 - cache read multiplier: 1
 

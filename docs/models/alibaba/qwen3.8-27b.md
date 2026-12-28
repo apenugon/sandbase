@@ -10,6 +10,8 @@ Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-wei
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.8-27b&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.8-27b&input=1000&output=200)
+
 - Input **$0.5** / output **$3** per 1M tokens (USD)
 - cache read multiplier: 0.2
 - cache write multiplier: 1.25

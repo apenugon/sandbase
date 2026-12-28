@@ -10,6 +10,8 @@ Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with rough
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=tencent%2Fhy4-flash&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=tencent%2Fhy4-flash&input=1000&output=200)
+
 - Input **$0.07** / output **$0.281** per 1M tokens (USD)
 - cache read multiplier: 0.0429
 

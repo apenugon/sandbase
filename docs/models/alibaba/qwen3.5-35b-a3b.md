@@ -10,6 +10,8 @@ Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qw
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.5-35b-a3b&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.5-35b-a3b&input=1000&output=200)
+
 - Input **$0.25** / output **$2** per 1M tokens (USD)
 - cache read multiplier: 1
 

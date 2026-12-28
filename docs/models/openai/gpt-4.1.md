@@ -10,6 +10,8 @@ GPT-4.1 is OpenAI's flagship non-reasoning model in the GPT-4.1 series, released
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-4.1&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=openai%2Fgpt-4.1&input=1000&output=200)
+
 - Input **$2** / output **$8** per 1M tokens (USD)
 - cache read multiplier: 0.25
 

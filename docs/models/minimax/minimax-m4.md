@@ -10,6 +10,8 @@ MiniMax M4 is the latest generation of MiniMax models. It accepts text, image an
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=minimax%2Fminimax-m4&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=minimax%2Fminimax-m4&input=1000&output=200)
+
 - Input **$0.8** / output **$3.1** per 1M tokens (USD)
 - cache read multiplier: 0.0625
 
