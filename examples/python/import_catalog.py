@@ -426,7 +426,7 @@ def input_limits(field):
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(allow_abbrev=False, exit_on_error=False)
     ap.add_argument("--type", help="catalog type or multimodal for image, video and audio models")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
@@ -438,7 +438,13 @@ def main():
     output.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
     ap.add_argument("--limit", type=int, help="maximum rows to display (default 20, shared links use their limit or 15)")
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
-    a = ap.parse_args()
+    # Keep pasted values out of argparse errors and require explicit network opt-in.
+    try:
+        a, unknown = ap.parse_known_args()
+    except argparse.ArgumentError:
+        ap.error("Invalid arguments. Use a whole number for --limit and call, input or output for --price-sort. See --help.")
+    if unknown:
+        ap.error("Unknown argument. Quote multi-word searches and spell out options. Only --remote reads from GitHub. See --help.")
 
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
@@ -531,7 +537,7 @@ def main():
             tip = "Did you mean " + ", ".join(matches) + "?" if matches else "Use --search to find an ID."
             if free_id and not matches:
                 tip = "Use --free-only to find a :free ID."
-            ap.error(f"model not found in catalog: {a.show}. {tip}")
+            ap.error(f"Model not found in catalog. {tip}")
         if a.tool_name:
             if is_upcoming(model):
                 ap.error("Coming soon. No callable tool in this snapshot.")

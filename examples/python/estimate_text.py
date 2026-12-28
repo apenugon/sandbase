@@ -81,7 +81,7 @@ def parse_link(link):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
     parser.add_argument("model", nargs="?", help="exact model ID or quoted SandBase estimate or comparison link")
     parser.add_argument("--input", type=int, help="uncached text input tokens")
     parser.add_argument("--output", type=int, help="text output tokens")
@@ -89,7 +89,12 @@ def main():
                         help="list supported IDs, optionally matching part of a name (case insensitive)")
     parser.add_argument("--compare", nargs="?", const="", metavar="FILTER",
                         help="rank matching models by estimated USD for these token counts")
-    args = parser.parse_args()
+    try:
+        args, unknown = parser.parse_known_args()
+    except argparse.ArgumentError:
+        parser.error("Invalid arguments. Use whole token counts for --input and --output. See --help.")
+    if unknown:
+        parser.error("Unknown argument. Use full option names and quote calculator links. See --help.")
     stamp = None
     if args.model and "://" in args.model:
         if any(value is not None for value in (args.input, args.output, args.compare, args.list)):
