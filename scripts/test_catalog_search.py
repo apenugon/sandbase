@@ -88,6 +88,25 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertNotIn("private", result.stderr)
 
+    def test_media_filters(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        media = ["audio", "image", "video"]
+        for kind in media:
+            data["models"].append(dict(data["models"][0], type=kind, name="media/" + kind, tags=["upscaling"]))
+        data["count"] = len(data["models"])
+        path.write_text(json.dumps(data))
+        for kind in ["multimodal", *media]:
+            command = self.invoke("--search", "sandbase discover --type=" + kind)
+            self.assertEqual(command.returncode, 0, command.stderr)
+            link = "https://sandbaseai.github.io/cli/zh/catalog/#filters=type=" + kind
+            self.assertEqual(self.invoke("--search", link).stdout, command.stdout)
+            self.assertEqual([line.split()[0] for line in command.stdout.splitlines()[1:]],
+                             ["media/" + name for name in (media if kind == "multimodal" else [kind])])
+        self.assertEqual(self.invoke("--search", "图片放大", "--type", "multimodal").stdout,
+                         self.invoke("--type", "image").stdout)
+        self.assertIn("requires --type llm", self.invoke("--search", "推理", "--type", "multimodal").stderr)
+
     def test_type_only_search_paste(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

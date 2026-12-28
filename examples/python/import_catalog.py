@@ -329,7 +329,7 @@ def shared_filters(link, parser):
     if (len(query.encode("utf-16-le")) > 512 or not (query.strip() or kind or free or sort)
             or (limit is not None and not re.fullmatch(r"[1-9][0-9]?|100", limit))
             or (sort is not None and sort not in PRICE_UNITS)
-            or kind not in {"", "llm", "api", "image", "audio", "video", "embedding"}
+            or kind not in {"", "llm", "api", "image", "audio", "video", "embedding", "multimodal"}
             or free not in (None, "1")):
         parser.error(error)
     return query.strip() or None, kind or None, free == "1", sort, int(limit) if limit else None
@@ -387,7 +387,7 @@ def input_limits(field):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--type")
+    ap.add_argument("--type", help="catalog type or multimodal for image, video and audio models")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
     ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
@@ -403,7 +403,7 @@ def main():
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]
-        arg = re.compile(r"""(?:(?:-t[ \t]*|--type(?:[ \t]+|=))(api|llm|embedding)|--vendor(?:[ \t]+|=)([a-zA-Z0-9][a-zA-Z0-9._-]*)|(?:-l[ \t]*|--limit(?:[ \t]+|=))([1-9][0-9]?|100)|(-j|--json)|(?:(?:-q[ \t]*|--query(?:[ \t]+|=)))?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+)))(?:[ \t]+|$)""")
+        arg = re.compile(r"""(?:(?:-t[ \t]*|--type(?:[ \t]+|=))(api|llm|embedding|image|audio|video|multimodal)|--vendor(?:[ \t]+|=)([a-zA-Z0-9][a-zA-Z0-9._-]*)|(?:-l[ \t]*|--limit(?:[ \t]+|=))([1-9][0-9]?|100)|(-j|--json)|(?:(?:-q[ \t]*|--query(?:[ \t]+|=)))?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+)))(?:[ \t]+|$)""")
         error = 'Paste just the keywords or use sandbase search "web search" -t api.'
         options = {}
         pos = 0
@@ -622,7 +622,12 @@ def main():
     if quota_api:
         required_types.add("api")
     task_types = required_types.copy()
-    if a.type:
+    if a.type == "multimodal":
+        media = {"image", "video", "audio"}
+        rows = [row for row in rows if row["type"] in media]
+        if task_types - media:
+            required_types.add(a.type)
+    elif a.type:
         required_types.add(a.type)
     if len(required_types) > 1:
         rows = []
