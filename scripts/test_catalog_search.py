@@ -236,6 +236,21 @@ class CatalogSearchTest(unittest.TestCase):
             for option in ("--show", "--search"):
                 self.assertEqual(self.invoke(option, base + suffix).returncode, 2)
 
+    def test_show_single_catalog_link_without_dropping_filters(self):
+        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}))
+        for lang in ("", "zh/"):
+            base = "https://sandbaseai.github.io/cli/" + lang + "catalog/?client=cursor&shell=cmd&python=py#filters="
+            for query in ("exa%2Fsearch", "sandbase_exa_search"):
+                result = self.invoke("--show", base + "q=" + query, "--json")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout)["name"], "exa/search")
+            for fragment in ("q=secret", "q=exa/search&free=1", "q=exa/search&type=api", "q=exa/search&limit=1",
+                             "q=exa/search&q=demo/tool", "q=exa/../search", "q=exa%2Fsearch%FF"):
+                result = self.invoke("--show", base + fragment)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("--search", result.stderr)
+                self.assertNotIn("secret", result.stderr)
+
     def test_shared_catalog_links_reproduce_local_filters(self):
         for lang in ("", "zh/"):
             base = "https://sandbaseai.github.io/cli/" + lang + "catalog/#filters="
@@ -667,7 +682,8 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(printed.stderr, "")
         self.assertEqual(self.invoke("--tool-name").returncode, 2)
         self.assertEqual(self.invoke("--show", name, "--tool-name", "--json").returncode, 2)
-        for value in (tool, "sandbase inspect -n " + tool + " -j"):
+        for value in (tool, "sandbase inspect -n " + tool + " -j",
+                      "https://sandbaseai.github.io/cli/catalog/#filters=q=demo%2Fv1.2%2Fchat-test%3Afree"):
             self.assertIn(name, self.invoke("--search", value).stdout)
             result = self.invoke("--show", value, "--json", "--free-only")
             self.assertEqual(json.loads(result.stdout)["name"], name)
