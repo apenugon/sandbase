@@ -10,6 +10,8 @@ GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=z-ai%2Fglm-5.3-flash&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=z-ai%2Fglm-5.3-flash&input=1000&output=200)
+
 - Input **$0.15** / output **$0.5** per 1M tokens (USD)
 - cache read multiplier: 0.2
 

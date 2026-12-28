@@ -10,6 +10,8 @@ MiniMax-M3.1-Flash is the fast, cost-efficient tier of MiniMax's M3.1 generation
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=minimax%2Fminimax-m3.1-flash&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=minimax%2Fminimax-m3.1-flash&input=1000&output=200)
+
 - Input **$0.15** / output **$0.6** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

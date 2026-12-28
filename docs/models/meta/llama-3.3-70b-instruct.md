@@ -10,6 +10,8 @@ Llama 3.3 70B Instruct is Meta's instruction-tuned, text-only multilingual model
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=meta%2Fllama-3.3-70b-instruct&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=meta%2Fllama-3.3-70b-instruct&input=1000&output=200)
+
 - Input **$0.1** / output **$0.32** per 1M tokens (USD)
 
 ## Call it

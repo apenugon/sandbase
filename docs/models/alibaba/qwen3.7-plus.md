@@ -10,8 +10,9 @@ Qwen3.7 Plus is the balanced Plus tier of Alibaba's Qwen3.7 series, a reasoning 
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-plus&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-plus&input=1000&output=200)
+
 For uncached text, the input length selects one rate for the entire request.
-[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-plus)
 
 | Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
 |---:|---:|---:|

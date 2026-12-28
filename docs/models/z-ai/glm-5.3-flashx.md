@@ -10,6 +10,8 @@ GLM-5.3-FlashX is the high-speed tier of Z.ai's GLM-5.3-Flash, documented togeth
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=z-ai%2Fglm-5.3-flashx&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=z-ai%2Fglm-5.3-flashx&input=1000&output=200)
+
 - Input **$0.37** / output **$1.25** per 1M tokens (USD)
 - cache read multiplier: 0.2027
 

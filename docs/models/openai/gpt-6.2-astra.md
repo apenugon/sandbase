@@ -10,8 +10,9 @@ GPT-6.2 Astra is the flagship model of OpenAI's GPT-6.2 series, built for the ha
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-6.2-astra&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=openai%2Fgpt-6.2-astra&input=1000&output=200)
+
 For uncached text, the input length selects one rate for the entire request.
-[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-6.2-astra)
 
 | Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
 |---:|---:|---:|

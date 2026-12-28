@@ -10,6 +10,8 @@ Qwen3.8 Omni Flash is Alibaba's omni-modal reasoning model in the Qwen3.8 family
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.8-omni-flash&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.8-omni-flash&input=1000&output=200)
+
 - Input **$0.15** / output **$0.47** per 1M tokens (USD)
 - cache read multiplier: 0.1067
 - cache write multiplier: 1

@@ -10,6 +10,8 @@ DeepSeek-V3.2 is DeepSeek's open-weight, reasoning-first model released in Decem
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=deepseek%2Fdeepseek-v3.2&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=deepseek%2Fdeepseek-v3.2&input=1000&output=200)
+
 - Input **$0.252** / output **$0.378** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

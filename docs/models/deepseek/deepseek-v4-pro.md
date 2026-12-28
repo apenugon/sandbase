@@ -10,6 +10,8 @@ DeepSeek V4 Pro is the large tier of DeepSeek's V4 family, a 1.6T-parameter mixt
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=deepseek%2Fdeepseek-v4-pro&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=deepseek%2Fdeepseek-v4-pro&input=1000&output=200)
+
 - Input **$1.32** / output **$3.96** per 1M tokens (USD)
 - cache read multiplier: 0.0333
 

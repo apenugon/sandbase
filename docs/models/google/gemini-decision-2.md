@@ -10,6 +10,8 @@ Gemini Decision 2 is Google's latest decision model for the Gemini Decisions API
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-decision-2&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-decision-2&input=1000&output=200)
+
 - Input **$0.1** / output **$0** per 1M tokens (USD)
 
 ## Call it

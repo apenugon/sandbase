@@ -10,6 +10,8 @@ Nano Banana Pro (Gemini 3 Pro Image) is the Pro-tier image generation and editin
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-3-pro-image&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-3-pro-image&input=1000&output=200)
+
 - Input **$2** / output **$12** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

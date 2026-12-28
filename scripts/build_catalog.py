@@ -939,8 +939,8 @@ def render_md(rec: dict, platform: str) -> str:
         f"[Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model={quote(n, safe='')}#inspect)", "",
     ]
     summary = price_line(rec["pricing"])
-    tiers = catalog_price(rec).get("text_tiers")
-    if tiers:
+    tiers = model_text_rates(rec)
+    if len(tiers) > 1:
         summary = "Base tier · " + summary + " · see input thresholds below"
     if summary:
         lines += [f"**Price:** {summary} · **Modes:** {', '.join(rec.get('modes') or ['sync'])}", ""]
@@ -955,8 +955,11 @@ def render_md(rec: dict, platform: str) -> str:
     elif m == "per_token":
         t = p["per_million_tokens"]
         if tiers:
-            lines += ["For uncached text, the input length selects one rate for the entire request.",
-                      f"[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model={quote(n, safe='')})", "",
+            query = f"?model={quote(n, safe='')}&input=1000&output=200"
+            lines += [f"[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/{query}) · "
+                      f"[估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/{query})", ""]
+        if len(tiers) > 1:
+            lines += ["For uncached text, the input length selects one rate for the entire request.", "",
                       "| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |",
                       "|---:|---:|---:|", *(f"| {start:,} | {inp} | {out} |" for start, inp, out in tiers), ""]
         else:
@@ -1347,23 +1350,27 @@ def text_rates(price):
     return [[0, *base], *reversed(tiers)]
 
 
+def model_text_rates(record):
+    if record["type"] != "llm" or record.get("status") == "coming_soon":
+        return []
+    return text_rates(record["pricing"])
+
+
 def catalog_price(record):
     summary = price_summary(record["pricing"])
-    if record["type"] == "llm" and record.get("status") != "coming_soon":
-        tiers = text_rates(record["pricing"])
-        if len(tiers) > 1:
-            summary["text_tiers"] = tiers
+    tiers = model_text_rates(record)
+    if len(tiers) > 1:
+        summary["text_tiers"] = tiers
     return summary
 
 
 def write_text_prices(records, generated_at):
     models = {}
     for name, row in sorted(records.items()):
-        if row["type"] != "llm" or row.get("status") == "coming_soon":
-            continue
-        tiers = text_rates(row["pricing"])
+        tiers = model_text_rates(row)
         if tiers:
-            models[name] = {"tiers": tiers, "context": row.get("context_length")}
+            models[name] = {"tiers": tiers, "context": row.get("context_length"),
+                            "doc": f"docs/models/{model_file_stem(name)}.md"}
     data = {"generated_at": generated_at, "models": models}
     (OUT / "catalog/text-prices.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 

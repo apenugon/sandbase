@@ -10,6 +10,8 @@ Qwen4 35B A3B is the first open-weight model of Alibaba's Qwen4 generation, rele
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen4-35b-a3b&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen4-35b-a3b&input=1000&output=200)
+
 - Input **$0.06** / output **$0.36** per 1M tokens (USD)
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25

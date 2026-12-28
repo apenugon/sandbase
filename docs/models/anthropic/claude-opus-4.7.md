@@ -12,6 +12,8 @@ Beyond coding, Opus 4.7 brings improved knowledge work capabilities - from draft
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-opus-4.7&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=anthropic%2Fclaude-opus-4.7&input=1000&output=200)
+
 - Input **$5** / output **$25** per 1M tokens (USD)
 - cache read multiplier: 0.1
 - cache write multiplier: 1.25

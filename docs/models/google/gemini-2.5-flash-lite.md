@@ -10,6 +10,8 @@ Gemini 2.5 Flash-Lite is the lightweight tier of Google's Gemini 2.5 family, rel
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-2.5-flash-lite&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-2.5-flash-lite&input=1000&output=200)
+
 - Input **$0.1** / output **$0.4** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

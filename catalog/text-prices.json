@@ -9,7 +9,8 @@
      0.64
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/alibaba/qwen3-32b.md"
   },
   "alibaba/qwen3-vl-235b-a22b-instruct": {
    "tiers": [
@@ -19,7 +20,8 @@
      1.6
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/alibaba/qwen3-vl-235b-a22b-instruct.md"
   },
   "alibaba/qwen3-vl-30b-a3b-instruct": {
    "tiers": [
@@ -29,7 +31,8 @@
      0.52
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/alibaba/qwen3-vl-30b-a3b-instruct.md"
   },
   "alibaba/qwen3.5-35b-a3b": {
    "tiers": [
@@ -39,7 +42,8 @@
      2
     ]
    ],
-   "context": 262144
+   "context": 262144,
+   "doc": "docs/models/alibaba/qwen3.5-35b-a3b.md"
   },
   "alibaba/qwen3.6-27b": {
    "tiers": [
@@ -49,7 +53,8 @@
      3.6
     ]
    ],
-   "context": 262144
+   "context": 262144,
+   "doc": "docs/models/alibaba/qwen3.6-27b.md"
   },
   "alibaba/qwen3.6-plus": {
    "tiers": [
@@ -64,7 +69,8 @@
      6
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.6-plus.md"
   },
   "alibaba/qwen3.7-flash": {
    "tiers": [
@@ -84,7 +90,8 @@
      0.8
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.7-flash.md"
   },
   "alibaba/qwen3.7-max": {
    "tiers": [
@@ -94,7 +101,8 @@
      7.5
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.7-max.md"
   },
   "alibaba/qwen3.7-plus": {
    "tiers": [
@@ -109,7 +117,8 @@
      4.8
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.7-plus.md"
   },
   "alibaba/qwen3.8-2.4t-a95b": {
    "tiers": [
@@ -119,7 +128,8 @@
      6
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.8-2.4t-a95b.md"
   },
   "alibaba/qwen3.8-27b": {
    "tiers": [
@@ -129,7 +139,8 @@
      3
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.8-27b.md"
   },
   "alibaba/qwen3.8-max": {
    "tiers": [
@@ -139,7 +150,8 @@
      6
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.8-max.md"
   },
   "alibaba/qwen3.8-max-0902": {
    "tiers": [
@@ -149,7 +161,8 @@
      6
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.8-max-0902.md"
   },
   "alibaba/qwen3.8-max-prime": {
    "tiers": [
@@ -159,7 +172,8 @@
      12
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.8-max-prime.md"
   },
   "alibaba/qwen3.8-omni-flash": {
    "tiers": [
@@ -169,7 +183,8 @@
      0.47
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen3.8-omni-flash.md"
   },
   "alibaba/qwen4-35b-a3b": {
    "tiers": [
@@ -179,7 +194,8 @@
      0.36
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen4-35b-a3b.md"
   },
   "alibaba/qwen4-max": {
    "tiers": [
@@ -189,7 +205,8 @@
      4.5
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/alibaba/qwen4-max.md"
   },
   "anthropic/claude-fable-5": {
    "tiers": [
@@ -199,7 +216,8 @@
      50
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-fable-5.md"
   },
   "anthropic/claude-fable-5.1": {
    "tiers": [
@@ -209,7 +227,8 @@
      50
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-fable-5.1.md"
   },
   "anthropic/claude-fable-5.2": {
    "tiers": [
@@ -219,7 +238,8 @@
      40
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-fable-5.2.md"
   },
   "anthropic/claude-haiku-4.5": {
    "tiers": [
@@ -229,7 +249,8 @@
      5
     ]
    ],
-   "context": 200000
+   "context": 200000,
+   "doc": "docs/models/anthropic/claude-haiku-4.5.md"
   },
   "anthropic/claude-haiku-5.5": {
    "tiers": [
@@ -244,7 +265,8 @@
      2.5
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-haiku-5.5.md"
   },
   "anthropic/claude-opus-4.5": {
    "tiers": [
@@ -254,7 +276,8 @@
      25
     ]
    ],
-   "context": 200000
+   "context": 200000,
+   "doc": "docs/models/anthropic/claude-opus-4.5.md"
   },
   "anthropic/claude-opus-4.6": {
    "tiers": [
@@ -264,7 +287,8 @@
      25
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-opus-4.6.md"
   },
   "anthropic/claude-opus-4.7": {
    "tiers": [
@@ -274,7 +298,8 @@
      25
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-opus-4.7.md"
   },
   "anthropic/claude-opus-4.8": {
    "tiers": [
@@ -284,7 +309,8 @@
      25
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-opus-4.8.md"
   },
   "anthropic/claude-opus-5": {
    "tiers": [
@@ -294,7 +320,8 @@
      25
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-opus-5.md"
   },
   "anthropic/claude-opus-5.5": {
    "tiers": [
@@ -304,7 +331,8 @@
      20
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-opus-5.5.md"
   },
   "anthropic/claude-opus-5.6": {
    "tiers": [
@@ -314,7 +342,8 @@
      20
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-opus-5.6.md"
   },
   "anthropic/claude-sonnet-4.5": {
    "tiers": [
@@ -324,7 +353,8 @@
      15
     ]
    ],
-   "context": 200000
+   "context": 200000,
+   "doc": "docs/models/anthropic/claude-sonnet-4.5.md"
   },
   "anthropic/claude-sonnet-4.6": {
    "tiers": [
@@ -334,7 +364,8 @@
      15
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-sonnet-4.6.md"
   },
   "anthropic/claude-sonnet-5": {
    "tiers": [
@@ -344,7 +375,8 @@
      10
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-sonnet-5.md"
   },
   "anthropic/claude-sonnet-5.5": {
    "tiers": [
@@ -354,7 +386,8 @@
      10
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-sonnet-5.5.md"
   },
   "anthropic/claude-sonnet-5.6": {
    "tiers": [
@@ -364,7 +397,8 @@
      10
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/anthropic/claude-sonnet-5.6.md"
   },
   "bytedance/seed-2.1-pro": {
    "tiers": [
@@ -374,7 +408,8 @@
      4.451039
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/bytedance/seed-2.1-pro.md"
   },
   "deepseek/deepseek-chat": {
    "tiers": [
@@ -384,7 +419,8 @@
      1.2
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-chat.md"
   },
   "deepseek/deepseek-v3.2": {
    "tiers": [
@@ -394,7 +430,8 @@
      0.378
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/deepseek/deepseek-v3.2.md"
   },
   "deepseek/deepseek-v4-flash": {
    "tiers": [
@@ -404,7 +441,8 @@
      1.2
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4-flash.md"
   },
   "deepseek/deepseek-v4-flash-0731": {
    "tiers": [
@@ -414,7 +452,8 @@
      1.2
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4-flash-0731.md"
   },
   "deepseek/deepseek-v4-flash-vision-exp": {
    "tiers": [
@@ -424,7 +463,8 @@
      1.2
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4-flash-vision-exp.md"
   },
   "deepseek/deepseek-v4-pro": {
    "tiers": [
@@ -434,7 +474,8 @@
      3.96
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4-pro.md"
   },
   "deepseek/deepseek-v4-pro-0813": {
    "tiers": [
@@ -444,7 +485,8 @@
      3.96
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4-pro-0813.md"
   },
   "deepseek/deepseek-v4.1-flash": {
    "tiers": [
@@ -454,7 +496,8 @@
      1.2
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4.1-flash.md"
   },
   "deepseek/deepseek-v4.1-flash-1214": {
    "tiers": [
@@ -464,7 +507,8 @@
      1.2
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4.1-flash-1214.md"
   },
   "deepseek/deepseek-v4.1-flash-1214:free": {
    "tiers": [
@@ -474,7 +518,8 @@
      0
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4.1-flash-1214~3Afree.md"
   },
   "deepseek/deepseek-v4.1-flash-economy": {
    "tiers": [
@@ -484,7 +529,8 @@
      1.2
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4.1-flash-economy.md"
   },
   "deepseek/deepseek-v4.1-flash:free": {
    "tiers": [
@@ -494,7 +540,8 @@
      0
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4.1-flash~3Afree.md"
   },
   "google/gemini-2.5-flash-lite": {
    "tiers": [
@@ -504,7 +551,8 @@
      0.4
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-2.5-flash-lite.md"
   },
   "google/gemini-3-flash-preview": {
    "tiers": [
@@ -514,7 +562,8 @@
      3
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3-flash-preview.md"
   },
   "google/gemini-3-pro-image": {
    "tiers": [
@@ -524,7 +573,8 @@
      12
     ]
    ],
-   "context": 65536
+   "context": 65536,
+   "doc": "docs/models/google/gemini-3-pro-image.md"
   },
   "google/gemini-3.1-flash-image": {
    "tiers": [
@@ -534,7 +584,8 @@
      3
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/google/gemini-3.1-flash-image.md"
   },
   "google/gemini-3.1-flash-lite": {
    "tiers": [
@@ -544,7 +595,8 @@
      1.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.1-flash-lite.md"
   },
   "google/gemini-3.1-flash-lite-preview": {
    "tiers": [
@@ -554,7 +606,8 @@
      1.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.1-flash-lite-preview.md"
   },
   "google/gemini-3.1-pro-preview": {
    "tiers": [
@@ -569,7 +622,8 @@
      18
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.1-pro-preview.md"
   },
   "google/gemini-3.1-pro-preview-customtools": {
    "tiers": [
@@ -584,7 +638,8 @@
      18
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.1-pro-preview-customtools.md"
   },
   "google/gemini-3.5-flash": {
    "tiers": [
@@ -594,7 +649,8 @@
      9
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.5-flash.md"
   },
   "google/gemini-3.5-flash-lite": {
    "tiers": [
@@ -604,7 +660,8 @@
      2.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.5-flash-lite.md"
   },
   "google/gemini-3.6-flash": {
    "tiers": [
@@ -614,7 +671,8 @@
      7.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.6-flash.md"
   },
   "google/gemini-3.7-flash": {
    "tiers": [
@@ -624,7 +682,8 @@
      7.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.7-flash.md"
   },
   "google/gemini-3.8-flash": {
    "tiers": [
@@ -634,7 +693,8 @@
      7.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-3.8-flash.md"
   },
   "google/gemini-4-argon": {
    "tiers": [
@@ -644,7 +704,8 @@
      20
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-4-argon.md"
   },
   "google/gemini-4-carbon": {
    "tiers": [
@@ -654,7 +715,8 @@
      20
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-4-carbon.md"
   },
   "google/gemini-4-hydrogen": {
    "tiers": [
@@ -664,7 +726,8 @@
      7.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-4-hydrogen.md"
   },
   "google/gemini-4-neon": {
    "tiers": [
@@ -674,7 +737,8 @@
      15
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-4-neon.md"
   },
   "google/gemini-decision-1": {
    "tiers": [
@@ -684,7 +748,8 @@
      0
     ]
    ],
-   "context": 262144
+   "context": 262144,
+   "doc": "docs/models/google/gemini-decision-1.md"
   },
   "google/gemini-decision-2": {
    "tiers": [
@@ -694,7 +759,8 @@
      0
     ]
    ],
-   "context": 262144
+   "context": 262144,
+   "doc": "docs/models/google/gemini-decision-2.md"
   },
   "google/gemini-helium": {
    "tiers": [
@@ -704,7 +770,8 @@
      7.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/google/gemini-helium.md"
   },
   "google/gemini-nano-banana-2.1": {
    "tiers": [
@@ -714,7 +781,8 @@
      7.5
     ]
    ],
-   "context": 65536
+   "context": 65536,
+   "doc": "docs/models/google/gemini-nano-banana-2.1.md"
   },
   "google/gemini-nano-banana-3": {
    "tiers": [
@@ -724,7 +792,8 @@
      7.5
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/google/gemini-nano-banana-3.md"
   },
   "google/gemini-omni-1.2-flash": {
    "tiers": [
@@ -734,7 +803,8 @@
      9
     ]
    ],
-   "context": null
+   "context": null,
+   "doc": "docs/models/google/gemini-omni-1.2-flash.md"
   },
   "google/gemma-4-26b-a4b-it": {
    "tiers": [
@@ -744,7 +814,8 @@
      0.6
     ]
    ],
-   "context": 262144
+   "context": 262144,
+   "doc": "docs/models/google/gemma-4-26b-a4b-it.md"
   },
   "meta/llama-3.3-70b-instruct": {
    "tiers": [
@@ -754,7 +825,8 @@
      0.32
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/meta/llama-3.3-70b-instruct.md"
   },
   "meta/llama-guard-4-12b": {
    "tiers": [
@@ -764,7 +836,8 @@
      0.18
     ]
    ],
-   "context": 163840
+   "context": 163840,
+   "doc": "docs/models/meta/llama-guard-4-12b.md"
   },
   "minimax/minimax-m2.5": {
    "tiers": [
@@ -774,7 +847,8 @@
      1.2
     ]
    ],
-   "context": 204800
+   "context": 204800,
+   "doc": "docs/models/minimax/minimax-m2.5.md"
   },
   "minimax/minimax-m2.7": {
    "tiers": [
@@ -784,7 +858,8 @@
      1.2
     ]
    ],
-   "context": 204800
+   "context": 204800,
+   "doc": "docs/models/minimax/minimax-m2.7.md"
   },
   "minimax/minimax-m3": {
    "tiers": [
@@ -799,7 +874,8 @@
      4.8
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/minimax/minimax-m3.md"
   },
   "minimax/minimax-m3.1-flash": {
    "tiers": [
@@ -809,7 +885,8 @@
      0.6
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/minimax/minimax-m3.1-flash.md"
   },
   "minimax/minimax-m4": {
    "tiers": [
@@ -819,7 +896,8 @@
      3.1
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/minimax/minimax-m4.md"
   },
   "moonshotai/kimi-k2.5": {
    "tiers": [
@@ -829,7 +907,8 @@
      3
     ]
    ],
-   "context": 262144
+   "context": 262144,
+   "doc": "docs/models/moonshotai/kimi-k2.5.md"
   },
   "moonshotai/kimi-k2.6": {
    "tiers": [
@@ -839,7 +918,8 @@
      4
     ]
    ],
-   "context": 262144
+   "context": 262144,
+   "doc": "docs/models/moonshotai/kimi-k2.6.md"
   },
   "moonshotai/kimi-k3": {
    "tiers": [
@@ -849,7 +929,8 @@
      15
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/moonshotai/kimi-k3.md"
   },
   "moonshotai/kimi-k3.1-pro": {
    "tiers": [
@@ -859,7 +940,8 @@
      10
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/moonshotai/kimi-k3.1-pro.md"
   },
   "moonshotai/kimi-k3.2-flash": {
    "tiers": [
@@ -869,7 +951,8 @@
      1.2
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/moonshotai/kimi-k3.2-flash.md"
   },
   "openai/gpt-4.1": {
    "tiers": [
@@ -879,7 +962,8 @@
      8
     ]
    ],
-   "context": 1047576
+   "context": 1047576,
+   "doc": "docs/models/openai/gpt-4.1.md"
   },
   "openai/gpt-4.1-mini": {
    "tiers": [
@@ -889,7 +973,8 @@
      1.6
     ]
    ],
-   "context": 1047576
+   "context": 1047576,
+   "doc": "docs/models/openai/gpt-4.1-mini.md"
   },
   "openai/gpt-4o": {
    "tiers": [
@@ -899,7 +984,8 @@
      10
     ]
    ],
-   "context": 128000
+   "context": 128000,
+   "doc": "docs/models/openai/gpt-4o.md"
   },
   "openai/gpt-4o-mini": {
    "tiers": [
@@ -909,7 +995,8 @@
      0.6
     ]
    ],
-   "context": 128000
+   "context": 128000,
+   "doc": "docs/models/openai/gpt-4o-mini.md"
   },
   "openai/gpt-5.1": {
    "tiers": [
@@ -919,7 +1006,8 @@
      10
     ]
    ],
-   "context": 400000
+   "context": 400000,
+   "doc": "docs/models/openai/gpt-5.1.md"
   },
   "openai/gpt-5.2": {
    "tiers": [
@@ -929,7 +1017,8 @@
      14
     ]
    ],
-   "context": 400000
+   "context": 400000,
+   "doc": "docs/models/openai/gpt-5.2.md"
   },
   "openai/gpt-5.4": {
    "tiers": [
@@ -944,7 +1033,8 @@
      22.5
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-5.4.md"
   },
   "openai/gpt-5.4-mini": {
    "tiers": [
@@ -954,7 +1044,8 @@
      4.5
     ]
    ],
-   "context": 400000
+   "context": 400000,
+   "doc": "docs/models/openai/gpt-5.4-mini.md"
   },
   "openai/gpt-5.5": {
    "tiers": [
@@ -969,7 +1060,8 @@
      45
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-5.5.md"
   },
   "openai/gpt-5.6-luna": {
    "tiers": [
@@ -984,7 +1076,8 @@
      1.8
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-5.6-luna.md"
   },
   "openai/gpt-5.6-sol": {
    "tiers": [
@@ -999,7 +1092,8 @@
      45
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-5.6-sol.md"
   },
   "openai/gpt-5.6-terra": {
    "tiers": [
@@ -1014,7 +1108,8 @@
      18
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-5.6-terra.md"
   },
   "openai/gpt-6-astra": {
    "tiers": [
@@ -1029,7 +1124,8 @@
      75
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6-astra.md"
   },
   "openai/gpt-6-luna": {
    "tiers": [
@@ -1044,7 +1140,8 @@
      0.75
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6-luna.md"
   },
   "openai/gpt-6-sol": {
    "tiers": [
@@ -1059,7 +1156,8 @@
      15
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6-sol.md"
   },
   "openai/gpt-6.1-sol": {
    "tiers": [
@@ -1074,7 +1172,8 @@
      15
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6.1-sol.md"
   },
   "openai/gpt-6.1-terra": {
    "tiers": [
@@ -1089,7 +1188,8 @@
      7.5
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6.1-terra.md"
   },
   "openai/gpt-6.1-terra-pro": {
    "tiers": [
@@ -1104,7 +1204,8 @@
      7.5
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6.1-terra-pro.md"
   },
   "openai/gpt-6.2-astra": {
    "tiers": [
@@ -1119,7 +1220,8 @@
      60
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6.2-astra.md"
   },
   "openai/gpt-6.2-astra-pro": {
    "tiers": [
@@ -1134,7 +1236,8 @@
      60
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6.2-astra-pro.md"
   },
   "openai/gpt-6.2-sol": {
    "tiers": [
@@ -1149,7 +1252,8 @@
      15
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6.2-sol.md"
   },
   "openai/gpt-6.2-sol-pro": {
    "tiers": [
@@ -1164,7 +1268,8 @@
      15
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6.2-sol-pro.md"
   },
   "openai/gpt-6.3-astra": {
    "tiers": [
@@ -1179,7 +1284,8 @@
      60
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/openai/gpt-6.3-astra.md"
   },
   "openai/gpt-oss-120b": {
    "tiers": [
@@ -1189,7 +1295,8 @@
      0.18
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/openai/gpt-oss-120b.md"
   },
   "stepfun/step-5": {
    "tiers": [
@@ -1199,7 +1306,8 @@
      2.7
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/stepfun/step-5.md"
   },
   "stepfun/step-5-preview": {
    "tiers": [
@@ -1209,7 +1317,8 @@
      2.7
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/stepfun/step-5-preview.md"
   },
   "tencent/hy4": {
    "tiers": [
@@ -1219,7 +1328,8 @@
      2.501
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/tencent/hy4.md"
   },
   "tencent/hy4-flash": {
    "tiers": [
@@ -1229,7 +1339,8 @@
      0.281
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/tencent/hy4-flash.md"
   },
   "tencent/hy4-preview": {
    "tiers": [
@@ -1239,7 +1350,8 @@
      2.501
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/tencent/hy4-preview.md"
   },
   "tencent/hy4.1-flash": {
    "tiers": [
@@ -1249,7 +1361,8 @@
      0.281
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/tencent/hy4.1-flash.md"
   },
   "typesafe/jev-1.13": {
    "tiers": [
@@ -1259,7 +1372,8 @@
      0
     ]
    ],
-   "context": 32000
+   "context": 32000,
+   "doc": "docs/models/typesafe/jev-1.13.md"
   },
   "typesafe/jev-1.14": {
    "tiers": [
@@ -1269,7 +1383,8 @@
      0
     ]
    ],
-   "context": 32000
+   "context": 32000,
+   "doc": "docs/models/typesafe/jev-1.14.md"
   },
   "typesafe/jev-1.16": {
    "tiers": [
@@ -1279,7 +1394,8 @@
      0
     ]
    ],
-   "context": 32000
+   "context": 32000,
+   "doc": "docs/models/typesafe/jev-1.16.md"
   },
   "x-ai/grok-4.3": {
    "tiers": [
@@ -1294,7 +1410,8 @@
      5
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/x-ai/grok-4.3.md"
   },
   "x-ai/grok-4.5": {
    "tiers": [
@@ -1309,7 +1426,8 @@
      12
     ]
    ],
-   "context": 500000
+   "context": 500000,
+   "doc": "docs/models/x-ai/grok-4.5.md"
   },
   "x-ai/grok-4.6": {
    "tiers": [
@@ -1324,7 +1442,8 @@
      12
     ]
    ],
-   "context": 500000
+   "context": 500000,
+   "doc": "docs/models/x-ai/grok-4.6.md"
   },
   "x-ai/grok-4.7": {
    "tiers": [
@@ -1339,7 +1458,8 @@
      12
     ]
    ],
-   "context": 500000
+   "context": 500000,
+   "doc": "docs/models/x-ai/grok-4.7.md"
   },
   "xiaomi/mimo-v2.6-flash": {
    "tiers": [
@@ -1349,7 +1469,8 @@
      0.28
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/xiaomi/mimo-v2.6-flash.md"
   },
   "xiaomi/mimo-v2.6-pro": {
    "tiers": [
@@ -1359,7 +1480,8 @@
      0.87
     ]
    ],
-   "context": 1050000
+   "context": 1050000,
+   "doc": "docs/models/xiaomi/mimo-v2.6-pro.md"
   },
   "z-ai/glm-4.5-air": {
    "tiers": [
@@ -1369,7 +1491,8 @@
      1.1
     ]
    ],
-   "context": 131072
+   "context": 131072,
+   "doc": "docs/models/z-ai/glm-4.5-air.md"
   },
   "z-ai/glm-5.2": {
    "tiers": [
@@ -1379,7 +1502,8 @@
      4.4
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/z-ai/glm-5.2.md"
   },
   "z-ai/glm-5.3": {
    "tiers": [
@@ -1389,7 +1513,8 @@
      4.4
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/z-ai/glm-5.3.md"
   },
   "z-ai/glm-5.3-flash": {
    "tiers": [
@@ -1399,7 +1524,8 @@
      0.5
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/z-ai/glm-5.3-flash.md"
   },
   "z-ai/glm-5.3-flashx": {
    "tiers": [
@@ -1409,7 +1535,8 @@
      1.25
     ]
    ],
-   "context": 1048576
+   "context": 1048576,
+   "doc": "docs/models/z-ai/glm-5.3-flashx.md"
   },
   "z-ai/glm-5.4": {
    "tiers": [
@@ -1419,7 +1546,8 @@
      4.4
     ]
    ],
-   "context": 1000000
+   "context": 1000000,
+   "doc": "docs/models/z-ai/glm-5.4.md"
   }
  }
 }

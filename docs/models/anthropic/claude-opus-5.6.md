@@ -10,6 +10,8 @@ Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, a
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-opus-5.6&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=anthropic%2Fclaude-opus-5.6&input=1000&output=200)
+
 - Input **$4** / output **$20** per 1M tokens (USD)
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25

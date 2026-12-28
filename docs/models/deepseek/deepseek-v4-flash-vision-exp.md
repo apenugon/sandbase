@@ -10,6 +10,8 @@ DeepSeek V4 Flash Vision Exp is an experimental multimodal understanding model t
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=deepseek%2Fdeepseek-v4-flash-vision-exp&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=deepseek%2Fdeepseek-v4-flash-vision-exp&input=1000&output=200)
+
 - Input **$0.3** / output **$1.2** per 1M tokens (USD)
 - cache read multiplier: 0.02
 

@@ -10,6 +10,8 @@ GLM-5.3 is Z.ai's flagship text model for complex software engineering and long-
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=z-ai%2Fglm-5.3&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=z-ai%2Fglm-5.3&input=1000&output=200)
+
 - Input **$1.4** / output **$4.4** per 1M tokens (USD)
 - cache read multiplier: 0.1857
 

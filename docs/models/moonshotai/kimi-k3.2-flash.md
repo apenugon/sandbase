@@ -10,6 +10,8 @@ Kimi K3.2 Flash is Moonshot AI's first Flash-tier model, a fast and low-cost mul
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=moonshotai%2Fkimi-k3.2-flash&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=moonshotai%2Fkimi-k3.2-flash&input=1000&output=200)
+
 - Input **$0.3** / output **$1.2** per 1M tokens (USD)
 - cache read multiplier: 0.02
 - cache write multiplier: 1

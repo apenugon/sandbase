@@ -10,6 +10,8 @@ GPT-5.1 is OpenAI's GPT-5 series flagship released in November 2025 for coding a
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-5.1&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=openai%2Fgpt-5.1&input=1000&output=200)
+
 - Input **$1.25** / output **$10** per 1M tokens (USD)
 - cache read multiplier: 0.1
 

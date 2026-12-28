@@ -10,6 +10,8 @@ Qwen4 Max is the flagship of Alibaba's Qwen 4 generation, released in November 2
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen4-max&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen4-max&input=1000&output=200)
+
 - Input **$1.5** / output **$4.5** per 1M tokens (USD)
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25

@@ -10,6 +10,8 @@ MiMo-V2.6-Pro is the flagship of Xiaomi's open-source MiMo-V2.6 series, a trilli
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=xiaomi%2Fmimo-v2.6-pro&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=xiaomi%2Fmimo-v2.6-pro&input=1000&output=200)
+
 - Input **$0.435** / output **$0.87** per 1M tokens (USD)
 - cache read multiplier: 0.0083
 

@@ -10,6 +10,8 @@ Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from G
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemma-4-26b-a4b-it&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemma-4-26b-a4b-it&input=1000&output=200)
+
 - Input **$0.15** / output **$0.6** per 1M tokens (USD)
 
 ## Call it

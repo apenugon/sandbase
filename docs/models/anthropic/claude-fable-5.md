@@ -12,6 +12,8 @@ It is particularly strong at end-to-end work that would otherwise take a person 
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-fable-5&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=anthropic%2Fclaude-fable-5&input=1000&output=200)
+
 - Input **$10** / output **$50** per 1M tokens (USD)
 - cache read multiplier: 0.1
 - cache write multiplier: 1.25

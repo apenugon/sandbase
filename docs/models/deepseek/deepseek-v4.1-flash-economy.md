@@ -10,6 +10,8 @@ DeepSeek V4.1 Flash Economy is a lower-cost service tier of the October 17, 2026
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=deepseek%2Fdeepseek-v4.1-flash-economy&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=deepseek%2Fdeepseek-v4.1-flash-economy&input=1000&output=200)
+
 - Input **$0.3** / output **$1.2** per 1M tokens (USD)
 - cache read multiplier: 0.02
 

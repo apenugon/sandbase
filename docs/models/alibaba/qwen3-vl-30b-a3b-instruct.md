@@ -10,6 +10,8 @@ Qwen3-VL 30B A3B Instruct is the mid-size Mixture-of-Experts, non-thinking editi
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3-vl-30b-a3b-instruct&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3-vl-30b-a3b-instruct&input=1000&output=200)
+
 - Input **$0.13** / output **$0.52** per 1M tokens (USD)
 
 ## Call it

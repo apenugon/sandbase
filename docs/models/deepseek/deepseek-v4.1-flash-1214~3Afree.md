@@ -10,6 +10,8 @@ DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Fl
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=deepseek%2Fdeepseek-v4.1-flash-1214%3Afree&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=deepseek%2Fdeepseek-v4.1-flash-1214%3Afree&input=1000&output=200)
+
 - Input **$0** / output **$0** per 1M tokens (USD)
 
 ## Call it

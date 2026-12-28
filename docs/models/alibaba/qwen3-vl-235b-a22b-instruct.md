@@ -10,6 +10,8 @@ Qwen3-VL 235B A22B Instruct is the largest Mixture-of-Experts model in Alibaba's
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3-vl-235b-a22b-instruct&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3-vl-235b-a22b-instruct&input=1000&output=200)
+
 - Input **$0.4** / output **$1.6** per 1M tokens (USD)
 - cache read multiplier: 1
 

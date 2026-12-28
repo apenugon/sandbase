@@ -10,6 +10,8 @@ MiniMax-M2.7 is a MiniMax M2-series language model that MiniMax describes as its
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=minimax%2Fminimax-m2.7&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=minimax%2Fminimax-m2.7&input=1000&output=200)
+
 - Input **$0.3** / output **$1.2** per 1M tokens (USD)
 - cache read multiplier: 0.2
 

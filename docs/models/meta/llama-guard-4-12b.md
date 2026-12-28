@@ -10,6 +10,8 @@ Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=meta%2Fllama-guard-4-12b&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=meta%2Fllama-guard-4-12b&input=1000&output=200)
+
 - Input **$0.18** / output **$0.18** per 1M tokens (USD)
 
 ## Call it

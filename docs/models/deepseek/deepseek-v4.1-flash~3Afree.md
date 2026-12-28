@@ -10,6 +10,8 @@ DeepSeek V4.1 Flash is the smallest model in DeepSeek's V4.1 architecture family
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=deepseek%2Fdeepseek-v4.1-flash%3Afree&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=deepseek%2Fdeepseek-v4.1-flash%3Afree&input=1000&output=200)
+
 - Input **$0** / output **$0** per 1M tokens (USD)
 
 ## Call it

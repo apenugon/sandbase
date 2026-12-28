@@ -10,6 +10,8 @@ Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model, 
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=moonshotai%2Fkimi-k3.1-pro&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=moonshotai%2Fkimi-k3.1-pro&input=1000&output=200)
+
 - Input **$2** / output **$10** per 1M tokens (USD)
 - cache read multiplier: 0.1
 - cache write multiplier: 1

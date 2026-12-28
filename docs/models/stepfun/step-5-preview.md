@@ -12,6 +12,8 @@ It is designed for software engineering, long-horizon agent workflows, and profe
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=stepfun%2Fstep-5-preview&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=stepfun%2Fstep-5-preview&input=1000&output=200)
+
 - Input **$1** / output **$2.7** per 1M tokens (USD)
 - cache read multiplier: 0.05
 

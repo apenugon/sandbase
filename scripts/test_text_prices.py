@@ -3,6 +3,7 @@ import runpy
 import subprocess
 import sys
 import unittest
+from urllib.parse import quote
 from decimal import Decimal
 
 import build_catalog as build
@@ -74,8 +75,16 @@ class TextPrices(unittest.TestCase):
             tiers = build.text_rates(record["pricing"])
             self.assertEqual(row["price"].get("text_tiers"), tiers if len(tiers) > 1 else None)
             self.assertEqual(build.catalog_price(record), row["price"])
+            doc = row["record"].replace("catalog/models/", "docs/models/").removesuffix(".json") + ".md"
+            page = (build.ROOT / doc).read_text()
             if tiers:
-                expected[row["name"]] = {"context": record.get("context_length"), "tiers": tiers}
+                expected[row["name"]] = {"context": record.get("context_length"), "tiers": tiers, "doc": doc}
+                self.assertIn("## Call it", page)
+                for lang in ("", "zh/"):
+                    link = f"https://sandbaseai.github.io/cli/{lang}text-cost/?model={quote(row['name'], safe='')}&input=1000&output=200"
+                    self.assertIn(link, page)
+            else:
+                self.assertNotIn("/text-cost/?model=", page)
         self.assertEqual(table["models"], expected)
 
     def test_tier_boundaries_and_cost(self):

@@ -10,6 +10,8 @@ GLM-4.5-Air is the lightweight member of Z.ai's GLM-4.5 family, a mixture-of-exp
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=z-ai%2Fglm-4.5-air&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=z-ai%2Fglm-4.5-air&input=1000&output=200)
+
 - Input **$0.2** / output **$1.1** per 1M tokens (USD)
 - cache read multiplier: 0.15
 

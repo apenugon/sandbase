@@ -10,6 +10,8 @@ Nano Banana 2 (Gemini 3.1 Flash Image) is Google's image generation and conversa
 
 ## Pricing
 
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-3.1-flash-image&input=1000&output=200) · [估算文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=google%2Fgemini-3.1-flash-image&input=1000&output=200)
+
 - Input **$0.5** / output **$3** per 1M tokens (USD)
 
 ## Call it
