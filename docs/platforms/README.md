@@ -1,6 +1,6 @@
 # Platforms
 
-445 platforms and model makers, each reachable with one SandBase API key.
+445 platforms and model makers in the SandBase catalog. Counts include upcoming listings.
 
 [Browse data APIs with a shared daily allowance](../browse/free-quota.md)
 
