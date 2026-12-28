@@ -372,6 +372,17 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("demo/tool", result.stdout)
         self.assertIn("0 of 2", self.invoke("--search", "推理", "--type", "api").stdout)
 
+    def test_planned_models_are_discoverable_but_not_capability_matches(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0].update(type="llm", tags=["vision"], status="coming_soon")
+        data["models"][1].update(type="llm", tags=["vision", "coming-soon"])
+        path.write_text(json.dumps(data))
+        for query in ("视觉", "vision models"):
+            self.assertIn("0 of 2", self.invoke("--search", query).stdout)
+        for name in ("demo/tool", "exa/search"):
+            self.assertIn("Coming soon", self.invoke("--search", name).stdout)
+
     def test_free_suffix_excludes_paid_lookalikes(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

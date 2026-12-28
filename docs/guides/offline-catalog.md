@@ -2,7 +2,7 @@
 
 [简体中文](offline-catalog.zh-CN.md)
 
-To find [vision models with tool calling](https://sandbaseai.github.io/cli/catalog/#filters=q=vision+models+tool+calling), run `python3 examples/python/import_catalog.py --search "vision models tool calling" --limit 5` from the repository root. Each model must have both capability tags. You can also search for `reasoning models`, `structured output`, or `audio input models`. Use [free reasoning models](https://sandbaseai.github.io/cli/catalog/#filters=q=free+reasoning+models) to restrict results to IDs ending in `:free`. Check live eligibility before calling a model.
+To find [vision models with tool calling](https://sandbaseai.github.io/cli/catalog/#filters=q=vision+models+tool+calling), run `python3 examples/python/import_catalog.py --search "vision models tool calling" --limit 5` from the repository root. Each model must have both capability tags. These filters exclude upcoming models. Search by exact ID to check a planned listing. You can also search for `reasoning models`, `structured output`, or `audio input models`. Use [free reasoning models](https://sandbaseai.github.io/cli/catalog/#filters=q=free+reasoning+models) to restrict results to IDs ending in `:free`. Check live eligibility before calling a model.
 
 From the repository root, inspect a web search API without a key or network access.
 

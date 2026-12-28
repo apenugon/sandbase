@@ -4,7 +4,7 @@
 
 想知道网页搜索需要哪些参数？如果只看一个例子，可以直接打开 [Exa Search 的 JSON 记录](../../catalog/models/exa/search.json)。要搜索整个目录，请先下载并解压[仓库压缩包](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip)，或使用已有的 Git 工作区。
 
-按能力选模型时，可以搜索 `推理`、`视觉`、`函数调用`、`结构化输出` 或 `音频输入`。用空格组合条件，结果必须同时具备这些标签。例如，运行 `python3 examples/python/import_catalog.py --search "推理 视觉" --limit 5`，或在[网页目录查看同时支持推理和视觉的模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=推理+视觉)。
+按能力选模型时，可以搜索 `推理`、`视觉`、`函数调用`、`结构化输出` 或 `音频输入`。用空格组合条件，结果必须同时具备这些标签，并排除待上线模型。要查看待上线模型，请搜索其完整 ID。例如，运行 `python3 examples/python/import_catalog.py --search "推理 视觉" --limit 5`，或在[网页目录查看同时支持推理和视觉的模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=推理+视觉)。
 
 搜索[免费大模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=免费大模型)时，运行 `python3 examples/python/import_catalog.py --search "免费大模型"`。只显示以 `:free` 结尾的语言模型。单独搜索 `free` 也会匹配付费项目的描述。数据接口的共享额度请用 `free API` 查询。
 
