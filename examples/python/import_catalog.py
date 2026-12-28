@@ -244,6 +244,9 @@ PRICE_UNITS = ("call", "input", "output")
 
 def comparable_price(row):
     price = row.get("price") or {}
+    rates = price.get("usd_per_million_tokens") or {}
+    if row.get("type") == "embedding" and rates.get("output") == 0 and type(rates.get("input")) in (int, float):
+        return {**price, "usd_per_million_tokens": {k: v for k, v in rates.items() if k != "output"}}
     # Older media snapshots can have zero placeholder rates and paid examples.
     if (row.get("type") not in ("llm", "embedding")
             and price.get("usd_per_million_tokens") == {"input": 0, "output": 0}
@@ -504,6 +507,9 @@ def main():
         if is_upcoming(rec) or is_upcoming(model):
             print("Coming soon. Not callable in this snapshot.")
             return
+        rates = (rec.get("pricing") or {}).get("per_million_tokens") or {}
+        if rec.get("type") == "embedding" and rates.get("output") == 0 and "input" in rates:
+            print(f"Only input tokens are billed at USD {rates['input']} per million. Compare with --price-sort input.")
         if model.get("price", {}).get("text_tiers"):
             print("Uncached text, one tier for the whole request (USD per million tokens):")
             for start, incoming, outgoing in model["price"]["text_tiers"]:
@@ -706,6 +712,9 @@ def main():
             tip = "These tasks require different types. Search for one task at a time."
         elif len(required_types) > 1:
             tip = f"This task requires --type {next(iter(task_types))}. Change or remove --type."
+        elif a.price_sort and priced and all(row["type"] == "embedding" and unit_price(row, "input") is not None
+                                            for _, row in priced):
+            tip = "These embeddings are billed by input tokens. Use --price-sort input."
         elif a.price_sort and priced:
             tip = f"Remove --price-sort to see all {len(priced)} matching results without comparing prices."
         elif len(words) == 1 and "/" in words[0] and len(words[0]) <= 160:

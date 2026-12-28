@@ -785,7 +785,7 @@ TYPE_NOUN = {"llm": "LLM", "image": "image generation model", "video": "video ge
              "audio": "audio model", "embedding": "embedding model", "api": "data API"}
 
 
-def price_line(p: dict) -> str:
+def price_line(p: dict, kind: str = "") -> str:
     m = p.get("model")
     if m == "per_call":
         return f"${p['per_call']} per call" + (" (free daily quota)" if p.get("free_quota") else "")
@@ -793,6 +793,8 @@ def price_line(p: dict) -> str:
         return "free"
     if m == "per_token":
         t = p.get("per_million_tokens", {})
+        if kind == "embedding" and t.get("output") == 0:
+            return f"${t.get('input')} per 1M input tokens"
         return f"${t.get('input')} input / ${t.get('output')} output per 1M tokens"
     if m == "formula" and constant_run_price(p) is not None:
         return f"${constant_run_price(p)} per run"
@@ -926,7 +928,7 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                       "[Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)", ""]
         lines += ["| Endpoint | What it does | Price |", "|---|---|---|"]
         for r in recs:
-            price = "**Coming soon**" if planned_model(r) else md_escape(price_line(r["pricing"]))
+            price = "**Coming soon**" if planned_model(r) else md_escape(price_line(r["pricing"], r["type"]))
             lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
                          f"{price} |")
         if available:
@@ -982,7 +984,7 @@ def render_md(rec: dict, platform: str) -> str:
         f"[Browse by type](../../docs/INDEX.md#{slug(rec['type'])}) · "
         f"[Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model={quote(n, safe='')}#inspect)", "",
     ]
-    summary = price_line(rec["pricing"])
+    summary = price_line(rec["pricing"], rec["type"])
     tiers = model_text_rates(rec)
     if len(tiers) > 1:
         summary = "Base tier · " + summary + " · see input thresholds below"
@@ -1013,6 +1015,8 @@ def render_md(rec: dict, platform: str) -> str:
             lines += ["For uncached text, the input length selects one rate for the entire request.", "",
                       "| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |",
                       "|---:|---:|---:|", *(f"| {start:,} | {inp} | {out} |" for start, inp, out in tiers), ""]
+        elif rec["type"] == "embedding" and t.get("output") == 0:
+            lines.append(f"- **${t.get('input')}** per 1M input tokens (USD). Only input tokens are billed.")
         else:
             lines.append(f"- Input **${t.get('input')}** / output **${t.get('output')}** per 1M tokens (USD)")
         for k in ("reasoning", "cache_read_multiplier", "cache_write_multiplier", "cache_write_1h_multiplier"):
