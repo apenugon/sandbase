@@ -142,6 +142,22 @@ class ModelPathTests(unittest.TestCase):
 
 
 class RequiredInputsTest(unittest.TestCase):
+    def test_media_quickstarts_skip_empty_previews_and_preserve_source_examples(self):
+        from build_catalog import sample_body
+        for kind, params in [("audio", {"inputs": [{"text": "Hello", "voice": "Daniel"}]}),
+                             ("image", {"images": ["https://example.org/photo.jpg"]}),
+                             ("video", {"prompt": "Clouds"})]:
+            rec = {"type": kind, "examples": [{"input": {}}, {"input": params}]}
+            self.assertEqual(sample_body(rec), params)
+            self.assertEqual(rec["examples"][0]["input"], {})
+        rec = {"type": "audio", "name": "alibaba/qwen-3-tts/0.6b",
+               "input_schema": {"properties": {"text": {"type": "string"}}},
+               "examples": [{"input": {"prompt": "Very happy."}}]}
+        self.assertTrue(sample_body(rec)["text"])
+        self.assertEqual(rec["examples"][0]["input"], {"prompt": "Very happy."})
+        rec["examples"][0]["input"]["text"] = "Keep me"
+        self.assertEqual(sample_body(rec)["text"], "Keep me")
+
     def test_documented_alternatives_are_not_individually_required(self):
         from build_catalog import sample_body
         props = {"image_url": {"type": "string"}, "url": {"type": "string"},

@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "elevenlabs/text-to-dialogue"}'
+  -d '{"model": "elevenlabs/text-to-dialogue", "inputs": [{"text": "[confident] やっと来たか。待ちくたびれたぞ。", "voice": "Daniel"}, {"text": "[laughs] 遅れたのは道に迷ったからじゃない。お前に勝つ準備をしていたんだ。", "voice": "Jessica"}, {"text": "[serious] なら、見せてみろ。この橋を渡れるのは一人だけだ。", "voice": "Daniel"}]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('elevenlabs/text-to-dialogue', {})
+result = SandBase().run('elevenlabs/text-to-dialogue', {'inputs': [{'text': '[confident] やっと来たか。待ちくたびれたぞ。', 'voice': 'Daniel'}, {'text': '[laughs] 遅れたのは道に迷ったからじゃない。お前に勝つ準備をしていたんだ。', 'voice': 'Jessica'}, {'text': '[serious] なら、見せてみろ。この橋を渡れるのは一人だけだ。', 'voice': 'Daniel'}]})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,22 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("elevenlabs/text-to-dialogue", {});
+const result = await new SandBase().run("elevenlabs/text-to-dialogue", {
+  "inputs": [
+    {
+      "text": "[confident] やっと来たか。待ちくたびれたぞ。",
+      "voice": "Daniel"
+    },
+    {
+      "text": "[laughs] 遅れたのは道に迷ったからじゃない。お前に勝つ準備をしていたんだ。",
+      "voice": "Jessica"
+    },
+    {
+      "text": "[serious] なら、見せてみろ。この橋を渡れるのは一人だけだ。",
+      "voice": "Daniel"
+    }
+  ]
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -68,7 +83,18 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "elevenlabs/text-to-dialogue", sandbase.Params{})
+	result, err := c.Run(ctx, "elevenlabs/text-to-dialogue", sandbase.Params{
+		"inputs": []any{map[string]any{
+			"text": "[confident] やっと来たか。待ちくたびれたぞ。",
+			"voice": "Daniel",
+		}, map[string]any{
+			"text": "[laughs] 遅れたのは道に迷ったからじゃない。お前に勝つ準備をしていたんだ。",
+			"voice": "Jessica",
+		}, map[string]any{
+			"text": "[serious] なら、見せてみろ。この橋を渡れるのは一人だけだ。",
+			"voice": "Daniel",
+		}},
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

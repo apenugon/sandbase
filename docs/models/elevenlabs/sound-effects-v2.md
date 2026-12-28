@@ -31,7 +31,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "elevenlabs/sound-effects-v2"}'
+  -d '{"model": "elevenlabs/sound-effects-v2", "text": "Slow footsteps crunching on fresh snow"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -39,7 +39,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('elevenlabs/sound-effects-v2', {})
+result = SandBase().run('elevenlabs/sound-effects-v2', {'text': 'Slow footsteps crunching on fresh snow'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -48,7 +48,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("elevenlabs/sound-effects-v2", {});
+const result = await new SandBase().run("elevenlabs/sound-effects-v2", {
+  "text": "Slow footsteps crunching on fresh snow"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -74,7 +76,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "elevenlabs/sound-effects-v2", sandbase.Params{})
+	result, err := c.Run(ctx, "elevenlabs/sound-effects-v2", sandbase.Params{
+		"text": "Slow footsteps crunching on fresh snow",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}
