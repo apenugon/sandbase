@@ -52,10 +52,21 @@
 
 在仓库根目录用 Python 3.9 或更高版本运行以下命令。第一条查找 Exa 的网页搜索 API，第二条查看 exa/search 的参数与价格。两条命令都只读本地文件，无需联网，也不会产生费用。
 
+**macOS / Linux**
+
 ```sh
 python3 examples/python/import_catalog.py --search "网页搜索 exa" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
+
+**Windows PowerShell（已安装 Python 启动器）**
+
+```powershell
+py -3 examples/python/import_catalog.py --search "网页搜索 exa" --limit 3
+py -3 examples/python/import_catalog.py --show exa/search
+```
+
+搜索结果应包含 `exa/search`，详情末尾应显示 `Required inputs: query`。
 
 `--show` 会列出 ID、调用模式、接口、快照价格和参数，星号标记必填项。登录后运行 `sandbase inspect exa/search` 即可[查看实时价格](https://sandbaseai.github.io/cli/zh/#inspect)，也可以用 [Python SDK 验证密钥](sdk/python/README.md)。
 
@@ -70,6 +81,8 @@ python3 examples/python/import_catalog.py --show exa/search
 运行异步任务时，[curl 示例](examples/curl/run.sh) 会打印任务 ID。连接中断后，用 `./examples/curl/run.sh --resume RUN_ID` 查询原任务，避免重新提交和重复计费。
 
 ## 在 Bash 或 Zsh 中设置 API 密钥
+
+使用 Windows？请按 [PowerShell 密钥设置与检查指南](https://sandbaseai.github.io/cli/zh/api-key/#powershell) 操作。下方命令仅适用于 Bash 和 Zsh。
 
 先单独运行下面这行命令，再按提示粘贴[密钥](https://www.sandbase.ai/console/keys)并回车。输入时不显示字符。请在同一终端运行后续示例。
 
