@@ -1,6 +1,6 @@
-# 如何选择文生图、图生视频与提示词反推 API
+# 如何选择图片、视频、语音转写与合成模型
 
-[English](media-selection.md) · [项目首页](../../README.zh-CN.md) · [图片模型](../INDEX.md#image) · [视频模型](../INDEX.md#video)
+[English](media-selection.md) · [项目首页](../../README.zh-CN.md) · [图片模型](../INDEX.md#image) · [视频模型](../INDEX.md#video) · [音频模型](../INDEX.md#audio)
 
 先确定手头有什么、最后要拿到什么。比如商品详情页已有一张照片，想做动态展示，就从图生视频开始。若只想复用原图的构图和光线描述，可以先提取提示词。
 
@@ -10,6 +10,8 @@
 | 商品照片 | 生成短片 | [图生视频](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=图生视频) |
 | 低分辨率图片 | 放大图片 | [图片放大](../models/bytedance/seedvr/upscale/image.md) · [对比图片超分模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=图片超分) |
 | 图片或视频 | 提取文字提示词 | [图片反推](../models/sandbase/image-to-prompt.md) · [视频反推](../models/sandbase/video-to-prompt.md) |
+| 会议录音 | 生成逐字稿 | [录音转文字](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=录音转文字&type=audio) |
+| 讲稿 | 生成旁白 | [文字转语音](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=文字转语音&type=audio) |
 
 ## 在本地检查输入
 
@@ -25,6 +27,17 @@ python3 examples/python/import_catalog.py --show sandbase/video-to-prompt --json
 
 - 图片反推可提供 `image_url`（公开 HTTPS 图片），或 `image`（JPEG、PNG、WebP 的 Base64 或数据 URL，最大 1.5 MB）。
 - 视频反推可提供 `video_url`（公开 HTTPS 的 MP4、MOV 或 WebM，最大 20 MB，只读取前 60 秒）。还可以按记录说明使用 `video` 或 `frames`。
+
+## 录音转文字还是文字转语音？
+
+在仓库根目录运行以下命令，只查看参数，不会上传录音或生成语音。
+
+```sh
+python3 examples/python/import_catalog.py --show cohere/transcribe --json
+python3 examples/python/import_catalog.py --show alibaba/qwen-audio-3-tts --json
+```
+
+查看 `input_schema.required`。转写会议录音时，[Cohere Transcribe](../models/cohere/transcribe.md) 需要 `audio`，支持 MP3 和 WAV 等格式。朗读讲稿时，[Qwen Audio 3 TTS](../models/alibaba/qwen-audio-3-tts.md) 需要 `text`。两者均为异步任务。处理会议录音前请确认已获授权，不要为测试公开私人录音。
 
 ## 调用前检查
 

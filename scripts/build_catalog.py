@@ -1396,6 +1396,8 @@ def quota_directory(index: dict, model_paths: dict) -> str:
 def catalog_tutorial(kind: str, prefix: str = "") -> list[str]:
     if kind == "embedding":
         slug, en, zh = "semantic-search", "Rank documents with embeddings", "用文本向量做语义检索"
+    elif kind == "audio":
+        slug, en, zh = "media-selection", "Transcribe a recording or read text aloud", "录音转文字与文字转语音"
     elif kind in {"image", "video"}:
         slug, en, zh = "media-selection", "Choose an image or video model", "选择图片或视频模型"
     elif kind == "llm":

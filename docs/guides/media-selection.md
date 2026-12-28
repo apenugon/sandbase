@@ -1,6 +1,6 @@
-# Choose a text-to-image, image-to-video or prompt extraction API
+# Choose models for images, video, transcription and speech synthesis
 
-[简体中文](media-selection.zh-CN.md) · [Project home](../../README.md) · [Image models](../INDEX.md#image) · [Video models](../INDEX.md#video)
+[简体中文](media-selection.zh-CN.md) · [Project home](../../README.md) · [Image models](../INDEX.md#image) · [Video models](../INDEX.md#video) · [Audio models](../INDEX.md#audio)
 
 Start with the asset you have and the output you need. For example, animate a product photo with an image-to-video model. To reuse a description of the lighting or composition, extract a prompt instead.
 
@@ -10,6 +10,8 @@ Start with the asset you have and the output you need. For example, animate a pr
 | Product photo | Generate a clip | [Image to video](https://sandbaseai.github.io/cli/catalog/#filters=q=image-to-video) |
 | Small image | Increase resolution | [Image upscaling](../models/bytedance/seedvr/upscale/image.md) · [Compare image super-resolution models](https://sandbaseai.github.io/cli/catalog/#filters=q=image%20super%20resolution) |
 | Picture or clip | Extract a written prompt | [Image to prompt](../models/sandbase/image-to-prompt.md) · [Video to prompt](../models/sandbase/video-to-prompt.md) |
+| Meeting recording | Get a transcript | [Transcribe a recording](https://sandbaseai.github.io/cli/catalog/#filters=q=transcribe+recording&type=audio) |
+| Script | Create narration | [Text to speech](https://sandbaseai.github.io/cli/catalog/#filters=q=text-to-speech&type=audio) |
 
 ## Inspect inputs locally
 
@@ -25,6 +27,17 @@ Look at `input_schema.properties`. Some endpoints accept alternative fields. An 
 
 - For image prompts, supply `image_url` for a public HTTPS image or `image` for a Base64 JPEG, PNG or WebP or a data URL up to 1.5 MB.
 - For video prompts, `video_url` takes a public HTTPS MP4, MOV or WebM up to 20 MB. Only the first 60 seconds are read. See the record for the `video` and `frames` alternatives.
+
+## Transcribe a recording or read text aloud?
+
+Run these commands from the repository root to check the inputs without uploading audio or generating speech.
+
+```sh
+python3 examples/python/import_catalog.py --show cohere/transcribe --json
+python3 examples/python/import_catalog.py --show alibaba/qwen-audio-3-tts --json
+```
+
+Check `input_schema.required`. For meeting transcripts, [Cohere Transcribe](../models/cohere/transcribe.md) requires `audio` and accepts formats including MP3 and WAV. For narration, [Qwen Audio 3 TTS](../models/alibaba/qwen-audio-3-tts.md) requires `text`. Both run asynchronously. Obtain permission before processing meeting recordings and keep private audio off public links.
 
 ## Before sending a request
 
