@@ -73,3 +73,5 @@ If you saved the original diagnostic JSON as report.json, run this from the repo
 ```sh
 python3 examples/python/check_free_chat.py --support-report report.json
 ```
+
+For HTTP 402 on a zero-balance workspace, check [issue #3](https://github.com/sandbaseai/sandbase/issues/3) first. For other free model failures, use the [public report form](https://github.com/sandbaseai/sandbase/issues/new?template=free-model.yml). Keep diagnostic files private.

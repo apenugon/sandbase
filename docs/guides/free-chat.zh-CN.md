@@ -58,3 +58,5 @@ python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-
 ```sh
 python3 examples/python/check_free_chat.py --support-report report.json
 ```
+
+零余额工作区返回 HTTP 402 时，先查看[已有反馈 #3](https://github.com/sandbaseai/sandbase/issues/3)。其他免费模型故障可使用[公开反馈表](https://github.com/sandbaseai/sandbase/issues/new?template=free-model.yml)。请勿附上诊断文件。

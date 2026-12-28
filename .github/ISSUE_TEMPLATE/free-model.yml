@@ -1,0 +1,38 @@
+name: Free model availability
+description: Report a distinct issue with a model ID ending in :free.
+title: "[free model] "
+labels: ["free-model"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** For HTTP 402 on a zero-balance workspace, first check [issue #3](https://github.com/sandbaseai/sandbase/issues/3). If it matches, add new evidence there instead of opening a duplicate.
+        Use an existing failure. No top-up or new request is needed. [Extract trace details offline](https://sandbaseai.github.io/cli/free-models/#http-402) · [中文排错指南](https://sandbaseai.github.io/cli/zh/free-models/#http-402)
+        Keep keys, workspace IDs, headers, prompts, raw responses and diagnostic files private.
+  - type: input
+    id: model
+    attributes:
+      label: Exact public model ID
+      description: Include the full ID with the `:free` suffix.
+      placeholder: "provider/model:free"
+    validations:
+      required: true
+  - type: input
+    id: symptom
+    attributes:
+      label: HTTP status or symptom
+      description: Summarize the failure in your own words. Do not paste logs.
+      placeholder: "HTTP 503 during streaming"
+    validations:
+      required: true
+  - type: input
+    id: utc
+    attributes:
+      label: Failure time in UTC
+      description: Use the utc field from the original diagnostic if available.
+      placeholder: "YYYY-MM-DDTHH:MM:SS+00:00"
+  - type: input
+    id: request_id
+    attributes:
+      label: Request ID
+      description: Only the request_id value if available and safe to share. Otherwise leave blank.
