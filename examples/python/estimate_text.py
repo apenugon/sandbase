@@ -117,6 +117,7 @@ def main():
         for name in matches:
             print(name)
         return
+    usage = f"Tokens per request · input {args.input} · output {args.output}"
     if args.compare is not None:
         try:
             rows, excluded = compare(table["models"], args.input, args.output, args.compare)
@@ -125,6 +126,7 @@ def main():
         if not rows:
             parser.error("All matches exceed their context limits." if excluded else "No matching text prices.")
         print(f"Uncached text · {table['generated_at']} · {len(rows)} estimates · {excluded} over context")
+        print(usage)
         print("USD per request | model | input tier from (tokens)")
         for total, name, threshold, context in rows:
             note = " · context unknown" if not context else ""
@@ -141,8 +143,13 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     print(f"{args.model} · {table['generated_at']}")
+    print(usage)
     print(f"From {threshold} input tokens · USD per million tokens: input {incoming}, output {outgoing}")
     print(f"Estimated text cost: USD {cost:f}")
+    if not model.get("context"):
+        print("Context limit unknown. Check the model limit before sending this request.")
+    if args.model.endswith(":free"):
+        print("Verify free eligibility and usage limits before calling. This offline estimate cannot check your account.")
     print("Excludes cache, images, separate reasoning charges and account adjustments. Verify current prices.")
 
 

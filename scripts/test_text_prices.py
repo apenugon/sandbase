@@ -1,4 +1,7 @@
+import io
 import json
+from contextlib import redirect_stdout
+from unittest.mock import patch
 import runpy
 import subprocess
 import sys
@@ -23,6 +26,21 @@ class TextPrices(unittest.TestCase):
         self.assertEqual(compare(models, 102, 0)[1], 2)
         with self.assertRaises(ValueError):
             compare(models, 0, 0)
+
+    def test_offline_estimate_context(self):
+        main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
+        models = {"a/b:free": {"tiers": [[0, 0, 0]]}, "a/b": {"tiers": [[0, 1, 2]], "context": 100}}
+        data = json.dumps({"generated_at": "2026-12-28", "models": models})
+        for args in (["a/b:free"], ["a/b"], ["--compare"]):
+            output = io.StringIO()
+            with patch("pathlib.Path.read_text", return_value=data), redirect_stdout(output), patch.object(
+                sys, "argv", ["estimate_text.py", *args, "--input", "91", "--output", "0"]
+            ):
+                main()
+            result = output.getvalue().lower()
+            self.assertIn("tokens per request · input 91 · output 0", result)
+            self.assertEqual("verify free eligibility" in result, args != ["a/b"])
+            self.assertEqual("context limit unknown" in result, args == ["a/b:free"])
 
     def test_shared_links(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
