@@ -42,6 +42,22 @@ class TextPrices(unittest.TestCase):
                 self.assertIn(hint, error.getvalue())
             self.assertNotIn("private-value", error.getvalue())
 
+    def test_duplicate_options_never_produce_a_price_or_echo_filters(self):
+        script = build.ROOT / "examples/python/estimate_text.py"
+        for option, args in [
+            ("--input", ["a/b", "--input", "100000", "--output", "50", "--input=1"]),
+            ("--output", ["a/b", "--input", "100", "--output=0", "--output", "10"]),
+            ("--list", ["--list", "--list=private-filter"]),
+            ("--compare", ["--compare=private-filter", "--input", "1", "--output", "0", "--compare"]),
+        ]:
+            with self.subTest(option=option):
+                result = subprocess.run([sys.executable, str(script), *args], text=True, capture_output=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(f"Pass {option} only once", result.stderr)
+                self.assertNotIn("private-filter", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
     def test_offline_estimate_context(self):
         main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
         models = {"a/b:free": {"tiers": [[0, 0, 0]]}, "a/b": {"tiers": [[0, 1, 2]], "context": 100}}

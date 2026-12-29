@@ -80,14 +80,23 @@ def parse_link(link):
     return query["model"], None, prompt, completion, stamp
 
 
+class SingleValue(argparse.Action):
+    """Reject repeated values instead of silently changing an estimate."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            parser.error(f"Pass {option_string} only once. Remove the duplicate option.")
+        setattr(namespace, self.dest, values)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
     parser.add_argument("model", nargs="?", help="exact model ID or quoted SandBase estimate or comparison link")
-    parser.add_argument("--input", type=int, help="uncached text input tokens")
-    parser.add_argument("--output", type=int, help="text output tokens")
-    parser.add_argument("--list", nargs="?", const="", metavar="FILTER",
+    parser.add_argument("--input", action=SingleValue, type=int, help="uncached text input tokens")
+    parser.add_argument("--output", action=SingleValue, type=int, help="text output tokens")
+    parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",
                         help="list supported IDs, optionally matching part of a name (case insensitive)")
-    parser.add_argument("--compare", nargs="?", const="", metavar="FILTER",
+    parser.add_argument("--compare", action=SingleValue, nargs="?", const="", metavar="FILTER",
                         help="rank matching models by estimated USD for these token counts")
     try:
         args, unknown = parser.parse_known_args()
