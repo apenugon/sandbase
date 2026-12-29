@@ -8,6 +8,10 @@
 |---|---|---|
 | 文字描述 | 生成一张图 | [文生图](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=文生图) |
 | 商品照片 | 生成短片 | [图生视频](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=图生视频) |
+| 人物照和服装照 | 预览穿着效果 | [虚拟试衣](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=虚拟试衣) |
+| 图片和目标提示词 | 提取物体蒙版 | [图像分割](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=图像分割) |
+| 已有图片 | 改变观察角度 | [视角调整](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=视角调整) |
+| Midjourney V7 的 `prediction_id` | 向画面外扩展内容 | [扩图](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=扩图) |
 | 低分辨率图片 | 放大图片 | [图片放大](../models/bytedance/seedvr/upscale/image.md) · [对比图片超分模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=图片超分) |
 | 图片或视频 | 提取文字提示词 | [图片反推](../models/sandbase/image-to-prompt.md) · [视频反推](../models/sandbase/video-to-prompt.md) |
 | 会议录音 | 生成逐字稿 | [录音转文字](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=录音转文字&type=audio) |

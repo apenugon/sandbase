@@ -636,6 +636,18 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("demo/tool", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--search", "搜网页", "--type", "image").stdout)
 
+    def test_image_tasks_exclude_incidental_mentions(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for term, tag in [("图像分割", "segmentation"), ("虚拟试衣", "virtual-try-on"),
+                          ("视角调整", "viewpoint-change"), ("扩图", "outpaint")]:
+            data["models"][0].update(name="demo/outpaint", type="image", tags=[tag])
+            data["models"][1].update(name="demo/other", type="image", tags=[], description=tag)
+            path.write_text(json.dumps(data))
+            result = self.invoke("--search", term)
+            self.assertIn("demo/outpaint", result.stdout)
+            self.assertNotIn("demo/other", result.stdout)
+
     def test_audio_tasks_exclude_incidental_mentions(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

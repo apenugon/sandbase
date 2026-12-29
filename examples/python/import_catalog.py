@@ -188,6 +188,13 @@ TASK_ALIASES = {
     "video generation": "text-to-video",
     "generate videos": "text-to-video",
     "speech synthesis": "text-to-speech",
+    "虚拟试衣": "virtual-try-on", "虚拟换装": "virtual-try-on", "图片换装": "virtual-try-on",
+    "virtual try on": "virtual-try-on", "virtual try-on": "virtual-try-on",
+    "图片分割": "image-segmentation", "图像分割": "image-segmentation", "image segmentation": "image-segmentation",
+    "图片扩图": "image-outpaint", "扩图": "image-outpaint", "图像扩展": "image-outpaint",
+    "image outpainting": "image-outpaint", "zoom out": "image-outpaint",
+    "视角调整": "viewpoint-change", "多角度图片": "viewpoint-change", "change viewpoint": "viewpoint-change",
+    "图像编辑": "image-editing", "照片编辑": "image-editing",
     "会议转写": "speech-to-text", "会议录音转文字": "speech-to-text", "meeting transcription": "speech-to-text",
     "音频降噪": "audio-denoising", "录音降噪": "audio-denoising", "去除背景噪音": "audio-denoising",
     "audio denoising": "audio-denoising", "noise reduction": "audio-denoising",
@@ -203,9 +210,12 @@ TASK_ALIASES = {
     "music generation": "text-to-music",
 }
 
-AUDIO_TASKS = {"voice-cloning", "audio-denoising", "stem-separation", "dubbing"}
+TAGGED_TASKS = {"image-segmentation", "image-outpaint", "virtual-try-on", "viewpoint-change",
+                "voice-cloning", "audio-denoising", "stem-separation", "dubbing"}
 
-OUTPUT_TYPES = {"text-to-image": "image", "image-to-image": "image", "text-to-video": "video",
+OUTPUT_TYPES = {"virtual-try-on": "image", "image-segmentation": "image",
+                "image-outpaint": "image", "viewpoint-change": "image",
+                "text-to-image": "image", "image-to-image": "image", "text-to-video": "video",
                 "image-to-video": "video", "remove-background": "image"}
 
 TASK_TYPES = {
@@ -999,7 +1009,11 @@ def main():
                 tags.append("dubbing")
             if name.endswith("/stem-separation"):
                 tags.append("stem-separation")
-            if any(term in AUDIO_TASKS and term not in tags for term in terms):
+            if "segmentation" in tags:
+                tags.append("image-segmentation")
+            if name.endswith("/outpaint"):
+                tags.append("image-outpaint")
+            if any(term in TAGGED_TASKS and term not in tags for term in terms):
                 return None
             if "multiview-to-3d" in terms and "multiview-to-3d" not in tags:
                 return None

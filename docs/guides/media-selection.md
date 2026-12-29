@@ -8,6 +8,10 @@ Start with the asset you have and the output you need. For example, animate a pr
 |---|---|---|
 | Written description | Generate an image | [Text to image](https://sandbaseai.github.io/cli/catalog/#filters=q=text-to-image) |
 | Product photo | Generate a clip | [Image to video](https://sandbaseai.github.io/cli/catalog/#filters=q=image-to-video) |
+| Person and garment photos | Preview the fit | [Virtual try-on](https://sandbaseai.github.io/cli/catalog/#filters=q=virtual+try+on) |
+| Image and object prompt | Extract an object mask | [Image segmentation](https://sandbaseai.github.io/cli/catalog/#filters=q=image+segmentation) |
+| Existing image | Change the viewing angle | [Change viewpoint](https://sandbaseai.github.io/cli/catalog/#filters=q=change+viewpoint) |
+| Midjourney V7 `prediction_id` | Extend the scene beyond its edges | [Image outpainting](https://sandbaseai.github.io/cli/catalog/#filters=q=image+outpainting) |
 | Small image | Increase resolution | [Image upscaling](../models/bytedance/seedvr/upscale/image.md) · [Compare image super-resolution models](https://sandbaseai.github.io/cli/catalog/#filters=q=image%20super%20resolution) |
 | Picture or clip | Extract a written prompt | [Image to prompt](../models/sandbase/image-to-prompt.md) · [Video to prompt](../models/sandbase/video-to-prompt.md) |
 | Meeting recording | Get a transcript | [Transcribe a recording](https://sandbaseai.github.io/cli/catalog/#filters=q=transcribe+recording&type=audio) |
