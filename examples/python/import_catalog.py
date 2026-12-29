@@ -762,10 +762,11 @@ def main():
                 if field.get("type") == "object" and choices and all(option.get("required") for option in choices):
                     line += " · Requires one of " + " / ".join(" + ".join(option["required"]) for option in choices)
                 print(" · ".join([line, *input_limits(field)]))
-                if key in ("audio", "audio_url", "reference_audio") and isinstance(field.get("description"), str):
+                media = re.fullmatch(r"(?:first_|end_|reference_|input_)?(audio|image|video)(?:s|_urls?|_references)?", key)
+                if media and isinstance(field.get("description"), str):
                     description = " ".join(field["description"].split())
                     if description and description.isprintable():
-                        print("    Audio input:", description)
+                        print(f"    {media.group(1).title()} input:", description)
         for key, field in props.items():
             if key not in required and any(rule in field for rule in ("exclusiveMinimum", "exclusiveMaximum", "multipleOf")):
                 print(" · ".join([f"Optional {key}", input_type(field), *input_limits(field)]))
