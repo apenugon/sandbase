@@ -424,6 +424,9 @@ class CatalogSearchTest(unittest.TestCase):
                           for i, price in enumerate(prices)]
         data["count"] = len(prices)
         path.write_text(json.dumps(data))
+        self.assertIn("--show demo/1", self.invoke("--limit", "2").stderr)
+        self.assertNotIn("usd_reference", self.invoke("--limit", "1").stderr)
+        self.assertNotIn("usd_reference", self.invoke("--price-sort", "call").stderr)
         for unit, ids in [("call", [2, 0, 3]), ("input", [5, 6]), ("output", [6, 5])]:
             result = self.invoke("--price-sort", unit)
             self.assertEqual([line.split()[0] for line in result.stdout.splitlines()[1:]],
