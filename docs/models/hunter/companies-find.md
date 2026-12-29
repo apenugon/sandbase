@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Pricing
 
-$0.0049 per successful call. Failed calls are not charged. It is included in the daily free quota of each organization.
+$0.0049 per successful call. Failed calls are not charged.
 
 ---
 Machine-readable: [`catalog/models/hunter/companies-find.json`](../../../catalog/models/hunter/companies-find.json) · Store page: https://www.sandbase.ai/model/hunter/companies-find

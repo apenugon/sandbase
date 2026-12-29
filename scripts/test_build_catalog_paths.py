@@ -29,6 +29,30 @@ def assert_windows_safe(test: unittest.TestCase, relative_path: str) -> None:
 
 
 class CatalogPriceTests(unittest.TestCase):
+    def test_quota_claim_requires_positive_api_metadata(self):
+        from build_catalog import reconcile_quota_copy
+        claim = "It is included in the daily free quota of each organization."
+        price = "$0.01 per successful call. Failed calls are not charged."
+        original = price + " " + claim + "\n"
+        for pricing in ({}, {"free_quota": {"eligible": False}}):
+            self.assertEqual(reconcile_quota_copy("api", original, pricing), price + "\n")
+        eligible = {"free_quota": {"eligible": True}}
+        self.assertEqual(reconcile_quota_copy("api", original, eligible), original)
+        self.assertEqual(reconcile_quota_copy("llm", original, {}), original)
+        negative = "It is not part of the daily free quota."
+        self.assertEqual(reconcile_quota_copy("api", negative, {}), negative)
+
+    def test_published_api_quota_copy_matches_index(self):
+        claim = "It is included in the daily free quota of each organization."
+        for row in json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]:
+            if row["type"] != "api" or row["price"].get("free_quota"):
+                continue
+            record = ROOT / row["record"]
+            page = ROOT / "docs" / record.relative_to(ROOT / "catalog").with_suffix(".md")
+            for path in (record, page):
+                self.assertNotIn(claim, path.read_text(encoding="utf-8"), str(path))
+
+
     def test_formula_examples_are_not_price_limits(self):
         from build_catalog import price_line
         price = dict(model="formula", formula="params.size * 0.18",
