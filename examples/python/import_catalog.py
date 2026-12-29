@@ -473,6 +473,15 @@ def shared_filters(link, parser, *, single=False):
     return query.strip() or None, kind or None, free == "1", sort, int(limit) if limit else None
 
 
+def media_hint(key, field):
+    match = re.fullmatch(r"^(?:(?:first|end|reference|input|human|garment|texture|style|ref|front|back|left|right|top|bottom|left_front|right_front)_)?(audio|image|video)(?:s|_urls?|_references)?$", key)
+    if match and isinstance(field.get("description"), str):
+        description = " ".join(field["description"].split())
+        if description and description.isprintable():
+            return f"{match.group(1).title()} input: {description}"
+    return ""
+
+
 def input_type(field, depth=0):
     if not isinstance(field, dict) or depth > 3:
         return "?"
@@ -795,14 +804,18 @@ def main():
                 if field.get("type") == "object" and choices and all(option.get("required") for option in choices):
                     line += " · Requires one of " + " / ".join(" + ".join(option["required"]) for option in choices)
                 print(" · ".join([line, *input_limits(field)]))
-                media = re.fullmatch(r"(?:first_|end_|reference_|input_)?(audio|image|video)(?:s|_urls?|_references)?", key)
-                if media and isinstance(field.get("description"), str):
-                    description = " ".join(field["description"].split())
-                    if description and description.isprintable():
-                        print(f"    {media.group(1).title()} input:", description)
+                hint = media_hint(key, field)
+                if hint:
+                    print("    " + hint)
         for key, field in props.items():
-            if key not in required and any(rule in field for rule in ("exclusiveMinimum", "exclusiveMaximum", "multipleOf")):
-                print(" · ".join([f"Optional {key}", input_type(field), *input_limits(field)]))
+            if key in required:
+                continue
+            hint = media_hint(key, field)
+            if hint or any(rule in field for rule in ("exclusiveMinimum", "exclusiveMaximum", "multipleOf")):
+                label = "Additional" if hint else "Optional"
+                print(" · ".join([f"{label} {key}", input_type(field), *input_limits(field)]))
+                if hint:
+                    print("    " + hint)
         for rule in model.get("input_rules", []):
             print("Input rule:", rule["en"])
         if any(key in schema for key in ("oneOf", "anyOf", "allOf")):
