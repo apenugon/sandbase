@@ -990,7 +990,15 @@ def main():
                 if len(alternatives) == 1:
                     similar = alternatives
             if similar:
-                tip = "Did you mean " + ", ".join(similar) + "?"
+                price_hint = ""
+                if a.price_sort:
+                    comparable_ids = {row["name"] for row in candidates
+                                      if row["name"] in similar and unit_price(row, a.price_sort) is not None}
+                    if comparable_ids:
+                        similar = [name for name in similar if name in comparable_ids]
+                    else:
+                        price_hint = " Remove --price-sort to see the suggested IDs."
+                tip = "Did you mean " + ", ".join(similar) + "?" + price_hint
         if free_only and a.type == "api":
             tip += (" The :free suffix does not indicate data API quota eligibility."
                     " After signing in, check free_api_quota.remaining with sandbase balance --json.")

@@ -702,6 +702,23 @@ class CatalogSearchTest(unittest.TestCase):
             path.write_text(json.dumps(data))
             self.assertNotIn("Did you mean", self.invoke("--search", "eax/search").stderr)
 
+    def test_typo_suggestions_respect_price_units_and_zero_rates(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][1]["price"] = {"usd_per_call": 0}
+        path.write_text(json.dumps(data))
+        for unit in ("input", "call"):
+            result = self.invoke("--search", "exa/serch", "--price-sort", unit, "--json")
+            self.assertIn("Did you mean exa/search?", result.stderr)
+            self.assertEqual("Remove --price-sort" in result.stderr, unit == "input")
+            self.assertEqual(json.loads(result.stdout)["models"], [])
+
+        data["models"][0].update(name="exa/serrch", price={"usd_per_million_tokens": {"input": 1}})
+        path.write_text(json.dumps(data))
+        result = self.invoke("--search", "exa/serch", "--price-sort", "call")
+        self.assertIn("Did you mean exa/search?", result.stderr)
+        self.assertNotIn("exa/serrch", result.stderr)
+
     def test_typo_suggestions_keep_free_and_type_filters(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
