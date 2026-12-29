@@ -712,6 +712,13 @@ class CatalogSearchTest(unittest.TestCase):
             "properties": {"audio": {"type": "string", "description": "MP3 up to 250 MB."}},
             "required": ["audio"]}}))
         self.assertIn("Audio input: MP3 up to 250 MB.", self.invoke("--show", "exa/search").stdout)
+        keys = ["reference_image_urls", "video", "video_id"]
+        record.write_text(json.dumps({"name": "exa/search", "input_schema": {
+            "properties": {k: {"description": k + " hint"} for k in keys}, "required": keys}}))
+        output = self.invoke("--show", "exa/search").stdout
+        self.assertIn("Image input: reference_image_urls hint", output)
+        self.assertIn("Video input: video hint", output)
+        self.assertNotIn("video_id hint", output)
         record.write_text(json.dumps({"name": "exa/search"}))
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("No parameter list", output)
