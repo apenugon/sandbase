@@ -708,6 +708,10 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("Required inputs: query", output)
         self.assertIn("query*, limit", output)
         self.assertIn("Additional rules", output)
+        record.write_text(json.dumps({"name": "exa/search", "input_schema": {
+            "properties": {"audio": {"type": "string", "description": "MP3 up to 250 MB."}},
+            "required": ["audio"]}}))
+        self.assertIn("Audio input: MP3 up to 250 MB.", self.invoke("--show", "exa/search").stdout)
         record.write_text(json.dumps({"name": "exa/search"}))
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("No parameter list", output)
