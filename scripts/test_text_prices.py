@@ -129,6 +129,19 @@ class TextPrices(unittest.TestCase):
             if flag in ("--input", "--output"):
                 self.assertIn("for example " + flag, result.stderr)
 
+    def test_store_links_select_the_exact_text_model(self):
+        command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
+        def run(model):
+            return subprocess.run(command + [model, "--input", "1000", "--output", "200"],
+                                  capture_output=True, text=True)
+        for suffix in ("", "-1214"):
+            name = "deepseek/deepseek-v4.1-flash" + suffix
+            for slug, model in [(name, name), (name + "-free", name + ":free")]:
+                result = run("https://www.sandbase.ai/models/" + slug)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, run(model).stdout)
+        self.assertNotEqual(run("https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-12").returncode, 0)
+
     def test_shared_links(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"]))

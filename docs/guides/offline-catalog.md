@@ -139,6 +139,12 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
+You can also paste a model store link. Supply the token counts separately. Prices come from the local snapshot. For free models, check the `:free` suffix in the output. A zero estimate does not confirm account eligibility.
+
+```sh
+python3 examples/python/estimate_text.py "https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free" --input 1000 --output 200
+```
+
 Use a shared single-model estimate in two ways. The first command extracts only the ID and shows the local catalog record. The second recalculates the estimate using the linked token counts and local prices. For a comparison link, go straight to `estimate_text.py`.
 
 ```sh

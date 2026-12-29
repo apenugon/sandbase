@@ -7,7 +7,7 @@ from datetime import datetime
 from decimal import Decimal
 from difflib import get_close_matches
 from pathlib import Path
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 TABLE = Path(__file__).resolve().parents[2] / "catalog/text-prices.json"
 
@@ -100,7 +100,7 @@ class SingleValue(argparse.Action):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
-    parser.add_argument("model", nargs="?", help="exact model ID or quoted SandBase estimate or comparison link")
+    parser.add_argument("model", nargs="?", help="exact model ID or store URL with token counts, or a quoted calculator link by itself")
     parser.add_argument("--input", action=SingleValue, type=int, help="uncached text input tokens")
     parser.add_argument("--output", action=SingleValue, type=int, help="text output tokens")
     parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",
@@ -118,7 +118,12 @@ def main():
     if unknown:
         parser.error("Unknown argument. Use full option names and quote calculator links. See --help.")
     stamp = None
-    if args.model and "://" in args.model:
+    store = re.fullmatch(r"https://www\.sandbase\.ai/(models?)/([^\s?#\\]+?)/?(?:#[^\s]*)?", (args.model or "").strip())
+    if store:
+        args.model = unquote(store[2])
+        if store[1] == "models" and re.fullmatch(r"deepseek/deepseek-v4\.1-flash(?:-1214)?-free", args.model):
+            args.model = args.model[:-5] + ":free"
+    elif args.model and "://" in args.model:
         if any(value is not None for value in (args.input, args.output, args.compare, args.list)):
             parser.error("Use a calculator link by itself without other options.")
         try:
