@@ -433,7 +433,12 @@ class CatalogSearchTest(unittest.TestCase):
                              [f"demo/{i}" for i in ids])
             self.assertIn(f"Excluded {len(prices) - len(ids)}", result.stderr)
             link = "https://sandbaseai.github.io/cli/catalog/#filters=sort=" + unit
-            self.assertEqual(self.invoke("--search", link).stdout, result.stdout)
+            self.assertIn("Remove --price-sort", result.stderr)
+            shared = self.invoke("--search", link)
+            self.assertIn("Remove --search and its sort-only link", shared.stderr)
+            filtered = self.invoke("--search", link + "&q=demo")
+            self.assertIn(f"Remove sort={unit} and its adjacent &", filtered.stderr)
+            self.assertEqual(shared.stdout, result.stdout)
         self.assertEqual(self.invoke("--search", link, "--price-sort", "call").returncode, 2)
         self.assertEqual(self.invoke("--search", link + "&sort=call").returncode, 2)
         self.assertEqual(self.invoke("--price-sort", "input", "--show", "demo/5").returncode, 2)
