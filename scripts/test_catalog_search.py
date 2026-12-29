@@ -636,6 +636,18 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("demo/tool", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--search", "搜网页", "--type", "image").stdout)
 
+    def test_chinese_family_tasks_without_spaces(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0].update(name="alibaba/wan/demo", type="video", tags=["image-to-video"])
+        data["models"][1].update(name="alibaba/happywan/demo", type="video", tags=["image-to-video"],
+                                 description="Compatible with alibaba/wan/demo")
+        path.write_text(json.dumps(data))
+        for term in ("通义万相图生视频", "通义万相 图生视频", "万相视频"):
+            result = self.invoke("--search", term)
+            self.assertIn("alibaba/wan/demo", result.stdout)
+            self.assertNotIn("happywan", result.stdout)
+
     def test_chinese_media_categories_match_type_without_text(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
