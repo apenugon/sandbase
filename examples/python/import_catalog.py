@@ -306,6 +306,7 @@ def read_catalog(path, remote, parser):
         parser.error(f"Cannot read {path}: {exc}. {tip}")
 
 
+CATALOG_TYPES = ("api", "llm", "embedding", "image", "audio", "video", "multimodal")
 PRICE_UNITS = ("call", "input", "output")
 
 
@@ -430,7 +431,7 @@ def shared_filters(link, parser, *, single=False):
     if (len(query.encode("utf-16-le")) > 512 or not (query.strip() or kind or free or sort)
             or (limit is not None and not re.fullmatch(r"[1-9][0-9]?|100", limit))
             or (sort is not None and sort not in PRICE_UNITS)
-            or kind not in {"", "llm", "api", "image", "audio", "video", "embedding", "multimodal"}
+            or (kind and kind not in CATALOG_TYPES)
             or free not in (None, "1")):
         parser.error(error)
     return query.strip() or None, kind or None, free == "1", sort, int(limit) if limit else None
@@ -530,7 +531,7 @@ def main():
     ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
-    output.add_argument("--json", action="store_true", help="print matching summaries as JSON, or the full record including input_schema with --show")
+    output.add_argument("--json", action="store_true", help="print matching summaries as JSON (hint and suggested_ids on no matches), or the full record including input_schema with --show")
     ap.add_argument("--limit", type=int, help="maximum rows to display (default 20, shared links use their limit or 15)")
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     # Keep pasted values out of argparse errors and require explicit network opt-in.
@@ -553,6 +554,9 @@ def main():
         ap.error(hints.get(exc.argument_name, "Invalid arguments.") + " See --help.")
     if unknown:
         ap.error("Unknown argument. Quote multi-word searches and spell out options. Only --remote reads from GitHub. See --help.")
+
+    if a.type is not None and a.type not in CATALOG_TYPES:
+        ap.error("Choose --type from the supported values. Catalog types: " + ", ".join(CATALOG_TYPES) + ".")
 
     if a.list_tasks:
         if len(sys.argv) != 2:
@@ -966,6 +970,7 @@ def main():
         print(f"Lowest USD per {unit} first. Excluded {len(priced) - len(rows)} without this unit price.",
               file=sys.stderr)
     if not rows:
+        suggested_ids = []
         types = ", ".join(sorted({row["type"] for row in index["models"]}))
         tip = "List all :free IDs with --free-only alone." if free_only else "Try fewer words or remove --type."
         if platform_tip:
@@ -1002,6 +1007,7 @@ def main():
                         similar = [name for name in similar if name in comparable_ids]
                     else:
                         price_hint = " Remove --price-sort to see the suggested IDs."
+                suggested_ids = similar
                 tip = "Did you mean " + ", ".join(similar) + "?" + price_hint
         if free_only and a.type == "api":
             tip += (" The :free suffix does not indicate data API quota eligibility."
@@ -1018,8 +1024,12 @@ def main():
             else:
                 model["price"] = comparable_price(row)
             models.append(model)
-        print(json.dumps({"generated_at": index["generated_at"], "matched": len(rows),
-                          "count": len(models), "models": models}, indent=2, ensure_ascii=False))
+        page = {"generated_at": index["generated_at"], "matched": len(rows),
+                "count": len(models), "models": models}
+        if not rows:
+            # Suggestions are not matches and never select a model for the caller.
+            page.update(hint=tip, suggested_ids=suggested_ids)
+        print(json.dumps(page, indent=2, ensure_ascii=False))
         return
     label = "free IDs" if subset else "capabilities"
     print(f"{len(rows)} of {index['count']} {label} (catalog {index['generated_at']})")
