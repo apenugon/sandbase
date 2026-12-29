@@ -699,7 +699,7 @@ def main():
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]
-        arg = re.compile(r"""(?:(?:-t[ \t]*|--type(?:[ \t]+|=))(api|llm|embedding|image|audio|video|multimodal)|--vendor(?:[ \t]+|=)([a-zA-Z0-9][a-zA-Z0-9._-]*)|(?:-l[ \t]*|--limit(?:[ \t]+|=))([1-9][0-9]?|100)|(-j|--json)|(?:(?:-q[ \t]*|--query(?:[ \t]+|=)))?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+)))(?:[ \t]+|$)""")
+        arg = re.compile(r"""(?:(?:-t[ \t]*|--type(?:[ \t]+|=))(api|llm|embedding|image|audio|video|multimodal)|--vendor(?:[ \t]+|=)([a-zA-Z0-9][a-zA-Z0-9._-]*)|(?:-l[ \t]*|--limit(?:[ \t]+|=))([1-9][0-9]?|100)|(-j|--json)|--client(?:[ \t]+|=)([a-z0-9][a-z0-9-]{0,47})|(?:(?:-q[ \t]*|--query(?:[ \t]+|=)))?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+)))(?:[ \t]+|$)""")
         error = 'Paste just the keywords or use sandbase search "web search" -t api.'
         options = {}
         pos = 0
@@ -707,7 +707,7 @@ def main():
             match = arg.match(command, pos)
             if not match:
                 ap.error(error)
-            key = ("type", "vendor", "limit", "json", "query", "query", "query")[match.lastindex - 1]
+            key = ("type", "vendor", "limit", "json", "client", "query", "query", "query")[match.lastindex - 1]
             text = match[match.lastindex].strip()
             if not text or (text.startswith("-") and key != "json") or "://" in text or key in options:
                 ap.error(error)

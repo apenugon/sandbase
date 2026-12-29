@@ -272,12 +272,15 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_registry_and_vendor_paste(self):
         command = 'npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest search "Exa Search" -t api --vendor exa -l 3'
-        for query in (command, "Exa Search vendor:exa", "sandbase discover --vendor exa --json",
+        for query in (command, command + " --client=claude-code",
+                      'sandbase discover --client codex -q "Exa Search" --vendor exa --json',
+                      "Exa Search vendor:exa", "sandbase discover --vendor exa --json",
                       'sandbase search --vendor exa -j -l 3 -t api -q "Exa Search"'):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout)
             self.assertNotIn("demo/tool", result.stdout)
-        for invalid in ("--vendor exa --vendor demo", "exa -l 1 --limit 2", "-q exa extra", "--vendor", "exa --unknown"):
+        for invalid in ("exa --client codex --client=cursor", "--client codex", "exa --client",
+                        "exa --client=bad/name", "--vendor exa --vendor demo", "exa -l 1 --limit 2", "-q exa extra", "--vendor", "exa --unknown"):
             self.assertEqual(self.invoke("--search", "sandbase search " + invalid).returncode, 2)
         self.assertEqual(self.invoke("--search", command.replace("exa -l", "exa;echo -l")).returncode, 2)
 
