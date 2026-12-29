@@ -803,6 +803,11 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("douyin/video-comments", result.stdout)
             self.assertIn("1 of 4", result.stdout)
 
+        for term in ('platform:"Douyin" 评论', "抖音评论", "Douyin 评论", "评论 vendor:douyin"):
+            page = json.loads(self.invoke("--search", term, "--json").stdout)
+            self.assertEqual([row["name"] for row in page["models"]],
+                             ["douyin/video-comments", "douyin/paid-comments"], term)
+
     def test_shared_api_quota_is_separate_from_free_models(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
