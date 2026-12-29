@@ -994,7 +994,7 @@ def main():
             # Keep Exa distinct from "exact phrase" and "example".
             if match_exa and not re.search(r"(?<![a-z0-9])exa(?![a-z0-9])", text):
                 return None
-            if query == row["vendor"].casefold():
+            if query == row["vendor"].casefold() or query == name.replace("/", " ").replace("-", " "):
                 return 0
             if phrase.replace(" ", "-") in tags:
                 return 1
