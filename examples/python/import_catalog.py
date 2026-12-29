@@ -79,7 +79,18 @@ SHOPPING_TASKS = {
     "product-reviews": ("/reviews", "/product-reviews"),
 }
 
+UPSCALE_TYPES = {
+    noun + task: kind
+    for noun, kind in (("图片", "image"), ("照片", "image"), ("图像", "image"), ("视频", "video"))
+    for task in ("放大", "超分", "超分辨率", "变清晰", "画质增强", "画质修复", "提升清晰度", "提高分辨率")
+}
+for _medium in ("image", "photo", "video"):
+    for _task in ("super resolution", "super-resolution", "upscaling", "upscaler", "enhancer"):
+        UPSCALE_TYPES[f"{_medium} {_task}"] = "video" if _medium == "video" else "image"
+    UPSCALE_TYPES[f"upscale {_medium}"] = "video" if _medium == "video" else "image"
+
 TASK_ALIASES = {
+    **dict.fromkeys(UPSCALE_TYPES, "upscaling"),
     **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
     **LLM_CAPABILITIES,
     "必应以图搜图": "bing/reverse-image",
@@ -147,14 +158,7 @@ TASK_ALIASES = {
     "语音转文本": "speech-to-text",
     "音频转文字": "speech-to-text",
     "super resolution": "upscaling", "super-resolution": "upscaling",
-    "image super resolution": "upscaling", "image super-resolution": "upscaling",
-    "video super resolution": "upscaling", "video super-resolution": "upscaling",
     "超分辨率": "upscaling", "超分": "upscaling",
-    "图像放大": "upscaling", "图片超分": "upscaling", "图像超分": "upscaling",
-    "图片超分辨率": "upscaling", "图像超分辨率": "upscaling",
-    "视频超分": "upscaling", "视频超分辨率": "upscaling",
-    "图片放大": "upscaling",
-    "视频放大": "upscaling",
     "图片去背景": "remove-background",
     "识别图片": "vision",
     "图片识别": "vision",
@@ -178,10 +182,6 @@ TASK_ALIASES = {
     "生成音乐": "text-to-music",
     "background removal": "remove-background",
     "remove background": "remove-background",
-    "image upscaling": "upscaling",
-    "upscale image": "upscaling",
-    "video upscaling": "upscaling",
-    "upscale video": "upscaling",
     "image generation": "text-to-image",
     "generate images": "text-to-image",
     "video generation": "text-to-video",
@@ -199,14 +199,12 @@ OUTPUT_TYPES = {"text-to-image": "image", "image-to-image": "image", "text-to-vi
 
 TASK_TYPES = {
     **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
-    **dict.fromkeys(LLM_CAPABILITIES, "llm"), "image super resolution": "image", "image super-resolution": "image",
-    "video super resolution": "video", "video super-resolution": "video",
+    **dict.fromkeys(LLM_CAPABILITIES, "llm"),
+    **UPSCALE_TYPES,
     "录音转文字": "audio", "录音转文本": "audio", "录音转写": "audio",
     "transcribe recording": "audio", "recording transcription": "audio",
-    "图像放大": "image", "图片超分": "image", "图像超分": "image",
-    "图片超分辨率": "image", "图像超分辨率": "image", "视频超分": "video", "视频超分辨率": "video",
-    "图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
-    "background removal": "image", "remove background": "image", "image upscaling": "image", "upscale image": "image", "video upscaling": "video", "upscale video": "video",
+    "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
+    "background removal": "image", "remove background": "image",
 }
 
 
