@@ -63,6 +63,8 @@ python3 examples/python/import_catalog.py --search "speech to text" --limit 3
 python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect" --json
 ```
 
+也可以把 GitHub 模型文档的永久链接粘贴到 `--show` 或 `--search` 后。工具只从链接提取模型 ID，读取本地目录快照中的价格和参数，不会下载旧提交。
+
 从 GitHub 打开模型文档时，也可以直接复制地址栏中的链接，粘贴到在线目录、`--show` 或 `--search`。脚本从路径还原 ID（例如 `~3Afree` 对应 `:free`），只查询本地快照。
 
 ```sh

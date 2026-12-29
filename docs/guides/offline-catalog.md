@@ -66,6 +66,8 @@ You can also copy an “Inspect with CLI” link from the [catalog](https://sand
 python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect" --json
 ```
 
+You can also paste a GitHub model page permalink after `--show` or `--search`. The tool extracts the model ID and reads pricing and parameters from your local catalog snapshot. It does not download the linked commit.
+
 When reading a model page on GitHub, paste its address into the online catalog, `--show` or `--search`. The script decodes the ID from the path (including `~3Afree` for `:free`) and looks it up in the local snapshot.
 
 ```sh
