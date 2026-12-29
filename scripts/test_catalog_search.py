@@ -608,6 +608,17 @@ class CatalogSearchTest(unittest.TestCase):
             page = json.loads(self.invoke("--search", term, "--json").stdout)
             self.assertEqual([row["name"] for row in page["models"]], [mesh["name"]], term)
 
+    def test_cutout_ignores_background_mentions_in_upscaler_copy(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        cutout, upscale = data["models"]
+        cutout.update(type="image", name="demo/remove-bg", tags=["image-to-image"])
+        upscale.update(type="image", name="demo/upscale", description="remove backgrounds", tags=["upscaling"])
+        path.write_text(json.dumps(data))
+        for term in ("一键抠图", "去背景", "照片去背景", "background remover", "remove bg", "remove background"):
+            page = json.loads(self.invoke("--search", term, "--json").stdout)
+            self.assertEqual([row["name"] for row in page["models"]], [cutout["name"]], term)
+
     def test_upscaling_does_not_mix_media(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
