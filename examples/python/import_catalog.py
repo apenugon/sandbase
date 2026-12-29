@@ -90,7 +90,12 @@ for _medium in ("image", "photo", "video"):
         UPSCALE_TYPES[f"{_medium} {_task}"] = "video" if _medium == "video" else "image"
     UPSCALE_TYPES[f"upscale {_medium}"] = "video" if _medium == "video" else "image"
 
+MEDIA_CATEGORIES = {
+    "图片": "image", "图像": "image", "图片模型": "image", "图像模型": "image",
+    "视频": "video", "视频模型": "video", "音频": "audio", "音频模型": "audio"
+}
 TASK_ALIASES = {
+    **MEDIA_CATEGORIES,
     **dict.fromkeys(UPSCALE_TYPES, "upscaling"),
     **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
     **LLM_CAPABILITIES,
@@ -169,6 +174,7 @@ TASK_ALIASES = {
     "3d modeling": "3d-modeling",
     "3d modelling": "3d-modeling",
     "3d model generation": "3d-modeling",
+    "可灵": "kling", "快手可灵": "kling",
     "混元3d": "tencent/hunyuan-3d/",
     "腾讯混元3d": "tencent/hunyuan-3d/",
     "hunyuan3d": "tencent/hunyuan-3d/",
@@ -219,6 +225,7 @@ OUTPUT_TYPES = {"virtual-try-on": "image", "image-segmentation": "image",
                 "image-to-video": "video", "remove-background": "image"}
 
 TASK_TYPES = {
+    **MEDIA_CATEGORIES,
     **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
     **dict.fromkeys(LLM_CAPABILITIES, "llm"),
     **UPSCALE_TYPES,
@@ -1066,7 +1073,7 @@ def main():
                 return 0
             if phrase.replace(" ", "-") in tags:
                 return 1
-            matches = all(word in text or term in text or term.replace("-", " ") in text
+            matches = all(word in MEDIA_CATEGORIES or word in text or term in text or term.replace("-", " ") in text
                           for word, term in zip(words, terms))
             if matches and any(term in tags for term in terms):
                 return 1
