@@ -297,6 +297,7 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_inspection_paste(self):
         for value in ("https://sandbaseai.github.io/cli/zh/text-cost/?model=exa%2Fsearch&input=1000&output=0#filter=exa&catalog=2026-12-28T00%3A45%3A04Z",
+                      "https://github.com/sandbaseai/sandbase/blob/58410f894685e208cc0464e8b2973499026e33f4/docs/models/exa/search.md#pricing",
                       "https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#pricing",
                       "npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search --json",
                       "npx -y @sandbaseai/cli@latest inspect exa/search --json",
@@ -329,6 +330,9 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_reject_non_model_links(self):
         base = "https://github.com/sandbaseai/sandbase/blob/main/docs/models/"
+        for ref in ("feature", "ab12", "a" * 39, "g" * 40, "f" * 41):
+            url = base.replace("/main/", f"/{ref}/") + "exa/search.md"
+            self.assertEqual(self.invoke("--show", url).returncode, 2)
         for suffix in ("../exa/search.md", "exa/%2e%2e/search.md", "exa/search.md?other=id", "exa/search~20extra.md"):
             for option in ("--show", "--search"):
                 self.assertEqual(self.invoke(option, base + suffix).returncode, 2)

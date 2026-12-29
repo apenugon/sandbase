@@ -367,7 +367,7 @@ def inspection_query(text, parser=None):
         if TOOL_NAME.fullmatch(model):
             return model
     elif value.startswith("https://github.com/"):
-        doc = re.fullmatch(r"https://github\.com/sandbaseai/sandbase/blob/main/docs/models/([^\s?#\\]+)\.md(?:#[^\s]*)?", value)
+        doc = re.fullmatch(r"https://github\.com/sandbaseai/sandbase/blob/(?:main|[0-9a-fA-F]{40})/docs/models/([^\s?#\\]+)\.md(?:#[^\s]*)?", value)
         if not doc:
             return text
         # Undo safe_model_component's Windows escaping without fetching the URL.
