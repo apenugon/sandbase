@@ -200,7 +200,12 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual((page["generated_at"], page["matched"], page["count"]), ("test", 2, 1))
         self.assertEqual([row["name"] for row in page["models"]], ["exa/search"])
         empty = self.invoke("--search", "unmatched", "--json")
-        self.assertEqual(json.loads(empty.stdout)["models"], [])
+        self.assertEqual(set(page), {"generated_at", "matched", "count", "models"})
+        missing = json.loads(empty.stdout)
+        self.assertEqual(missing["models"], [])
+        self.assertEqual(missing["suggested_ids"], [])
+        self.assertIn(missing["hint"], empty.stderr)
+        self.assertNotIn("unmatched", empty.stdout)
         self.assertIn("No matches", empty.stderr)
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
@@ -704,6 +709,26 @@ class CatalogSearchTest(unittest.TestCase):
             data["models"][0]["name"] = name
             path.write_text(json.dumps(data))
             self.assertNotIn("Did you mean", self.invoke("--search", "eax/search").stderr)
+
+    def test_json_corrections_are_separate_from_matches_and_respect_filters(self):
+        for term in ("exa/serch", "eax/search"):
+            result = self.invoke("--search", term, "--json")
+            self.assertEqual(result.returncode, 0)
+            page = json.loads(result.stdout)
+            self.assertEqual((page["matched"], page["count"], page["models"]), (0, 0, []))
+            self.assertEqual(page["suggested_ids"], ["exa/search"])
+            self.assertIn(page["hint"], result.stderr)
+            self.assertNotIn(term, result.stdout)
+            for filters in (["--type", "llm"], ["--free-only"]):
+                filtered = self.invoke("--search", term, "--json", *filters)
+                self.assertEqual(json.loads(filtered.stdout)["suggested_ids"], [])
+        conflict = self.invoke("--search", "图片放大", "--type", "video", "--json")
+        self.assertIn("--type image", json.loads(conflict.stdout)["hint"])
+        invalid = self.invoke("--search", "exa/serch", "--type", "invalid", "--json")
+        self.assertEqual(invalid.returncode, 2)
+        self.assertEqual(invalid.stdout, "")
+        self.assertIn("Choose --type", invalid.stderr)
+        self.assertNotIn("invalid", invalid.stderr)
 
     def test_typo_suggestions_respect_price_units_and_zero_rates(self):
         path = self.script.parents[2] / "catalog/index.json"
