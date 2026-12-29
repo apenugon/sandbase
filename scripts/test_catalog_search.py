@@ -612,7 +612,9 @@ class CatalogSearchTest(unittest.TestCase):
         path.write_text(json.dumps(data))
         for query in ("录音转文字", "录音转文本", "录音转写", "recording transcription", "transcribe recording"):
             self.assertEqual(self.invoke("--search", query).stdout, self.invoke("--search", "speech-to-text").stdout)
-        for query in ("speech to text", "audio transcription", "语音 转文本", "speech to text Example"):
+        for query in ("speech to text", "audio transcription", "语音 转文本", "speech to text Example",
+                      "audio to text", "audio-to-text", "speech recognition", "speech recognition Example",
+                      "语音转写", "语音转录", "音频转文本"):
             result = self.invoke("--search", query)
             self.assertIn("demo/speech-to-text", result.stdout)
             self.assertNotIn("demo/text-to-speech", result.stdout)
