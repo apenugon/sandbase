@@ -81,6 +81,24 @@ class FreeChatTests(unittest.TestCase):
         result = subprocess.run(command + ["--send"], input=report, text=True, capture_output=True)
         self.assertEqual(result.returncode, 2)
 
+    def test_cli_support_report(self):
+        trace = dict(utc="2026-12-29T14:55:23+00:00", request_id="123456789abcdef0")
+        error = dict(code="INSUFFICIENT_BALANCE", free_model_trace=dict(trace, raw="private"), hint="private")
+        command = [sys.executable, chat.__file__, "--support-report", "-"]
+        data = json.dumps(dict(error=error), indent=2)
+        result = subprocess.run(command, input=data, capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(result.stdout), trace)
+        self.assertEqual(result.stderr, "")
+        terminal = io.TextIOWrapper(io.BytesIO((data + "\n").encode()))
+        with patch.object(sys, "stdin", terminal), patch.object(terminal, "isatty", return_value=True), patch.object(sys, "stderr", io.StringIO()):
+            self.assertEqual(chat.support_report("-"), trace)
+        for bad in [dict(error=error, model=chat.MODELS[0]), dict(error=dict(error, code="AUTH_FAILED")),
+                    dict(error=dict(error, free_model_trace=None)), dict(error=error, raw="x" * 65536)]:
+            result = subprocess.run(command, input=json.dumps(bad), capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertNotIn("private", result.stderr)
+
     def test_preview_and_unlisted_model(self):
         command = [sys.executable, str(ROOT / "examples/python/check_free_chat.py")]
         for model in chat.MODELS:
