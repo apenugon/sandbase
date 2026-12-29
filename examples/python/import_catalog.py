@@ -391,9 +391,15 @@ def unit_price(row, unit):
 CLI_LAUNCHER = r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? (?:--registry=https://registry\.npmjs\.org )?-y @sandbaseai/cli@latest)"
 
 
+def join_command_lines(text):
+    if re.match(r"(?:sandbase|npx|python3|py)\b", text):
+        return re.sub(r"[ \t][\\`^]\r?\n[ \t]*", " ", text)
+    return text
+
+
 def inspection_query(text, parser=None):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
-    value = text.strip()
+    value = join_command_lines(text.strip())
     # IDs copied from Markdown, JSON snippets or localized prose.
     if len(value) > 2 and value[0] + value[-1] in ('``', '""', "''", "“”", "‘’", "「」"):
         inner = value[1:-1]
@@ -696,6 +702,8 @@ def main():
         if conflicts:
             ap.error("Remove " + ", ".join(conflicts) + " when using --show, or use --search to filter results.")
 
+    if a.search:
+        a.search = join_command_lines(a.search.strip())
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]

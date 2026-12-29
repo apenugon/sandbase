@@ -273,6 +273,7 @@ class CatalogSearchTest(unittest.TestCase):
     def test_registry_and_vendor_paste(self):
         command = 'npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest search "Exa Search" -t api --vendor exa -l 3'
         for query in (command, command + " --client=claude-code",
+                      "sandbase discover \\\n  --vendor exa ^\r\n -t api",
                       'sandbase discover --client codex -q "Exa Search" --vendor exa --json',
                       "Exa Search vendor:exa", "sandbase discover --vendor exa --json",
                       'sandbase search --vendor exa -j -l 3 -t api -q "Exa Search"'):
@@ -307,6 +308,7 @@ class CatalogSearchTest(unittest.TestCase):
                       "npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search --json",
                       "npx -y @sandbaseai/cli@latest inspect exa/search --json",
                       "https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch",
+                      "sandbase inspect `\r\n  exa/search --json",
                       "sandbase inspect exa/search --client codex",
                       "sandbase.cmd inspect --client=claude-code --name exa/search -j",
                       "sandbase.cmd inspect --name exa/search -j",
