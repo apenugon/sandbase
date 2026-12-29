@@ -495,11 +495,20 @@ def suggest_ids(query, names, cutoff):
 
 
 def main():
-    ap = argparse.ArgumentParser(allow_abbrev=False, exit_on_error=False)
+    ap = argparse.ArgumentParser(
+        allow_abbrev=False, exit_on_error=False,
+        description="Search the local catalog or inspect a single model without signing in.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Examples
+  python3 examples/python/import_catalog.py --search "free API" --limit 5
+  python3 examples/python/import_catalog.py --search 网页搜索
+  python3 examples/python/import_catalog.py --show exa/search --json""",
+    )
     ap.add_argument("--type", help="catalog type or multimodal for image, video and audio models")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
-    ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, GitHub model documentation, single-model estimate, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--search", help="match keywords, IDs, vendors or tags, or paste a SandBase CLI command, GitHub model page or catalog link")
+    ap.add_argument("--list-tasks", action="store_true", help="list grouped search keywords in Chinese and English")
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
     output = ap.add_mutually_exclusive_group()
@@ -527,6 +536,17 @@ def main():
         ap.error(hints.get(exc.argument_name, "Invalid arguments.") + " See --help.")
     if unknown:
         ap.error("Unknown argument. Quote multi-word searches and spell out options. Only --remote reads from GitHub. See --help.")
+
+    if a.list_tasks:
+        if len(sys.argv) != 2:
+            ap.error("Use --list-tasks on its own. To search, use --search with a keyword.")
+        groups = {}
+        for keyword, task in TASK_ALIASES.items():
+            groups.setdefault(task, []).append(keyword)
+        print('Use any keyword on the right with --search, for example --search "网页搜索".')
+        for task, keywords in groups.items():
+            print(task + "  →  " + ", ".join(keywords))
+        return
 
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
