@@ -772,6 +772,13 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("Image input: reference_image_urls hint", output)
         self.assertIn("Video input: video hint", output)
         self.assertNotIn("video_id hint", output)
+        record.write_text(json.dumps({"name": "exa/search", "input_schema": {"properties": {
+            "garment_image_url": {"type": "string", "description": "Garment photo."},
+            "generate_audio": {"type": "boolean", "description": "Toggle audio."}}}}))
+        output = self.invoke("--show", "exa/search").stdout
+        self.assertIn("Additional garment_image_url", output)
+        self.assertIn("Image input: Garment photo.", output)
+        self.assertNotIn("Toggle audio.", output)
         record.write_text(json.dumps({"name": "exa/search"}))
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("No parameter list", output)
