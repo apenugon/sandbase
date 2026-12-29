@@ -134,6 +134,9 @@ TASK_ALIASES = {
     "图片生成视频": "image-to-video", "照片生成视频": "image-to-video",
     "图片反推提示词": "image-to-prompt", "视频反推提示词": "video-to-prompt",
     "背景移除": "remove-background", "去除背景": "remove-background", "抠图": "remove-background",
+    "去背景": "remove-background", "一键抠图": "remove-background", "图片抠图": "remove-background",
+    "照片去背景": "remove-background", "去掉背景": "remove-background", "移除背景": "remove-background",
+    "background remover": "remove-background", "remove bg": "remove-background", "remove-bg": "remove-background",
     "图片生成": "text-to-image",
     "生成图片": "text-to-image",
     "视频生成": "text-to-video",
@@ -918,6 +921,10 @@ def main():
                     tags.append(task)
                 if task not in tags:
                     return None
+            if "remove-background" in terms and "remove-background" not in tags:
+                if not (name.endswith(("/remove-bg", "/remove-background")) or "remove background" in title):
+                    return None
+                tags.append("remove-background")
             if name in IMAGE_LOOKUPS:
                 tags.append("reverse-image-search")
             if "reverse-image-search" in terms and "reverse-image-search" not in tags:
@@ -933,9 +940,7 @@ def main():
                 return 1
             matches = all(word in text or term in text or term.replace("-", " ") in text
                           for word, term in zip(words, terms))
-            if matches and any(term in tags or (term == "remove-background" and
-                                                (term in name or "remove background" in title))
-                               for term in terms):
+            if matches and any(term in tags for term in terms):
                 return 1
             if query in text or phrase in text:
                 return 2
