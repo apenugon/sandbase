@@ -512,6 +512,15 @@ def suggest_ids(query, names, cutoff):
     return [name for match in close for name in by_key[match]][:3]
 
 
+class SingleValue(argparse.Action):
+    """Reject repeated selectors instead of silently using the last value."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            parser.error(f"Pass {option_string} only once. Remove the duplicate option.")
+        setattr(namespace, self.dest, values)
+
+
 def main():
     ap = argparse.ArgumentParser(
         allow_abbrev=False, exit_on_error=False,
@@ -522,17 +531,17 @@ def main():
   python3 examples/python/import_catalog.py --search 网页搜索 --json
   python3 examples/python/import_catalog.py --show exa/search --json""",
     )
-    ap.add_argument("--type", help="catalog type or multimodal for image, video and audio models")
-    ap.add_argument("--price-sort", choices=PRICE_UNITS,
+    ap.add_argument("--type", action=SingleValue, help="catalog type or multimodal for image, video and audio models")
+    ap.add_argument("--price-sort", action=SingleValue, choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
-    ap.add_argument("--search", help="match keywords, IDs, vendors or tags, or paste a SandBase CLI command, GitHub model page or catalog link")
+    ap.add_argument("--search", action=SingleValue, help="match keywords, IDs, vendors or tags, or paste a SandBase CLI command, GitHub model page or catalog link")
     ap.add_argument("--list-tasks", action="store_true", help="list grouped search keywords in Chinese and English")
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
-    ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
+    ap.add_argument("--show", action=SingleValue, help="inspect a catalog ID, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
     output.add_argument("--json", action="store_true", help="print matching summaries as JSON (hint and suggested_ids on no matches), or the full record including input_schema with --show")
-    ap.add_argument("--limit", type=int, help="maximum rows to display (default 20, shared links use their limit or 15)")
+    ap.add_argument("--limit", action=SingleValue, type=int, help="maximum rows to display (default 20, shared links use their limit or 15)")
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     # Keep pasted values out of argparse errors and require explicit network opt-in.
     try:
@@ -568,6 +577,14 @@ def main():
         for task, keywords in groups.items():
             print(task + "  →  " + ", ".join(keywords))
         return
+
+    if a.show is not None:
+        if a.search is not None:
+            ap.error("Use --search to list matches or --show to inspect one ID. Choose one.")
+        conflicts = [flag for flag, value in (("--type", a.type), ("--limit", a.limit),
+                                              ("--price-sort", a.price_sort)) if value is not None]
+        if conflicts:
+            ap.error("Remove " + ", ".join(conflicts) + " when using --show, or use --search to filter results.")
 
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
@@ -608,8 +625,6 @@ def main():
     if a.search:
         a.search = inspection_query(a.search, ap)
     if a.search and "://" in a.search:
-        if a.show is not None:
-            ap.error("Use --search for a catalog filter link or --show for a single model.")
         a.search, kind, free, sort, limit = shared_filters(a.search, ap)
         if a.limit is None:
             # Match the first page shown by the web catalog for a shared link.
@@ -623,8 +638,6 @@ def main():
         a.free_only = a.free_only or free
 
     if a.show is not None:
-        if a.price_sort:
-            ap.error("--price-sort is for listings and searches, not --show.")
         a.show = a.show.strip()
         if re.match(r"https://sandbaseai\.github\.io/cli/(?:zh/)?catalog/", a.show):
             a.show = shared_filters(a.show, ap, single=True)[0]

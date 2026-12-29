@@ -446,6 +446,32 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("1 of 2", result.stdout)
         self.assertIn("exa/search", result.stdout)
 
+    def test_repeated_selectors_do_not_override_or_echo_values(self):
+        for option, first, last in [
+            ("--show", "private/first", "private/last"),
+            ("--search", "private term", "private replacement"),
+            ("--type", "api", "video"),
+            ("--price-sort", "call", "input"),
+            ("--limit", "1", "10"),
+        ]:
+            result = self.invoke(option, first, f"{option}={last}", "--json")
+            self.assertEqual(result.returncode, 2, option)
+            self.assertEqual(result.stdout, "")
+            self.assertIn(option + " only once", result.stderr)
+            self.assertNotIn("private", result.stderr)
+
+    def test_inspection_rejects_listing_options_before_catalog_access(self):
+        (self.script.parents[2] / "catalog/index.json").unlink()
+        for option, value in [("--search", "secret"), ("--type", "video"),
+                              ("--price-sort", "call"), ("--limit", "5")]:
+            result = self.invoke(option, value, "--show", "private/id", "--json")
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn(option, result.stderr)
+            self.assertIn("--show", result.stderr)
+            self.assertNotIn("private", result.stderr)
+            self.assertNotIn("secret", result.stderr)
+
     def test_recovery(self):
         self.assertIn("exa/search", self.invoke("--show", "exa/serch").stderr)
         self.assertIn("--remote", self.invoke("--show", "exa/search").stderr)
