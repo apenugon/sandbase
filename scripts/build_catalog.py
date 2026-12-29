@@ -1268,6 +1268,9 @@ def render_md(rec: dict, platform: str) -> str:
         lines.append(f"- Free quota: {p['free_quota'].get('daily_calls_per_org')} calls/day per organization (shared across free-quota APIs).")
         lines += ["", f"[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/{query}) · "
                       f"[查询适用条件和剩余额度](https://sandbaseai.github.io/cli/zh/api-quota/{query})"]
+    if n == "exa/search":
+        lines += ["", f"[Preview Exa Search input JSON without signing in](https://sandbaseai.github.io/cli/{query}#preview). "
+                      "The preview stays in your browser and does not run a search."]
     lines += ["", "## Call it", "",
               f"[Set your API key](https://sandbaseai.github.io/cli/api-key/{query}#format) and "
               f"[check authentication](https://sandbaseai.github.io/cli/api-key/{query}#sdk) first. "
