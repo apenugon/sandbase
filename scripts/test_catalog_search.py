@@ -627,6 +627,9 @@ class CatalogSearchTest(unittest.TestCase):
         path.write_text(json.dumps(data))
         for query, kind, other in (
                 ("图片放大", "image", "video"), ("视频放大", "video", "image"),
+                ("图片变清晰", "image", "video"), ("照片 画质增强", "image", "video"),
+                ("视频画质修复", "video", "image"), ("photo upscaler", "image", "video"),
+                ("video enhancer", "video", "image"),
                 ("图片 放大", "image", "video"), ("upscale video", "video", "image")):
             result = self.invoke("--search", query)
             self.assertIn("demo/" + kind, result.stdout)
