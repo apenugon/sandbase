@@ -612,6 +612,17 @@ class BrowseIndexTest(unittest.TestCase):
         self.assertNotIn("sort=output", links)
         self.assertNotIn("sort=call", links)
 
+    def test_price_coverage_counts_models_instead_of_distinct_rates(self):
+        from build_catalog import browser_links
+        prices = [{"usd_per_call": value} for value in (0, 1, 1, False, -1, float("inf"))]
+        prices.append({"usd_reference": 0.2})
+        rows = [{"name": f"demo/{i}", "price": price} for i, price in enumerate(prices)]
+        links = browser_links("audio", rows)
+        self.assertIn("Compare USD per call (3 of 7)", links)
+        self.assertIn("/zh/search/#speech", links)
+        self.assertNotIn(" of ", browser_links("audio", rows[:3]))
+        self.assertNotIn("sort=call", browser_links("audio", rows[1:]))
+
     def test_shared_quota_directory_matches_catalog(self):
         from build_catalog import md_escape, platform_stems, quota_directory
         index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))

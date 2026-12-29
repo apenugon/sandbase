@@ -2,7 +2,7 @@
 
 Page 1 of 2 · [All audio ranges](../INDEX.md#audio) · [Next page](audio-2.md)
 
-[Search all audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=audio&sort=call)
+[Search all audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) · [Compare USD per call (32 of 168)](https://sandbaseai.github.io/cli/catalog/#filters=type=audio&sort=call) · [Speech inputs and pricing](https://sandbaseai.github.io/cli/search/#speech) · [语音输入与查价示例](https://sandbaseai.github.io/cli/zh/search/#speech)
 
 [Transcribe a recording or read text aloud](../guides/media-selection.md) · [录音转文字与文字转语音](../guides/media-selection.zh-CN.md)
 

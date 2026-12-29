@@ -15,6 +15,7 @@ import argparse
 import copy
 import itertools
 import json
+import math
 import os
 import posixpath
 import re
@@ -1557,8 +1558,13 @@ def browser_links(kind, rows):
                      if unit != "output" or not input_only_embedding(row, kind))
         else:
             continue
-        if len({rate for rate in rates if type(rate) in (float, int) and rate >= 0}) >= 2:
-            links.append(f"[Compare USD {description}]({url}&sort={unit})")
+        valid = [rate for rate in rates if type(rate) in (float, int) and rate >= 0 and math.isfinite(rate)]
+        if len(set(valid)) >= 2:
+            coverage = f" ({len(valid)} of {len(rows)})" if len(valid) < len(rows) else ""
+            links.append(f"[Compare USD {description}{coverage}]({url}&sort={unit})")
+    if kind == "audio":
+        links.append("[Speech inputs and pricing](https://sandbaseai.github.io/cli/search/#speech)")
+        links.append("[语音输入与查价示例](https://sandbaseai.github.io/cli/zh/search/#speech)")
     if kind == "embedding":
         links.append("[Text embedding examples](https://sandbaseai.github.io/cli/search/#embeddings)")
         links.append("[文本向量示例](https://sandbaseai.github.io/cli/zh/search/#embeddings)")
