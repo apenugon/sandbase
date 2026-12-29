@@ -815,14 +815,17 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertNotIn("video_id hint", output)
         record.write_text(json.dumps({"name": "exa/search", "input_schema": {"properties": {
             "garment_image_url": {"type": "string", "description": "Garment photo."},
-            "duration": {"type": "integer", "description": "Seconds.", "default": 5, "enum": list(range(3, 11))},
-            "generate_audio": {"type": "boolean", "description": "Toggle audio."}}}}))
+            "duration": {"description": "Seconds.", "default": 5, "enum": list(range(3, 11))},
+            "resolution": {"type": "string", "default": "720p", "enum": ["720p", "1080p"]},
+            "generate_audio": {"type": "boolean", "default": False, "description": "Toggle audio."}}}}))
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("Additional garment_image_url", output)
         self.assertIn("Image input: Garment photo.", output)
-        self.assertIn("Allowed values 3, 4, 5, 6, 7, 8, 9, 10", output)
+        self.assertIn("duration · enum · Allowed values 3, 4, 5, 6, 7, 8, 9, 10", output)
         self.assertIn("Default 5 · Seconds.", output)
-        self.assertNotIn("Toggle audio.", output)
+        self.assertIn('Default "720p"', output)
+        self.assertIn("Default false · Toggle audio.", output)
+        self.assertNotIn("Audio input: Toggle audio.", output)
         record.write_text(json.dumps({"name": "exa/search"}))
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("No parameter list", output)
