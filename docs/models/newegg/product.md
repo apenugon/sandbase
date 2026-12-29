@@ -88,7 +88,7 @@ Same call via the path form: `POST /v1/api/newegg/product` with the body above m
 
 | name | type | required | description |
 |---|---|---|---|
-| `item_number` | string | yes | Newegg item number as shown by search or open_box: N82E16814932771, 14-932-771, 14-932-771R (open-box unit), 9UC14-932-771 (combo) or 9SIB0GJKJ60641 (marketplace). Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$.  |
+| `item_number` | string | yes | Newegg item number as shown by search or open_box: N82E16814932771, 14-932-771, 14-932-771R (open-box unit), 9UC14-932-771 (combo) or 9SIB0GJKJ60641 (marketplace). Pattern: `^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$`.  |
 
 ## Details
 
@@ -115,7 +115,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `item_number` | string | Yes | Newegg item number as shown by search or open_box: N82E16814932771, 14-932-771, 14-932-771R (open-box unit), 9UC14-932-771 (combo) or 9SIB0GJKJ60641 (marketplace). Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$. |
+| `item_number` | string | Yes | Newegg item number as shown by search or open_box: N82E16814932771, 14-932-771, 14-932-771R (open-box unit), 9UC14-932-771 (combo) or 9SIB0GJKJ60641 (marketplace). Pattern: `^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$`. |
 
 ### Example response
 

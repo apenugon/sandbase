@@ -89,7 +89,7 @@ Same call via the path form: `POST /v1/api/cisa-kev/ics-advisory` with the body 
 | name | type | required | description |
 |---|---|---|---|
 | `url` | string |  | A cisa.gov ICS or ICS medical advisory page, e.g. https://www.cisa.gov/news-events/ics-advisories/icsa-24-284-20, or a cisagov/CSAF file URL on github.com or raw.githubusercontent.com. Pattern: ^https?://.  |
-| `advisory_id` | string |  | ICSA-24-284-20 or ICSMA-24-249-01 (case-insensitive). Give advisory_id or url. Pattern: ^\s*[Ii][Cc][Ss]([Aa]\|[Mm][Aa])-[0-9]{2}-[0-9]{3}-[0-9]{2}[A-Za-z]?(-[0-9]{1,2})?\s*$.  |
+| `advisory_id` | string |  | ICSA-24-284-20 or ICSMA-24-249-01 (case-insensitive). Give advisory_id or url. Pattern: `^\s*[Ii][Cc][Ss]([Aa]\|[Mm][Aa])-[0-9]{2}-[0-9]{3}-[0-9]{2}[A-Za-z]?(-[0-9]{1,2})?\s*$`.  |
 
 ## Details
 
@@ -117,7 +117,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `advisory_id` | string | No | ICSA-24-284-20 or ICSMA-24-249-01 (case-insensitive). Give advisory_id or url. Pattern: ^\s*[Ii][Cc][Ss]([Aa]/[Mm][Aa])-[0-9]{2}-[0-9]{3}-[0-9]{2}[A-Za-z]?(-[0-9]{1,2})?\s*$. |
+| `advisory_id` | string | No | ICSA-24-284-20 or ICSMA-24-249-01 (case-insensitive). Give advisory_id or url. Pattern: `^\s*[Ii][Cc][Ss]([Aa]\|[Mm][Aa])-[0-9]{2}-[0-9]{3}-[0-9]{2}[A-Za-z]?(-[0-9]{1,2})?\s*$`. |
 | `url` | string | No | A cisa.gov ICS or ICS medical advisory page, e.g. https://www.cisa.gov/news-events/ics-advisories/icsa-24-284-20, or a cisagov/CSAF file URL on github.com or raw.githubusercontent.com. Pattern: ^https?://. |
 
 ### Example response

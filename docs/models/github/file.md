@@ -94,7 +94,7 @@ Same call via the path form: `POST /v1/api/github/file` with the body above minu
 | `url` | string |  | https://raw.githubusercontent.com/{owner}/{name}/{ref}/{path} or https://github.com/{owner}/{name}/blob/{ref}/{path}. The ref is one segment (branch, tag or SHA) or refs/heads/{branch}. Provide exactly one of url or…  |
 | `path` | string |  | File path inside the repository, for example `skills/frontend-design/SKILL.md`.  |
 | `repo` | string |  | Repository as `owner/name` (for example `anthropics/skills`), or the repository name when paired with `owner`. Requires path. Pattern:…  |
-| `owner` | string |  | Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: "firecrawl"`, `repo: "firecrawl"`. Pattern: ^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$.  |
+| `owner` | string |  | Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: "firecrawl"`, `repo: "firecrawl"`. Pattern: `^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$`.  |
 
 ## Details
 
@@ -122,10 +122,10 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `owner` | string | No | Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: "firecrawl"`, `repo: "firecrawl"`. Pattern: ^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$. |
+| `owner` | string | No | Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: "firecrawl"`, `repo: "firecrawl"`. Pattern: `^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$`. |
 | `path` | string | No | File path inside the repository, for example `skills/frontend-design/SKILL.md`. |
 | `ref` | string | No | Branch, tag or commit SHA, with repo and path. Defaults to HEAD, the default branch. |
-| `repo` | string | No | Repository as `owner/name` (for example `anthropics/skills`), or the repository name when paired with `owner`. Requires path. Pattern: ^@?/?(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/)?[A-Za-z0-9._-]{1,100}(?:\.git)?/?$. |
+| `repo` | string | No | Repository as `owner/name` (for example `anthropics/skills`), or the repository name when paired with `owner`. Requires path. Pattern: `^@?/?(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/)?[A-Za-z0-9._-]{1,100}(?:\.git)?/?$`. |
 | `url` | string | No | https://raw.githubusercontent.com/{owner}/{name}/{ref}/{path} or https://github.com/{owner}/{name}/blob/{ref}/{path}. The ref is one segment (branch, tag or SHA) or refs/heads/{branch}. Provide exactly one of url or repo with path. Pattern: ^(?:https?://)?(?:raw\.githubusercontent\.com/[^/?#\s]+/[^/?#\s]+//(?:www\.)?github\.com/[^/?#\s]+/[^/?#\s]+/(?:blob/raw)/)[^?#\s]+(?:[?#].*)?$. |
 
 ### Example response

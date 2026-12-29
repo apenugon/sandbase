@@ -120,7 +120,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `cursor` | string | No | Opaque `next_cursor` from the previous page. Omit for the first page and keep `sort` unchanged while paging. |
-| `item_number` | string | Yes | Newegg item number as used by product: N82E16819113793, 19-113-793 or marketplace 9SIC3DRM4F6818. Marketplace listings return the review pool shared by their product group. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$. |
+| `item_number` | string | Yes | Newegg item number as used by product: N82E16819113793, 19-113-793 or marketplace 9SIC3DRM4F6818. Marketplace listings return the review pool shared by their product group. Pattern: `^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$`. |
 | `since` | string | No | Calendar date (YYYY-MM-DD). With sort newest, returns only reviews submitted on or after it and stops paging at the first older review. Reviews carry a stable review_id for de-duplicating the overlap. Pattern: ^\d{4}-\d{2}-\d{2}$. |
 | `sort` | string | No | Review order. Use newest for incremental sync: submitted_at is non-increasing across pages. |
 

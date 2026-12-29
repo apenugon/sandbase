@@ -91,7 +91,7 @@ Same call via the path form: `POST /v1/api/ashby/job` with the body above minus 
 | name | type | required | description |
 |---|---|---|---|
 | `url` | string |  | A pasted posting URL https://jobs.ashbyhq.com/<board>/<job_id> or its /application form page (query strings are ignored; an /application URL turns on application_form). Exactly one of url or board+job_id. Pattern:…  |
-| `board` | string |  | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: ^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+,…  |
+| `board` | string |  | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: `^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]\|%(?:2[067BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]\|%(?:2[67BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])))?$`.  |
 | `job_id` | string |  | Posting UUID from jobs items[].id or the /<board>/<job_id> path. Pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$.  |
 | `application_form` | boolean |  | Also return the application form's questions (one more request). Defaults to true for a pasted /application URL, false otherwise.  |
 
@@ -122,7 +122,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `application_form` | boolean | No | Also return the application form's questions (one more request). Defaults to true for a pasted /application URL, false otherwise. |
-| `board` | string | No | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: ^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]/%(?:2[067BbCcDdEe]/3[0-9]/4[1-9A-Fa-f]/5[0-9AaFf]/6[1-9A-Fa-f]/7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]/%(?:2[67BbCcDdEe]/3[0-9]/4[1-9A-Fa-f]/5[0-9AaFf]/6[1-9A-Fa-f]/7[0-9Aa])))?$. |
+| `board` | string | No | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: `^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]\|%(?:2[067BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]\|%(?:2[67BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])))?$`. |
 | `job_id` | string | No | Posting UUID from jobs items[].id or the /<board>/<job_id> path. Pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$. |
 | `url` | string | No | A pasted posting URL https://jobs.ashbyhq.com/<board>/<job_id> or its /application form page (query strings are ignored; an /application URL turns on application_form). Exactly one of url or board+job_id. Pattern: ^https?://. |
 
