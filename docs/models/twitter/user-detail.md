@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Pricing
 
-$0.014286 per successful call. Failed calls are not charged. It is included in the daily free quota of each organization.
+$0.014286 per successful call. Failed calls are not charged.
 
 ---
 Machine-readable: [`catalog/models/twitter/user-detail.json`](../../../catalog/models/twitter/user-detail.json) · Store page: https://www.sandbase.ai/model/twitter/user-detail

@@ -334,6 +334,14 @@ def embedding_input() -> dict:
     return {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}
 
 
+def reconcile_quota_copy(kind: str, readme: str, pricing: dict) -> str:
+    # Older API cards can retain this boilerplate after the eligibility flag disappears.
+    # Missing metadata establishes neither eligibility nor ineligibility.
+    if kind == "api" and not (pricing.get("free_quota") or {}).get("eligible"):
+        return re.sub(r" ?It is included in the daily free quota of each organization\.(?=\s|$)", "", readme)
+    return readme
+
+
 def build_record(raw: dict, review: dict) -> dict:
     name = raw["name"]
     flags: list[str] = []
@@ -395,6 +403,7 @@ def build_record(raw: dict, review: dict) -> dict:
     examples.sort(key=lambda e: not e.get("default"))
 
     pricing, pflags = pricing_of(raw)
+    readme = reconcile_quota_copy(t, readme, pricing)
     flags += pflags
 
     rec = {
