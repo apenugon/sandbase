@@ -12,6 +12,11 @@
 | 图片或视频 | 提取文字提示词 | [图片反推](../models/sandbase/image-to-prompt.md) · [视频反推](../models/sandbase/video-to-prompt.md) |
 | 会议录音 | 生成逐字稿 | [录音转文字](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=录音转文字&type=audio) |
 | 讲稿 | 生成旁白 | [文字转语音](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=文字转语音&type=audio) |
+| 有背景噪音的录音 | 减少噪音，保留说话声 | [音频降噪](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=音频降噪) |
+| 混合音轨 | 分离人声和伴奏 | [人声分离](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=人声分离) |
+| 有对白的视频 | 替换或翻译对白 | [视频配音](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=视频配音) |
+
+已有完整台词，需要生成与视频同步的新音轨时，可查看 [Seed Audio](../models/bytedance/seed-audio/1.5/video-dubbing.md)。需要把原片对白译成另一种语言时，可查看 [ElevenLabs Dubbing](../models/elevenlabs/dubbing.md)。
 
 ## 在本地检查输入
 

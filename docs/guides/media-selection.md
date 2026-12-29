@@ -12,6 +12,11 @@ Start with the asset you have and the output you need. For example, animate a pr
 | Picture or clip | Extract a written prompt | [Image to prompt](../models/sandbase/image-to-prompt.md) · [Video to prompt](../models/sandbase/video-to-prompt.md) |
 | Meeting recording | Get a transcript | [Transcribe a recording](https://sandbaseai.github.io/cli/catalog/#filters=q=transcribe+recording&type=audio) |
 | Script | Create narration | [Text to speech](https://sandbaseai.github.io/cli/catalog/#filters=q=text-to-speech&type=audio) |
+| Noisy recording | Reduce background noise while keeping speech | [Audio denoising](https://sandbaseai.github.io/cli/catalog/#filters=q=audio+denoising) |
+| Mixed track | Separate vocals and accompaniment | [Stem separation](https://sandbaseai.github.io/cli/catalog/#filters=q=stem+separation) |
+| Video with dialogue | Replace or translate dialogue | [Video dubbing](https://sandbaseai.github.io/cli/catalog/#filters=q=video+dubbing) |
+
+With a complete script, use [Seed Audio](../models/bytedance/seed-audio/1.5/video-dubbing.md) to generate a new audio track timed to the video. To translate the original dialogue into another language, see [ElevenLabs Dubbing](../models/elevenlabs/dubbing.md).
 
 ## Inspect inputs locally
 

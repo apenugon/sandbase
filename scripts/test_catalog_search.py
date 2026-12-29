@@ -636,6 +636,18 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("demo/tool", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--search", "搜网页", "--type", "image").stdout)
 
+    def test_audio_tasks_exclude_incidental_mentions(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for term, tag in [("录音降噪", "audio-denoising"), ("声音克隆", "voice-cloning"),
+                          ("人声分离", "stem-separation"), ("视频配音", "dubbing")]:
+            data["models"][0].update(name="demo/match", type="audio", tags=[tag])
+            data["models"][1].update(name="demo/other", type="audio", tags=[], description=tag)
+            path.write_text(json.dumps(data))
+            result = self.invoke("--search", term)
+            self.assertIn("demo/match", result.stdout)
+            self.assertNotIn("demo/other", result.stdout)
+
     def test_spoken_audio_and_transcription_have_opposite_directions(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
