@@ -636,6 +636,24 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("demo/tool", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--search", "搜网页", "--type", "image").stdout)
 
+    def test_search_distinguishes_examples_from_estimates_and_preserves_json(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        row = data["models"][0]
+        row.update(type="video", name="demo/clip", required_inputs=["image", "audio"])
+        for price, expected in [
+            ({"usd_from": 0.1, "usd_to": 0.8}, "Examples $0.1–$0.8 (not a cap)"),
+            ({"usd_from": 0, "usd_to": 0}, "Example $0"),
+            ({"usd_reference": 0.2}, "Estimate $0.2"),
+        ]:
+            row["price"] = {"model": "formula", **price}
+            path.write_text(json.dumps(data))
+            result = self.invoke("--search", "demo/clip")
+            self.assertIn(expected + " | Required: image, audio", result.stdout)
+            record = json.loads(self.invoke("--search", "demo/clip", "--json").stdout)["models"][0]
+            self.assertEqual(record["price"], row["price"])
+            self.assertNotIn("required_inputs", record)
+
     def test_chinese_family_tasks_without_spaces(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
