@@ -126,9 +126,18 @@ def support_report(path):
     """Extract trace fields from a saved diagnostic without forwarding raw input."""
     if path == "-":
         if sys.stdin.isatty():
-            print("Paste one line of check_free_chat.py diagnostic JSON, then press Enter. "
+            print("Paste check_free_chat.py or CLI free-model error JSON, then press Enter. "
                   "Do not paste keys or headers.", file=sys.stderr, flush=True)
-            data = sys.stdin.buffer.readline(65537)
+            data = bytearray(sys.stdin.buffer.readline(65537))
+            # The CLI emits indented JSON with the closing brace on its own line.
+            if data.strip() == b"{":
+                while len(data) <= 65536:
+                    line = sys.stdin.buffer.readline(65537 - len(data))
+                    if not line.strip():
+                        break
+                    data.extend(line)
+                    if line.rstrip() == b"}":
+                        break
         else:
             data = sys.stdin.buffer.read(65537)
     else:
@@ -137,7 +146,17 @@ def support_report(path):
     if len(data) > 65536:
         raise ValueError
     report = json.loads(data)
-    if not isinstance(report, dict) or report.get("model") not in MODELS:
+    if not isinstance(report, dict):
+        raise ValueError
+    error = report.get("error")
+    if isinstance(error, dict) and "free_model_trace" in error:
+        if ("model" in report or "utc" in report or
+                error.get("code") not in ("INSUFFICIENT_BALANCE", "TOOL_ERROR")):
+            raise ValueError
+        report = error["free_model_trace"]
+        if not isinstance(report, dict):
+            raise ValueError
+    elif report.get("model") not in MODELS:
         raise ValueError
     utc = report.get("utc")
     if not isinstance(utc, str) or not utc.endswith("+00:00"):
@@ -170,13 +189,13 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--check-key", action="store_true", help="check local key format without sending a request")
     action.add_argument("--send", action="store_true", help="send one live request with SANDBASE_API_KEY")
-    action.add_argument("--support-report", metavar="FILE", help="extract UTC and optional request ID offline from a file or - for standard input")
+    action.add_argument("--support-report", metavar="FILE", help="extract UTC and optional request ID offline from Python or CLI diagnostic JSON (file or - for stdin)")
     args = parser.parse_args()
     if args.support_report is not None:
         try:
             trace = support_report(args.support_report)
         except (OSError, ValueError, RecursionError):
-            parser.fail("Use the original check_free_chat.py JSON report. To paste it, use --support-report -. No request sent.")
+            parser.fail("Use check_free_chat.py JSON or a CLI error with free_model_trace. To paste it, use --support-report -. No request sent.")
         print(json.dumps(trace))
         return 0
     if not args.send and not args.check_key:
