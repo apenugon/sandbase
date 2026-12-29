@@ -339,6 +339,11 @@ CLI_LAUNCHER = r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? (?:--registry=https://regis
 def inspection_query(text, parser=None):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = text.strip()
+    # IDs copied from Markdown, JSON snippets or localized prose.
+    if len(value) > 2 and value[0] + value[-1] in ('``', '""', "''", "“”", "‘’", "「」"):
+        inner = value[1:-1]
+        if valid_model_id(inner) or TOOL_NAME.fullmatch(inner):
+            return inner
     offline = re.match(r"(?:python3|py -3) examples/python/import_catalog\.py(?: |$)", value)
     if offline:
         match = re.fullmatch(r"--show (\S+) --json", value[offline.end():])
