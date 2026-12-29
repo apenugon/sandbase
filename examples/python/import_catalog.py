@@ -366,6 +366,13 @@ def inspection_query(text, parser=None):
         model = command[2]
         if TOOL_NAME.fullmatch(model):
             return model
+    elif value.startswith("https://www.sandbase.ai/"):
+        store = re.fullmatch(r"https://www\.sandbase\.ai/(model|models|apis)/([^\s?#\\]+?)/?(?:#[^\s]*)?", value)
+        if not store:
+            return text
+        model = urllib.parse.unquote(store[2])
+        if store[1] == "models" and re.fullmatch(r"deepseek/deepseek-v4\.1-flash(?:-1214)?-free", model):
+            model = model[:-5] + ":free"
     elif value.startswith(("https://github.com/", "https://raw.githubusercontent.com/")):
         doc = re.fullmatch(
             r"https://(?:github\.com/sandbaseai/sandbase/blob/|raw\.githubusercontent\.com/sandbaseai/sandbase/(?:refs/heads/)?)"

@@ -330,6 +330,20 @@ class CatalogSearchTest(unittest.TestCase):
                     self.assertIn("examples/python/estimate_text.py", result.stderr)
                     self.assertNotIn(base, result.stderr)
 
+    def test_store_urls_preserve_the_free_and_paid_ids(self):
+        import runpy
+        inspection_query = runpy.run_path(str(self.script))["inspection_query"]
+        base = "https://www.sandbase.ai/"
+        for suffix in ("", "-1214"):
+            model = "deepseek/deepseek-v4.1-flash" + suffix
+            self.assertEqual(inspection_query(base + "models/" + model + "-free#pricing"), model + ":free")
+            self.assertEqual(inspection_query(base + "models/" + model), model)
+        self.assertEqual(inspection_query(base + "models/demo/chat-free"), "demo/chat-free")
+        for path in ("apis/exa/search", "model/exa/search/"):
+            self.assertEqual(inspection_query(base + path), "exa/search")
+        for path in ("models/exa/../search", "apis/exa/search?token=private", "models/exa/%20"):
+            self.assertEqual(inspection_query(base + path), base + path)
+
     def test_reject_non_model_links(self):
         base = "https://github.com/sandbaseai/sandbase/blob/main/docs/models/"
         for path in ("catalog/index.json", "catalog/models/exa/search.md", "docs/models/exa/search.json",
