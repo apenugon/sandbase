@@ -3,7 +3,7 @@ display_name: ChronoVM Sandbox Execution
 vendor: ChronoVM
 category: more
 description: >-
-  Creates and executes code in a managed Linux sandbox with 40 GB rootfs,
+  Creates and executes code in a managed Linux KVM microVM sandbox (2 ms live fork, 40 GB rootfs),
   strong fsync I/O, and configurable CPU/memory resources. Supports shell
   execution, file operations, and Python/Node.js workflows.
 homepage: https://chronovm.com
@@ -23,11 +23,11 @@ execution:
 
 input_schema:
   type: object
-  required: [sandbox_id, command]
+  required: [sandbox_id, cmd]
   properties:
     sandbox_id: { type: string, description: Unique sandbox identifier }
-    command: { type: string, description: Shell command to execute }
-    timeout: { type: integer, minimum: 1, maximum: 3600, default: 300, description: Execution timeout in seconds }
+    cmd: { type: string, description: Shell command to execute }
+    timeout_secs: { type: integer, minimum: 1, maximum: 3600, default: 300, description: Execution timeout in seconds }
 
 output_example:
   sandbox_id: "sb-abc123"
