@@ -773,6 +773,16 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("Did you mean exa/search?", result.stderr)
         self.assertNotIn("exa/serrch", result.stderr)
 
+    def test_spoken_id_precedes_incidental_matches(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0].update(name="wechat-mp/account-basic-info", tags=["article", "search"])
+        data["models"][1].update(name="wechat-mp/article-search")
+        path.write_text(json.dumps(data))
+        page = json.loads(self.invoke("--search", "WeChat MP article search", "--json").stdout)
+        self.assertEqual([row["name"] for row in page["models"]],
+                         ["wechat-mp/article-search", "wechat-mp/account-basic-info"])
+
     def test_tool_typos_suggest_ids_without_selecting_a_model(self):
         typo = "sandbase_exa_seach"
         show = self.invoke("--show", typo, "--json")
