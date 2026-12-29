@@ -2,6 +2,8 @@
 
 [简体中文](free-chat.zh-CN.md) · [Language models](../INDEX.md#llm)
 
+Already have a `check_free_chat.py` report? [Extract the UTC time and request ID in your browser](https://sandbaseai.github.io/cli/free-models/#trace-reader). The report stays on your device. No retry or top-up is needed.
+
 [Browse free DeepSeek chat models](https://sandbaseai.github.io/cli/catalog/#filters=q=deepseek&type=llm&free=1) without installing anything or signing in. Copy the full model ID including `:free`. Removing the suffix may select a paid model.
 
 Use [check_free_chat.py](../../examples/python/check_free_chat.py) to distinguish an HTTP 402 response from a busy upstream service or an incomplete stream. Python 3.9+ is sufficient. Run from the repository root.

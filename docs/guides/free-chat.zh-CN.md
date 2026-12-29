@@ -2,6 +2,8 @@
 
 [English](free-chat.md) · [语言模型](../INDEX.md#llm)
 
+已有 `check_free_chat.py` 诊断结果？[在浏览器中提取 UTC 时间和请求 ID](https://sandbaseai.github.io/cli/zh/free-models/#trace-reader)。诊断内容仅在本机处理，无需重试或充值。
+
 [在浏览器中查找 DeepSeek 免费聊天模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=deepseek&type=llm&free=1)，无需安装或登录。复制完整的模型 ID，保留 `:free` 后缀。去掉后缀可能会选中收费型号。
 
 在 SandBase 仓库根目录打开终端，使用 Python 3.9 或更高版本。运行 `python3 examples/python/import_catalog.py --free-only --type llm --search deepseek` 查看本地目录。目录快照无法确认账户资格。
