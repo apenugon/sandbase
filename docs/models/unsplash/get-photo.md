@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/unsplash.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=unsplash%2Fget-photo#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Reading a pasted https://unsplash.com/photos/{slug} URL, or details for a photo id from search_photos.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Ffilings#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 List a filer's EDGAR filings newest first, filtered by form type (10-K, 10-Q, 8-K, S-1, 13F-HR, 4, DEF 14A ...) and filing date.
 

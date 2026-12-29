@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/newegg.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=newegg%2Fopen-box#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Open-box availability on Newegg US for a model number or product keywords: the retailer's Open Box facet, only listings flagged open-box, each with price, in-stock flag and seller.
 

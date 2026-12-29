@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/espn.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=espn%2Fboxscore#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Get player-level box score stats for a game (shots on goal, passing/rushing/receiving yards, points, rebounds, strikeouts, saves) to audit props or bets, plus per-period scoring; find the event_id with scoreboard or…
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/nvidia.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nvidia%2Fnemotron-3-nano-omni%2Faudio#inspect)
 
-**Price:** about $0.01 per call · **Modes:** async
+**Price:** variable (reference: $0.01) · **Modes:** async
 
 Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in text, for transcription, summarization, and question answering, with an optional reasoning mode.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ebay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ebay%2Fsold-listings#inspect)
 
-**Price:** about $0.003 per call · **Modes:** sync
+**Price:** variable (reference: $0.003) · **Modes:** sync
 
 Retrieve recently sold eBay listings for any keyword with optional price-range, condition, category, sold-date, and sort filters, page by page (sold price, sale date, condition, seller, item details); ideal for pricing research.
 

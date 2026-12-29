@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fadvertising-publisher-sponsors#inspect)
 
-**Price:** about $0.05 per call · **Modes:** sync
+**Price:** variable (reference: $0.05) · **Modes:** sync
 
 Use for who buys a network, and which of them buy it as a bundle: sort by podcast_coverage with a minimum.
 

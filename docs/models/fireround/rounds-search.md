@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fireround.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fireround%2Frounds-search#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Search startup funding rounds: the latest rounds, the biggest rounds, and rounds by stage, sector, investor, date or size across venture capital (VC funding) of private companies, pre-seed to growth.
 

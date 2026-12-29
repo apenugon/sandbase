@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpeople-guest-appearances#inspect)
 
-**Price:** about $0.03 per call · **Modes:** sync
+**Price:** variable (reference: $0.03) · **Modes:** sync
 
 Use for where someone has appeared, episode by episode, to read what they said: take episode.id to podcasts/transcript with speaker set to their name.
 

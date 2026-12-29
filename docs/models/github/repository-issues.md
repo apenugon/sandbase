@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/github.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=github%2Frepository-issues#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 List a GitHub repository's issues and pull requests by repository URL (GitHub lists pull requests as issues), with each one's author, state, labels, counts and body. Filter by state, sort and last-activity date.
 

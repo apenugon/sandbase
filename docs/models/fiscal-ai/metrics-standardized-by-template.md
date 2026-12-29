@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fmetrics-standardized-by-template#inspect)
 
-**Price:** about $0.001 per call · **Modes:** sync
+**Price:** variable (reference: $0.001) · **Modes:** sync
 
 Call rather than the full list when the template is already known - it is the only place the prose definition and the sub-component breakdown of each metric are published, which is what settles what a line actually…
 

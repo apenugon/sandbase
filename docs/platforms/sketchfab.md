@@ -4,9 +4,9 @@ Call 3 Sketchfab endpoints through SandBase with one API key: no separate accoun
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`sketchfab/get-model`](../models/sketchfab/get-model.md) | Details and the credit line for a model found with search_models or pasted from sketchfab.com. | about $0.01 per call |
-| [`sketchfab/get-user`](../models/sketchfab/get-user.md) | Who made a model, or how active a creator or institution (e.g. | about $0.01 per call |
-| [`sketchfab/search-models`](../models/sketchfab/search-models.md) | Find a usable 3D asset, e.g. | about $0.01 per call |
+| [`sketchfab/get-model`](../models/sketchfab/get-model.md) | Details and the credit line for a model found with search_models or pasted from sketchfab.com. | variable (reference: $0.01) |
+| [`sketchfab/get-user`](../models/sketchfab/get-user.md) | Who made a model, or how active a creator or institution (e.g. | variable (reference: $0.01) |
+| [`sketchfab/search-models`](../models/sketchfab/search-models.md) | Find a usable 3D asset, e.g. | variable (reference: $0.01) |
 
 ## Quick start
 

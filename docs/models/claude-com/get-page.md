@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/claude.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-com%2Fget-page#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To read a claude.com page an agent was given or found: a customer story, an announcement article, a product page such as /product/claude-code, a solutions page, or a claude.com help docs page (connectors, plugins,…
 

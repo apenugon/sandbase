@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fapple%2Fapp_competitors%2Flive#inspect)
 
-**Price:** about $0.0132 per call · **Modes:** sync
+**Price:** variable (reference: $0.0132) · **Modes:** sync
 
 Find App Store apps that compete with an iOS app for the same search keywords, with intersecting keyword counts and positions.
 

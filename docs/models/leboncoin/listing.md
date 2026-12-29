@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/leboncoin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=leboncoin%2Flisting#inspect)
 
-**Price:** about $0.004 per call · **Modes:** sync
+**Price:** variable (reference: $0.004) · **Modes:** sync
 
 Checking one listing found with search or pasted as a leboncoin.fr/ad/ URL: is it still online, and its price, description, photos and location.
 

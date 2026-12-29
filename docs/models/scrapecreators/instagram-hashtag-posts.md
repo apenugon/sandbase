@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Finstagram-hashtag-posts#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Use this when you know the exact hashtag and want Google-indexed public Instagram posts or reels, optional date filters, and pagination.
 

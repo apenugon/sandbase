@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fdomain-vs-domain#inspect)
 
-**Price:** about $0.16 per call · **Modes:** sync
+**Price:** variable (reference: $0.16) · **Modes:** sync
 
 Keyword gap between domains: shared and unique keywords with each domain's ranking position.
 

@@ -4,9 +4,9 @@ Call 3 Graded Cards endpoints through SandBase with one API key: no separate acc
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`graded-cards/graded-cert`](../models/graded-cards/graded-cert.md) | Look up trading card details, grades, population counts, valuation estimates, and recent sales by certificate number and grading company. | about $0.00338 per call |
-| [`graded-cards/population`](../models/graded-cards/population.md) | Get graded card population counts, gem rates, and grade distributions across grading companies using a card ID. | about $0.00338 per call |
-| [`graded-cards/population-search`](../models/graded-cards/population-search.md) | Search graded trading cards across major grading services using descriptive text to find card identifiers, overall populations, and gem… | about $0.00225 per call |
+| [`graded-cards/graded-cert`](../models/graded-cards/graded-cert.md) | Look up trading card details, grades, population counts, valuation estimates, and recent sales by certificate number and grading company. | variable (reference: $0.00338) |
+| [`graded-cards/population`](../models/graded-cards/population.md) | Get graded card population counts, gem rates, and grade distributions across grading companies using a card ID. | variable (reference: $0.00338) |
+| [`graded-cards/population-search`](../models/graded-cards/population-search.md) | Search graded trading cards across major grading services using descriptive text to find card identifiers, overall populations, and gem… | variable (reference: $0.00225) |
 
 ## Quick start
 

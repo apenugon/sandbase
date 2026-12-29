@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wikipedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wikipedia%2Freference-languages#inspect)
 
-**Price:** about $0.001 per call · **Modes:** sync
+**Price:** variable (reference: $0.001) · **Modes:** sync
 
 List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or build a project identifier.
 

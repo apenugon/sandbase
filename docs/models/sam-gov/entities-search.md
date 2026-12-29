@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sam-gov.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sam-gov%2Fentities-search#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Find registrants by name, NAICS or state; use entities_get when you already have a UEI or CAGE.
 

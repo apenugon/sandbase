@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reclame-aqui.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reclame-aqui%2Fsegments#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Discover the main_segment/sub_segment pair for segment_ranking or browse Reclame Aqui's category taxonomy.
 

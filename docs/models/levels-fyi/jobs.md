@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/levels-fyi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=levels-fyi%2Fjobs#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 Search Levels.fyi job listings by title or keyword and get each job with its salary range and estimated total compensation where Levels.fyi has them, plus company, location, listing date and job link. Returns up to 20 jobs per call, grouped by company; filter by location and sort by relevance, date or compensation.
 

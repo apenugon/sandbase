@@ -4,7 +4,7 @@ Call 3 Fundable endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`fundable/deals`](../models/fundable/deals.md) | Search and filter funding rounds by company, investor, and round details | about $0.06 per call |
+| [`fundable/deals`](../models/fundable/deals.md) | Search and filter funding rounds by company, investor, and round details | variable (reference: $0.06) |
 | [`fundable/industry-search`](../models/fundable/industry-search.md) | Search industries and super categories by name | $0 per run |
 | [`fundable/location-search`](../models/fundable/location-search.md) | Search locations by name and optionally filter by type | $0 per run |
 

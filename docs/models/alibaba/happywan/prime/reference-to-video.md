@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappywan%2Fprime%2Freference-to-video#inspect)
 
-**Price:** about $0.7 per call · **Modes:** async
+**Price:** variable (reference: $0.7) · **Modes:** async
 
 HappyWan Prime generates up to 45-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references.
 

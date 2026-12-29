@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fdomain-rank-history#inspect)
 
-**Price:** about $0.02 per call · **Modes:** sync
+**Price:** variable (reference: $0.02) · **Modes:** sync
 
 Monthly history of a domain's Semrush rank, organic keywords, organic traffic and traffic cost.
 

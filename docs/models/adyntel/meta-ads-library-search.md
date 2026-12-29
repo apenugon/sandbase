@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/adyntel.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=adyntel%2Fmeta-ads-library-search#inspect)
 
-**Price:** about $0.112 per call · **Modes:** sync
+**Price:** variable (reference: $0.112) · **Modes:** sync
 
 Search the Meta ad library by keyword and read one page.
 

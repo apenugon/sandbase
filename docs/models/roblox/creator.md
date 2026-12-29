@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/roblox.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=roblox%2Fcreator#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Who is behind a Roblox game or studio: a creator's or group's profile, member count, and the list of experiences they published with live player counts and visits.
 

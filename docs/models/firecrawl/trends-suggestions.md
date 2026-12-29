@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Ftrends-suggestions#inspect)
 
-**Price:** about $0.001 per call · **Modes:** sync
+**Price:** variable (reference: $0.001) · **Modes:** sync
 
 Disambiguate a term (Apple the company vs the fruit) before comparing interest.
 

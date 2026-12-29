@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fimages#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 Run a Google Images search and get structured results: image URLs, dimensions, titles, and source pages.
 

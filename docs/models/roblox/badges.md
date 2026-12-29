@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/roblox.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=roblox%2Fbadges#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Which badges a Roblox game awards and how many players earned each, as a proxy for player progress and engagement.
 

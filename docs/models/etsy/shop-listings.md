@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/etsy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etsy%2Fshop-listings#inspect)
 
-**Price:** about $0.0009 per call · **Modes:** sync
+**Price:** variable (reference: $0.0009) · **Modes:** sync
 
 List one Etsy shop's active listings by shop name, a page at a time, and get title, price, original price and image for each listing in one normalized response.
 

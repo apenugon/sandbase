@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fevents-transcript#inspect)
 
-**Price:** about $0.06 per call · **Modes:** sync
+**Price:** variable (reference: $0.06) · **Modes:** sync
 
 Call for what was said on the call, attributed and timed.
 

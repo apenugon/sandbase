@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/foreplay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=foreplay%2Fad-search#inspect)
 
-**Price:** about $0.0525 per call · **Modes:** sync
+**Price:** variable (reference: $0.0525) · **Modes:** sync
 
 Search the Foreplay library of live and past social ads from Facebook, Instagram, TikTok, YouTube and more by keyword, format, platform, niche, language and run time, with creative, copy and landing page.
 

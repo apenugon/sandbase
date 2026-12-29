@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.6%2Freference-to-video#inspect)
 
-**Price:** about $1.9 per call · **Modes:** async
+**Price:** variable (reference: $1.9) · **Modes:** async
 
 ByteDance's Seedance 2.6 reference-to-video model generates 4 to 30 seconds of 720p, 1080p, or 4K video from reference images, videos, and audio, and can edit or extend a reference clip.
 

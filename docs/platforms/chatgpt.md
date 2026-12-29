@@ -4,7 +4,7 @@ Call 1 ChatGPT endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`chatgpt/search`](../models/chatgpt/search.md) | Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per request, so the same… | about $0.0018 per call |
+| [`chatgpt/search`](../models/chatgpt/search.md) | Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per request, so the same… | variable (reference: $0.0018) |
 
 ## Quick start
 

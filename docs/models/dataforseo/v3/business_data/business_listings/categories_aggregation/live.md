@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbusiness_data%2Fbusiness_listings%2Fcategories_aggregation%2Flive#inspect)
 
-**Price:** about $0.048 per call · **Modes:** sync
+**Price:** variable (reference: $0.048) · **Modes:** sync
 
 Business category counts for a location or filter set, for local market sizing.
 

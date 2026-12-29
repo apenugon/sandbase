@@ -28,13 +28,13 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 | [`mureka/files/upload`](../models/mureka/files/upload.md) | Mureka File Upload stores an audio, image or video file with Mureka and returns a reusable ID for other Mureka models, such as reference,… | $0.01 per run |
 | [`mureka/lyrics`](../models/mureka/lyrics.md) | Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title. | $0.009 per run |
 | [`mureka/lyrics/extend`](../models/mureka/lyrics/extend.md) | Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels. | $0.002 per run |
-| [`mureka/podcast`](../models/mureka/podcast.md) | Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text and built-in voice. | about $0.115 per call |
+| [`mureka/podcast`](../models/mureka/podcast.md) | Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text and built-in voice. | variable (reference: $0.115) |
 | [`mureka/song/describe`](../models/mureka/song/describe.md) | Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive tags. | $0.1 per run |
 | [`mureka/song/edit`](../models/mureka/song/edit.md) | Mureka Song Edit rewrites a selected time region of a Mureka song or uploaded audio with replacement lyrics. | $0.1 per run |
 | [`mureka/song/recognize`](../models/mureka/song/recognize.md) | Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing. | $0.01 per run |
 | [`mureka/song/stem`](../models/mureka/song/stem.md) | Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with MIDI stems on… | $0.06–$0.7 per run in these examples (actual price may fall outside this range) |
 | [`mureka/song/transcribe`](../models/mureka/song/transcribe.md) | Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF sheet music and… | $0.2 per run |
-| [`mureka/speech`](../models/mureka/speech.md) | Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom uploaded voice. | about $0.04085 per call |
+| [`mureka/speech`](../models/mureka/speech.md) | Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom uploaded voice. | variable (reference: $0.04085) |
 | [`mureka/voice/clone`](../models/mureka/voice/clone.md) | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for Mureka song generation. | $3.5 per run |
 
 ## Video models

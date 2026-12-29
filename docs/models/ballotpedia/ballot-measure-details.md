@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ballotpedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ballotpedia%2Fballot-measure-details#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 After ballot_for_date or districts_for_coordinate, with a ballot measure id.
 

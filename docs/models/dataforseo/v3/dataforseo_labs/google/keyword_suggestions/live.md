@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fkeyword_suggestions%2Flive#inspect)
 
-**Price:** about $0.0126 per call · **Modes:** sync
+**Price:** variable (reference: $0.0126) · **Modes:** sync
 
 Returns Google keyword suggestions alongside relevant search metrics from DataForSEO Labs. Enables discovery of related search terms and query opportunities.
 

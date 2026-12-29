@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Fapprovals-novel-drug-approvals#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Launch tracking: which new drugs FDA approved this year or in a past year (2021 on), or when a given new drug was approved.
 

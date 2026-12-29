@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/opensanctions.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=opensanctions%2Fget-dataset#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 With a dataset name from list_datasets, search facets or an entity's data sources.
 

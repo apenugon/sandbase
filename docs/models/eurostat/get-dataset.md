@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eurostat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eurostat%2Fget-dataset#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 After search_datasets, to learn which dimensions and codes a dataset accepts before calling query_data.
 

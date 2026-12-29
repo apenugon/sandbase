@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/microsoft.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fmai-transcribe-2.5#inspect)
 
-**Price:** about $0.001667 per call · **Modes:** sync
+**Price:** variable (reference: $0.001667) · **Modes:** sync
 
 MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes audio in 65 languages with automatic language detection, mixed-language speech, and optional speaker labels.
 

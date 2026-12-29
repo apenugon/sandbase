@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/foreplay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=foreplay%2Fbrands-by-domain#inspect)
 
-**Price:** about $0.0175 per call · **Modes:** sync
+**Price:** variable (reference: $0.0175) · **Modes:** sync
 
 Find the advertiser brands Foreplay tracks for a website domain, with brand ID, name, logo and ad counts, to use in brand ad lookups.
 

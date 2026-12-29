@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bluesky.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bluesky%2Ffeed-posts#inspect)
 
-**Price:** about $0.00282 per call · **Modes:** sync
+**Price:** variable (reference: $0.00282) · **Modes:** sync
 
 List posts from any public Bluesky custom feed using its URL or AT-URI. Returns post text, author profiles, and engagement statistics in the feed's configured order.
 

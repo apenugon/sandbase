@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/target.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=target%2Freviews#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 Pull a page of 10 customer reviews for any Target.com product by URL, newest first or by helpfulness or rating: rating, title, text, date, reviewer, and verified-buyer badge.
 

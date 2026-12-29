@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/akta.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=akta%2Fnews-by-id#inspect)
 
-**Price:** about $0.0005 per call · **Modes:** async
+**Price:** variable (reference: $0.0005) · **Modes:** async
 
 Fetch complete news article records by their article ids.
 

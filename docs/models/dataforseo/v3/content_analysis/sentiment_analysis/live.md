@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fcontent_analysis%2Fsentiment_analysis%2Flive#inspect)
 
-**Price:** about $0.024036 per call · **Modes:** sync
+**Price:** variable (reference: $0.024036) · **Modes:** sync
 
 Evaluates text content to determine sentiment scores and emotional tone. Returns sentiment classifications and polarity metrics across analyzed web content.
 

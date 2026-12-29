@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/spotify.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=spotify%2Fplay-count#inspect)
 
-**Price:** about $0.0022 per call · **Modes:** sync
+**Price:** variable (reference: $0.0022) · **Modes:** sync
 
 Fetch stream counts and stats for a Spotify track, album, or artist URL.
 

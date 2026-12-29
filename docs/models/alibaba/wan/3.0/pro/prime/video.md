@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F3.0%2Fpro%2Fprime%2Fvideo#inspect)
 
-**Price:** about $1.3 per call · **Modes:** async
+**Price:** variable (reference: $1.3) · **Modes:** async
 
 Alibaba Wan 3.0 Pro Prime Video generates videos up to 30 seconds with native audio from text, a first/last frame, or reference images, videos, and audio, upscaled to 1080p, 2K, or 4K.
 

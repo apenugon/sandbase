@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbusiness_data%2Fbusiness_listings%2Fsearch%2Flive#inspect)
 
-**Price:** about $0.0156 per call · **Modes:** sync
+**Price:** variable (reference: $0.0156) · **Modes:** sync
 
 Search Google Maps business listings by category, name or location radius, with ratings, contact details and work hours.
 

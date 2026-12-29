@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fdubbing#inspect)
 
-**Price:** about $0.6 per call · **Modes:** async
+**Price:** variable (reference: $0.6) · **Modes:** async
 
 ElevenLabs Dubbing translates the speech in a video into another language while preserving each speaker's voice, timing, and background audio.
 

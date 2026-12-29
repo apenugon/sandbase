@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fcontent_analysis%2Frating_distribution%2Flive#inspect)
 
-**Price:** about $0.024 per call · **Modes:** sync
+**Price:** variable (reference: $0.024) · **Modes:** sync
 
 Returns the distribution of ratings across analyzed web content and media sources. Helps evaluate audience sentiment and review scores across aggregated citations.
 

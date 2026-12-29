@@ -4,8 +4,8 @@ Call 2 Leboncoin endpoints through SandBase with one API key: no separate accoun
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`leboncoin/listing`](../models/leboncoin/listing.md) | Checking one listing found with search or pasted as a leboncoin.fr/ad/ URL: is it still online, and its price, description, photos and… | about $0.004 per call |
-| [`leboncoin/search`](../models/leboncoin/search.md) | Finding second-hand goods, used cars, homes to buy or rent, commercial premises or businesses for sale in France, comparing asking prices,… | about $0.004 per call |
+| [`leboncoin/listing`](../models/leboncoin/listing.md) | Checking one listing found with search or pasted as a leboncoin.fr/ad/ URL: is it still online, and its price, description, photos and… | variable (reference: $0.004) |
+| [`leboncoin/search`](../models/leboncoin/search.md) | Finding second-hand goods, used cars, homes to buy or rent, commercial premises or businesses for sale in France, comparing asking prices,… | variable (reference: $0.004) |
 
 ## Quick start
 

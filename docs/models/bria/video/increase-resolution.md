@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/bria.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bria%2Fvideo%2Fincrease-resolution#inspect)
 
-**Price:** about $0.7 per call · **Modes:** async
+**Price:** variable (reference: $0.7) · **Modes:** async
 
 Video Increase Resolution by Bria enlarges a video under 30 seconds by 2× or 4×, optionally keeping its audio, and exports to MP4, MOV, MKV, WebM, or GIF with H.264, H.265, VP9, or ProRes.
 

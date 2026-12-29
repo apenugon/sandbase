@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Ffinancials-balance-sheet-as-reported#inspect)
 
-**Price:** about $0.06 per call · **Modes:** sync
+**Price:** variable (reference: $0.06) · **Modes:** sync
 
 Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other.
 

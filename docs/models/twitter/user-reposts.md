@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fuser-reposts#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 List tweets reposted by a specified Twitter account in reverse chronological order. Returns original tweet details, author information, engagement counts, and repost timestamps.
 

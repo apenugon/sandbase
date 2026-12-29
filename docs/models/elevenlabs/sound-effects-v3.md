@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fsound-effects-v3#inspect)
 
-**Price:** about $0.01 per call · **Modes:** async
+**Price:** variable (reference: $0.01) · **Modes:** async
 
 ElevenLabs Sound Effects v3 generates sound effects and ambiences from a text description, 0.5 to 30 seconds long, with optional seamless looping.
 

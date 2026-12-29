@@ -4,13 +4,13 @@ Call 7 TMDB endpoints through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`tmdb/get-credits`](../models/tmdb/get-credits.md) | Who is in a film or show and who made it, beyond the top-billed strip get_title returns. | about $0.01 per call |
-| [`tmdb/get-person`](../models/tmdb/get-person.md) | Who someone is and what they have been in or worked on. | about $0.01 per call |
-| [`tmdb/get-release-dates`](../models/tmdb/get-release-dates.md) | Is a film out yet, where and when it was or will be released, and with which rating. | about $0.01 per call |
-| [`tmdb/get-season`](../models/tmdb/get-season.md) | Episode list and air dates of a season; is a new episode out yet. | about $0.01 per call |
-| [`tmdb/get-title`](../models/tmdb/get-title.md) | Details of a known movie or show: when it came out, what it is about, who is in it, how it is rated, and whether TMDB shows it as streaming. | about $0.01 per call |
-| [`tmdb/get-watch-providers`](../models/tmdb/get-watch-providers.md) | Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US). | about $0.01 per call |
-| [`tmdb/search`](../models/tmdb/search.md) | Resolve a title or person name to a TMDB id and media type before calling get_title, get_credits, get_watch_providers, get_release_dates,… | about $0.01 per call |
+| [`tmdb/get-credits`](../models/tmdb/get-credits.md) | Who is in a film or show and who made it, beyond the top-billed strip get_title returns. | variable (reference: $0.01) |
+| [`tmdb/get-person`](../models/tmdb/get-person.md) | Who someone is and what they have been in or worked on. | variable (reference: $0.01) |
+| [`tmdb/get-release-dates`](../models/tmdb/get-release-dates.md) | Is a film out yet, where and when it was or will be released, and with which rating. | variable (reference: $0.01) |
+| [`tmdb/get-season`](../models/tmdb/get-season.md) | Episode list and air dates of a season; is a new episode out yet. | variable (reference: $0.01) |
+| [`tmdb/get-title`](../models/tmdb/get-title.md) | Details of a known movie or show: when it came out, what it is about, who is in it, how it is rated, and whether TMDB shows it as streaming. | variable (reference: $0.01) |
+| [`tmdb/get-watch-providers`](../models/tmdb/get-watch-providers.md) | Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US). | variable (reference: $0.01) |
+| [`tmdb/search`](../models/tmdb/search.md) | Resolve a title or person name to a TMDB id and media type before calling get_title, get_credits, get_watch_providers, get_release_dates,… | variable (reference: $0.01) |
 
 ## Quick start
 

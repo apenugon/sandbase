@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sketchfab.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sketchfab%2Fget-model#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Details and the credit line for a model found with search_models or pasted from sketchfab.com.
 

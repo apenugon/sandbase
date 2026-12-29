@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hyperliquid.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hyperliquid%2Fpredicted-fundings#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Compare upcoming funding across venues or fetch the next Hyperliquid funding for all coins in one call.
 

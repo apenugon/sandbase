@@ -33,19 +33,19 @@ Call 38 Reddit endpoints through SandBase with one API key: no separate account,
 | [`reddit/app/user-profile`](../models/reddit/app/user-profile.md) | Returns detailed profile information for a specified Reddit app user by username. Supports an optional flag to clean and format the output… | $0.001 per call |
 | [`reddit/app/user-trophies`](../models/reddit/app/user-trophies.md) | Returns a list of public trophies and achievements for a specified Reddit account. Users can supply a username and optionally request… | $0.001 per call |
 | [`reddit/painpoint`](../models/reddit/painpoint.md) | Get pain point keywords, sentiment counts, and source discussions for any topic or product keyword on Reddit. | $0.108–$0.324 per run in these examples (actual price may fall outside this range) |
-| [`reddit/post`](../models/reddit/post.md) | Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON. | about $0.0005 per call |
-| [`reddit/post-comments`](../models/reddit/post-comments.md) | List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment). Replies carry the parentId of the comment they… | about $0.0006 per call |
-| [`reddit/post-transcript`](../models/reddit/post-transcript.md) | Extract the spoken transcript from a Reddit video post by URL. | about $0.0012 per call |
-| [`reddit/profile`](../models/reddit/profile.md) | Fetch a Reddit user's public profile (karma split, post and comment counts, bio, avatar, account age) by username. | about $0.0008 per call |
+| [`reddit/post`](../models/reddit/post.md) | Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON. | variable (reference: $0.0005) |
+| [`reddit/post-comments`](../models/reddit/post-comments.md) | List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment). Replies carry the parentId of the comment they… | variable (reference: $0.0006) |
+| [`reddit/post-transcript`](../models/reddit/post-transcript.md) | Extract the spoken transcript from a Reddit video post by URL. | variable (reference: $0.0012) |
+| [`reddit/profile`](../models/reddit/profile.md) | Fetch a Reddit user's public profile (karma split, post and comment counts, bio, avatar, account age) by username. | variable (reference: $0.0008) |
 | [`reddit/search`](../models/reddit/search.md) | Search Reddit posts by keyword with an optional continuation token. Use it to discover topic-related discussions or continue through… | $0.014286 per call |
-| [`reddit/search-comments`](../models/reddit/search-comments.md) | Search Reddit comments across all subreddits by keyword and retrieve comment text, author, score, and associated post details. Input a… | about $0.00282 per call |
-| [`reddit/subreddit-details`](../models/reddit/subreddit-details.md) | Fetch a subreddit's metadata (weekly active users, description, and category). | about $0.00038 per call |
-| [`reddit/subreddit-posts`](../models/reddit/subreddit-posts.md) | Fetch posts from a subreddit listing (hot, new, or top). | about $0.00038 per call |
-| [`reddit/subreddit-rules`](../models/reddit/subreddit-rules.md) | Get posting and commenting rules for a specified subreddit, including rule titles, detailed descriptions, and target scopes. | about $0.00282 per call |
-| [`reddit/subreddit-search`](../models/reddit/subreddit-search.md) | Search posts within a single subreddit by query, sort, and timeframe. | about $0.00035 per call |
-| [`reddit/trending-posts`](../models/reddit/trending-posts.md) | Get currently trending Reddit posts across all subreddits with stable cursor pagination. | about $0.0003 per call |
-| [`reddit/user-comments`](../models/reddit/user-comments.md) | List a Reddit user's comments by username, sorted by new, top, hot, or controversial, with the parent post title and subreddit on every… | about $0.0006 per call |
-| [`reddit/user-posts`](../models/reddit/user-posts.md) | List a Reddit user's posts by username, sorted by new, top, hot, or controversial, with cursor pagination. | about $0.00038 per call |
+| [`reddit/search-comments`](../models/reddit/search-comments.md) | Search Reddit comments across all subreddits by keyword and retrieve comment text, author, score, and associated post details. Input a… | variable (reference: $0.00282) |
+| [`reddit/subreddit-details`](../models/reddit/subreddit-details.md) | Fetch a subreddit's metadata (weekly active users, description, and category). | variable (reference: $0.00038) |
+| [`reddit/subreddit-posts`](../models/reddit/subreddit-posts.md) | Fetch posts from a subreddit listing (hot, new, or top). | variable (reference: $0.00038) |
+| [`reddit/subreddit-rules`](../models/reddit/subreddit-rules.md) | Get posting and commenting rules for a specified subreddit, including rule titles, detailed descriptions, and target scopes. | variable (reference: $0.00282) |
+| [`reddit/subreddit-search`](../models/reddit/subreddit-search.md) | Search posts within a single subreddit by query, sort, and timeframe. | variable (reference: $0.00035) |
+| [`reddit/trending-posts`](../models/reddit/trending-posts.md) | Get currently trending Reddit posts across all subreddits with stable cursor pagination. | variable (reference: $0.0003) |
+| [`reddit/user-comments`](../models/reddit/user-comments.md) | List a Reddit user's comments by username, sorted by new, top, hot, or controversial, with the parent post title and subreddit on every… | variable (reference: $0.0006) |
+| [`reddit/user-posts`](../models/reddit/user-posts.md) | List a Reddit user's posts by username, sorted by new, top, hot, or controversial, with cursor pagination. | variable (reference: $0.00038) |
 
 ## Quick start
 

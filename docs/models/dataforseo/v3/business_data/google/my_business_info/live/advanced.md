@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbusiness_data%2Fgoogle%2Fmy_business_info%2Flive%2Fadvanced#inspect)
 
-**Price:** about $0.0054 per call · **Modes:** sync
+**Price:** variable (reference: $0.0054) · **Modes:** sync
 
 Returns comprehensive Google Business Profile data, including local listing details, customer reviews, ratings, and business attributes for targeted locations.
 

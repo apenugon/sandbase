@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Finsider-transactions-status#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To learn which quarters exist and whether a quarter was re-posted before insider_transactions_list, or to hand the file URL to a downstream that reads the ZIP itself.
 

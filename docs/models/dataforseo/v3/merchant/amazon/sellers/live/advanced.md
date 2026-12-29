@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fmerchant%2Famazon%2Fsellers%2Flive%2Fadvanced#inspect)
 
-**Price:** about $0.0033 per call · **Modes:** sync
+**Price:** variable (reference: $0.0033) · **Modes:** sync
 
 Retrieves real-time Amazon seller information and merchant data across e-commerce listings. Returns merchant profiles, ratings, and seller metrics for competitive analysis.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/naver.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=naver%2Fblog-search#inspect)
 
-**Price:** about $0.032 per call · **Modes:** sync
+**Price:** variable (reference: $0.032) · **Modes:** sync
 
 Search up to five enriched Naver blog results by keyword with stable cursor pagination: result rank, title, excerpt, post and blogger URLs, blogger name, publish time, and Naver's total match count.
 

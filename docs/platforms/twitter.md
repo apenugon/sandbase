@@ -8,14 +8,14 @@ Call 24 Twitter endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`twitter/bulk/tweet-search`](../models/twitter/bulk/tweet-search.md) | Scrape X (Twitter) tweets from search queries, profiles, lists, and tweet URLs at scale. | about $0.0006 per call |
+| [`twitter/bulk/tweet-search`](../models/twitter/bulk/tweet-search.md) | Scrape X (Twitter) tweets from search queries, profiles, lists, and tweet URLs at scale. | variable (reference: $0.0006) |
 | [`twitter/post-comments`](../models/twitter/post-comments.md) | Get the latest comments for an X (Twitter) post identified by tweet ID, with cursor pagination. Use it to review recent discussion on a… | $0.014286 per call |
 | [`twitter/post-detail`](../models/twitter/post-detail.md) | Get the full detail of an X (Twitter) post identified by its tweet ID. Use it to inspect a known post after finding it through search, a… | $0.014286 per call |
 | [`twitter/search`](../models/twitter/search.md) | Search X (Twitter) by keyword across top, latest, media, people, or list result modes with cursor pagination. Use it to find public… | $0.014286 per call |
-| [`twitter/similar-accounts`](../models/twitter/similar-accounts.md) | List accounts that X recommends as similar to a specified public profile by username. | about $0.0012 per call |
+| [`twitter/similar-accounts`](../models/twitter/similar-accounts.md) | List accounts that X recommends as similar to a specified public profile by username. | variable (reference: $0.0012) |
 | [`twitter/user-detail`](../models/twitter/user-detail.md) | Get an X (Twitter) user profile identified by its numeric Rest ID. Use it to review a known account before monitoring its posts or… | $0.014286 per call |
 | [`twitter/user-posts`](../models/twitter/user-posts.md) | Get posts published by an X (Twitter) user identified by Rest ID, with cursor pagination. Use it to browse a known account's timeline or… | $0.014286 per call |
-| [`twitter/user-reposts`](../models/twitter/user-reposts.md) | List tweets reposted by a specified Twitter account in reverse chronological order. Returns original tweet details, author information,… | about $0.0012 per call |
+| [`twitter/user-reposts`](../models/twitter/user-reposts.md) | List tweets reposted by a specified Twitter account in reverse chronological order. Returns original tweet details, author information,… | variable (reference: $0.0012) |
 | [`twitter/web-v2/post-comments`](../models/twitter/web-v2/post-comments.md) | Retrieve the threaded reply conversation for a specific post, ranked by relevance. Requires a post ID and supports cursor-based pagination. | $0.02 per call |
 | [`twitter/web-v2/search-timeline`](../models/twitter/web-v2/search-timeline.md) | Search posts, users, or lists on Twitter by keyword and category type. | $0.02 per call |
 | [`twitter/web-v2/tweet-detail`](../models/twitter/web-v2/tweet-detail.md) | Get comprehensive data and engagement metrics for an individual post using its unique ID. | $0.02 per call |

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/chatgpt.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=chatgpt%2Fsearch#inspect)
 
-**Price:** about $0.0018 per call · **Modes:** sync
+**Price:** variable (reference: $0.0018) · **Modes:** sync
 
 Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per request, so the same prompt returns different wording and a different source set.
 

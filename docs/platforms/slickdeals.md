@@ -4,8 +4,8 @@ Call 2 Slickdeals endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`slickdeals/deal`](../models/slickdeals/deal.md) | Fetch one Slickdeals deal by URL and get title, price, list price, store, coupon code, score, views, comments, and description in one… | about $0.00213 per call |
-| [`slickdeals/search`](../models/slickdeals/search.md) | Search Slickdeals deals by keyword with optional sort, price, discount, and page filters and get title, price, list price, store, score,… | about $0.00213 per call |
+| [`slickdeals/deal`](../models/slickdeals/deal.md) | Fetch one Slickdeals deal by URL and get title, price, list price, store, coupon code, score, views, comments, and description in one… | variable (reference: $0.00213) |
+| [`slickdeals/search`](../models/slickdeals/search.md) | Search Slickdeals deals by keyword with optional sort, price, discount, and page filters and get title, price, list price, store, score,… | variable (reference: $0.00213) |
 
 ## Quick start
 

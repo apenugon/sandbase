@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vrbo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vrbo%2Fsearch#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 Search Vrbo vacation rentals by destination and dates, with guest, bedroom, bed, bathroom and price filters, and get up to 50 listings per call: Vrbo property ID and link, name, summary line, property type, bedrooms, beds, guest rating and review count, nightly and total stay price with the original nightly price before any discount, and photos as normalized JSON. Page with offset; the price is the same whatever the limit.
 

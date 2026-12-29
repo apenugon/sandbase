@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/discogs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=discogs%2Flabel#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images.
 

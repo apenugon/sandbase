@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/claude-code-docs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-code-docs%2Fchangelog#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To check when a Claude Code feature, flag or fix shipped, or what changed since a given version.
 

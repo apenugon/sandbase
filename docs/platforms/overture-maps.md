@@ -4,9 +4,9 @@ Call 3 Overture Maps endpoints through SandBase with one API key: no separate ac
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`overture-maps/place`](../models/overture-maps/place.md) | Refresh or resolve a known Overture place id; check whether a place still exists in the latest release. | about $0.01 per call |
-| [`overture-maps/places-in-bbox`](../models/overture-maps/places-in-bbox.md) | Enumerate POIs in an area: every restaurant in a neighbourhood, all gas stations in a town, business listings across a county page by page. | about $0.01 per call |
-| [`overture-maps/places-nearby`](../models/overture-maps/places-nearby.md) | Find businesses or POIs near a coordinate (coffee shops near a hotel, hospitals near an address, everything on a block). | about $0.01 per call |
+| [`overture-maps/place`](../models/overture-maps/place.md) | Refresh or resolve a known Overture place id; check whether a place still exists in the latest release. | variable (reference: $0.01) |
+| [`overture-maps/places-in-bbox`](../models/overture-maps/places-in-bbox.md) | Enumerate POIs in an area: every restaurant in a neighbourhood, all gas stations in a town, business listings across a county page by page. | variable (reference: $0.01) |
+| [`overture-maps/places-nearby`](../models/overture-maps/places-nearby.md) | Find businesses or POIs near a coordinate (coffee shops near a hotel, hospitals near an address, everything on a block). | variable (reference: $0.01) |
 
 ## Quick start
 

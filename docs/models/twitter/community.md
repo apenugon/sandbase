@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fcommunity#inspect)
 
-**Price:** about $0.0001 per call · **Modes:** sync
+**Price:** variable (reference: $0.0001) · **Modes:** sync
 
 Fetch a Twitter/X community's public details (name, description, member count, join policy) by URL.
 

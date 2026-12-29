@@ -6,7 +6,7 @@ Call 3 Upwork endpoints through SandBase with one API key: no separate account, 
 |---|---|---|
 | [`upwork/freelancers`](../models/upwork/freelancers.md) | Search Upwork freelancer profiles by keyword, continent, and rating status. Returns profile summaries, hourly rates, skills, earnings, and… | $0.002084–$0.04168 per run in these examples (actual price may fall outside this range) |
 | [`upwork/job-detail`](../models/upwork/job-detail.md) | Get detailed information about a single public Upwork job posting using its URL or job ID. | $0.001188 per run in this example (actual price may vary) |
-| [`upwork/jobs`](../models/upwork/jobs.md) | Search Upwork job postings by keyword, with up to 25 fresh listings per request. | about $0.007 per call |
+| [`upwork/jobs`](../models/upwork/jobs.md) | Search Upwork job postings by keyword, with up to 25 fresh listings per request. | variable (reference: $0.007) |
 
 ## Quick start
 

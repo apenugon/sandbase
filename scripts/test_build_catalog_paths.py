@@ -53,6 +53,12 @@ class CatalogPriceTests(unittest.TestCase):
                 self.assertNotIn(claim, path.read_text(encoding="utf-8"), str(path))
 
 
+    def test_reference_price_is_not_a_fixed_fee(self):
+        from build_catalog import price_line
+        price = dict(model="formula", formula="params.seconds * 0.1", reference_price=0.5)
+        self.assertEqual(price_line(price), "variable (reference: $0.5)")
+        self.assertEqual(price_line(dict(model="per_call", per_call=0.5)), "$0.5 per call")
+
     def test_formula_examples_are_not_price_limits(self):
         from build_catalog import price_line
         price = dict(model="formula", formula="params.size * 0.18",

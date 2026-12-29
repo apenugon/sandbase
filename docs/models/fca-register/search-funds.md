@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fca.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fca-register%2Fsearch-funds#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You know (part of) a fund or umbrella name or a PRN and need its status, structure or the `fund_id` that get_fund takes.
 

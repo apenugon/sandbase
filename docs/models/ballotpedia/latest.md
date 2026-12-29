@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ballotpedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ballotpedia%2Flatest#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure news.
 

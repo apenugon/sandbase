@@ -4,9 +4,9 @@ Call 3 Amazon France endpoints through SandBase with one API key: no separate ac
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`amazon-fr/product`](../models/amazon-fr/product.md) | You have an ASIN or an amazon.fr product URL and want the current offer, stock and delivery promise, optionally for a specific French… | about $0.01 per call |
-| [`amazon-fr/search`](../models/amazon-fr/search.md) | Find amazon.fr products by keyword before reading one with `product`. | about $0.01 per call |
-| [`amazon-fr/suggestions`](../models/amazon-fr/suggestions.md) | Expand or correct a shopper's partial query before calling `search`. | about $0.01 per call |
+| [`amazon-fr/product`](../models/amazon-fr/product.md) | You have an ASIN or an amazon.fr product URL and want the current offer, stock and delivery promise, optionally for a specific French… | variable (reference: $0.01) |
+| [`amazon-fr/search`](../models/amazon-fr/search.md) | Find amazon.fr products by keyword before reading one with `product`. | variable (reference: $0.01) |
+| [`amazon-fr/suggestions`](../models/amazon-fr/suggestions.md) | Expand or correct a shopper's partial query before calling `search`. | variable (reference: $0.01) |
 
 ## Quick start
 

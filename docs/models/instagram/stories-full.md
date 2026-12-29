@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fstories-full#inspect)
 
-**Price:** about $0.0022 per call · **Modes:** sync
+**Price:** variable (reference: $0.0022) · **Modes:** sync
 
 Fetch a public Instagram account's currently live stories with media, type, dimensions, posting time, and 24-hour expiry by username.
 

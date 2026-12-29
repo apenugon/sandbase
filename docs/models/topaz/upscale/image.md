@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/topaz-labs.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=topaz%2Fupscale%2Fimage#inspect)
 
-**Price:** about $0.08 per call · **Modes:** async
+**Price:** variable (reference: $0.08) · **Modes:** async
 
 Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fsuitability-publisher-shows#inspect)
 
-**Price:** about $0.05 per call · **Modes:** sync
+**Price:** variable (reference: $0.05) · **Modes:** sync
 
 Use to build an inclusion or exclusion list inside one network: its shows by tier, or the ones exposed in a category.
 

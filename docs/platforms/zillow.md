@@ -12,7 +12,7 @@ Call 7 Zillow endpoints through SandBase with one API key: no separate account, 
 | [`zillow/open-houses`](../models/zillow/open-houses.md) | Retrieve the scheduled open houses for a property listing by its Zillow property ID (zpid), together with the property's address for… | $0.03 per call |
 | [`zillow/property-details`](../models/zillow/property-details.md) | Fetch full details for a single Zillow property listing by URL (price, facts and features, photos, and price/tax history). | $0.0008 per call (free daily quota) |
 | [`zillow/search`](../models/zillow/search.md) | Search Zillow listings by region or map bounds with status, price, beds, baths, home type and size filters, returning address, price,… | $0.01 per call |
-| [`zillow/zestimate`](../models/zillow/zestimate.md) | Get a home's Zestimate and rent Zestimate from Zillow by its listing URL, along with price, facts and features, photos, and price/tax… | about $0.0008 per call |
+| [`zillow/zestimate`](../models/zillow/zestimate.md) | Get a home's Zestimate and rent Zestimate from Zillow by its listing URL, along with price, facts and features, photos, and price/tax… | variable (reference: $0.0008) |
 
 ## Quick start
 

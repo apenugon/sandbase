@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpodcasts-show-format#inspect)
 
-**Price:** about $0.03 per call · **Modes:** sync
+**Price:** variable (reference: $0.03) · **Modes:** sync
 
 Use for the exact rates and distributions behind a show's format: how often it has guests, how long episodes run, how often it posts and on which days.
 

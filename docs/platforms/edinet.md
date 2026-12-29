@@ -4,7 +4,7 @@ Call 1 EDINET endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`edinet/documents`](../models/edinet/documents.md) | List the corporate disclosure documents filed with Japan's EDINET on a given date, with document ID, filer, document type, period and… | about $1e-05 per call |
+| [`edinet/documents`](../models/edinet/documents.md) | List the corporate disclosure documents filed with Japan's EDINET on a given date, with document ID, filer, document type, period and… | variable (reference: $1e-05) |
 
 ## Quick start
 

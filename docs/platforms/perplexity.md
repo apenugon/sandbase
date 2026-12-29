@@ -4,7 +4,7 @@ Call 1 Perplexity endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`perplexity/search`](../models/perplexity/search.md) | Ask Perplexity a web-grounded question and receive an answer with source citations. | about $0.002 per call |
+| [`perplexity/search`](../models/perplexity/search.md) | Ask Perplexity a web-grounded question and receive an answer with source citations. | variable (reference: $0.002) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Faudio-reels#inspect)
 
-**Price:** about $0.0011 per call · **Modes:** sync
+**Price:** variable (reference: $0.0011) · **Modes:** sync
 
 List Instagram reels that use a given audio track by audio id.
 

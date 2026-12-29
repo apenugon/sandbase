@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbacklinks%2Fdomain_pages_summary%2Flive#inspect)
 
-**Price:** about $0.02436 per call · **Modes:** sync
+**Price:** variable (reference: $0.02436) · **Modes:** sync
 
 Backlink metrics for each page of a domain: backlinks, referring domains and rank per page.
 

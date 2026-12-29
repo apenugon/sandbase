@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpodcasts-episode-speakers#inspect)
 
-**Price:** about $0.03 per call · **Modes:** sync
+**Price:** variable (reference: $0.03) · **Modes:** sync
 
 Use to find who was on an episode and in what role, with the person slug to follow into people/profile or people/guest.
 

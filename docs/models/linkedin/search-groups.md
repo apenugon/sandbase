@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fsearch-groups#inspect)
 
-**Price:** about $0.0013 per call · **Modes:** sync
+**Price:** variable (reference: $0.0013) · **Modes:** sync
 
 Search LinkedIn groups by keyword, 10 per page: group name, URL, member count, summary, and logo.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crossref.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crossref%2Fworks-search#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Search ~180M Crossref DOIs by bibliographic query, title, or author with filters for work type, publication year range, funding organization, journal ISSN, open CC0/CC BY licenses, and retraction or correction notices.
 

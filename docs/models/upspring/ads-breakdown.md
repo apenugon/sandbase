@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/upspring.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upspring%2Fads-breakdown#inspect)
 
-**Price:** about $0.05 per call · **Modes:** sync
+**Price:** variable (reference: $0.05) · **Modes:** sync
 
 Use for how a market advertises: the share of hooks, personas, offers or formats across a vertical, brand or filter.
 

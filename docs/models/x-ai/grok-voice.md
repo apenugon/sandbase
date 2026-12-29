@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xai.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-voice#inspect)
 
-**Price:** about $0.04 per call · **Modes:** async
+**Price:** variable (reference: $0.04) · **Modes:** async
 
 Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its transcript. Optional instructions set the agent's persona, and 28 built-in xAI voices are available.
 

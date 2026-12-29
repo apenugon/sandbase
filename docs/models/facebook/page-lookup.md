@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fpage-lookup#inspect)
 
-**Price:** about $0.00975 per call · **Modes:** sync
+**Price:** variable (reference: $0.00975) · **Modes:** sync
 
 Look up Facebook Pages and profiles by name with Facebook's own quick search. A name lookup that returns basic identity fields only: name, URL, profile image, Facebook id, and verified status. Matches can include personal profiles as well as Pages. For full Page details (category, followers, phone, website), use facebook.search_pages.
 

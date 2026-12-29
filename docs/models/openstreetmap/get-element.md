@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/openstreetmap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openstreetmap%2Fget-element#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Detail for an id returned by `search_elements`, `geocode` or `map_bbox`; `full` for a way or boundary geometry.
 

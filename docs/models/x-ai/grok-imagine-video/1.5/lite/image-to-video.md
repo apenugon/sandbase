@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/xai.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-imagine-video%2F1.5%2Flite%2Fimage-to-video#inspect)
 
-**Price:** about $0.19 per call · **Modes:** async
+**Price:** variable (reference: $0.19) · **Modes:** async
 
 Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, animates an image into a 1-15 second video with native audio.
 

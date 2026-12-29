@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reclame-aqui.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reclame-aqui%2Fsearch-companies#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Start here to resolve a company's shortname and numeric id from a name or CNPJ before calling company, company_complaints or search_complaints.
 

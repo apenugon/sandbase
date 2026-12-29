@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/discogs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=discogs%2Flabel-releases#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 A label's catalog, one page at a time: one row per catalog number, shown by its first release, with artist, title, format and year, in catalog-number order.
 

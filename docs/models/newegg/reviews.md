@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/newegg.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=newegg%2Freviews#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Every written customer review for a Newegg US item, 100 per page: rating, title, text, pros, cons, public display name, ISO submission time, purchased-from-Newegg flag, helpful votes and photo count, plus the item's…
 

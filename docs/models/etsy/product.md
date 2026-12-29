@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/etsy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etsy%2Fproduct#inspect)
 
-**Price:** about $0.00187 per call · **Modes:** sync
+**Price:** variable (reference: $0.00187) · **Modes:** sync
 
 Look up one Etsy listing by id and get its price, images, description, rating, reviews count, shop, category, variations, stock, ship-from country, favorites and materials in one normalized response.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fec.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fec%2Findependent-expenditures#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Who spent independently for or against a candidate and how much, or what a super PAC spent on which races.
 

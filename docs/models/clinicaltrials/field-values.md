@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/clinicaltrials-gov.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clinicaltrials%2Ffield-values#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You need the valid values of a registry field or the distribution of a field across all studies.
 

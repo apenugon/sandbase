@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fads-search#inspect)
 
-**Price:** about $0.0011 per call · **Modes:** sync
+**Price:** variable (reference: $0.0011) · **Modes:** sync
 
 Search the Meta Ad Library by keyword and get matching ads (advertiser, creative text, CTA, platforms, and run dates) with cursor pagination.
 

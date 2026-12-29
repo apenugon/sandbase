@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pixverse.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fsound-effects#inspect)
 
-**Price:** about $0.6 per call · **Modes:** async
+**Price:** variable (reference: $0.6) · **Modes:** async
 
 PixVerse Sound Effects generates a soundtrack of effects and ambience for a silent or existing video, optionally guided by a text prompt and mixed with the original audio.
 

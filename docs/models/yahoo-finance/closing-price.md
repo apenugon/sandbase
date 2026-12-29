@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/yahoo-finance.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-finance%2Fclosing-price#inspect)
 
-**Price:** about $0.00099 per call · **Modes:** sync
+**Price:** variable (reference: $0.00099) · **Modes:** sync
 
 Get a stock or ETF's latest price and previous closing price from Yahoo Finance by ticker symbol, with day high/low, change, volume, and market cap. Returns the most recent session only; historical dates are not supported.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/benzinga.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=benzinga%2Fnews-wiims#inspect)
 
-**Price:** about $0.09 per call · **Modes:** sync
+**Price:** variable (reference: $0.09) · **Modes:** sync
 
 Use this to answer why a stock moved: WIIMs are the short attributed explanations Benzinga files against a ticker's price action.
 

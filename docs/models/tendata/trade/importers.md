@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tendata.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tendata%2Ftrade%2Fimporters#inspect)
 
-**Price:** about $0.019 per call · **Modes:** async
+**Price:** variable (reference: $0.019) · **Modes:** async
 
 Rank importers that match a customs trade query (HS code, product, countries, ports, date window), with aggregated weight, USD value and shipment count per importer.
 

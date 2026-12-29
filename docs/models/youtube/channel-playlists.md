@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fchannel-playlists#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 List a YouTube channel's playlists by handle or channel ID with cursor pagination (title, video count, thumbnail).
 

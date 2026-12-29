@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bluesky.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bluesky%2Ffollowers#inspect)
 
-**Price:** about $0.00197 per call · **Modes:** sync
+**Price:** variable (reference: $0.00197) · **Modes:** sync
 
 List the accounts following a Bluesky user in reverse chronological order using their handle, DID, or profile URL.
 

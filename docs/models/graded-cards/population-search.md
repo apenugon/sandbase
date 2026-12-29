@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/graded-cards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=graded-cards%2Fpopulation-search#inspect)
 
-**Price:** about $0.00225 per call · **Modes:** sync
+**Price:** variable (reference: $0.00225) · **Modes:** sync
 
 Search graded trading cards across major grading services using descriptive text to find card identifiers, overall populations, and gem mint counts.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fcommunity-moderators#inspect)
 
-**Price:** about $0.0036 per call · **Modes:** sync
+**Price:** variable (reference: $0.0036) · **Modes:** sync
 
 Moderators of an X Community by community ID, with profile details and cursor pagination.
 

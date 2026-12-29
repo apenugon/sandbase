@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/upspring.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upspring%2Fads-detail#inspect)
 
-**Price:** about $0.1 per call · **Modes:** sync
+**Price:** variable (reference: $0.1) · **Modes:** sync
 
 Use for everything about one ad: its scored creative dimensions, hook, offer, landing page URL and product data.
 

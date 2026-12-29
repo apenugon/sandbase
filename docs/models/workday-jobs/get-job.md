@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/workday.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=workday-jobs%2Fget-job#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 With a pasted Workday posting URL, or career_site plus an external_path from search_jobs.
 

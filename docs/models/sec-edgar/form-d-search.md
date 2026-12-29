@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Fform-d-search#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Private fundraising disclosed to the SEC: which startups or funds filed a Form D this week, a company's Form D history (pass cik), recent Biotechnology raises in California, or new pooled investment funds.
 

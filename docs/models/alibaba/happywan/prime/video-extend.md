@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappywan%2Fprime%2Fvideo-extend#inspect)
 
-**Price:** about $1.96 per call · **Modes:** async
+**Price:** variable (reference: $1.96) · **Modes:** async
 
 HappyWan Prime Video Extend continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio.
 

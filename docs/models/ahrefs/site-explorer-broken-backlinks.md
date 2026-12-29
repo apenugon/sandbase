@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-broken-backlinks#inspect)
 
-**Price:** about $0.005805 per call · **Modes:** async
+**Price:** variable (reference: $0.005805) · **Modes:** async
 
 List backlinks pointing at a target's broken (non-200) pages.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fai_keyword_data%2Fkeywords_search_volume%2Flive#inspect)
 
-**Price:** about $0.0102 per call · **Modes:** sync
+**Price:** variable (reference: $0.0102) · **Modes:** sync
 
 Estimated search volume of keywords inside AI tools such as ChatGPT and AI Overviews.
 

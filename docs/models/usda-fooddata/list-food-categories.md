@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/usda-fooddata-central.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=usda-fooddata%2Flist-food-categories#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To see how FoodData Central groups foods of a data type, or to resolve a category code.
 

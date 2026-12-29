@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pubmed.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pubmed%2Farticle#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliations, funding or references of one article.
 

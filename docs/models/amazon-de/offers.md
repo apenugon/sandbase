@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amazon-germany.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon-de%2Foffers#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You need who sells and ships an ASIN and at what displayed price; the seller set depends on the delivery location amazon.de derives from the exit IP.
 

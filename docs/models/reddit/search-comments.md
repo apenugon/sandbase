@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fsearch-comments#inspect)
 
-**Price:** about $0.00282 per call · **Modes:** sync
+**Price:** variable (reference: $0.00282) · **Modes:** sync
 
 Search Reddit comments across all subreddits by keyword and retrieve comment text, author, score, and associated post details. Input a search query and an optional pagination cursor.
 

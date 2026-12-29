@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/foreplay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=foreplay%2Fbrand-ads#inspect)
 
-**Price:** about $0.0525 per call · **Modes:** sync
+**Price:** variable (reference: $0.0525) · **Modes:** sync
 
 List the social ads a brand has run by Foreplay brand ID, with creative, copy, platforms, run dates and landing page, filtered by format, platform and run time.
 

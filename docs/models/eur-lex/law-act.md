@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eur-lex.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eur-lex%2Flaw-act#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g.
 

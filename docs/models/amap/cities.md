@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amap%2Fcities#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Discover the adcode of a province or city before calling `suggest_places`, `weather`, `district` or `route_transit`.
 

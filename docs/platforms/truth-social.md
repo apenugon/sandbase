@@ -4,11 +4,11 @@ Call 5 Truth Social endpoints through SandBase with one API key: no separate acc
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`truth-social/post`](../models/truth-social/post.md) | Get a single Truth Social post by its URL - text, author, engagement (likes, comments, shares), and timestamp as clean JSON. | about $0.0011 per call |
-| [`truth-social/profile`](../models/truth-social/profile.md) | Get a Truth Social account's public profile by handle - display name, bio, follower/following counts, and post count as clean JSON. | about $0.0011 per call |
+| [`truth-social/post`](../models/truth-social/post.md) | Get a single Truth Social post by its URL - text, author, engagement (likes, comments, shares), and timestamp as clean JSON. | variable (reference: $0.0011) |
+| [`truth-social/profile`](../models/truth-social/profile.md) | Get a Truth Social account's public profile by handle - display name, bio, follower/following counts, and post count as clean JSON. | variable (reference: $0.0011) |
 | [`truth-social/replies`](../models/truth-social/replies.md) | List replies posted by a specific Truth Social account. Provide a username to inspect their reply history along with engagement statistics… | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
 | [`truth-social/trending`](../models/truth-social/trending.md) | List currently trending posts on Truth Social along with author profiles, engagement metrics, and attached media using optional pagination… | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
-| [`truth-social/user-posts`](../models/truth-social/user-posts.md) | List a Truth Social account's recent posts by handle - text, engagement (likes, comments, shares), and timestamps as clean JSON. | about $0.0012 per call |
+| [`truth-social/user-posts`](../models/truth-social/user-posts.md) | List a Truth Social account's recent posts by handle - text, engagement (likes, comments, shares), and timestamps as clean JSON. | variable (reference: $0.0012) |
 
 ## Quick start
 

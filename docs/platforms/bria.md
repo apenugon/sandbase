@@ -4,7 +4,7 @@ Call 1 Bria models through SandBase with one API key: no separate account, one b
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`bria/video/increase-resolution`](../models/bria/video/increase-resolution.md) | Video Increase Resolution by Bria enlarges a video under 30 seconds by 2× or 4×, optionally keeping its audio, and exports to MP4, MOV,… | about $0.7 per call |
+| [`bria/video/increase-resolution`](../models/bria/video/increase-resolution.md) | Video Increase Resolution by Bria enlarges a video under 30 seconds by 2× or 4×, optionally keeping its audio, and exports to MP4, MOV,… | variable (reference: $0.7) |
 
 ## Quick start
 

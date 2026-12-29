@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fhashtag-top-posts#inspect)
 
-**Price:** about $0.0011 per call · **Modes:** sync
+**Price:** variable (reference: $0.0011) · **Modes:** sync
 
 Instagram's own top-ranked posts for a hashtag, read from its live hashtag feed rather than a web search index, with view, like, and comment counts. Reels-heavy and engagement-ranked, so it answers what is performing on a tag right now. For older relevance-ranked results with date and media-type filters use instagram.search_hashtag; for the chronological feed use instagram.hashtag_recent_posts.
 

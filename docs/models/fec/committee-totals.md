@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fec.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fec%2Fcommittee-totals#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 How much a campaign, PAC or party committee raised, spent and has on hand in a cycle.
 

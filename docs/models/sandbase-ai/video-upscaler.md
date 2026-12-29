@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fvideo-upscaler#inspect)
 
-**Price:** about $0.249 per call · **Modes:** async
+**Price:** variable (reference: $0.249) · **Modes:** async
 
 Video Upscaler by SandBase AI enlarges an input video by a scale factor from 1× to 8× (default 2×) and returns the higher-resolution clip.
 

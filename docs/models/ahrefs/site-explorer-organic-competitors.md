@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-organic-competitors#inspect)
 
-**Price:** about $0.00903 per call · **Modes:** async
+**Price:** variable (reference: $0.00903) · **Modes:** async
 
 Find domains competing with a target in organic search, with keyword overlap.
 

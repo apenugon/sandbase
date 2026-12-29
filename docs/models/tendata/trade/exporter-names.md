@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tendata.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tendata%2Ftrade%2Fexporter-names#inspect)
 
-**Price:** about $0.0016 per call · **Modes:** async
+**Price:** variable (reference: $0.0016) · **Modes:** async
 
 List the names of exporters that match a customs trade query, without aggregates, as a low-cost way to build a supplier list.
 

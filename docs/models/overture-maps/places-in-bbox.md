@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/overture-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=overture-maps%2Fplaces-in-bbox#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Enumerate POIs in an area: every restaurant in a neighbourhood, all gas stations in a town, business listings across a county page by page.
 

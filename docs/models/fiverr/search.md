@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fiverr.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiverr%2Fsearch#inspect)
 
-**Price:** about $0.036 per call · **Modes:** sync
+**Price:** variable (reference: $0.036) · **Modes:** sync
 
 Retrieve Fiverr gig listings from search or category URLs. Returns gig details including titles, pricing, delivery durations, and seller profiles.
 

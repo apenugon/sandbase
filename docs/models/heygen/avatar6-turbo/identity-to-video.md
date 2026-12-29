@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Favatar6-turbo%2Fidentity-to-video#inspect)
 
-**Price:** about $0.3 per call · **Modes:** async
+**Price:** variable (reference: $0.3) · **Modes:** async
 
 HeyGen Avatar 6 Turbo by HeyGen creates a talking video with a public HeyGen avatar from a script or speech audio. Turbo is the faster, lower-cost tier.
 

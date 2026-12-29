@@ -4,17 +4,17 @@ Call 12 Spotify endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`spotify/album`](../models/spotify/album.md) | Fetch a Spotify album's tracklist, play counts, label, and release details by album URL or ID. | about $0.0012 per call |
-| [`spotify/artist`](../models/spotify/artist.md) | Fetch a Spotify artist's discography (albums, singles, top tracks) and metadata by artist URL or ID. | about $0.0012 per call |
+| [`spotify/album`](../models/spotify/album.md) | Fetch a Spotify album's tracklist, play counts, label, and release details by album URL or ID. | variable (reference: $0.0012) |
+| [`spotify/artist`](../models/spotify/artist.md) | Fetch a Spotify artist's discography (albums, singles, top tracks) and metadata by artist URL or ID. | variable (reference: $0.0012) |
 | [`spotify/episode`](../models/spotify/episode.md) | Get metadata and media details for a specific Spotify podcast episode using its URL, URI, or episode ID. | $0.002084 per run in this example (actual price may vary) |
 | [`spotify/lyrics`](../models/spotify/lyrics.md) | Get plain text lyrics and synchronized line timestamps for a track using its Spotify URL, URI, or ID. | $0.001791 per run in this example (actual price may vary) |
-| [`spotify/play-count`](../models/spotify/play-count.md) | Fetch stream counts and stats for a Spotify track, album, or artist URL. | about $0.0022 per call |
+| [`spotify/play-count`](../models/spotify/play-count.md) | Fetch stream counts and stats for a Spotify track, album, or artist URL. | variable (reference: $0.0022) |
 | [`spotify/playlist`](../models/spotify/playlist.md) | Retrieve metadata and track listings for a Spotify playlist using its URL, URI, or identifier. | $0.002084 per run in this example (actual price may vary) |
-| [`spotify/podcast`](../models/spotify/podcast.md) | Fetch a Spotify podcast show's name, publisher, description, rating, and topics by show URL or ID. | about $0.0012 per call |
-| [`spotify/podcast-episodes`](../models/spotify/podcast-episodes.md) | List a Spotify podcast show's episodes with titles, durations, descriptions, and release dates by show URL or ID. | about $0.0012 per call |
+| [`spotify/podcast`](../models/spotify/podcast.md) | Fetch a Spotify podcast show's name, publisher, description, rating, and topics by show URL or ID. | variable (reference: $0.0012) |
+| [`spotify/podcast-episodes`](../models/spotify/podcast-episodes.md) | List a Spotify podcast show's episodes with titles, durations, descriptions, and release dates by show URL or ID. | variable (reference: $0.0012) |
 | [`spotify/profile`](../models/spotify/profile.md) | Look up metadata and track listings for Spotify entities using an open.spotify.com URL, Spotify URI, or raw entity ID. | $0.002084 per run in this example (actual price may vary) |
-| [`spotify/search`](../models/spotify/search.md) | Search Spotify for matching tracks, albums, artists, podcasts, and playlists by keyword. | about $0.0012 per call |
-| [`spotify/track`](../models/spotify/track.md) | Fetch a Spotify track's play count, popularity, duration, and album details by track URL or ID. | about $0.0012 per call |
+| [`spotify/search`](../models/spotify/search.md) | Search Spotify for matching tracks, albums, artists, podcasts, and playlists by keyword. | variable (reference: $0.0012) |
+| [`spotify/track`](../models/spotify/track.md) | Fetch a Spotify track's play count, popularity, duration, and album details by track URL or ID. | variable (reference: $0.0012) |
 | [`spotify/user`](../models/spotify/user.md) | Get public profile information, verification status, and public playlists for a Spotify user account using their username or profile URL. | $0.002084 per run in this example (actual price may vary) |
 
 ## Quick start

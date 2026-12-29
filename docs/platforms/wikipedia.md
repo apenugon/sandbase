@@ -8,12 +8,12 @@ Call 10 Wikipedia endpoints through SandBase with one API key: no separate accou
 | [`wikipedia/article-search`](../models/wikipedia/article-search.md) | Search Wikipedia articles matching a keyword across language editions and get snippets, URLs, word counts, and relevance ranks. | $0.11975 per run in this example (actual price may vary) |
 | [`wikipedia/category-members`](../models/wikipedia/category-members.md) | List articles and subcategories belonging to a specified Wikipedia category. | $0.129583 per run in this example (actual price may vary) |
 | [`wikipedia/langlinks`](../models/wikipedia/langlinks.md) | List all alternate language editions of a given Wikipedia article along with their localized titles, URLs, and language names. | $0.001062 per run in this example (actual price may vary) |
-| [`wikipedia/reference-languages`](../models/wikipedia/reference-languages.md) | List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or build a project… | about $0.001 per call |
-| [`wikipedia/reference-projects`](../models/wikipedia/reference-projects.md) | List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such as `ptwiki` for… | about $0.001 per call |
+| [`wikipedia/reference-languages`](../models/wikipedia/reference-languages.md) | List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or build a project… | variable (reference: $0.001) |
+| [`wikipedia/reference-projects`](../models/wikipedia/reference-projects.md) | List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such as `ptwiki` for… | variable (reference: $0.001) |
 | [`wikipedia/summary`](../models/wikipedia/summary.md) | Get the opening summary, descriptive metadata, coordinates, and preview images for a Wikipedia article using its URL. | $0.001 per run in this example (actual price may vary) |
-| [`wikipedia/wikidata-item`](../models/wikipedia/wikidata-item.md) | Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with qualifiers and… | about $0.002 per call |
-| [`wikipedia/wikidata-labels`](../models/wikipedia/wikidata-labels.md) | Get the name of a Wikidata item or property in every language, keyed by language code. | about $0.002 per call |
-| [`wikipedia/wikidata-property`](../models/wikipedia/wikidata-property.md) | Read a Wikidata property by PID: its labels, descriptions, datatype and statements. | about $0.002 per call |
+| [`wikipedia/wikidata-item`](../models/wikipedia/wikidata-item.md) | Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with qualifiers and… | variable (reference: $0.002) |
+| [`wikipedia/wikidata-labels`](../models/wikipedia/wikidata-labels.md) | Get the name of a Wikidata item or property in every language, keyed by language code. | variable (reference: $0.002) |
+| [`wikipedia/wikidata-property`](../models/wikipedia/wikidata-property.md) | Read a Wikidata property by PID: its labels, descriptions, datatype and statements. | variable (reference: $0.002) |
 
 ## Quick start
 

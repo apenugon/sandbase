@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fads-transparency-advertiser-search#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 Search the Google Ads Transparency Center by company name or keyword. Returns matching advertiser identifiers, entity names, regions, and estimated ad counts.
 

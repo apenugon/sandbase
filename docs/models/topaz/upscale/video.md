@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/topaz-labs.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=topaz%2Fupscale%2Fvideo#inspect)
 
-**Price:** about $0.1 per call · **Modes:** async
+**Price:** variable (reference: $0.1) · **Modes:** async
 
 Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact reduction, detail recovery, film grain, and optional frame interpolation up to 60fps.
 

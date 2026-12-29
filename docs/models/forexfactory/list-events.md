@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/forex-factory.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=forexfactory%2Flist-events#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To see what is scheduled or was released in a date window, or to find an event_id to pass to event_detail, event_history or event_graph.
 

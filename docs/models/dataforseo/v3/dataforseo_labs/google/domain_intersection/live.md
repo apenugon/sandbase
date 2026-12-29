@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fdomain_intersection%2Flive#inspect)
 
-**Price:** about $0.0126 per call · **Modes:** sync
+**Price:** variable (reference: $0.0126) · **Modes:** sync
 
 Returns common Google search keywords shared between specified domains. Helps analyze competitive keyword overlap and search ranking intersections.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/cme-group.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cme-group%2Ffutures-settlements#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Use for official daily settlement prices of the Fed Funds or SOFR futures strip, or any CME futures product.
 

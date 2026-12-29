@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/nextdoor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nextdoor%2Fbusiness#inspect)
 
-**Price:** about $0.00242 per call · **Modes:** sync
+**Price:** variable (reference: $0.00242) · **Modes:** sync
 
 Fetch one Nextdoor business page by its slug, with phone, email, website, and street address.
 

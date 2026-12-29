@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eurostat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eurostat%2Fprice-level-indices#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 The 'how expensive is country X relative to the EU' question.
 

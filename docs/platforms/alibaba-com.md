@@ -24,7 +24,7 @@ Call 19 Alibaba.com endpoints through SandBase with one API key: no separate acc
 | [`alibaba-com/shop-reviews`](../models/alibaba-com/shop-reviews.md) | List customer reviews left for an Alibaba.com seller across all its products using a store domain, store link, or company and seller… | $0.028791 per run in this example (actual price may vary) |
 | [`alibaba-com/supplier-search`](../models/alibaba-com/supplier-search.md) | Search Alibaba.com sellers and suppliers by English product terms or company names. Returns shop profiles, ratings, verification badges,… | $0.025917 per run in this example (actual price may vary) |
 | [`alibaba-com/top-suppliers`](../models/alibaba-com/top-suppliers.md) | List ranked Alibaba.com suppliers within a specific leaf category based on recent sales performance or buyer counts. | $0.045 per run in this example (actual price may vary) |
-| [`alibaba/search`](../models/alibaba/search.md) | Search Alibaba by keyword and get up to 25 wholesale listings (title, price range, minimum order, and supplier) in one normalized response. | about $0.00231 per call |
+| [`alibaba/search`](../models/alibaba/search.md) | Search Alibaba by keyword and get up to 25 wholesale listings (title, price range, minimum order, and supplier) in one normalized response. | variable (reference: $0.00231) |
 
 ## Quick start
 

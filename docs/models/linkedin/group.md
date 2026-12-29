@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fgroup#inspect)
 
-**Price:** about $0.0013 per call · **Modes:** sync
+**Price:** variable (reference: $0.0013) · **Modes:** sync
 
 Fetch one LinkedIn group by URL or id: name, description, rules, member count, logo and cover image, creation date, visibility and join settings, and its admins.
 

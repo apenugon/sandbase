@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/akta.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=akta%2Fcompanies#inspect)
 
-**Price:** about $0.01 per call · **Modes:** async
+**Price:** variable (reference: $0.01) · **Modes:** async
 
 Build a list of companies matching industry, location and funding filters.
 

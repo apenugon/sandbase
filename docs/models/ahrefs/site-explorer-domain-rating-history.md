@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-domain-rating-history#inspect)
 
-**Price:** about $0.00129 per call · **Modes:** async
+**Price:** variable (reference: $0.00129) · **Modes:** async
 
 Track a target's Domain Rating over time, one row per date bucket.
 

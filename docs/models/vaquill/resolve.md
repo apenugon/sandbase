@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/vaquill.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vaquill%2Fresolve#inspect)
 
-**Price:** about $0.02 per call · **Modes:** async
+**Price:** variable (reference: $0.02) · **Modes:** async
 
 Resolve up to 50 Bluebook citation strings to the exact US law sections they name.
 

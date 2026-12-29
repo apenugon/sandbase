@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/capterra.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=capterra%2Fproduct-reviews#inspect)
 
-**Price:** about $0.0077 per call · **Modes:** sync
+**Price:** variable (reference: $0.0077) · **Modes:** sync
 
 Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as clean JSON.
 

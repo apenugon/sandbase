@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fforced-alignment#inspect)
 
-**Price:** about $0.22 per call · **Modes:** async
+**Price:** variable (reference: $0.22) · **Modes:** async
 
 ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every word and character.
 

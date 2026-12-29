@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/clinicaltrials-gov.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clinicaltrials%2Fstudy-dates#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You already have NCT numbers and need to know whether their start and primary completion dates are actual or estimated, or their current status.
 

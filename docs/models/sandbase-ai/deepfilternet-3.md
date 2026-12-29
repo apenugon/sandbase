@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fdeepfilternet-3#inspect)
 
-**Price:** about $0.06 per call · **Modes:** async
+**Price:** variable (reference: $0.06) · **Modes:** async
 
 DeepFilterNet 3 enhances speech recordings by removing background noise and upsampling the result to 48 kHz. It suits voice-overs, interviews and calls recorded in noisy places.
 

@@ -4,10 +4,10 @@ Call 4 Crossref endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`crossref/funders-get`](../models/crossref/funders-get.md) | Look up a research funding organization in the Crossref Funder Registry by numeric ID or 10.13039 DOI to retrieve its official name,… | about $0.002 per call |
-| [`crossref/funders-search`](../models/crossref/funders-search.md) | Search the Crossref Funder Registry by organization name or acronym (for example National Institutes of Health or Wellcome Trust) to… | about $0.002 per call |
-| [`crossref/works-get`](../models/crossref/works-get.md) | Verify a DOI and retrieve its canonical Crossref bibliographic metadata, authors, journal/container, references, funding awards, license… | about $0.002 per call |
-| [`crossref/works-search`](../models/crossref/works-search.md) | Search ~180M Crossref DOIs by bibliographic query, title, or author with filters for work type, publication year range, funding… | about $0.002 per call |
+| [`crossref/funders-get`](../models/crossref/funders-get.md) | Look up a research funding organization in the Crossref Funder Registry by numeric ID or 10.13039 DOI to retrieve its official name,… | variable (reference: $0.002) |
+| [`crossref/funders-search`](../models/crossref/funders-search.md) | Search the Crossref Funder Registry by organization name or acronym (for example National Institutes of Health or Wellcome Trust) to… | variable (reference: $0.002) |
+| [`crossref/works-get`](../models/crossref/works-get.md) | Verify a DOI and retrieve its canonical Crossref bibliographic metadata, authors, journal/container, references, funding awards, license… | variable (reference: $0.002) |
+| [`crossref/works-search`](../models/crossref/works-search.md) | Search ~180M Crossref DOIs by bibliographic query, title, or author with filters for work type, publication year range, funding… | variable (reference: $0.002) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/clarity-elections.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clarity-elections%2Flatest#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Polling official election-night results pages for updates: Iowa and Colorado statewide by default (open 2026 Senate and governor seats in Iowa, open governor seat and CO-08 in Colorado), or one county site through…
 

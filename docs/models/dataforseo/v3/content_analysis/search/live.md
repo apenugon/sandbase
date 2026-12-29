@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fcontent_analysis%2Fsearch%2Flive#inspect)
 
-**Price:** about $0.02418 per call · **Modes:** sync
+**Price:** variable (reference: $0.02418) · **Modes:** sync
 
 Returns web content analysis results matching specified search topics. Useful for evaluating online content, monitoring discussions, and performing natural language processing workflows across web sources.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fads#inspect)
 
-**Price:** about $0.0331 per call · **Modes:** sync
+**Price:** variable (reference: $0.0331) · **Modes:** sync
 
 Search the LinkedIn Ad Library by search URL and list the matching ads (advertiser, creative text, format).
 

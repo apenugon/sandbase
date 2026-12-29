@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/inpi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=inpi%2Fsearch-trademarks#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Find trademarks by name, owner or Nice class, e.g.
 

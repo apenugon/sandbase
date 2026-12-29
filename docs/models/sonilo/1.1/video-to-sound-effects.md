@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/sonilo.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sonilo%2F1.1%2Fvideo-to-sound-effects#inspect)
 
-**Price:** about $0.27 per call · **Modes:** async
+**Price:** variable (reference: $0.27) · **Modes:** async
 
 Sonilo 1.1 Video to Sound Effects generates synchronized sound effects and foley that match the length of a video, scene by scene or from your own timed prompts.
 

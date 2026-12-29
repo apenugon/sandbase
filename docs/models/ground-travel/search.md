@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ground-travel.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ground-travel%2Fsearch#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 Search train and bus connections between European cities for a designated departure date. Returns scheduled operators, station locations, departure and arrival times, transfers, and total fares.
 

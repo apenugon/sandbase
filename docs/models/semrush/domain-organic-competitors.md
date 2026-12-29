@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fdomain-organic-competitors#inspect)
 
-**Price:** about $0.08 per call · **Modes:** sync
+**Price:** variable (reference: $0.08) · **Modes:** sync
 
 Domains competing with the target in Google organic results, with relevance and common keywords.
 

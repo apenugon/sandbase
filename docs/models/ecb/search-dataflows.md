@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/european-central-bank.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ecb%2Fsearch-dataflows#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series.
 

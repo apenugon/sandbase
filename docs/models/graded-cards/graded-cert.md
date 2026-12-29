@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/graded-cards.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=graded-cards%2Fgraded-cert#inspect)
 
-**Price:** about $0.00338 per call · **Modes:** sync
+**Price:** variable (reference: $0.00338) · **Modes:** sync
 
 Look up trading card details, grades, population counts, valuation estimates, and recent sales by certificate number and grading company.
 

@@ -4,7 +4,7 @@ Call 1 Ground Travel endpoints through SandBase with one API key: no separate ac
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`ground-travel/search`](../models/ground-travel/search.md) | Search train and bus connections between European cities for a designated departure date. Returns scheduled operators, station locations,… | about $0.00085 per call |
+| [`ground-travel/search`](../models/ground-travel/search.md) | Search train and bus connections between European cities for a designated departure date. Returns scheduled operators, station locations,… | variable (reference: $0.00085) |
 
 ## Quick start
 

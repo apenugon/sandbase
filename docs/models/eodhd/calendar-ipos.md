@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Fcalendar-ipos#inspect)
 
-**Price:** about $0.2 per call · **Modes:** sync
+**Price:** variable (reference: $0.2) · **Modes:** sync
 
 List IPO filings, expected listings, and priced deals in a date window worldwide, with price range, offer price, shares, and deal status.
 

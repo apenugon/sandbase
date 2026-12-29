@@ -4,9 +4,9 @@ Call 3 Flipp endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`flipp/get-flyer`](../models/flipp/get-flyer.md) | Reading a retailer's weekly ad item by item. | about $0.01 per call |
-| [`flipp/list-flyers`](../models/flipp/list-flyers.md) | Finding which retailers post a weekly ad near a location, or a flyer id for get_flyer. | about $0.01 per call |
-| [`flipp/search-deals`](../models/flipp/search-deals.md) | Comparing who has an item on sale this week near a location, or finding coupons for a brand. | about $0.01 per call |
+| [`flipp/get-flyer`](../models/flipp/get-flyer.md) | Reading a retailer's weekly ad item by item. | variable (reference: $0.01) |
+| [`flipp/list-flyers`](../models/flipp/list-flyers.md) | Finding which retailers post a weekly ad near a location, or a flyer id for get_flyer. | variable (reference: $0.01) |
+| [`flipp/search-deals`](../models/flipp/search-deals.md) | Comparing who has an item on sale this week near a location, or finding coupons for a brand. | variable (reference: $0.01) |
 
 ## Quick start
 

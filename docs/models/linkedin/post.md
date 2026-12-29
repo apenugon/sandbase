@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fpost#inspect)
 
-**Price:** about $0.0008 per call · **Modes:** sync
+**Price:** variable (reference: $0.0008) · **Modes:** sync
 
 Fetch a single LinkedIn post or article by URL (title, text, author, like and comment counts, publish date).
 

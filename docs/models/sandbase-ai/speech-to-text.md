@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fspeech-to-text#inspect)
 
-**Price:** about $0.048 per call · **Modes:** async
+**Price:** variable (reference: $0.048) · **Modes:** async
 
 Transcribes long audio recordings with the NVIDIA Canary speech recognition model. It returns the transcript with built-in punctuation and capitalization.
 

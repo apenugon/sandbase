@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tmdb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tmdb%2Fget-watch-providers#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US).
 

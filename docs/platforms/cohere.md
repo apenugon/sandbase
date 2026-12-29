@@ -4,7 +4,7 @@ Call 1 Cohere models through SandBase with one API key: no separate account, one
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`cohere/transcribe`](../models/cohere/transcribe.md) | Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and capitalization. It is built… | about $0.004167 per call |
+| [`cohere/transcribe`](../models/cohere/transcribe.md) | Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and capitalization. It is built… | variable (reference: $0.004167) |
 
 ## Quick start
 

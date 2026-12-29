@@ -4,7 +4,7 @@ Call 1 CoinMarketCap endpoints through SandBase with one API key: no separate ac
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`coinmarketcap/listings`](../models/coinmarketcap/listings.md) | List the top cryptocurrencies ranked by CoinMarketCap with their current prices, market capitalization, and trading metrics. Accepts an… | about $0.054 per call |
+| [`coinmarketcap/listings`](../models/coinmarketcap/listings.md) | List the top cryptocurrencies ranked by CoinMarketCap with their current prices, market capitalization, and trading metrics. Accepts an… | variable (reference: $0.054) |
 
 ## Quick start
 

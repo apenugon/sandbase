@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/mirelo.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mirelo%2Fsfx2.0%2Fvideo-to-audio#inspect)
 
-**Price:** about $0.15 per call · **Modes:** async
+**Price:** variable (reference: $0.15) · **Modes:** async
 
 Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It can keep or remove the original speech, return the separated speech, and take a text prompt for off-screen sounds and ambience.
 

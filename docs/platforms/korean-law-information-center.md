@@ -4,9 +4,9 @@ Call 3 Korean Law Information Center endpoints through SandBase with one API key
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`korea-law/law`](../models/korea-law/law.md) | Quoting or checking what a Korean law says, now or on a past date. | about $0.004 per call |
-| [`korea-law/search`](../models/korea-law/search.md) | Finding a Korean law's exact title or id from a keyword, or browsing laws on a topic. | about $0.002 per call |
-| [`korea-law/versions`](../models/korea-law/versions.md) | Tracing how a Korean law changed, or getting the id of an older or upcoming version. | about $0.002 per call |
+| [`korea-law/law`](../models/korea-law/law.md) | Quoting or checking what a Korean law says, now or on a past date. | variable (reference: $0.004) |
+| [`korea-law/search`](../models/korea-law/search.md) | Finding a Korean law's exact title or id from a keyword, or browsing laws on a topic. | variable (reference: $0.002) |
+| [`korea-law/versions`](../models/korea-law/versions.md) | Tracing how a Korean law changed, or getting the id of an older or upcoming version. | variable (reference: $0.002) |
 
 ## Quick start
 

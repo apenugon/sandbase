@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/xai.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-imagine-image#inspect)
 
-**Price:** about $0.02 per call · **Modes:** sync, async
+**Price:** variable (reference: $0.02) · **Modes:** sync, async
 
 Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it from this page, through /v1/run, or with the xAI Images API at SandBase.
 

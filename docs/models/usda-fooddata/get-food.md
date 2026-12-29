@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/usda-fooddata-central.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=usda-fooddata%2Fget-food#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL.
 

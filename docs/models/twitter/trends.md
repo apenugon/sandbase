@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Ftrends#inspect)
 
-**Price:** about $0.0001 per call · **Modes:** sync
+**Price:** variable (reference: $0.0001) · **Modes:** sync
 
 Get current X (Twitter) trends for worldwide, a country, or a city in X ranking order, including the resolved location.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/oriane.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=oriane%2Fyoutube-video-lookup#inspect)
 
-**Price:** about $0.084 per call · **Modes:** sync
+**Price:** variable (reference: $0.084) · **Modes:** sync
 
 Resolve a canonical YouTube post/video URL against Oriane's index.
 

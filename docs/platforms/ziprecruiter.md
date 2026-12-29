@@ -4,12 +4,12 @@ Call 6 ZipRecruiter endpoints through SandBase with one API key: no separate acc
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`ziprecruiter/company-jobs`](../models/ziprecruiter/company-jobs.md) | After search_jobs, with the company slug from a card's company_url (e.g. | about $0.01 per call |
-| [`ziprecruiter/job`](../models/ziprecruiter/job.md) | After search_jobs or company_jobs, with a card's url. | about $0.01 per call |
-| [`ziprecruiter/salary`](../models/ziprecruiter/salary.md) | salary benchmark for a title and city; not a posting's salary (that is on the job card). | about $0.01 per call |
-| [`ziprecruiter/search-jobs`](../models/ziprecruiter/search-jobs.md) | Start here to find job detail URLs and company slugs; pass page=next_page to continue. | about $0.01 per call |
-| [`ziprecruiter/suggest-locations`](../models/ziprecruiter/suggest-locations.md) | Resolve a place name to the "City, ST" form that search_jobs, company_jobs and salary take. | about $0.01 per call |
-| [`ziprecruiter/suggest-titles`](../models/ziprecruiter/suggest-titles.md) | Normalize free text into a title ZipRecruiter knows before search_jobs or salary. | about $0.01 per call |
+| [`ziprecruiter/company-jobs`](../models/ziprecruiter/company-jobs.md) | After search_jobs, with the company slug from a card's company_url (e.g. | variable (reference: $0.01) |
+| [`ziprecruiter/job`](../models/ziprecruiter/job.md) | After search_jobs or company_jobs, with a card's url. | variable (reference: $0.01) |
+| [`ziprecruiter/salary`](../models/ziprecruiter/salary.md) | salary benchmark for a title and city; not a posting's salary (that is on the job card). | variable (reference: $0.01) |
+| [`ziprecruiter/search-jobs`](../models/ziprecruiter/search-jobs.md) | Start here to find job detail URLs and company slugs; pass page=next_page to continue. | variable (reference: $0.01) |
+| [`ziprecruiter/suggest-locations`](../models/ziprecruiter/suggest-locations.md) | Resolve a place name to the "City, ST" form that search_jobs, company_jobs and salary take. | variable (reference: $0.01) |
+| [`ziprecruiter/suggest-titles`](../models/ziprecruiter/suggest-titles.md) | Normalize free text into a title ZipRecruiter knows before search_jobs or salary. | variable (reference: $0.01) |
 
 ## Quick start
 

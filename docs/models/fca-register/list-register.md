@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fca.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fca-register%2Flist-register#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You need the complete list of registered cryptoasset firms or of unregistered cryptoasset businesses the FCA warns about.
 

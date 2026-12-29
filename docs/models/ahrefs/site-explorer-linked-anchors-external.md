@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-linked-anchors-external#inspect)
 
-**Price:** about $0.003225 per call · **Modes:** async
+**Price:** variable (reference: $0.003225) · **Modes:** async
 
 Break down a target's outbound external links by anchor text.
 

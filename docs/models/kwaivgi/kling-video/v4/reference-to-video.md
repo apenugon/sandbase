@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fv4%2Freference-to-video#inspect)
 
-**Price:** about $1.175 per call · **Modes:** async
+**Price:** variable (reference: $1.175) · **Modes:** async
 
 Kling V4 Reference to Video by Kuaishou generates a 3-30 second video that keeps characters, objects and motion from reference images and videos.
 

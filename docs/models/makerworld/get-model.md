@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/makerworld.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=makerworld%2Fget-model#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 After search_models, related_models or list_category returned a design id, or when the user pastes a https://makerworld.com/{locale}/models/{id}-{slug} URL.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Famazon%2Fproduct_keyword_intersections%2Flive#inspect)
 
-**Price:** about $0.012 per call · **Modes:** sync
+**Price:** variable (reference: $0.012) · **Modes:** sync
 
 List keywords several ASINs rank for together, with positions.
 

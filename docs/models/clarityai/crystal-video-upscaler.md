@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/clarityai.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clarityai%2Fcrystal-video-upscaler#inspect)
 
-**Price:** about $1.037 per call · **Modes:** async
+**Price:** variable (reference: $1.037) · **Modes:** async
 
 Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the upscaled result stays within 5K resolution.
 

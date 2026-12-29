@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/doi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=doi%2Fregistration-agency#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Triage a list of DOIs before fetching metadata: which are real, and which agency's metadata service will answer.
 

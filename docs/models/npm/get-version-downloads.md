@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/npm.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=npm%2Fget-version-downloads#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 See which versions of a package are actually installed this week (major-version adoption, whether a deprecated line is still in use).
 

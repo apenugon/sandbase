@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-pages-by-traffic#inspect)
 
-**Price:** about $0.03612 per call · **Modes:** async
+**Price:** variable (reference: $0.03612) · **Modes:** async
 
 Bucket a target's pages into organic-traffic ranges with totals per range.
 
