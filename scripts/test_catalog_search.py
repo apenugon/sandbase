@@ -161,7 +161,8 @@ class CatalogSearchTest(unittest.TestCase):
                       'sandbase search "Exa Search" -t api -l 1', 'npx -y @sandbaseai/cli@latest discover -q "Exa Search" --type api --limit 1 -j'):
             result = self.invoke("--search", value)
             self.assertEqual(result.returncode, 0)
-            self.assertEqual(result.stdout, self.invoke("--search", "Exa Search", "--type", "api", "--limit", "1").stdout)
+            flags = ["--json"] if value.endswith(" -j") else []
+            self.assertEqual(result.stdout, self.invoke("--search", "Exa Search", "--type", "api", "--limit", "1", *flags).stdout)
             self.assertIn("exa/search", result.stdout)
             self.assertEqual(self.invoke("--search", value, "--type", "llm").returncode, 2)
         for value in ('sandbase search "exa" && echo private', 'sandbase search --unknown private'):
@@ -191,6 +192,28 @@ class CatalogSearchTest(unittest.TestCase):
                          self.invoke("--type", "image").stdout)
         self.assertIn("requires --type llm", self.invoke("--search", "推理", "--type", "multimodal").stderr)
 
+    def test_search_json_preserves_limits_order_and_diagnostics(self):
+        direct = self.invoke("--search", "Exa Search", "--json", "--limit", "1")
+        pasted = self.invoke("--search", 'sandbase search "Exa Search" -l 1 --json')
+        self.assertEqual(pasted.stdout, direct.stdout)
+        page = json.loads(direct.stdout)
+        self.assertEqual((page["generated_at"], page["matched"], page["count"]), ("test", 2, 1))
+        self.assertEqual([row["name"] for row in page["models"]], ["exa/search"])
+        empty = self.invoke("--search", "unmatched", "--json")
+        self.assertEqual(json.loads(empty.stdout)["models"], [])
+        self.assertIn("No matches", empty.stderr)
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0].update(status="coming_soon", price={"usd_per_call": 0})
+        data["models"][1]["price"] = {"free_quota": True, "usd_per_call": 0.02}
+        path.write_text(json.dumps(data))
+        upcoming = json.loads(self.invoke("--type", "api", "--json").stdout)["models"][0]
+        self.assertEqual(upcoming["status"], "coming_soon")
+        self.assertNotIn("price", upcoming)
+        quota = self.invoke("--search", "免费 API", "--json")
+        self.assertEqual(json.loads(quota.stdout)["models"][0]["price"], data["models"][1]["price"])
+        self.assertIn("Extra calls may be billed", quota.stderr)
+
     def test_type_only_search_paste(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
@@ -200,7 +223,8 @@ class CatalogSearchTest(unittest.TestCase):
                       "sandbase.cmd discover --type=embedding -j", "sandbase search -tembedding --limit=1"):
             result = self.invoke("--search", query)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(result.stdout, self.invoke("--type", "embedding").stdout)
+            flags = ["--json"] if "-j" in query else []
+            self.assertEqual(result.stdout, self.invoke("--type", "embedding", *flags).stdout)
         for args in ("--json", "-l 1", "-t api --type=embedding", "--type=unknown", "-t api && echo private"):
             self.assertEqual(self.invoke("--search", "sandbase search " + args).returncode, 2)
         self.assertEqual(self.invoke("--search", "sandbase search -t embedding", "--type", "api").returncode, 2)
