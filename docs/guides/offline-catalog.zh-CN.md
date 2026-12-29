@@ -158,6 +158,12 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
+也可以直接粘贴模型商店链接。商店链接需要另填 token 数，估算使用本地快照。免费型号请核对输出中的 `:free` 后缀，零价估算无法确认账户资格。
+
+```sh
+python3 examples/python/estimate_text.py "https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free" --input 1000 --output 200
+```
+
 收到单个模型的估算链接后，可以用同一条链接做两件事。第一条命令只提取模型 ID，查看本地目录中的参数与价格。第二条命令按链接里的用量和本地价格复算费用。多模型比较链接请直接交给 `estimate_text.py`。
 
 ```sh
