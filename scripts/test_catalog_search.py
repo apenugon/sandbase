@@ -342,6 +342,8 @@ class CatalogSearchTest(unittest.TestCase):
                       "npx.cmd --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search",
                       "https://sandbaseai.github.io/cli/zh/?shell=cmd&client=codex&model=exa%2Fsearch&python=py#inspect",
                       "sandbase inspect exa/search", "sandbase inspect --name exa/search --json",
+                      "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#preview",
+                      "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch&client=codex&python=py&shell=cmd#preview",
                       "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect"):
             for option in ("--search", "--show"):
                 self.assertEqual(self.invoke(option, value).stdout, self.invoke(option, "exa/search").stdout)
@@ -1078,6 +1080,9 @@ class CatalogSearchTest(unittest.TestCase):
     def test_pricing_link_validation_before_reading_catalog(self):
         for link in (" ", "https://other.example/cli/?model=exa/search",
                      "https://sandbaseai.github.io/cli/?model=exa/search&model=",
+                     "https://sandbaseai.github.io/cli/?model=other/id#preview",
+                     "https://sandbaseai.github.io/cli/?model=exa/search&model=exa/search#preview",
+                     "https://sandbaseai.github.io/cli/?model=exa/search&token=secret#preview",
                      "https://sandbaseai.github.io/cli/?client=secret",
                      "https://sandbaseai.github.io/cli/?model=exa/search&token=secret",
                      "https://sandbaseai.github.io/cli/?model=exa/search&shell=cmd&shell=cmd",

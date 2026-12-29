@@ -449,7 +449,7 @@ def inspection_query(text, parser=None):
         elif url.path in ("/cli/api-quota/", "/cli/zh/api-quota/"):
             if url.fragment not in ("", "inspect", "eligibility", "remaining", "exhausted", "examples", "chat"):
                 return text
-        elif url.path not in ("/cli/", "/cli/zh/") or url.fragment not in ("", "inspect"):
+        elif url.path not in ("/cli/", "/cli/zh/") or url.fragment not in ("", "inspect", "preview"):
             return text
         try:
             if estimate:
@@ -469,6 +469,8 @@ def inspection_query(text, parser=None):
                 or ("client" in fields and not re.fullmatch(r"[\w-]+", fields["client"][0]))):
             return text
         model = fields["model"][0]
+        if url.fragment == "preview" and model != "exa/search":
+            return text
     else:
         return text
     return model if valid_model_id(model) else text
