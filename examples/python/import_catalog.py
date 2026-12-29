@@ -357,6 +357,28 @@ def comparable_price(row):
     return price
 
 
+def search_detail(row):
+    if is_upcoming(row):
+        return "Coming soon (not callable)"
+    price = comparable_price(row)
+    detail = json.dumps(price)
+    # Only abbreviate known shapes. Keep extra pricing rules visible.
+    keys = price.keys() - {"model"}
+    if keys == {"usd_from", "usd_to"}:
+        low, high = price["usd_from"], price["usd_to"]
+        if all(type(v) in (float, int) and math.isfinite(v) for v in (low, high)) and 0 <= low <= high:
+            detail = f"Example ${low}" if low == high else f"Examples ${low}–${high} (not a cap)"
+    elif keys == {"usd_reference"}:
+        value = price["usd_reference"]
+        if type(value) in (float, int) and math.isfinite(value) and value >= 0:
+            detail = f"Estimate ${value}"
+    required = row.get("required_inputs")
+    if (row.get("type") in ("image", "audio", "video") and isinstance(required, list)
+            and required and all(isinstance(key, str) and key for key in required)):
+        detail += " | Required: " + ", ".join(json.dumps(key, ensure_ascii=False)[1:-1] for key in required)
+    return detail
+
+
 def unit_price(row, unit):
     price = comparable_price(row)
     tokens = price.get("usd_per_million_tokens") or {}
@@ -1200,7 +1222,7 @@ def main():
         print("usd_reference is an estimate. Actual costs vary with usage. "
               f"Check the pricing rules with --show {reference['name']}.", file=sys.stderr)
     for r in visible:
-        detail = "Coming soon (not callable)" if is_upcoming(r) else json.dumps(comparable_price(r))
+        detail = search_detail(r)
         print(f"  {r['name']:<60} {r['type']:<6} {detail}")
 
 
