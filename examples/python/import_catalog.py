@@ -508,6 +508,15 @@ def shared_filters(link, parser, *, single=False):
 
 
 def media_hint(key, field):
+    if key == "duration":
+        parts = []
+        value = field.get("default")
+        if isinstance(value, str) or (type(value) in (int, float) and math.isfinite(value)):
+            parts.append("Default " + json.dumps(value, ensure_ascii=False))
+        description = field.get("description")
+        if isinstance(description, str) and description.strip():
+            parts.append(" ".join(description.split()))
+        return " · ".join(parts)
     match = re.fullmatch(r"^(?:(?:first|end|reference|input|human|garment|texture|style|ref|front|back|left|right|top|bottom|left_front|right_front)_)?(audio|image|video)(?:s|_urls?|_references)?$", key)
     if match and isinstance(field.get("description"), str):
         description = " ".join(field["description"].split())
@@ -530,7 +539,7 @@ def input_type(field, depth=0):
     return kind or "?"
 
 
-def input_limits(field):
+def input_limits(field, enum_limit=6):
     for low, high, label in (("minimum", "maximum", "Value"),
                              ("minLength", "maxLength", "Characters"),
                              ("minItems", "maxItems", "Items")):
@@ -560,8 +569,8 @@ def input_limits(field):
         yield "Pattern " + field["pattern"]
     values = field.get("enum")
     if isinstance(values, list) and values:
-        options = ", ".join(json.dumps(v, ensure_ascii=False) for v in values[:6])
-        if len(values) > 6:
+        options = ", ".join(json.dumps(v, ensure_ascii=False) for v in values[:enum_limit])
+        if len(values) > enum_limit:
             options += f" … ({len(values)} total, use --json for all)"
         yield "Allowed values " + options
 
@@ -837,7 +846,7 @@ def main():
                 choices = field.get("anyOf")
                 if field.get("type") == "object" and choices and all(option.get("required") for option in choices):
                     line += " · Requires one of " + " / ".join(" + ".join(option["required"]) for option in choices)
-                print(" · ".join([line, *input_limits(field)]))
+                print(" · ".join([line, *input_limits(field, 12 if key == "duration" else 6)]))
                 hint = media_hint(key, field)
                 if hint:
                     print("    " + hint)
@@ -845,9 +854,9 @@ def main():
             if key in required:
                 continue
             hint = media_hint(key, field)
-            if hint or any(rule in field for rule in ("exclusiveMinimum", "exclusiveMaximum", "multipleOf")):
+            if hint or key == "duration" or any(rule in field for rule in ("exclusiveMinimum", "exclusiveMaximum", "multipleOf")):
                 label = "Additional" if hint else "Optional"
-                print(" · ".join([f"{label} {key}", input_type(field), *input_limits(field)]))
+                print(" · ".join([f"{label} {key}", input_type(field), *input_limits(field, 12 if key == "duration" else 6)]))
                 if hint:
                     print("    " + hint)
         for rule in model.get("input_rules", []):
