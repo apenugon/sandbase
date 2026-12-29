@@ -5,6 +5,7 @@ import re
 import sys
 from datetime import datetime
 from decimal import Decimal
+from difflib import get_close_matches
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
@@ -163,20 +164,34 @@ def main():
             print(f"{total:f} | {name} | {threshold}{note}")
         print("Excludes cache, images, separate reasoning charges and account adjustments. Verify current prices.")
         return
-    model = table["models"].get(args.model)
+    name = args.model.strip()
+    if len(name) > 2 and name[0] + name[-1] in ('``', '""', "''", "“”", "‘’", "「」"):
+        name = name[1:-1]
+    model = table["models"].get(name)
     if not model:
-        parser.error("No supported text price. Use --list to find the exact model ID and verify current pricing.")
+        hint = "No supported text price."
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]{2,159}", name):
+            # Never substitute a paid listing for a requested free one or vice versa.
+            query = name.casefold()
+            candidates = sorted(key for key in table["models"]
+                                if key.endswith(":free") == query.endswith(":free"))
+            matches = [key for key in candidates if key.split("/", 1)[-1].casefold() == query]
+            if not matches:
+                matches = get_close_matches(query, candidates, n=3, cutoff=0.9)
+            if matches:
+                hint += " Did you mean " + ", ".join(matches[:3]) + "?"
+        parser.error(hint + " Use --list to find the exact model ID and verify current pricing.")
     try:
         threshold, incoming, outgoing, cost = estimate(model, args.input, args.output)
     except ValueError as exc:
         parser.error(str(exc))
-    print(f"{args.model} · {table['generated_at']}")
+    print(f"{name} · {table['generated_at']}")
     print(usage)
     print(f"From {threshold} input tokens · USD per million tokens: input {incoming}, output {outgoing}")
     print(f"Estimated text cost: USD {cost:f}")
     if not model.get("context"):
         print("Context limit unknown. Check the model limit before sending this request.")
-    if args.model.endswith(":free"):
+    if name.endswith(":free"):
         print("Verify free eligibility and usage limits before calling. This offline estimate cannot check your account.")
     print("Excludes cache, images, separate reasoning charges and account adjustments. Verify current prices.")
 

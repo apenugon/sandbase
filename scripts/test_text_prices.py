@@ -73,6 +73,33 @@ class TextPrices(unittest.TestCase):
             self.assertEqual("verify free eligibility" in result, args != ["a/b"])
             self.assertEqual("context limit unknown" in result, args == ["a/b:free"])
 
+    def test_copied_ids_and_suggestions_do_not_change_pricing(self):
+        main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
+        models = {"demo/chat-model": {"tiers": [[0, 1, 2]]}, "demo/chat-model:free": {"tiers": [[0, 0, 0]]}}
+        data = json.dumps({"generated_at": "2026-12-28", "models": models})
+
+        def invoke(value, valid):
+            output, error = io.StringIO(), io.StringIO()
+            with patch("pathlib.Path.read_text", return_value=data), redirect_stdout(output), redirect_stderr(error), patch.object(
+                sys, "argv", ["estimate_text.py", value, "--input", "100", "--output", "10"]
+            ):
+                if valid:
+                    main()
+                    return output.getvalue()
+                with self.assertRaises(SystemExit) as exc:
+                    main()
+                self.assertEqual(exc.exception.code, 2)
+                self.assertEqual(output.getvalue(), "")
+                return error.getvalue()
+
+        for name in models:
+            for copied in (" “" + name + "” ", "`" + name + "`", "「" + name + "」"):
+                self.assertEqual(invoke(copied, True), invoke(name, True))
+            for typo in (name.split("/")[1], name.replace("model", "modl")):
+                self.assertIn("Did you mean " + name + "?", invoke(typo, False))
+        self.assertNotIn("private-value", invoke("private-value", False))
+        self.assertNotIn("demo/chat-model?", invoke("demo/chat-model:free:free", False))
+
     def test_invalid_option_values_stay_private(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         for flag in ("--input", "--output", "--key", "--in"):
