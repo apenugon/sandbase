@@ -797,6 +797,16 @@ def main():
             continue
         else:
             keywords.append(word)
+    # In "Hunyuan 3D modeling" the family and task share a single 3D token.
+    hunyuan = re.fullmatch(r"(?:腾讯混元|混元|hunyuan)(?:3d)?"
+                           r"(3d建模|3dmodell?ing|图生3d|图片转3d|文生3d|image-to-3d|text-to-3d|imageto3d|textto3d)",
+                           "".join(keywords))
+    if hunyuan:
+        keywords = ["hunyuan3d", "3d-modeling"]
+        if hunyuan[1].startswith(("图生", "图片转", "image")):
+            keywords.append("image-to-3d")
+        if hunyuan[1].startswith(("文生", "text")):
+            keywords.append("text-to-3d")
     words = task_phrases(keywords)
     if "free" in words and any(word in LLM_CAPABILITIES for word in words):
         free_only = True
