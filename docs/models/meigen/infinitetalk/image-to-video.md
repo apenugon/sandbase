@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/meigen-ai.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meigen%2Finfinitetalk%2Fimage-to-video#inspect)
 
-**Price:** about $2.32 per call · **Modes:** async
+**Price:** variable (reference: $2.32) · **Modes:** async
 
 InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and body motion.
 

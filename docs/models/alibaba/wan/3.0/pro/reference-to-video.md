@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F3.0%2Fpro%2Freference-to-video#inspect)
 
-**Price:** about $0.9 per call · **Modes:** async
+**Price:** variable (reference: $0.9) · **Modes:** async
 
 Wan 3.0 Pro by Alibaba generates up to 30-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references, upscaled to 1080p, 2K, or 4K.
 

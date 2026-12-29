@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Ftweets-by-ids#inspect)
 
-**Price:** about $0.0075 per call · **Modes:** sync
+**Price:** variable (reference: $0.0075) · **Modes:** sync
 
 Look up several tweets at once by a comma-separated list of tweet IDs, with text, author and engagement counts.
 

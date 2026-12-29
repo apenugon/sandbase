@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/statistics-canada.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=statcan%2Fdaily-releases#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To see what Statistics Canada released most recently.
 

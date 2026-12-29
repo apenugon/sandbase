@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/wikipedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wikipedia%2Freference-projects#inspect)
 
-**Price:** about $0.001 per call · **Modes:** sync
+**Price:** variable (reference: $0.001) · **Modes:** sync
 
 List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such as `ptwiki` for Portuguese Wikipedia or `frwiktionary`.
 

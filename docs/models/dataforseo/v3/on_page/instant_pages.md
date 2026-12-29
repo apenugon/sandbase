@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fon_page%2Finstant_pages#inspect)
 
-**Price:** about $0.00015 per call · **Modes:** sync
+**Price:** variable (reference: $0.00015) · **Modes:** sync
 
 Returns instant page-level on-page SEO audit metrics for analyzed web pages. Inspect technical SEO elements and on-page optimization signals for audit workflows.
 

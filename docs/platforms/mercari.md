@@ -4,9 +4,9 @@ Call 3 Mercari endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`mercari/product`](../models/mercari/product.md) | Get one Mercari US or Japan listing by item id or URL: title, description, price, original price, status, condition, brand, category,… | about $0.0012 per call |
-| [`mercari/search`](../models/mercari/search.md) | Search active Mercari US or Japan listings for sale by keyword with optional price-range, condition, category, brand, and sort filters,… | about $0.0012 per call |
-| [`mercari/sold-listings`](../models/mercari/sold-listings.md) | Search Mercari US or Japan sold listings by keyword with optional price-range, condition, category, brand, and sort filters, page by page,… | about $0.0012 per call |
+| [`mercari/product`](../models/mercari/product.md) | Get one Mercari US or Japan listing by item id or URL: title, description, price, original price, status, condition, brand, category,… | variable (reference: $0.0012) |
+| [`mercari/search`](../models/mercari/search.md) | Search active Mercari US or Japan listings for sale by keyword with optional price-range, condition, category, brand, and sort filters,… | variable (reference: $0.0012) |
+| [`mercari/sold-listings`](../models/mercari/sold-listings.md) | Search Mercari US or Japan sold listings by keyword with optional price-range, condition, category, brand, and sort filters, page by page,… | variable (reference: $0.0012) |
 
 ## Quick start
 

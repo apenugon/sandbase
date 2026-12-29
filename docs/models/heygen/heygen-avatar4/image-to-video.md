@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Fheygen-avatar4%2Fimage-to-video#inspect)
 
-**Price:** about $0.5 per call · **Modes:** async
+**Price:** variable (reference: $0.5) · **Modes:** async
 
 HeyGen Avatar 4 Image to Video turns a photo with a clear face into a talking presenter that speaks a text script in a chosen voice or follows an audio track, at 360p to 1080p.
 

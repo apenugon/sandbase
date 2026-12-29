@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fcharts-list#inspect)
 
-**Price:** about $0.1 per call · **Modes:** sync
+**Price:** variable (reference: $0.1) · **Modes:** sync
 
 Use to see which charts exist (all, tv-series, movies, video-games, nfl, nba, guests and so on) and who leads each, before fetching one with charts/chart.
 

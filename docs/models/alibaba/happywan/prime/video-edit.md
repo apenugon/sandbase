@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappywan%2Fprime%2Fvideo-edit#inspect)
 
-**Price:** about $1.12 per call · **Modes:** async
+**Price:** variable (reference: $1.12) · **Modes:** async
 
 HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.
 

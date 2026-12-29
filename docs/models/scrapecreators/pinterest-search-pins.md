@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Fpinterest-search-pins#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Searches Pinterest for pins matching a query, returning results with id, url, title, description, images, link, domain, board info, and pinner details.
 

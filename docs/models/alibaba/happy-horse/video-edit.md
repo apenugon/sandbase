@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappy-horse%2Fvideo-edit#inspect)
 
-**Price:** about $1.4 per call · **Modes:** async
+**Price:** variable (reference: $1.4) · **Modes:** async
 
 Happy Horse Video Edit by Alibaba changes the look, objects, or scene of a 3 to 60 second clip from a text instruction and up to 5 reference images, keeping its motion and length, at 720p or 1080p.
 

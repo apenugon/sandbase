@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crossref.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crossref%2Ffunders-get#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Look up a research funding organization in the Crossref Funder Registry by numeric ID or 10.13039 DOI to retrieve its official name, aliases, country, sub-agency hierarchy, and funded work count.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpeople-guest#inspect)
 
-**Price:** about $0.03 per call · **Modes:** sync
+**Price:** variable (reference: $0.03) · **Modes:** sync
 
 Use when the question is about someone as a podcast guest: how often they appear, where, and since when.
 

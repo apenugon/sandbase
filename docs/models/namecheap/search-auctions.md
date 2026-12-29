@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/namecheap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=namecheap%2Fsearch-auctions#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Find current expired-domain auctions or buy-now domains matching keywords (e.g.
 

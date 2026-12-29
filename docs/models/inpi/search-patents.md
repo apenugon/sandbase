@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/inpi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=inpi%2Fsearch-patents#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Find patents by keyword, applicant or inventor; chain `items[].id` into get_patent.
 

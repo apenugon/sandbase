@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Fdevices-pma-approvals#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Class III device approvals: a PMA's supplement history (pma_number P160048), PMA approvals for a device, applicant or product code in a period, or what a supplement changed.
 

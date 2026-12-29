@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fdomain-paid-keywords#inspect)
 
-**Price:** about $0.04 per call · **Modes:** sync
+**Price:** variable (reference: $0.04) · **Modes:** sync
 
 Keywords a domain bids on in Google Ads, with ad position, search volume, CPC and landing URL.
 

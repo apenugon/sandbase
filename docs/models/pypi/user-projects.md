@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/pypi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pypi%2Fuser-projects#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Find every package published or maintained by a given PyPI username (from a project's ownership or maintainer links).
 

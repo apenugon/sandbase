@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amazon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon%2Freviews#inspect)
 
-**Price:** about $0.016 per call · **Modes:** sync
+**Price:** variable (reference: $0.016) · **Modes:** sync
 
 Pull customer reviews for any Amazon product by ASIN or URL: rating, title, text, date, and verified-buyer badge.
 

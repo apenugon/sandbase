@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/tendata.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tendata%2Ftrade%2Fvolume-trend#inspect)
 
-**Price:** about $0.019 per call · **Modes:** async
+**Price:** variable (reference: $0.019) · **Modes:** async
 
 Get the weight, USD value and shipment count of the customs records that match a trade query for each month or year in the date window.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fsubreddit-rules#inspect)
 
-**Price:** about $0.00282 per call · **Modes:** sync
+**Price:** variable (reference: $0.00282) · **Modes:** sync
 
 Get posting and commenting rules for a specified subreddit, including rule titles, detailed descriptions, and target scopes.
 

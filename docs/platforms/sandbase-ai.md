@@ -16,7 +16,7 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`sandbase-ai/index-tts-2`](../models/sandbase-ai/index-tts-2.md) | Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and controls emotion… | about $0.02 per call |
+| [`sandbase-ai/index-tts-2`](../models/sandbase-ai/index-tts-2.md) | Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and controls emotion… | variable (reference: $0.02) |
 | [`sandbase-ai/orpheus-tts`](../models/sandbase-ai/orpheus-tts.md) | Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and renders inline emotive… | $0.0034 per run in this example (actual price may vary) |
 
 ## Quick start

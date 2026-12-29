@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/shopify.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shopify%2Fproducts#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 List the products of any public Shopify store by its domain, a page at a time, with title, vendor, type, tags, price range, sale price, stock, images, options and every variant's SKU, price and stock. Filter by vendor, type, tag, title, SKU, price, sale, stock or recent arrivals. A domain that is not a public Shopify store comes back not found.
 

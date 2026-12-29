@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fprofile#inspect)
 
-**Price:** about $0.0008 per call · **Modes:** sync
+**Price:** variable (reference: $0.0008) · **Modes:** sync
 
 Fetch a Reddit user's public profile (karma split, post and comment counts, bio, avatar, account age) by username.
 

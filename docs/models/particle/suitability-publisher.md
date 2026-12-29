@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fsuitability-publisher#inspect)
 
-**Price:** about $0.05 per call · **Modes:** sync
+**Price:** variable (reference: $0.05) · **Modes:** sync
 
 Use for how brand-safe a network's catalogue is as a whole and where its exposure sits.
 

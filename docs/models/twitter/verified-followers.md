@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fverified-followers#inspect)
 
-**Price:** about $0.006 per call · **Modes:** sync
+**Price:** variable (reference: $0.006) · **Modes:** sync
 
 Verified (blue check) followers of a user by numeric user ID, with profile details and cursor pagination.
 

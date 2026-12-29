@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/jlcpcb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=jlcpcb%2Fget-part#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL.
 

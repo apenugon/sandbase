@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fcomment-replies#inspect)
 
-**Price:** about $0.0026 per call · **Modes:** sync
+**Price:** variable (reference: $0.0026) · **Modes:** sync
 
 List up to the 10 newest replies to a comment on a LinkedIn post - reply text, replier name/URL/job title, timestamps, and likes.
 

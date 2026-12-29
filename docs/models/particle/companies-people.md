@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fcompanies-people#inspect)
 
-**Price:** about $0.05 per call · **Modes:** sync
+**Price:** variable (reference: $0.05) · **Modes:** sync
 
 Use to find executives and role holders at a company, or the marketing, brand and partnerships contacts a sponsorship conversation would go to.
 

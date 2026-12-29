@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fad#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 Look up a single LinkedIn Ad Library ad by URL and get the advertiser, headline, creative text, format, CTA, targeting, run dates, and impressions as clean JSON.
 

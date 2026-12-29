@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fthread#inspect)
 
-**Price:** about $0.00269 per call · **Modes:** sync
+**Price:** variable (reference: $0.00269) · **Modes:** sync
 
 Resolve the linear self-thread containing an X (Twitter) post, from its root through the author's linked continuations. This excludes replies from other users.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fcompany-list#inspect)
 
-**Price:** about $0.001 per call · **Modes:** sync
+**Price:** variable (reference: $0.001) · **Modes:** sync
 
 Call to discover what is covered, or to resolve names to identifiers when you do not already have a ticker.
 

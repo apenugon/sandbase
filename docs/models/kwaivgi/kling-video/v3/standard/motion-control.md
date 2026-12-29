@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fv3%2Fstandard%2Fmotion-control#inspect)
 
-**Price:** about $0.63 per call · **Modes:** async
+**Price:** variable (reference: $0.63) · **Modes:** async
 
 Kling V3 Standard Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference video onto the character in an image, producing a 720p video up to 30 seconds.
 

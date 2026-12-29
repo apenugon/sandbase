@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/sync-labs.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sync%2Flipsync%2F3.0%2Fvideo-to-video#inspect)
 
-**Price:** about $0.675 per call · **Modes:** async
+**Price:** variable (reference: $0.675) · **Modes:** async
 
 Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity preservation.
 

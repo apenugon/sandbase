@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.5%2Freference-to-video#inspect)
 
-**Price:** about $1.8 per call · **Modes:** async
+**Price:** variable (reference: $1.8) · **Modes:** async
 
 ByteDance's next-generation reference-to-video model, generating video from multimodal references (images, videos, audio) and locking a character, set, and palette across a full take up to 30 seconds for production-grade consistency.
 

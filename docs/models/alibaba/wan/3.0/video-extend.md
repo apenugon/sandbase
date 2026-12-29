@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F3.0%2Fvideo-extend#inspect)
 
-**Price:** about $2 per call · **Modes:** async
+**Price:** variable (reference: $2) · **Modes:** async
 
 Wan 3.0 Video Extend by Alibaba continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio.
 

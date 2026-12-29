@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedvr%2Fupscale%2Fvideo#inspect)
 
-**Price:** about $0.31104 per call · **Modes:** async
+**Price:** variable (reference: $0.31104) · **Modes:** async
 
 SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target resolution from 720p to 2160p, keeping frames temporally consistent.
 

@@ -10,14 +10,14 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`topaz/bit-depth/video`](../models/topaz/bit-depth/video.md) | Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source… | about $1.2 per call |
-| [`topaz/upscale/video`](../models/topaz/upscale/video.md) | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact reduction, detail… | about $0.1 per call |
+| [`topaz/bit-depth/video`](../models/topaz/bit-depth/video.md) | Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source… | variable (reference: $1.2) |
+| [`topaz/upscale/video`](../models/topaz/upscale/video.md) | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact reduction, detail… | variable (reference: $0.1) |
 
 ## Image models
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`topaz/upscale/image`](../models/topaz/upscale/image.md) | Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from… | about $0.08 per call |
+| [`topaz/upscale/image`](../models/topaz/upscale/image.md) | Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from… | variable (reference: $0.08) |
 
 ## Quick start
 

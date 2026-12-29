@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fsearch#inspect)
 
-**Price:** about $0.0005 per call · **Modes:** sync
+**Price:** variable (reference: $0.0005) · **Modes:** sync
 
 Search YouTube and get matching videos (title, channel, views, length, publish time) as normalized JSON.
 

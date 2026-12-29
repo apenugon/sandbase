@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbusiness_data%2Fgoogle%2Fquestions_and_answers%2Flive#inspect)
 
-**Price:** about $0.0054 per call · **Modes:** sync
+**Price:** variable (reference: $0.0054) · **Modes:** sync
 
 Questions and answers posted on a Google Business Profile, found by business name or place id.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fkeyword-difficulty#inspect)
 
-**Price:** about $0.005 per call · **Modes:** sync
+**Price:** variable (reference: $0.005) · **Modes:** sync
 
 Keyword difficulty score (0-100) for a phrase in a regional Semrush database.
 

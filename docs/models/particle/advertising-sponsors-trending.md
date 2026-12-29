@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fadvertising-sponsors-trending#inspect)
 
-**Price:** about $0.05 per call · **Modes:** sync
+**Price:** variable (reference: $0.05) · **Modes:** sync
 
 Use for which advertisers are ramping podcast spend right now, by airdate.
 

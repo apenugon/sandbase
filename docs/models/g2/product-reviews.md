@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/g2.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=g2%2Fproduct-reviews#inspect)
 
-**Price:** about $0.0025 per call · **Modes:** sync
+**Price:** variable (reference: $0.0025) · **Modes:** sync
 
 Pull G2 software reviews for any product: star rating, what reviewers like and dislike, problems solved, market segment, and G2's rating rubric as clean JSON.
 

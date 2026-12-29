@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/influencers-club.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=influencers-club%2Fcontent-details#inspect)
 
-**Price:** about $0.04 per call · **Modes:** sync
+**Price:** variable (reference: $0.04) · **Modes:** sync
 
 Post Details.
 

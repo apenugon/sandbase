@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/delaware-division-of-corporations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=delaware-corps%2Fsearch#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for the free details.
 

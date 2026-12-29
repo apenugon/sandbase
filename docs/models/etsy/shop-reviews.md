@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/etsy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etsy%2Fshop-reviews#inspect)
 
-**Price:** about $0.00203 per call · **Modes:** sync
+**Price:** variable (reference: $0.00203) · **Modes:** sync
 
 List customer reviews for an Etsy shop by shop name, sorted newest first. Each record includes the star rating, review text, reviewer name, timestamp, and associated product listing details.
 

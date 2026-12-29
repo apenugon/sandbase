@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F3.0%2Fprime%2Fvideo-edit#inspect)
 
-**Price:** about $1.4 per call · **Modes:** async
+**Price:** variable (reference: $1.4) · **Modes:** async
 
 Wan 3.0 Prime Video Edit by Alibaba restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.
 

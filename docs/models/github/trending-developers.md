@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/github.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=github%2Ftrending-developers#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 List trending GitHub developers (rank, username, name, avatar, and their most popular repository), optionally filtered by programming language and time range.
 

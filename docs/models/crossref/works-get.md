@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crossref.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crossref%2Fworks-get#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Verify a DOI and retrieve its canonical Crossref bibliographic metadata, authors, journal/container, references, funding awards, license URLs, and retraction or correction signals (Crossmark and Retraction Watch).
 

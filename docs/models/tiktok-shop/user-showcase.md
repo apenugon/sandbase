@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tiktok-shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok-shop%2Fuser-showcase#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 List the TikTok Shop products a creator showcases (title, price, rating, and sales per product).
 

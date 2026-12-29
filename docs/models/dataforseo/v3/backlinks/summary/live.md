@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbacklinks%2Fsummary%2Flive#inspect)
 
-**Price:** about $0.024036 per call · **Modes:** sync
+**Price:** variable (reference: $0.024036) · **Modes:** sync
 
 Returns high-level backlink profile metrics and overview data for a target domain or URL. Helps evaluate link authority and overall link counts for SEO analysis.
 

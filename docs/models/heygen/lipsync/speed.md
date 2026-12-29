@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Flipsync%2Fspeed#inspect)
 
-**Price:** about $0.25 per call · **Modes:** async
+**Price:** variable (reference: $0.25) · **Modes:** async
 
 HeyGen v3 Lipsync (speed) replaces the speech in a video and re-syncs the speaker's lips to the new audio.
 

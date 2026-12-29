@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/florida-sunbiz.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sunbiz%2Ffictitious-name#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Resolve a DBA registration number from fictitious_names or fictitious_names_by_owner to its owning entity or individual.
 

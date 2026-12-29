@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tavily.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tavily%2Fmap#inspect)
 
-**Price:** about $0.04 per call · **Modes:** sync
+**Price:** variable (reference: $0.04) · **Modes:** sync
 
 Discovers the URL structure of a target website without extracting full page content. Accepts a starting URL, maximum traversal depth, and URL discovery limits.
 

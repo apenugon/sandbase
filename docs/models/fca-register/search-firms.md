@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fca.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fca-register%2Fsearch-firms#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You know (part of) a firm's name or its FRN and need its status, sectors, permission categories or the `firm_id` that get_firm takes.
 

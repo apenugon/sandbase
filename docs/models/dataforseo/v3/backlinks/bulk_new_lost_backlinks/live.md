@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbacklinks%2Fbulk_new_lost_backlinks%2Flive#inspect)
 
-**Price:** about $0.024072 per call · **Modes:** sync
+**Price:** variable (reference: $0.024072) · **Modes:** sync
 
 New and lost backlink counts since a date for up to 1,000 targets.
 

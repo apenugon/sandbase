@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fevent-details#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 Fetch full details for a single Facebook event by ID or URL (name, schedule, venue, hosts, and attendance) as normalized JSON.
 

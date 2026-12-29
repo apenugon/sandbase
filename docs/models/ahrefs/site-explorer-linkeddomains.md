@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-linkeddomains#inspect)
 
-**Price:** about $0.00258 per call · **Modes:** async
+**Price:** variable (reference: $0.00258) · **Modes:** async
 
 List domains a target links out to, with link and page counts.
 

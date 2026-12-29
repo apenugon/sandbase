@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fgemini%2Fllm_responses%2Flive#inspect)
 
-**Price:** about $0.001105 per call · **Modes:** sync
+**Price:** variable (reference: $0.001105) · **Modes:** sync
 
 Ask Gemini a prompt and get its answer with token usage, for AI visibility checks.
 

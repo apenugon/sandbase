@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/yahoo-finance.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-finance%2Fquote#inspect)
 
-**Price:** about $0.00099 per call · **Modes:** sync
+**Price:** variable (reference: $0.00099) · **Modes:** sync
 
 Look up a stock or ETF by ticker symbol and get its Yahoo Finance quote (price, market cap, volume, and key stats) as normalized JSON.
 

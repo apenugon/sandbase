@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/etsy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etsy%2Fcategory-listings#inspect)
 
-**Price:** about $0.00107 per call · **Modes:** sync
+**Price:** variable (reference: $0.00107) · **Modes:** sync
 
 List product listings from a specified Etsy category path. Returns item titles, URLs, current and original pricing, shop identifiers, images, and advertising status.
 

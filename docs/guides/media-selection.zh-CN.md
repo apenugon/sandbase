@@ -39,6 +39,14 @@ python3 examples/python/import_catalog.py --show alibaba/qwen-audio-3-tts --json
 
 查看 `input_schema.required`。转写会议录音时，[Cohere Transcribe](../models/cohere/transcribe.md) 需要 `audio`，支持 MP3 和 WAV 等格式。朗读讲稿时，[Qwen Audio 3 TTS](../models/alibaba/qwen-audio-3-tts.md) 需要 `text`。两者均为异步任务。处理会议录音前请确认已获授权，不要为测试公开私人录音。
 
+## 30 分钟会议录音转文字要多少钱？
+
+在上面的转写结果中，查看 `pricing.model`。值为 `formula` 时，先读 `pricing.formula`，再看参考价。
+
+以 `cohere/transcribe` 的目录快照为例，音频时长向上取整到秒，每小时 0.25 美元。能读取时长时，30 分钟的估算为 `1800 × 0.25 ÷ 3600 = 0.125` 美元。目录中的 0.004167 美元是参考价，不能直接乘以录音文件数。
+
+如果读不到时长，这版公式用 600 秒代入。批量处理前，先核对实时公式和每段录音的时长。
+
 ## 调用前检查
 
 只使用有权处理的素材。不要把私有链接或带签名的下载地址贴到公开页面。核对 `pricing` 和 `modes`，再打开所选模型的调用示例。实际执行可能收费。异步请求返回任务 ID 时，保存该 ID 查询状态，避免重复提交。

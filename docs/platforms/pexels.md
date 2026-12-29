@@ -4,7 +4,7 @@ Call 1 Pexels endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`pexels/search-photos`](../models/pexels/search-photos.md) | Search Pexels for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and… | about $0.0066 per call |
+| [`pexels/search-photos`](../models/pexels/search-photos.md) | Search Pexels for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and… | variable (reference: $0.0066) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-metrics#inspect)
 
-**Price:** about $0.02838 per call · **Modes:** async
+**Price:** variable (reference: $0.02838) · **Modes:** async
 
 Get a target's organic and paid keywords, traffic, and cost estimates.
 

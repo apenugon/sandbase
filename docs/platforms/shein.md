@@ -4,8 +4,8 @@ Call 2 SHEIN endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`shein/product`](../models/shein/product.md) | Look up comprehensive product details for a SHEIN US catalog item using its product ID. Get pricing, stock counts, size variants,… | about $0.0048 per call |
-| [`shein/search`](../models/shein/search.md) | Search the SHEIN US catalog by keyword to retrieve product listings with prices, stock status, ratings, and image links. | about $0.0048 per call |
+| [`shein/product`](../models/shein/product.md) | Look up comprehensive product details for a SHEIN US catalog item using its product ID. Get pricing, stock counts, size variants,… | variable (reference: $0.0048) |
+| [`shein/search`](../models/shein/search.md) | Search the SHEIN US catalog by keyword to retrieve product listings with prices, stock status, ratings, and image links. | variable (reference: $0.0048) |
 
 ## Quick start
 

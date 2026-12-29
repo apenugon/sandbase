@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/recherche-d-entreprises.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=recherche-entreprises%2Fsearch-near-point#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Local market mapping: which companies operate establishments around an address or coordinates, e.g.
 

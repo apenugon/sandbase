@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/etimad.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etimad%2Fsearch-announcements#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To list direct-buy / limited-tender notices, which are not in search_tenders.
 

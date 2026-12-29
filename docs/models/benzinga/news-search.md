@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/benzinga.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=benzinga%2Fnews-search#inspect)
 
-**Price:** about $0.06 per call · **Modes:** sync
+**Price:** variable (reference: $0.06) · **Modes:** sync
 
 Use for what was reported about a company or subject, and when.
 

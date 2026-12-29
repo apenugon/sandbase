@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/xai.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-imagine-video%2Fvideo-extend#inspect)
 
-**Price:** about $0.5 per call · **Modes:** async
+**Price:** variable (reference: $0.5) · **Modes:** async
 
 Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
 

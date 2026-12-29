@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fkeywords_data%2Fgoogle_ads%2Fad_traffic_by_keywords%2Flive#inspect)
 
-**Price:** about $0.09 per call · **Modes:** sync
+**Price:** variable (reference: $0.09) · **Modes:** sync
 
 Returns estimated Google Ads ad traffic metrics for specified search terms. It provides estimates for search volume, potential impressions, clicks, and advertising performance.
 

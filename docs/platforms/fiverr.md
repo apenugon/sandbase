@@ -4,7 +4,7 @@ Call 1 Fiverr endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`fiverr/search`](../models/fiverr/search.md) | Retrieve Fiverr gig listings from search or category URLs. Returns gig details including titles, pricing, delivery durations, and seller… | about $0.036 per call |
+| [`fiverr/search`](../models/fiverr/search.md) | Retrieve Fiverr gig listings from search or category URLs. Returns gig details including titles, pricing, delivery durations, and seller… | variable (reference: $0.036) |
 
 ## Quick start
 

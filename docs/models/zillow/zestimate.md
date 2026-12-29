@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/zillow.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zillow%2Fzestimate#inspect)
 
-**Price:** about $0.0008 per call · **Modes:** sync
+**Price:** variable (reference: $0.0008) · **Modes:** sync
 
 Get a home's Zestimate and rent Zestimate from Zillow by its listing URL, along with price, facts and features, photos, and price/tax history.
 

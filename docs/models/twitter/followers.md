@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Ffollowers#inspect)
 
-**Price:** about $0.00045 per call · **Modes:** sync
+**Price:** variable (reference: $0.00045) · **Modes:** sync
 
 Fetch the follower list of any public X (Twitter) account by username with cursor pagination. Limit is a per-page maximum and a native page holds up to 200 accounts; follow the response's nextCursor for more.
 

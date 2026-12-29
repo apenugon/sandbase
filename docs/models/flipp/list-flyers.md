@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/flipp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=flipp%2Flist-flyers#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Finding which retailers post a weekly ad near a location, or a flyer id for get_flyer.
 

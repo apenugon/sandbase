@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fsearch-users#inspect)
 
-**Price:** about $0.00054 per call · **Modes:** sync
+**Price:** variable (reference: $0.00054) · **Modes:** sync
 
 Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios, and returns normalized profile records with follower, following, and post counts plus cursor pagination. Use twitter.search for posts.
 

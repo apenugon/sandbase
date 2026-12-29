@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fbulk_traffic_estimation%2Flive#inspect)
 
-**Price:** about $0.01224 per call · **Modes:** sync
+**Price:** variable (reference: $0.01224) · **Modes:** sync
 
 Estimate monthly organic and paid traffic for up to 100 domains, subdomains or URLs in Google by location and language.
 

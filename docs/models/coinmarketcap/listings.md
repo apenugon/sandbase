@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/coinmarketcap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coinmarketcap%2Flistings#inspect)
 
-**Price:** about $0.054 per call · **Modes:** sync
+**Price:** variable (reference: $0.054) · **Modes:** sync
 
 List the top cryptocurrencies ranked by CoinMarketCap with their current prices, market capitalization, and trading metrics. Accepts an optional limit parameter to control the number of returned assets.
 

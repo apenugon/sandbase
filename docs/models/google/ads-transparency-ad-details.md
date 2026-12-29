@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fads-transparency-ad-details#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 Look up details for a single ad from the Google Ads Transparency Center using its URL. Returns ad formats, run dates, impression ranges, geographic distribution, and content variations.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-top-pages#inspect)
 
-**Price:** about $0.014835 per call · **Modes:** async
+**Price:** variable (reference: $0.014835) · **Modes:** async
 
 List a target's pages by estimated organic traffic and top keyword.
 

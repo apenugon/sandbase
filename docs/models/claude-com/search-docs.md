@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/claude.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-com%2Fsearch-docs#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To find which claude.com help page covers a claude.ai feature or admin task, then read it with get_page using the hit's `path` and `anchor` as `path` and `section`.
 

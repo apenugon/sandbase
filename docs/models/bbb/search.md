@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bbb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bbb%2Fsearch#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Find BBB business profiles by business name or category near a place (US or Canada).
 

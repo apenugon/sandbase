@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/opensanctions.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=opensanctions%2Fsearch-entities#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Start here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q).
 

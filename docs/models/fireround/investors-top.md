@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fireround.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fireround%2Finvestors-top#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Rank the investors that led the most startup funding rounds this week, this month or this quarter, overall or in one sector or stage: which VCs led the most AI rounds this month, who is leading the most seed deals this…
 

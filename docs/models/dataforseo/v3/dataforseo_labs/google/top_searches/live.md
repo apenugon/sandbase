@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Ftop_searches%2Flive#inspect)
 
-**Price:** about $0.0132 per call · **Modes:** sync
+**Price:** variable (reference: $0.0132) · **Modes:** sync
 
 Browse popular Google keywords for a location and language with search volume, CPC and competition, filtered and sorted as needed.
 

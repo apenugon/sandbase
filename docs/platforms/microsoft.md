@@ -21,12 +21,12 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`microsoft/mai-transcribe-2.5`](../models/microsoft/mai-transcribe-2.5.md) | MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes audio in 65 languages with automatic language… | about $0.001667 per call |
+| [`microsoft/mai-transcribe-2.5`](../models/microsoft/mai-transcribe-2.5.md) | MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes audio in 65 languages with automatic language… | variable (reference: $0.001667) |
 | [`microsoft/mai-voice-2.1/flash/text-to-speech`](../models/microsoft/mai-voice-2.1/flash/text-to-speech.md) | MAI Voice 2.1 Flash by Microsoft is a low-latency text-to-speech model for voice agents and real-time apps, with 97 prebuilt voices and 33… | $0.015 per run in this example (actual price may vary) |
 | [`microsoft/mai-voice-2.1/text-to-speech`](../models/microsoft/mai-voice-2.1/text-to-speech.md) | MAI Voice 2.1 by Microsoft converts text into expressive, natural speech for long-form content such as narration and audiobooks, with 97… | $0.022 per run in this example (actual price may vary) |
-| [`microsoft/vibevoice`](../models/microsoft/vibevoice.md) | VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or… | about $0.04 per call |
-| [`microsoft/vibevoice/0.5b`](../models/microsoft/vibevoice/0.5b.md) | VibeVoice 0.5B by Microsoft is a fast single-speaker text-to-speech model that reads long passages with one of six preset voices. | about $0.02 per call |
-| [`microsoft/vibevoice/7b`](../models/microsoft/vibevoice/7b.md) | VibeVoice 7B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or… | about $0.04 per call |
+| [`microsoft/vibevoice`](../models/microsoft/vibevoice.md) | VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or… | variable (reference: $0.04) |
+| [`microsoft/vibevoice/0.5b`](../models/microsoft/vibevoice/0.5b.md) | VibeVoice 0.5B by Microsoft is a fast single-speaker text-to-speech model that reads long passages with one of six preset voices. | variable (reference: $0.02) |
+| [`microsoft/vibevoice/7b`](../models/microsoft/vibevoice/7b.md) | VibeVoice 7B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or… | variable (reference: $0.04) |
 
 ## Quick start
 

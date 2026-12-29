@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fzonos-2#inspect)
 
-**Price:** about $0.01 per call · **Modes:** async
+**Price:** variable (reference: $0.01) · **Modes:** async
 
 Zonos 2 by Zyphra clones a voice from a short reference clip and speaks new text in that voice across many languages, with a switch between closer voice match and more expressive delivery.
 

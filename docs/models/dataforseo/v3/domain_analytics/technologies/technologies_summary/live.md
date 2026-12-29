@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdomain_analytics%2Ftechnologies%2Ftechnologies_summary%2Flive#inspect)
 
-**Price:** about $0.0132 per call · **Modes:** sync
+**Price:** variable (reference: $0.0132) · **Modes:** sync
 
 Number of websites using given technologies, broken down by country, language and category.
 

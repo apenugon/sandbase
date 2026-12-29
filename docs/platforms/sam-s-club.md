@@ -4,8 +4,8 @@ Call 2 Sam's Club endpoints through SandBase with one API key: no separate accou
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`sams-club/product`](../models/sams-club/product.md) | Fetch a SamsClub.com product by URL and get title, member price, stock, brand, model, UPC, rating, description, and images in one… | about $0.00319 per call |
-| [`sams-club/search`](../models/sams-club/search.md) | Search SamsClub.com by keyword with optional sort, price-range, and page filters and get title, member price, stock, and rating for each… | about $0.00319 per call |
+| [`sams-club/product`](../models/sams-club/product.md) | Fetch a SamsClub.com product by URL and get title, member price, stock, brand, model, UPC, rating, description, and images in one… | variable (reference: $0.00319) |
+| [`sams-club/search`](../models/sams-club/search.md) | Search SamsClub.com by keyword with optional sort, price-range, and page filters and get title, member price, stock, and rating for each… | variable (reference: $0.00319) |
 
 ## Quick start
 

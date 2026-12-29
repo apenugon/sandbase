@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/upspring.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upspring%2Ftaxonomy-vertical#inspect)
 
-**Price:** about $0.001 per call · **Modes:** sync
+**Price:** variable (reference: $0.001) · **Modes:** sync
 
 Use, free, before filtering ads by persona, hook or another dimension: lists the valid ids in one vertical.
 

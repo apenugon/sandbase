@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/target.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=target%2Fproduct#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 Fetch a Target.com product by URL and get title, price, brand, rating, description, and images in one normalized response.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ziprecruiter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ziprecruiter%2Fcompany-jobs#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 After search_jobs, with the company slug from a card's company_url (e.g.
 

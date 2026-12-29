@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/claude.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-com%2Fsearch-resources#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To find Claude announcements, best-practice articles, guides, webinars or videos about a topic or product, with dates, then read one with get_page (claude.com URLs).
 

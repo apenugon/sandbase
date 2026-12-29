@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/slickdeals.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=slickdeals%2Fsearch#inspect)
 
-**Price:** about $0.00213 per call · **Modes:** sync
+**Price:** variable (reference: $0.00213) · **Modes:** sync
 
 Search Slickdeals deals by keyword with optional sort, price, discount, and page filters and get title, price, list price, store, score, and comment count for each deal in one normalized response.
 

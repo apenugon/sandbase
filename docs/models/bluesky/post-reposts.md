@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bluesky.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bluesky%2Fpost-reposts#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 List accounts that reposted a specific Bluesky post using the post URL or URI. Returns profile details including handles, display names, bios, and avatars.
 

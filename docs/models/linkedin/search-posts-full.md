@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fsearch-posts-full#inspect)
 
-**Price:** about $0.004 per call · **Modes:** sync
+**Price:** variable (reference: $0.004) · **Modes:** sync
 
 Search public LinkedIn posts with rich author, engagement, attachment, and poll details.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fcontent_analysis%2Fsummary%2Flive#inspect)
 
-**Price:** about $0.024036 per call · **Modes:** sync
+**Price:** variable (reference: $0.024036) · **Modes:** sync
 
 Returns aggregated content metrics and high-level citation statistics for content analysis workflows. Evaluates summary indicators across analyzed online content.
 

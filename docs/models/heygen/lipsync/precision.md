@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Flipsync%2Fprecision#inspect)
 
-**Price:** about $0.5 per call · **Modes:** async
+**Price:** variable (reference: $0.5) · **Modes:** async
 
 HeyGen v3 Lipsync (precision) replaces the speech in a video and re-syncs the speaker's lips to the new audio.
 

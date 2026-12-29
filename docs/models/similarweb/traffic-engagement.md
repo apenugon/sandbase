@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/similarweb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=similarweb%2Ftraffic-engagement#inspect)
 
-**Price:** about $0.075 per call · **Modes:** sync
+**Price:** variable (reference: $0.075) · **Modes:** sync
 
 Get a website's traffic and engagement metrics month by month: visits, page views, visit duration, bounce rate and more.
 

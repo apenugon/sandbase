@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ashby.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ashby%2Fjobs#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Start here with a board slug to enumerate openings.
 

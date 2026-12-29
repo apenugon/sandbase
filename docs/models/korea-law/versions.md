@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/korean-law-information-center.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=korea-law%2Fversions#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Tracing how a Korean law changed, or getting the id of an older or upcoming version.
 

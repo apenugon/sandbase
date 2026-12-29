@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/korean-law-information-center.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=korea-law%2Flaw#inspect)
 
-**Price:** about $0.004 per call · **Modes:** sync
+**Price:** variable (reference: $0.004) · **Modes:** sync
 
 Quoting or checking what a Korean law says, now or on a past date.
 

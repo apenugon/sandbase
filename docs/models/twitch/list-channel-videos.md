@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/twitch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitch%2Flist-channel-videos#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Start here for "what did this channel stream and when": pass a login (or a twitch.tv/<login>/videos URL) and chain the returned ids into get_video, get_video_playback or get_video_chat.
 

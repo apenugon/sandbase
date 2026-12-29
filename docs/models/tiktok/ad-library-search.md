@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tiktok.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fad-library-search#inspect)
 
-**Price:** about $0.0008 per call · **Modes:** sync
+**Price:** variable (reference: $0.0008) · **Modes:** sync
 
 Search TikTok's public Ads Library by keyword or advertiser (advertiser, title, audience band, run dates, library link, and video).
 

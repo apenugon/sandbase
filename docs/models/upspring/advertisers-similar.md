@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/upspring.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upspring%2Fadvertisers-similar#inspect)
 
-**Price:** about $0.05 per call · **Modes:** sync
+**Price:** variable (reference: $0.05) · **Modes:** sync
 
 Use for lookalike advertisers in one country: a brand's direct competitors (match_on=competitors), or brands built like it in any industry for prospecting (match_on=same_profile).
 

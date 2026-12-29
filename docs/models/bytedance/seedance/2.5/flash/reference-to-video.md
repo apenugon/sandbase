@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.5%2Fflash%2Freference-to-video#inspect)
 
-**Price:** about $1.2 per call · **Modes:** async
+**Price:** variable (reference: $1.2) · **Modes:** async
 
 ByteDance's Seedance 2.5 Flash reference-to-video model, a faster and lower-cost tier of Seedance 2.5 that generates up to 30 seconds of 480p or 720p video from reference images, videos, and audio, and can edit or extend a reference clip.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fpost#inspect)
 
-**Price:** about $0.0005 per call · **Modes:** sync
+**Price:** variable (reference: $0.0005) · **Modes:** sync
 
 Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON.
 

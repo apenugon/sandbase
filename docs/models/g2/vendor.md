@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/g2.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=g2%2Fvendor#inspect)
 
-**Price:** about $0.00213 per call · **Modes:** sync
+**Price:** variable (reference: $0.00213) · **Modes:** sync
 
 Look up G2 seller profile information, overall ratings, and listed products using a vendor slug or URL.
 

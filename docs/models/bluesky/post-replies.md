@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bluesky.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bluesky%2Fpost-replies#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 List direct replies to a Bluesky post using its URL or AT URI. Returns reply text, author details, and engagement metrics.
 

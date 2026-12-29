@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdomain_analytics%2Ftechnologies%2Ftechnology_stats%2Flive#inspect)
 
-**Price:** about $0.0672 per call · **Modes:** sync
+**Price:** variable (reference: $0.0672) · **Modes:** sync
 
 Returns aggregated technology usage statistics across websites and web domains. Enables analysis of market adoption and trends for specific web technologies.
 

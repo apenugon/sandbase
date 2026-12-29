@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/veed.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=veed%2Freframe#inspect)
 
-**Price:** about $5 per call · **Modes:** async
+**Price:** variable (reference: $5) · **Modes:** async
 
 VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker by voice, with optional burned-in word-timed captions. Up to 10 minutes of input, output up to 1080x1920 with the original audio.
 

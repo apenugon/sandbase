@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fcompany-shares-outstanding#inspect)
 
-**Price:** about $0.06 per call · **Modes:** sync
+**Price:** variable (reference: $0.06) · **Modes:** sync
 
 Call when a per-share figure has to be computed, or when a dual-class structure means the headline share count is misleading.
 

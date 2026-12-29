@@ -4,14 +4,14 @@ Call 8 Akta endpoints through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`akta/companies`](../models/akta/companies.md) | Build a list of companies matching industry, location and funding filters. | about $0.01 per call |
+| [`akta/companies`](../models/akta/companies.md) | Build a list of companies matching industry, location and funding filters. | variable (reference: $0.01) |
 | [`akta/company-headcount-trends`](../models/akta/company-headcount-trends.md) | Get a company's employee count and growth trends by department. | $0.125 per call |
 | [`akta/company-website-traffic`](../models/akta/company-website-traffic.md) | Get a company website's monthly visits, engagement and traffic sources. | $0.075 per call |
 | [`akta/concise`](../models/akta/concise.md) | Get a condensed all-section company profile at a flat price. | $0.15 per call |
 | [`akta/filters-list`](../models/akta/filters-list.md) | List every filter key accepted by company list generation. Free. | $0 per run |
 | [`akta/filters-options`](../models/akta/filters-options.md) | Get the allowed values for company list filter keys. Free. | $0 per run |
-| [`akta/markdown`](../models/akta/markdown.md) | Get selected company profile sections as one Markdown document. | about $0.025 per call |
-| [`akta/news-by-id`](../models/akta/news-by-id.md) | Fetch complete news article records by their article ids. | about $0.0005 per call |
+| [`akta/markdown`](../models/akta/markdown.md) | Get selected company profile sections as one Markdown document. | variable (reference: $0.025) |
+| [`akta/news-by-id`](../models/akta/news-by-id.md) | Fetch complete news article records by their article ids. | variable (reference: $0.0005) |
 
 ## Quick start
 

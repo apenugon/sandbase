@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/us-census-bureau.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=census%2Fcbp#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Count employers and jobs in an industry for an area: 'How many plastics manufacturers (NAICS 326) are in Ohio and what is their payroll?', 'employment in semiconductor manufacturing (334413) by state', 'manufacturing…
 

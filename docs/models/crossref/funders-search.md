@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/crossref.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crossref%2Ffunders-search#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Search the Crossref Funder Registry by organization name or acronym (for example National Institutes of Health or Wellcome Trust) to discover funder IDs for filtering works/search.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amazon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon%2Fasins#inspect)
 
-**Price:** about $0.0033 per call · **Modes:** sync
+**Price:** variable (reference: $0.0033) · **Modes:** sync
 
 Look up to 10 Amazon products in one call by ASIN (title, brand, price, ratings, images, and attributes) as normalized JSON.
 

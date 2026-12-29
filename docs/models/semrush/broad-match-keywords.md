@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fbroad-match-keywords#inspect)
 
-**Price:** about $0.04 per call · **Modes:** sync
+**Price:** variable (reference: $0.04) · **Modes:** sync
 
 Broad-match keyword ideas for a seed phrase with search volume, CPC and competition, from a regional database.
 

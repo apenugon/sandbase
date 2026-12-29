@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tiktok.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fvideo#inspect)
 
-**Price:** about $0.0004 per call · **Modes:** sync
+**Price:** variable (reference: $0.0004) · **Modes:** sync
 
 Fetch a single TikTok video by URL with its caption and engagement counts (views, likes, comments, shares, saves).
 

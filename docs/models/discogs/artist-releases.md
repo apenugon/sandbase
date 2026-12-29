@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/discogs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=discogs%2Fartist-releases#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Releases by an artist (their discography as Discogs credits it), one page at a time: masters and standalone releases as discogs.com groups them, with year, format and label, ordered by year.
 

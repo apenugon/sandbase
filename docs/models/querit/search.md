@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/querit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=querit%2Fsearch#inspect)
 
-**Price:** about $0.0048 per call · **Modes:** sync
+**Price:** variable (reference: $0.0048) · **Modes:** sync
 
 Search the web with Querit and get ranked results with title, URL, snippet and optional page content chunks for AI grounding.
 

@@ -4,7 +4,7 @@ Call 1 Querit endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`querit/search`](../models/querit/search.md) | Search the web with Querit and get ranked results with title, URL, snippet and optional page content chunks for AI grounding. | about $0.0048 per call |
+| [`querit/search`](../models/querit/search.md) | Search the web with Querit and get ranked results with title, URL, snippet and optional page content chunks for AI grounding. | variable (reference: $0.0048) |
 
 ## Quick start
 

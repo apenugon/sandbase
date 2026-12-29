@@ -14,10 +14,10 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`meta/demucs`](../models/meta/demucs.md) | Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem htdemucs_6s model, and… | about $0.042 per call |
-| [`meta/sam-audio/separate`](../models/meta/sam-audio/separate.md) | SAM Audio by Meta isolates any sound in a recording from a text description, such as a voice, an instrument or a dog barking. It returns… | about $0.05 per call |
-| [`meta/sam-audio/span-separate`](../models/meta/sam-audio/span-separate.md) | SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text description. It returns the… | about $0.05 per call |
-| [`meta/sam-audio/visual-separate`](../models/meta/sam-audio/visual-separate.md) | SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text description. It returns… | about $0.05 per call |
+| [`meta/demucs`](../models/meta/demucs.md) | Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem htdemucs_6s model, and… | variable (reference: $0.042) |
+| [`meta/sam-audio/separate`](../models/meta/sam-audio/separate.md) | SAM Audio by Meta isolates any sound in a recording from a text description, such as a voice, an instrument or a dog barking. It returns… | variable (reference: $0.05) |
+| [`meta/sam-audio/span-separate`](../models/meta/sam-audio/span-separate.md) | SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text description. It returns the… | variable (reference: $0.05) |
+| [`meta/sam-audio/visual-separate`](../models/meta/sam-audio/visual-separate.md) | SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text description. It returns… | variable (reference: $0.05) |
 
 ## Language models
 
@@ -41,11 +41,11 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`meta/muse-video-2/continue-video`](../models/meta/muse-video-2/continue-video.md) | Continue an existing clip with a new 4-30 second 720p shot with native audio that picks up from its last frame, using Meta Muse Video 2. | about $2.8 per call |
+| [`meta/muse-video-2/continue-video`](../models/meta/muse-video-2/continue-video.md) | Continue an existing clip with a new 4-30 second 720p shot with native audio that picks up from its last frame, using Meta Muse Video 2. | variable (reference: $2.8) |
 | [`meta/muse-video-2/image-to-video`](../models/meta/muse-video-2/image-to-video.md) | Animate an image into a 4-30 second 720p video with synchronized native audio using Meta Muse Video 2. | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
 | [`meta/muse-video-2/reference-to-video`](../models/meta/muse-video-2/reference-to-video.md) | Generate 4-30 second 720p videos with native audio that keep characters, products, places, and voices consistent with up to 20 reference… | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
 | [`meta/muse-video-2/text-to-video`](../models/meta/muse-video-2/text-to-video.md) | Generate 4-30 second 720p videos with synchronized native audio from a text prompt using Meta Muse Video 2. | $0.32–$2.4 per run in these examples (actual price may fall outside this range) |
-| [`meta/muse-video-2/video-to-video`](../models/meta/muse-video-2/video-to-video.md) | Edit or restyle up to 5 input videos with a text prompt, adding, removing, or replacing objects and characters or changing the camera,… | about $2.8 per call |
+| [`meta/muse-video-2/video-to-video`](../models/meta/muse-video-2/video-to-video.md) | Edit or restyle up to 5 input videos with a text prompt, adding, removing, or replacing objects and characters or changing the camera,… | variable (reference: $2.8) |
 
 ## Quick start
 

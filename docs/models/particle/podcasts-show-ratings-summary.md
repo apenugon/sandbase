@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpodcasts-show-ratings-summary#inspect)
 
-**Price:** about $0.03 per call · **Modes:** sync
+**Price:** variable (reference: $0.03) · **Modes:** sync
 
 Use for a show's average rating and count per storefront, plus the combined figure and what recent reviews say in aggregate.
 

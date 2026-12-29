@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/resemble-ai.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox%2Fspeech-to-speech#inspect)
 
-**Price:** about $0.015 per call · **Modes:** async
+**Price:** variable (reference: $0.015) · **Modes:** async
 
 Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and timing, using a target voice sample.
 

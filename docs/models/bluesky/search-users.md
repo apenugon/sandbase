@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/bluesky.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bluesky%2Fsearch-users#inspect)
 
-**Price:** about $0.00197 per call · **Modes:** sync
+**Price:** variable (reference: $0.00197) · **Modes:** sync
 
 Search Bluesky user accounts by matching query terms against display names, handles, and profile bios.
 

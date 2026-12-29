@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fsubreddit-search#inspect)
 
-**Price:** about $0.00035 per call · **Modes:** sync
+**Price:** variable (reference: $0.00035) · **Modes:** sync
 
 Search posts within a single subreddit by query, sort, and timeframe.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Fcalendar-earnings#inspect)
 
-**Price:** about $0.2 per call · **Modes:** sync
+**Price:** variable (reference: $0.2) · **Modes:** sync
 
 Find who reports earnings when, or one company's reported and upcoming earnings with actual EPS, consensus estimate, and surprise.
 

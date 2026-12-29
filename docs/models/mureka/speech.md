@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/mureka.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Fspeech#inspect)
 
-**Price:** about $0.04085 per call · **Modes:** async
+**Price:** variable (reference: $0.04085) · **Modes:** async
 
 Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom uploaded voice.
 

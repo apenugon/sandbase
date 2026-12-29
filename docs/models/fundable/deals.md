@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fundable.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fundable%2Fdeals#inspect)
 
-**Price:** about $0.06 per call · **Modes:** async
+**Price:** variable (reference: $0.06) · **Modes:** async
 
 Search and filter funding rounds by company, investor, and round details
 

@@ -4,8 +4,8 @@ Call 2 ASOS endpoints through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`asos/product`](../models/asos/product.md) | Fetch an ASOS product by URL from any of its 11 country stores and get title, price, brand, colour, description, images, and per-size… | about $0.0009 per call |
-| [`asos/search`](../models/asos/search.md) | Search ASOS by keyword in any of its 11 country stores with optional sort, price-range, and page filters and get title, price, brand, and… | about $0.00085 per call |
+| [`asos/product`](../models/asos/product.md) | Fetch an ASOS product by URL from any of its 11 country stores and get title, price, brand, colour, description, images, and per-size… | variable (reference: $0.0009) |
+| [`asos/search`](../models/asos/search.md) | Search ASOS by keyword in any of its 11 country stores with optional sort, price-range, and page filters and get title, price, brand, and… | variable (reference: $0.00085) |
 
 ## Quick start
 

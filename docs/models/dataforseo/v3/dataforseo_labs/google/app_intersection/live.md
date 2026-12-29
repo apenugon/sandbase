@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fapp_intersection%2Flive#inspect)
 
-**Price:** about $0.0132 per call · **Modes:** sync
+**Price:** variable (reference: $0.0132) · **Modes:** sync
 
 Compare up to 20 Google Play apps and get the search keywords they rank for together, with each app's position.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/openstreetmap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openstreetmap%2Fmap-bbox#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 A complete dump of a block or plaza for a local database; for category queries over a larger area use `search_elements`.
 

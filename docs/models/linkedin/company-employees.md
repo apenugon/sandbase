@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fcompany-employees#inspect)
 
-**Price:** about $0.006 per call · **Modes:** sync
+**Price:** variable (reference: $0.006) · **Modes:** sync
 
 List the employees of a LinkedIn company by name or company URL, with optional job-title filtering.
 

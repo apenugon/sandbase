@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Ftweet-quotes#inspect)
 
-**Price:** about $0.003 per call · **Modes:** sync
+**Price:** variable (reference: $0.003) · **Modes:** sync
 
 Quote tweets of a post by tweet ID, newest first, with optional time range and cursor pagination.
 

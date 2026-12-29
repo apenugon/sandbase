@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/sync-labs.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sync%2Flipsync%2F3.0%2Fimage-to-video#inspect)
 
-**Price:** about $0.675 per call · **Modes:** async
+**Price:** variable (reference: $0.675) · **Modes:** async
 
 Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length.
 

@@ -8,23 +8,23 @@ Call 19 Firecrawl endpoints through SandBase with one API key: no separate accou
 |---|---|---|
 | [`firecrawl/batch/scrape`](../models/firecrawl/batch/scrape.md) | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. | $0.0075 per run in this example (actual price may vary) |
 | [`firecrawl/crawl`](../models/firecrawl/crawl.md) | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for each. Runs… | $0.0075 per run in this example (actual price may vary) |
-| [`firecrawl/government-search`](../models/firecrawl/government-search.md) | Use first for any US government, legal, tax, court, permit, statute, regulation, grant or procurement question, before web search: what a… | about $0.001 per call |
+| [`firecrawl/government-search`](../models/firecrawl/government-search.md) | Use first for any US government, legal, tax, court, permit, statute, regulation, grant or procurement question, before web search: what a… | variable (reference: $0.001) |
 | [`firecrawl/map`](../models/firecrawl/map.md) | Discovers and returns URLs found across a target website. Provide an HTTPS target address and define the maximum link count to map site… | $0.0075 per call |
-| [`firecrawl/maps-directions`](../models/firecrawl/maps-directions.md) | Routes between two addresses, place names, or coordinate pairs. | about $0.01 per call |
-| [`firecrawl/maps-rating-trend`](../models/firecrawl/maps-rating-trend.md) | Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and… | about $0.01 per call |
-| [`firecrawl/maps-reviews`](../models/firecrawl/maps-reviews.md) | Public reviews (e.g. | about $0.02 per call |
-| [`firecrawl/maps-search`](../models/firecrawl/maps-search.md) | Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in city'). | about $0.02 per call |
-| [`firecrawl/research-inspect`](../models/firecrawl/research-inspect.md) | Read a paper's metadata and abstract without retrieving full text. | about $0.001 per call |
-| [`firecrawl/research-read`](../models/firecrawl/research-read.md) | Retrieve paper passages relevant to a question. | about $0.001 per call |
-| [`firecrawl/research-related`](../models/firecrawl/research-related.md) | Find similar work, papers citing a seed or its references, ranked for your research question. | about $0.001 per call |
-| [`firecrawl/research-search`](../models/firecrawl/research-search.md) | Find research papers, studies and preprints about a topic or research question, for a literature review or to cite the evidence, then use… | about $0.001 per call |
+| [`firecrawl/maps-directions`](../models/firecrawl/maps-directions.md) | Routes between two addresses, place names, or coordinate pairs. | variable (reference: $0.01) |
+| [`firecrawl/maps-rating-trend`](../models/firecrawl/maps-rating-trend.md) | Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and… | variable (reference: $0.01) |
+| [`firecrawl/maps-reviews`](../models/firecrawl/maps-reviews.md) | Public reviews (e.g. | variable (reference: $0.02) |
+| [`firecrawl/maps-search`](../models/firecrawl/maps-search.md) | Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in city'). | variable (reference: $0.02) |
+| [`firecrawl/research-inspect`](../models/firecrawl/research-inspect.md) | Read a paper's metadata and abstract without retrieving full text. | variable (reference: $0.001) |
+| [`firecrawl/research-read`](../models/firecrawl/research-read.md) | Retrieve paper passages relevant to a question. | variable (reference: $0.001) |
+| [`firecrawl/research-related`](../models/firecrawl/research-related.md) | Find similar work, papers citing a seed or its references, ranked for your research question. | variable (reference: $0.001) |
+| [`firecrawl/research-search`](../models/firecrawl/research-search.md) | Find research papers, studies and preprints about a topic or research question, for a literature review or to cite the evidence, then use… | variable (reference: $0.001) |
 | [`firecrawl/scrape`](../models/firecrawl/scrape.md) | Scrapes content from target web pages with automatic handling of JavaScript rendering. Returns extracted page data based on specified… | $0.0075 per call |
 | [`firecrawl/search`](../models/firecrawl/search.md) | Searches the web using a text query and returns relevant pages with their titles, descriptions, and source URLs. Supports adjusting result… | $0.015 per call |
-| [`firecrawl/trends-interest-by-region`](../models/firecrawl/trends-interest-by-region.md) | Where a term is most popular: top states, countries, metros or cities. | about $0.01 per call |
-| [`firecrawl/trends-interest-over-time`](../models/firecrawl/trends-interest-over-time.md) | Trend lines, seasonality, or comparing popularity of terms over a period. | about $0.01 per call |
-| [`firecrawl/trends-related-queries`](../models/firecrawl/trends-related-queries.md) | Keyword research: what else people search alongside a term, and what is newly rising. | about $0.01 per call |
-| [`firecrawl/trends-suggestions`](../models/firecrawl/trends-suggestions.md) | Disambiguate a term (Apple the company vs the fruit) before comparing interest. | about $0.001 per call |
-| [`firecrawl/trends-trending-now`](../models/firecrawl/trends-trending-now.md) | What people are searching for right now in a country; news and breakout topics. | about $0.01 per call |
+| [`firecrawl/trends-interest-by-region`](../models/firecrawl/trends-interest-by-region.md) | Where a term is most popular: top states, countries, metros or cities. | variable (reference: $0.01) |
+| [`firecrawl/trends-interest-over-time`](../models/firecrawl/trends-interest-over-time.md) | Trend lines, seasonality, or comparing popularity of terms over a period. | variable (reference: $0.01) |
+| [`firecrawl/trends-related-queries`](../models/firecrawl/trends-related-queries.md) | Keyword research: what else people search alongside a term, and what is newly rising. | variable (reference: $0.01) |
+| [`firecrawl/trends-suggestions`](../models/firecrawl/trends-suggestions.md) | Disambiguate a term (Apple the company vs the fruit) before comparing interest. | variable (reference: $0.001) |
+| [`firecrawl/trends-trending-now`](../models/firecrawl/trends-trending-now.md) | What people are searching for right now in a country; news and breakout topics. | variable (reference: $0.01) |
 
 ## Quick start
 

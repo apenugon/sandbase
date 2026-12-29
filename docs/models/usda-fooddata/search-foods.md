@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/usda-fooddata-central.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=usda-fooddata%2Fsearch-foods#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Start here to find FDC ids by name, brand, UPC or to enumerate a data type; then call `get_food` for the full record.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/roblox.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=roblox%2Fcharts#inspect)
 
-**Price:** about $0.002 per call · **Modes:** sync
+**Price:** variable (reference: $0.002) · **Modes:** sync
 
 Which Roblox games are the most played, trending, top earning or top rated right now, with live player counts, overall or for one country or device.
 

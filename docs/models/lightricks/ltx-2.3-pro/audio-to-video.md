@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/lightricks.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lightricks%2Fltx-2.3-pro%2Faudio-to-video#inspect)
 
-**Price:** about $0.5 per call · **Modes:** async
+**Price:** variable (reference: $0.5) · **Modes:** async
 
 Ltx 2.3 Pro Audio To Video by Lightricks - advanced AI model for audio-to-video. Delivers high-quality results with fast inference, suitable for both creative and production workflows.
 

@@ -4,7 +4,7 @@ Call 1 Linktree endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`linktree/profile`](../models/linktree/profile.md) | Get a public Linktree page by URL: title, bio, picture, contact email, linked social accounts, and every link card with its destination. | about $0.0011 per call |
+| [`linktree/profile`](../models/linktree/profile.md) | Get a public Linktree page by URL: title, bio, picture, contact email, linked social accounts, and every link card with its destination. | variable (reference: $0.0011) |
 
 ## Quick start
 

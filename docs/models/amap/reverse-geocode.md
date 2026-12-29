@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amap%2Freverse-geocode#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Find the administrative area and city adcode of a coordinate (needed by `weather` and `route_transit`), or the nearest named place.
 

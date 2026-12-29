@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fhistorical_keyword_data%2Flive#inspect)
 
-**Price:** about $0.01212 per call · **Modes:** sync
+**Price:** variable (reference: $0.01212) · **Modes:** sync
 
 Get month-by-month history of search volume, CPC and competition for up to 100 Google keywords, going back to 2019.
 

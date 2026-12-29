@@ -4,13 +4,13 @@ Call 7 Unsplash endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`unsplash/get-collection`](../models/unsplash/get-collection.md) | Reading a pasted https://unsplash.com/collections/{id}/{slug} URL. | about $0.01 per call |
-| [`unsplash/get-photo`](../models/unsplash/get-photo.md) | Reading a pasted https://unsplash.com/photos/{slug} URL, or details for a photo id from search_photos. | about $0.01 per call |
-| [`unsplash/get-topic`](../models/unsplash/get-topic.md) | Reading a pasted https://unsplash.com/t/{slug} URL. | about $0.01 per call |
-| [`unsplash/get-user`](../models/unsplash/get-user.md) | Creator details for attribution or to check whether a photographer is for hire. | about $0.01 per call |
-| [`unsplash/list-topics`](../models/unsplash/list-topics.md) | Discovering topic slugs for get_topic. | about $0.01 per call |
-| [`unsplash/related-photos`](../models/unsplash/related-photos.md) | More photos like a given one (id, slug or https://unsplash.com/photos/{slug} URL). | about $0.01 per call |
-| [`unsplash/search-photos`](../models/unsplash/search-photos.md) | Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and… | about $0.0033 per call |
+| [`unsplash/get-collection`](../models/unsplash/get-collection.md) | Reading a pasted https://unsplash.com/collections/{id}/{slug} URL. | variable (reference: $0.01) |
+| [`unsplash/get-photo`](../models/unsplash/get-photo.md) | Reading a pasted https://unsplash.com/photos/{slug} URL, or details for a photo id from search_photos. | variable (reference: $0.01) |
+| [`unsplash/get-topic`](../models/unsplash/get-topic.md) | Reading a pasted https://unsplash.com/t/{slug} URL. | variable (reference: $0.01) |
+| [`unsplash/get-user`](../models/unsplash/get-user.md) | Creator details for attribution or to check whether a photographer is for hire. | variable (reference: $0.01) |
+| [`unsplash/list-topics`](../models/unsplash/list-topics.md) | Discovering topic slugs for get_topic. | variable (reference: $0.01) |
+| [`unsplash/related-photos`](../models/unsplash/related-photos.md) | More photos like a given one (id, slug or https://unsplash.com/photos/{slug} URL). | variable (reference: $0.01) |
+| [`unsplash/search-photos`](../models/unsplash/search-photos.md) | Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and… | variable (reference: $0.0033) |
 
 ## Quick start
 

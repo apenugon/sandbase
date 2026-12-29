@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/adyntel.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=adyntel%2Fgoogle-keywords#inspect)
 
-**Price:** about $0.112 per call · **Modes:** sync
+**Price:** variable (reference: $0.112) · **Modes:** sync
 
 Compare paid and organic keyword counts, traffic, budget, and CPC for one domain.
 

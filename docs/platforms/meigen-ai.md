@@ -4,9 +4,9 @@ Call 3 MeiGen-AI models through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`meigen/infinitetalk/image-to-video`](../models/meigen/infinitetalk/image-to-video.md) | InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and body motion. | about $2.32 per call |
-| [`meigen/infinitetalk/text-to-video`](../models/meigen/infinitetalk/text-to-video.md) | InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video. | about $2.32 per call |
-| [`meigen/infinitetalk/video-to-video`](../models/meigen/infinitetalk/video-to-video.md) | InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio. | about $3.48 per call |
+| [`meigen/infinitetalk/image-to-video`](../models/meigen/infinitetalk/image-to-video.md) | InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and body motion. | variable (reference: $2.32) |
+| [`meigen/infinitetalk/text-to-video`](../models/meigen/infinitetalk/text-to-video.md) | InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video. | variable (reference: $2.32) |
+| [`meigen/infinitetalk/video-to-video`](../models/meigen/infinitetalk/video-to-video.md) | InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio. | variable (reference: $3.48) |
 
 ## Quick start
 

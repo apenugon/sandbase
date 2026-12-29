@@ -4,20 +4,20 @@ Call 14 Bluesky endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`bluesky/feed-posts`](../models/bluesky/feed-posts.md) | List posts from any public Bluesky custom feed using its URL or AT-URI. Returns post text, author profiles, and engagement statistics in… | about $0.00282 per call |
-| [`bluesky/followers`](../models/bluesky/followers.md) | List the accounts following a Bluesky user in reverse chronological order using their handle, DID, or profile URL. | about $0.00197 per call |
-| [`bluesky/following`](../models/bluesky/following.md) | List the accounts that a specific Bluesky user follows, ordered newest first. Accepts a Bluesky handle, DID, or profile URL with optional… | about $0.00197 per call |
-| [`bluesky/post`](../models/bluesky/post.md) | Get a single Bluesky post by URL - text, author handle, like, reply, and repost counts as clean JSON. | about $0.0011 per call |
-| [`bluesky/post-likes`](../models/bluesky/post-likes.md) | List user accounts that liked a specific Bluesky post using its post URL or AT URI. | about $0.00085 per call |
-| [`bluesky/post-quotes`](../models/bluesky/post-quotes.md) | List posts that quote a specific Bluesky post using its web URL or AT Protocol URI. | about $0.00085 per call |
-| [`bluesky/post-replies`](../models/bluesky/post-replies.md) | List direct replies to a Bluesky post using its URL or AT URI. Returns reply text, author details, and engagement metrics. | about $0.00085 per call |
-| [`bluesky/post-reposts`](../models/bluesky/post-reposts.md) | List accounts that reposted a specific Bluesky post using the post URL or URI. Returns profile details including handles, display names,… | about $0.00085 per call |
+| [`bluesky/feed-posts`](../models/bluesky/feed-posts.md) | List posts from any public Bluesky custom feed using its URL or AT-URI. Returns post text, author profiles, and engagement statistics in… | variable (reference: $0.00282) |
+| [`bluesky/followers`](../models/bluesky/followers.md) | List the accounts following a Bluesky user in reverse chronological order using their handle, DID, or profile URL. | variable (reference: $0.00197) |
+| [`bluesky/following`](../models/bluesky/following.md) | List the accounts that a specific Bluesky user follows, ordered newest first. Accepts a Bluesky handle, DID, or profile URL with optional… | variable (reference: $0.00197) |
+| [`bluesky/post`](../models/bluesky/post.md) | Get a single Bluesky post by URL - text, author handle, like, reply, and repost counts as clean JSON. | variable (reference: $0.0011) |
+| [`bluesky/post-likes`](../models/bluesky/post-likes.md) | List user accounts that liked a specific Bluesky post using its post URL or AT URI. | variable (reference: $0.00085) |
+| [`bluesky/post-quotes`](../models/bluesky/post-quotes.md) | List posts that quote a specific Bluesky post using its web URL or AT Protocol URI. | variable (reference: $0.00085) |
+| [`bluesky/post-replies`](../models/bluesky/post-replies.md) | List direct replies to a Bluesky post using its URL or AT URI. Returns reply text, author details, and engagement metrics. | variable (reference: $0.00085) |
+| [`bluesky/post-reposts`](../models/bluesky/post-reposts.md) | List accounts that reposted a specific Bluesky post using the post URL or URI. Returns profile details including handles, display names,… | variable (reference: $0.00085) |
 | [`bluesky/post-thread`](../models/bluesky/post-thread.md) | Retrieve a Bluesky post along with its full public reply tree using a post link or AT URI. Supports limiting the total number of returned… | $0.00225 per run in this example (actual price may vary) |
-| [`bluesky/profile`](../models/bluesky/profile.md) | Get a Bluesky user's public profile by handle - display name, bio, follower and post counts as clean JSON. | about $0.0011 per call |
-| [`bluesky/search`](../models/bluesky/search.md) | Search public Bluesky posts by keyword, sorted by recency or engagement rank. Returns post content, author details, and counts for likes,… | about $0.00282 per call |
+| [`bluesky/profile`](../models/bluesky/profile.md) | Get a Bluesky user's public profile by handle - display name, bio, follower and post counts as clean JSON. | variable (reference: $0.0011) |
+| [`bluesky/search`](../models/bluesky/search.md) | Search public Bluesky posts by keyword, sorted by recency or engagement rank. Returns post content, author details, and counts for likes,… | variable (reference: $0.00282) |
 | [`bluesky/search-people`](../models/bluesky/search-people.md) | Search for Bluesky user accounts matching a query term. Returns profile records with usernames, display names, bios, and identifiers. | $0.002084–$0.02084 per run in these examples (actual price may fall outside this range) |
-| [`bluesky/search-users`](../models/bluesky/search-users.md) | Search Bluesky user accounts by matching query terms against display names, handles, and profile bios. | about $0.00197 per call |
-| [`bluesky/user-posts`](../models/bluesky/user-posts.md) | List a Bluesky account's recent posts (text, author handle, like, reply, and repost counts) by handle as clean JSON. | about $0.0011 per call |
+| [`bluesky/search-users`](../models/bluesky/search-users.md) | Search Bluesky user accounts by matching query terms against display names, handles, and profile bios. | variable (reference: $0.00197) |
+| [`bluesky/user-posts`](../models/bluesky/user-posts.md) | List a Bluesky account's recent posts (text, author handle, like, reply, and repost counts) by handle as clean JSON. | variable (reference: $0.0011) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.2%2Fanimate%2Fmove#inspect)
 
-**Price:** about $0.75 per call · **Modes:** async
+**Price:** variable (reference: $0.75) · **Modes:** async
 
 Wan 2.2 Animate Move animates the character in the image with the motion of the reference video.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbacklinks%2Fcompetitors%2Flive#inspect)
 
-**Price:** about $0.02418 per call · **Modes:** sync
+**Price:** variable (reference: $0.02418) · **Modes:** sync
 
 Returns domains that compete for similar backlink profiles. Analyze competitor backlink sources and compare link-building overlaps across related websites.
 

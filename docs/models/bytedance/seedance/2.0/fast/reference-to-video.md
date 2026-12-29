@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.0%2Ffast%2Freference-to-video#inspect)
 
-**Price:** about $1 per call · **Modes:** async
+**Price:** variable (reference: $1) · **Modes:** async
 
 ByteDance's most advanced reference-to-video model in its fast tier  delivering lower latency and cost without compromising on cinematic output, native audio, multi-shot editing, and director-level camera control for professional-grade video creation.
 

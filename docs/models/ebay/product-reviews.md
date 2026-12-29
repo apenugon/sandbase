@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ebay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ebay%2Fproduct-reviews#inspect)
 
-**Price:** about $0.00085 per call · **Modes:** sync
+**Price:** variable (reference: $0.00085) · **Modes:** sync
 
 List customer reviews, rating breakdowns, and aggregate scores for an eBay catalog item using its product identifier.
 

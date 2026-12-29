@@ -4,16 +4,16 @@ Call 10 AMap endpoints through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`amap/cities`](../models/amap/cities.md) | Discover the adcode of a province or city before calling `suggest_places`, `weather`, `district` or `route_transit`. | about $0.01 per call |
-| [`amap/district`](../models/amap/district.md) | Resolve an adcode or district name to its centre and children, or fetch a district boundary. | about $0.01 per call |
-| [`amap/place-basic`](../models/amap/place-basic.md) | Validate or resolve POI ids obtained from `suggest_places`, `reverse_geocode` or a pasted amap.com/detail/{poiid} URL. | about $0.01 per call |
-| [`amap/reverse-geocode`](../models/amap/reverse-geocode.md) | Find the administrative area and city adcode of a coordinate (needed by `weather` and `route_transit`), or the nearest named place. | about $0.01 per call |
-| [`amap/route-cycling`](../models/amap/route-cycling.md) | Bicycle or e-bike routing inside mainland China. | about $0.01 per call |
-| [`amap/route-driving`](../models/amap/route-driving.md) | Car routing inside mainland China with live traffic. | about $0.01 per call |
-| [`amap/route-transit`](../models/amap/route-transit.md) | Bus and metro routing inside mainland China, within one city or between nearby cities. | about $0.01 per call |
-| [`amap/route-walking`](../models/amap/route-walking.md) | Pedestrian routing inside mainland China, e.g. | about $0.01 per call |
-| [`amap/suggest-places`](../models/amap/suggest-places.md) | Start here to turn a place name, address or category word into POI ids and coordinates for `place_basic`, the route planners,… | about $0.01 per call |
-| [`amap/weather`](../models/amap/weather.md) | Weather for a city or district adcode (from `cities`, `district` or `reverse_geocode`). | about $0.01 per call |
+| [`amap/cities`](../models/amap/cities.md) | Discover the adcode of a province or city before calling `suggest_places`, `weather`, `district` or `route_transit`. | variable (reference: $0.01) |
+| [`amap/district`](../models/amap/district.md) | Resolve an adcode or district name to its centre and children, or fetch a district boundary. | variable (reference: $0.01) |
+| [`amap/place-basic`](../models/amap/place-basic.md) | Validate or resolve POI ids obtained from `suggest_places`, `reverse_geocode` or a pasted amap.com/detail/{poiid} URL. | variable (reference: $0.01) |
+| [`amap/reverse-geocode`](../models/amap/reverse-geocode.md) | Find the administrative area and city adcode of a coordinate (needed by `weather` and `route_transit`), or the nearest named place. | variable (reference: $0.01) |
+| [`amap/route-cycling`](../models/amap/route-cycling.md) | Bicycle or e-bike routing inside mainland China. | variable (reference: $0.01) |
+| [`amap/route-driving`](../models/amap/route-driving.md) | Car routing inside mainland China with live traffic. | variable (reference: $0.01) |
+| [`amap/route-transit`](../models/amap/route-transit.md) | Bus and metro routing inside mainland China, within one city or between nearby cities. | variable (reference: $0.01) |
+| [`amap/route-walking`](../models/amap/route-walking.md) | Pedestrian routing inside mainland China, e.g. | variable (reference: $0.01) |
+| [`amap/suggest-places`](../models/amap/suggest-places.md) | Start here to turn a place name, address or category word into POI ids and coordinates for `place_basic`, the route planners,… | variable (reference: $0.01) |
+| [`amap/weather`](../models/amap/weather.md) | Weather for a city or district adcode (from `cities`, `district` or `reverse_geocode`). | variable (reference: $0.01) |
 
 ## Quick start
 

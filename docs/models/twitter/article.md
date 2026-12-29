@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Farticle#inspect)
 
-**Price:** about $0.00054 per call · **Modes:** sync
+**Price:** variable (reference: $0.00054) · **Modes:** sync
 
 Get a public X long-form article from its wrapper post URL, including its author, engagement, cover image, and structured content blocks.
 

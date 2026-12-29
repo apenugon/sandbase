@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/un-comtrade.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=un-comtrade%2Fdata-availability#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Before pulling data: which years/months exist for a reporter, how many records each dataset has, when it was first and last released, which HS edition it uses.
 

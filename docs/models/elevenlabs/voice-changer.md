@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fvoice-changer#inspect)
 
-**Price:** about $0.3 per call · **Modes:** async
+**Price:** variable (reference: $0.3) · **Modes:** async
 
 ElevenLabs Voice Changer re-voices a recording with a different voice while keeping the original timing, emotion, and delivery.
 

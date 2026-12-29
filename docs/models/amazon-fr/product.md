@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/amazon-france.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon-fr%2Fproduct#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You have an ASIN or an amazon.fr product URL and want the current offer, stock and delivery promise, optionally for a specific French postcode or delivery country.
 

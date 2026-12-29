@@ -4,9 +4,9 @@ Call 3 skills.sh endpoints through SandBase with one API key: no separate accoun
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`skills-sh/get-skill`](../models/skills-sh/get-skill.md) | Inspecting a specific agent skill's instructions, description, and CLI install command. | about $0.002 per call |
-| [`skills-sh/list-leaderboard`](../models/skills-sh/list-leaderboard.md) | Discovering the most-installed agent skills on skills.sh. | about $0.002 per call |
-| [`skills-sh/search-skills`](../models/skills-sh/search-skills.md) | Finding reusable AI agent skills by framework, tool, or capability. | about $0.002 per call |
+| [`skills-sh/get-skill`](../models/skills-sh/get-skill.md) | Inspecting a specific agent skill's instructions, description, and CLI install command. | variable (reference: $0.002) |
+| [`skills-sh/list-leaderboard`](../models/skills-sh/list-leaderboard.md) | Discovering the most-installed agent skills on skills.sh. | variable (reference: $0.002) |
+| [`skills-sh/search-skills`](../models/skills-sh/search-skills.md) | Finding reusable AI agent skills by framework, tool, or capability. | variable (reference: $0.002) |
 
 ## Quick start
 

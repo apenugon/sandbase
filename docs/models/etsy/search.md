@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/etsy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etsy%2Fsearch#inspect)
 
-**Price:** about $0.0009 per call · **Modes:** sync
+**Price:** variable (reference: $0.0009) · **Modes:** sync
 
 Search Etsy listings by keyword, the same results an Etsy search or /market page shows, with optional sort, price range and page, and get title, price, original price, image, shop, rating and ad flag for each listing in one normalized response.
 

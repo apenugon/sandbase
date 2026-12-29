@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fbatch-analysis-batch-analysis#inspect)
 
-**Price:** about $0.013545 per call · **Modes:** async
+**Price:** variable (reference: $0.013545) · **Modes:** async
 
 Get Domain Rating, backlinks, and traffic metrics for up to 100 targets at once.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseed-audio%2F1.5%2Fstem-separation#inspect)
 
-**Price:** about $0.05 per call · **Modes:** async
+**Price:** variable (reference: $0.05) · **Modes:** async
 
 Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound effects, and background music, guided by a text prompt, and describes each returned track.
 

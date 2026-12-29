@@ -4,12 +4,12 @@ Call 6 StockX endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`stockx/browse-options`](../models/stockx/browse-options.md) | Look up valid sort ids and brand aliases before calling search_products or browse_products. | about $0.01 per call |
-| [`stockx/browse-products`](../models/stockx/browse-products.md) | Walk a catalogue slice by category, brand, size, price range or gender instead of free text. | about $0.01 per call |
-| [`stockx/get-price-levels`](../models/stockx/get-price-levels.md) | Market depth for a product or one size variant. | about $0.01 per call |
-| [`stockx/get-product`](../models/stockx/get-product.md) | Price and market check for one known product. | about $0.01 per call |
-| [`stockx/get-sales`](../models/stockx/get-sales.md) | Recent sale prices for a product or one size. | about $0.01 per call |
-| [`stockx/search-products`](../models/stockx/search-products.md) | Find products and their url_key by keyword. | about $0.01 per call |
+| [`stockx/browse-options`](../models/stockx/browse-options.md) | Look up valid sort ids and brand aliases before calling search_products or browse_products. | variable (reference: $0.01) |
+| [`stockx/browse-products`](../models/stockx/browse-products.md) | Walk a catalogue slice by category, brand, size, price range or gender instead of free text. | variable (reference: $0.01) |
+| [`stockx/get-price-levels`](../models/stockx/get-price-levels.md) | Market depth for a product or one size variant. | variable (reference: $0.01) |
+| [`stockx/get-product`](../models/stockx/get-product.md) | Price and market check for one known product. | variable (reference: $0.01) |
+| [`stockx/get-sales`](../models/stockx/get-sales.md) | Recent sale prices for a product or one size. | variable (reference: $0.01) |
+| [`stockx/search-products`](../models/stockx/search-products.md) | Find products and their url_key by keyword. | variable (reference: $0.01) |
 
 ## Quick start
 

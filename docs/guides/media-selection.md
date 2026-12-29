@@ -39,6 +39,14 @@ python3 examples/python/import_catalog.py --show alibaba/qwen-audio-3-tts --json
 
 Check `input_schema.required`. For meeting transcripts, [Cohere Transcribe](../models/cohere/transcribe.md) requires `audio` and accepts formats including MP3 and WAV. For narration, [Qwen Audio 3 TTS](../models/alibaba/qwen-audio-3-tts.md) requires `text`. Both run asynchronously. Obtain permission before processing meeting recordings and keep private audio off public links.
 
+## What does a 30-minute transcript cost?
+
+In the transcription entry above, check `pricing.model`. If it is `formula`, read `pricing.formula` before using the reference price.
+
+In this catalog snapshot, `cohere/transcribe` rounds audio duration up to whole seconds at USD 0.25 per hour. With a known duration of 30 minutes, the estimate is `1800 × 0.25 ÷ 3600 = USD 0.125`. Multiplying the USD 0.004167 reference price by the file count would ignore duration.
+
+This formula uses 600 seconds when duration is unavailable. Before processing a batch, verify the live formula and the duration of each recording.
+
 ## Before sending a request
 
 Use authorized media. Keep private links and signed download URLs off public pages. Check `pricing` and `modes` before running the model examples. Live calls may incur charges. If an asynchronous request returns a job ID, use it to check progress instead of resubmitting.

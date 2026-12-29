@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tiktok.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fsong#inspect)
 
-**Price:** about $0.0006 per call · **Modes:** sync
+**Price:** variable (reference: $0.0006) · **Modes:** sync
 
 Fetch details for a TikTok song or sound (title, author, duration, cover art, and how many videos use it).
 

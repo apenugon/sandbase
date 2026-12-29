@@ -5,7 +5,7 @@ Call 2 Mirelo models through SandBase with one API key: no separate account, one
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`mirelo/sfx2.0/text-to-audio`](../models/mirelo/sfx2.0/text-to-audio.md) | Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt keeps unwanted… | $0.0015–$9 per run in these examples (actual price may fall outside this range) |
-| [`mirelo/sfx2.0/video-to-audio`](../models/mirelo/sfx2.0/video-to-audio.md) | Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It can keep or remove the… | about $0.15 per call |
+| [`mirelo/sfx2.0/video-to-audio`](../models/mirelo/sfx2.0/video-to-audio.md) | Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It can keep or remove the… | variable (reference: $0.15) |
 
 ## Quick start
 

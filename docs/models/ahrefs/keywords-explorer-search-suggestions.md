@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fkeywords-explorer-search-suggestions#inspect)
 
-**Price:** about $0.00774 per call · **Modes:** async
+**Price:** variable (reference: $0.00774) · **Modes:** async
 
 Get autocomplete-style keyword suggestions for seeds, with volume and CPC.
 

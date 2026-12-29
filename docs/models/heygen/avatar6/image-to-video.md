@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Favatar6%2Fimage-to-video#inspect)
 
-**Price:** about $0.6 per call · **Modes:** async
+**Price:** variable (reference: $0.6) · **Modes:** async
 
 HeyGen Avatar 6 by HeyGen turns a photo of a person and a speech track into a lifelike talking video.
 

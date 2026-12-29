@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/sandbase-ai.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Findex-tts-2#inspect)
 
-**Price:** about $0.02 per call · **Modes:** async
+**Price:** variable (reference: $0.02) · **Modes:** async
 
 Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and controls emotion separately through a second reference clip, per-emotion strengths, or a text description.
 

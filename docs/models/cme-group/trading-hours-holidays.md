@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/cme-group.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cme-group%2Ftrading-hours-holidays#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 To learn which dates are CME trading holidays and the asset_class_id / sub_group_id / exchange values for trading_hours_search.
 

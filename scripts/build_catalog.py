@@ -892,7 +892,7 @@ def price_line(p: dict, kind: str = "") -> str:
             return f"${lo} per run in this example (actual price may vary)"
         return f"${lo}–${hi} per run in these examples (actual price may fall outside this range)"
     if p.get("reference_price") is not None:
-        return f"about ${p['reference_price']} per call"
+        return f"variable (reference: ${p['reference_price']})"
     return ""
 
 

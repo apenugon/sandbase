@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/influencers-club.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=influencers-club%2Finstagram-creator-posts#inspect)
 
-**Price:** about $0.016 per call · **Modes:** sync
+**Price:** variable (reference: $0.016) · **Modes:** sync
 
 Creator Posts.
 

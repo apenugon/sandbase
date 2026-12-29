@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fsearch-companies#inspect)
 
-**Price:** about $0.005 per call · **Modes:** sync
+**Price:** variable (reference: $0.005) · **Modes:** sync
 
 Search LinkedIn companies by keyword with optional location filtering, returning normalized company records.
 

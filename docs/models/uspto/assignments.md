@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/uspto.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=uspto%2Fassignments#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You need who owns or has a security interest in a patent or trademark, or the reel/frame of a recorded assignment.
 

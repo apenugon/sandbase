@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdomain_analytics%2Fwhois%2Foverview%2Flive#inspect)
 
-**Price:** about $0.1212 per call · **Modes:** sync
+**Price:** variable (reference: $0.1212) · **Modes:** sync
 
 Whois records for domains matching filters, enriched with backlink and organic traffic metrics.
 

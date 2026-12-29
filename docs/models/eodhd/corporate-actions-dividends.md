@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Fcorporate-actions-dividends#inspect)
 
-**Price:** about $0.2 per call · **Modes:** sync
+**Price:** variable (reference: $0.2) · **Modes:** sync
 
 List dividends paid by one stock or fund: ex-date, declaration, record and payment dates, adjusted and unadjusted amount, and currency.
 

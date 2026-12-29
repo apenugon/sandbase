@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fserp-overview-serp-overview#inspect)
 
-**Price:** about $0.0129 per call · **Modes:** async
+**Price:** variable (reference: $0.0129) · **Modes:** async
 
 Get the top organic results for a keyword with ratings, backlinks, and traffic.
 

@@ -4,8 +4,8 @@ Call 2 Sync Labs models through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`sync/lipsync/3.0/image-to-video`](../models/sync/lipsync/3.0/image-to-video.md) | Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length. | about $0.675 per call |
-| [`sync/lipsync/3.0/video-to-video`](../models/sync/lipsync/3.0/video-to-video.md) | Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity preservation. | about $0.675 per call |
+| [`sync/lipsync/3.0/image-to-video`](../models/sync/lipsync/3.0/image-to-video.md) | Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length. | variable (reference: $0.675) |
+| [`sync/lipsync/3.0/video-to-video`](../models/sync/lipsync/3.0/video-to-video.md) | Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity preservation. | variable (reference: $0.675) |
 
 ## Quick start
 

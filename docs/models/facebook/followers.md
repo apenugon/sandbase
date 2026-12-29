@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Ffollowers#inspect)
 
-**Price:** about $0.12 per call · **Modes:** sync
+**Price:** variable (reference: $0.12) · **Modes:** sync
 
 List the public followers (or accounts followed) of any Facebook page or profile URL as normalized JSON records.
 

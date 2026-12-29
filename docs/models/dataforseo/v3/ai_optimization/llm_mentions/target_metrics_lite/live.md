@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fllm_mentions%2Ftarget_metrics_lite%2Flive#inspect)
 
-**Price:** about $0.102 per call · **Modes:** sync
+**Price:** variable (reference: $0.102) · **Modes:** sync
 
 Headline mention counts and AI search volume for a domain or keyword in AI answers.
 

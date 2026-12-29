@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fvega-video%2F1.0-lite%2Freference-to-video#inspect)
 
-**Price:** about $0.2885 per call · **Modes:** async
+**Price:** variable (reference: $0.2885) · **Modes:** async
 
 Vega Video 1.0 Lite by Tencent Cloud WAND creates a 480p to 4K video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips and 3 audio clips.
 

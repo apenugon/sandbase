@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/fec.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fec%2Fdisbursements#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 See what a campaign, PAC or party committee spent money on, or which committees paid a vendor or another committee.
 

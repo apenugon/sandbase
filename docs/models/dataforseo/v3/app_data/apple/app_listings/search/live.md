@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fapp_data%2Fapple%2Fapp_listings%2Fsearch%2Flive#inspect)
 
-**Price:** about $0.11 per call · **Modes:** sync
+**Price:** variable (reference: $0.11) · **Modes:** sync
 
 Search the Apple App Store catalog by app title or description and get ratings, review counts and prices for each match.
 

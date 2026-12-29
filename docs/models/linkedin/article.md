@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Farticle#inspect)
 
-**Price:** about $0.00569 per call · **Modes:** sync
+**Price:** variable (reference: $0.00569) · **Modes:** sync
 
 Read a public LinkedIn article or newsletter issue by URL, including its full body text, author, publication time, and engagement counts.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/steam.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=steam%2Fbrowse-games#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Free games feed (filter free) or a deal feed (filter discounted, optionally min_discount_percent).
 

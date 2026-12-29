@@ -4,7 +4,7 @@ Call 1 US Congress endpoints through SandBase with one API key: no separate acco
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`congress/trades`](../models/congress/trades.md) | Get US Congress members' financial disclosures and stock trades (member, ticker, transaction type, amount range, and dates), filterable by… | about $0.00905 per call |
+| [`congress/trades`](../models/congress/trades.md) | Get US Congress members' financial disclosures and stock trades (member, ticker, transaction type, amount range, and dates), filterable by… | variable (reference: $0.00905) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappywan%2Fvideo#inspect)
 
-**Price:** about $0.5 per call · **Modes:** async
+**Price:** variable (reference: $0.5) · **Modes:** async
 
 HappyWan Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference images, videos, and audio.
 

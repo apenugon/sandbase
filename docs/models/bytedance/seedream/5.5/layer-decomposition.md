@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedream%2F5.5%2Flayer-decomposition#inspect)
 
-**Price:** about $1.058 per call · **Modes:** async
+**Price:** variable (reference: $1.058) · **Modes:** async
 
 Seedream 5.5 Layer Decomposition by ByteDance splits one image into a base image and up to 99 transparent PNG layers. Each layer comes back with its stacking order, its position on the base image, and a name and description, so the image can be rebuilt or edited layer by layer.
 

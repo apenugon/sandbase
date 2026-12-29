@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/influencers-club.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=influencers-club%2Fcreators-enrich-analytics#inspect)
 
-**Price:** about $0.4 per call · **Modes:** sync
+**Price:** variable (reference: $0.4) · **Modes:** sync
 
 Enrich by handle analytics.
 

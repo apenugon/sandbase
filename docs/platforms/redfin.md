@@ -4,7 +4,7 @@ Call 2 Redfin endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`redfin/property`](../models/redfin/property.md) | Fetch full details for a single Redfin home by its listing URL (price, beds, baths, square feet, address, listing agent, description and… | about $0.0008 per call |
+| [`redfin/property`](../models/redfin/property.md) | Fetch full details for a single Redfin home by its listing URL (price, beds, baths, square feet, address, listing agent, description and… | variable (reference: $0.0008) |
 | [`redfin/search`](../models/redfin/search.md) | Search Redfin home listings by region, map bounds or search URL with price, beds, baths, size, status and property type filters, returning… | $0.00015 per call |
 
 ## Quick start

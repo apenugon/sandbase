@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/similarweb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=similarweb%2Fmarketing-channel-share#inspect)
 
-**Price:** about $0.5 per call · **Modes:** sync
+**Price:** variable (reference: $0.5) · **Modes:** sync
 
 Get the share of a website's visits from each marketing channel (direct, search, social, referrals, mail, display) for one month.
 

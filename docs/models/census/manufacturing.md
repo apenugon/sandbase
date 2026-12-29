@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/us-census-bureau.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=census%2Fmanufacturing#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Size a manufacturing industry by output: 'value of shipments and value added of plastics product manufacturing in Ohio', 'US semiconductor (334413) shipments 2024', 'manufacturing value added by county in Michigan…
 

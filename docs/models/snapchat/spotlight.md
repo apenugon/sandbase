@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/snapchat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=snapchat%2Fspotlight#inspect)
 
-**Price:** about $0.0012 per call · **Modes:** sync
+**Price:** variable (reference: $0.0012) · **Modes:** sync
 
 Get metadata, engagement statistics, and media links for a public Snapchat Spotlight post using its URL or video identifier.
 

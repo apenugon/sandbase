@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/adyntel.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=adyntel%2Fmeta-ads-library-advertiser#inspect)
 
-**Price:** about $0.112 per call · **Modes:** sync
+**Price:** variable (reference: $0.112) · **Modes:** sync
 
 Read one page of Facebook and Instagram ads for a company domain or a Facebook page.
 

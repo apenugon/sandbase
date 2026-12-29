@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/similarweb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=similarweb%2Fwebsite-top-geographies#inspect)
 
-**Price:** about $0.225 per call · **Modes:** sync
+**Price:** variable (reference: $0.225) · **Modes:** sync
 
 Get the countries a website's traffic comes from, with share and visits for each country.
 

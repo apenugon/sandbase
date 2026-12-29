@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/nextdoor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nextdoor%2Fsearch#inspect)
 
-**Price:** about $0.0648 per call · **Modes:** sync
+**Price:** variable (reference: $0.0648) · **Modes:** sync
 
 Search local businesses on Nextdoor by city and category to retrieve contact details, physical addresses, and profile links.
 

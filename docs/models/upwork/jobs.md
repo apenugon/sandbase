@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/upwork.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upwork%2Fjobs#inspect)
 
-**Price:** about $0.007 per call · **Modes:** sync
+**Price:** variable (reference: $0.007) · **Modes:** sync
 
 Search Upwork job postings by keyword, with up to 25 fresh listings per request.
 

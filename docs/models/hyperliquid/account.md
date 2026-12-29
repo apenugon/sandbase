@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/hyperliquid.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hyperliquid%2Faccount#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Positions and liquidation prices for a trader, sub-account or vault address (from recent_trades users, account_fills or a vault).
 

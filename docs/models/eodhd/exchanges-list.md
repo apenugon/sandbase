@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Fexchanges-list#inspect)
 
-**Price:** about $0.2 per call · **Modes:** sync
+**Price:** variable (reference: $0.2) · **Modes:** sync
 
 List the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country, and currency.
 

@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tiktok-shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok-shop%2Fsearch-suggestions#inspect)
 
-**Price:** about $0.00095 per call · **Modes:** sync
+**Price:** variable (reference: $0.00095) · **Modes:** sync
 
 Get TikTok Shop search autocomplete terms for a keyword: the long-tail queries shoppers actually type, for keyword and demand research.
 

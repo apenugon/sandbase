@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fprofile-comments#inspect)
 
-**Price:** about $0.0029 per call · **Modes:** sync
+**Price:** variable (reference: $0.0029) · **Modes:** sync
 
 List the comments a LinkedIn member has left on other people's posts - the comment text, its permalink and timestamp, plus the post it was left on and that post's author and engagement.
 

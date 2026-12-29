@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/workable.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=workable%2Femployer-job#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 Full text, application link and application questions for a job listed by employer_jobs.
 

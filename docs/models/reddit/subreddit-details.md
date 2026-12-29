@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fsubreddit-details#inspect)
 
-**Price:** about $0.00038 per call · **Modes:** sync
+**Price:** variable (reference: $0.00038) · **Modes:** sync
 
 Fetch a subreddit's metadata (weekly active users, description, and category).
 

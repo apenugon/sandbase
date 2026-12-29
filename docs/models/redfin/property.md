@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/redfin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=redfin%2Fproperty#inspect)
 
-**Price:** about $0.0008 per call · **Modes:** sync
+**Price:** variable (reference: $0.0008) · **Modes:** sync
 
 Fetch full details for a single Redfin home by its listing URL (price, beds, baths, square feet, address, listing agent, description and photos) as normalized JSON.
 

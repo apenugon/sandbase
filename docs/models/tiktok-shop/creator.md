@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tiktok-shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok-shop%2Fcreator#inspect)
 
-**Price:** about $0.0055 per call · **Modes:** sync
+**Price:** variable (reference: $0.0055) · **Modes:** sync
 
 TikTok Shop creator performance by handle: GMV range, promoted product count, brand collaborations, follower age/gender/location demographics, category GMV split, and video versus live engagement.
 

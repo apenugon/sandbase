@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/ofac.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ofac%2Frecord#inspect)
 
-**Price:** about $0.01 per call · **Modes:** sync
+**Price:** variable (reference: $0.01) · **Modes:** sync
 
 You have an entity_id from `search` (or an SLS entity id) and want the human-readable record as OFAC's search tool shows it.
 

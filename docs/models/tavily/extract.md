@@ -4,7 +4,7 @@
 
 [Platform directory](../../../docs/platforms/tavily.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tavily%2Fextract#inspect)
 
-**Price:** about $0.0016 per call · **Modes:** sync
+**Price:** variable (reference: $0.0016) · **Modes:** sync
 
 Extracts clean text content from specified web pages using their URLs. Supports basic or advanced extraction depth and optional image inclusion.
 

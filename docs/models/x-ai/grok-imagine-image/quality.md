@@ -4,7 +4,7 @@
 
 [Platform directory](../../../../docs/platforms/xai.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-imagine-image%2Fquality#inspect)
 
-**Price:** about $0.06 per call · **Modes:** async
+**Price:** variable (reference: $0.06) · **Modes:** async
 
 Grok Imagine Image Quality by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.
 
