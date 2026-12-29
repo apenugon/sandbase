@@ -34,7 +34,7 @@ def tool_name(model_id):
     return "sandbase_" + re.sub(r"[^a-z0-9]+", "_", model_id.lower()).rstrip("_")
 
 
-QUOTA_TASKS = {
+API_TASKS = {
     "搜索": ["search"],
     "评论": ["comment"],
     "视频评论": ["video comment"],
@@ -763,7 +763,7 @@ def main():
     quota_api = False
     # Allow a task directly after the quota phrase, e.g. 抖音免费接口评论.
     if len(words) == 1 and "免费" in words[0]:
-        for task in QUOTA_TASKS:
+        for task in API_TASKS:
             prefix = words[0][:-len(task)]
             if words[0].endswith(task) and prefix.endswith(QUOTA_TERMS):
                 words = [prefix, task]
@@ -784,8 +784,20 @@ def main():
             words[i] = platform
         quota_api = True
         break
-    quota_tasks = [QUOTA_TASKS[word] for word in words if quota_api and word in QUOTA_TASKS]
-    words = [PLATFORMS.get(word, word) for word in words if not quota_api or word not in QUOTA_TASKS]
+    # Platform links prefill the vendor. Accept the same task with or without a space.
+    if not quota_api and not platform_name and not vendor_slug:
+        compact = "".join(words)
+        for alias, vendor in PLATFORMS.items():
+            for prefix in (alias, vendor):
+                if compact.startswith(prefix) and compact[len(prefix):] in API_TASKS:
+                    platform_name = vendor
+                    words = [compact[len(prefix):]]
+                    break
+            if platform_name:
+                break
+    scoped_task = quota_api or bool(platform_name or vendor_slug)
+    api_tasks = [API_TASKS[word] for word in words if scoped_task and word in API_TASKS]
+    words = [PLATFORMS.get(word, word) for word in words if not scoped_task or word not in API_TASKS]
     # Split only known tasks so a literal ID containing "free" stays searchable.
     free_only = a.free_only or any(word.endswith(":free") for word in words)
     keywords = []
@@ -865,7 +877,7 @@ def main():
         rows = [row for row in rows if not is_upcoming(row) and capabilities.issubset(row["tags"])]
     if free_llm:
         required_types.add("llm")
-    if quota_api:
+    if quota_api or api_tasks:
         required_types.add("api")
     task_types = required_types.copy()
     if a.type == "multimodal":
@@ -884,13 +896,13 @@ def main():
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
     if quota_api:
         rows = [row for row in rows if (row.get("price") or {}).get("free_quota") is True]
-        if quota_tasks:
-            # Descriptions can mention comments or followers as metrics on unrelated endpoints.
-            def matches_task(row):
-                label = (row["name"].rsplit("/", 1)[-1] + " " + row.get("display_name", "")).casefold().replace("-", " ")
-                return all(any(term in label for term in alternatives) for alternatives in quota_tasks)
-            rows = [row for row in rows if matches_task(row)]
         print("Shared data API allowance in this snapshot. Check sandbase balance before use. Extra calls may be billed.", file=sys.stderr)
+    if api_tasks:
+        # Descriptions can mention comments or followers as metrics on unrelated endpoints.
+        def matches_task(row):
+            label = (row["name"].rsplit("/", 1)[-1] + " " + row.get("display_name", "")).casefold().replace("-", " ")
+            return all(any(term in label for term in alternatives) for alternatives in api_tasks)
+        rows = [row for row in rows if matches_task(row)]
     if not free_only and "free" in keywords:
         print("Keyword matches may be paid. Search for free LLMs or free API to filter by eligibility.", file=sys.stderr)
     candidates = rows
