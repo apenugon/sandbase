@@ -162,7 +162,7 @@ class TextPrices(unittest.TestCase):
         self.assertIn("Snapshot changed", old.stderr)
         for bad in [url + "&shell=bash#compare", url + "&python=py&python=py#compare",
                     url + "&client=bad%2Fid#compare", url + "&model=" + name + "#filter=unrelated-private", url + "&input=20#compare", url + "&model=private%E7%BD", url + "&model=private%2",
-                    url.replace("&output=0", "") + "#compare", url.replace("10", "1e2") + "#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b",
+                    url.replace("&output=0", "") + "#compare", url.replace("10", "1e2") + "#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b", url + "#compare&filter=", url + "#compare&fitler=free",
                     url.replace("github.io", "example.org") + "#compare", url + "#compare&filter=%0Asecret",
                     url + "#compare&catalog=bad", "https://[broken"]:
             result = subprocess.run(command + [bad], capture_output=True, text=True)

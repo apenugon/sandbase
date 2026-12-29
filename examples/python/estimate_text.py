@@ -78,7 +78,7 @@ def parse_link(link):
     if stamp is not None:
         datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
     term = fragment.get("filter", "")
-    if not re.fullmatch(r"[A-Za-z0-9._:/-]{0,160}", term):
+    if "filter" in fragment and not re.fullmatch(r"[A-Za-z0-9._:/-]{1,160}", term):
         raise ValueError
     if "compare" in fragment:
         if fragment["compare"]:
@@ -129,7 +129,7 @@ def main():
         try:
             args.model, args.compare, args.input, args.output, stamp = parse_link(args.model)
         except ValueError:
-            parser.error("Copy the full calculator link in quotes. Include input and output once each, use whole token counts and remove duplicate filters.")
+            parser.error("Copy the full calculator link in quotes. Include input and output once each, use whole token counts and remove empty or duplicate filters.")
     counts = (args.model, args.input, args.output)
     if args.list is not None:
         if args.compare is not None or any(value is not None for value in counts):
