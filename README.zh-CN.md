@@ -143,7 +143,7 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 
 ## 快速开始
 
-在 [sandbase.ai/console](https://www.sandbase.ai/console) 获取 key 后，就可以调用任意模型或 API：
+先[预览 Exa 搜索参数](https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#preview)，无需密钥。要实际搜索，请[设置密钥](#在-bash-或-zsh-中设置-api-密钥)，再从 curl 和 Python 中选一种。
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
@@ -162,16 +162,21 @@ pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
 from sandbase import SandBase
 
 sb = SandBase()
+print(sb.run("exa/search", query="AI agents"))
+```
 
-# 数据 API（同步）
-sb.run("exa/search", query="AI agents")
+**可选：生成视频。** 单独运行会提交视频任务，可能产生费用。
 
-# 视频模型（异步，run() 会自动等待结果）
-sb.run(
+```python
+from sandbase import SandBase
+
+sb = SandBase()
+result = sb.run(
     "bytedance/seedance/2.5/text-to-video",
     prompt="a cat surfing",
     duration=4,
 )
+print(result)
 ```
 
 TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [`sdk/go`](sdk/go)。调用 LLM 时直接用 OpenAI 官方 SDK，把 `base_url` 设为 `https://api.sandbase.ai/v1` 即可。

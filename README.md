@@ -172,7 +172,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 
 Everything your agent uses is also available to your own code with the same key.
 
-**Any model or API.** Every capability takes the same request: `model` plus its own fields.
+[Preview Exa Search inputs](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#preview) without a key. To run a live search, [set your key](#set-your-api-key-in-bash-or-zsh) and choose either curl or [Python](sdk/python).
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
@@ -182,13 +182,24 @@ curl https://api.sandbase.ai/v1/run \
 ```
 
 ```python
-sb.run("exa/search", query="AI agents")  # a data API (sync)
+from sandbase import SandBase
 
-sb.run(                                  # a video model (async, run() waits)
+sb = SandBase()
+print(sb.run("exa/search", query="AI agents"))
+```
+
+**Optional video generation.** Running this separate example submits a video job and may incur charges.
+
+```python
+from sandbase import SandBase
+
+sb = SandBase()
+result = sb.run(
     "bytedance/seedance/2.5/text-to-video",
     prompt="a cat surfing",
     duration=4,
 )
+print(result)
 ```
 
 **A sandbox.** Keep the official E2B SDK and point it at SandBase:
