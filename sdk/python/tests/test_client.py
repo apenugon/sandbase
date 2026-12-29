@@ -1,5 +1,6 @@
 """Offline client regressions; no credentials or live API calls required."""
 import io
+import time
 import json
 from pathlib import Path
 import sys
@@ -82,10 +83,26 @@ class ClientTests(unittest.TestCase):
             failure = caught.exception
             self.assertEqual(failure.body, "private-response")
             self.assertEqual(failure.status, 503)
+            time.strptime(failure.request_utc, "%Y-%m-%dT%H:%M:%SZ")
             self.assertEqual(failure.request_id, rid if valid else None)
             self.assertEqual(failure.retry_after_seconds, 0 if valid else None)
             self.assertIn("Service unavailable", str(failure))
             self.assertNotIn("private-response", str(failure))
+
+    def test_402_without_request_id_keeps_request_start(self):
+        client = SandBase(api_key="test", base_url="https://example.test")
+        error = HTTPError(client.base_url, 402, "ignored", {}, io.BytesIO(b""))
+        with patch("time.time", return_value=1704067200) as clock:
+            def reject(*args, **kwargs):
+                clock.return_value += 10
+                raise error
+
+            with patch("urllib.request.urlopen", side_effect=reject) as http, self.assertRaises(SandBaseError) as caught:
+                client.request("POST", "/v1/chat/completions")
+        http.assert_called_once()
+        self.assertEqual(caught.exception.status, 402)
+        self.assertIsNone(caught.exception.request_id)
+        self.assertEqual(caught.exception.request_utc, "2024-01-01T00:00:00Z")
 
     def test_empty_response(self):
         with patch("urllib.request.urlopen", return_value=Response(None)):

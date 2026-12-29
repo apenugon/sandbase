@@ -141,6 +141,9 @@ func TestHTTPDiagnostics(t *testing.T) {
 		if !ok || failure.StatusCode != 503 || failure.Body != "private-response" || atomic.LoadInt32(&calls) != 1 {
 			t.Fatal("missing failure or unexpected retry")
 		}
+		if _, err := time.Parse("2006-01-02T15:04:05Z", failure.RequestUTC); err != nil {
+			t.Fatal("missing UTC request time")
+		}
 		if failure.Error() != "sandbase: HTTP 503: Service unavailable. Check run history before resubmitting." {
 			t.Fatal("unexpected public message")
 		}

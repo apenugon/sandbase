@@ -127,6 +127,7 @@ test("HTTP diagnostics keep raw response text out of logs and never retry", asyn
     await assert.rejects(client.request("POST", "/v1/run"), e => {
       assert.equal(e.body, "private-response");
       assert.equal(e.status, 503);
+      assert.equal(new Date(e.requestUtc).toISOString(), e.requestUtc.replace("Z", ".000Z"));
       assert.equal(e.requestId, valid ? id : undefined);
       assert.equal(e.retryAfterSeconds, valid ? 0 : undefined);
       assert.match(e.message, /Service unavailable/);

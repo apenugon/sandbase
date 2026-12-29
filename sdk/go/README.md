@@ -165,7 +165,7 @@ For website, API and AI-tool setup, see [Quick Start](https://www.sandbase.ai/do
 
 ## Diagnose an HTTP failure
 
-Check `StatusCode` on `*sandbase.Error`. For support, record the UTC time and `RequestID` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `RetryAfterSeconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. A date or missing value leaves the field unset.
+Check `StatusCode` on `*sandbase.Error`. For support, record the client-side request start time (`RequestUTC`) and `RequestID` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `RetryAfterSeconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. A date or missing value leaves the field unset.
 
 - **401** — [Check the key source and workspace](https://sandbaseai.github.io/cli/api-key/#http-401). CLI sign-in does not configure SDK credentials.
 - **402** — Check the exact model ID, current pricing and workspace eligibility.

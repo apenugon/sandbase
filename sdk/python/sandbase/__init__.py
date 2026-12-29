@@ -38,8 +38,10 @@ class SandBaseError(RuntimeError):
     """Raised for HTTP errors, failed runs and timeouts."""
 
     def __init__(self, message: str, status: int | None = None, body: Any = None,
-                 *, request_id: str | None = None, retry_after_seconds: int | None = None):
+                 *, request_utc: str | None = None,
+                 request_id: str | None = None, retry_after_seconds: int | None = None):
         super().__init__(message)
+        self.request_utc = request_utc
         self.request_id = request_id
         self.retry_after_seconds = retry_after_seconds
         self.status = status
@@ -75,6 +77,7 @@ class SandBase:
             },
         )
         try:
+            started = time.time()
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 raw = resp.read()
         except urllib.error.HTTPError as exc:
@@ -93,6 +96,7 @@ class SandBase:
             if exc.code in _HTTP_HINTS:
                 message += ": " + _HTTP_HINTS[exc.code]
             raise SandBaseError(message, exc.code, parsed, request_id=request_id,
+                                request_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
                                 retry_after_seconds=seconds) from None
         return json.loads(raw) if raw else None
 

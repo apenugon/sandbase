@@ -41,14 +41,16 @@ const httpHints: Partial<Record<number, string>> = {
 export class SandBaseError extends Error {
   status?: number;
   body?: unknown;
+  requestUtc?: string;
   requestId?: string;
   retryAfterSeconds?: number;
 
   constructor(message: string, status?: number, body?: unknown,
-              requestId?: string, retryAfterSeconds?: number) {
+              requestId?: string, retryAfterSeconds?: number, requestUtc?: string) {
     super(message);
     this.status = status;
     this.body = body;
+    this.requestUtc = requestUtc;
     this.requestId = requestId;
     this.retryAfterSeconds = retryAfterSeconds;
     this.name = "SandBaseError";
@@ -93,6 +95,7 @@ export class SandBase {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.requestTimeoutMs);
     try {
+      const started = Date.now();
       const res = await this.fetchImpl(this.baseUrl + path, {
         method,
         signal: controller.signal,
@@ -113,7 +116,8 @@ export class SandBase {
         const seconds = /^[0-9]{1,9}$/.test(delay) ? Number(delay) : undefined;
         const hint = httpHints[res.status];
         const message = `HTTP ${res.status}` + (hint ? ": " + hint : "");
-        throw new SandBaseError(message, res.status, parsed, requestId, seconds);
+        throw new SandBaseError(message, res.status, parsed, requestId, seconds,
+          new Date(started).toISOString().slice(0, 19) + "Z");
       }
       return parsed as T;
     } catch (error) {
