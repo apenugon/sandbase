@@ -773,6 +773,22 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("Did you mean exa/search?", result.stderr)
         self.assertNotIn("exa/serrch", result.stderr)
 
+    def test_tool_typos_suggest_ids_without_selecting_a_model(self):
+        typo = "sandbase_exa_seach"
+        show = self.invoke("--show", typo, "--json")
+        self.assertEqual(show.returncode, 2)
+        self.assertEqual(show.stdout, "")
+        self.assertIn("Did you mean exa/search?", show.stderr)
+        search = json.loads(self.invoke("--search", typo, "--json").stdout)
+        self.assertEqual(search["models"], [])
+        self.assertEqual(search["suggested_ids"], ["exa/search"])
+        for option in (["--type", "video"], ["--free-only"]):
+            filtered = self.invoke("--search", typo, *option, "--json")
+            self.assertEqual(json.loads(filtered.stdout)["suggested_ids"], [])
+        for value in ("sandbase_other_seach", "sandbase_exa_seach_free", "sandbase_exa_unrelated"):
+            self.assertNotIn("Did you mean", self.invoke("--show", value).stderr)
+        self.assertNotIn("Did you mean", self.invoke("--show", typo, "--free-only").stderr)
+
     def test_typo_suggestions_keep_free_and_type_filters(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
