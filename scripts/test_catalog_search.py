@@ -296,6 +296,8 @@ class CatalogSearchTest(unittest.TestCase):
                       "npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search --json",
                       "npx -y @sandbaseai/cli@latest inspect exa/search --json",
                       "https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch",
+                      "sandbase inspect exa/search --client codex",
+                      "sandbase.cmd inspect --client=claude-code --name exa/search -j",
                       "sandbase.cmd inspect --name exa/search -j",
                       'sandbase inspect -n "exa/search" -j',
                       "sandbase.cmd inspect --json --name='exa/search'",
@@ -306,7 +308,8 @@ class CatalogSearchTest(unittest.TestCase):
                       "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect"):
             for option in ("--search", "--show"):
                 self.assertEqual(self.invoke(option, value).stdout, self.invoke(option, "exa/search").stdout)
-        self.assertNotIn("exa/search", self.invoke("--search", "sandbase inspect exa/search && echo test").stdout)
+        for suffix in ("&& echo test", "--client codex && echo test", "--client codex --client cursor", "--client"):
+            self.assertNotIn("exa/search", self.invoke("--search", "sandbase inspect exa/search " + suffix).stdout)
         self.assertEqual(self.invoke("--search", "https://other.example/cli/?model=exa/search").returncode, 2)
 
     def test_skip_ambiguous_estimates(self):

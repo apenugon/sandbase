@@ -345,10 +345,14 @@ def inspection_query(text, parser=None):
         if parser:
             parser.error("Paste only the model ID or MCP tool name after --show, e.g. exa/search.")
         return text
+    inspect = re.fullmatch(CLI_LAUNCHER + r"[ \t]+inspect([ \t][^\r\n]+)", value)
+    # Ignore one client selector without looking up credentials or running the CLI.
+    args = re.sub(r"[ \t]--client(?:=|[ \t]+)[a-z0-9][a-z0-9-]{0,47}(?=[ \t]|$)",
+                  "", inspect[1], count=1).rstrip() if inspect else ""
     command = re.fullmatch(
-        CLI_LAUNCHER + r"[ \t]+inspect[ \t]+"
+        r"[ \t]+"
         r"""(?:(?:--json|-j)[ \t]+)?(?:--name(?:[ \t]+|=)|-n[ \t]*)?(["']?)([^\s"']+)\1"""
-        r"(?:[ \t]+(?:--json|-j))?", value)
+        r"(?:[ \t]+(?:--json|-j))?", args)
     if command:
         model = command[2]
         if TOOL_NAME.fullmatch(model):
