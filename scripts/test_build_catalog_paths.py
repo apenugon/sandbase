@@ -398,6 +398,15 @@ class RequiredInputsTest(unittest.TestCase):
 
 
 class AssistantIndexTest(unittest.TestCase):
+    def test_exa_search_preview_before_live_examples(self):
+        import build_catalog
+        record = json.loads((ROOT / "catalog/models/exa/search.json").read_text())
+        link = "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#preview"
+        for page in (build_catalog.render_md(record, "exa"), (ROOT / "docs/models/exa/search.md").read_text()):
+            self.assertLess(page.index(link), page.index("## Call it"))
+        self.assertNotIn(link, build_catalog.render_md(dict(record, name="exa/other"), "exa"))
+
+
     def test_embedding_schema_fallback(self):
         import build_catalog
         raw = {"name": "demo/vector", "type": "embedding", "model_card": {}}

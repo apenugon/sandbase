@@ -12,6 +12,8 @@ Neural web search for AI apps and agents. Ask in natural language and get the mo
 
 - **$0.0105 per call** (USD)
 
+[Preview Exa Search input JSON without signing in](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#preview). The preview stays in your browser and does not run a search.
+
 ## Call it
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/?model=exa%2Fsearch#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=exa%2Fsearch#sdk) first. Choose one example. Live calls may use quota or credits.
