@@ -366,12 +366,14 @@ def inspection_query(text, parser=None):
         model = command[2]
         if TOOL_NAME.fullmatch(model):
             return model
-    elif value.startswith("https://github.com/"):
-        doc = re.fullmatch(r"https://github\.com/sandbaseai/sandbase/blob/(?:main|[0-9a-fA-F]{40})/docs/models/([^\s?#\\]+)\.md(?:#[^\s]*)?", value)
+    elif value.startswith(("https://github.com/", "https://raw.githubusercontent.com/")):
+        doc = re.fullmatch(
+            r"https://(?:github\.com/sandbaseai/sandbase/blob/|raw\.githubusercontent\.com/sandbaseai/sandbase/(?:refs/heads/)?)"
+            r"(?:main|[0-9a-fA-F]{40})/(?:docs/models/([^\s?#\\]+)\.md|catalog/models/([^\s?#\\]+)\.json)(?:\?plain=1)?(?:#[^\s]*)?", value)
         if not doc:
             return text
         # Undo safe_model_component's Windows escaping without fetching the URL.
-        model = re.sub(r"~([\dA-F]{2})", lambda m: chr(int(m[1], 16)), urllib.parse.unquote(doc[1]))
+        model = re.sub(r"~([\dA-F]{2})", lambda m: chr(int(m[1], 16)), urllib.parse.unquote(doc[1] or doc[2]))
     elif value.startswith("https://sandbaseai.github.io/cli/"):
         url = urllib.parse.urlsplit(value)
         allowed = {"model", "client", "shell", "python"}
