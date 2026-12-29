@@ -513,6 +513,25 @@ def suggest_ids(query, names, cutoff):
     return [name for match in close for name in by_key[match]][:3]
 
 
+def suggest_tool_ids(query, rows, free_only):
+    """Compare tool suffixes within a provider, retaining original catalog IDs."""
+    if len(query) > 160 or not TOOL_NAME.fullmatch(query):
+        return []
+    scores = []
+    for row in rows:
+        name = row["name"]
+        if (free_only or query.endswith("_free")) and not name.endswith(":free"):
+            continue
+        prefix = tool_name(name.partition("/")[0]) + "_"
+        if not query.startswith(prefix):
+            continue
+        suffix = tool_name(name)[len(prefix):]
+        score = difflib.SequenceMatcher(None, query[len(prefix):], suffix).ratio()
+        if score >= 0.8:
+            scores.append((score, name))
+    return [name for _, name in sorted(scores, reverse=True)[:3]]
+
+
 class SingleValue(argparse.Action):
     """Reject repeated selectors instead of silently using the last value."""
 
@@ -677,6 +696,9 @@ def main():
             ap.error("--free-only requires a model ID ending in :free")
         if model is None:
             if a.show.startswith("sandbase_"):
+                similar = suggest_tool_ids(a.show, index["models"], a.free_only)
+                if similar:
+                    ap.error("Unknown MCP tool name. Did you mean " + ", ".join(similar) + "?")
                 ap.error("Unknown MCP tool name. Use the model ID from sandbase discover with --show.")
             free_id = a.show.casefold().endswith(":free")
             names = [row["name"] for row in index["models"]
@@ -1018,18 +1040,22 @@ def main():
             tip = "These embeddings are billed by input tokens. Use --price-sort input."
         elif a.price_sort and priced:
             tip = f"Remove --price-sort to see all {len(priced)} matching results without comparing prices."
-        elif len(words) == 1 and "/" in words[0] and len(words[0]) <= 160:
-            prefix = words[0].split("/", 1)[0] + "/"
-            names = [row["name"] for row in candidates if row["name"].casefold().startswith(prefix)]
-            similar = suggest_ids(words[0], names, cutoff=0.8)
-            vendor, _, suffix = words[0].partition("/")
-            if vendor and suffix and not any(row["name"].casefold().startswith(prefix)
-                                             for row in index["models"]):
-                alternatives = [row["name"] for row in candidates
-                                if row["name"].casefold().partition("/")[2] == suffix
-                                and vendor_typo(vendor, row["name"].casefold().partition("/")[0])]
-                if len(alternatives) == 1:
-                    similar = alternatives
+        else:
+            similar = []
+            if len(words) == 1 and words[0].startswith("sandbase_"):
+                similar = suggest_tool_ids(words[0], candidates, free_only)
+            elif len(words) == 1 and "/" in words[0] and len(words[0]) <= 160:
+                prefix = words[0].split("/", 1)[0] + "/"
+                names = [row["name"] for row in candidates if row["name"].casefold().startswith(prefix)]
+                similar = suggest_ids(words[0], names, cutoff=0.8)
+                vendor, _, suffix = words[0].partition("/")
+                if vendor and suffix and not any(row["name"].casefold().startswith(prefix)
+                                                 for row in index["models"]):
+                    alternatives = [row["name"] for row in candidates
+                                    if row["name"].casefold().partition("/")[2] == suffix
+                                    and vendor_typo(vendor, row["name"].casefold().partition("/")[0])]
+                    if len(alternatives) == 1:
+                        similar = alternatives
             if similar:
                 price_hint = ""
                 if a.price_sort:
