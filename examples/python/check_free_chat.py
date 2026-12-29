@@ -45,12 +45,23 @@ def retry_hint(value):
     return {}
 
 
+def primary_choice(choices):
+    """The probe asks for one answer. Never join alternatives or accept a cut-off reply."""
+    if not isinstance(choices, list) or len(choices) != 1:
+        return None
+    choice = choices[0]
+    if choice.get("index", 0) != 0 or choice.get("finish_reason") not in (None, "stop"):
+        return None
+    return choice
+
+
 def answer(response, stream):
     if not stream:
         body = json.load(response)
         if "error" in body:
             return False
-        return body["choices"][0]["message"]["content"].strip() == "42"
+        choice = primary_choice(body["choices"])
+        return choice is not None and choice["message"]["content"].strip() == "42"
     chunks = []
     for line in response:
         if not line.startswith(b"data:"):
@@ -61,8 +72,13 @@ def answer(response, stream):
         event = json.loads(data)
         if "error" in event:
             return False
-        for choice in event.get("choices", []):
-            chunks.append(choice.get("delta", {}).get("content") or "")
+        choices = event.get("choices", [])
+        if choices == []:  # A final usage event may have no choices.
+            continue
+        choice = primary_choice(choices)
+        if choice is None:
+            return False
+        chunks.append(choice.get("delta", {}).get("content") or "")
     return False
 
 
@@ -96,7 +112,7 @@ def check(model, stream, key):
             report["result"] = "http_error"
     except (OSError, http.client.HTTPException):
         report["result"] = "network_error"
-    except (ValueError, AttributeError, TypeError, IndexError, KeyError):
+    except (ValueError, AttributeError, TypeError, IndexError, KeyError, RecursionError):
         report["result"] = "invalid_response"
     finally:
         connection.close()

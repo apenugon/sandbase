@@ -155,6 +155,28 @@ class FreeChatTests(unittest.TestCase):
         for body in (b"private-test-value", b'{"error":"private-test-value"}', b'{"choices":[]}'):
             self.assertNotEqual(self.probe(200, body)["result"], "verified")
 
+    def test_different_choices_cannot_combine_into_one_answer(self):
+        first = {"index": 0, "delta": {"content": "4"}}
+        other = {"index": 1, "delta": {"content": "2"}}
+        for groups in ([[first, other]], [[first], [other]]):
+            stream = "".join("data: " + json.dumps({"choices": group}) + "\n\n" for group in groups)
+            report = self.probe(200, (stream + "data: [DONE]\n").encode(), True)
+            self.assertEqual(report["result"], "unexpected_answer")
+
+    def test_explicit_finish_reason_and_usage_events(self):
+        for reason in ("stop", "length", "content_filter"):
+            choice = {"index": 0, "message": {"content": "42"}, "finish_reason": reason}
+            body = json.dumps({"choices": [choice]}).encode()
+            stream = ('data: {"choices":[{"index":0,"delta":{"content":"42"}}]}\n\n'
+                      'data: {"choices":[{"index":0,"delta":{},"finish_reason":"' + reason + '"}]}\n\n'
+                      'data: {"choices":[],"usage":{}}\n\ndata: [DONE]\n').encode()
+            for payload, streaming in [(body, False), (stream, True)]:
+                report = self.probe(200, payload, streaming)
+                self.assertEqual(report["result"] == "verified", reason == "stop")
+
+    def test_deeply_nested_response_returns_a_diagnostic(self):
+        self.assertEqual(self.probe(200, b"[" * 2000 + b"]" * 2000)["result"], "invalid_response")
+
     def test_stream_requires_complete_answer(self):
         events = b'data: {"choices":[{"delta":{"content":"4"}}]}\n\ndata: {"choices":[{"delta":{"content":"2"}}]}\n\n'
         self.assertIn("[DONE]", self.probe(200, events, True)["next_step"])
