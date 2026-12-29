@@ -27,6 +27,21 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_task_list_is_complete_and_needs_no_catalog(self):
+        import runpy
+
+        (self.script.parents[2] / "catalog/index.json").unlink()
+        help_text = self.invoke("--help").stdout
+        self.assertIn("--list-tasks", help_text)
+        self.assertIn("--show exa/search --json", help_text)
+        self.assertNotIn("必应反向搜图", help_text)
+        result = self.invoke("--list-tasks")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        groups = dict(line.split("  →  ") for line in result.stdout.splitlines()[1:])
+        aliases = runpy.run_path(str(self.script))["TASK_ALIASES"]
+        self.assertEqual({word: key for key, words in groups.items() for word in words.split(", ")}, aliases)
+        self.assertEqual(self.invoke("--list-tasks", "--remote").returncode, 2)
+
     def test_remote_requires_full_flag_before_any_network_access(self):
         import io
         import runpy
