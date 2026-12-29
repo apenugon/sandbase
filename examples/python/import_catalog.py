@@ -155,6 +155,18 @@ TASK_ALIASES = {
     "图片去背景": "remove-background",
     "识别图片": "vision",
     "图片识别": "vision",
+    "3d建模": "3d-modeling",
+    "三维建模": "3d-modeling",
+    "生成3d模型": "3d-modeling",
+    "3d modeling": "3d-modeling",
+    "3d modelling": "3d-modeling",
+    "3d model generation": "3d-modeling",
+    "混元3d": "tencent/hunyuan-3d/",
+    "腾讯混元3d": "tencent/hunyuan-3d/",
+    "hunyuan3d": "tencent/hunyuan-3d/",
+    "多图转3d": "multiview-to-3d",
+    "多视图转3d": "multiview-to-3d",
+    "多图生3d": "multiview-to-3d",
     "图生3d": "image-to-3d",
     "图片转3d": "image-to-3d",
     "文生3d": "text-to-3d",
@@ -875,6 +887,13 @@ def main():
             if query in (name, title):
                 return 0
             tags = [tag.casefold() for tag in row["tags"]]
+            if "multiview-to-3d" in terms and "multiview-to-3d" not in tags:
+                return None
+            if "3d-modeling" in terms:
+                if (not {"image-to-3d", "text-to-3d", "multiview-to-3d"}.intersection(tags)
+                        or {"character-animation", "part-segmentation"}.intersection(tags)):
+                    return None
+                tags.append("3d-modeling")
             if row["type"] == "embedding":
                 tags.append("embedding")
             if row["type"] in {"image", "video"} and "upscale" in name.split("/") and "upscaling" not in tags:
