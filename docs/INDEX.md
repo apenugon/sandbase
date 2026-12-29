@@ -23,7 +23,7 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 ## api
 
-[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call) · [Check free API quota](https://sandbaseai.github.io/cli/api-quota/) · [查询免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)
+[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call (1845 of 4384)](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call) · [Check free API quota](https://sandbaseai.github.io/cli/api-quota/) · [查询免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)
 
 - [`1688/category/info` to `alibaba-com/search`](browse/api-1.md) (150)
 - [`alibaba-com/search-suggest` to `bbb/reviews`](browse/api-2.md) (150)
@@ -58,7 +58,7 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 ## audio
 
-[Search all audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=audio&sort=call)
+[Search all audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) · [Compare USD per call (32 of 168)](https://sandbaseai.github.io/cli/catalog/#filters=type=audio&sort=call) · [Speech inputs and pricing](https://sandbaseai.github.io/cli/search/#speech) · [语音输入与查价示例](https://sandbaseai.github.io/cli/zh/search/#speech)
 
 [Transcribe a recording or read text aloud](guides/media-selection.md) · [录音转文字与文字转语音](guides/media-selection.zh-CN.md)
 
@@ -75,7 +75,7 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 ## image
 
-[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
+[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Compare USD per call (71 of 251)](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
 
 [Choose an image or video model](guides/media-selection.md) · [选择图片或视频模型](guides/media-selection.zh-CN.md)
 
@@ -84,7 +84,7 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 ## llm
 
-[Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
+[Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens (128 of 130)](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens (128 of 130)](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
 
 [Test a free DeepSeek chat request](guides/free-chat.md) · [测试 DeepSeek 免费聊天请求](guides/free-chat.zh-CN.md)
 
@@ -92,7 +92,7 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 ## video
 
-[Search all video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=video&sort=call)
+[Search all video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) · [Compare USD per call (3 of 318)](https://sandbaseai.github.io/cli/catalog/#filters=type=video&sort=call)
 
 [Choose an image or video model](guides/media-selection.md) · [选择图片或视频模型](guides/media-selection.zh-CN.md)
 

@@ -2,7 +2,7 @@
 
 [All llm ranges](../INDEX.md#llm)
 
-[Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
+[Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens (128 of 130)](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens (128 of 130)](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
 
 [Test a free DeepSeek chat request](../guides/free-chat.md) · [测试 DeepSeek 免费聊天请求](../guides/free-chat.zh-CN.md)
 
