@@ -937,6 +937,16 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("ending in :free", self.invoke("--show",
             "https://sandbaseai.github.io/cli/?model=exa/search#inspect", "--free-only").stderr)
 
+    def test_pasted_quoted_ids_and_tools(self):
+        for pasted in ('`exa/search`', '"exa/search"', "'exa/search'", "“exa/search”", "‘exa/search’", "「sandbase_exa_search」"):
+            with self.subTest(pasted=pasted):
+                shown = self.invoke("--show", pasted, "--tool-name")
+                self.assertEqual(shown.stdout, "sandbase_exa_search\n", shown.stderr)
+                found = self.invoke("--search", pasted, "--json")
+                self.assertEqual([row["name"] for row in json.loads(found.stdout)["models"]], ["exa/search"])
+        for malformed in ("“exa/search’", "`exa/search` extra", "`sandbase inspect exa/search`"):
+            self.assertEqual(self.invoke("--show", malformed, "--tool-name").returncode, 2)
+
     def test_mcp_tool_names_match_forward_only(self):
         root = self.script.parents[2]
         path = root / "catalog/index.json"
