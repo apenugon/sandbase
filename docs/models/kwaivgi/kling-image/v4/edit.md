@@ -135,7 +135,7 @@ Failed runs are not charged.
 ### Prompting
 - Say what to change and what to keep, e.g. "put the bottle from @Image1 on the table in @Image2, keep its label".
 ### Also on SandBase
-Other Kling Image V4 endpoints: `kwaivgi/kling-image/v4`, `kwaivgi/kling-image/v4/edit`, `kwaivgi/kling-image/v4/long-image`.
+Other Kling Image V4 endpoints: [`kwaivgi/kling-image/v4`](../v4.md), `kwaivgi/kling-image/v4/edit`, [`kwaivgi/kling-image/v4/long-image`](long-image.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-image/v4/edit.json`](../../../../../catalog/models/kwaivgi/kling-image/v4/edit.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-image/v4/edit

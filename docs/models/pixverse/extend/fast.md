@@ -130,7 +130,7 @@ Failed runs are not charged.
 ### Prompting
 - Describe what happens next, not the whole video again.
 ### Also on SandBase
-Related: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.
+Related: [`pixverse/v6/image-to-video`](../v6/image-to-video.md), [`pixverse/v6/text-to-video`](../v6/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/extend/fast.json`](../../../../catalog/models/pixverse/extend/fast.json) · Store page: https://www.sandbase.ai/model/pixverse/extend/fast

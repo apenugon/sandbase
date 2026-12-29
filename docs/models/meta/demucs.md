@@ -133,7 +133,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `meta/sam-audio/separate`.
+Related: [`meta/sam-audio/separate`](sam-audio/separate.md).
 
 ---
 Machine-readable: [`catalog/models/meta/demucs.json`](../../../catalog/models/meta/demucs.json) · Store page: https://www.sandbase.ai/model/meta/demucs

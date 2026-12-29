@@ -154,7 +154,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Kling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`, `kwaivgi/kling-video/v4.5-preview/draft-to-video`. Kling 4.0: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.
+Kling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, [`kwaivgi/kling-video/v4.5-preview/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/v4.5-preview/draft-to-video`](draft-to-video.md). Kling 4.0: [`kwaivgi/kling-video/v4/text-to-video`](../v4/text-to-video.md), [`kwaivgi/kling-video/v4/image-to-video`](../v4/image-to-video.md), [`kwaivgi/kling-video/v4/reference-to-video`](../v4/reference-to-video.md), [`kwaivgi/kling-video/v4/video-edit`](../v4/video-edit.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v4.5-preview/text-to-video.json`](../../../../../catalog/models/kwaivgi/kling-video/v4.5-preview/text-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/text-to-video

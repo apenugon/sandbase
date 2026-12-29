@@ -143,7 +143,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `ace/ace-step`, `ace/ace-step/audio-to-audio`, `ace/ace-step/audio-inpaint`, `ace/ace-step/audio-outpaint`.
+Related: [`ace/ace-step`](../ace-step.md), [`ace/ace-step/audio-to-audio`](audio-to-audio.md), [`ace/ace-step/audio-inpaint`](audio-inpaint.md), [`ace/ace-step/audio-outpaint`](audio-outpaint.md).
 
 ---
 Machine-readable: [`catalog/models/ace/ace-step/prompt-to-audio.json`](../../../../catalog/models/ace/ace-step/prompt-to-audio.json) · Store page: https://www.sandbase.ai/model/ace/ace-step/prompt-to-audio

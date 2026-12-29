@@ -132,7 +132,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `google/lyria-3.5`, `google/lyria-3-pro-preview`, `google/lyria-2`.
+Related: [`google/lyria-3.5`](lyria-3.5.md), [`google/lyria-3-pro-preview`](lyria-3-pro-preview.md), [`google/lyria-2`](lyria-2.md).
 
 ---
 Machine-readable: [`catalog/models/google/lyria-3-clip-preview.json`](../../../catalog/models/google/lyria-3-clip-preview.json) · Store page: https://www.sandbase.ai/model/google/lyria-3-clip-preview

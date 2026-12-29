@@ -152,7 +152,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-`vidu/q4/reference-to-video` keeps characters, products, and voices consistent from reference images and audio. Vidu Q3 endpoints such as `vidu/q3/image-to-video` remain available.
+[`vidu/q4/reference-to-video`](reference-to-video.md) keeps characters, products, and voices consistent from reference images and audio. Vidu Q3 endpoints such as [`vidu/q3/image-to-video`](../q3/image-to-video.md) remain available.
 
 ---
 Machine-readable: [`catalog/models/vidu/q4/image-to-video.json`](../../../../catalog/models/vidu/q4/image-to-video.json) · Store page: https://www.sandbase.ai/model/vidu/q4/image-to-video

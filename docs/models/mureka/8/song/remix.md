@@ -136,7 +136,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/9.5/song/remix`.
+Related: [`mureka/9.5/song/remix`](../../9.5/song/remix.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/8/song/remix.json`](../../../../../catalog/models/mureka/8/song/remix.json) · Store page: https://www.sandbase.ai/model/mureka/8/song/remix

@@ -121,7 +121,7 @@ Failed runs are not charged.
 ### Prompting
 - Use clean reference images of each subject and describe how they interact.
 ### Also on SandBase
-Related: `vidu/2.0/image-to-video`, `vidu/2.0/reference-to-video`, `vidu/2.0/start-end-to-video`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.
+Related: [`vidu/2.0/image-to-video`](image-to-video.md), [`vidu/2.0/reference-to-video`](reference-to-video.md), [`vidu/2.0/start-end-to-video`](start-end-to-video.md), [`vidu/q4/image-to-video`](../q4/image-to-video.md), [`vidu/q3/text-to-video`](../q3/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/vidu/2.0/reference-to-image.json`](../../../../catalog/models/vidu/2.0/reference-to-image.json) · Store page: https://www.sandbase.ai/model/vidu/2.0/reference-to-image

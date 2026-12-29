@@ -119,7 +119,7 @@ The balance check before a run assumes 45 seconds; the final charge uses the act
 - Only 480p drafts from Kling 4.5 Preview on SandBase can be finished, within 14 days of the draft.
 - Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.
 ### Also on SandBase
-Kling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`.
+Kling 4.5 Preview: [`kwaivgi/kling-video/v4.5-preview/text-to-video`](text-to-video.md), [`kwaivgi/kling-video/v4.5-preview/image-to-video`](image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v4.5-preview/draft-to-video.json`](../../../../../catalog/models/kwaivgi/kling-video/v4.5-preview/draft-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/draft-to-video

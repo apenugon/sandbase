@@ -121,7 +121,7 @@ Failed runs are not charged.
 ### Prompting
 - Use two frames with similar framing and describe how the scene changes between them.
 ### Also on SandBase
-Related: `vidu/q1/image-to-video`, `vidu/q1/reference-to-video`, `vidu/q1/text-to-video`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.
+Related: [`vidu/q1/image-to-video`](image-to-video.md), [`vidu/q1/reference-to-video`](reference-to-video.md), [`vidu/q1/text-to-video`](text-to-video.md), [`vidu/q4/image-to-video`](../q4/image-to-video.md), [`vidu/q3/text-to-video`](../q3/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/vidu/q1/start-end-to-video.json`](../../../../catalog/models/vidu/q1/start-end-to-video.json) · Store page: https://www.sandbase.ai/model/vidu/q1/start-end-to-video

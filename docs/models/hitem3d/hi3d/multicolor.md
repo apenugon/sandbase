@@ -110,7 +110,7 @@ Hi3D Multicolor by Hitem3D converts a textured GLB model into a model with a lim
 $0.40 per request.
 Failed runs are not charged.
 ### Also on SandBase
-Other Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multi-view-to-3d`, `hitem3d/hi3d/split`, `hitem3d/hi3d/texture`.
+Other Hitem3D 3D endpoints: [`hitem3d/hi3d/image-to-3d`](image-to-3d.md), [`hitem3d/hi3d/multi-view-to-3d`](multi-view-to-3d.md), [`hitem3d/hi3d/split`](split.md), [`hitem3d/hi3d/texture`](texture.md).
 
 ---
 Machine-readable: [`catalog/models/hitem3d/hi3d/multicolor.json`](../../../../catalog/models/hitem3d/hi3d/multicolor.json) · Store page: https://www.sandbase.ai/model/hitem3d/hi3d/multicolor

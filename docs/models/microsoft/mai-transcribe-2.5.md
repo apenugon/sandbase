@@ -155,7 +155,7 @@ Diarization, word timestamps, and keywords do not change the price. Failed runs 
 
 ### Also on SandBase
 
-Related: `elevenlabs/scribe-v2`, `microsoft/mai-image-2.7`.
+Related: [`elevenlabs/scribe-v2`](../elevenlabs/scribe-v2.md), [`microsoft/mai-image-2.7`](mai-image-2.7.md).
 
 ---
 Machine-readable: [`catalog/models/microsoft/mai-transcribe-2.5.json`](../../../catalog/models/microsoft/mai-transcribe-2.5.json) · Store page: https://www.sandbase.ai/model/microsoft/mai-transcribe-2.5

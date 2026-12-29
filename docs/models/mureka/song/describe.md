@@ -121,7 +121,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/song/recognize`, `mureka/song/transcribe`.
+Related: [`mureka/song/recognize`](recognize.md), [`mureka/song/transcribe`](transcribe.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/song/describe.json`](../../../../catalog/models/mureka/song/describe.json) · Store page: https://www.sandbase.ai/model/mureka/song/describe

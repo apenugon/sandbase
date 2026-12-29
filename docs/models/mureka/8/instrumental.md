@@ -128,7 +128,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/9.5/instrumental`, `mureka/9/instrumental`.
+Related: [`mureka/9.5/instrumental`](../9.5/instrumental.md), [`mureka/9/instrumental`](../9/instrumental.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/8/instrumental.json`](../../../../catalog/models/mureka/8/instrumental.json) · Store page: https://www.sandbase.ai/model/mureka/8/instrumental

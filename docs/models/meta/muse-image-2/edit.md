@@ -129,7 +129,7 @@ $0.01 per generated image. Input images are not billed.
 | 10 images | $0.10 |
 Failed runs are not charged.
 ### Also on SandBase
-`meta/muse-image-2/text-to-image` for generating images from text.
+[`meta/muse-image-2/text-to-image`](text-to-image.md) for generating images from text.
 
 ---
 Machine-readable: [`catalog/models/meta/muse-image-2/edit.json`](../../../../catalog/models/meta/muse-image-2/edit.json) · Store page: https://www.sandbase.ai/model/meta/muse-image-2/edit

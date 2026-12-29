@@ -128,7 +128,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other video upscalers: `topaz/upscale/video`, `bytedance/seedvr/upscale/video`, `lightricks/ltx-2.5/upscale`.
+Other video upscalers: [`topaz/upscale/video`](../../topaz/upscale/video.md), [`bytedance/seedvr/upscale/video`](../../bytedance/seedvr/upscale/video.md), [`lightricks/ltx-2.5/upscale`](../../lightricks/ltx-2.5/upscale.md).
 
 ---
 Machine-readable: [`catalog/models/bria/video/increase-resolution.json`](../../../../catalog/models/bria/video/increase-resolution.json) · Store page: https://www.sandbase.ai/model/bria/video/increase-resolution

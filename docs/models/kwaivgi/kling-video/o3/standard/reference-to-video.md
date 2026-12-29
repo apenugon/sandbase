@@ -161,7 +161,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Kling O3 Standard endpoints and tiers: `kwaivgi/kling-video/o3/standard/text-to-video`, `kwaivgi/kling-video/o3/standard/image-to-video`, `kwaivgi/kling-video/o3/standard/edit`, `kwaivgi/kling-video/o3/standard/video-to-video`, `kwaivgi/kling-video/o3/pro/reference-to-video`, `kwaivgi/kling-video/o3/4k/reference-to-video`.
+Other Kling O3 Standard endpoints and tiers: [`kwaivgi/kling-video/o3/standard/text-to-video`](text-to-video.md), [`kwaivgi/kling-video/o3/standard/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/o3/standard/edit`](edit.md), [`kwaivgi/kling-video/o3/standard/video-to-video`](video-to-video.md), [`kwaivgi/kling-video/o3/pro/reference-to-video`](../pro/reference-to-video.md), [`kwaivgi/kling-video/o3/4k/reference-to-video`](../4k/reference-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/o3/standard/reference-to-video.json`](../../../../../../catalog/models/kwaivgi/kling-video/o3/standard/reference-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/o3/standard/reference-to-video

@@ -110,7 +110,7 @@ $0.01 per image. Failed runs are not charged.
 - One image per request.
 - Sides must be between 256 and 4096 px.
 ### Also on SandBase
-- `recraft/recraft/v4.1`: generate images with Recraft V4.1.
+- [`recraft/recraft/v4.1`](recraft/v4.1.md): generate images with Recraft V4.1.
 
 ---
 Machine-readable: [`catalog/models/recraft/remove-background.json`](../../../catalog/models/recraft/remove-background.json) · Store page: https://www.sandbase.ai/model/recraft/remove-background

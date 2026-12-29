@@ -150,7 +150,7 @@ The quote shown before submission assumes a 5-second source ($1.40 at 720p); the
 
 ### Also on SandBase
 
-Other Wan 3.0 Prime endpoints: `alibaba/wan/3.0/prime/video` (all modes in one schema), `alibaba/wan/3.0/prime/text-to-video`, `alibaba/wan/3.0/prime/image-to-video`, `alibaba/wan/3.0/prime/reference-to-video`, `alibaba/wan/3.0/prime/video-extend`. Standard tier: `alibaba/wan/3.0/video-edit`.
+Other Wan 3.0 Prime endpoints: [`alibaba/wan/3.0/prime/video`](video.md) (all modes in one schema), [`alibaba/wan/3.0/prime/text-to-video`](text-to-video.md), [`alibaba/wan/3.0/prime/image-to-video`](image-to-video.md), [`alibaba/wan/3.0/prime/reference-to-video`](reference-to-video.md), [`alibaba/wan/3.0/prime/video-extend`](video-extend.md). Standard tier: [`alibaba/wan/3.0/video-edit`](../video-edit.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/wan/3.0/prime/video-edit.json`](../../../../../../catalog/models/alibaba/wan/3.0/prime/video-edit.json) · Store page: https://www.sandbase.ai/model/alibaba/wan/3.0/prime/video-edit

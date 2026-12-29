@@ -156,7 +156,7 @@ The quote shown before submission assumes a 5-second source ($1.12 at 720p); the
 
 ### Also on SandBase
 
-Other HappyWan Prime endpoints: `alibaba/happywan/prime/video` (all modes in one schema), `alibaba/happywan/prime/text-to-video`, `alibaba/happywan/prime/image-to-video`, `alibaba/happywan/prime/reference-to-video`, `alibaba/happywan/prime/video-extend`. Standard tier: `alibaba/wan/3.0/video-edit`.
+Other HappyWan Prime endpoints: [`alibaba/happywan/prime/video`](video.md) (all modes in one schema), [`alibaba/happywan/prime/text-to-video`](text-to-video.md), [`alibaba/happywan/prime/image-to-video`](image-to-video.md), [`alibaba/happywan/prime/reference-to-video`](reference-to-video.md), [`alibaba/happywan/prime/video-extend`](video-extend.md). Standard tier: [`alibaba/wan/3.0/video-edit`](../../wan/3.0/video-edit.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/happywan/prime/video-edit.json`](../../../../../catalog/models/alibaba/happywan/prime/video-edit.json) · Store page: https://www.sandbase.ai/model/alibaba/happywan/prime/video-edit

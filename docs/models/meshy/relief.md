@@ -130,7 +130,7 @@ Meshy Relief turns a photo into a printable 3D relief (GLB and STL) with emboss 
 $0.80 per request.
 Failed runs are not charged.
 ### Also on SandBase
-Other Meshy 3D endpoints: `meshy/6.0-lite/retexture`, `meshy/6.0/retexture`, `meshy/7.0/image-to-3d`, `meshy/7.0/multi-image-to-3d`.
+Other Meshy 3D endpoints: [`meshy/6.0-lite/retexture`](6.0-lite/retexture.md), [`meshy/6.0/retexture`](6.0/retexture.md), [`meshy/7.0/image-to-3d`](7.0/image-to-3d.md), [`meshy/7.0/multi-image-to-3d`](7.0/multi-image-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/meshy/relief.json`](../../../catalog/models/meshy/relief.json) · Store page: https://www.sandbase.ai/model/meshy/relief

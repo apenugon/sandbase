@@ -126,7 +126,7 @@ Failed runs are not charged.
 ### Limits
 - Output is 720p only; clips are 3–20 seconds.
 ### Also on SandBase
-Other Kling V4 Flash endpoints: `kwaivgi/kling-video/v4/flash/text-to-video`, `kwaivgi/kling-video/v4/flash/image-to-video`, `kwaivgi/kling-video/v4/flash/reference-to-video`, `kwaivgi/kling-video/v4/flash/video-edit`. For 1080p or clips up to 30 seconds, use Kling V4 (`kwaivgi/kling-video/v4/text-to-video` and its siblings).
+Other Kling V4 Flash endpoints: `kwaivgi/kling-video/v4/flash/text-to-video`, [`kwaivgi/kling-video/v4/flash/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/v4/flash/reference-to-video`](reference-to-video.md), [`kwaivgi/kling-video/v4/flash/video-edit`](video-edit.md). For 1080p or clips up to 30 seconds, use Kling V4 ([`kwaivgi/kling-video/v4/text-to-video`](../text-to-video.md) and its siblings).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v4/flash/text-to-video.json`](../../../../../../catalog/models/kwaivgi/kling-video/v4/flash/text-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v4/flash/text-to-video

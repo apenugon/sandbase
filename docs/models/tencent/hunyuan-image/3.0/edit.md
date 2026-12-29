@@ -128,7 +128,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `tencent/hunyuan-image/3.0`.
+Related: [`tencent/hunyuan-image/3.0`](../3.0.md).
 
 ---
 Machine-readable: [`catalog/models/tencent/hunyuan-image/3.0/edit.json`](../../../../../catalog/models/tencent/hunyuan-image/3.0/edit.json) · Store page: https://www.sandbase.ai/model/tencent/hunyuan-image/3.0/edit

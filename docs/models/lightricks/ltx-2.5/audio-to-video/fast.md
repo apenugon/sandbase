@@ -121,7 +121,7 @@ Failed runs are not charged.
 - Describe who is speaking or singing and the setting; the audio drives lip and body motion.
 - Pass an `image` to keep a specific character or scene.
 ### Also on SandBase
-Related: `lightricks/ltx-2.5/audio-to-video/pro`, `lightricks/ltx-2.3-pro/audio-to-video`, `lightricks/ltx-2.5/image-to-video/fast`.
+Related: [`lightricks/ltx-2.5/audio-to-video/pro`](pro.md), [`lightricks/ltx-2.3-pro/audio-to-video`](../../ltx-2.3-pro/audio-to-video.md), `lightricks/ltx-2.5/image-to-video/fast`.
 
 ---
 Machine-readable: [`catalog/models/lightricks/ltx-2.5/audio-to-video/fast.json`](../../../../../catalog/models/lightricks/ltx-2.5/audio-to-video/fast.json) · Store page: https://www.sandbase.ai/model/lightricks/ltx-2.5/audio-to-video/fast

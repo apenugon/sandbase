@@ -173,7 +173,7 @@ Measured: a 1K text-to-image cost $0.0336, and editing one input image to a 1K o
 
 ### Also on SandBase
 
-Native protocol: `google/gemini-3-pro-image` (Nano Banana Pro), `google/gemini-3.1-flash-image` (Nano Banana 2). Per-image `/v1/run` endpoints: `google/nano-banana-2.1`, `google/nano-banana-2.1/edit`.
+Native protocol: [`google/gemini-3-pro-image`](gemini-3-pro-image.md) (Nano Banana Pro), [`google/gemini-3.1-flash-image`](gemini-3.1-flash-image.md) (Nano Banana 2). Per-image `/v1/run` endpoints: [`google/nano-banana-2.1`](nano-banana-2.1.md), [`google/nano-banana-2.1/edit`](nano-banana-2.1/edit.md).
 
 ---
 Machine-readable: [`catalog/models/google/gemini-nano-banana-2.1.json`](../../../catalog/models/google/gemini-nano-banana-2.1.json) · Store page: https://www.sandbase.ai/model/google/gemini-nano-banana-2.1

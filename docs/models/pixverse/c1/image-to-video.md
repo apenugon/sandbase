@@ -165,7 +165,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `pixverse/v6/image-to-video`.
+Related: [`pixverse/v6/image-to-video`](../v6/image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/c1/image-to-video.json`](../../../../catalog/models/pixverse/c1/image-to-video.json) · Store page: https://www.sandbase.ai/model/pixverse/c1/image-to-video

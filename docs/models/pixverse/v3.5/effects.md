@@ -130,7 +130,7 @@ Failed runs are not charged.
 ### Prompting
 - Use a clear, front-facing photo of the subject; the effect template drives the motion.
 ### Also on SandBase
-Related: `pixverse/v3.5/image-to-video`, `pixverse/v3.5/image-to-video/fast`, `pixverse/v3.5/text-to-video`, `pixverse/v3.5/text-to-video/fast`, `pixverse/v6/image-to-video`.
+Related: [`pixverse/v3.5/image-to-video`](image-to-video.md), [`pixverse/v3.5/image-to-video/fast`](image-to-video/fast.md), [`pixverse/v3.5/text-to-video`](text-to-video.md), [`pixverse/v3.5/text-to-video/fast`](text-to-video/fast.md), [`pixverse/v6/image-to-video`](../v6/image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/v3.5/effects.json`](../../../../catalog/models/pixverse/v3.5/effects.json) · Store page: https://www.sandbase.ai/model/pixverse/v3.5/effects

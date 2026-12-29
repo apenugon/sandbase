@@ -138,7 +138,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `kwaivgi/kling-video/v2.6/standard/motion-control`, `kwaivgi/kling-video/v3/pro/motion-control` (newer).
+Related: [`kwaivgi/kling-video/v2.6/standard/motion-control`](../standard/motion-control.md), [`kwaivgi/kling-video/v3/pro/motion-control`](../../v3/pro/motion-control.md) (newer).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v2.6/pro/motion-control.json`](../../../../../../catalog/models/kwaivgi/kling-video/v2.6/pro/motion-control.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v2.6/pro/motion-control

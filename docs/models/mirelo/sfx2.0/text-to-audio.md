@@ -141,7 +141,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mirelo/sfx2.0/video-to-audio`.
+Related: [`mirelo/sfx2.0/video-to-audio`](video-to-audio.md).
 
 ---
 Machine-readable: [`catalog/models/mirelo/sfx2.0/text-to-audio.json`](../../../../catalog/models/mirelo/sfx2.0/text-to-audio.json) · Store page: https://www.sandbase.ai/model/mirelo/sfx2.0/text-to-audio

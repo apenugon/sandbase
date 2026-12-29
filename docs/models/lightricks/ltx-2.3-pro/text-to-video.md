@@ -150,7 +150,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other LTX 2.3 endpoints: `lightricks/ltx-2.3-pro/image-to-video`, `lightricks/ltx-2.3-pro/audio-to-video`, `lightricks/ltx-2.3-pro/retake`, `lightricks/ltx-2.3-pro/video-extend`.
+Other LTX 2.3 endpoints: [`lightricks/ltx-2.3-pro/image-to-video`](image-to-video.md), [`lightricks/ltx-2.3-pro/audio-to-video`](audio-to-video.md), [`lightricks/ltx-2.3-pro/retake`](retake.md), [`lightricks/ltx-2.3-pro/video-extend`](video-extend.md).
 
 ---
 Machine-readable: [`catalog/models/lightricks/ltx-2.3-pro/text-to-video.json`](../../../../catalog/models/lightricks/ltx-2.3-pro/text-to-video.json) · Store page: https://www.sandbase.ai/model/lightricks/ltx-2.3-pro/text-to-video

@@ -126,7 +126,7 @@ $0.08 per second of input video processed (up to the last 30 seconds) plus $0.08
 | 30s + 30s | $4.80 |
 If the input duration cannot be read, it is billed as 30 seconds. Failed runs are not charged.
 ### Also on SandBase
-Other Muse Video 2 endpoints: `meta/muse-video-2/text-to-video`, `meta/muse-video-2/image-to-video`, `meta/muse-video-2/reference-to-video`, `meta/muse-video-2/video-to-video`.
+Other Muse Video 2 endpoints: [`meta/muse-video-2/text-to-video`](text-to-video.md), [`meta/muse-video-2/image-to-video`](image-to-video.md), [`meta/muse-video-2/reference-to-video`](reference-to-video.md), [`meta/muse-video-2/video-to-video`](video-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/meta/muse-video-2/continue-video.json`](../../../../catalog/models/meta/muse-video-2/continue-video.json) · Store page: https://www.sandbase.ai/model/meta/muse-video-2/continue-video

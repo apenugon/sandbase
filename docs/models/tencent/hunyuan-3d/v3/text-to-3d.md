@@ -132,7 +132,7 @@ $0.63 per request with default settings. Price by option (other settings at defa
 | generate_type = Geometry | $0.45 |
 Failed runs are not charged.
 ### Also on SandBase
-Other Tencent 3D endpoints: `tencent/hunyuan-3d/3.0/image-to-3d`, `tencent/hunyuan-3d/3.1/part`, `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/text-to-3d`.
+Other Tencent 3D endpoints: [`tencent/hunyuan-3d/3.0/image-to-3d`](../3.0/image-to-3d.md), [`tencent/hunyuan-3d/3.1/part`](../3.1/part.md), [`tencent/hunyuan-3d/3.1/pro/image-to-3d`](../3.1/pro/image-to-3d.md), [`tencent/hunyuan-3d/3.1/pro/text-to-3d`](../3.1/pro/text-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/tencent/hunyuan-3d/v3/text-to-3d.json`](../../../../../catalog/models/tencent/hunyuan-3d/v3/text-to-3d.json) · Store page: https://www.sandbase.ai/model/tencent/hunyuan-3d/v3/text-to-3d

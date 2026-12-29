@@ -118,7 +118,7 @@ Ideogram 4.6 Layerize splits a flat image into a rebuilt background plus separat
 $0.94 per run, regardless of how many layers are returned (up to 30 foreground layers). Failed runs are not charged.
 
 ### Also on SandBase
-Related: `ideogram/4.6`, `ideogram/4.6/edit`.
+Related: [`ideogram/4.6`](../4.6.md), [`ideogram/4.6/edit`](edit.md).
 
 ---
 Machine-readable: [`catalog/models/ideogram/4.6/layerize.json`](../../../../catalog/models/ideogram/4.6/layerize.json) · Store page: https://www.sandbase.ai/model/ideogram/4.6/layerize

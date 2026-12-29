@@ -127,7 +127,7 @@ $0.035 per output image plus $0.0085 per input image.
 | 5 | $0.0775 |
 Failed runs are not charged.
 ### Also on SandBase
-Related: `microsoft/mai-image-2.7`, `microsoft/mai-image-2.5/edit`.
+Related: [`microsoft/mai-image-2.7`](../mai-image-2.7.md), [`microsoft/mai-image-2.5/edit`](../mai-image-2.5/edit.md).
 
 ---
 Machine-readable: [`catalog/models/microsoft/mai-image-2.7/edit.json`](../../../../catalog/models/microsoft/mai-image-2.7/edit.json) · Store page: https://www.sandbase.ai/model/microsoft/mai-image-2.7/edit

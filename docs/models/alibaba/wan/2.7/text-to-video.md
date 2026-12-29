@@ -162,7 +162,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Wan 2.7 endpoints: `alibaba/wan/2.7/image-to-video`, `alibaba/wan/2.7/reference-to-video`, `alibaba/wan/2.7/video-edit`, `alibaba/wan/2.7/video-extend`, `alibaba/wan/3.0/video` (newer, up to 30s).
+Other Wan 2.7 endpoints: [`alibaba/wan/2.7/image-to-video`](image-to-video.md), [`alibaba/wan/2.7/reference-to-video`](reference-to-video.md), [`alibaba/wan/2.7/video-edit`](video-edit.md), [`alibaba/wan/2.7/video-extend`](video-extend.md), [`alibaba/wan/3.0/video`](../3.0/video.md) (newer, up to 30s).
 
 ---
 Machine-readable: [`catalog/models/alibaba/wan/2.7/text-to-video.json`](../../../../../catalog/models/alibaba/wan/2.7/text-to-video.json) · Store page: https://www.sandbase.ai/model/alibaba/wan/2.7/text-to-video

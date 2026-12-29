@@ -110,7 +110,7 @@ SAM 3D Body by Meta reconstructs the 3D shape and pose of the people in a single
 $0.024 per request.
 Failed runs are not charged.
 ### Also on SandBase
-Other Meta 3D endpoints: `meta/sam-3/3d-align`, `meta/sam-3/3d-objects`.
+Other Meta 3D endpoints: [`meta/sam-3/3d-align`](3d-align.md), [`meta/sam-3/3d-objects`](3d-objects.md).
 
 ---
 Machine-readable: [`catalog/models/meta/sam-3/3d-body.json`](../../../../catalog/models/meta/sam-3/3d-body.json) · Store page: https://www.sandbase.ai/model/meta/sam-3/3d-body

@@ -126,7 +126,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `bytedance/upscaler/video` (ByteDance video upscaler).
+Related: [`bytedance/upscaler/video`](../bytedance/upscaler/video.md) (ByteDance video upscaler).
 
 ---
 Machine-readable: [`catalog/models/alibaba/flashvsr.json`](../../../catalog/models/alibaba/flashvsr.json) · Store page: https://www.sandbase.ai/model/alibaba/flashvsr

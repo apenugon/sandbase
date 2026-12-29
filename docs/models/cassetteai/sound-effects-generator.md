@@ -123,7 +123,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `cassetteai/music-generator`.
+Related: [`cassetteai/music-generator`](music-generator.md).
 
 ---
 Machine-readable: [`catalog/models/cassetteai/sound-effects-generator.json`](../../../catalog/models/cassetteai/sound-effects-generator.json) · Store page: https://www.sandbase.ai/model/cassetteai/sound-effects-generator

@@ -142,7 +142,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `kwaivgi/kling-image/o3`.
+Related: [`kwaivgi/kling-image/o3`](../o3.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-image/o3/edit.json`](../../../../../catalog/models/kwaivgi/kling-image/o3/edit.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-image/o3/edit

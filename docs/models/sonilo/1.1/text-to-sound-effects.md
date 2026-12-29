@@ -132,7 +132,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `sonilo/1.1/text-to-music`, `sonilo/1.1/video-to-music`, `sonilo/1.1/video-to-sound-effects`.
+Related: [`sonilo/1.1/text-to-music`](text-to-music.md), [`sonilo/1.1/video-to-music`](video-to-music.md), [`sonilo/1.1/video-to-sound-effects`](video-to-sound-effects.md).
 
 ---
 Machine-readable: [`catalog/models/sonilo/1.1/text-to-sound-effects.json`](../../../../catalog/models/sonilo/1.1/text-to-sound-effects.json) · Store page: https://www.sandbase.ai/model/sonilo/1.1/text-to-sound-effects

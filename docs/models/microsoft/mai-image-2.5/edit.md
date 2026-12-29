@@ -124,7 +124,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `microsoft/mai-image-2.5-pro/edit`.
+Related: [`microsoft/mai-image-2.5-pro/edit`](../mai-image-2.5-pro/edit.md).
 
 ---
 Machine-readable: [`catalog/models/microsoft/mai-image-2.5/edit.json`](../../../../catalog/models/microsoft/mai-image-2.5/edit.json) · Store page: https://www.sandbase.ai/model/microsoft/mai-image-2.5/edit

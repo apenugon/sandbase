@@ -1093,8 +1093,8 @@ FREE_CHAT_SECTIONS = {
 
 
 def localize_catalog_links(markdown: str, source: str, stems: dict[str, str]) -> str:
-    """Resolve store links against this snapshot, without changing fenced examples."""
-    if "](/" not in markdown:
+    """Resolve store links and related model IDs without changing fenced examples."""
+    if "](/" not in markdown and "### Also on SandBase" not in markdown:
         return markdown
     folder = posixpath.dirname(stems[source]) or "."
 
@@ -1113,12 +1113,30 @@ def localize_catalog_links(markdown: str, source: str, stems: dict[str, str]) ->
         target = posixpath.relpath(stems[path] + ".md", folder)
         return f"[{label}]({target})"
 
+    def related_link(match):
+        name = match.group(1)
+        if name == source or name not in stems:
+            return match.group()
+        target = posixpath.relpath(stems[name] + ".md", folder)
+        return f"[`{name}`]({target})"
+
+    related = False
     lines = markdown.splitlines(keepends=True)
-    fenced = False
+    fence = ""
     for i, line in enumerate(lines):
-        if line.lstrip().startswith("```"):
-            fenced = not fenced
-        elif not fenced and "](/" in line:
+        if fence:
+            if line.strip().rstrip(fence[0]) == "" and len(line.strip()) >= len(fence):
+                fence = ""
+            continue
+        opening = re.match(r"^ *(`{3,}|~{3,})", line)
+        if opening:
+            fence = opening.group(1)
+            continue
+        if line.startswith("#") or line.strip() == "---":
+            related = line.strip() == "### Also on SandBase"
+        elif related and "[" not in line and not line.startswith(("    ", "\t")):
+            lines[i] = re.sub(r"`([^`\s]+)`", related_link, line)
+        if "](/" in line:
             # One provider table truncates the final character and closing parenthesis.
             if source == "coingecko/simple-token-price":
                 line = line.replace("](/reference/simple-supported-currencie |", "](/reference/simple-supported-currencies) |")

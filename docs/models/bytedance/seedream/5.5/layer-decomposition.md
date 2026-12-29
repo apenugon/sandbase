@@ -153,7 +153,7 @@ A request that returns 10 images at `2k` costs 10 × $0.035 + $0.008 = $0.358. T
 
 ### Also on SandBase
 
-Other Seedream 5.5 endpoints: `bytedance/seedream/5.5`, `bytedance/seedream/5.5/edit`.
+Other Seedream 5.5 endpoints: [`bytedance/seedream/5.5`](../5.5.md), [`bytedance/seedream/5.5/edit`](edit.md).
 
 ---
 Machine-readable: [`catalog/models/bytedance/seedream/5.5/layer-decomposition.json`](../../../../../catalog/models/bytedance/seedream/5.5/layer-decomposition.json) · Store page: https://www.sandbase.ai/model/bytedance/seedream/5.5/layer-decomposition

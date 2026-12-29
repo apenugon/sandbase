@@ -134,7 +134,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `heygen/lipsync/speed`, `sync/lipsync/3.0/video-to-video`.
+Related: [`heygen/lipsync/speed`](speed.md), [`sync/lipsync/3.0/video-to-video`](../../sync/lipsync/3.0/video-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/heygen/lipsync/precision.json`](../../../../catalog/models/heygen/lipsync/precision.json) · Store page: https://www.sandbase.ai/model/heygen/lipsync/precision

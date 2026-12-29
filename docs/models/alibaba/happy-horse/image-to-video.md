@@ -156,7 +156,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Happy Horse endpoints: `alibaba/happy-horse/text-to-video`, `alibaba/happy-horse/reference-to-video`, `alibaba/happy-horse/video-edit`, `alibaba/happy-horse/1.1/image-to-video` (newer).
+Other Happy Horse endpoints: [`alibaba/happy-horse/text-to-video`](text-to-video.md), [`alibaba/happy-horse/reference-to-video`](reference-to-video.md), [`alibaba/happy-horse/video-edit`](video-edit.md), [`alibaba/happy-horse/1.1/image-to-video`](1.1/image-to-video.md) (newer).
 
 ---
 Machine-readable: [`catalog/models/alibaba/happy-horse/image-to-video.json`](../../../../catalog/models/alibaba/happy-horse/image-to-video.json) · Store page: https://www.sandbase.ai/model/alibaba/happy-horse/image-to-video

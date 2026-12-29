@@ -134,7 +134,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other V2.5 Turbo endpoints: `kwaivgi/kling-video/v2.5-turbo/pro/image-to-video`, `kwaivgi/kling-video/v2.5-turbo/standard/image-to-video`.
+Other V2.5 Turbo endpoints: [`kwaivgi/kling-video/v2.5-turbo/pro/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/v2.5-turbo/standard/image-to-video`](../standard/image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v2.5-turbo/pro/text-to-video.json`](../../../../../../catalog/models/kwaivgi/kling-video/v2.5-turbo/pro/text-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v2.5-turbo/pro/text-to-video

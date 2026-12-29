@@ -136,7 +136,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/9.5/soundtrack`, `mureka/9/soundtrack`, `mureka/files/upload`.
+Related: [`mureka/9.5/soundtrack`](../9.5/soundtrack.md), [`mureka/9/soundtrack`](../9/soundtrack.md), [`mureka/files/upload`](../files/upload.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/8/soundtrack.json`](../../../../catalog/models/mureka/8/soundtrack.json) · Store page: https://www.sandbase.ai/model/mureka/8/soundtrack

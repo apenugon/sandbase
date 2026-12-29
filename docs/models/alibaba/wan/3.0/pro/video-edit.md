@@ -148,7 +148,7 @@ The quote shown before submission assumes a 5-second source ($1.80 at 1080p); th
 
 ### Also on SandBase
 
-Other Wan 3.0 Pro endpoints: `alibaba/wan/3.0/pro/video` (all modes in one schema), `alibaba/wan/3.0/pro/text-to-video`, `alibaba/wan/3.0/pro/image-to-video`, `alibaba/wan/3.0/pro/reference-to-video`, `alibaba/wan/3.0/pro/video-extend`.
+Other Wan 3.0 Pro endpoints: [`alibaba/wan/3.0/pro/video`](video.md) (all modes in one schema), [`alibaba/wan/3.0/pro/text-to-video`](text-to-video.md), [`alibaba/wan/3.0/pro/image-to-video`](image-to-video.md), [`alibaba/wan/3.0/pro/reference-to-video`](reference-to-video.md), [`alibaba/wan/3.0/pro/video-extend`](video-extend.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/wan/3.0/pro/video-edit.json`](../../../../../../catalog/models/alibaba/wan/3.0/pro/video-edit.json) · Store page: https://www.sandbase.ai/model/alibaba/wan/3.0/pro/video-edit

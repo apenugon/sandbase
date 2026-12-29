@@ -177,7 +177,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `meshy/t3-preview/text-to-3d`, `meshy/7.1/image-to-3d`.
+Related: [`meshy/t3-preview/text-to-3d`](text-to-3d.md), [`meshy/7.1/image-to-3d`](../7.1/image-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/meshy/t3-preview/image-to-3d.json`](../../../../catalog/models/meshy/t3-preview/image-to-3d.json) · Store page: https://www.sandbase.ai/model/meshy/t3-preview/image-to-3d

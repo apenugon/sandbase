@@ -134,7 +134,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `alibaba/qwen-3-tts/1.7b`, `alibaba/qwen-3-tts/0.6b`.
+Related: [`alibaba/qwen-3-tts/1.7b`](qwen-3-tts/1.7b.md), [`alibaba/qwen-3-tts/0.6b`](qwen-3-tts/0.6b.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen-audio-3-tts.json`](../../../catalog/models/alibaba/qwen-audio-3-tts.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen-audio-3-tts

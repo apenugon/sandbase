@@ -152,7 +152,7 @@ With `duration: "auto"` the run is pre-authorized at 30 seconds, then settled on
 
 ### Also on SandBase
 
-Other Wan 3.0 endpoints: `alibaba/wan/3.0/video` (all modes in one schema), `alibaba/wan/3.0/text-to-video`, `alibaba/wan/3.0/image-to-video`, `alibaba/wan/3.0/reference-to-video`, `alibaba/wan/3.0/video-edit`.
+Other Wan 3.0 endpoints: [`alibaba/wan/3.0/video`](video.md) (all modes in one schema), [`alibaba/wan/3.0/text-to-video`](text-to-video.md), [`alibaba/wan/3.0/image-to-video`](image-to-video.md), [`alibaba/wan/3.0/reference-to-video`](reference-to-video.md), [`alibaba/wan/3.0/video-edit`](video-edit.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/wan/3.0/video-extend.json`](../../../../../catalog/models/alibaba/wan/3.0/video-extend.json) · Store page: https://www.sandbase.ai/model/alibaba/wan/3.0/video-extend

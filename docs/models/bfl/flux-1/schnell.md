@@ -132,7 +132,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `bfl/flux-2/klein/4b` (newer, fast).
+Related: [`bfl/flux-2/klein/4b`](../flux-2/klein/4b.md) (newer, fast).
 
 ---
 Machine-readable: [`catalog/models/bfl/flux-1/schnell.json`](../../../../catalog/models/bfl/flux-1/schnell.json) · Store page: https://www.sandbase.ai/model/bfl/flux-1/schnell

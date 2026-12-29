@@ -173,7 +173,7 @@ Prompt text is usually under $0.0001. `usageMetadata` in the response is the bil
 
 ### Also on SandBase
 
-Native protocol: `google/gemini-3-pro-image` (Nano Banana Pro), `google/gemini-nano-banana-2.1` (Nano Banana 2.1). Per-image `/v1/run` endpoints: `google/nano-banana-2`, `google/nano-banana-2/edit`.
+Native protocol: [`google/gemini-3-pro-image`](gemini-3-pro-image.md) (Nano Banana Pro), [`google/gemini-nano-banana-2.1`](gemini-nano-banana-2.1.md) (Nano Banana 2.1). Per-image `/v1/run` endpoints: [`google/nano-banana-2`](nano-banana-2.md), [`google/nano-banana-2/edit`](nano-banana-2/edit.md).
 
 ---
 Machine-readable: [`catalog/models/google/gemini-3.1-flash-image.json`](../../../catalog/models/google/gemini-3.1-flash-image.json) · Store page: https://www.sandbase.ai/model/google/gemini-3.1-flash-image

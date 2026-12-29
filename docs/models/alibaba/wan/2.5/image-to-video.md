@@ -146,7 +146,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Wan 2.5 endpoints: `alibaba/wan/2.5/text-to-video`, `alibaba/wan/2.5/text-to-image`, `alibaba/wan/2.5/image-to-image`, `alibaba/wan/2.7/image-to-video` (newer).
+Other Wan 2.5 endpoints: [`alibaba/wan/2.5/text-to-video`](text-to-video.md), [`alibaba/wan/2.5/text-to-image`](text-to-image.md), [`alibaba/wan/2.5/image-to-image`](image-to-image.md), [`alibaba/wan/2.7/image-to-video`](../2.7/image-to-video.md) (newer).
 
 ---
 Machine-readable: [`catalog/models/alibaba/wan/2.5/image-to-video.json`](../../../../../catalog/models/alibaba/wan/2.5/image-to-video.json) · Store page: https://www.sandbase.ai/model/alibaba/wan/2.5/image-to-video

@@ -133,7 +133,7 @@ $0.20 per request with default settings. Price by option (other settings at defa
 | enable_animation off | $0.20 |
 Failed runs are not charged.
 ### Also on SandBase
-Other Meshy 3D endpoints: `meshy/6.0-lite/retexture`, `meshy/6.0/retexture`, `meshy/7.0/image-to-3d`, `meshy/7.0/multi-image-to-3d`.
+Other Meshy 3D endpoints: [`meshy/6.0-lite/retexture`](6.0-lite/retexture.md), [`meshy/6.0/retexture`](6.0/retexture.md), [`meshy/7.0/image-to-3d`](7.0/image-to-3d.md), [`meshy/7.0/multi-image-to-3d`](7.0/multi-image-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/meshy/rigging.json`](../../../catalog/models/meshy/rigging.json) · Store page: https://www.sandbase.ai/model/meshy/rigging

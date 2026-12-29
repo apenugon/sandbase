@@ -134,7 +134,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `resemble-ai/chatterbox/text-to-speech/multilingual`, `resemble-ai/chatterbox-hd/text-to-speech`, `resemble-ai/chatterbox/speech-to-speech`.
+Related: [`resemble-ai/chatterbox/text-to-speech/multilingual`](text-to-speech/multilingual.md), [`resemble-ai/chatterbox-hd/text-to-speech`](../chatterbox-hd/text-to-speech.md), [`resemble-ai/chatterbox/speech-to-speech`](speech-to-speech.md).
 
 ---
 Machine-readable: [`catalog/models/resemble-ai/chatterbox/text-to-speech.json`](../../../../catalog/models/resemble-ai/chatterbox/text-to-speech.json) · Store page: https://www.sandbase.ai/model/resemble-ai/chatterbox/text-to-speech

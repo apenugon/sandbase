@@ -124,7 +124,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `bytedance/seedvr/upscale/video`, `topaz/upscale/image` (Topaz).
+Related: [`bytedance/seedvr/upscale/video`](video.md), [`topaz/upscale/image`](../../../topaz/upscale/image.md) (Topaz).
 
 ---
 Machine-readable: [`catalog/models/bytedance/seedvr/upscale/image.json`](../../../../../catalog/models/bytedance/seedvr/upscale/image.json) · Store page: https://www.sandbase.ai/model/bytedance/seedvr/upscale/image

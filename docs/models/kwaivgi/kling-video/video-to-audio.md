@@ -137,7 +137,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `sonilo/1.1/video-to-sound-effects`, `sonilo/1.1/video-to-music`.
+Related: [`sonilo/1.1/video-to-sound-effects`](../../sonilo/1.1/video-to-sound-effects.md), [`sonilo/1.1/video-to-music`](../../sonilo/1.1/video-to-music.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/video-to-audio.json`](../../../../catalog/models/kwaivgi/kling-video/video-to-audio.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/video-to-audio

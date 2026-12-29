@@ -135,7 +135,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Gemini Omni Flash 1.1 endpoints: `google/gemini-omni-flash/1.1/text-to-video`, `google/gemini-omni-flash/1.1/image-to-video`, `google/gemini-omni-flash/1.1/reference-to-video`, `google/gemini-omni-flash/edit` (previous version).
+Other Gemini Omni Flash 1.1 endpoints: [`google/gemini-omni-flash/1.1/text-to-video`](text-to-video.md), [`google/gemini-omni-flash/1.1/image-to-video`](image-to-video.md), [`google/gemini-omni-flash/1.1/reference-to-video`](reference-to-video.md), [`google/gemini-omni-flash/edit`](../edit.md) (previous version).
 
 ---
 Machine-readable: [`catalog/models/google/gemini-omni-flash/1.1/edit.json`](../../../../../catalog/models/google/gemini-omni-flash/1.1/edit.json) · Store page: https://www.sandbase.ai/model/google/gemini-omni-flash/1.1/edit

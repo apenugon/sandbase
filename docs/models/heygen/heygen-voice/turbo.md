@@ -124,7 +124,7 @@ Failed runs are not charged.
 ### Limits
 - Up to 5,000 characters per request.
 ### Also on SandBase
-Higher-quality tier: `heygen/heygen-voice`.
+Higher-quality tier: [`heygen/heygen-voice`](../heygen-voice.md).
 
 ---
 Machine-readable: [`catalog/models/heygen/heygen-voice/turbo.json`](../../../../catalog/models/heygen/heygen-voice/turbo.json) · Store page: https://www.sandbase.ai/model/heygen/heygen-voice/turbo

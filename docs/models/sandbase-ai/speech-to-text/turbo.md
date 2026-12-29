@@ -126,7 +126,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `sandbase-ai/speech-to-text`, `openai/wizper`.
+Related: [`sandbase-ai/speech-to-text`](../speech-to-text.md), [`openai/wizper`](../../openai/wizper.md).
 
 ---
 Machine-readable: [`catalog/models/sandbase-ai/speech-to-text/turbo.json`](../../../../catalog/models/sandbase-ai/speech-to-text/turbo.json) · Store page: https://www.sandbase.ai/model/sandbase-ai/speech-to-text/turbo

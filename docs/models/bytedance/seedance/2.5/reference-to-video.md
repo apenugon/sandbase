@@ -176,7 +176,7 @@ The final reuses the draft's prompt, media, duration, aspect ratio, seed and aud
 
 ### Also on SandBase
 
-Other Seedance 2.5 endpoints and tiers: `bytedance/seedance/2.5/text-to-video`, `bytedance/seedance/2.5/image-to-video`, `bytedance/seedance/2.0/reference-to-video`, `bytedance/seedance/2.0/fast/reference-to-video`, `bytedance/seedance/2.0/mini/reference-to-video`.
+Other Seedance 2.5 endpoints and tiers: [`bytedance/seedance/2.5/text-to-video`](text-to-video.md), [`bytedance/seedance/2.5/image-to-video`](image-to-video.md), [`bytedance/seedance/2.0/reference-to-video`](../2.0/reference-to-video.md), [`bytedance/seedance/2.0/fast/reference-to-video`](../2.0/fast/reference-to-video.md), [`bytedance/seedance/2.0/mini/reference-to-video`](../2.0/mini/reference-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/bytedance/seedance/2.5/reference-to-video.json`](../../../../../catalog/models/bytedance/seedance/2.5/reference-to-video.json) · Store page: https://www.sandbase.ai/model/bytedance/seedance/2.5/reference-to-video

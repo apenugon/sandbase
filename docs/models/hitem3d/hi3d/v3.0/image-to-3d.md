@@ -139,7 +139,7 @@ $2.52 per request with default settings. Price by option (other settings at defa
 | resolution = 2048master | $10.92 |
 Failed runs are not charged.
 ### Also on SandBase
-Other Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multi-view-to-3d`, `hitem3d/hi3d/multicolor`, `hitem3d/hi3d/split`.
+Other Hitem3D 3D endpoints: [`hitem3d/hi3d/image-to-3d`](../image-to-3d.md), [`hitem3d/hi3d/multi-view-to-3d`](../multi-view-to-3d.md), [`hitem3d/hi3d/multicolor`](../multicolor.md), [`hitem3d/hi3d/split`](../split.md).
 
 ---
 Machine-readable: [`catalog/models/hitem3d/hi3d/v3.0/image-to-3d.json`](../../../../../catalog/models/hitem3d/hi3d/v3.0/image-to-3d.json) · Store page: https://www.sandbase.ai/model/hitem3d/hi3d/v3.0/image-to-3d

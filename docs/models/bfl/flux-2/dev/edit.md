@@ -135,7 +135,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other FLUX.2 endpoints: `bfl/flux-2/max/edit`, `bfl/flux-2/pro/edit`, `bfl/flux-2/flex/edit`, `bfl/flux-2/turbo/edit`, `bfl/flux-2/dev`.
+Other FLUX.2 endpoints: `bfl/flux-2/max/edit`, `bfl/flux-2/pro/edit`, `bfl/flux-2/flex/edit`, `bfl/flux-2/turbo/edit`, [`bfl/flux-2/dev`](../dev.md).
 
 ---
 Machine-readable: [`catalog/models/bfl/flux-2/dev/edit.json`](../../../../../catalog/models/bfl/flux-2/dev/edit.json) · Store page: https://www.sandbase.ai/model/bfl/flux-2/dev/edit

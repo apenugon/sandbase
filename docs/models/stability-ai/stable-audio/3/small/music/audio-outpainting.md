@@ -135,7 +135,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `stability-ai/stable-audio/3/small/music/text-to-audio`, `stability-ai/stable-audio/3/small/music/audio-to-audio`, `stability-ai/stable-audio/3/small/music/audio-inpainting`, `stability-ai/stable-audio/3/small/music/base/audio-outpainting`.
+Related: [`stability-ai/stable-audio/3/small/music/text-to-audio`](text-to-audio.md), [`stability-ai/stable-audio/3/small/music/audio-to-audio`](audio-to-audio.md), [`stability-ai/stable-audio/3/small/music/audio-inpainting`](audio-inpainting.md), [`stability-ai/stable-audio/3/small/music/base/audio-outpainting`](base/audio-outpainting.md).
 
 ---
 Machine-readable: [`catalog/models/stability-ai/stable-audio/3/small/music/audio-outpainting.json`](../../../../../../../catalog/models/stability-ai/stable-audio/3/small/music/audio-outpainting.json) · Store page: https://www.sandbase.ai/model/stability-ai/stable-audio/3/small/music/audio-outpainting

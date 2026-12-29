@@ -136,7 +136,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `minimax/speech/2.8/hd`, `minimax/speech/2.8/turbo`, `minimax/voice-design`.
+Related: [`minimax/speech/2.8/hd`](speech/2.8/hd.md), [`minimax/speech/2.8/turbo`](speech/2.8/turbo.md), [`minimax/voice-design`](voice-design.md).
 
 ---
 Machine-readable: [`catalog/models/minimax/voice-clone.json`](../../../catalog/models/minimax/voice-clone.json) · Store page: https://www.sandbase.ai/model/minimax/voice-clone

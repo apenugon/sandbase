@@ -128,14 +128,14 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-- `midjourney/midjourney-v7`: Midjourney V7
-- `midjourney/midjourney-v7/variation`: Midjourney V7 Variation
-- `midjourney/midjourney-v7/remix`: Midjourney V7 Remix
-- `midjourney/midjourney-v7/edit`: Midjourney V7 Canvas Edit
-- `midjourney/midjourney-v7/upload-paint`: Midjourney V7 Upload Paint
-- `midjourney/midjourney-v7/remove-bg`: Midjourney V7 Remove Background
-- `midjourney/midjourney-v7/upscale`: Midjourney V7 Upscale
-- `midjourney/midjourney-v7/enhance`: Midjourney V7 Enhance
+- [`midjourney/midjourney-v7`](../midjourney-v7.md): Midjourney V7
+- [`midjourney/midjourney-v7/variation`](variation.md): Midjourney V7 Variation
+- [`midjourney/midjourney-v7/remix`](remix.md): Midjourney V7 Remix
+- [`midjourney/midjourney-v7/edit`](edit.md): Midjourney V7 Canvas Edit
+- [`midjourney/midjourney-v7/upload-paint`](upload-paint.md): Midjourney V7 Upload Paint
+- [`midjourney/midjourney-v7/remove-bg`](remove-bg.md): Midjourney V7 Remove Background
+- [`midjourney/midjourney-v7/upscale`](upscale.md): Midjourney V7 Upscale
+- [`midjourney/midjourney-v7/enhance`](enhance.md): Midjourney V7 Enhance
 
 ---
 Machine-readable: [`catalog/models/midjourney/midjourney-v7/retexture.json`](../../../../catalog/models/midjourney/midjourney-v7/retexture.json) · Store page: https://www.sandbase.ai/model/midjourney/midjourney-v7/retexture

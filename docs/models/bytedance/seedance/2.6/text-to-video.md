@@ -170,7 +170,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Seedance endpoints and tiers: `bytedance/seedance/2.6/image-to-video`, `bytedance/seedance/2.6/reference-to-video`, `bytedance/seedance/2.6/flash/text-to-video`, `bytedance/seedance/2.5/text-to-video`.
+Other Seedance endpoints and tiers: [`bytedance/seedance/2.6/image-to-video`](image-to-video.md), [`bytedance/seedance/2.6/reference-to-video`](reference-to-video.md), [`bytedance/seedance/2.6/flash/text-to-video`](flash/text-to-video.md), [`bytedance/seedance/2.5/text-to-video`](../2.5/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/bytedance/seedance/2.6/text-to-video.json`](../../../../../catalog/models/bytedance/seedance/2.6/text-to-video.json) · Store page: https://www.sandbase.ai/model/bytedance/seedance/2.6/text-to-video

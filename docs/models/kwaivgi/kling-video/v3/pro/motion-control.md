@@ -139,7 +139,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Kling V3 Pro endpoints and tiers: `kwaivgi/kling-video/v3/pro/text-to-video`, `kwaivgi/kling-video/v3/pro/image-to-video`, `kwaivgi/kling-video/v3/standard/motion-control`.
+Other Kling V3 Pro endpoints and tiers: [`kwaivgi/kling-video/v3/pro/text-to-video`](text-to-video.md), [`kwaivgi/kling-video/v3/pro/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/v3/standard/motion-control`](../standard/motion-control.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v3/pro/motion-control.json`](../../../../../../catalog/models/kwaivgi/kling-video/v3/pro/motion-control.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v3/pro/motion-control

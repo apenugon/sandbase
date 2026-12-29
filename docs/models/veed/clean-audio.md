@@ -132,7 +132,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `sandbase-ai/deepfilternet-3`.
+Related: [`sandbase-ai/deepfilternet-3`](../sandbase-ai/deepfilternet-3.md).
 
 ---
 Machine-readable: [`catalog/models/veed/clean-audio.json`](../../../catalog/models/veed/clean-audio.json) · Store page: https://www.sandbase.ai/model/veed/clean-audio

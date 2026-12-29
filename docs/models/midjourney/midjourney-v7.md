@@ -139,14 +139,14 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-- `midjourney/midjourney-v7/variation`: Midjourney V7 Variation
-- `midjourney/midjourney-v7/remix`: Midjourney V7 Remix
-- `midjourney/midjourney-v7/edit`: Midjourney V7 Canvas Edit
-- `midjourney/midjourney-v7/retexture`: Midjourney V7 Retexture
-- `midjourney/midjourney-v7/upload-paint`: Midjourney V7 Upload Paint
-- `midjourney/midjourney-v7/remove-bg`: Midjourney V7 Remove Background
-- `midjourney/midjourney-v7/upscale`: Midjourney V7 Upscale
-- `midjourney/midjourney-v7/enhance`: Midjourney V7 Enhance
+- [`midjourney/midjourney-v7/variation`](midjourney-v7/variation.md): Midjourney V7 Variation
+- [`midjourney/midjourney-v7/remix`](midjourney-v7/remix.md): Midjourney V7 Remix
+- [`midjourney/midjourney-v7/edit`](midjourney-v7/edit.md): Midjourney V7 Canvas Edit
+- [`midjourney/midjourney-v7/retexture`](midjourney-v7/retexture.md): Midjourney V7 Retexture
+- [`midjourney/midjourney-v7/upload-paint`](midjourney-v7/upload-paint.md): Midjourney V7 Upload Paint
+- [`midjourney/midjourney-v7/remove-bg`](midjourney-v7/remove-bg.md): Midjourney V7 Remove Background
+- [`midjourney/midjourney-v7/upscale`](midjourney-v7/upscale.md): Midjourney V7 Upscale
+- [`midjourney/midjourney-v7/enhance`](midjourney-v7/enhance.md): Midjourney V7 Enhance
 
 ---
 Machine-readable: [`catalog/models/midjourney/midjourney-v7.json`](../../../catalog/models/midjourney/midjourney-v7.json) · Store page: https://www.sandbase.ai/model/midjourney/midjourney-v7

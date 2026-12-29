@@ -111,7 +111,7 @@ MAI Image 2.7 is Microsoft's newest image model. It turns a text prompt into a p
 ### Billing
 $0.07 per image. Failed runs are not charged.
 ### Also on SandBase
-Related: `microsoft/mai-image-2.7/edit`, `microsoft/mai-image-2.5/edit`.
+Related: [`microsoft/mai-image-2.7/edit`](mai-image-2.7/edit.md), [`microsoft/mai-image-2.5/edit`](mai-image-2.5/edit.md).
 
 ---
 Machine-readable: [`catalog/models/microsoft/mai-image-2.7.json`](../../../catalog/models/microsoft/mai-image-2.7.json) · Store page: https://www.sandbase.ai/model/microsoft/mai-image-2.7

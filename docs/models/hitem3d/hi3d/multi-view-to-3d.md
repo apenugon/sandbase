@@ -178,7 +178,7 @@ $0.90 per request with default settings. Price by option (other settings at defa
 | version = scene-portraitv2.1 | $0.90 |
 Failed runs are not charged.
 ### Also on SandBase
-Other Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multicolor`, `hitem3d/hi3d/split`, `hitem3d/hi3d/texture`.
+Other Hitem3D 3D endpoints: [`hitem3d/hi3d/image-to-3d`](image-to-3d.md), [`hitem3d/hi3d/multicolor`](multicolor.md), [`hitem3d/hi3d/split`](split.md), [`hitem3d/hi3d/texture`](texture.md).
 
 ---
 Machine-readable: [`catalog/models/hitem3d/hi3d/multi-view-to-3d.json`](../../../../catalog/models/hitem3d/hi3d/multi-view-to-3d.json) · Store page: https://www.sandbase.ai/model/hitem3d/hi3d/multi-view-to-3d

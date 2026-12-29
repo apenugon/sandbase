@@ -142,7 +142,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other ElevenLabs voices: `elevenlabs/v4`, `elevenlabs/v4-turbo`, `elevenlabs/v3`.
+Other ElevenLabs voices: [`elevenlabs/v4`](v4.md), [`elevenlabs/v4-turbo`](v4-turbo.md), [`elevenlabs/v3`](v3.md).
 
 ---
 Machine-readable: [`catalog/models/elevenlabs/turbo-v2.5.json`](../../../catalog/models/elevenlabs/turbo-v2.5.json) · Store page: https://www.sandbase.ai/model/elevenlabs/turbo-v2.5

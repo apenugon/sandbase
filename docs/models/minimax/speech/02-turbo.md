@@ -150,7 +150,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `minimax/speech/02-hd`, `minimax/preview/speech-2.5-hd`, `minimax/preview/speech-2.5-turbo`, `minimax/speech/2.8/hd`, `minimax/speech/2.6/hd`, `minimax/speech/2.6/turbo`, `minimax/voice-clone`.
+Related: [`minimax/speech/02-hd`](02-hd.md), [`minimax/preview/speech-2.5-hd`](../preview/speech-2.5-hd.md), [`minimax/preview/speech-2.5-turbo`](../preview/speech-2.5-turbo.md), [`minimax/speech/2.8/hd`](2.8/hd.md), [`minimax/speech/2.6/hd`](2.6/hd.md), [`minimax/speech/2.6/turbo`](2.6/turbo.md), [`minimax/voice-clone`](../voice-clone.md).
 
 ---
 Machine-readable: [`catalog/models/minimax/speech/02-turbo.json`](../../../../catalog/models/minimax/speech/02-turbo.json) · Store page: https://www.sandbase.ai/model/minimax/speech/02-turbo

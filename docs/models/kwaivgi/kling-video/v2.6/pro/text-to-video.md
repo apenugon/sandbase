@@ -138,7 +138,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `kwaivgi/kling-video/v2.6/pro/image-to-video`, `kwaivgi/kling-video/v3/pro/text-to-video` (newer).
+Related: [`kwaivgi/kling-video/v2.6/pro/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/v3/pro/text-to-video`](../../v3/pro/text-to-video.md) (newer).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v2.6/pro/text-to-video.json`](../../../../../../catalog/models/kwaivgi/kling-video/v2.6/pro/text-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v2.6/pro/text-to-video

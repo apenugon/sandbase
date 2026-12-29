@@ -126,7 +126,7 @@ Failed runs are not charged.
 ### Prompting
 - Describe the motion and camera in one or two sentences.
 ### Also on SandBase
-Related: `pixverse/v4/effects`, `pixverse/v4/image-to-video`, `pixverse/v4/text-to-video`, `pixverse/v4/text-to-video/fast`, `pixverse/v6/image-to-video`.
+Related: [`pixverse/v4/effects`](../effects.md), [`pixverse/v4/image-to-video`](../image-to-video.md), [`pixverse/v4/text-to-video`](../text-to-video.md), [`pixverse/v4/text-to-video/fast`](../text-to-video/fast.md), [`pixverse/v6/image-to-video`](../../v6/image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/v4/image-to-video/fast.json`](../../../../../catalog/models/pixverse/v4/image-to-video/fast.json) · Store page: https://www.sandbase.ai/model/pixverse/v4/image-to-video/fast
