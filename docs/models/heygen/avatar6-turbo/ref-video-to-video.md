@@ -121,7 +121,7 @@ $0.06 per output second at 1080p, $0.0875 at 2k. Length follows the speech audio
 | 60s | $3.60 | $5.25 |
 Failed runs are not charged.
 ### Also on SandBase
-Related: `heygen/avatar6-turbo/image-to-video`, `heygen/avatar6-turbo/identity-to-video`, `heygen/avatar5/digital-twin`.
+Related: [`heygen/avatar6-turbo/image-to-video`](image-to-video.md), [`heygen/avatar6-turbo/identity-to-video`](identity-to-video.md), [`heygen/avatar5/digital-twin`](../avatar5/digital-twin.md).
 
 ---
 Machine-readable: [`catalog/models/heygen/avatar6-turbo/ref-video-to-video.json`](../../../../catalog/models/heygen/avatar6-turbo/ref-video-to-video.json) · Store page: https://www.sandbase.ai/model/heygen/avatar6-turbo/ref-video-to-video

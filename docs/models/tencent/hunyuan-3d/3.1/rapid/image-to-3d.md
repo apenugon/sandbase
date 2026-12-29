@@ -123,7 +123,7 @@ Tencent list price: $0.30 per request; PBR adds $0.20.
 Failed runs are not charged.
 
 ### Also on SandBase
-Other Tencent 3D endpoints: `tencent/hunyuan-3d/3.0/image-to-3d`, `tencent/hunyuan-3d/3.1/part`, `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/text-to-3d`.
+Other Tencent 3D endpoints: [`tencent/hunyuan-3d/3.0/image-to-3d`](../../3.0/image-to-3d.md), [`tencent/hunyuan-3d/3.1/part`](../part.md), [`tencent/hunyuan-3d/3.1/pro/image-to-3d`](../pro/image-to-3d.md), [`tencent/hunyuan-3d/3.1/pro/text-to-3d`](../pro/text-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/tencent/hunyuan-3d/3.1/rapid/image-to-3d.json`](../../../../../../catalog/models/tencent/hunyuan-3d/3.1/rapid/image-to-3d.json) · Store page: https://www.sandbase.ai/model/tencent/hunyuan-3d/3.1/rapid/image-to-3d

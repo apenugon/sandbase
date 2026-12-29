@@ -134,7 +134,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `google/gemini-3.8-flash-lite-tts` (cheaper), `google/gemini-3.1-flash-tts` (multi-speaker).
+Related: [`google/gemini-3.8-flash-lite-tts`](gemini-3.8-flash-lite-tts.md) (cheaper), [`google/gemini-3.1-flash-tts`](gemini-3.1-flash-tts.md) (multi-speaker).
 
 ---
 Machine-readable: [`catalog/models/google/gemini-3.8-flash-tts.json`](../../../catalog/models/google/gemini-3.8-flash-tts.json) · Store page: https://www.sandbase.ai/model/google/gemini-3.8-flash-tts

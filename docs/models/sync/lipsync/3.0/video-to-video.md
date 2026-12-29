@@ -124,7 +124,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `sync/lipsync/3.0/image-to-video`.
+Related: [`sync/lipsync/3.0/image-to-video`](image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/sync/lipsync/3.0/video-to-video.json`](../../../../../catalog/models/sync/lipsync/3.0/video-to-video.json) · Store page: https://www.sandbase.ai/model/sync/lipsync/3.0/video-to-video

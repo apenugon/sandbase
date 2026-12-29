@@ -138,7 +138,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Nano Banana endpoints: `google/nano-banana-pro`, `google/nano-banana-pro/edit`, `google/nano-banana-2`, `google/nano-banana-2/edit`, `google/nano-banana-2-lite`.
+Other Nano Banana endpoints: [`google/nano-banana-pro`](../nano-banana-pro.md), [`google/nano-banana-pro/edit`](../nano-banana-pro/edit.md), [`google/nano-banana-2`](../nano-banana-2.md), [`google/nano-banana-2/edit`](../nano-banana-2/edit.md), [`google/nano-banana-2-lite`](../nano-banana-2-lite.md).
 
 ---
 Machine-readable: [`catalog/models/google/nano-banana-2-lite/edit.json`](../../../../catalog/models/google/nano-banana-2-lite/edit.json) · Store page: https://www.sandbase.ai/model/google/nano-banana-2-lite/edit

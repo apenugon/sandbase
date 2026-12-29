@@ -124,7 +124,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `minimax/music/2.6`, `minimax/music/3`, `minimax/music/2.5`.
+Related: [`minimax/music/2.6`](music/2.6.md), [`minimax/music/3`](music/3.md), [`minimax/music/2.5`](music/2.5.md).
 
 ---
 Machine-readable: [`catalog/models/minimax/minimax-music.json`](../../../catalog/models/minimax/minimax-music.json) · Store page: https://www.sandbase.ai/model/minimax/minimax-music

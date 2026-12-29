@@ -142,7 +142,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Wan 2.2 endpoints: `alibaba/wan/2.2/animate/move`, `alibaba/wan/2.2/animate/replace`.
+Other Wan 2.2 endpoints: [`alibaba/wan/2.2/animate/move`](animate/move.md), [`alibaba/wan/2.2/animate/replace`](animate/replace.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/wan/2.2/speech-to-video.json`](../../../../../catalog/models/alibaba/wan/2.2/speech-to-video.json) · Store page: https://www.sandbase.ai/model/alibaba/wan/2.2/speech-to-video

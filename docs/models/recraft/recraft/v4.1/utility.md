@@ -121,7 +121,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `recraft/recraft/v4.1`.
+Related: [`recraft/recraft/v4.1`](../v4.1.md).
 
 ---
 Machine-readable: [`catalog/models/recraft/recraft/v4.1/utility.json`](../../../../../catalog/models/recraft/recraft/v4.1/utility.json) · Store page: https://www.sandbase.ai/model/recraft/recraft/v4.1/utility

@@ -148,7 +148,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other H3 Max Turbo endpoints: `minimax/h3-max-turbo/image-to-video`, `minimax/h3-max-turbo/video-extend`, `minimax/h3-max/text-to-video` (H3 Max).
+Other H3 Max Turbo endpoints: [`minimax/h3-max-turbo/image-to-video`](image-to-video.md), [`minimax/h3-max-turbo/video-extend`](video-extend.md), [`minimax/h3-max/text-to-video`](../h3-max/text-to-video.md) (H3 Max).
 
 ---
 Machine-readable: [`catalog/models/minimax/h3-max-turbo/text-to-video.json`](../../../../catalog/models/minimax/h3-max-turbo/text-to-video.json) · Store page: https://www.sandbase.ai/model/minimax/h3-max-turbo/text-to-video

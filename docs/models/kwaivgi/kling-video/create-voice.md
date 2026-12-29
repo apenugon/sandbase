@@ -122,7 +122,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `kwaivgi/kling-video/v2.6/pro/image-to-video`, `kwaivgi/kling-tts`.
+Related: [`kwaivgi/kling-video/v2.6/pro/image-to-video`](v2.6/pro/image-to-video.md), [`kwaivgi/kling-tts`](../kling-tts.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/create-voice.json`](../../../../catalog/models/kwaivgi/kling-video/create-voice.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/create-voice

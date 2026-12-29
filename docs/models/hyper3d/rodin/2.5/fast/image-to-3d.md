@@ -132,7 +132,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Rodin endpoints: `hyper3d/rodin/2.5/text-to-3d`, `hyper3d/rodin/2.5/image-to-3d`, `hyper3d/rodin/2.5/fast/text-to-3d`.
+Other Rodin endpoints: [`hyper3d/rodin/2.5/text-to-3d`](../text-to-3d.md), [`hyper3d/rodin/2.5/image-to-3d`](../image-to-3d.md), [`hyper3d/rodin/2.5/fast/text-to-3d`](text-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/hyper3d/rodin/2.5/fast/image-to-3d.json`](../../../../../../catalog/models/hyper3d/rodin/2.5/fast/image-to-3d.json) · Store page: https://www.sandbase.ai/model/hyper3d/rodin/2.5/fast/image-to-3d

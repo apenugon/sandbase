@@ -148,7 +148,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `alibaba/qwen-image-3/pro/edit` (edit with Qwen Image 3 Pro), `alibaba/qwen-image-3/text-to-image` (standard tier, lower price).
+Related: [`alibaba/qwen-image-3/pro/edit`](edit.md) (edit with Qwen Image 3 Pro), [`alibaba/qwen-image-3/text-to-image`](../text-to-image.md) (standard tier, lower price).
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen-image-3/pro/text-to-image.json`](../../../../../catalog/models/alibaba/qwen-image-3/pro/text-to-image.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen-image-3/pro/text-to-image

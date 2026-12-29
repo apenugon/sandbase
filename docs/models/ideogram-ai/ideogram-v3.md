@@ -136,7 +136,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `ideogram/4.5` (newer).
+Related: [`ideogram/4.5`](../ideogram/4.5.md) (newer).
 
 ---
 Machine-readable: [`catalog/models/ideogram-ai/ideogram-v3.json`](../../../catalog/models/ideogram-ai/ideogram-v3.json) · Store page: https://www.sandbase.ai/model/ideogram-ai/ideogram-v3

@@ -149,7 +149,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Veo 3.1 Fast endpoints: `google/veo3.1/fast/text-to-video`, `google/veo3.1/fast/image-to-video`, `google/veo3.1/fast/first-last-frame-to-video`, `google/veo3.1/fast/reference-to-video`, `google/veo3.1/text-to-video`, `google/veo3.1/lite/text-to-video`.
+Other Veo 3.1 Fast endpoints: [`google/veo3.1/fast/text-to-video`](text-to-video.md), [`google/veo3.1/fast/image-to-video`](image-to-video.md), [`google/veo3.1/fast/first-last-frame-to-video`](first-last-frame-to-video.md), [`google/veo3.1/fast/reference-to-video`](reference-to-video.md), [`google/veo3.1/text-to-video`](../text-to-video.md), [`google/veo3.1/lite/text-to-video`](../lite/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/google/veo3.1/fast/video-extend.json`](../../../../../catalog/models/google/veo3.1/fast/video-extend.json) · Store page: https://www.sandbase.ai/model/google/veo3.1/fast/video-extend

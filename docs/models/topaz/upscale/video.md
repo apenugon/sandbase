@@ -136,7 +136,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `bytedance/upscaler/video`.
+Related: [`bytedance/upscaler/video`](../../bytedance/upscaler/video.md).
 
 ---
 Machine-readable: [`catalog/models/topaz/upscale/video.json`](../../../../catalog/models/topaz/upscale/video.json) · Store page: https://www.sandbase.ai/model/topaz/upscale/video

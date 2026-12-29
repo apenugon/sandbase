@@ -143,7 +143,7 @@ Failed runs are not charged.
 - Use a mask for local edits.
 
 ### Also on SandBase
-Related: `ideogram/4.6`, `ideogram/4.5/edit`.
+Related: [`ideogram/4.6`](../4.6.md), [`ideogram/4.5/edit`](../4.5/edit.md).
 
 ---
 Machine-readable: [`catalog/models/ideogram/4.6/edit.json`](../../../../catalog/models/ideogram/4.6/edit.json) · Store page: https://www.sandbase.ai/model/ideogram/4.6/edit

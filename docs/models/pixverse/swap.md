@@ -129,7 +129,7 @@ Failed runs are not charged.
 - Pick a `keyframe_id` where the subject to replace is clearly visible.
 - Use a reference image with the new subject on a plain background.
 ### Also on SandBase
-Related: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.
+Related: [`pixverse/v6/image-to-video`](v6/image-to-video.md), [`pixverse/v6/text-to-video`](v6/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/swap.json`](../../../catalog/models/pixverse/swap.json) · Store page: https://www.sandbase.ai/model/pixverse/swap

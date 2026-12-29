@@ -165,8 +165,8 @@ Failed runs are not charged.
 - Generation can take several minutes, longer at `ultra`.
 - Unseen surfaces are inferred and may need cleanup.
 ### Also on SandBase
-- `bytedance/seed3d/3.0/texture`: texture an existing mesh, such as a `texture: false` result from this model.
-- Other image-to-3D models: `tencent/hunyuan-3d/3.1/pro/image-to-3d`.
+- [`bytedance/seed3d/3.0/texture`](texture.md): texture an existing mesh, such as a `texture: false` result from this model.
+- Other image-to-3D models: [`tencent/hunyuan-3d/3.1/pro/image-to-3d`](../../../tencent/hunyuan-3d/3.1/pro/image-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/bytedance/seed3d/3.0/image-to-3d.json`](../../../../../catalog/models/bytedance/seed3d/3.0/image-to-3d.json) · Store page: https://www.sandbase.ai/model/bytedance/seed3d/3.0/image-to-3d

@@ -125,7 +125,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/lyrics/extend`, `mureka/9.5/song`.
+Related: [`mureka/lyrics/extend`](lyrics/extend.md), [`mureka/9.5/song`](9.5/song.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/lyrics.json`](../../../catalog/models/mureka/lyrics.json) · Store page: https://www.sandbase.ai/model/mureka/lyrics

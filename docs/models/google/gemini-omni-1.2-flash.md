@@ -193,7 +193,7 @@ Thinking and input tokens are added on top. The model may return a video even wh
 
 ### Also on SandBase
 
-For single generations without multi-turn editing, the same model is available as task models on `/v1/run`, for example `google/gemini-omni-flash/1.2/text-to-video`.
+For single generations without multi-turn editing, the same model is available as task models on `/v1/run`, for example [`google/gemini-omni-flash/1.2/text-to-video`](gemini-omni-flash/1.2/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/google/gemini-omni-1.2-flash.json`](../../../catalog/models/google/gemini-omni-1.2-flash.json) · Store page: https://www.sandbase.ai/model/google/gemini-omni-1.2-flash

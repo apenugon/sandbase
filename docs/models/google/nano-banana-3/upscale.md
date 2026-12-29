@@ -127,7 +127,7 @@ Failed runs are not charged.
 - This is generative upscaling: fine textures and small text can change. Check the result before final use.
 - One image per request.
 ### Also on SandBase
-- `google/nano-banana-3/edit`: edit or combine images with an instruction.
+- [`google/nano-banana-3/edit`](edit.md): edit or combine images with an instruction.
 - `google/nano-banana-3/segment`, `google/nano-banana-3/dense-perception`.
 
 ---

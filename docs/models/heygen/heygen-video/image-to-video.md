@@ -134,7 +134,7 @@ Failed runs are not charged.
 ### Limits
 - Clips are 5–15 seconds.
 ### Also on SandBase
-Other HeyGen Video endpoints: `heygen/heygen-video/text-to-video`, `heygen/heygen-video/reference-to-video`.
+Other HeyGen Video endpoints: [`heygen/heygen-video/text-to-video`](text-to-video.md), [`heygen/heygen-video/reference-to-video`](reference-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/heygen/heygen-video/image-to-video.json`](../../../../catalog/models/heygen/heygen-video/image-to-video.json) · Store page: https://www.sandbase.ai/model/heygen/heygen-video/image-to-video

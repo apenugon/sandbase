@@ -123,7 +123,7 @@ Failed runs are not charged.
 - Put dialects (Cantonese, Sichuanese, Shanghainese and others) in `instruction`; `language` takes only the listed languages.
 - Do not repeat the `language` value in `instruction`.
 ### Also on SandBase
-Related: `alibaba/qwen-audio-3.1-tts/flash`, `alibaba/qwen-audio-3-tts`, `alibaba/qwen-3-tts/1.7b`.
+Related: [`alibaba/qwen-audio-3.1-tts/flash`](flash.md), [`alibaba/qwen-audio-3-tts`](../qwen-audio-3-tts.md), [`alibaba/qwen-3-tts/1.7b`](../qwen-3-tts/1.7b.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen-audio-3.1-tts/plus.json`](../../../../catalog/models/alibaba/qwen-audio-3.1-tts/plus.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen-audio-3.1-tts/plus

@@ -122,7 +122,7 @@ Failed runs are not charged.
 ### Prompting
 - Use a video with a clearly visible, mostly frontal face.
 ### Also on SandBase
-Related: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.
+Related: [`pixverse/v6/image-to-video`](v6/image-to-video.md), [`pixverse/v6/text-to-video`](v6/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/lipsync.json`](../../../catalog/models/pixverse/lipsync.json) · Store page: https://www.sandbase.ai/model/pixverse/lipsync

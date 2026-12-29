@@ -128,7 +128,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `lightricks/ltx-2.5/upscale`.
+Related: [`lightricks/ltx-2.5/upscale`](upscale.md).
 
 ---
 Machine-readable: [`catalog/models/lightricks/ltx-2.5/layout-to-render.json`](../../../../catalog/models/lightricks/ltx-2.5/layout-to-render.json) · Store page: https://www.sandbase.ai/model/lightricks/ltx-2.5/layout-to-render

@@ -123,7 +123,7 @@ $0.01 per generated image.
 | 10 images | $0.10 |
 Failed runs are not charged.
 ### Also on SandBase
-`meta/muse-image-2/edit` for editing and combining images.
+[`meta/muse-image-2/edit`](edit.md) for editing and combining images.
 
 ---
 Machine-readable: [`catalog/models/meta/muse-image-2/text-to-image.json`](../../../../catalog/models/meta/muse-image-2/text-to-image.json) · Store page: https://www.sandbase.ai/model/meta/muse-image-2/text-to-image

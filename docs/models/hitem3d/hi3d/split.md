@@ -116,7 +116,7 @@ Hi3D Split by Hitem3D splits a 3D model into parts, either by a humanoid charact
 $0.40 per request.
 Failed runs are not charged.
 ### Also on SandBase
-Other Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multi-view-to-3d`, `hitem3d/hi3d/multicolor`, `hitem3d/hi3d/texture`.
+Other Hitem3D 3D endpoints: [`hitem3d/hi3d/image-to-3d`](image-to-3d.md), [`hitem3d/hi3d/multi-view-to-3d`](multi-view-to-3d.md), [`hitem3d/hi3d/multicolor`](multicolor.md), [`hitem3d/hi3d/texture`](texture.md).
 
 ---
 Machine-readable: [`catalog/models/hitem3d/hi3d/split.json`](../../../../catalog/models/hitem3d/hi3d/split.json) · Store page: https://www.sandbase.ai/model/hitem3d/hi3d/split

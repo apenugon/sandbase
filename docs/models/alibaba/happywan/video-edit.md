@@ -144,7 +144,7 @@ The quote shown before submission assumes a 5-second source ($1.00 at 720p); the
 
 ### Also on SandBase
 
-Other HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/text-to-video`, `alibaba/happywan/image-to-video`, `alibaba/happywan/reference-to-video`, `alibaba/happywan/video-extend`.
+Other HappyWan endpoints: [`alibaba/happywan/video`](video.md) (all modes in one schema), [`alibaba/happywan/text-to-video`](text-to-video.md), [`alibaba/happywan/image-to-video`](image-to-video.md), [`alibaba/happywan/reference-to-video`](reference-to-video.md), [`alibaba/happywan/video-extend`](video-extend.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/happywan/video-edit.json`](../../../../catalog/models/alibaba/happywan/video-edit.json) · Store page: https://www.sandbase.ai/model/alibaba/happywan/video-edit

@@ -139,7 +139,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `alibaba/qwen-image-edit`, `alibaba/qwen-image-edit/2511`.
+Related: [`alibaba/qwen-image-edit`](../../qwen-image-edit.md), [`alibaba/qwen-image-edit/2511`](../2511.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen-image-edit/2511/multiple-angles.json`](../../../../../catalog/models/alibaba/qwen-image-edit/2511/multiple-angles.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen-image-edit/2511/multiple-angles

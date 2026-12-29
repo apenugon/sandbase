@@ -128,7 +128,7 @@ $0.08 per second of generated video. Audio is included.
 | 30s | $2.40 |
 Failed runs are not charged.
 ### Also on SandBase
-Other Muse Video 2 endpoints: `meta/muse-video-2/text-to-video`, `meta/muse-video-2/reference-to-video`, `meta/muse-video-2/continue-video`, `meta/muse-video-2/video-to-video`.
+Other Muse Video 2 endpoints: [`meta/muse-video-2/text-to-video`](text-to-video.md), [`meta/muse-video-2/reference-to-video`](reference-to-video.md), [`meta/muse-video-2/continue-video`](continue-video.md), [`meta/muse-video-2/video-to-video`](video-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/meta/muse-video-2/image-to-video.json`](../../../../catalog/models/meta/muse-video-2/image-to-video.json) · Store page: https://www.sandbase.ai/model/meta/muse-video-2/image-to-video

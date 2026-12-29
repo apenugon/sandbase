@@ -136,7 +136,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `heygen/avatar5/digital-twin`.
+Related: [`heygen/avatar5/digital-twin`](../avatar5/digital-twin.md).
 
 ---
 Machine-readable: [`catalog/models/heygen/heygen-avatar4/image-to-video.json`](../../../../catalog/models/heygen/heygen-avatar4/image-to-video.json) · Store page: https://www.sandbase.ai/model/heygen/heygen-avatar4/image-to-video

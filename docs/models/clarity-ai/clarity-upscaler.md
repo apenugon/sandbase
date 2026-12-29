@@ -136,7 +136,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `topaz/upscale/image`.
+Related: [`topaz/upscale/image`](../topaz/upscale/image.md).
 
 ---
 Machine-readable: [`catalog/models/clarity-ai/clarity-upscaler.json`](../../../catalog/models/clarity-ai/clarity-upscaler.json) · Store page: https://www.sandbase.ai/model/clarity-ai/clarity-upscaler

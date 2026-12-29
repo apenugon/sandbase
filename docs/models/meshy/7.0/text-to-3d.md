@@ -184,7 +184,7 @@ $1.20 per request with default settings. Price by option (other settings at defa
 8k textures add $0.20 (textured requests only).
 Failed runs are not charged.
 ### Also on SandBase
-Other Meshy 3D endpoints: `meshy/6.0-lite/retexture`, `meshy/6.0/retexture`, `meshy/7.0/image-to-3d`, `meshy/7.0/multi-image-to-3d`.
+Other Meshy 3D endpoints: [`meshy/6.0-lite/retexture`](../6.0-lite/retexture.md), [`meshy/6.0/retexture`](../6.0/retexture.md), [`meshy/7.0/image-to-3d`](image-to-3d.md), [`meshy/7.0/multi-image-to-3d`](multi-image-to-3d.md).
 
 Meshy retired Meshy 7 as a geometry model on 2026-12-31; this endpoint now runs on Meshy 7.1 at the same price.
 

@@ -113,7 +113,7 @@ TRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of th
 $0.02 per request.
 Failed runs are not charged.
 ### Also on SandBase
-Other trellis 3D endpoints: `trellis/trellis`, `trellis/trellis-2`, `trellis/trellis-2/retexture`.
+Other trellis 3D endpoints: [`trellis/trellis`](../trellis.md), [`trellis/trellis-2`](../trellis-2.md), [`trellis/trellis-2/retexture`](../trellis-2/retexture.md).
 
 ---
 Machine-readable: [`catalog/models/trellis/trellis/multi.json`](../../../../catalog/models/trellis/trellis/multi.json) · Store page: https://www.sandbase.ai/model/trellis/trellis/multi

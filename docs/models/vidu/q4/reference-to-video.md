@@ -163,7 +163,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-`vidu/q4/image-to-video` animates a single first frame. Vidu Q3 endpoints such as `vidu/q3/reference-to-video/mix` remain available.
+[`vidu/q4/image-to-video`](image-to-video.md) animates a single first frame. Vidu Q3 endpoints such as [`vidu/q3/reference-to-video/mix`](../q3/reference-to-video/mix.md) remain available.
 
 ---
 Machine-readable: [`catalog/models/vidu/q4/reference-to-video.json`](../../../../catalog/models/vidu/q4/reference-to-video.json) · Store page: https://www.sandbase.ai/model/vidu/q4/reference-to-video

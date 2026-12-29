@@ -148,7 +148,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Kling 3.0 Omni endpoints: `kwaivgi/kling-video/3.0/omni/pro/image-to-video`, `kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit`.
+Other Kling 3.0 Omni endpoints: [`kwaivgi/kling-video/3.0/omni/pro/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit`](video-to-video/edit.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/3.0/omni/pro/reference-to-video.json`](../../../../../../../catalog/models/kwaivgi/kling-video/3.0/omni/pro/reference-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/3.0/omni/pro/reference-to-video

@@ -116,7 +116,7 @@ SAM 3D Align by Meta places a SAM 3D Body mesh into the scene of its source imag
 $0.024 per request.
 Failed runs are not charged.
 ### Also on SandBase
-Other Meta 3D endpoints: `meta/sam-3/3d-body`, `meta/sam-3/3d-objects`.
+Other Meta 3D endpoints: [`meta/sam-3/3d-body`](3d-body.md), [`meta/sam-3/3d-objects`](3d-objects.md).
 
 ---
 Machine-readable: [`catalog/models/meta/sam-3/3d-align.json`](../../../../catalog/models/meta/sam-3/3d-align.json) · Store page: https://www.sandbase.ai/model/meta/sam-3/3d-align

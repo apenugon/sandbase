@@ -193,6 +193,18 @@ class ModelPathTests(unittest.TestCase):
             for target in re.findall(r"\]\(([^):# ]+\.md)(?:#[^)]*)?\)", prose):
                 self.assertTrue((page.parent / target).is_file(), f"{page} -> {target}")
 
+    def test_related_model_links_are_scoped_and_safe_to_regenerate(self):
+        from build_catalog import localize_catalog_links
+        names = ["a/b/query", "a/b/detail", "x/chat:free"]
+        stems = model_file_stems(names)
+        header = "Outside `a/b/detail`\n### Also on SandBase\n"
+        related = "Related: `a/b/detail`, `x/chat:free`, `a/b/query`, `missing/id`.\n"
+        tail = "~~~sh\n`a/b/detail`\n~~~\n```sh\n`a/b/detail`\n```\n### Other\n`a/b/detail`\n"
+        result = localize_catalog_links(header + related + tail, names[0], stems)
+        self.assertEqual(result, header + "Related: [`a/b/detail`](detail.md), "
+                         "[`x/chat:free`](../../x/chat~3Afree.md), `a/b/query`, `missing/id`.\n" + tail)
+        self.assertEqual(localize_catalog_links(result, names[0], stems), result)
+
     def test_import_example_shows_a_model_with_an_encoded_filename(self):
         model_id = "deepseek/deepseek-v4.1-flash:free"
         result = subprocess.run(

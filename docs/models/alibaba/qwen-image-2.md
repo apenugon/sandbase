@@ -131,7 +131,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `alibaba/qwen-image-3/text-to-image` (newer).
+Related: [`alibaba/qwen-image-3/text-to-image`](qwen-image-3/text-to-image.md) (newer).
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen-image-2.json`](../../../catalog/models/alibaba/qwen-image-2.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen-image-2

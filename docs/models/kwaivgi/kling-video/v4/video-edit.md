@@ -127,7 +127,7 @@ Failed runs are not charged.
 ### Limits
 - Source videos are 3–30 seconds.
 ### Also on SandBase
-Other Kling V4 endpoints: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.
+Other Kling V4 endpoints: [`kwaivgi/kling-video/v4/text-to-video`](text-to-video.md), [`kwaivgi/kling-video/v4/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/v4/reference-to-video`](reference-to-video.md), `kwaivgi/kling-video/v4/video-edit`.
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v4/video-edit.json`](../../../../../catalog/models/kwaivgi/kling-video/v4/video-edit.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v4/video-edit

@@ -145,7 +145,7 @@ Failed runs are not charged.
 - The first moments of a clip may briefly show the reference images as a grid.
 - Resolution is 480p or 1080p (no 720p or 4K).
 ### Also on SandBase
-Kling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`, `kwaivgi/kling-video/v4.5-preview/draft-to-video`.
+Kling 4.5 Preview: [`kwaivgi/kling-video/v4.5-preview/text-to-video`](text-to-video.md), [`kwaivgi/kling-video/v4.5-preview/image-to-video`](image-to-video.md), [`kwaivgi/kling-video/v4.5-preview/draft-to-video`](draft-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v4.5-preview/reference-to-video.json`](../../../../../catalog/models/kwaivgi/kling-video/v4.5-preview/reference-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/reference-to-video

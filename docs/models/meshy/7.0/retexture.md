@@ -133,7 +133,7 @@ Failed runs are not charged.
 - Name materials and finish, e.g. "weathered bronze with green patina".
 - Provide either `text_style_prompt` or `image_style_url`.
 ### Also on SandBase
-Other retexture models: `meshy/6.0/retexture`, `meshy/6.0-lite/retexture`. Generate a model first with `meshy/7.1/text-to-3d` or `meshy/7.1/image-to-3d`.
+Other retexture models: [`meshy/6.0/retexture`](../6.0/retexture.md), [`meshy/6.0-lite/retexture`](../6.0-lite/retexture.md). Generate a model first with [`meshy/7.1/text-to-3d`](../7.1/text-to-3d.md) or [`meshy/7.1/image-to-3d`](../7.1/image-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/meshy/7.0/retexture.json`](../../../../catalog/models/meshy/7.0/retexture.json) · Store page: https://www.sandbase.ai/model/meshy/7.0/retexture

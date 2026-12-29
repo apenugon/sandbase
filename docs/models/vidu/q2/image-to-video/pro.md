@@ -143,7 +143,7 @@ Failed runs are not charged.
 ### Prompting
 - Describe the motion and camera in one or two sentences.
 ### Also on SandBase
-Related: `vidu/q2/image-to-video/turbo`, `vidu/q2/reference-to-image`, `vidu/q2/reference-to-video/pro`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.
+Related: [`vidu/q2/image-to-video/turbo`](turbo.md), [`vidu/q2/reference-to-image`](../reference-to-image.md), [`vidu/q2/reference-to-video/pro`](../reference-to-video/pro.md), [`vidu/q4/image-to-video`](../../q4/image-to-video.md), [`vidu/q3/text-to-video`](../../q3/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/vidu/q2/image-to-video/pro.json`](../../../../../catalog/models/vidu/q2/image-to-video/pro.json) · Store page: https://www.sandbase.ai/model/vidu/q2/image-to-video/pro

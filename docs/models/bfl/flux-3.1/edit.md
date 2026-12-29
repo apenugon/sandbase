@@ -170,7 +170,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other FLUX 3.1 endpoints: `bfl/flux-3.1/text-to-image`, `bfl/flux-3.1/fast/text-to-image`, `bfl/flux-3.1/fast/edit`. Previous generation: `bfl/flux-3/text-to-image`, `bfl/flux-3/edit`.
+Other FLUX 3.1 endpoints: [`bfl/flux-3.1/text-to-image`](text-to-image.md), [`bfl/flux-3.1/fast/text-to-image`](fast/text-to-image.md), [`bfl/flux-3.1/fast/edit`](fast/edit.md). Previous generation: [`bfl/flux-3/text-to-image`](../flux-3/text-to-image.md), [`bfl/flux-3/edit`](../flux-3/edit.md).
 
 ---
 Machine-readable: [`catalog/models/bfl/flux-3.1/edit.json`](../../../../catalog/models/bfl/flux-3.1/edit.json) · Store page: https://www.sandbase.ai/model/bfl/flux-3.1/edit

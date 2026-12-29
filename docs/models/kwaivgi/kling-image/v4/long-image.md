@@ -140,7 +140,7 @@ Failed runs are not charged.
 ### Prompting
 - For ecommerce, list only real product facts; the model builds the key visual, selling points and usage scenes.
 ### Also on SandBase
-Other Kling Image V4 endpoints: `kwaivgi/kling-image/v4`, `kwaivgi/kling-image/v4/edit`, `kwaivgi/kling-image/v4/long-image`.
+Other Kling Image V4 endpoints: [`kwaivgi/kling-image/v4`](../v4.md), [`kwaivgi/kling-image/v4/edit`](edit.md), `kwaivgi/kling-image/v4/long-image`.
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-image/v4/long-image.json`](../../../../../catalog/models/kwaivgi/kling-image/v4/long-image.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-image/v4/long-image

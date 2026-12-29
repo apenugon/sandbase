@@ -140,7 +140,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other InfiniteTalk endpoints: `meigen/infinitetalk/image-to-video`, `meigen/infinitetalk/text-to-video`.
+Other InfiniteTalk endpoints: [`meigen/infinitetalk/image-to-video`](image-to-video.md), [`meigen/infinitetalk/text-to-video`](text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/meigen/infinitetalk/video-to-video.json`](../../../../catalog/models/meigen/infinitetalk/video-to-video.json) · Store page: https://www.sandbase.ai/model/meigen/infinitetalk/video-to-video

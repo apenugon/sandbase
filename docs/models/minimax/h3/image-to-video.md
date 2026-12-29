@@ -146,7 +146,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other MiniMax H3 endpoints: `minimax/h3/text-to-video`, `minimax/h3/reference-to-video`, `minimax/h3-max/image-to-video` (faster, cheaper).
+Other MiniMax H3 endpoints: [`minimax/h3/text-to-video`](text-to-video.md), [`minimax/h3/reference-to-video`](reference-to-video.md), [`minimax/h3-max/image-to-video`](../h3-max/image-to-video.md) (faster, cheaper).
 
 ---
 Machine-readable: [`catalog/models/minimax/h3/image-to-video.json`](../../../../catalog/models/minimax/h3/image-to-video.json) · Store page: https://www.sandbase.ai/model/minimax/h3/image-to-video

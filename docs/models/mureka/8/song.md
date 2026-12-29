@@ -149,7 +149,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/9.5/song`, `mureka/9/song`.
+Related: [`mureka/9.5/song`](../9.5/song.md), [`mureka/9/song`](../9/song.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/8/song.json`](../../../../catalog/models/mureka/8/song.json) · Store page: https://www.sandbase.ai/model/mureka/8/song

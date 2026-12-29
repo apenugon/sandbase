@@ -128,7 +128,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/9.5/song`.
+Related: [`mureka/9.5/song`](../9.5/song.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/voice/clone.json`](../../../../catalog/models/mureka/voice/clone.json) · Store page: https://www.sandbase.ai/model/mureka/voice/clone

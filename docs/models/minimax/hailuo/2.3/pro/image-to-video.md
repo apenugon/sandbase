@@ -128,7 +128,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Hailuo 2.3 endpoints: `minimax/hailuo/2.3/pro/text-to-video`, `minimax/hailuo/2.3/standard/text-to-video`, `minimax/hailuo/2.3/standard/image-to-video`, `minimax/hailuo/2.3-fast/pro/image-to-video`, `minimax/hailuo/2.3-fast/standard/image-to-video`, `minimax/h3/text-to-video` (newer, with audio).
+Other Hailuo 2.3 endpoints: [`minimax/hailuo/2.3/pro/text-to-video`](text-to-video.md), [`minimax/hailuo/2.3/standard/text-to-video`](../standard/text-to-video.md), [`minimax/hailuo/2.3/standard/image-to-video`](../standard/image-to-video.md), [`minimax/hailuo/2.3-fast/pro/image-to-video`](../../2.3-fast/pro/image-to-video.md), [`minimax/hailuo/2.3-fast/standard/image-to-video`](../../2.3-fast/standard/image-to-video.md), [`minimax/h3/text-to-video`](../../../h3/text-to-video.md) (newer, with audio).
 
 ---
 Machine-readable: [`catalog/models/minimax/hailuo/2.3/pro/image-to-video.json`](../../../../../../catalog/models/minimax/hailuo/2.3/pro/image-to-video.json) · Store page: https://www.sandbase.ai/model/minimax/hailuo/2.3/pro/image-to-video

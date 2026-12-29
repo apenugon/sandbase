@@ -132,7 +132,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Wan 2.7 image endpoints: `alibaba/wan/2.7/text-to-image`, `alibaba/wan/2.7/image-to-image`, `alibaba/wan/2.7/pro/text-to-image`.
+Other Wan 2.7 image endpoints: [`alibaba/wan/2.7/text-to-image`](../text-to-image.md), [`alibaba/wan/2.7/image-to-image`](../image-to-image.md), [`alibaba/wan/2.7/pro/text-to-image`](text-to-image.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/wan/2.7/pro/image-to-image.json`](../../../../../../catalog/models/alibaba/wan/2.7/pro/image-to-image.json) · Store page: https://www.sandbase.ai/model/alibaba/wan/2.7/pro/image-to-image

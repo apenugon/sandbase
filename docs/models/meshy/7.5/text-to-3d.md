@@ -174,7 +174,7 @@ Low-poly model (`add_low_poly`) adds $0.40; if it cannot be made the task still 
 
 ### Also on SandBase
 
-Other Meshy 7.5 endpoints: `meshy/7.5/image-to-3d`, `meshy/7.5/multi-image-to-3d`.
+Other Meshy 7.5 endpoints: [`meshy/7.5/image-to-3d`](image-to-3d.md), [`meshy/7.5/multi-image-to-3d`](multi-image-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/meshy/7.5/text-to-3d.json`](../../../../catalog/models/meshy/7.5/text-to-3d.json) · Store page: https://www.sandbase.ai/model/meshy/7.5/text-to-3d

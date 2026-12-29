@@ -145,7 +145,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `microsoft/vibevoice/7b`, `microsoft/vibevoice/0.5b`.
+Related: [`microsoft/vibevoice/7b`](vibevoice/7b.md), [`microsoft/vibevoice/0.5b`](vibevoice/0.5b.md).
 
 ---
 Machine-readable: [`catalog/models/microsoft/vibevoice.json`](../../../catalog/models/microsoft/vibevoice.json) · Store page: https://www.sandbase.ai/model/microsoft/vibevoice

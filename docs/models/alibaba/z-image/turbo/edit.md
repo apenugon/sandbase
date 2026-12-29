@@ -134,7 +134,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `alibaba/z-image/base`, `z-image/turbo`.
+Related: [`alibaba/z-image/base`](../base.md), [`z-image/turbo`](../../../z-image/turbo.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/z-image/turbo/edit.json`](../../../../../catalog/models/alibaba/z-image/turbo/edit.json) · Store page: https://www.sandbase.ai/model/alibaba/z-image/turbo/edit

@@ -126,7 +126,7 @@ $0.24 per request with default settings. Price by option (other settings at defa
 | resolution = 1024 | $0.24 |
 Failed runs are not charged.
 ### Also on SandBase
-Other trellis 3D endpoints: `trellis/trellis`, `trellis/trellis-2`, `trellis/trellis/multi`.
+Other trellis 3D endpoints: [`trellis/trellis`](../trellis.md), [`trellis/trellis-2`](../trellis-2.md), [`trellis/trellis/multi`](../trellis/multi.md).
 
 ---
 Machine-readable: [`catalog/models/trellis/trellis-2/retexture.json`](../../../../catalog/models/trellis/trellis-2/retexture.json) · Store page: https://www.sandbase.ai/model/trellis/trellis-2/retexture

@@ -148,7 +148,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `elevenlabs/v3`.
+Related: [`elevenlabs/v3`](v3.md).
 
 ---
 Machine-readable: [`catalog/models/elevenlabs/text-to-dialogue.json`](../../../catalog/models/elevenlabs/text-to-dialogue.json) · Store page: https://www.sandbase.ai/model/elevenlabs/text-to-dialogue

@@ -132,7 +132,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.
+Related: [`sandbase-ai/kokoro-tts`](../kokoro-tts.md), [`sandbase-ai/kokoro-tts/british-english`](british-english.md), [`sandbase-ai/kokoro-tts/brazilian-portuguese`](brazilian-portuguese.md), [`sandbase-ai/kokoro-tts/french`](french.md).
 
 ---
 Machine-readable: [`catalog/models/sandbase-ai/kokoro-tts/spanish.json`](../../../../catalog/models/sandbase-ai/kokoro-tts/spanish.json) · Store page: https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/spanish

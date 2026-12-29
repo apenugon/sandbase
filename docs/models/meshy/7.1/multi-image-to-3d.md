@@ -187,7 +187,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Meshy 7.1 endpoints: `meshy/7.1/text-to-3d`, `meshy/7.1/image-to-3d`.
+Other Meshy 7.1 endpoints: [`meshy/7.1/text-to-3d`](text-to-3d.md), [`meshy/7.1/image-to-3d`](image-to-3d.md).
 
 ---
 Machine-readable: [`catalog/models/meshy/7.1/multi-image-to-3d.json`](../../../../catalog/models/meshy/7.1/multi-image-to-3d.json) · Store page: https://www.sandbase.ai/model/meshy/7.1/multi-image-to-3d

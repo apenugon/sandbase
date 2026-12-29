@@ -152,7 +152,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Vidu Q3 endpoints: `vidu/q3/text-to-video`, `vidu/q3/reference-to-video/mix`, `vidu/q3/text-to-video/turbo`, `vidu/q3/image-to-video/turbo`.
+Other Vidu Q3 endpoints: [`vidu/q3/text-to-video`](text-to-video.md), [`vidu/q3/reference-to-video/mix`](reference-to-video/mix.md), [`vidu/q3/text-to-video/turbo`](text-to-video/turbo.md), [`vidu/q3/image-to-video/turbo`](image-to-video/turbo.md).
 
 ---
 Machine-readable: [`catalog/models/vidu/q3/image-to-video.json`](../../../../catalog/models/vidu/q3/image-to-video.json) · Store page: https://www.sandbase.ai/model/vidu/q3/image-to-video

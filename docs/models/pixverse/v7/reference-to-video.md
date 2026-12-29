@@ -141,7 +141,7 @@ Reference images, reference audio and generated audio add no charge. Failed runs
 
 ### Also on SandBase
 
-Related: `pixverse/v7/image-to-video`, `pixverse/v7/text-to-video`.
+Related: [`pixverse/v7/image-to-video`](image-to-video.md), [`pixverse/v7/text-to-video`](text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/v7/reference-to-video.json`](../../../../catalog/models/pixverse/v7/reference-to-video.json) · Store page: https://www.sandbase.ai/model/pixverse/v7/reference-to-video

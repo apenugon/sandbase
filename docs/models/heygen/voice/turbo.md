@@ -138,7 +138,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `heygen/voice`, `heygen/avatar6/image-to-video`.
+Related: [`heygen/voice`](../voice.md), [`heygen/avatar6/image-to-video`](../avatar6/image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/heygen/voice/turbo.json`](../../../../catalog/models/heygen/voice/turbo.json) · Store page: https://www.sandbase.ai/model/heygen/voice/turbo

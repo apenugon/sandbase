@@ -138,7 +138,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `bytedance/upscaler/video` (per-second pricing), `bytedance/seedvr/upscale/image`.
+Related: [`bytedance/upscaler/video`](../../upscaler/video.md) (per-second pricing), [`bytedance/seedvr/upscale/image`](image.md).
 
 ---
 Machine-readable: [`catalog/models/bytedance/seedvr/upscale/video.json`](../../../../../catalog/models/bytedance/seedvr/upscale/video.json) · Store page: https://www.sandbase.ai/model/bytedance/seedvr/upscale/video

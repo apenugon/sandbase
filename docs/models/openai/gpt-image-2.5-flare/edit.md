@@ -163,7 +163,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other GPT Image endpoints: `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.5-sunburst/edit`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2`, `openai/gpt-image-2/edit`.
+Other GPT Image endpoints: [`openai/gpt-image-2.5-sunburst`](../gpt-image-2.5-sunburst.md), [`openai/gpt-image-2.5-sunburst/edit`](../gpt-image-2.5-sunburst/edit.md), [`openai/gpt-image-2.5-flare`](../gpt-image-2.5-flare.md), [`openai/gpt-image-2`](../gpt-image-2.md), [`openai/gpt-image-2/edit`](../gpt-image-2/edit.md).
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-image-2.5-flare/edit.json`](../../../../catalog/models/openai/gpt-image-2.5-flare/edit.json) · Store page: https://www.sandbase.ai/model/openai/gpt-image-2.5-flare/edit

@@ -131,7 +131,7 @@ Failed runs are not charged.
 - Add `lyrics` and `music_style` to steer scenes toward the song.
 - Turn on `lip_sync` with a character `image` for performance-style videos.
 ### Also on SandBase
-Related: `pixverse/lipsync`, `pixverse/v6`.
+Related: [`pixverse/lipsync`](lipsync.md), `pixverse/v6`.
 
 ---
 Machine-readable: [`catalog/models/pixverse/music-video.json`](../../../catalog/models/pixverse/music-video.json) · Store page: https://www.sandbase.ai/model/pixverse/music-video

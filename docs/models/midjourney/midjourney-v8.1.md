@@ -143,12 +143,12 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-- `midjourney/midjourney-v8.1/variation`: Midjourney V8.1 Variation
-- `midjourney/midjourney-v8.1/remix`: Midjourney V8.1 Remix
-- `midjourney/midjourney-v8.1/edit`: Midjourney V8.1 Canvas Edit
-- `midjourney/midjourney-v8.1/retexture`: Midjourney V8.1 Retexture
-- `midjourney/midjourney-v8.1/upload-paint`: Midjourney V8.1 Upload Paint
-- `midjourney/midjourney-v8.1/remove-bg`: Midjourney V8.1 Remove Background
+- [`midjourney/midjourney-v8.1/variation`](midjourney-v8.1/variation.md): Midjourney V8.1 Variation
+- [`midjourney/midjourney-v8.1/remix`](midjourney-v8.1/remix.md): Midjourney V8.1 Remix
+- [`midjourney/midjourney-v8.1/edit`](midjourney-v8.1/edit.md): Midjourney V8.1 Canvas Edit
+- [`midjourney/midjourney-v8.1/retexture`](midjourney-v8.1/retexture.md): Midjourney V8.1 Retexture
+- [`midjourney/midjourney-v8.1/upload-paint`](midjourney-v8.1/upload-paint.md): Midjourney V8.1 Upload Paint
+- [`midjourney/midjourney-v8.1/remove-bg`](midjourney-v8.1/remove-bg.md): Midjourney V8.1 Remove Background
 
 ---
 Machine-readable: [`catalog/models/midjourney/midjourney-v8.1.json`](../../../catalog/models/midjourney/midjourney-v8.1.json) · Store page: https://www.sandbase.ai/model/midjourney/midjourney-v8.1

@@ -129,7 +129,7 @@ Cleanup and range settings and the output format add no charge. Failed runs are 
 
 ### Also on SandBase
 
-Related: `topaz/upscale/video`.
+Related: [`topaz/upscale/video`](../upscale/video.md).
 
 ---
 Machine-readable: [`catalog/models/topaz/bit-depth/video.json`](../../../../catalog/models/topaz/bit-depth/video.json) · Store page: https://www.sandbase.ai/model/topaz/bit-depth/video

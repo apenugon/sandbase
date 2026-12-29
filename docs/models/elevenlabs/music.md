@@ -136,7 +136,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other ElevenLabs Music versions: `elevenlabs/music/2`, `elevenlabs/music/2.5`.
+Other ElevenLabs Music versions: [`elevenlabs/music/2`](music/2.md), [`elevenlabs/music/2.5`](music/2.5.md).
 
 ---
 Machine-readable: [`catalog/models/elevenlabs/music.json`](../../../catalog/models/elevenlabs/music.json) · Store page: https://www.sandbase.ai/model/elevenlabs/music

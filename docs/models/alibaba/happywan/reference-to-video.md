@@ -165,7 +165,7 @@ With `duration: "auto"` the run is pre-authorized at 45 seconds, then settled on
 
 ### Also on SandBase
 
-Other HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/text-to-video`, `alibaba/happywan/image-to-video`, `alibaba/happywan/video-edit`, `alibaba/happywan/video-extend`.
+Other HappyWan endpoints: [`alibaba/happywan/video`](video.md) (all modes in one schema), [`alibaba/happywan/text-to-video`](text-to-video.md), [`alibaba/happywan/image-to-video`](image-to-video.md), [`alibaba/happywan/video-edit`](video-edit.md), [`alibaba/happywan/video-extend`](video-extend.md).
 
 ---
 Machine-readable: [`catalog/models/alibaba/happywan/reference-to-video.json`](../../../../catalog/models/alibaba/happywan/reference-to-video.json) · Store page: https://www.sandbase.ai/model/alibaba/happywan/reference-to-video

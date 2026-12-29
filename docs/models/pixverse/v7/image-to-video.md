@@ -138,7 +138,7 @@ Generated audio is included at no extra charge. Failed runs are not charged.
 ### Prompting
 - Describe the motion and camera in one or two sentences.
 ### Also on SandBase
-Related: `pixverse/v7/text-to-video`, `pixverse/v6/max/image-to-video`, `pixverse/v6/image-to-video`.
+Related: [`pixverse/v7/text-to-video`](text-to-video.md), [`pixverse/v6/max/image-to-video`](../v6/max/image-to-video.md), [`pixverse/v6/image-to-video`](../v6/image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/v7/image-to-video.json`](../../../../catalog/models/pixverse/v7/image-to-video.json) · Store page: https://www.sandbase.ai/model/pixverse/v7/image-to-video

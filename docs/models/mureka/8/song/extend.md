@@ -140,7 +140,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/song/edit`.
+Related: [`mureka/song/edit`](../../song/edit.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/8/song/extend.json`](../../../../../catalog/models/mureka/8/song/extend.json) · Store page: https://www.sandbase.ai/model/mureka/8/song/extend

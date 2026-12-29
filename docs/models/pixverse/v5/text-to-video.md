@@ -134,7 +134,7 @@ Failed runs are not charged.
 ### Prompting
 - Describe subject, action, setting and camera in one or two sentences.
 ### Also on SandBase
-Related: `pixverse/v5/effects`, `pixverse/v5/image-to-video`, `pixverse/v5/transition`, `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.
+Related: [`pixverse/v5/effects`](effects.md), [`pixverse/v5/image-to-video`](image-to-video.md), [`pixverse/v5/transition`](transition.md), [`pixverse/v6/image-to-video`](../v6/image-to-video.md), [`pixverse/v6/text-to-video`](../v6/text-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/pixverse/v5/text-to-video.json`](../../../../catalog/models/pixverse/v5/text-to-video.json) · Store page: https://www.sandbase.ai/model/pixverse/v5/text-to-video

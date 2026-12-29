@@ -144,7 +144,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other FLUX 3 endpoints: `bfl/flux-3/text-to-image`, `bfl/flux-3/text-to-video`, `bfl/flux-3/image-to-video`.
+Other FLUX 3 endpoints: [`bfl/flux-3/text-to-image`](text-to-image.md), [`bfl/flux-3/text-to-video`](text-to-video.md), [`bfl/flux-3/image-to-video`](image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/bfl/flux-3/edit.json`](../../../../catalog/models/bfl/flux-3/edit.json) · Store page: https://www.sandbase.ai/model/bfl/flux-3/edit

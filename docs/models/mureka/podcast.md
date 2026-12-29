@@ -143,7 +143,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `mureka/speech`.
+Related: [`mureka/speech`](speech.md).
 
 ---
 Machine-readable: [`catalog/models/mureka/podcast.json`](../../../catalog/models/mureka/podcast.json) · Store page: https://www.sandbase.ai/model/mureka/podcast

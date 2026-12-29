@@ -137,7 +137,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `bytedance/seed-audio/1.5/text-to-audio`, `bytedance/seed-audio/1.5/video-dubbing`, `bytedance/seed-audio/1.5/stem-separation`, `bytedance/seed-audio/1.0`, `bytedance/seed-tts/3.0`.
+Related: [`bytedance/seed-audio/1.5/text-to-audio`](text-to-audio.md), [`bytedance/seed-audio/1.5/video-dubbing`](video-dubbing.md), [`bytedance/seed-audio/1.5/stem-separation`](stem-separation.md), [`bytedance/seed-audio/1.0`](../1.0.md), [`bytedance/seed-tts/3.0`](../../seed-tts/3.0.md).
 
 ---
 Machine-readable: [`catalog/models/bytedance/seed-audio/1.5/video-translation.json`](../../../../../catalog/models/bytedance/seed-audio/1.5/video-translation.json) · Store page: https://www.sandbase.ai/model/bytedance/seed-audio/1.5/video-translation

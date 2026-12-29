@@ -116,7 +116,7 @@ Hi3D Texture by Hitem3D adds textures to an untextured GLB model using a referen
 $0.20 per request.
 Failed runs are not charged.
 ### Also on SandBase
-Other Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multi-view-to-3d`, `hitem3d/hi3d/multicolor`, `hitem3d/hi3d/split`.
+Other Hitem3D 3D endpoints: [`hitem3d/hi3d/image-to-3d`](image-to-3d.md), [`hitem3d/hi3d/multi-view-to-3d`](multi-view-to-3d.md), [`hitem3d/hi3d/multicolor`](multicolor.md), [`hitem3d/hi3d/split`](split.md).
 
 ---
 Machine-readable: [`catalog/models/hitem3d/hi3d/texture.json`](../../../../catalog/models/hitem3d/hi3d/texture.json) · Store page: https://www.sandbase.ai/model/hitem3d/hi3d/texture

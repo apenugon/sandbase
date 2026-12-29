@@ -128,7 +128,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `stability-ai/stable-audio/3/medium/text-to-audio`.
+Related: [`stability-ai/stable-audio/3/medium/text-to-audio`](../../medium/text-to-audio.md).
 
 ---
 Machine-readable: [`catalog/models/stability-ai/stable-audio/3/small/music/text-to-audio.json`](../../../../../../../catalog/models/stability-ai/stable-audio/3/small/music/text-to-audio.json) · Store page: https://www.sandbase.ai/model/stability-ai/stable-audio/3/small/music/text-to-audio

@@ -137,7 +137,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `stability-ai/stable-audio/2.5/audio-to-audio`, `stability-ai/stable-audio/2.5/text-to-audio`, `stability-ai/stable-audio/3/medium/audio-inpainting`.
+Related: [`stability-ai/stable-audio/2.5/audio-to-audio`](audio-to-audio.md), [`stability-ai/stable-audio/2.5/text-to-audio`](text-to-audio.md), [`stability-ai/stable-audio/3/medium/audio-inpainting`](../3/medium/audio-inpainting.md).
 
 ---
 Machine-readable: [`catalog/models/stability-ai/stable-audio/2.5/inpaint.json`](../../../../../catalog/models/stability-ai/stable-audio/2.5/inpaint.json) · Store page: https://www.sandbase.ai/model/stability-ai/stable-audio/2.5/inpaint

@@ -172,7 +172,7 @@ Thinking runs on every request. One measured 1K text-to-image used 22 input, 305
 
 ### Also on SandBase
 
-Native protocol: `google/gemini-3.1-flash-image` (Nano Banana 2), `google/gemini-nano-banana-2.1` (Nano Banana 2.1). Per-image `/v1/run` endpoints: `google/nano-banana-pro`, `google/nano-banana-pro/edit`.
+Native protocol: [`google/gemini-3.1-flash-image`](gemini-3.1-flash-image.md) (Nano Banana 2), [`google/gemini-nano-banana-2.1`](gemini-nano-banana-2.1.md) (Nano Banana 2.1). Per-image `/v1/run` endpoints: [`google/nano-banana-pro`](nano-banana-pro.md), [`google/nano-banana-pro/edit`](nano-banana-pro/edit.md).
 
 ---
 Machine-readable: [`catalog/models/google/gemini-3-pro-image.json`](../../../catalog/models/google/gemini-3-pro-image.json) · Store page: https://www.sandbase.ai/model/google/gemini-3-pro-image

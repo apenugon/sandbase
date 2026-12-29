@@ -154,7 +154,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `luma/ray/3.2/image-to-video`.
+Related: [`luma/ray/3.2/image-to-video`](image-to-video.md).
 
 ---
 Machine-readable: [`catalog/models/luma/ray/3.2/text-to-video.json`](../../../../../catalog/models/luma/ray/3.2/text-to-video.json) · Store page: https://www.sandbase.ai/model/luma/ray/3.2/text-to-video

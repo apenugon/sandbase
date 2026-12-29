@@ -113,7 +113,7 @@ Billing is per second of video: $0.041 at 720p, $0.0819 at 1080p, $0.1638 at 4K.
 | 10s video | $0.41 | $0.819 | $1.638 |
 | 15s video | $0.615 | $1.2285 | $2.457 |
 ### Also on SandBase
-Other Gemini Omni Flash 1.2 endpoints: `google/gemini-omni-flash/1.2/text-to-video`, `google/gemini-omni-flash/1.2/image-to-video`, `google/gemini-omni-flash/1.2/reference-to-video`, `google/gemini-omni-flash/1.2/edit`.
+Other Gemini Omni Flash 1.2 endpoints: [`google/gemini-omni-flash/1.2/text-to-video`](text-to-video.md), [`google/gemini-omni-flash/1.2/image-to-video`](image-to-video.md), [`google/gemini-omni-flash/1.2/reference-to-video`](reference-to-video.md), [`google/gemini-omni-flash/1.2/edit`](edit.md).
 
 ---
 Machine-readable: [`catalog/models/google/gemini-omni-flash/1.2/upscale.json`](../../../../../catalog/models/google/gemini-omni-flash/1.2/upscale.json) · Store page: https://www.sandbase.ai/model/google/gemini-omni-flash/1.2/upscale

@@ -138,7 +138,7 @@ Failed runs are not charged.
 ### Limits
 - Mesh input must be GLB and under 100 MB.
 ### Also on SandBase
-- `bytedance/seed3d/3.0/image-to-3d`: generate the mesh from images first.
+- [`bytedance/seed3d/3.0/image-to-3d`](image-to-3d.md): generate the mesh from images first.
 
 ---
 Machine-readable: [`catalog/models/bytedance/seed3d/3.0/texture.json`](../../../../../catalog/models/bytedance/seed3d/3.0/texture.json) · Store page: https://www.sandbase.ai/model/bytedance/seed3d/3.0/texture

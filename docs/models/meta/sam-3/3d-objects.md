@@ -133,7 +133,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `meta/sam-3/image`.
+Related: [`meta/sam-3/image`](image.md).
 
 ---
 Machine-readable: [`catalog/models/meta/sam-3/3d-objects.json`](../../../../catalog/models/meta/sam-3/3d-objects.json) · Store page: https://www.sandbase.ai/model/meta/sam-3/3d-objects

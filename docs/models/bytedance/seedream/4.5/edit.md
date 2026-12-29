@@ -138,7 +138,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Other Seedream endpoints: `bytedance/seedream/5.0/pro`, `bytedance/seedream/5.0/pro/edit`, `bytedance/seedream/5.0/lite`, `bytedance/seedream/5.0/lite/edit`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5`.
+Other Seedream endpoints: [`bytedance/seedream/5.0/pro`](../5.0/pro.md), [`bytedance/seedream/5.0/pro/edit`](../5.0/pro/edit.md), [`bytedance/seedream/5.0/lite`](../5.0/lite.md), [`bytedance/seedream/5.0/lite/edit`](../5.0/lite/edit.md), [`bytedance/seedream/5.0/flash`](../5.0/flash.md), [`bytedance/seedream/5.0/flash/edit`](../5.0/flash/edit.md), [`bytedance/seedream/4.5`](../4.5.md).
 
 ---
 Machine-readable: [`catalog/models/bytedance/seedream/4.5/edit.json`](../../../../../catalog/models/bytedance/seedream/4.5/edit.json) · Store page: https://www.sandbase.ai/model/bytedance/seedream/4.5/edit

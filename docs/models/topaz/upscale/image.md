@@ -164,7 +164,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `clarity-ai/clarity-upscaler`, `bytedance/seedvr/upscale/image`.
+Related: [`clarity-ai/clarity-upscaler`](../../clarity-ai/clarity-upscaler.md), [`bytedance/seedvr/upscale/image`](../../bytedance/seedvr/upscale/image.md).
 
 ---
 Machine-readable: [`catalog/models/topaz/upscale/image.json`](../../../../catalog/models/topaz/upscale/image.json) · Store page: https://www.sandbase.ai/model/topaz/upscale/image

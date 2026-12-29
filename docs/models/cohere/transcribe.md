@@ -128,7 +128,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `openai/wizper`, `elevenlabs/scribe-v2`.
+Related: [`openai/wizper`](../openai/wizper.md), [`elevenlabs/scribe-v2`](../elevenlabs/scribe-v2.md).
 
 ---
 Machine-readable: [`catalog/models/cohere/transcribe.json`](../../../catalog/models/cohere/transcribe.json) · Store page: https://www.sandbase.ai/model/cohere/transcribe

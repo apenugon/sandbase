@@ -140,7 +140,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `meta/sam-audio/span-separate`, `meta/sam-audio/visual-separate`.
+Related: [`meta/sam-audio/span-separate`](span-separate.md), [`meta/sam-audio/visual-separate`](visual-separate.md).
 
 ---
 Machine-readable: [`catalog/models/meta/sam-audio/separate.json`](../../../../catalog/models/meta/sam-audio/separate.json) · Store page: https://www.sandbase.ai/model/meta/sam-audio/separate
