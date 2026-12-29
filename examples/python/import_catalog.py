@@ -501,7 +501,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples
   python3 examples/python/import_catalog.py --search "free API" --limit 5
-  python3 examples/python/import_catalog.py --search 网页搜索
+  python3 examples/python/import_catalog.py --search 网页搜索 --json
   python3 examples/python/import_catalog.py --show exa/search --json""",
     )
     ap.add_argument("--type", help="catalog type or multimodal for image, video and audio models")
@@ -513,7 +513,7 @@ def main():
     ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
-    output.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
+    output.add_argument("--json", action="store_true", help="print matching summaries as JSON, or the full record including input_schema with --show")
     ap.add_argument("--limit", type=int, help="maximum rows to display (default 20, shared links use their limit or 15)")
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     # Keep pasted values out of argparse errors and require explicit network opt-in.
@@ -565,6 +565,10 @@ def main():
                 ap.error(error)
             options[key] = text
             pos = match.end()
+        if "json" in options:
+            if a.tool_name or a.show is not None:
+                ap.error("Use a JSON search separately from --show and --tool-name.")
+            a.json = True
         query = options.get("query", "")
         kind, vendor, limit = options.get("type"), options.get("vendor"), options.get("limit")
         if not query and not vendor and not kind:
@@ -611,8 +615,8 @@ def main():
             ap.error("Use a GitHub model page, CLI pricing link or single-model estimate. For comparisons use estimate_text.py.")
     if a.tool_name and not a.show:
         ap.error("--tool-name requires --show, e.g. --show bing/reverse-image --tool-name")
-    if a.json and not a.show:
-        ap.error("--json requires --show, e.g. --show exa/search --json")
+    if a.json and not (a.show or a.search or a.type or a.free_only or a.price_sort):
+        ap.error('--json requires --show or a search filter, e.g. --search "web search" --json')
     if a.limit is None:
         a.limit = 20
     if a.limit < 1:
@@ -960,6 +964,19 @@ def main():
                     " After signing in, check free_api_quota.remaining with sandbase balance --json.")
         scope = "Free index" if subset else "Catalog"
         print(f"No matches. {tip} {scope} types: {types or 'none'}", file=sys.stderr)
+    if a.json:
+        # Keep the snapshot date and pre-limit match count alongside the displayed results.
+        models = []
+        for row in rows[:a.limit]:
+            model = {key: row[key] for key in ("name", "display_name", "type", "vendor") if key in row}
+            if is_upcoming(row):
+                model["status"] = "coming_soon"
+            else:
+                model["price"] = comparable_price(row)
+            models.append(model)
+        print(json.dumps({"generated_at": index["generated_at"], "matched": len(rows),
+                          "count": len(models), "models": models}, indent=2, ensure_ascii=False))
+        return
     label = "free IDs" if subset else "capabilities"
     print(f"{len(rows)} of {index['count']} {label} (catalog {index['generated_at']})")
     for r in rows[: a.limit]:
