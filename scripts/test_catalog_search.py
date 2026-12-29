@@ -604,7 +604,7 @@ class CatalogSearchTest(unittest.TestCase):
         mesh.update(type="image", name="tencent/hunyuan-3d/demo", tags=["multiview-to-3d"])
         motion.update(type="image", name="demo/motion", description="multiview-to-3d", tags=["text-to-3d", "character-animation"])
         path.write_text(json.dumps(data))
-        for term in ("混元 3D", "3D建模", "3D modeling", "多图转3D", "Hunyuan3D 3D建模"):
+        for term in ("混元 3D", "3D建模", "3D modeling", "多图转3D", "Hunyuan3D 3D建模", "混元3D建模", "腾讯混元 3D 建模", "Hunyuan 3D modeling"):
             page = json.loads(self.invoke("--search", term, "--json").stdout)
             self.assertEqual([row["name"] for row in page["models"]], [mesh["name"]], term)
 
