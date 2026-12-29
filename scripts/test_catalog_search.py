@@ -285,12 +285,24 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(self.invoke("--search", "sandbase search " + invalid).returncode, 2)
         self.assertEqual(self.invoke("--search", command.replace("exa -l", "exa;echo -l")).returncode, 2)
 
+    def test_readme_search_commands(self):
+        for launcher in ("python3", "py -3"):
+            cmd = f'{launcher} examples/python/import_catalog.py --search "web search exa" --limit 3'
+            for args in ("--search 免费模型", "--free-only"):
+                free = self.invoke("--search", f"{launcher} examples/python/import_catalog.py {args}")
+                self.assertEqual(free.stdout, self.invoke("--free-only").stdout)
+            expected = self.invoke("--search", "web search exa", "--limit", "3")
+            self.assertEqual(self.invoke("--search", cmd).stdout, expected.stdout)
+            for suffix in (" --remote", " && echo secret", " --limit 4"):
+                self.assertEqual(self.invoke("--search", cmd + suffix).returncode, 2)
+
     def test_offline_command_paste(self):
         (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}))
         for launcher in ("python3", "py -3"):
             for name in ("exa/search", "sandbase_exa_search"):
                 command = f"{launcher} examples/python/import_catalog.py --show {name} --json"
                 self.assertIn("exa/search", self.invoke("--search", command).stdout)
+                self.assertIn("exa/search", self.invoke("--search", command.removesuffix(" --json")).stdout)
                 result = self.invoke("--show", command, "--json")
                 self.assertEqual(json.loads(result.stdout)["name"], "exa/search")
             for option in ("--search", "--show"):

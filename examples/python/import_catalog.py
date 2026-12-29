@@ -407,7 +407,7 @@ def inspection_query(text, parser=None):
             return inner
     offline = re.match(r"(?:python3|py -3) examples/python/import_catalog\.py(?: |$)", value)
     if offline:
-        match = re.fullmatch(r"--show (\S+) --json", value[offline.end():])
+        match = re.fullmatch(r"--show (\S+)(?: --json)?", value[offline.end():])
         if match and (valid_model_id(match[1]) or TOOL_NAME.fullmatch(match[1])):
             return match[1]
         if parser:
@@ -704,6 +704,21 @@ def main():
 
     if a.search:
         a.search = join_command_lines(a.search.strip())
+    if a.search and re.fullmatch(r"(?:python3|py -3) examples/python/import_catalog\.py --free-only", a.search):
+        a.free_only = True
+        a.search = None
+    offline = re.fullmatch(
+        r"""(?:python3|py -3) examples/python/import_catalog\.py --search (?:(["'])([^"'\r\n]+)\1|([^\s"';&|<>]+))"""
+        r"(?: --limit ([1-9][0-9]?|100))?( --json)?", a.search or "")
+    if offline:
+        keywords = (offline[2] or offline[3]).strip()
+        if not keywords or keywords.startswith("-") or "://" in keywords:
+            ap.error("Paste only the keywords or the catalog filter link.")
+        a.search = keywords
+        if offline[4] and a.limit is None:
+            a.limit = int(offline[4])
+        if offline[5]:
+            a.json = True
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]
