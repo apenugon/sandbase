@@ -188,6 +188,12 @@ TASK_ALIASES = {
     "video generation": "text-to-video",
     "generate videos": "text-to-video",
     "speech synthesis": "text-to-speech",
+    "会议转写": "speech-to-text", "会议录音转文字": "speech-to-text", "meeting transcription": "speech-to-text",
+    "音频降噪": "audio-denoising", "录音降噪": "audio-denoising", "去除背景噪音": "audio-denoising",
+    "audio denoising": "audio-denoising", "noise reduction": "audio-denoising",
+    "声音克隆": "voice-cloning", "语音克隆": "voice-cloning", "voice cloning": "voice-cloning",
+    "人声分离": "stem-separation", "音轨分离": "stem-separation", "stem separation": "stem-separation",
+    "视频配音": "dubbing", "video dubbing": "dubbing",
     "录音转文字": "speech-to-text", "录音转文本": "speech-to-text", "录音转写": "speech-to-text",
     "transcribe recording": "speech-to-text", "recording transcription": "speech-to-text",
     "audio transcription": "speech-to-text", "audio to text": "speech-to-text",
@@ -197,6 +203,8 @@ TASK_ALIASES = {
     "music generation": "text-to-music",
 }
 
+AUDIO_TASKS = {"voice-cloning", "audio-denoising", "stem-separation", "dubbing"}
+
 OUTPUT_TYPES = {"text-to-image": "image", "image-to-image": "image", "text-to-video": "video",
                 "image-to-video": "video", "remove-background": "image"}
 
@@ -204,6 +212,7 @@ TASK_TYPES = {
     **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
     **dict.fromkeys(LLM_CAPABILITIES, "llm"),
     **UPSCALE_TYPES,
+    "会议转写": "audio", "会议录音转文字": "audio", "meeting transcription": "audio",
     "录音转文字": "audio", "录音转文本": "audio", "录音转写": "audio",
     "transcribe recording": "audio", "recording transcription": "audio",
     "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
@@ -986,6 +995,12 @@ def main():
             if query in (name, title):
                 return 0
             tags = [tag.casefold() for tag in row["tags"]]
+            if name.endswith("/video-dubbing"):
+                tags.append("dubbing")
+            if name.endswith("/stem-separation"):
+                tags.append("stem-separation")
+            if any(term in AUDIO_TASKS and term not in tags for term in terms):
+                return None
             if "multiview-to-3d" in terms and "multiview-to-3d" not in tags:
                 return None
             if "3d-modeling" in terms:
