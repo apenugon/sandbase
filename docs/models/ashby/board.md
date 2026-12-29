@@ -89,7 +89,7 @@ Same call via the path form: `POST /v1/api/ashby/board` with the body above minu
 | name | type | required | description |
 |---|---|---|---|
 | `url` | string |  | A pasted board URL: https://jobs.ashbyhq.com/<board> (also /<board>/embed) or https://api.ashbyhq.com/posting-api/job-board/<board> (query strings are ignored). Exactly one of board or url. Pattern: ^https?://.  |
-| `board` | string |  | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: ^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+,…  |
+| `board` | string |  | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: `^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]\|%(?:2[067BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]\|%(?:2[67BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])))?$`.  |
 
 ## Details
 
@@ -117,7 +117,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `board` | string | No | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: ^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]/%(?:2[067BbCcDdEe]/3[0-9]/4[1-9A-Fa-f]/5[0-9AaFf]/6[1-9A-Fa-f]/7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]/%(?:2[67BbCcDdEe]/3[0-9]/4[1-9A-Fa-f]/5[0-9AaFf]/6[1-9A-Fa-f]/7[0-9Aa])))?$. |
+| `board` | string | No | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: `^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]\|%(?:2[067BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]\|%(?:2[67BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])))?$`. |
 | `url` | string | No | A pasted board URL: https://jobs.ashbyhq.com/<board> (also /<board>/embed) or https://api.ashbyhq.com/posting-api/job-board/<board> (query strings are ignored). Exactly one of board or url. Pattern: ^https?://. |
 
 ### Example response

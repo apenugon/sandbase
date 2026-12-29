@@ -1125,6 +1125,42 @@ def localize_catalog_links(markdown: str, source: str, stems: dict[str, str]) ->
     return "".join(lines)
 
 
+def format_table_patterns(markdown: str, schema: dict) -> str:
+    """Keep character classes followed by groups from becoming Markdown links."""
+    if "Pattern: ^" not in markdown:
+        return markdown
+    replacements = {}
+    for key, prop in (schema.get("properties") or {}).items():
+        if not isinstance(prop, dict):
+            continue
+        desc = prop.get("description") or ""
+        _, sep, pattern = desc.partition("Pattern: ")
+        if not sep or "](" not in pattern or "`" in pattern or not pattern.endswith("$."):
+            continue
+        literal = "Pattern: `" + md_escape(pattern[:-1]) + "`."
+        # The summary may truncate the pattern. Imported tables may use /
+        # for alternation. Only replace exact renderings of this schema field.
+        variants = {"Pattern: " + md_escape(pattern), "Pattern: " + pattern.replace("|", "/")}
+        abbreviated = short(desc, 220).partition("Pattern: ")[2]
+        if abbreviated.endswith("…"):
+            variants.add("Pattern: " + md_escape(abbreviated))
+        replacements[key] = (variants, literal)
+    if not replacements:
+        return markdown
+    lines = markdown.splitlines(keepends=True)
+    fenced = False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        elif not fenced and line.startswith("| `"):
+            key = line[3:].partition("` |")[0]
+            if key in replacements:
+                variants, literal = replacements[key]
+                for variant in variants:
+                    lines[i] = lines[i].replace(variant, literal)
+    return "".join(lines)
+
+
 def render_md(rec: dict, platform: str) -> str:
     n = rec["name"]
     p = rec["pricing"]
@@ -1271,7 +1307,7 @@ def render_md(rec: dict, platform: str) -> str:
         lines += ["## Details", "", re.sub(r"^(#{1,5}) ", r"#\1 ", body, flags=re.M), ""]
     record_path = catalog_record_path(n)
     lines += ["---", f"Machine-readable: [`{record_path}`](../../{record_path}) · Store page: {rec['page_url']}", ""]
-    return "\n".join(lines)
+    return format_table_patterns("\n".join(lines), rec.get("input_schema") or {})
 
 
 # --------------------------------------------------------------------------- openapi

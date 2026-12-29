@@ -84,7 +84,7 @@ Same call via the path form: `POST /v1/api/namecheap/auctions` with the body abo
 
 | name | type | required | description |
 |---|---|---|---|
-| `tld` | string |  | Keep only auctions on this TLD. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))?$.  |
+| `tld` | string |  | Keep only auctions on this TLD. Pattern: `^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))?$`.  |
 | `limit` | number |  | Limit.  |
 
 ## Details
@@ -113,7 +113,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `limit` | number | No | Limit. |
-| `tld` | string | No | Keep only auctions on this TLD. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))?$. |
+| `tld` | string | No | Keep only auctions on this TLD. Pattern: `^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))?$`. |
 
 ### Example response
 

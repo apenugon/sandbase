@@ -85,7 +85,7 @@ Same call via the path form: `POST /v1/api/pypi/recent-releases` with the body a
 | name | type | required | description |
 |---|---|---|---|
 | `feed` | string |  | Site-wide feed when `project` is omitted: `updates` (latest releases, default) or `packages` (newest projects).  |
-| `project` | string |  | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$.  |
+| `project` | string |  | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$`.  |
 
 ## Details
 
@@ -114,7 +114,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `feed` | string | No | Site-wide feed when `project` is omitted: `updates` (latest releases, default) or `packages` (newest projects). |
-| `project` | string | No | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$. |
+| `project` | string | No | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$`. |
 
 ### Example response
 

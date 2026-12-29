@@ -76,6 +76,18 @@ class CatalogPriceTests(unittest.TestCase):
             self.assertIn("per_million_tokens", other)
 
 
+class ParameterPatternTests(unittest.TestCase):
+    def test_table_patterns_keep_groups_and_alternation_literal(self):
+        from build_catalog import format_table_patterns
+        schema = {"properties": {"project": {"description": "Pattern: ^[a](b|c)$."}}}
+        row = "| `project` | string | Yes | Pattern: ^[a](b/c)$. |"
+        fenced = "\n```text\n" + row + "\n```"
+        expected = row.replace("^[a](b/c)$", r"`^[a](b\|c)$`")
+        result = format_table_patterns(row + fenced, schema)
+        self.assertEqual(result, expected + fenced)
+        self.assertEqual(format_table_patterns(result, schema), result)
+
+
 class ModelPathTests(unittest.TestCase):
     def test_encodes_windows_forbidden_characters_and_escape_marker(self):
         self.assertEqual(model_file_stem("deepseek/model:free"), "deepseek/model~3Afree")

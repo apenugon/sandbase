@@ -90,7 +90,7 @@ Same call via the path form: `POST /v1/api/pypi/files` with the body above minus
 |---|---|---|---|
 | `limit` | number |  | Files per page.  |
 | `cursor` | string |  | `next_cursor` from the previous page; omit for the first page.  |
-| `project` | string | yes | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$.  |
+| `project` | string | yes | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$`.  |
 
 ## Details
 
@@ -120,7 +120,7 @@ The result is returned in `outputs[0].data`.
 |---|---|---|---|
 | `cursor` | string | No | `next_cursor` from the previous page; omit for the first page. |
 | `limit` | number | No | Files per page. |
-| `project` | string | Yes | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$. |
+| `project` | string | Yes | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$`. |
 
 ### Example response
 

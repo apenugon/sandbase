@@ -91,7 +91,7 @@ Same call via the path form: `POST /v1/api/ashby/jobs` with the body above minus
 | `url` | string |  | A pasted board URL: https://jobs.ashbyhq.com/<board> (also /<board>/embed) or https://api.ashbyhq.com/posting-api/job-board/<board> (query strings such as includeCompensation=true are ignored). Exactly one of board or…  |
 | `page` | number |  | 1-based page over the (filtered) list; pass next_page back here.  |
 | `team` | string |  | Exact team name, case-insensitive (e.g. EMEA Engineering); team names come from board.  |
-| `board` | string |  | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: ^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+,…  |
+| `board` | string |  | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: `^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]\|%(?:2[067BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]\|%(?:2[67BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])))?$`.  |
 | `remote` | boolean |  | Keep only postings flagged remote (true) or not remote (false).  |
 | `keyword` | string |  | Case-insensitive substring matched against the title by this program (the API has no filter). Whitespace-only is rejected.  |
 | `location` | string |  | Case-insensitive substring matched against the primary location, every secondary location and their postal-address fragments (e.g. Canada, Remote - US).  |
@@ -126,7 +126,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `board` | string | No | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: ^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]/%(?:2[067BbCcDdEe]/3[0-9]/4[1-9A-Fa-f]/5[0-9AaFf]/6[1-9A-Fa-f]/7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]/%(?:2[67BbCcDdEe]/3[0-9]/4[1-9A-Fa-f]/5[0-9AaFf]/6[1-9A-Fa-f]/7[0-9Aa])))?$. |
+| `board` | string | No | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: `^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]\|%(?:2[067BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]\|%(?:2[67BbCcDdEe]\|3[0-9]\|4[1-9A-Fa-f]\|5[0-9AaFf]\|6[1-9A-Fa-f]\|7[0-9Aa])))?$`. |
 | `department` | string | No | Exact department name, case-insensitive (e.g. Engineering). |
 | `employment_type` | string | No | Ashby employment type, case-insensitive: FullTime, PartTime, Intern, Contract or Temporary. |
 | `keyword` | string | No | Case-insensitive substring matched against the title by this program (the API has no filter). Whitespace-only is rejected. |

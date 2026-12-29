@@ -88,7 +88,7 @@ Same call via the path form: `POST /v1/api/namecheap/marketplace-listings` with 
 
 | name | type | required | description |
 |---|---|---|---|
-| `sld` | string | yes | Second-level label, e.g. "coffee"; a full domain is accepted and reduced to its first label. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))*$.  |
+| `sld` | string | yes | Second-level label, e.g. "coffee"; a full domain is accepted and reduced to its first label. Pattern: `^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))*$`.  |
 | `limit` | number |  | Limit.  |
 | `sources` | array |  | Sources.  |
 
@@ -118,7 +118,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `limit` | number | No | Limit. |
-| `sld` | string | Yes | Second-level label, e.g. "coffee"; a full domain is accepted and reduced to its first label. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))*$. |
+| `sld` | string | Yes | Second-level label, e.g. "coffee"; a full domain is accepted and reduced to its first label. Pattern: `^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))*$`. |
 | `sources` | array<string> | No | Sources. |
 
 ### Example response

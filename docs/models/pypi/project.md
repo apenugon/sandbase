@@ -89,7 +89,7 @@ Same call via the path form: `POST /v1/api/pypi/project` with the body above min
 | name | type | required | description |
 |---|---|---|---|
 | `url` | string |  | A pasted https://pypi.org/project/{name}/ (or /pypi/{name}/json) URL; alternative to `project`.  |
-| `project` | string |  | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$.  |
+| `project` | string |  | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$`.  |
 | `include_description` | boolean |  | Also return the long description (README, often tens of KB).  |
 
 ## Details
@@ -119,7 +119,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `include_description` | boolean | No | Also return the long description (README, often tens of KB). |
-| `project` | string | No | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$. |
+| `project` | string | No | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$`. |
 | `url` | string | No | A pasted https://pypi.org/project/{name}/ (or /pypi/{name}/json) URL; alternative to `project`. |
 
 ### Example response
