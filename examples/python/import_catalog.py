@@ -37,8 +37,9 @@ def tool_name(model_id):
 API_TASKS = {
     "搜索": ["search"],
     "评论": ["comment"],
-    "视频评论": ["video comment"],
-    "评论回复": ["comment replies", "sub comments"],
+    "视频评论": ["video comment", "video sub comment"],
+    "评论回复": ["comment replies", "comment reply", "sub comment"],
+    "评论热词": ["comment keywords", "comment tokens", "comment word list", "comment word cloud"],
     "用户资料": ["user profile", "user info"],
     "用户信息": ["user profile", "user info"],
     "视频详情": ["one video", "video detail", "video info", "single video"],
@@ -796,7 +797,7 @@ def main():
             if platform_name:
                 break
     scoped_task = quota_api or bool(platform_name or vendor_slug)
-    api_tasks = [API_TASKS[word] for word in words if scoped_task and word in API_TASKS]
+    api_tasks = [word for word in words if scoped_task and word in API_TASKS]
     words = [PLATFORMS.get(word, word) for word in words if not scoped_task or word not in API_TASKS]
     # Split only known tasks so a literal ID containing "free" stays searchable.
     free_only = a.free_only or any(word.endswith(":free") for word in words)
@@ -900,8 +901,14 @@ def main():
     if api_tasks:
         # Descriptions can mention comments or followers as metrics on unrelated endpoints.
         def matches_task(row):
-            label = (row["name"].rsplit("/", 1)[-1] + " " + row.get("display_name", "")).casefold().replace("-", " ")
-            return all(any(term in label for term in alternatives) for alternatives in api_tasks)
+            endpoint = row["name"].rsplit("/", 1)[-1].casefold()
+            label = (endpoint + " " + row.get("display_name", "").casefold()).replace("-", " ")
+            if "评论" in api_tasks or "视频评论" in api_tasks:
+                # Comment analytics and permission checks do not return comment threads.
+                if (any(term in label for term in API_TASKS["评论热词"]) or
+                        re.search(r"(?:^|-)(?:stats|metrics|config|likers|reactions|translate|allow|count|open)(?:-|$)", endpoint)):
+                    return False
+            return all(any(term in label for term in API_TASKS[task]) for task in api_tasks)
         rows = [row for row in rows if matches_task(row)]
     if not free_only and "free" in keywords:
         print("Keyword matches may be paid. Search for free LLMs or free API to filter by eligibility.", file=sys.stderr)
