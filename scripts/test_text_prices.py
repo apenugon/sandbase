@@ -58,6 +58,25 @@ class TextPrices(unittest.TestCase):
                 self.assertNotIn("private-filter", result.stderr)
                 self.assertNotIn("Traceback", result.stderr)
 
+    def test_offline_breakdown_and_context_recovery(self):
+        main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
+        model = {"tiers": [[0, 1, 2], [100, 1.25, 3.5]], "context": 110}
+        data = json.dumps({"generated_at": "2026-12-28", "models": {"a/b": model}})
+        for output, subtotal, total in [(0, "0", "0.000125"), (10, "0.000035", "0.00016")]:
+            result = io.StringIO()
+            with patch("pathlib.Path.read_text", return_value=data), redirect_stdout(result), patch.object(
+                sys, "argv", ["estimate_text.py", "a/b", "--input", "100", "--output", str(output)]
+            ):
+                main()
+            lines = result.getvalue().splitlines()
+            self.assertIn("Input cost: USD 0.000125", lines)
+            self.assertIn("Output cost: USD " + subtotal, lines)
+            self.assertIn("Estimated text cost: USD " + total, lines)
+        with self.assertRaisesRegex(ValueError, r"at least 1 token\."):
+            estimate(model, 100, 11)
+        with self.assertRaisesRegex(ValueError, r"at least 15 tokens\."):
+            estimate(model, 105, 20)
+
     def test_offline_estimate_context(self):
         main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
         models = {"a/b:free": {"tiers": [[0, 0, 0]]}, "a/b": {"tiers": [[0, 1, 2]], "context": 100}}

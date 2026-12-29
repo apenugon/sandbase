@@ -17,13 +17,21 @@ def validate_counts(prompt, completion):
         raise ValueError("Use 1–100000000 input tokens and 0–100000000 output tokens.")
 
 
-def estimate(model, prompt, completion):
+def breakdown(model, prompt, completion):
     validate_counts(prompt, completion)
     if model.get("context") and prompt + completion > model["context"]:
-        raise ValueError(f"Input plus output exceeds the catalog context of {model['context']} tokens.")
+        excess = prompt + completion - model["context"]
+        raise ValueError(f"Input plus output exceeds the catalog context of {model['context']} tokens. "
+                         f"Reduce the combined count by at least {excess} token{'s' if excess != 1 else ''}.")
     threshold, incoming, outgoing = next(t for t in reversed(model["tiers"]) if prompt >= t[0])
-    cost = (prompt * Decimal(str(incoming)) + completion * Decimal(str(outgoing))) / 1000000
-    return threshold, incoming, outgoing, cost
+    input_micro = prompt * Decimal(str(incoming))
+    output_micro = completion * Decimal(str(outgoing))
+    total = (input_micro + output_micro) / 1000000
+    return threshold, incoming, outgoing, total, input_micro / 1000000, output_micro / 1000000
+
+
+def estimate(model, prompt, completion):
+    return breakdown(model, prompt, completion)[:4]
 
 
 def compare(models, prompt, completion, query=""):
@@ -182,13 +190,15 @@ def main():
                 hint += " Did you mean " + ", ".join(matches[:3]) + "?"
         parser.error(hint + " Use --list to find the exact model ID and verify current pricing.")
     try:
-        threshold, incoming, outgoing, cost = estimate(model, args.input, args.output)
+        threshold, incoming, outgoing, total, input_cost, output_cost = breakdown(model, args.input, args.output)
     except ValueError as exc:
         parser.error(str(exc))
     print(f"{name} · {table['generated_at']}")
     print(usage)
     print(f"From {threshold} input tokens · USD per million tokens: input {incoming}, output {outgoing}")
-    print(f"Estimated text cost: USD {cost:f}")
+    print(f"Input cost: USD {input_cost.normalize():f}")
+    print(f"Output cost: USD {output_cost.normalize():f}")
+    print(f"Estimated text cost: USD {total:f}")
     if not model.get("context"):
         print("Context limit unknown. Check the model limit before sending this request.")
     if name.endswith(":free"):
