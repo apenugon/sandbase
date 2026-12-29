@@ -636,6 +636,17 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("demo/tool", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--search", "搜网页", "--type", "image").stdout)
 
+    def test_chinese_media_categories_match_type_without_text(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for term, kind in [("视频", "video"), ("图片模型", "image"), ("音频", "audio")]:
+            data["models"][0].update(name="demo/neutral", type=kind, tags=[])
+            data["models"][1].update(name="demo/other", type="api", description=term)
+            path.write_text(json.dumps(data))
+            result = self.invoke("--search", term)
+            self.assertIn("demo/neutral", result.stdout)
+            self.assertNotIn("demo/other", result.stdout)
+
     def test_image_tasks_exclude_incidental_mentions(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
