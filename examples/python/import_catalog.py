@@ -94,7 +94,13 @@ MEDIA_CATEGORIES = {
     "图片": "image", "图像": "image", "图片模型": "image", "图像模型": "image",
     "视频": "video", "视频模型": "video", "音频": "audio", "音频模型": "audio"
 }
+FAMILIES = {
+    "可灵": "kwaivgi/kling-", "快手可灵": "kwaivgi/kling-",
+    "万相": "alibaba/wan/", "通义万相": "alibaba/wan/",
+    "千问": "alibaba/qwen", "通义千问": "alibaba/qwen"
+}
 TASK_ALIASES = {
+    **FAMILIES,
     **MEDIA_CATEGORIES,
     **dict.fromkeys(UPSCALE_TYPES, "upscaling"),
     **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
@@ -174,7 +180,6 @@ TASK_ALIASES = {
     "3d modeling": "3d-modeling",
     "3d modelling": "3d-modeling",
     "3d model generation": "3d-modeling",
-    "可灵": "kling", "快手可灵": "kling",
     "混元3d": "tencent/hunyuan-3d/",
     "腾讯混元3d": "tencent/hunyuan-3d/",
     "hunyuan3d": "tencent/hunyuan-3d/",
@@ -886,6 +891,15 @@ def main():
     scoped_task = quota_api or bool(platform_name or vendor_slug)
     api_tasks = [word for word in words if scoped_task and word in API_TASKS]
     words = [PLATFORMS.get(word, word) for word in words if not scoped_task or word not in API_TASKS]
+    # Only split known family/task pairs, never arbitrary IDs.
+    expanded = []
+    for word in words:
+        family = next((key for key in FAMILIES if word.startswith(key) and word[len(key):] in TASK_ALIASES), None)
+        if family:
+            expanded.extend((family, word[len(family):]))
+        else:
+            expanded.append(word)
+    words = expanded
     # Split only known tasks so a literal ID containing "free" stays searchable.
     free_only = a.free_only or any(word.endswith(":free") for word in words)
     keywords = []
@@ -957,6 +971,9 @@ def main():
     if vendor_slug:
         rows = [row for row in rows if row["name"].casefold().startswith(vendor_slug[1] + "/")]
     terms = [TASK_ALIASES.get(word, word) for word in words]
+    for word in words:
+        if word in FAMILIES:
+            rows = [row for row in rows if row["name"].casefold().startswith(FAMILIES[word])]
     shopping = SHOPPING_TASKS.keys() & set(terms)
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
     required_types.update(OUTPUT_TYPES[term] for term in terms if term in OUTPUT_TYPES)
