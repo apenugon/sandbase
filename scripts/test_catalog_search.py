@@ -285,6 +285,18 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(self.invoke("--search", "sandbase search " + invalid).returncode, 2)
         self.assertEqual(self.invoke("--search", command.replace("exa -l", "exa;echo -l")).returncode, 2)
 
+    def test_pasted_python_filters_preserve_scope(self):
+        prefix = "py -3 examples/python/import_catalog.py "
+        for flags in (["--type", "llm", "--free-only", "--limit", "1", "--price-sort", "input"],
+                      ["--search", "web-search", "--type", "api", "--price-sort", "call", "--limit", "5"]):
+            expected = self.invoke(*flags, "--json")
+            actual = self.invoke("--search", prefix + " ".join(flags) + " --json")
+            self.assertEqual(actual.returncode, 0)
+            self.assertEqual(json.loads(actual.stdout), json.loads(expected.stdout))
+        for invalid in ("--type api --type llm", "--free-only --remote", "--limit 2", "--free-only --limit 0",
+                        "--type api --price-sort cost", "--type all", "--json", "--free-only --free-only"):
+            self.assertEqual(self.invoke("--search", prefix + invalid).returncode, 2, invalid)
+
     def test_readme_search_commands(self):
         for launcher in ("python3", "py -3"):
             cmd = f'{launcher} examples/python/import_catalog.py --search "web search exa" --limit 3'

@@ -704,21 +704,47 @@ def main():
 
     if a.search:
         a.search = join_command_lines(a.search.strip())
-    if a.search and re.fullmatch(r"(?:python3|py -3) examples/python/import_catalog\.py --free-only", a.search):
-        a.free_only = True
-        a.search = None
-    offline = re.fullmatch(
-        r"""(?:python3|py -3) examples/python/import_catalog\.py --search (?:(["'])([^"'\r\n]+)\1|([^\s"';&|<>]+))"""
-        r"(?: --limit ([1-9][0-9]?|100))?( --json)?", a.search or "")
+    offline = re.match(r"(?:python3|py -3) examples/python/import_catalog\.py[ \t]+(?![ \t]*--show\b)", a.search or "")
     if offline:
-        keywords = (offline[2] or offline[3]).strip()
-        if not keywords or keywords.startswith("-") or "://" in keywords:
-            ap.error("Paste only the keywords or the catalog filter link.")
-        a.search = keywords
-        if offline[4] and a.limit is None:
-            a.limit = int(offline[4])
-        if offline[5]:
-            a.json = True
+        command = a.search[offline.end():]
+        token = re.compile(r"--(free-only|json|type|price-sort|limit|search)(?:[ \t]+|$)")
+        argument = re.compile(r"""(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+))(?:[ \t]+|$)""")
+        error = "Paste only local search filters. Use --search, --type, --free-only, --price-sort, --limit or --json."
+        options = {}
+        pos = 0
+        while pos < len(command):
+            flag = token.match(command, pos)
+            if not flag or flag[1] in options:
+                ap.error(error)
+            key, pos = flag[1], flag.end()
+            if key in ("free-only", "json"):
+                options[key] = True
+                continue
+            match = argument.match(command, pos)
+            if not match:
+                ap.error(error)
+            text = match[match.lastindex].strip()
+            if not text or text.startswith("-") or "://" in text:
+                ap.error(error)
+            options[key], pos = text, match.end()
+        if not options.keys() & {"search", "type", "free-only", "price-sort"}:
+            ap.error(error)
+        for key, allowed in (("type", CATALOG_TYPES), ("price-sort", PRICE_UNITS)):
+            if key in options and options[key] not in allowed:
+                ap.error(error)
+        if "limit" in options and not re.fullmatch(r"[1-9][0-9]?|100", options["limit"]):
+            ap.error(error)
+        if a.type and options.get("type", a.type) != a.type:
+            ap.error("--type conflicts with the pasted search command.")
+        if a.price_sort and options.get("price-sort", a.price_sort) != a.price_sort:
+            ap.error("--price-sort conflicts with the pasted search command.")
+        a.search = options.get("search")
+        a.type = options.get("type", a.type)
+        a.price_sort = options.get("price-sort", a.price_sort)
+        a.free_only = a.free_only or "free-only" in options
+        a.json = a.json or "json" in options
+        if "limit" in options and a.limit is None:
+            a.limit = int(options["limit"])
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]
