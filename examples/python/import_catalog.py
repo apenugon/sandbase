@@ -1098,7 +1098,13 @@ def main():
         return
     label = "free IDs" if subset else "capabilities"
     print(f"{len(rows)} of {index['count']} {label} (catalog {index['generated_at']})")
-    for r in rows[: a.limit]:
+    visible = rows[: a.limit]
+    reference = next((r for r in visible if not is_upcoming(r)
+                      and comparable_price(r).get("usd_reference") is not None), None)
+    if reference:
+        print("usd_reference is an estimate. Actual costs vary with usage. "
+              f"Check the pricing rules with --show {reference['name']}.", file=sys.stderr)
+    for r in visible:
         detail = "Coming soon (not callable)" if is_upcoming(r) else json.dumps(comparable_price(r))
         print(f"  {r['name']:<60} {r['type']:<6} {detail}")
 
