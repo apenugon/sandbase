@@ -62,6 +62,7 @@ var retryDelayPattern = regexp.MustCompile(`^[0-9]{1,9}$`)
 type Error struct {
 	StatusCode        int
 	RequestID         string
+	RequestUTC        string
 	RetryAfterSeconds *int
 	Body              string `json:"-"`
 	Run               *RunResult
@@ -135,6 +136,7 @@ func (c *Client) DoWithHeaders(ctx context.Context, method, path string, headers
 	for k, v := range headers {
 		req.Header.Set(k, v)
 	}
+	started := time.Now()
 	resp, err := c.HTTPClient.Do(req)
 	if err != nil {
 		return err
@@ -145,7 +147,7 @@ func (c *Client) DoWithHeaders(ctx context.Context, method, path string, headers
 		return err
 	}
 	if resp.StatusCode >= 300 {
-		failure := &Error{StatusCode: resp.StatusCode, Body: string(raw)}
+		failure := &Error{StatusCode: resp.StatusCode, Body: string(raw), RequestUTC: started.UTC().Format(time.RFC3339)}
 		if id := resp.Header.Get("X-Request-ID"); requestIDPattern.MatchString(id) && id != c.APIKey {
 			failure.RequestID = id
 		}
