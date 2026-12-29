@@ -808,6 +808,15 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual([row["name"] for row in page["models"]],
                              ["douyin/video-comments", "douyin/paid-comments"], term)
 
+        rows.extend(dict(rows[0], name="douyin/" + name) for name in
+                    ("hot-comment-tokens", "check-allow-comment-with-pic", "video-sub-comment", "item-report-comments"))
+        data["count"] = len(rows)
+        path.write_text(json.dumps(data))
+        for term, names in [("抖音评论", ["video-comments", "paid-comments", "video-sub-comment", "item-report-comments"]),
+                            ("抖音评论回复", ["video-sub-comment"]), ("抖音评论热词", ["hot-comment-tokens"])]:
+            page = json.loads(self.invoke("--search", term, "--json").stdout)
+            self.assertEqual([row["name"] for row in page["models"]], ["douyin/" + name for name in names], term)
+
     def test_shared_api_quota_is_separate_from_free_models(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
