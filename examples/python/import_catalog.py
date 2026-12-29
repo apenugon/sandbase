@@ -651,6 +651,8 @@ def main():
                 ap.error('This link compares models. Pass the full quoted link to python3 examples/python/estimate_text.py "LINK".')
     if a.search:
         a.search = inspection_query(a.search, ap)
+    sort_from_flag = bool(a.price_sort)
+    link_sort_source = None
     if a.search and "://" in a.search:
         a.search, kind, free, sort, limit = shared_filters(a.search, ap)
         if a.limit is None:
@@ -658,6 +660,9 @@ def main():
             a.limit = limit if limit is not None else 15
         if sort and a.price_sort and sort != a.price_sort:
             ap.error("--price-sort conflicts with the shared filter.")
+        if sort:
+            link_sort_source = (f"sort={sort} and its adjacent & from the shared link"
+                                if a.search or kind or free else "--search and its sort-only link")
         a.price_sort = sort or a.price_sort
         if a.type and kind and a.type != kind:
             ap.error("--type conflicts with the shared filter. Remove --type or edit the link.")
@@ -1030,11 +1035,21 @@ def main():
         priced = [(unit_price(row, a.price_sort), row) for row in rows]
         comparable = [(price, row) for price, row in priced if price is not None]
         rows = [row for _, row in sorted(comparable, key=lambda pair: pair[0])]
+        sources = []
+        if link_sort_source:
+            sources.append(link_sort_source)
+        if sort_from_flag:
+            sources.append("--price-sort")
+        if a.json and not (a.search or a.type or a.free_only):
+            sources.append("--json")
+        restore_prices = f"Remove {' and '.join(sources)} to see all {len(priced)} matching results without comparing prices."
         unit = "call" if a.price_sort == "call" else f"million {a.price_sort} tokens"
         if a.price_sort != "call" and any(row["price"].get("text_tiers") for row in rows):
             print("Sorted by base rates. Longer inputs can change the rate for the entire request.", file=sys.stderr)
         print(f"Lowest USD per {unit} first. Excluded {len(priced) - len(rows)} without this unit price.",
               file=sys.stderr)
+        if rows and len(rows) < len(priced):
+            print(restore_prices, file=sys.stderr)
     if not rows:
         suggested_ids = []
         types = ", ".join(sorted({row["type"] for row in index["models"]}))
@@ -1051,7 +1066,7 @@ def main():
                                             for _, row in priced):
             tip = "These embeddings are billed by input tokens. Use --price-sort input."
         elif a.price_sort and priced:
-            tip = f"Remove --price-sort to see all {len(priced)} matching results without comparing prices."
+            tip = restore_prices
         else:
             similar = []
             if len(words) == 1 and words[0].startswith("sandbase_"):
